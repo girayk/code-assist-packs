@@ -1,0 +1,210 @@
+# amplifthq/openmeld
+
+The scan reported no problems. 4,320 of the 31,778 checks stayed open.
+
+| | |
+|---|---|
+| Project | [amplifthq/openmeld](https://github.com/amplifthq/openmeld), "OpenMeld - Root" |
+| Commit | [`dc66e0f`](https://github.com/amplifthq/openmeld/tree/dc66e0ff73aaf60e95aa47562cc39a8b13699489) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 8,252 JavaScript and TypeScript files, not counting type declarations |
+
+## Results
+
+Code Assist made 31,778 checks. A check is one rule applied to one place in the code.
+
+| Outcome | Checks | Meaning |
+|---|---:|---|
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 18,942 | The code follows the rule |
+| Open | 4,320 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 8,516 | The rule does not concern this place or the installed version |
+| **Total** | **31,778** | |
+
+An open check is not a pass. There may or may not be a problem at that place.
+
+Every check is listed in [amplifthq__openmeld.csv.gz](amplifthq__openmeld.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
+
+## Open checks
+
+The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
+
+| Cause | Checks | Explanation |
+|---|---:|---|
+| A value cannot be read with certainty | 4,320 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **4,320** | |
+
+To see all 4,320 open checks, filter [amplifthq__openmeld.csv.gz](amplifthq__openmeld.csv.gz) by the outcome `Open`.
+
+## Results by library
+
+The following table lists the libraries in this project that have a rule pack.
+
+| Library | Installed | Failed | Passed | Open | Not applicable |
+|---|---|---:|---:|---:|---:|
+| `@testing-library/react` | 16.3.2 | 0 | 8,197 | 12 | 1,522 |
+| `vitest` | 4.1.11 | 0 | 0 | 0 | 6,929 |
+| `@tanstack/react-query` | 5.102.8 | 0 | 2,426 | 2,823 | 0 |
+| `zod` | 4.6.6 | 0 | 4,123 | 6 | 0 |
+| `react` | 19.3.1 | 0 | 2,864 | 42 | 0 |
+| `valibot` | 1.4.2 | 0 | 734 | 1,324 | 0 |
+| `@tanstack/react-router` | 1.170.44 | 0 | 573 | 96 | 0 |
+| `@vitejs/plugin-react` | 5.2.0 | 0 | 0 | 0 | 60 |
+| `react-dom` | 19.3.1 | 0 | 13 | 9 | 0 |
+| `better-auth` | 1.7.7 | 0 | 5 | 2 | 2 |
+| `pg` | 8.23.1 | 0 | 4 | 3 | 2 |
+| `vite` | 7.3.7, 8.1.6, 8.3.4 | 0 | 3 | 3 | 0 |
+| `ai` | 6.0.219 | 0 | 0 | 0 | 1 |
+| `@anthropic-ai/sdk` | 0.131.0 | 0 | 0 | 0 | 0 |
+| `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
+| `hono` | 4.13.16 | 0 | 0 | 0 | 0 |
+| `tailwindcss` | 4.1.18, 4.2.1 | 0 | 0 | 0 | 0 |
+| **Total** | | **0** | **18,942** | **4,320** | **8,516** |
+
+<details>
+<summary>Results by rule (108 rules)</summary>
+
+| Rule | Failed | Passed | Open | Not applicable |
+|---|---:|---:|---:|---:|
+| [`AI-SDK-008`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/content/docs/08-migration-guides/26-migration-guide-5-0.mdx#L516-L546) | 0 | 0 | 0 | 1 |
+| [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 3 | 0 | 0 |
+| [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 2 | 1 | 0 |
+| [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 1 | 2 |
+| [`PG-011`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L104-L113) | 0 | 0 | 2 | 0 |
+| [`PG-014`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L110-L112) | 0 | 0 | 1 | 1 |
+| [`PG-015`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L232-L247) | 0 | 2 | 0 | 0 |
+| [`PG-016`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L799-L836) | 0 | 1 | 0 | 0 |
+| [`PG-018`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L488-L499) | 0 | 1 | 0 | 0 |
+| [`PG-022`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L488-L494) | 0 | 0 | 0 | 1 |
+| [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 12 | 1 | 0 |
+| [`REACT-002`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L769-L775) | 0 | 3 | 1 | 0 |
+| [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 15 | 0 | 0 |
+| [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 101 | 1 | 0 |
+| [`REACT-006`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/use.md#L7-L14) | 0 | 29 | 4 | 0 |
+| [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 47 | 5 | 0 |
+| [`REACT-008`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactForwardRef.js#L12-L29) | 0 | 64 | 0 | 0 |
+| [`REACT-009`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/startTransition.md#L42-L48) | 0 | 3 | 0 | 0 |
+| [`REACT-011`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useReducer.md#L39-L43) | 0 | 7 | 0 | 0 |
+| [`REACT-013`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48) | 0 | 25 | 13 | 0 |
+| [`REACT-014`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48) | 0 | 24 | 14 | 0 |
+| [`REACT-015`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L2852-L2870) | 0 | 3 | 0 | 0 |
+| [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 666 | 1 | 0 |
+| [`REACT-017`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53) | 0 | 385 | 0 | 0 |
+| [`REACT-018`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349) | 0 | 1,469 | 0 | 0 |
+| [`REACT-020`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactChildren.js#L366-L381) | 0 | 1 | 1 | 0 |
+| [`REACT-022`](https://react.dev/reference/react/useEffectEvent.md) | 0 | 10 | 1 | 0 |
+| [`REACT-DOM-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L171-L179) | 0 | 6 | 2 | 0 |
+| [`REACT-DOM-002`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L276-L294) | 0 | 2 | 0 | 0 |
+| [`REACT-DOM-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOM.js#L57-L69) | 0 | 5 | 7 | 0 |
+| [`TLR-001`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251) | 0 | 1,425 | 0 | 12 |
+| [`TLR-002`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331) | 0 | 203 | 0 | 0 |
+| [`TLR-005`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257) | 0 | 1,437 | 0 | 0 |
+| [`TLR-006`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257) | 0 | 199 | 4 | 0 |
+| [`TLR-007`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L258-L267) | 0 | 12 | 0 | 1,425 |
+| [`TLR-008`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341) | 0 | 114 | 4 | 85 |
+| [`TLR-009`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371) | 0 | 1,529 | 0 | 0 |
+| [`TLR-011`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371) | 0 | 1,603 | 0 | 0 |
+| [`TLR-012`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371) | 0 | 39 | 0 | 0 |
+| [`TLR-014`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251) | 0 | 1,437 | 0 | 0 |
+| [`TLR-015`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L341) | 0 | 199 | 4 | 0 |
+| [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 312 | 278 | 0 |
+| [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 192 | 35 | 0 |
+| [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 114 | 0 | 0 |
+| [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 64 | 473 | 0 |
+| [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 10 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 7 | 7 | 0 |
+| [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 10 | 0 | 0 |
+| [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 55 | 368 | 0 |
+| [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 324 | 35 | 0 |
+| [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 212 | 325 | 0 |
+| [`TQ-QUERY-015`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 273 | 317 | 0 |
+| [`TQ-QUERY-016`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 212 | 325 | 0 |
+| [`TQ-QUERY-017`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 212 | 325 | 0 |
+| [`TQ-QUERY-018`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryClientProvider.tsx#L37-L48) | 0 | 227 | 0 | 0 |
+| [`TQ-QUERY-019`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 212 | 325 | 0 |
+| [`TQ-ROUTER-001`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouteOptionsType.md#L10-L22) | 0 | 55 | 2 | 0 |
+| [`TQ-ROUTER-002`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouteOptionsType.md#L10-L28) | 0 | 51 | 6 | 0 |
+| [`TQ-ROUTER-003`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/src/route.ts#L1748-L1750) | 0 | 51 | 6 | 0 |
+| [`TQ-ROUTER-004`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouterOptionsType.md#L10-L16) | 0 | 0 | 32 | 0 |
+| [`TQ-ROUTER-005`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/RouterProvider.tsx#L27-L49) | 0 | 0 | 28 | 0 |
+| [`TQ-ROUTER-006`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/getRouteApiFunction.md#L8-L16) | 0 | 2 | 0 | 0 |
+| [`TQ-ROUTER-008`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/redirectFunction.md#L8-L18) | 0 | 42 | 15 | 0 |
+| [`TQ-ROUTER-009`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/notFoundFunction.md#L8-L18) | 0 | 2 | 0 | 0 |
+| [`TQ-ROUTER-010`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/createRouterFunction.md#L6-L16) | 0 | 32 | 0 | 0 |
+| [`TQ-ROUTER-011`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/createRouteFunction.md#L6-L16) | 0 | 57 | 0 | 0 |
+| [`TQ-ROUTER-013`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/lazyRouteComponent.tsx#L16-L35) | 0 | 1 | 0 | 0 |
+| [`TQ-ROUTER-016`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouterOptionsType.md#L47-L55) | 0 | 32 | 0 | 0 |
+| [`TQ-ROUTER-017`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/LinkOptionsType.md#L34-L39) | 0 | 207 | 7 | 0 |
+| [`TQ-ROUTER-018`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/src/router.ts#L1461-L1463) | 0 | 32 | 0 | 0 |
+| [`TQ-ROUTER-020`](https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/useParams.tsx#L97-L101) | 0 | 9 | 0 | 0 |
+| [`VALIBOT-006`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/parse/parse.ts#L20-L32) | 0 | 0 | 124 | 0 |
+| [`VALIBOT-007`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/pipe/pipe.ts#L2685-L2698) | 0 | 0 | 304 | 0 |
+| [`VALIBOT-008`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/pipe/pipe.ts#L2698-L2722) | 0 | 0 | 304 | 0 |
+| [`VALIBOT-009`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/regex/regex.ts#L92-L111) | 0 | 0 | 1 | 0 |
+| [`VALIBOT-010`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/minLength/minLength.ts#L102-L126) | 0 | 291 | 50 | 0 |
+| [`VALIBOT-011`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/union/union.ts#L90-L100) | 0 | 108 | 17 | 0 |
+| [`VALIBOT-013`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/transform/transform.ts#L30-L46) | 0 | 5 | 0 | 0 |
+| [`VALIBOT-015`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/array/array.ts#L87-L101) | 0 | 0 | 515 | 0 |
+| [`VALIBOT-016`](https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/object/object.ts#L61-L63) | 0 | 330 | 9 | 0 |
+| [`VITE-001`](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/docs/guide/api-javascript.md#L301-L320) | 0 | 1 | 1 | 0 |
+| [`VITE-002`](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/docs/guide/api-javascript.md#L301-L320) | 0 | 1 | 1 | 0 |
+| [`VITE-004`](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L13-L26) | 0 | 1 | 0 | 0 |
+| [`VITE-007`](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L29-L60) | 0 | 0 | 1 | 0 |
+| [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 0 | 0 | 10 |
+| [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 0 | 0 | 10 |
+| [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 0 | 0 | 10 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 10 |
+| [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 0 | 0 | 10 |
+| [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 10 |
+| [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 1,498 |
+| [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 1,458 |
+| [`VITEST-003`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L632-L635) | 0 | 0 | 0 | 1,149 |
+| [`VITEST-004`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L637-L691) | 0 | 0 | 0 | 2,417 |
+| [`VITEST-007`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116) | 0 | 0 | 0 | 1 |
+| [`VITEST-008`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/mock/timers.ts#L164-L193) | 0 | 0 | 0 | 406 |
+| [`ZOD-004`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 21 | 0 | 0 |
+| [`ZOD-016`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794) | 0 | 117 | 0 | 0 |
+| [`ZOD-018`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1923-L1946) | 0 | 1 | 0 | 0 |
+| [`ZOD-020`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857) | 0 | 111 | 0 | 0 |
+| [`ZOD-022`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/schemas.ts#L2516) | 0 | 111 | 0 | 0 |
+| [`ZOD-024`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2928-L2937) | 0 | 85 | 0 | 0 |
+| [`ZOD-026`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2928-L2937) | 0 | 85 | 0 | 0 |
+| [`ZOD-028`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1731-L1741) | 0 | 222 | 3 | 0 |
+| [`ZOD-029`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/util.ts#L276-L280) | 0 | 2 | 0 | 0 |
+| [`ZOD-030`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/util.ts#L276-L280) | 0 | 608 | 0 | 0 |
+| [`ZOD-032`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1556-L1561) | 0 | 424 | 0 | 0 |
+| [`ZOD-056`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L54-L92) | 0 | 2,336 | 3 | 0 |
+
+</details>
+
+## Not covered
+
+- **Other major versions.** The rules do not cover these installed versions: `@anthropic-ai/sdk` 0.131.0 (rules cover 1.x), `@vitejs/plugin-react` 5.2.0 (rules cover 6.x), `ai` 6.0.219 (rules cover 7.x), `hono` 4.13.16 (rules cover 5.x), `vite` 7.3.7 (rules cover 8.x), `vitest` 4.1.11 (rules cover 5.x).
+- **No matching code.** The rules for `date-fns`, `tailwindcss` found no place to check. This does not mean that their use is correct.
+- **Version not found.** The lock file does not show a usable version of `better-auth`, `drizzle-orm`, so their rules did not run.
+- **Compiled files.** 9 bundled or binary files were left out.
+- **No rule pack.** 231 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@agentclientprotocol/sdk`, `@anthropic-ai/claude-agent-sdk`, `@ariakit/react`, `@babel/core`, `@base-ui/react`, `@better-auth/core`, `@better-auth/electron`, `@better-auth/passkey`, `@better-auth/utils`, `@biomejs/biome`, `@clack/prompts`, `@cloudflare/codemode`, `@cloudflare/computer`, `@cloudflare/vite-plugin`, `@cloudflare/vitest-plugin`, `@cloudflare/workers-types`, `@dagrejs/dagre`, `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities`, `@earendil-works/pi-ai`, `@embedpdf/core`, `@embedpdf/engines`, `@embedpdf/models`, `@embedpdf/pdfium`, `@embedpdf/plugin-document-manager`, `@embedpdf/plugin-interaction-manager`, `@embedpdf/plugin-render`, `@embedpdf/plugin-rotate`, `@embedpdf/plugin-scroll`, `@embedpdf/plugin-search`, `@embedpdf/plugin-selection`, `@embedpdf/plugin-thumbnail`, `@embedpdf/plugin-tiling`, `@embedpdf/plugin-viewport`, `@embedpdf/plugin-zoom`, `@eslint/js`, `@extend-ai/react-docx`, `@extend-ai/react-pptx`, `@extend-ai/react-xlsx`, `@flue/cli`, `@flue/runtime`, `@flue/vite`, `@getzep/zep-cloud`, `@glideapps/glide-data-grid`, `@hugeicons/core-free-icons`, `@hugeicons/react`, `@js-temporal/polyfill`, `@larksuiteoapi/node-sdk`, `@lobehub/icons`, `@lucasmarkes/hairline`, `@mariozechner/pi-tui`, `@modelcontextprotocol/client`, `@modelcontextprotocol/sdk`, `@modelcontextprotocol/server`, `@next/eslint-plugin-next`, `@opencode-ai/sdk`, `@opencode/client`, `@outpacelabs/avatars`, `@phosphor-icons/react`, `@pierre/trees`, `@platejs/basic-nodes`, `@platejs/code-block`, `@platejs/combobox`, `@platejs/floating`, `@platejs/footnote`, `@platejs/indent`, `@platejs/link`, `@platejs/list`, `@platejs/markdown`, `@platejs/mention`, `@platejs/resizable`, `@platejs/slash-command`, `@platejs/table`, `@playwright/test`, `@radix-ui/react-checkbox`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-popover`, `@radix-ui/react-scroll-area`, `@radix-ui/react-separator`, `@radix-ui/react-slot`, `@radix-ui/react-toolbar`, `@react-email/body`, `@react-email/button`, `@react-email/container`, `@react-email/head`, `@react-email/heading`, `@react-email/hr`, `@react-email/html`, `@react-email/preview`, `@react-email/render`, `@react-email/section`, `@react-email/text`, `@react-email/ui`, `@shadcn/react`, `@slack/web-api`, `@streamdown/cjk`, `@t3-oss/env-core`, `@tabler/icons-react`, `@tailwindcss/typography`, `@tailwindcss/vite`, `@tanstack/query-async-storage-persister`, `@tanstack/react-query-devtools`, `@tanstack/react-query-persist-client`, `@tanstack/react-router-devtools`, `@tanstack/react-router-ssr-query`, `@tanstack/react-start`, `@tanstack/react-virtual`, `@tanstack/router-plugin`, `@testing-library/dom`, `@types/better-sqlite3`, `@types/mdx`, `@types/node`, `@types/papaparse`, `@types/pg`, `@types/react`, `@types/react-dom`, `@types/semver`, `@types/three`, `@types/validator`, `@types/ws`, `@typescript/native`, `@typescript/typescript6`, `@udecode/cn`, `@valibot/to-json-schema`, `@vitest/runner`, `@vitest/snapshot`, `@xyflow/react`, `agents`, `babel-plugin-react-compiler`, `better-sqlite3`, `border-beam`, `bot-avatars`, `builder-util-runtime`, `class-variance-authority`, `cmdk`, `cn`, `commander`, `conf`, `croner`, `cuelume`, `dexie`, `dompurify`, `dotenv-cli`, `drizzle-kit`, `echarts`, `electron`, `electron-builder`, `electron-updater`, `electron-vite`, `emojibase-data`, `entities`, `esbuild`, `eslint`, `eslint-config-prettier`, `eslint-plugin-only-warn`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-turbo`, `fake-indexeddb`, `framer-motion`, `frimousse`, `fumadocs-core`, `fumadocs-mdx`, `fumadocs-ui`, `globals`, `hast-util-to-jsx-runtime`, `html-url-attributes`, `husky`, `image-dimensions`, `img-fx`, `ipaddr.js`, `jsdom`, `lint-staged`, `liquid-gooey`, `lowlight`, `lucide-react`, `mdast-util-from-markdown`, `mdast-util-gfm`, `media-chrome`, `metal-fx`, `micromark-extension-gfm`, `miniflare`, `motion`, `next-themes`, `node-gyp`, `nuqs`, `oxc-resolver`, `papaparse`, `pdf-lib`, `pg-copy-streams`, `picocolors`, `platejs`, `preact`, `prettier`, `protobufjs`, `react-day-picker`, `react-email`, `react-joyride`, `rehype-sanitize`, `remark-gfm`, `remark-parse`, `remark-rehype`, `rolldown`, `semver`, `shadcn`, `sherif`, `slackify-markdown`, `smol-toml`, `sonner`, `streamdown`, `string-width`, `thinking-orbs`, `three`, `tsdown`, `tsx`, `turbo`, `tw-animate-css`, `typescript`, `typescript-eslint`, `ultracite`, `undici`, `unified`, `unist-util-visit`, `unplugin-lightningcss`, `validator`, `vaul`, `wrangler`, `wrap-ansi`, `ws`, `yaml`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/amplifthq/openmeld.git
+cd openmeld
+git checkout dc66e0ff73aaf60e95aa47562cc39a8b13699489
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

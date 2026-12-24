@@ -1,0 +1,39 @@
+library,rule,outcome,file,line,reason
+date-fns,DATEFNS-008,Passed,tests/functional/consensus/source/logger.ts,32,
+express,EXPRESS-002,Passed,tests/e2e/consensus/checks/package.json,1,
+express,EXPRESS-002,Passed,tests/e2e/snapshot/checks/package.json,1,
+express,EXPRESS-002,Passed,tests/e2e/sync/checks/package.json,1,
+express,EXPRESS-005,Passed,tests/e2e/consensus/checks/index.mjs,11,
+express,EXPRESS-005,Passed,tests/e2e/snapshot/checks/index.mjs,5,
+express,EXPRESS-005,Passed,tests/e2e/sync/checks/index.mjs,7,
+express,EXPRESS-007,Passed,tests/e2e/consensus/checks/index.mjs,137,
+express,EXPRESS-007,Passed,tests/e2e/snapshot/checks/index.mjs,52,
+express,EXPRESS-017,Not applicable,tests/e2e/consensus/checks/index.mjs,11,
+express,EXPRESS-017,Not applicable,tests/e2e/snapshot/checks/index.mjs,5,
+express,EXPRESS-017,Not applicable,tests/e2e/sync/checks/index.mjs,7,
+express,EXPRESS-022,Passed,tests/e2e/consensus/checks/index.mjs,136,
+express,EXPRESS-022,Passed,tests/e2e/consensus/peer-discovery/index.js,6,
+express,EXPRESS-022,Passed,tests/e2e/snapshot/checks/index.mjs,51,
+express,EXPRESS-022,Passed,tests/e2e/snapshot/peer-discovery/index.js,6,
+pg,PG-003,Passed,packages/api-database/package.json,1,
+pg,PG-003,Passed,packages/snapshot-legacy-exporter/package.json,1,
+pino,PINO-001,Passed,packages/logger-pino/source/driver.ts,69,
+pino,PINO-002,Passed,packages/logger-pino/source/driver.ts,69,
+pino,PINO-003,Open,packages/logger-pino/source/driver.ts,69,Cannot verify pino#default transport
+pino,PINO-007,Not applicable,packages/logger-pino/source/driver.ts,69,
+pino,PINO-009,Not applicable,packages/logger-pino/source/driver.ts,69,
+pino,PINO-010,Passed,packages/logger-pino/source/driver.ts,69,
+pino,PINO-011,Passed,packages/logger-pino/source/driver.ts,69,
+typeorm,TYPEORM-001,Passed,packages/api-database/package.json,1,
+typeorm,TYPEORM-001,Passed,packages/snapshot-legacy-exporter/package.json,1,
+typeorm,TYPEORM-011,Open,packages/api-database/source/migrations.ts,46,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,packages/api-database/source/migrations.ts,49,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,packages/api-database/source/migrations.ts,58,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-012,Passed,packages/snapshot-legacy-exporter/source/snapshot/generator.ts,344,
+typeorm,TYPEORM-012,Passed,packages/snapshot-legacy-exporter/source/snapshot/generator.ts,345,
+typeorm,TYPEORM-012,Passed,packages/snapshot-legacy-exporter/source/snapshot/generator.ts,354,
+typeorm,TYPEORM-012,Passed,packages/snapshot-legacy-exporter/source/snapshot/generator.ts,357,
+typeorm,TYPEORM-013,Passed,packages/api-database/source/service-provider.ts,99,
+typeorm,TYPEORM-013,Passed,packages/snapshot-legacy-exporter/source/snapshot/generator.ts,329,
+zod,ZOD-027,Open,packages/test-runner/source/assert.ts,96,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,packages/test-runner/source/assert.ts,119,Unresolved argument of zod#z.object

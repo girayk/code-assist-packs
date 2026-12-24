@@ -1,0 +1,153 @@
+library,rule,outcome,file,line,reason
+express,EXPRESS-005,Passed,src/modules/auth/auth-rate-limit.middleware.spec.ts,179,
+express,EXPRESS-007,Passed,src/modules/auth/auth-rate-limit.middleware.spec.ts,181,
+express,EXPRESS-022,Passed,src/modules/auth/auth-rate-limit.middleware.spec.ts,180,
+express,EXPRESS-022,Passed,src/modules/auth/auth-rate-limit.middleware.spec.ts,187,
+helmet,HELMET-002,Not applicable,src/main.ts,85,
+helmet,HELMET-005,Not applicable,src/main.ts,85,
+helmet,HELMET-006,Not applicable,src/main.ts,85,
+helmet,HELMET-007,Not applicable,src/main.ts,85,
+helmet,HELMET-008,Not applicable,src/main.ts,85,
+helmet,HELMET-009,Not applicable,src/main.ts,85,
+helmet,HELMET-010,Not applicable,src/main.ts,85,
+helmet,HELMET-011,Not applicable,src/main.ts,85,
+helmet,HELMET-012,Not applicable,src/main.ts,85,
+helmet,HELMET-013,Not applicable,src/main.ts,85,
+helmet,HELMET-014,Not applicable,src/main.ts,85,
+helmet,HELMET-015,Not applicable,src/main.ts,85,
+helmet,HELMET-016,Not applicable,src/main.ts,85,
+helmet,HELMET-017,Not applicable,src/main.ts,85,
+jose,JOSE-007,Not applicable,src/modules/auth/oidc-token-verifier.service.ts,98,
+jose,JOSE-009,Passed,src/modules/auth/oidc-token-verifier.service.ts,98,
+jose,JOSE-011,Passed,src/modules/auth/oidc-token-verifier.service.spec.ts,26,
+jose,JOSE-012,Passed,src/modules/auth/oidc-token-verifier.service.spec.ts,64,
+jose,JOSE-012,Passed,src/modules/auth/oidc-token-verifier.service.spec.ts,65,
+jose,JOSE-012,Passed,src/modules/auth/oidc-token-verifier.service.spec.ts,208,
+jose,JOSE-012,Passed,src/modules/auth/oidc-token-verifier.service.ts,65,
+jose,JOSE-013,Passed,src/modules/auth/oidc-token-verifier.service.spec.ts,37,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,31,
+@nestjs/config,NEST-CONFIG-003,Passed,src/configuration.ts,531,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,31,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-FILTER-001,Open,src/modules/users/activity.gateway.ts,32,Unproven argument context
+@nestjs/core,NEST-GUARD-001,Passed,src/modules/auth/controllers/authentication.controller.ts,37,
+@nestjs/core,NEST-GUARD-001,Passed,src/modules/auth/controllers/basic-auth.controller.ts,34,
+@nestjs/core,NEST-GUARD-001,Passed,src/modules/auth/controllers/oauth2.controller.ts,40,
+@nestjs/core,NEST-GUARD-001,Passed,src/modules/users/activity.gateway.ts,29,
+@nestjs/core,NEST-INT-001,Open,src/modules/admin/admin.controller.ts,71,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/games/games.controller.ts,138,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/media/media.controller.ts,143,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/savefiles/savefile.controller.ts,73,Unresolved callable member intercept
+@nestjs/jwt,NEST-JWT-001,Open,src/modules/auth/authentication.service.ts,76,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/modules/auth/authentication.service.ts,104,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/modules/auth/authentication.service.ts,153,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/modules/auth/authentication.service.ts,175,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-002,Passed,src/modules/auth/auth.module.ts,27,
+@nestjs/jwt,NEST-JWT-006,Open,src/modules/auth/auth.module.ts,27,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@nestjs/swagger,NEST-OAS-006,Open,src/main.ts,145,Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest
+@nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategies/authentication.strategy.ts,11,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategies/basic-auth.strategy.ts,28,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategies/oauth2.strategy.ts,21,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategies/refresh-token.strategy.ts,12,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,132,Unproven argument context
+@nestjs/core,NEST-REFLECTOR-001,Open,src/modules/auth/guards/api-key.guard.ts,30,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/modules/auth/guards/authentication.guard.ts,26,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/modules/auth/guards/authorization.guard.ts,36,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/modules/auth/guards/basic-auth.guard.ts,15,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/modules/auth/guards/oauth2.guard.ts,30,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/modules/auth/guards/refresh-token.guard.ts,15,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/interceptors/disable-api-if.interceptor.ts,18,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/modules/auth/guards/authorization.guard.ts,58,Unresolved argument of @nestjs/core#Reflector
+@nestjs/serve-static,NEST-STATIC-002,Open,src/modules/web-ui/web-ui.module.ts,55,Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/status/status.e2e.spec.ts,28,
+@nestjs/testing,NEST-TEST-002,Passed,src/openapi-spec.e2e.spec.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/analytics/analytics-snapshot.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/analytics/analytics-snapshot.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/analytics/analytics-snapshot.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/auth/authentication.service.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/games/files.service.ts,69,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/games/games.controller.ts,90,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/games/games.controller.ts,92,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/games/games.service.ts,53,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/games/games.service.ts,55,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/garbage-collection/media-garbage-collection.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/garbage-collection/media-garbage-collection.service.ts,32,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/garbage-collection/media-garbage-collection.service.ts,34,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/media/media.service.ts,34,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/developers/developer.metadata.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/developers/developers.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/games/game.metadata.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/genres/genre.metadata.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/genres/genres.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/publishers/publisher.metadata.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/publishers/publishers.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/tags/tag.metadata.service.ts,17,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/metadata/tags/tags.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/progresses/progress.controller.ts,57,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/progresses/progress.service.ts,37,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/server/server.service.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/users/api-key.service.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/users/users.service.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/analytics/analytics-snapshot.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/analytics/analytics-snapshot.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/analytics/analytics-snapshot.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,src/modules/auth/authentication.service.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/games/files.service.ts,69,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/games/games.controller.ts,90,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/games/games.controller.ts,92,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/games/games.service.ts,53,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/games/games.service.ts,55,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/garbage-collection/media-garbage-collection.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/garbage-collection/media-garbage-collection.service.ts,32,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/garbage-collection/media-garbage-collection.service.ts,34,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/media/media.service.ts,34,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/developers/developer.metadata.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/developers/developers.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/games/game.metadata.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/genres/genre.metadata.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/genres/genres.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/publishers/publisher.metadata.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/publishers/publishers.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/tags/tag.metadata.service.ts,17,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/metadata/tags/tags.metadata.controller.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/progresses/progress.controller.ts,57,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/progresses/progress.service.ts,37,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/server/server.service.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/users/api-key.service.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/users/users.service.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/modules/database/database.module.ts,11,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,133,
+@nestjs/websockets,NEST-WS-003,Passed,src/modules/users/activity.gateway.ts,66,
+@nestjs/websockets,NEST-WS-003,Passed,src/modules/users/activity.gateway.ts,100,
+@nestjs/websockets,NEST-WS-006,Passed,src/modules/users/activity.gateway.ts,66,
+@nestjs/websockets,NEST-WS-006,Passed,src/modules/users/activity.gateway.ts,100,
+rxjs,RXJS-007,Open,src/modules/games/files.service.ts,153,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-008,Passed,src/interceptors/http-logging.interceptor.spec.ts,95,
+rxjs,RXJS-011,Failed,src/interceptors/http-logging.interceptor.ts,10,
+rxjs,RXJS-011,Failed,src/modules/games/files.service.ts,20,
+typeorm,TYPEORM-007,Open,src/modules/auth/authentication.service.ts,128,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/auth/authentication.service.ts,194,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/auth/authentication.service.ts,220,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/auth/authentication.service.ts,236,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/games/files.service.ts,681,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/games/games.service.ts,420,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/games/games.service.ts,439,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/metadata/games/game.metadata.service.ts,105,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/server/server.service.ts,18,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/users/users.service.ts,622,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/modules/users/users.service.ts,692,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-009,Open,src/modules/auth/authentication.service.ts,44,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/modules/auth/authentication.service.ts,268,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/modules/users/users.service.ts,333,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-013,Passed,src/modules/database/migrations/postgres.migration-config.ts,4,
+typeorm,TYPEORM-013,Passed,src/modules/database/migrations/sqlite.migration-config.ts,4,
+vitest,VITEST-001,Passed,src/modules/analytics/analytics.service.spec.ts,191,
+vitest,VITEST-001,Passed,src/modules/analytics/analytics.service.spec.ts,223,
+vitest,VITEST-001,Passed,src/modules/analytics/analytics.service.spec.ts,239,
+vitest,VITEST-002,Passed,src/modules/analytics/analytics.service.spec.ts,27,
+vitest,VITEST-002,Passed,src/modules/analytics/analytics.service.spec.ts,37,
+vitest,VITEST-002,Passed,src/uploads/streamed-upload.spec.ts,25,
+vitest,VITEST-002,Passed,src/uploads/streamed-upload.spec.ts,75,
+vitest,VITEST-002,Passed,src/uploads/streamed-upload.spec.ts,145,
+vitest,VITEST-004,Passed,src/modules/analytics/analytics.service.spec.ts,5,

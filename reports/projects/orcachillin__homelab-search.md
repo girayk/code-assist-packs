@@ -1,0 +1,89 @@
+# orcachillin/homelab-search
+
+The scan reported no problems.
+
+| | |
+|---|---|
+| Project | [orcachillin/homelab-search](https://github.com/orcachillin/homelab-search), "the modern, server side only web framework" |
+| Commit | [`f02d425`](https://github.com/orcachillin/homelab-search/tree/f02d425fb82dbb2bc2998e9601b696bb2068063e) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 62 JavaScript and TypeScript files, not counting type declarations |
+
+## Results
+
+Code Assist made 16 checks. A check is one rule applied to one place in the code.
+
+| Outcome | Checks | Meaning |
+|---|---:|---|
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 9 | The code follows the rule |
+| Open | 0 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 7 | The rule does not concern this place or the installed version |
+| **Total** | **16** | |
+
+An open check is not a pass. There may or may not be a problem at that place.
+
+Every check is listed in [orcachillin__homelab-search.csv](orcachillin__homelab-search.csv).
+
+## Results by library
+
+The following table lists the libraries in this project that have a rule pack.
+
+| Library | Installed | Failed | Passed | Open | Not applicable |
+|---|---|---:|---:|---:|---:|
+| `express` | 5.2.1 | 0 | 5 | 0 | 3 |
+| `redis` | 6.0.0 | 0 | 1 | 0 | 4 |
+| `@mikro-orm/core` | 7.1.4 | 0 | 2 | 0 | 0 |
+| `@mikro-orm/postgresql` | 7.1.4 | 0 | 1 | 0 | 0 |
+| `cookie-parser` | 1.4.7 | 0 | 0 | 0 | 0 |
+| `vite` | 8.0.16 | 0 | 0 | 0 | 0 |
+| **Total** | | **0** | **9** | **0** | **7** |
+
+<details>
+<summary>Results by rule (12 rules)</summary>
+
+| Rule | Failed | Passed | Open | Not applicable |
+|---|---:|---:|---:|---:|
+| [`EXPRESS-001`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L38-L44) | 0 | 2 | 0 | 0 |
+| [`EXPRESS-007`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77) | 0 | 1 | 0 | 0 |
+| [`EXPRESS-017`](https://github.com/expressjs/body-parser/blob/b4744d739e1e2e5257f2ddac31eed191aa5152a4/lib/utils.js#L57-L59) | 0 | 1 | 0 | 1 |
+| [`EXPRESS-018`](https://github.com/expressjs/body-parser/blob/b4744d739e1e2e5257f2ddac31eed191aa5152a4/lib/types/urlencoded.js#L71-L73) | 0 | 1 | 0 | 0 |
+| [`EXPRESS-019`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L58-L60) | 0 | 0 | 0 | 2 |
+| [`MIKRO-003`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/entity/defineEntity.ts#L1561-L1574) | 0 | 2 | 0 | 0 |
+| [`MIKRO-PG-001`](https://github.com/mikro-orm/mikro-orm/blob/027c7b75992d0cc0eca66dff9688f4fd816e0ce7/packages/postgresql/src/PostgreSqlMikroORM.ts#L52-L62) | 0 | 1 | 0 | 0 |
+| [`REDIS-002`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L66-L80) | 0 | 1 | 0 | 0 |
+| [`REDIS-003`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843) | 0 | 0 | 0 | 1 |
+| [`REDIS-006`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843) | 0 | 0 | 0 | 1 |
+| [`REDIS-007`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843) | 0 | 0 | 0 | 1 |
+| [`REDIS-008`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843) | 0 | 0 | 0 | 1 |
+
+</details>
+
+## Not covered
+
+- **No matching code.** The rules for `cookie-parser`, `vite` found no place to check. This does not mean that their use is correct.
+- **No rule pack.** 25 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@jellyfin/sdk`, `@kitajs/html`, `@mikro-orm/cli`, `@mikro-orm/decorators`, `@mikro-orm/reflection`, `@oxc-node/core`, `@paralleldrive/cuid2`, `@types/cookie-parser`, `@types/express`, `@types/node`, `bootstrap`, `bootstrap-icons`, `chalk`, `chokidar`, `concurrently`, `dotenv`, `htmx-ext-preload`, `htmx-ext-sse`, `htmx.org`, `idiomorph`, `reflect-metadata`, `sass`, `simple-icons`, `smol-toml`, `typescript`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/orcachillin/homelab-search.git
+cd homelab-search
+git checkout f02d425fb82dbb2bc2998e9601b696bb2068063e
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

@@ -1,0 +1,147 @@
+library,rule,outcome,file,line,reason
+bullmq,BULLMQ-001,Passed,package.json,1,
+bullmq,BULLMQ-005,Open,apps/api/src/outbox/outbox.service.ts,53,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,apps/api/src/outbox/outbox.service.ts,53,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,apps/api/src/outbox/outbox.service.ts,53,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,apps/api/src/outbox/outbox.service.ts,53,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Open,apps/api/src/outbox/outbox.service.ts,53,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,apps/api/src/outbox/outbox.service.ts,53,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+ioredis,IOREDIS-004,Passed,package.json,1,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/api/src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/api/src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-005,Passed,apps/api/src/app.module.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,apps/api/src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,apps/api/src/health/health.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,apps/api/src/jobs/jobs.controller.ts,6,
+@nestjs/core,NEST-DI-006,Passed,apps/api/src/app.controller.ts,6,
+@nestjs/core,NEST-DI-006,Open,apps/api/src/health/health.controller.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/api/src/health/health.controller.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/api/src/health/health.controller.ts,10,
+@nestjs/core,NEST-DI-006,Passed,apps/api/src/jobs/jobs.controller.ts,9,
+@nestjs/core,NEST-DI-006,Passed,apps/api/src/jobs/jobs.service.ts,14,
+@nestjs/core,NEST-DI-006,Open,apps/api/src/jobs/jobs.service.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/api/src/outbox/outbox.service.ts,14,
+@nestjs/core,NEST-DI-006,Open,apps/api/src/outbox/outbox.service.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/api/src/workers/jobs.processor.ts,11,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/app.controller.ts,6,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/health/health.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/health/health.controller.ts,9,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/health/health.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/jobs/jobs.controller.ts,9,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/jobs/jobs.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/jobs/jobs.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/outbox/outbox.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/outbox/outbox.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,apps/api/src/workers/jobs.processor.ts,11,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/jobs/jobs.controller.ts,6,
+@nestjs/terminus,NEST-HEALTH-002,Open,apps/api/src/health/health.controller.ts,42,Unresolved unit value
+@nestjs/core,NEST-LIFE-001,Passed,apps/api/src/main.ts,46,
+@nestjs/core,NEST-MOD-001,Open,apps/api/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/api/src/app.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/api/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,apps/api/src/app.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,apps/api/src/app.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,apps/api/src/app.module.ts,24,
+@nestjs/core,NEST-MOD-001,Passed,apps/api/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-001,Open,apps/api/src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,apps/api/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-001,Passed,apps/api/src/jobs/jobs.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,apps/api/src/jobs/jobs.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/api/src/outbox/outbox.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,apps/api/src/workers/workers.module.ts,6,
+@nestjs/core,NEST-MOD-002,Open,apps/api/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/api/src/app.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/api/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/api/src/app.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,apps/api/src/app.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,apps/api/src/app.module.ts,24,
+@nestjs/core,NEST-MOD-002,Passed,apps/api/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-002,Open,apps/api/src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/api/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-002,Passed,apps/api/src/jobs/jobs.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,apps/api/src/jobs/jobs.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/api/src/outbox/outbox.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/api/src/workers/workers.module.ts,6,
+@nestjs/core,NEST-MOD-003,Open,apps/api/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/api/src/app.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/api/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/api/src/app.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,apps/api/src/app.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,apps/api/src/app.module.ts,24,
+@nestjs/core,NEST-MOD-003,Passed,apps/api/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-003,Open,apps/api/src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/api/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-003,Passed,apps/api/src/jobs/jobs.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,apps/api/src/jobs/jobs.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/api/src/outbox/outbox.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/api/src/workers/workers.module.ts,6,
+@nestjs/core,NEST-MOD-004,Open,apps/api/src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/api/src/app.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/api/src/app.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/api/src/app.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,apps/api/src/app.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,apps/api/src/app.module.ts,24,
+@nestjs/core,NEST-MOD-004,Passed,apps/api/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-004,Open,apps/api/src/health/health.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/api/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-004,Passed,apps/api/src/jobs/jobs.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,apps/api/src/jobs/jobs.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/api/src/outbox/outbox.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/api/src/workers/workers.module.ts,6,
+@nestjs/core,NEST-MOD-005,Open,apps/api/src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/api/src/app.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/api/src/app.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/api/src/app.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,apps/api/src/app.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,apps/api/src/app.module.ts,24,
+@nestjs/core,NEST-MOD-005,Passed,apps/api/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-005,Open,apps/api/src/health/health.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/api/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-005,Passed,apps/api/src/jobs/jobs.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,apps/api/src/jobs/jobs.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/api/src/outbox/outbox.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/api/src/workers/workers.module.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,apps/api/src/app.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,apps/api/src/jobs/jobs.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,apps/api/src/outbox/outbox.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,apps/api/src/workers/workers.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,libs/database/src/database.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,apps/api/src/app.module.ts,27,
+@nestjs/core,NEST-MOD-007,Passed,apps/api/src/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,apps/api/src/jobs/jobs.module.ts,12,
+@nestjs/core,NEST-MOD-008,Passed,libs/database/src/database.module.ts,7,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/core,NEST-PIPE-002,Open,apps/api/src/main.ts,36,Unresolved callable member transform
+@nestjs/bullmq,NEST-QUEUE-001,Open,apps/api/src/workers/jobs.processor.ts,7,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-004,Passed,apps/api/src/jobs/jobs.service.ts,15,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,apps/api/src/outbox/outbox.service.ts,15,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,apps/api/src/jobs/jobs.module.ts,10,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,apps/api/src/outbox/outbox.module.ts,7,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,apps/api/src/app.module.ts,15,
+@nestjs/core,NEST-RESP-001,Open,apps/api/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/api/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/api/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/api/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/schedule,NEST-SCHED-001,Open,apps/api/src/main.ts,17,Unresolved named registration
+@nestjs/schedule,NEST-SCHED-001,Open,apps/api/src/main.ts,17,Unresolved named registration
+@nestjs/testing,NEST-TEST-001,Open,apps/api/src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/api/src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/src/app.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/src/jobs/jobs.controller.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/test/app.e2e-spec.ts,12,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/api/src/main.ts,37,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/api/test/app.e2e-spec.ts,19,
+passport,PASSPORT-001,Passed,package.json,1,
+@prisma/client,PRISMA-006,Not applicable,package.json,1,
+supertest,SUPERTEST-001,Passed,apps/api/test/app.e2e-spec.ts,36,
+supertest,SUPERTEST-003,Passed,package.json,1,
+supertest,SUPERTEST-004,Passed,apps/api/test/app.e2e-spec.ts,36,
+supertest,SUPERTEST-004,Passed,apps/api/test/app.e2e-spec.ts,36,
+supertest,SUPERTEST-004,Passed,apps/api/test/app.e2e-spec.ts,36,
+supertest,SUPERTEST-004,Passed,apps/api/test/app.e2e-spec.ts,36,
+supertest,SUPERTEST-007,Passed,apps/api/test/app.e2e-spec.ts,36,
+supertest,SUPERTEST-009,Passed,apps/api/test/app.e2e-spec.ts,36,
+vitest,VITEST-002,Not applicable,apps/api/src/jobs/jobs.controller.spec.ts,11,
+vitest,VITEST-002,Not applicable,apps/api/src/outbox/outbox.service.spec.ts,10,
+vitest,VITEST-007,Not applicable,package.json,1,

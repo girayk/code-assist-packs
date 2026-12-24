@@ -1,0 +1,155 @@
+library,rule,outcome,file,line,reason
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,37,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,37,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-CTRL-002,Passed,src/errors.controller.ts,19,
+@nestjs/core,NEST-CTRL-002,Passed,src/grades/grades.controller.ts,17,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,src/ingredients/v0/ingredients.controller.ts,26,
+@nestjs/core,NEST-CTRL-002,Passed,src/ingredients/v0/ingredients.controller.ts,26,
+@nestjs/core,NEST-CTRL-002,Passed,src/ingredients/v1/ingredients.controller.ts,28,
+@nestjs/core,NEST-CTRL-002,Passed,src/ingredients/v1/ingredients.controller.ts,28,
+@nestjs/core,NEST-CTRL-002,Passed,src/peta/peta.controller.ts,20,
+@nestjs/core,NEST-CTRL-002,Passed,src/product/product.controller.ts,14,
+@nestjs/core,NEST-DI-002,Open,src/main.ts,12,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,12,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Open,src/app.module.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/config/cache.service.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/config/redis.config.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/config/redis.service.ts,16,
+@nestjs/core,NEST-DI-006,Open,src/grades/grades.controller.ts,19,Unresolved registration path declaration:src/grades/grades.service.ts#GradesService
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,10,Unresolved registration path declaration:src/health/health.service.ts#HealthService
+@nestjs/core,NEST-DI-006,Passed,src/health/health.controller.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/health/health.service.ts,15,
+@nestjs/core,NEST-DI-006,Open,src/health/health.service.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.service.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.service.ts,31,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/health/health.service.ts,32,
+@nestjs/core,NEST-DI-006,Open,src/ingredients/shared/services/translation.service.ts,19,Unresolved registration path declaration:src/config/cache.service.ts#CacheService
+@nestjs/core,NEST-DI-006,Passed,src/ingredients/shared/services/translation.service.ts,19,
+@nestjs/core,NEST-DI-006,Open,src/ingredients/v0/ingredients.controller.ts,28,Unresolved registration path declaration:src/ingredients/shared/services/translation.service.ts#TranslationService
+@nestjs/core,NEST-DI-006,Passed,src/ingredients/v0/ingredients.controller.ts,28,
+@nestjs/core,NEST-DI-006,Open,src/ingredients/v1/ingredients.controller.ts,30,Unresolved registration path declaration:src/ingredients/shared/services/translation.service.ts#TranslationService
+@nestjs/core,NEST-DI-006,Passed,src/ingredients/v1/ingredients.controller.ts,30,
+@nestjs/core,NEST-DI-006,Open,src/product/product.controller.ts,16,Unresolved registration path declaration:src/product/product.service.ts#ProductService
+@nestjs/core,NEST-DI-006,Open,src/product/product.service.ts,42,Unresolved registration path declaration:src/config/cache.service.ts#CacheService
+@nestjs/core,NEST-DI-009,Passed,src/app.module.ts,50,
+@nestjs/core,NEST-DI-009,Passed,src/config/cache.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/config/redis.config.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/config/redis.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/grades/grades.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/ingredients/shared/services/translation.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/ingredients/shared/services/translation.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/ingredients/v0/ingredients.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/ingredients/v0/ingredients.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/ingredients/v1/ingredients.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/ingredients/v1/ingredients.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/product/product.controller.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/product/product.service.ts,42,
+@nestjs/core,NEST-GLOBAL-001,Open,src/app.module.ts,47,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/app.module.ts,47,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/app.module.ts,47,Unresolved shared token
+@nestjs/terminus,NEST-HEALTH-006,Open,src/health/health.service.ts,23,Cannot verify @nestjs/terminus#HealthIndicatorService.check status
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,36,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,37,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,43,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-001,Open,src/config/redis.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/health/health.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/health/health.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/ingredients/ingredients.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,36,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,37,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,43,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-002,Open,src/config/redis.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/health/health.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/health/health.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/ingredients/ingredients.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,36,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,37,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,43,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-003,Open,src/config/redis.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/health/health.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/health/health.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/ingredients/ingredients.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,36,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,37,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,38,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,43,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-004,Open,src/config/redis.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/health/health.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/health/health.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/ingredients/ingredients.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,36,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,37,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,38,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,43,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-005,Open,src/config/redis.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/health/health.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/health/health.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/ingredients/ingredients.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-006,Open,src/app.module.ts,47,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/config/redis.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/config/redis.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/config/redis.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/health/health.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/health/health.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/ingredients/ingredients.module.ts,11,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,29,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,30,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,33,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/ingredients/ingredients.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/ingredients/ingredients.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/config/redis.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/config/redis.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/health/health.module.ts,10,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,32,
+@nestjs/core,NEST-PRV-001,Open,src/app.module.ts,47,Unresolved registration token
+@nestjs/testing,NEST-TEST-001,Open,src/errors.controller.spec.ts,17,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/errors.controller.spec.ts,17,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Passed,src/grades/grades.service.spec.ts,29,
+@nestjs/testing,NEST-TEST-001,Passed,src/grades/grades.service.spec.ts,29,
+@nestjs/testing,NEST-TEST-001,Open,src/peta/tests/peta.controller.spec.ts,19,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/peta/tests/peta.controller.spec.ts,19,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,src/errors.controller.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/grades/grades.service.spec.ts,25,
+@nestjs/testing,NEST-TEST-002,Passed,src/health/health.service.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/ingredients/tests/ingredients.controller.spec.ts,37,
+@nestjs/testing,NEST-TEST-002,Passed,src/ingredients/tests/ingredientsv1.controller.spec.ts,84,
+@nestjs/testing,NEST-TEST-002,Passed,src/peta/tests/peta.controller.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/peta/tests/peta.controller.spec.ts,32,
+@nestjs/testing,NEST-TEST-002,Passed,src/product/product.service.spec.ts,48,
+@nestjs/testing,NEST-TEST-002,Passed,src/product/tests/product.controller.spec.ts,15,
+redis,REDIS-002,Passed,src/config/redis.service.ts,28,
+redis,REDIS-003,Not applicable,src/config/redis.service.ts,28,
+redis,REDIS-006,Not applicable,src/config/redis.service.ts,28,
+redis,REDIS-007,Not applicable,src/config/redis.service.ts,28,
+redis,REDIS-008,Not applicable,src/config/redis.service.ts,28,

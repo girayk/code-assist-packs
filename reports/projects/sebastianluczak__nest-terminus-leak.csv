@@ -1,0 +1,52 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,src/prometheus.controller.ts,5,
+@nestjs/core,NEST-DI-006,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/prometheus.controller.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/prometheus.controller.ts,7,
+@nestjs/terminus,NEST-HEALTH-002,Open,src/health/health.controller.ts,27,Unresolved unit value
+@nestjs/terminus,NEST-HEALTH-002,Open,src/health/health.controller.ts,28,Unresolved unit value
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/health/health.module.ts,6,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,src/health/health.module.ts,6,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,src/health/health.module.ts,6,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,src/health/health.module.ts,6,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,src/health/health.module.ts,6,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,11,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,7,
+@nestjs/core,NEST-RESP-001,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/prometheus.controller.ts,9,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/prometheus.controller.ts,9,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/prometheus.controller.ts,9,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/prometheus.controller.ts,9,Unresolved application route settings
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/health/health.controller.spec.ts,12,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/health/health.controller.spec.ts,12,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,src/app.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,src/health/health.controller.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,

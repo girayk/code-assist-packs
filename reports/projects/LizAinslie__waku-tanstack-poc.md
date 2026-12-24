@@ -1,0 +1,39 @@
+# LizAinslie/waku-tanstack-poc
+
+No rule applied to this repository, so it says nothing about the rules. The section "Not covered" gives the details.
+
+| | |
+|---|---|
+| Project | [LizAinslie/waku-tanstack-poc](https://github.com/LizAinslie/waku-tanstack-poc) |
+| Commit | [`5a1754e`](https://github.com/LizAinslie/waku-tanstack-poc/tree/5a1754e0e3fcb0a1bd1b9bb4677a95f660776cf6) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 9 JavaScript and TypeScript files, not counting type declarations |
+
+## Not covered
+
+- **Version not found.** The lock file does not show a usable version of `@tanstack/react-router`, `@vitejs/plugin-react`, `hono`, `react`, `react-dom`, `vite`, so their rules did not run.
+- **No rule pack.** 11 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@hono/node-server`, `@swc/core`, `@tanstack/react-cross-context`, `@tanstack/react-router-server`, `@tanstack/router-devtools`, `@types/react`, `@types/react-dom`, `react-server-dom-webpack`, `rimraf`, `typescript`, `waku`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/LizAinslie/waku-tanstack-poc.git
+cd waku-tanstack-poc
+git checkout 5a1754e0e3fcb0a1bd1b9bb4677a95f660776cf6
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

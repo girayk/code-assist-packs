@@ -1,0 +1,54 @@
+library,rule,outcome,file,line,reason
+ioredis,IOREDIS-004,Passed,package.json,1,
+ioredis,IOREDIS-009,Open,src/cache/redis/redis.service.ts,20,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-010,Open,src/cache/redis/redis.service.ts,20,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-011,Not applicable,src/cache/redis/redis.service.ts,20,
+ioredis,IOREDIS-012,Not applicable,src/cache/redis/redis.service.ts,31,
+ioredis,IOREDIS-012,Not applicable,src/cache/redis/redis.service.ts,45,
+ioredis,IOREDIS-012,Not applicable,src/cache/redis/redis.service.ts,54,
+ioredis,IOREDIS-012,Not applicable,src/cache/redis/redis.service.ts,77,
+ioredis,IOREDIS-012,Not applicable,src/cache/redis/redis.service.ts,97,
+ioredis,IOREDIS-012,Not applicable,src/cache/redis/redis.service.ts,113,
+ioredis,IOREDIS-012,Not applicable,src/cache/redis/redis.service.ts,128,
+ioredis,IOREDIS-016,Open,src/cache/redis/redis.service.ts,20,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-017,Open,src/cache/redis/redis.service.ts,20,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,src/cache/redis/redis.service.ts,20,Cannot verify ioredis#default himportFieldsets
+mongoose,MONGOOSE-001,Passed,package.json,1,
+mongoose,MONGOOSE-005,Open,src/database/database.connection.ts,30,Unresolved argument of mongoose#default.connect
+mongoose,MONGOOSE-012,Open,src/database/database.connection.ts,30,Unresolved argument of mongoose#default.connect
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/config/config.module.ts,8,
+@nestjs/config,NEST-CONFIG-004,Passed,src/config/config.module.ts,8,
+@nestjs/config,NEST-CONFIG-005,Passed,src/config/config.module.ts,8,
+@nestjs/terminus,NEST-HEALTH-002,Open,src/app.controller.ts,47,Unresolved unit value
+@nestjs/terminus,NEST-HEALTH-003,Not applicable,src/app.controller.ts,49,
+@nestjs/terminus,NEST-HEALTH-004,Open,src/app.controller.ts,49,Unresolved argument of @nestjs/terminus#DiskHealthIndicator
+@nestjs/core,NEST-INT-002,Open,src/main.ts,58,Unproven argument context
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/crux/crux.module.ts,10,
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/crux/v1/services/crux.service.ts,24,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-004,Passed,src/database/database.module.ts,14,
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/crux/v1/services/crux.service.ts,24,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/crux/schema/crux.schema.ts,37,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/docs/swagger/swagger.service.ts,47,
+@nestjs/core,NEST-PIPE-001,Open,src/core/v1/controllers/core.controller.ts,26,Unproven argument context
+@nestjs/core,NEST-PIPE-001,Open,src/crux/v1/controllers/crux.controller.ts,26,Unproven argument context
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,57,Unproven argument context
+@nestjs/testing,NEST-TEST-001,Passed,src/docs/swagger/swagger.service.spec.ts,13,
+@nestjs/testing,NEST-TEST-001,Passed,src/docs/swagger/swagger.service.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/app.controller.spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,src/docs/swagger/swagger.service.spec.ts,9,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/core/v1/services/core.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/core/v1/services/core.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/database/database.module.ts,12,
+@nestjs/platform-fastify,NEST-UPLOAD-003,Open,src/main.ts,27,Unresolved argument of @nestjs/platform-fastify#FastifyAdapter
+@nestjs/core,NEST-VALIDATE-002,Open,src/core/v1/controllers/core.controller.ts,26,Unresolved argument of @nestjs/common#ValidationPipe
+@nestjs/core,NEST-VALIDATE-002,Open,src/crux/v1/controllers/crux.controller.ts,26,Unresolved argument of @nestjs/common#ValidationPipe
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,57,
+pg,PG-003,Passed,package.json,1,
+rxjs,RXJS-008,Open,src/interceptors/exception.interceptor.ts,41,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Passed,src/interceptors/exception.interceptor.ts,45,
+rxjs,RXJS-011,Failed,src/interceptors/exception.interceptor.ts,12,
+supertest,SUPERTEST-003,Passed,package.json,1,

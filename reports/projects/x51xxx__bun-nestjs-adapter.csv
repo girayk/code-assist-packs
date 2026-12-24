@@ -1,0 +1,262 @@
+library,rule,outcome,file,line,reason
+@apollo/server,APOLLO-001,Not applicable,package.json,1,
+express,EXPRESS-002,Not applicable,package.json,1,
+express,EXPRESS-017,Not applicable,tests/integration/codex-review-4-fixes.spec.ts,148,
+express,EXPRESS-017,Not applicable,tests/integration/codex-review-4-fixes.spec.ts,151,
+express,EXPRESS-017,Not applicable,tests/integration/codex-review-4-fixes.spec.ts,225,
+express,EXPRESS-022,Open,tests/bench/frameworks/express.ts,5,Unresolved argument of express#default
+fastify,FASTIFY-011,Passed,tests/bench/frameworks/fastify.ts,3,
+fastify,FASTIFY-013,Open,tests/bench/frameworks/fastify.ts,6,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/bench/frameworks/fastify.ts,6,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-015,Open,tests/bench/frameworks/fastify.ts,6,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/bench/frameworks/fastify.ts,6,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-021,Open,tests/bench/frameworks/fastify.ts,6,Cannot verify fastify#default schema.body
+graphql,GRAPHQL-001,Not applicable,package.json,1,
+@nestjs/core,NEST-CTRL-002,Passed,tests/integration/fixtures/own/events/throwing-listener.ts,14,
+@nestjs/core,NEST-FILTER-001,Passed,tests/integration/audit-l17.spec.ts,48,
+@nestjs/core,NEST-FILTER-001,Open,tests/integration/audit-m18.spec.ts,86,Unresolved callable member catch
+@nestjs/graphql,NEST-GQL-001,Passed,tests/bench/frameworks/graphql/dto/todo-item.dto.ts,22,
+@nestjs/graphql,NEST-GQL-004,Passed,tests/bench/frameworks/graphql/resolvers/todo-item.resolver.ts,69,
+@nestjs/graphql,NEST-GQL-004,Passed,tests/bench/frameworks/graphql/resolvers/todo-item.resolver.ts,76,
+@nestjs/graphql,NEST-GQL-005,Not applicable,tests/bench/frameworks/graphql/modules/app-yoga.module.ts,15,
+@nestjs/graphql,NEST-GQL-005,Not applicable,tests/bench/frameworks/graphql/modules/app.module.ts,11,
+@nestjs/core,NEST-GUARD-001,Open,tests/bench/frameworks/graphql/resolvers/todo-item.resolver.ts,24,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,tests/bench/frameworks/rest/todo-item.controller.ts,39,Unresolved callable member canActivate
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-fixes.spec.ts,46,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-fixes.spec.ts,312,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-fixes.spec.ts,318,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-l15.spec.ts,50,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-l15.spec.ts,56,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m21.spec.ts,47,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m21.spec.ts,53,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m21.spec.ts,59,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m21.spec.ts,65,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m6.spec.ts,60,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m6.spec.ts,67,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m6.spec.ts,74,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m6.spec.ts,84,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-m6.spec.ts,94,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-n3.spec.ts,55,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-n3.spec.ts,61,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/audit-n3.spec.ts,67,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/fixtures/own/uploads/uploads.controller.ts,19,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/fixtures/own/uploads/uploads.controller.ts,39,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/fixtures/own/uploads/uploads.controller.ts,52,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/multer-compat.spec.ts,45,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/multer-compat.spec.ts,51,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/multer-compat.spec.ts,57,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/multer-compat.spec.ts,63,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,tests/integration/multer-compat.spec.ts,71,Unresolved callable member intercept
+@nestjs/core,NEST-MOD-007,Passed,tests/integration/fixtures/own/events/throwing-listener.ts,33,
+@nestjs/core,NEST-NODE-001,Not applicable,package.json,1,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-body-limit.spec.ts,28,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-cors-delegate.spec.ts,33,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,68,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,114,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,245,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,282,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,331,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,412,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,478,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,567,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-fixes.spec.ts,657,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-h1-h2.spec.ts,96,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-h1-h2.spec.ts,183,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-h1-h2.spec.ts,226,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-l-series.spec.ts,330,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-middleware-paths.spec.ts,111,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-routing.spec.ts,134,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-routing.spec.ts,278,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-static-classic.spec.ts,51,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-ws-route-collision.spec.ts,87,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-ws-same-port.spec.ts,59,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/audit-ws-same-port.spec.ts,97,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-2-fixes.spec.ts,97,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-2-fixes.spec.ts,117,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-2-fixes.spec.ts,160,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-2-fixes.spec.ts,206,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-2-fixes.spec.ts,304,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-3-fixes.spec.ts,88,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-3-fixes.spec.ts,114,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-3-fixes.spec.ts,179,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-3-fixes.spec.ts,239,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-4-fixes.spec.ts,75,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-4-fixes.spec.ts,114,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-fixes.spec.ts,103,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-fixes.spec.ts,132,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-fixes.spec.ts,183,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-fixes.spec.ts,218,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-fixes.spec.ts,286,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/codex-review-fixes.spec.ts,331,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/graphql-yoga.spec.ts,27,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/http-verbs.spec.ts,119,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/https.spec.ts,38,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/https.spec.ts,102,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/nest-12-5-parity.spec.ts,47,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/nest-12-5-parity.spec.ts,110,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/refactor-fixes.spec.ts,46,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/review-fixes.spec.ts,90,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/review-fixes.spec.ts,122,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/review-fixes.spec.ts,160,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/review-fixes.spec.ts,201,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/review-fixes.spec.ts,305,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/static-assets.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/static-assets.spec.ts,126,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/static-native.spec.ts,87,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/static-native.spec.ts,312,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/streaming.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/streaming.spec.ts,50,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/uploads.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/upstream-fixtures.spec.ts,35,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/upstream-fixtures.spec.ts,332,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/websocket.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,tests/integration/websocket.spec.ts,252,
+@nestjs/core,NEST-VALIDATE-002,Passed,tests/bench/frameworks/graphql/bootstrap.ts,11,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/audit-fixes.spec.ts,384,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/audit-l-series.spec.ts,315,
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-m26.spec.ts,139,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-ws-handshake.spec.ts,239,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-ws-handshake.spec.ts,257,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-ws-handshake.spec.ts,292,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-ws-handshake.spec.ts,300,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-ws-handshake.spec.ts,315,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/audit-ws-route-collision.spec.ts,36,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/audit-ws-route-collision.spec.ts,44,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/audit-ws-route-collision.spec.ts,52,
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-ws-same-port.spec.ts,42,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/audit-ws-same-port.spec.ts,90,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/codex-review-2-fixes.spec.ts,73,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/codex-review-2-fixes.spec.ts,84,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/codex-review-2-fixes.spec.ts,153,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/codex-review-3-fixes.spec.ts,164,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/codex-review-fixes.spec.ts,278,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/chat.gateway.ts,14,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/chat.gateway.ts,23,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/chat.gateway.ts,32,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,11,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,16,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,24,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/path-a.gateway.ts,5,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/path-b.gateway.ts,5,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/fixtures/own/ws/shared.gateway.ts,9,
+@nestjs/websockets,NEST-WS-003,Open,tests/integration/review-fixes.spec.ts,192,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/websocket-options.spec.ts,24,
+@nestjs/websockets,NEST-WS-003,Passed,tests/integration/websocket-options.spec.ts,34,
+@nestjs/websockets,NEST-WS-004,Passed,tests/integration/audit-fixes.spec.ts,379,
+@nestjs/websockets,NEST-WS-004,Passed,tests/integration/audit-l-series.spec.ts,309,
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-m25.spec.ts,105,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-m25.spec.ts,284,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-m26.spec.ts,134,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,184,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,201,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,208,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,216,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,226,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,245,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,263,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,271,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,277,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,290,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,298,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,307,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,322,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,580,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,601,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,603,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,622,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,652,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-handshake.spec.ts,654,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Passed,tests/integration/audit-ws-route-collision.spec.ts,34,
+@nestjs/websockets,NEST-WS-004,Passed,tests/integration/audit-ws-route-collision.spec.ts,42,
+@nestjs/websockets,NEST-WS-004,Passed,tests/integration/audit-ws-route-collision.spec.ts,50,
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-same-port.spec.ts,40,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/audit-ws-same-port.spec.ts,88,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/codex-review-2-fixes.spec.ts,68,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/codex-review-2-fixes.spec.ts,79,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/codex-review-2-fixes.spec.ts,151,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/codex-review-3-fixes.spec.ts,162,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/codex-review-3-fixes.spec.ts,169,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/codex-review-fixes.spec.ts,276,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Not applicable,tests/integration/fixtures/own/ws/chat.gateway.ts,9,
+@nestjs/websockets,NEST-WS-004,Not applicable,tests/integration/fixtures/own/ws/echo.gateway.ts,9,
+@nestjs/websockets,NEST-WS-004,Not applicable,tests/integration/fixtures/own/ws/path-a.gateway.ts,3,
+@nestjs/websockets,NEST-WS-004,Not applicable,tests/integration/fixtures/own/ws/path-b.gateway.ts,3,
+@nestjs/websockets,NEST-WS-004,Passed,tests/integration/fixtures/own/ws/shared.gateway.ts,7,
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/review-fixes.spec.ts,190,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-004,Passed,tests/integration/websocket-options.spec.ts,22,
+@nestjs/websockets,NEST-WS-004,Open,tests/integration/websocket-options.spec.ts,32,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/audit-fixes.spec.ts,379,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/audit-l-series.spec.ts,309,
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-m25.spec.ts,105,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-m25.spec.ts,284,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-m26.spec.ts,134,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,184,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,201,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,208,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,216,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,226,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,245,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,263,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,271,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,277,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,290,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,298,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,307,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,322,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,580,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,601,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,603,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,622,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,652,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-handshake.spec.ts,654,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/audit-ws-route-collision.spec.ts,34,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/audit-ws-route-collision.spec.ts,42,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/audit-ws-route-collision.spec.ts,50,
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-same-port.spec.ts,40,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/audit-ws-same-port.spec.ts,88,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/codex-review-2-fixes.spec.ts,68,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/codex-review-2-fixes.spec.ts,79,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/codex-review-2-fixes.spec.ts,151,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/codex-review-3-fixes.spec.ts,162,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/codex-review-3-fixes.spec.ts,169,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/codex-review-fixes.spec.ts,276,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/fixtures/own/ws/chat.gateway.ts,9,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,9,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/fixtures/own/ws/path-a.gateway.ts,3,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/fixtures/own/ws/path-b.gateway.ts,3,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/fixtures/own/ws/shared.gateway.ts,7,
+@nestjs/websockets,NEST-WS-005,Open,tests/integration/review-fixes.spec.ts,190,Cannot verify @nestjs/websockets#WebSocketGateway port
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/websocket-options.spec.ts,22,
+@nestjs/websockets,NEST-WS-005,Passed,tests/integration/websocket-options.spec.ts,32,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/audit-fixes.spec.ts,384,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/audit-l-series.spec.ts,315,
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-m26.spec.ts,139,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-ws-handshake.spec.ts,239,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-ws-handshake.spec.ts,257,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-ws-handshake.spec.ts,292,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-ws-handshake.spec.ts,300,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-ws-handshake.spec.ts,315,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/audit-ws-route-collision.spec.ts,36,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/audit-ws-route-collision.spec.ts,44,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/audit-ws-route-collision.spec.ts,52,
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-ws-same-port.spec.ts,42,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/audit-ws-same-port.spec.ts,90,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/codex-review-2-fixes.spec.ts,73,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/codex-review-2-fixes.spec.ts,84,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/codex-review-2-fixes.spec.ts,153,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/codex-review-3-fixes.spec.ts,164,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/codex-review-fixes.spec.ts,278,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/chat.gateway.ts,14,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/chat.gateway.ts,23,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/chat.gateway.ts,32,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,11,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,16,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,24,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/path-a.gateway.ts,5,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/path-b.gateway.ts,5,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/fixtures/own/ws/shared.gateway.ts,9,
+@nestjs/websockets,NEST-WS-006,Open,tests/integration/review-fixes.spec.ts,192,Unresolved argument of @nestjs/websockets#SubscribeMessage
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/websocket-options.spec.ts,24,
+@nestjs/websockets,NEST-WS-006,Passed,tests/integration/websocket-options.spec.ts,34,
+rxjs,RXJS-008,Passed,tests/integration/fixtures/own/ws/echo.gateway.ts,26,
+rxjs,RXJS-011,Failed,src/adapters/bun-ws-adapter.ts,5,

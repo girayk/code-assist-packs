@@ -1,0 +1,90 @@
+library,rule,outcome,file,line,reason
+@apollo/server,APOLLO-001,Not applicable,package.json,1,
+graphql,GRAPHQL-001,Not applicable,package.json,1,
+mysql2,MYSQL2-001,Passed,package.json,1,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,24,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,24,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-CONTEXT-001,Not applicable,src/common/filters/exceptions.filter.spec.ts,11,
+@nestjs/core,NEST-CONTEXT-001,Not applicable,src/common/guards/roles.guard.spec.ts,20,
+@nestjs/core,NEST-CONTEXT-001,Not applicable,src/common/guards/roles.guard.spec.ts,37,
+@nestjs/graphql,NEST-GQL-006,Open,src/gql/gql.module.ts,17,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRootAsync
+@nestjs/core,NEST-GUARD-001,Passed,src/base/controllers/auth.controller.ts,29,
+@nestjs/core,NEST-GUARD-001,Passed,src/base/controllers/auth.controller.ts,42,
+@nestjs/core,NEST-GUARD-001,Passed,src/base/controllers/auth.controller.ts,50,
+@nestjs/core,NEST-GUARD-001,Passed,src/base/controllers/auth.controller.ts,56,
+@nestjs/core,NEST-GUARD-001,Passed,src/base/controllers/auth.controller.ts,63,
+@nestjs/core,NEST-GUARD-001,Passed,src/gql/resolvers/simple.resolver.ts,19,
+@nestjs/core,NEST-GUARD-001,Passed,src/sample/controllers/sample.controller.ts,14,
+@nestjs/core,NEST-INT-002,Open,src/app.ts,25,Unproven argument context
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth.service.ts,51,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth.service.ts,71,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-002,Passed,src/auth/auth.service.spec.ts,20,
+@nestjs/jwt,NEST-JWT-003,Passed,src/auth/auth.module.ts,14,
+@nestjs/jwt,NEST-JWT-005,Passed,src/auth/auth.module.ts,14,
+@nestjs/jwt,NEST-JWT-006,Not applicable,src/auth/auth.service.spec.ts,20,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/swagger.ts,20,
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/jwt-verify.strategy.ts,9,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/jwt.strategy.ts,9,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/local.strategy.ts,9,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-REFLECTOR-001,Open,src/common/guards/roles.guard.ts,11,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/auth/guards/authenticated.guard.ts,12,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/debug/debug.explorer.ts,31,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/debug/debug.explorer.ts,52,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/debug/debug.explorer.ts,53,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/debug/debug.explorer.ts,65,Unresolved argument of @nestjs/core#Reflector
+@nestjs/serve-static,NEST-STATIC-002,Open,src/app.module.ts,39,Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/auth.service.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,src/sample/controllers/crud.controller.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/sample/controllers/sample.controller.spec.ts,18,
+@nestjs/testing,NEST-TEST-002,Passed,src/sample/providers/crud.service.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/crud.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/gql.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/jwt-auth.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/local-auth.spec.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,src/sample/providers/crud.service.spec.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,src/sample/providers/crud.service.spec.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/gql/providers/simple.service.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/sample/providers/crud.service.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/sample/providers/database.service.ts,22,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/shared/foobar/foobar.service.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/gql/providers/simple.service.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,src/sample/providers/crud.service.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,src/sample/providers/database.service.ts,22,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/shared/foobar/foobar.service.ts,10,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/app.module.ts,30,
+@nestjs/core,NEST-VALIDATE-002,Open,src/app.module.ts,73,Unresolved argument of @nestjs/common#ValidationPipe
+passport,PASSPORT-001,Passed,package.json,1,
+passport,PASSPORT-006,Passed,src/app.middleware.ts,19,
+supertest,SUPERTEST-001,Passed,test/e2e/crud.spec.ts,21,
+supertest,SUPERTEST-001,Passed,test/e2e/gql.spec.ts,24,
+supertest,SUPERTEST-003,Passed,package.json,1,
+typeorm,TYPEORM-001,Passed,package.json,1,
+typeorm,TYPEORM-009,Open,src/gql/providers/simple.service.ts,52,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/sample/providers/crud.service.ts,23,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/sample/providers/crud.service.ts,27,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-013,Passed,bin/ormconfig.ts,21,
+vitest,VITEST-001,Passed,src/common/filters/exceptions.filter.spec.ts,8,
+vitest,VITEST-002,Passed,src/auth/auth.service.spec.ts,18,
+vitest,VITEST-002,Passed,src/auth/auth.service.spec.ts,78,
+vitest,VITEST-002,Passed,src/common/filters/exceptions.filter.spec.ts,16,
+vitest,VITEST-002,Passed,src/common/filters/exceptions.filter.spec.ts,39,
+vitest,VITEST-002,Passed,src/sample/controllers/crud.controller.spec.ts,14,
+vitest,VITEST-002,Passed,src/sample/controllers/crud.controller.spec.ts,59,
+vitest,VITEST-002,Passed,src/sample/controllers/sample.controller.spec.ts,17,
+vitest,VITEST-002,Passed,src/sample/controllers/sample.controller.spec.ts,42,
+vitest,VITEST-002,Passed,src/sample/providers/crud.service.spec.ts,15,
+vitest,VITEST-002,Passed,src/sample/providers/crud.service.spec.ts,62,
+vitest,VITEST-002,Passed,test/e2e/crud.spec.ts,13,
+vitest,VITEST-002,Passed,test/e2e/crud.spec.ts,54,
+vitest,VITEST-002,Passed,test/e2e/gql.spec.ts,16,
+vitest,VITEST-002,Passed,test/e2e/gql.spec.ts,148,
+vitest,VITEST-002,Passed,test/e2e/jwt-auth.spec.ts,14,
+vitest,VITEST-002,Passed,test/e2e/jwt-auth.spec.ts,59,
+vitest,VITEST-002,Passed,test/e2e/local-auth.spec.ts,13,
+vitest,VITEST-002,Passed,test/e2e/local-auth.spec.ts,46,
+vitest,VITEST-007,Passed,package.json,1,

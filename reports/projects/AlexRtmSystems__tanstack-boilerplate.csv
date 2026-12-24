@@ -1,0 +1,136 @@
+library,rule,outcome,file,line,reason
+better-auth,BETTER-AUTH-003,Passed,src/server/auth.ts,17,
+better-auth,BETTER-AUTH-004,Open,src/server/auth.ts,17,Cannot verify better-auth#betterAuth secret
+better-auth,BETTER-AUTH-005,Not applicable,src/server/auth.ts,17,
+date-fns,DATEFNS-008,Open,src/components/ui/date-picker.tsx,46,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Passed,src/components/ui/date-range-picker.tsx,18,
+date-fns,DATEFNS-008,Passed,src/components/ui/date-range-picker.tsx,21,
+nodemailer,NODEMAILER-002,Not applicable,src/server/email.ts,8,
+nodemailer,NODEMAILER-003,Not applicable,src/server/email.ts,8,
+nodemailer,NODEMAILER-004,Not applicable,src/server/email.ts,8,
+nodemailer,NODEMAILER-005,Not applicable,src/server/email.ts,29,
+nodemailer,NODEMAILER-007,Not applicable,src/server/email.ts,8,
+nodemailer,NODEMAILER-008,Not applicable,src/server/email.ts,8,
+nodemailer,NODEMAILER-009,Not applicable,src/server/email.ts,8,
+nodemailer,NODEMAILER-010,Not applicable,src/server/email.ts,8,
+nodemailer,NODEMAILER-011,Not applicable,src/server/email.ts,29,
+@prisma/client,PRISMA-011,Not applicable,src/server/db.ts,9,
+@prisma/client,PRISMA-012,Not applicable,src/server/db.ts,9,
+@prisma/client,PRISMA-015,Not applicable,src/server/db.ts,9,
+@prisma/client,PRISMA-016,Not applicable,src/server/db.ts,9,
+@prisma/client,PRISMA-017,Not applicable,src/server/db.ts,9,
+@prisma/client,PRISMA-018,Not applicable,src/server/db.ts,9,
+@prisma/client,PRISMA-019,Not applicable,src/server/db.ts,9,
+react,REACT-002,Open,src/components/props-provider.tsx,13,Unresolved argument of react#cloneElement
+react,REACT-005,Passed,src/libs/utils.ts,34,
+react,REACT-007,Open,src/router.ts,73,Unresolved argument of react#lazy
+react,REACT-007,Open,src/router.ts,79,Unresolved argument of react#lazy
+react,REACT-016,Passed,src/components/theme.tsx,50,
+react,REACT-016,Passed,src/components/theme.tsx,62,
+react,REACT-016,Passed,src/components/ui/sidebar.tsx,89,
+react,REACT-018,Passed,src/components/theme.tsx,50,
+react,REACT-018,Passed,src/components/theme.tsx,62,
+react,REACT-018,Passed,src/components/ui/sidebar.tsx,62,
+react,REACT-018,Passed,src/components/ui/sidebar.tsx,82,
+react,REACT-018,Passed,src/components/ui/sidebar.tsx,89,
+react,REACT-020,Passed,src/components/props-provider.tsx,11,
+react-dom,REACT-DOM-002,Passed,src/entry-client.tsx,11,
+@tanstack/react-form,TQ-FORM-001,Not applicable,src/components/ui/form.tsx,83,
+@tanstack/react-form,TQ-FORM-002,Not applicable,src/components/ui/form.tsx,147,
+@tanstack/react-form,TQ-FORM-003,Not applicable,src/components/ui/form.tsx,147,
+@tanstack/react-form,TQ-FORM-009,Not applicable,src/components/ui/form.tsx,83,
+@tanstack/react-form,TQ-FORM-012,Not applicable,src/components/ui/form.tsx,147,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/services/preference.query.ts,20,
+@tanstack/react-query,TQ-QUERY-003,Open,src/services/auth.query.ts,13,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/services/i18n.query.ts,12,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/services/preference.query.ts,13,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-005,Passed,src/services/auth.query.ts,7,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/services/i18n.query.ts,6,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/services/preference.query.ts,7,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/services/auth.query.ts,7,
+@tanstack/react-query,TQ-QUERY-006,Open,src/services/auth.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,src/services/i18n.query.ts,6,
+@tanstack/react-query,TQ-QUERY-006,Open,src/services/i18n.query.ts,12,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,src/services/preference.query.ts,7,
+@tanstack/react-query,TQ-QUERY-006,Open,src/services/preference.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-013,Passed,src/router.ts,13,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/services/auth.query.ts,7,
+@tanstack/react-query,TQ-QUERY-014,Open,src/services/auth.query.ts,13,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,src/services/i18n.query.ts,6,
+@tanstack/react-query,TQ-QUERY-014,Open,src/services/i18n.query.ts,12,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,src/services/preference.query.ts,7,
+@tanstack/react-query,TQ-QUERY-014,Open,src/services/preference.query.ts,13,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-015,Open,src/services/auth.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/services/i18n.query.ts,12,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/services/preference.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/services/preference.query.ts,20,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/services/auth.query.ts,7,
+@tanstack/react-query,TQ-QUERY-016,Open,src/services/auth.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,src/services/i18n.query.ts,6,
+@tanstack/react-query,TQ-QUERY-016,Open,src/services/i18n.query.ts,12,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,src/services/preference.query.ts,7,
+@tanstack/react-query,TQ-QUERY-016,Open,src/services/preference.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-017,Passed,src/services/auth.query.ts,7,
+@tanstack/react-query,TQ-QUERY-017,Open,src/services/auth.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,src/services/i18n.query.ts,6,
+@tanstack/react-query,TQ-QUERY-017,Open,src/services/i18n.query.ts,12,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,src/services/preference.query.ts,7,
+@tanstack/react-query,TQ-QUERY-017,Open,src/services/preference.query.ts,13,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-019,Passed,src/services/auth.query.ts,7,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/services/i18n.query.ts,6,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/services/preference.query.ts,7,
+@tanstack/react-router,TQ-ROUTER-004,Open,src/router.ts,27,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/admin.tsx,15,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/admin.tsx,29,
+@tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/admin.tsx,35,
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/auth.tsx,21,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/auth.tsx,27,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/user.tsx,15,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/user.tsx,24,
+@tanstack/react-router,TQ-ROUTER-010,Passed,src/router.ts,27,
+@tanstack/react-router,TQ-ROUTER-016,Passed,src/router.ts,27,
+@tanstack/react-router,TQ-ROUTER-017,Open,src/components/ui/link.tsx,23,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-018,Passed,src/router.ts,27,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/routes/auth.sign-in.tsx,33,
+zod,ZOD-015,Not applicable,src/libs/zod.ts,41,
+zod,ZOD-027,Not applicable,src/routes/(examples)/example-form.tsx,15,
+zod,ZOD-027,Not applicable,src/routes/auth.sign-in.tsx,23,
+zod,ZOD-027,Not applicable,src/routes/auth.sign-up.tsx,20,
+zod,ZOD-027,Not applicable,src/routes/auth.tsx,10,
+zod,ZOD-027,Not applicable,src/routes/user.account-settings.tsx,17,
+zod,ZOD-027,Not applicable,src/routes/user.change-email.tsx,17,
+zod,ZOD-027,Not applicable,src/routes/user.change-password.tsx,16,
+zod,ZOD-027,Not applicable,src/server/env.ts,31,
+zod,ZOD-027,Not applicable,src/server/env.ts,61,
+zod,ZOD-027,Not applicable,src/services/preference.schema.ts,5,
+zod,ZOD-029,Not applicable,src/components/theme.tsx,11,
+zod,ZOD-029,Not applicable,src/services/preference.schema.ts,7,
+zod,ZOD-031,Not applicable,src/routes/(examples)/example-form.tsx,25,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,17,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,18,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,19,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,20,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,21,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,22,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,23,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,24,
+zod,ZOD-056,Not applicable,src/routes/(examples)/example-form.tsx,25,
+zod,ZOD-056,Not applicable,src/routes/auth.sign-in.tsx,27,
+zod,ZOD-056,Not applicable,src/routes/auth.tsx,11,
+zod,ZOD-056,Not applicable,src/routes/user.change-password.tsx,18,
+zod,ZOD-056,Not applicable,src/server/env.ts,13,
+zod,ZOD-056,Not applicable,src/server/env.ts,14,
+zod,ZOD-056,Not applicable,src/server/env.ts,15,
+zod,ZOD-056,Not applicable,src/server/env.ts,19,
+zod,ZOD-056,Not applicable,src/server/env.ts,20,
+zod,ZOD-056,Not applicable,src/server/env.ts,21,
+zod,ZOD-056,Not applicable,src/server/env.ts,22,
+zod,ZOD-056,Not applicable,src/server/env.ts,23,
+zod,ZOD-056,Not applicable,src/server/env.ts,24,
+zod,ZOD-056,Not applicable,src/server/env.ts,25,
+zod,ZOD-056,Not applicable,src/server/env.ts,26,
+zod,ZOD-056,Not applicable,src/server/env.ts,27,
+zod,ZOD-056,Not applicable,src/services/auth.schema.ts,19,
+zod,ZOD-056,Not applicable,src/services/auth.schema.ts,24,
+zod,ZOD-056,Not applicable,src/services/auth.schema.ts,28,
+zod,ZOD-056,Not applicable,src/services/auth.schema.ts,34,

@@ -1,0 +1,1172 @@
+library,rule,outcome,file,line,reason
+@nestjs/cache-manager,NEST-CACHE-002,Passed,libs/cache/src/cache.module.ts,28,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/auth/src/auth.module.ts,27,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/cart/src/cart.module.ts,24,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/gateway/src/gateway.module.ts,29,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/orders/src/orders.module.ts,64,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/products/src/products.module.ts,21,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/users/src/users.module.ts,19,
+@nestjs/config,NEST-CONFIG-003,Passed,libs/config/src/auth.config.ts,4,
+@nestjs/config,NEST-CONFIG-003,Passed,libs/config/src/cache.config.ts,8,
+@nestjs/config,NEST-CONFIG-003,Passed,libs/config/src/kafka.config.ts,6,
+@nestjs/config,NEST-CONFIG-003,Passed,libs/config/src/paypal.config.ts,3,
+@nestjs/config,NEST-CONFIG-003,Passed,libs/config/src/services.config.ts,12,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/auth/src/auth.module.ts,27,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/cart/src/cart.module.ts,24,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/gateway/src/gateway.module.ts,29,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/orders/src/orders.module.ts,64,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/products/src/products.module.ts,21,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/users/src/users.module.ts,19,
+@nestjs/config,NEST-CONFIG-005,Open,apps/auth/src/auth.module.ts,27,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/config,NEST-CONFIG-005,Open,apps/cart/src/cart.module.ts,24,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/config,NEST-CONFIG-005,Open,apps/gateway/src/gateway.module.ts,29,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/config,NEST-CONFIG-005,Open,apps/orders/src/orders.module.ts,64,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/config,NEST-CONFIG-005,Open,apps/products/src/products.module.ts,21,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/config,NEST-CONFIG-005,Open,apps/users/src/users.module.ts,19,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/cqrs,NEST-CQRS-001,Open,apps/orders/src/cqrs/cancel-order/cancel-order.handler.ts,6,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,apps/orders/src/cqrs/capture-by-payment-id/capture-by-payment-id.handler.ts,10,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,apps/orders/src/cqrs/capture-payment/capture-payment.handler.ts,6,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,apps/orders/src/cqrs/create-order/create-order.handler.ts,23,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,11,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,20,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,apps/orders/src/cqrs/find-all-orders/find-all-orders.handler.ts,13,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,apps/orders/src/cqrs/find-one-order/find-one-order.handler.ts,11,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,apps/orders/src/cqrs/find-orders-page/find-orders-page.handler.ts,7,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/cancel-order/cancel-order.handler.ts,6,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/capture-by-payment-id/capture-by-payment-id.handler.ts,10,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/capture-payment/capture-payment.handler.ts,6,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,23,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/find-all-orders/find-all-orders.handler.ts,13,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/find-one-order/find-one-order.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/find-orders-page/find-orders-page.handler.ts,7,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,20,
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/orders/src/orders.controller.ts,43,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/orders/src/orders.controller.ts,74,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/orders/src/orders.controller.ts,83,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/orders/src/orders.controller.ts,92,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/orders/src/orders.controller.ts,101,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,apps/orders/src/orders.controller.ts,108,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/orders/src/orders.controller.ts,50,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/orders/src/orders.controller.ts,57,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,apps/orders/src/orders.controller.ts,64,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-CTRL-002,Passed,apps/cart/src/cart.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/auth/auth.gateway.controller.ts,30,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/cart/cart.gateway.controller.ts,31,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/events/events.controller.ts,16,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/health.controller.ts,10,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/orders/orders-payment.gateway.controller.ts,21,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/orders/orders.gateway.controller.ts,39,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/products/products.gateway.controller.ts,43,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/users/users.gateway.controller.ts,21,
+@nestjs/core,NEST-DI-002,Open,apps/gateway/src/main.ts,72,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,apps/gateway/src/main.ts,72,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Passed,apps/auth/src/auth.controller.ts,18,
+@nestjs/core,NEST-DI-006,Open,apps/auth/src/auth.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/auth/src/auth.service.ts,43,unresolved property at apps/auth/src/auth.service.ts:43
+@nestjs/core,NEST-DI-006,Open,apps/auth/src/auth.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/auth/src/auth.service.ts,46,unresolved property at apps/auth/src/auth.service.ts:46
+@nestjs/core,NEST-DI-006,Passed,apps/auth/src/auth.service.ts,48,
+@nestjs/core,NEST-DI-006,Open,apps/cart/src/cart-events.publisher.ts,19,Unresolved registration path string:KAFKA_CLIENT
+@nestjs/core,NEST-DI-006,Passed,apps/cart/src/cart.controller.ts,26,
+@nestjs/core,NEST-DI-006,Passed,apps/cart/src/cart.service.ts,23,
+@nestjs/core,NEST-DI-006,Open,apps/cart/src/cart.service.ts,24,unresolved property at apps/cart/src/cart.service.ts:24
+@nestjs/core,NEST-DI-006,Passed,apps/cart/src/cart.service.ts,26,
+@nestjs/core,NEST-DI-006,Open,apps/cart/src/cart.store.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/auth/auth.gateway.controller.ts,33,unresolved property at apps/gateway/src/auth/auth.gateway.controller.ts:33
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/auth/auth.gateway.controller.ts,34,Unresolved registration path declaration:apps/gateway/src/events/events.service.ts#EventsService
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/cart/cart.gateway.controller.ts,34,unresolved property at apps/gateway/src/cart/cart.gateway.controller.ts:34
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/common/jwt.strategy.ts,13,unresolved property at apps/gateway/src/common/jwt.strategy.ts:13
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/common/jwt.strategy.ts,14,unresolved property at apps/gateway/src/common/jwt.strategy.ts:14
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/events/events.controller.ts,19,Unresolved registration path declaration:apps/gateway/src/events/events.service.ts#EventsService
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/events/events.service.ts,32,unresolved property at apps/gateway/src/events/events.service.ts:32
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/events/events.websocket.ts,32,unresolved property at apps/gateway/src/events/events.websocket.ts:32
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/events/events.websocket.ts,33,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/events/events.websocket.ts,34,Unresolved registration path declaration:apps/gateway/src/events/events.service.ts#EventsService
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/orders/orders-payment.gateway.controller.ts,24,unresolved property at apps/gateway/src/orders/orders-payment.gateway.controller.ts:24
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/orders/orders.gateway.controller.ts,43,unresolved property at apps/gateway/src/orders/orders.gateway.controller.ts:43
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/products/products.gateway.controller.ts,47,unresolved property at apps/gateway/src/products/products.gateway.controller.ts:47
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/users/users.gateway.controller.ts,25,unresolved property at apps/gateway/src/users/users.gateway.controller.ts:25
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/cancel-order/cancel-order.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/capture-by-payment-id/capture-by-payment-id.handler.ts,15,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/capture-by-payment-id/capture-by-payment-id.handler.ts,16,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/capture-payment/capture-payment.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,28,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,29,
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/cqrs/create-order/create-order.handler.ts,30,unresolved property at apps/orders/src/cqrs/create-order/create-order.handler.ts:30
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/cqrs/create-order/create-order.handler.ts,32,unresolved property at apps/orders/src/cqrs/create-order/create-order.handler.ts:32
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/cqrs/create-order/create-order.handler.ts,33,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/cqrs/event-handlers.ts,57,Unresolved registration path string:KAFKA_CLIENT
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/find-all-orders/find-all-orders.handler.ts,18,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/find-all-orders/find-all-orders.handler.ts,19,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/find-one-order/find-one-order.handler.ts,16,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/find-one-order/find-one-order.handler.ts,17,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/find-orders-page/find-orders-page.handler.ts,9,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,16,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,17,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,18,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,25,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,26,
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/order-event-outbox.ts,15,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/order-event-outbox.ts,16,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/order-operations.ts,37,
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/order-operations.ts,38,unresolved property at apps/orders/src/order-operations.ts:38
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/order-operations.ts,40,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/order-operations.ts,41,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/order-operations.ts,42,
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/order-repositories.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/order-repositories.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/orders.controller.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/orders.controller.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/orders.service.ts,17,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/orders.service.ts,18,
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/paginated-order-reads.ts,42,
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/paypal/paypal.service.ts,57,unresolved property at apps/orders/src/paypal/paypal.service.ts:57
+@nestjs/core,NEST-DI-006,Passed,apps/orders/src/stock-intents.ts,20,
+@nestjs/core,NEST-DI-006,Open,apps/orders/src/stock-intents.ts,21,unresolved property at apps/orders/src/stock-intents.ts:21
+@nestjs/core,NEST-DI-006,Passed,apps/products/src/products.controller.ts,21,
+@nestjs/core,NEST-DI-006,Open,apps/products/src/products.service.ts,31,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/products/src/products.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,apps/users/src/users.controller.ts,16,
+@nestjs/core,NEST-DI-006,Open,apps/users/src/users.service.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/users/src/users.service.ts,29,
+@nestjs/core,NEST-DI-006,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-DI-006,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-DI-006,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-DI-006,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-DI-009,Passed,apps/auth/src/auth.controller.ts,18,
+@nestjs/core,NEST-DI-009,Passed,apps/auth/src/auth.service.ts,41,
+@nestjs/core,NEST-DI-009,Open,apps/auth/src/auth.service.ts,43,unresolved property at apps/auth/src/auth.service.ts:43
+@nestjs/core,NEST-DI-009,Passed,apps/auth/src/auth.service.ts,45,
+@nestjs/core,NEST-DI-009,Open,apps/auth/src/auth.service.ts,46,unresolved property at apps/auth/src/auth.service.ts:46
+@nestjs/core,NEST-DI-009,Passed,apps/auth/src/auth.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,apps/cart/src/cart-events.publisher.ts,19,
+@nestjs/core,NEST-DI-009,Passed,apps/cart/src/cart.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,apps/cart/src/cart.service.ts,23,
+@nestjs/core,NEST-DI-009,Open,apps/cart/src/cart.service.ts,24,unresolved property at apps/cart/src/cart.service.ts:24
+@nestjs/core,NEST-DI-009,Passed,apps/cart/src/cart.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,apps/cart/src/cart.store.ts,13,
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/auth/auth.gateway.controller.ts,33,unresolved property at apps/gateway/src/auth/auth.gateway.controller.ts:33
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/auth/auth.gateway.controller.ts,34,
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/cart/cart.gateway.controller.ts,34,unresolved property at apps/gateway/src/cart/cart.gateway.controller.ts:34
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/common/jwt.strategy.ts,13,unresolved property at apps/gateway/src/common/jwt.strategy.ts:13
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/common/jwt.strategy.ts,14,unresolved property at apps/gateway/src/common/jwt.strategy.ts:14
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/events/events.controller.ts,19,
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/events/events.service.ts,32,unresolved property at apps/gateway/src/events/events.service.ts:32
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/events/events.websocket.ts,32,unresolved property at apps/gateway/src/events/events.websocket.ts:32
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/events/events.websocket.ts,33,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/events/events.websocket.ts,34,
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/orders/orders-payment.gateway.controller.ts,24,unresolved property at apps/gateway/src/orders/orders-payment.gateway.controller.ts:24
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/orders/orders.gateway.controller.ts,43,unresolved property at apps/gateway/src/orders/orders.gateway.controller.ts:43
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/products/products.gateway.controller.ts,47,unresolved property at apps/gateway/src/products/products.gateway.controller.ts:47
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/users/users.gateway.controller.ts,25,unresolved property at apps/gateway/src/users/users.gateway.controller.ts:25
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/cancel-order/cancel-order.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/capture-by-payment-id/capture-by-payment-id.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/capture-by-payment-id/capture-by-payment-id.handler.ts,16,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/capture-payment/capture-payment.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,28,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,29,
+@nestjs/core,NEST-DI-009,Open,apps/orders/src/cqrs/create-order/create-order.handler.ts,30,unresolved property at apps/orders/src/cqrs/create-order/create-order.handler.ts:30
+@nestjs/core,NEST-DI-009,Open,apps/orders/src/cqrs/create-order/create-order.handler.ts,32,unresolved property at apps/orders/src/cqrs/create-order/create-order.handler.ts:32
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,33,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/event-handlers.ts,57,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/find-all-orders/find-all-orders.handler.ts,18,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/find-all-orders/find-all-orders.handler.ts,19,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/find-one-order/find-one-order.handler.ts,16,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/find-one-order/find-one-order.handler.ts,17,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/find-orders-page/find-orders-page.handler.ts,9,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,16,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,17,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/pay-order/pay-order.handler.ts,18,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,25,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,26,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/cqrs/update-order-status/update-order-status.handler.ts,27,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/order-event-outbox.ts,15,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/order-event-outbox.ts,16,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/order-operations.ts,37,
+@nestjs/core,NEST-DI-009,Open,apps/orders/src/order-operations.ts,38,unresolved property at apps/orders/src/order-operations.ts:38
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/order-operations.ts,40,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/order-operations.ts,41,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/order-operations.ts,42,
+@nestjs/core,NEST-DI-009,Open,apps/orders/src/order-repositories.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,apps/orders/src/order-repositories.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/orders.controller.ts,35,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/orders.controller.ts,36,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/orders.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/orders.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/paginated-order-reads.ts,42,
+@nestjs/core,NEST-DI-009,Open,apps/orders/src/paypal/paypal.service.ts,57,unresolved property at apps/orders/src/paypal/paypal.service.ts:57
+@nestjs/core,NEST-DI-009,Passed,apps/orders/src/stock-intents.ts,20,
+@nestjs/core,NEST-DI-009,Open,apps/orders/src/stock-intents.ts,21,unresolved property at apps/orders/src/stock-intents.ts:21
+@nestjs/core,NEST-DI-009,Passed,apps/products/src/products.controller.ts,21,
+@nestjs/core,NEST-DI-009,Passed,apps/products/src/products.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,apps/products/src/products.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,apps/users/src/users.controller.ts,16,
+@nestjs/core,NEST-DI-009,Passed,apps/users/src/users.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,apps/users/src/users.service.ts,29,
+@nestjs/core,NEST-DI-009,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-DI-009,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-DI-009,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-DI-009,Open,libs/cache/src/cache.service.ts,13,unavailable value CACHE_MANAGER at libs/cache/src/cache.service.ts:13
+@nestjs/core,NEST-GLOBAL-001,Open,apps/gateway/src/gateway.module.ts,84,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,apps/gateway/src/gateway.module.ts,84,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,apps/gateway/src/gateway.module.ts,84,Unresolved shared token
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/auth/auth.gateway.controller.ts,59,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/cart/cart.gateway.controller.ts,32,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/events/events.controller.ts,22,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/orders/orders.gateway.controller.ts,40,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/orders/orders.gateway.controller.ts,89,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/products/products.gateway.controller.ts,51,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/products/products.gateway.controller.ts,81,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/products/products.gateway.controller.ts,101,
+@nestjs/core,NEST-GUARD-001,Passed,apps/gateway/src/users/users.gateway.controller.ts,22,
+@nestjs/core,NEST-INT-002,Open,apps/gateway/src/main.ts,82,Unresolved callable member intercept
+@nestjs/jwt,NEST-JWT-001,Open,apps/auth/src/auth.service.ts,234,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/src/common/jwt-auth.guard.unit.spec.ts,38,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/src/common/jwt-auth.guard.unit.spec.ts,97,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/src/common/jwt-auth.guard.unit.spec.ts,101,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/test/events-websocket.integration-spec.ts,50,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/test/events.integration-spec.ts,40,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/test/gateway-http.integration-spec.ts,109,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/test/gateway-http.integration-spec.ts,116,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/test/orders.contract.integration-spec.ts,69,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,apps/gateway/test/orders.contract.integration-spec.ts,70,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-002,Passed,apps/auth/test/auth.service.integration-spec.ts,62,
+@nestjs/jwt,NEST-JWT-003,Passed,apps/auth/src/auth.module.ts,46,
+@nestjs/jwt,NEST-JWT-005,Passed,apps/auth/src/auth.module.ts,46,
+@nestjs/jwt,NEST-JWT-006,Not applicable,apps/auth/test/auth.service.integration-spec.ts,62,
+@nestjs/core,NEST-LIFE-001,Passed,apps/auth/src/main.ts,34,
+@nestjs/core,NEST-LIFE-001,Passed,apps/cart/src/main.ts,49,
+@nestjs/core,NEST-LIFE-001,Passed,apps/orders/src/main.ts,34,
+@nestjs/core,NEST-LIFE-001,Passed,apps/products/src/main.ts,34,
+@nestjs/core,NEST-LIFE-001,Passed,apps/users/src/main.ts,34,
+@nestjs/core,NEST-MOD-001,Open,apps/auth/src/auth.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Not applicable,apps/auth/src/auth.module.ts,32,
+@nestjs/core,NEST-MOD-001,Open,apps/auth/src/auth.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/auth/src/auth.module.ts,41,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/auth/src/auth.module.ts,45,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/auth/src/auth.module.ts,46,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/auth/src/auth.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/cart/src/cart.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/cart/src/cart.module.ts,29,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/cart/src/cart.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/cart/src/cart.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/gateway/src/gateway.module.ts,29,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/gateway/src/gateway.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/gateway/src/gateway.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/orders/src/orders.module.ts,63,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/orders/src/orders.module.ts,64,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/orders/src/orders.module.ts,69,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Not applicable,apps/orders/src/orders.module.ts,70,
+@nestjs/core,NEST-MOD-001,Open,apps/orders/src/orders.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/orders/src/orders.module.ts,82,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/orders/src/orders.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/orders/src/orders.module.ts,84,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/products/src/products.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Not applicable,apps/products/src/products.module.ts,26,
+@nestjs/core,NEST-MOD-001,Open,apps/products/src/products.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/products/src/products.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/users/src/users.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Not applicable,apps/users/src/users.module.ts,24,
+@nestjs/core,NEST-MOD-001,Open,apps/users/src/users.module.ts,32,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/users/src/users.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/auth/src/auth.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Not applicable,apps/auth/src/auth.module.ts,32,
+@nestjs/core,NEST-MOD-002,Open,apps/auth/src/auth.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/auth/src/auth.module.ts,41,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/auth/src/auth.module.ts,45,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/auth/src/auth.module.ts,46,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/auth/src/auth.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/cart/src/cart.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/cart/src/cart.module.ts,29,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/cart/src/cart.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/cart/src/cart.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/gateway/src/gateway.module.ts,29,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/gateway/src/gateway.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/gateway/src/gateway.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/orders/src/orders.module.ts,63,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/orders/src/orders.module.ts,64,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/orders/src/orders.module.ts,69,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Not applicable,apps/orders/src/orders.module.ts,70,
+@nestjs/core,NEST-MOD-002,Open,apps/orders/src/orders.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/orders/src/orders.module.ts,82,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/orders/src/orders.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/orders/src/orders.module.ts,84,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/products/src/products.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Not applicable,apps/products/src/products.module.ts,26,
+@nestjs/core,NEST-MOD-002,Open,apps/products/src/products.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/products/src/products.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/users/src/users.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Not applicable,apps/users/src/users.module.ts,24,
+@nestjs/core,NEST-MOD-002,Open,apps/users/src/users.module.ts,32,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/users/src/users.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/auth/src/auth.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Not applicable,apps/auth/src/auth.module.ts,32,
+@nestjs/core,NEST-MOD-003,Open,apps/auth/src/auth.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/auth/src/auth.module.ts,41,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/auth/src/auth.module.ts,45,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/auth/src/auth.module.ts,46,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/auth/src/auth.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/cart/src/cart.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/cart/src/cart.module.ts,29,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/cart/src/cart.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/cart/src/cart.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/gateway/src/gateway.module.ts,29,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/gateway/src/gateway.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/gateway/src/gateway.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/orders/src/orders.module.ts,63,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/orders/src/orders.module.ts,64,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/orders/src/orders.module.ts,69,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Not applicable,apps/orders/src/orders.module.ts,70,
+@nestjs/core,NEST-MOD-003,Open,apps/orders/src/orders.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/orders/src/orders.module.ts,82,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/orders/src/orders.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/orders/src/orders.module.ts,84,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/products/src/products.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Not applicable,apps/products/src/products.module.ts,26,
+@nestjs/core,NEST-MOD-003,Open,apps/products/src/products.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/products/src/products.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/users/src/users.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Not applicable,apps/users/src/users.module.ts,24,
+@nestjs/core,NEST-MOD-003,Open,apps/users/src/users.module.ts,32,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/users/src/users.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/cache/src/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,apps/auth/src/auth.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/auth/src/auth.module.ts,32,
+@nestjs/core,NEST-MOD-004,Open,apps/auth/src/auth.module.ts,40,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/auth/src/auth.module.ts,41,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/auth/src/auth.module.ts,45,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/auth/src/auth.module.ts,46,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/auth/src/auth.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/cart/src/cart.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/cart/src/cart.module.ts,29,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/cart/src/cart.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/cart/src/cart.module.ts,35,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/gateway/src/gateway.module.ts,29,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/gateway/src/gateway.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/gateway/src/gateway.module.ts,35,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/orders/src/orders.module.ts,63,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/orders/src/orders.module.ts,64,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/orders/src/orders.module.ts,69,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/orders/src/orders.module.ts,70,
+@nestjs/core,NEST-MOD-004,Open,apps/orders/src/orders.module.ts,78,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/orders/src/orders.module.ts,82,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/orders/src/orders.module.ts,83,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/orders/src/orders.module.ts,84,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/products/src/products.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/products/src/products.module.ts,26,
+@nestjs/core,NEST-MOD-004,Open,apps/products/src/products.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/products/src/products.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/users/src/users.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/users/src/users.module.ts,24,
+@nestjs/core,NEST-MOD-004,Open,apps/users/src/users.module.ts,32,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/users/src/users.module.ts,36,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/auth/src/auth.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/auth/src/auth.module.ts,32,
+@nestjs/core,NEST-MOD-005,Open,apps/auth/src/auth.module.ts,40,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/auth/src/auth.module.ts,41,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/auth/src/auth.module.ts,45,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/auth/src/auth.module.ts,46,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/auth/src/auth.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/cart/src/cart.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/cart/src/cart.module.ts,29,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/cart/src/cart.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/cart/src/cart.module.ts,35,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/gateway/src/gateway.module.ts,29,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/gateway/src/gateway.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/gateway/src/gateway.module.ts,35,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/orders/src/orders.module.ts,63,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/orders/src/orders.module.ts,64,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/orders/src/orders.module.ts,69,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/orders/src/orders.module.ts,70,
+@nestjs/core,NEST-MOD-005,Open,apps/orders/src/orders.module.ts,78,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/orders/src/orders.module.ts,82,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/orders/src/orders.module.ts,83,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/orders/src/orders.module.ts,84,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/products/src/products.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/products/src/products.module.ts,26,
+@nestjs/core,NEST-MOD-005,Open,apps/products/src/products.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/products/src/products.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/users/src/users.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/users/src/users.module.ts,24,
+@nestjs/core,NEST-MOD-005,Open,apps/users/src/users.module.ts,32,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/users/src/users.module.ts,36,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/cache/src/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,apps/auth/src/auth.module.ts,67,
+@nestjs/core,NEST-MOD-006,Passed,apps/cart/src/cart.module.ts,62,
+@nestjs/core,NEST-MOD-006,Passed,apps/cart/src/cart.module.ts,62,
+@nestjs/core,NEST-MOD-006,Passed,apps/cart/src/cart.module.ts,62,
+@nestjs/core,NEST-MOD-006,Passed,apps/gateway/src/gateway.module.ts,84,
+@nestjs/core,NEST-MOD-006,Open,apps/gateway/src/gateway.module.ts,84,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,apps/gateway/src/gateway.module.ts,84,
+@nestjs/core,NEST-MOD-006,Passed,apps/gateway/src/gateway.module.ts,84,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/event-handlers.ts,121,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/cqrs/handlers.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/orders.module.ts,120,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/orders.module.ts,121,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/orders.module.ts,122,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/orders.module.ts,123,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/orders.module.ts,124,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/orders.module.ts,125,
+@nestjs/core,NEST-MOD-006,Passed,apps/orders/src/orders.module.ts,126,
+@nestjs/core,NEST-MOD-006,Passed,apps/products/src/products.module.ts,45,
+@nestjs/core,NEST-MOD-006,Passed,apps/users/src/users.module.ts,39,
+@nestjs/core,NEST-MOD-006,Passed,libs/cache/src/cache.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,libs/cache/src/cache.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,libs/cache/src/cache.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,libs/cache/src/cache.module.ts,36,
+@nestjs/core,NEST-MOD-007,Passed,apps/auth/src/auth.module.ts,66,
+@nestjs/core,NEST-MOD-007,Passed,apps/cart/src/cart.module.ts,61,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,86,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,87,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,88,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,89,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,90,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,91,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,92,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,93,
+@nestjs/core,NEST-MOD-007,Passed,apps/orders/src/orders.module.ts,118,
+@nestjs/core,NEST-MOD-007,Passed,apps/products/src/products.module.ts,44,
+@nestjs/core,NEST-MOD-007,Passed,apps/users/src/users.module.ts,38,
+@nestjs/core,NEST-MOD-008,Passed,libs/cache/src/cache.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,libs/cache/src/cache.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,libs/cache/src/cache.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,libs/cache/src/cache.module.ts,37,
+@nestjs/microservices,NEST-MS-001,Open,apps/auth/src/auth.controller.ts,20,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/auth/src/auth.controller.ts,25,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/auth/src/auth.controller.ts,33,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/auth/src/auth.controller.ts,38,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/auth/src/auth.controller.ts,43,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,39,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,48,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,53,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,60,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,69,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,79,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,88,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,97,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/orders/src/orders.controller.ts,106,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,23,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,28,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,33,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,38,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,43,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,48,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,53,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/products/src/products.controller.ts,61,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/users/src/users.controller.ts,18,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/users/src/users.controller.ts,23,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-001,Open,apps/users/src/users.controller.ts,31,Unresolved participant handler ownership
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/auth/src/auth.controller.ts,20,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/auth/src/auth.controller.ts,25,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/auth/src/auth.controller.ts,33,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/auth/src/auth.controller.ts,38,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/auth/src/auth.controller.ts,43,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,39,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,48,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,53,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,60,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,69,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,79,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,88,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,97,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/orders/src/orders.controller.ts,106,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,23,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,28,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,33,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,38,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,43,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,48,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,53,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/products/src/products.controller.ts,61,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/users/src/users.controller.ts,18,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/users/src/users.controller.ts,23,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/users/src/users.controller.ts,31,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,apps/gateway/src/main.ts,50,
+@nestjs/swagger,NEST-OAS-006,Not applicable,apps/gateway/src/main.ts,62,
+@nestjs/passport,NEST-PASSPORT-001,Open,apps/gateway/src/common/jwt.strategy.ts,11,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,apps/cart/src/main.ts,41,Unresolved callable member transform
+@nestjs/core,NEST-PIPE-002,Open,apps/gateway/src/main.ts,81,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Open,apps/gateway/src/gateway.module.ts,84,Unresolved registration token
+@nestjs/core,NEST-SERIALIZE-002,Passed,apps/gateway/src/main.ts,83,
+@nestjs/core,NEST-SERIALIZE-002,Passed,apps/gateway/test/events.integration-spec.ts,30,
+@nestjs/core,NEST-SERIALIZE-002,Passed,apps/gateway/test/gateway-http.integration-spec.ts,145,
+@nestjs/core,NEST-SERIALIZE-002,Passed,apps/gateway/test/orders.contract.integration-spec.ts,93,
+@nestjs/testing,NEST-TEST-001,Open,apps/gateway/src/health.controller.unit.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/gateway/src/health.controller.unit.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,apps/auth/test/auth-rpc.integration-spec.ts,115,
+@nestjs/testing,NEST-TEST-002,Passed,apps/auth/test/auth.service.integration-spec.ts,60,
+@nestjs/testing,NEST-TEST-002,Passed,apps/auth/test/session-rotation.integration-spec.ts,81,
+@nestjs/testing,NEST-TEST-002,Passed,apps/cart/src/cart-events.publisher.unit.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,apps/cart/test/cart-concurrency.integration-spec.ts,37,
+@nestjs/testing,NEST-TEST-002,Passed,apps/cart/test/cart-rpc.integration-spec.ts,50,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/auth/auth.gateway.controller.unit.spec.ts,25,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/cart/cart.gateway.controller.unit.spec.ts,23,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/common/roles.guard.unit.spec.ts,27,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/events/events.controller.unit.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/events/events.service.unit.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/health.controller.unit.spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/orders/orders-payment.gateway.controller.unit.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/orders/orders.gateway.controller.unit.spec.ts,24,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/products/products.gateway.controller.unit.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/users/users.gateway.controller.unit.spec.ts,18,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/test/events-websocket.integration-spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/test/events.integration-spec.ts,20,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/test/gateway-http.integration-spec.ts,125,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/test/orders.contract.integration-spec.ts,73,
+@nestjs/testing,NEST-TEST-002,Passed,apps/orders/src/paypal/paypal.service.unit.spec.ts,39,
+@nestjs/testing,NEST-TEST-002,Passed,apps/orders/test/orders-rpc.integration-spec.ts,99,
+@nestjs/testing,NEST-TEST-002,Passed,apps/orders/test/orders-sharding.integration-spec.ts,101,
+@nestjs/testing,NEST-TEST-002,Passed,apps/orders/test/orders.service.integration-spec.ts,144,
+@nestjs/testing,NEST-TEST-002,Passed,apps/orders/test/stock-recovery.integration-spec.ts,148,
+@nestjs/testing,NEST-TEST-002,Passed,apps/products/test/products-rpc.integration-spec.ts,45,
+@nestjs/testing,NEST-TEST-002,Passed,apps/products/test/products.service.integration-spec.ts,26,
+@nestjs/testing,NEST-TEST-002,Passed,apps/products/test/stock-cache.integration-spec.ts,31,
+@nestjs/testing,NEST-TEST-002,Passed,apps/users/test/users-rpc.integration-spec.ts,41,
+@nestjs/testing,NEST-TEST-002,Passed,apps/users/test/users.service.integration-spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,test/utils/redis.ts,59,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/auth/test/auth.service.integration-spec.ts,72,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/auth/test/session-rotation.integration-spec.ts,89,
+@nestjs/typeorm,NEST-TYPEORM-001,Open,apps/cart/test/cart-concurrency.integration-spec.ts,41,Unresolved argument of @nestjs/typeorm#getRepositoryToken
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/orders/test/orders-sharding.integration-spec.ts,122,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/orders/test/orders-sharding.integration-spec.ts,124,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/orders/test/orders.service.integration-spec.ts,167,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/orders/test/stock-recovery.integration-spec.ts,165,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/products/test/products.service.integration-spec.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,apps/users/test/users.service.integration-spec.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,apps/auth/src/auth.service.ts,41,
+@nestjs/typeorm,NEST-TYPEORM-002,Open,apps/cart/src/cart.store.ts,13,Unresolved argument of @nestjs/typeorm#InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,apps/orders/src/order-repositories.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,apps/orders/src/order-repositories.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,apps/products/src/products.service.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,apps/users/src/users.service.ts,27,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,apps/auth/src/auth.service.ts,41,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,apps/cart/src/cart.store.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,apps/orders/src/order-repositories.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,apps/orders/src/order-repositories.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,apps/products/src/products.service.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,apps/users/src/users.service.ts,27,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/auth/src/auth.module.ts,41,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/cart/src/cart.module.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-005,Open,apps/orders/src/orders.module.ts,48,Unresolved argument of @nestjs/typeorm#TypeOrmModule.forRootAsync
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/orders/src/orders.module.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/products/src/products.module.ts,34,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/users/src/users.module.ts,32,
+@nestjs/typeorm,NEST-TYPEORM-006,Passed,apps/cart/src/schemas/cart.schema.ts,9,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/auth/src/main.ts,27,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/auth/test/auth-rpc.integration-spec.ts,127,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/cart/src/main.ts,42,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/cart/test/cart-rpc.integration-spec.ts,74,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/gateway/src/main.ts,81,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/gateway/test/gateway-http.integration-spec.ts,143,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/gateway/test/orders.contract.integration-spec.ts,91,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/orders/src/main.ts,27,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/orders/test/orders-rpc.integration-spec.ts,117,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/products/src/main.ts,27,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/products/test/products-rpc.integration-spec.ts,54,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/users/src/main.ts,27,
+@nestjs/core,NEST-VALIDATE-001,Passed,apps/users/test/users-rpc.integration-spec.ts,50,
+passport,PASSPORT-001,Passed,package.json,1,
+pg,PG-003,Passed,package.json,1,
+rxjs,RXJS-002,Passed,apps/gateway/src/events/events.service.ts,61,
+rxjs,RXJS-002,Passed,apps/orders/src/cqrs/event-handlers.ts,85,
+rxjs,RXJS-002,Passed,apps/orders/src/release-order-stock.ts,23,
+rxjs,RXJS-002,Passed,apps/orders/src/stock-intents.ts,120,
+rxjs,RXJS-005,Open,apps/auth/test/session-rotation.integration-spec.ts,60,Unresolved argument of rxjs#defer
+rxjs,RXJS-005,Passed,apps/cart/src/cart-events.publisher.ts,30,
+rxjs,RXJS-005,Open,apps/orders/test/stock-recovery.integration-spec.ts,127,Unresolved argument of rxjs#defer
+rxjs,RXJS-005,Open,apps/orders/test/stock-recovery.integration-spec.ts,135,Unresolved argument of rxjs#defer
+rxjs,RXJS-006,Passed,apps/auth/src/auth.service.ts,166,
+rxjs,RXJS-006,Passed,apps/auth/test/auth-rpc.integration-spec.ts,157,
+rxjs,RXJS-006,Passed,apps/cart/src/cart.service.ts,112,
+rxjs,RXJS-006,Passed,apps/cart/test/cart-rpc.integration-spec.ts,105,
+rxjs,RXJS-006,Passed,apps/gateway/src/common/rpc.util.ts,14,
+rxjs,RXJS-006,Passed,apps/gateway/src/events/events.service.ts,60,
+rxjs,RXJS-006,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,42,
+rxjs,RXJS-006,Passed,apps/orders/src/cqrs/create-order/create-order.handler.ts,51,
+rxjs,RXJS-006,Passed,apps/orders/src/cqrs/event-handlers.ts,84,
+rxjs,RXJS-006,Passed,apps/orders/src/release-order-stock.ts,10,
+rxjs,RXJS-006,Passed,apps/orders/src/stock-intents.ts,111,
+rxjs,RXJS-006,Passed,apps/orders/test/orders-rpc.integration-spec.ts,156,
+rxjs,RXJS-006,Passed,apps/products/test/products-rpc.integration-spec.ts,84,
+rxjs,RXJS-006,Passed,apps/users/test/users-rpc.integration-spec.ts,80,
+rxjs,RXJS-006,Passed,libs/filters/src/rpc-exception.filter.unit.spec.ts,25,
+rxjs,RXJS-008,Open,apps/auth/test/auth-rpc.integration-spec.ts,60,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,apps/auth/test/auth-rpc.integration-spec.ts,84,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Passed,apps/auth/test/auth-rpc.integration-spec.ts,104,
+rxjs,RXJS-008,Passed,apps/auth/test/auth.service.integration-spec.ts,139,
+rxjs,RXJS-008,Passed,apps/auth/test/auth.service.integration-spec.ts,178,
+rxjs,RXJS-008,Passed,apps/cart/src/cart-events.publisher.unit.spec.ts,29,
+rxjs,RXJS-008,Passed,apps/cart/src/cart.service.unit.spec.ts,185,
+rxjs,RXJS-008,Passed,apps/gateway/src/auth/auth.gateway.controller.unit.spec.ts,87,
+rxjs,RXJS-008,Passed,apps/gateway/src/common/jwt-auth.guard.unit.spec.ts,114,
+rxjs,RXJS-008,Passed,apps/gateway/src/common/rpc.util.unit.spec.ts,25,
+rxjs,RXJS-008,Passed,apps/gateway/src/common/rpc.util.unit.spec.ts,46,
+rxjs,RXJS-008,Open,apps/gateway/src/events/events.service.unit.spec.ts,95,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Passed,apps/gateway/test/events-websocket.integration-spec.ts,27,
+rxjs,RXJS-008,Passed,apps/gateway/test/gateway-http.integration-spec.ts,295,
+rxjs,RXJS-008,Passed,apps/gateway/test/gateway-http.integration-spec.ts,325,
+rxjs,RXJS-008,Passed,apps/orders/src/cqrs/event-handlers.unit.spec.ts,98,
+rxjs,RXJS-008,Open,apps/orders/test/orders-sharding.integration-spec.ts,96,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Passed,apps/orders/test/orders.service.integration-spec.ts,911,
+rxjs,RXJS-008,Passed,apps/orders/test/orders.service.integration-spec.ts,1022,
+rxjs,RXJS-008,Open,apps/orders/test/orders.service.integration-spec.ts,1067,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,apps/orders/test/orders.service.integration-spec.ts,1090,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,apps/orders/test/stock-recovery.integration-spec.ts,134,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Passed,apps/orders/test/stock-recovery.integration-spec.ts,513,
+rxjs,RXJS-008,Passed,libs/filters/src/rpc-exception.filter.ts,20,
+supertest,SUPERTEST-001,Passed,apps/gateway/test/gateway-http.integration-spec.ts,162,
+supertest,SUPERTEST-001,Passed,apps/gateway/test/orders.contract.integration-spec.ts,108,
+supertest,SUPERTEST-001,Passed,test/e2e/cart-events.e2e-spec.ts,150,
+supertest,SUPERTEST-001,Passed,test/e2e/cart-events.e2e-spec.ts,255,
+supertest,SUPERTEST-001,Passed,test/e2e/gateway-contracts.e2e-spec.ts,12,
+supertest,SUPERTEST-001,Passed,test/e2e/gateway-contracts.e2e-spec.ts,26,
+supertest,SUPERTEST-001,Passed,test/e2e/orders.e2e-spec.ts,9,
+supertest,SUPERTEST-003,Passed,package.json,1,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,166,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,166,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,177,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,177,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,188,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,188,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,188,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,188,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,205,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,205,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,249,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,249,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,249,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,260,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,260,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,260,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,260,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,272,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,272,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,272,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,272,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,284,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,284,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,284,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,284,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,302,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,302,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,317,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,317,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,317,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,332,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,332,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,332,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,338,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,338,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,344,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,344,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,344,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,358,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,358,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,358,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,358,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,371,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,371,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,371,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,385,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,385,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,385,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,385,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,400,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,400,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,400,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,400,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,410,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,410,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,410,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,424,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,424,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,424,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,445,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,445,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,445,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,463,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,463,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,463,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,475,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,475,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,475,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,487,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,487,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,487,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,497,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,497,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,509,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,509,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,509,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,525,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,525,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,525,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,532,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/gateway-http.integration-spec.ts,532,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,113,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,113,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,113,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,113,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,125,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,125,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,125,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,138,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,138,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,138,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,156,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,156,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,156,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,168,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,168,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,168,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,180,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,180,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,180,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,180,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,194,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,194,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,194,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,205,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,205,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,205,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,216,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,216,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,216,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,227,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,227,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,236,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/orders.contract.integration-spec.ts,236,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,151,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,151,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,151,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,158,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,158,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,158,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,158,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,172,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,172,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,172,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,176,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,176,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,176,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,180,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,180,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,180,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,200,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,200,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,200,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,200,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,227,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,227,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,227,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,227,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,241,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,241,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,241,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,255,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,255,
+supertest,SUPERTEST-004,Passed,test/e2e/cart-events.e2e-spec.ts,255,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,13,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,13,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,19,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,19,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,27,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,27,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,31,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,31,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,31,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,40,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,40,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,40,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,58,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,58,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,58,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,62,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,62,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,62,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,62,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,68,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,68,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,72,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,72,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,72,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,72,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,78,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,78,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,78,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,159,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,159,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,159,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,159,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,164,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,164,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,164,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,164,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,189,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,189,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,204,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,204,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,204,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,207,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,207,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,207,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,210,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,210,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,210,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,213,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,213,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,213,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,215,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,215,
+supertest,SUPERTEST-004,Passed,test/e2e/gateway-contracts.e2e-spec.ts,215,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,10,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,10,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,10,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,17,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,17,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,17,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,26,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,26,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,26,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,26,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,33,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,33,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,35,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,35,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,35,
+supertest,SUPERTEST-004,Passed,test/e2e/orders.e2e-spec.ts,35,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,166,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,177,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,188,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,205,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,249,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,260,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,272,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,284,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,302,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,317,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,332,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,338,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,344,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,358,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,371,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,385,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,400,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,410,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,424,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,445,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,463,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,475,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,487,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,497,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,509,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,525,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/gateway-http.integration-spec.ts,532,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,113,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,125,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,138,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,156,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,168,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,180,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,194,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,205,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,216,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,227,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/orders.contract.integration-spec.ts,236,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,151,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,158,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,172,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,176,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,180,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,200,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,227,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,241,
+supertest,SUPERTEST-007,Passed,test/e2e/cart-events.e2e-spec.ts,255,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,13,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,19,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,27,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,31,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,40,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,58,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,62,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,68,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,72,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,78,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,82,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,159,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,164,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,189,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,204,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,207,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,210,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,213,
+supertest,SUPERTEST-007,Passed,test/e2e/gateway-contracts.e2e-spec.ts,215,
+supertest,SUPERTEST-007,Passed,test/e2e/orders.e2e-spec.ts,10,
+supertest,SUPERTEST-007,Passed,test/e2e/orders.e2e-spec.ts,17,
+supertest,SUPERTEST-007,Passed,test/e2e/orders.e2e-spec.ts,26,
+supertest,SUPERTEST-007,Passed,test/e2e/orders.e2e-spec.ts,33,
+supertest,SUPERTEST-007,Passed,test/e2e/orders.e2e-spec.ts,35,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,166,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,177,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,188,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,205,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,249,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,260,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,272,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,284,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,302,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,317,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,332,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,338,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,344,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,358,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,371,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,385,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,400,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,410,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,424,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,445,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,463,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,475,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,487,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,497,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,509,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,525,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/gateway-http.integration-spec.ts,532,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,113,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,125,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,138,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,156,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,168,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,180,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,194,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,205,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,216,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,227,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/orders.contract.integration-spec.ts,236,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,151,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,158,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,172,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,176,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,180,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,200,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,227,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,241,
+supertest,SUPERTEST-009,Passed,test/e2e/cart-events.e2e-spec.ts,255,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,13,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,19,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,27,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,31,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,40,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,58,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,62,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,68,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,72,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,78,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,82,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,159,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,164,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,189,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,204,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,207,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,210,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,213,
+supertest,SUPERTEST-009,Passed,test/e2e/gateway-contracts.e2e-spec.ts,215,
+supertest,SUPERTEST-009,Passed,test/e2e/orders.e2e-spec.ts,10,
+supertest,SUPERTEST-009,Passed,test/e2e/orders.e2e-spec.ts,17,
+supertest,SUPERTEST-009,Passed,test/e2e/orders.e2e-spec.ts,26,
+supertest,SUPERTEST-009,Passed,test/e2e/orders.e2e-spec.ts,33,
+supertest,SUPERTEST-009,Passed,test/e2e/orders.e2e-spec.ts,35,
+typeorm,TYPEORM-001,Passed,package.json,1,
+typeorm,TYPEORM-011,Open,apps/orders/test/stock-recovery.integration-spec.ts,100,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/orders/test/stock-recovery.integration-spec.ts,103,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/orders/test/stock-recovery.integration-spec.ts,584,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/orders/test/stock-recovery.integration-spec.ts,601,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/orders/test/stock-recovery.integration-spec.ts,614,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/orders/test/stock-recovery.integration-spec.ts,626,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/products/test/stock.integration-spec.ts,31,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/products/test/stock.integration-spec.ts,73,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,apps/products/test/stock.integration-spec.ts,229,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,test/migrations.integration-spec.ts,39,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,test/utils/postgresql.ts,48,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,apps/auth/src/data-source.ts,12,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,apps/auth/test/session-rotation.integration-spec.ts,72,
+typeorm,TYPEORM-013,Open,apps/cart/test/cart-concurrency.integration-spec.ts,31,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,apps/orders/src/data-source.ts,15,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,apps/orders/test/orders.service.integration-spec.ts,364,
+typeorm,TYPEORM-013,Passed,apps/orders/test/orders.service.integration-spec.ts,365,
+typeorm,TYPEORM-013,Passed,apps/orders/test/stock-recovery.integration-spec.ts,73,
+typeorm,TYPEORM-013,Passed,apps/orders/test/stock-recovery.integration-spec.ts,89,
+typeorm,TYPEORM-013,Open,apps/products/src/data-source.ts,14,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,apps/products/test/stock.integration-spec.ts,20,
+typeorm,TYPEORM-013,Passed,apps/users/src/data-source.ts,12,
+typeorm,TYPEORM-013,Passed,test/e2e/orders.e2e-spec.ts,84,
+typeorm,TYPEORM-013,Passed,test/migrations.integration-spec.ts,18,
+typeorm,TYPEORM-013,Passed,test/migrations.integration-spec.ts,42,
+typeorm,TYPEORM-013,Passed,test/utils/postgresql.ts,34,
+vitest,VITEST-001,Passed,apps/auth/test/auth.service.integration-spec.ts,226,
+vitest,VITEST-001,Passed,apps/auth/test/auth.service.integration-spec.ts,262,
+vitest,VITEST-001,Passed,apps/auth/test/auth.service.integration-spec.ts,430,
+vitest,VITEST-001,Passed,apps/cart/src/cart.service.unit.spec.ts,68,
+vitest,VITEST-001,Passed,apps/gateway/src/common/roles.guard.unit.spec.ts,34,
+vitest,VITEST-001,Passed,apps/gateway/src/common/roles.guard.unit.spec.ts,50,
+vitest,VITEST-001,Passed,apps/gateway/src/common/roles.guard.unit.spec.ts,64,
+vitest,VITEST-001,Passed,apps/orders/src/cqrs/event-handlers.unit.spec.ts,101,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,420,
+vitest,VITEST-001,Open,apps/orders/test/orders.service.integration-spec.ts,425,Unresolved argument of vitest#vi.spyOn
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,864,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1114,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1138,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1142,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1196,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1200,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1231,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1269,
+vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1282,
+vitest,VITEST-001,Passed,apps/products/test/products.service.integration-spec.ts,182,
+vitest,VITEST-001,Passed,apps/products/test/products.service.integration-spec.ts,198,
+vitest,VITEST-001,Passed,apps/users/test/users.service.integration-spec.ts,133,
+vitest,VITEST-001,Passed,apps/users/test/users.service.integration-spec.ts,145,
+vitest,VITEST-001,Passed,libs/cache/src/cache.options.unit.spec.ts,33,
+vitest,VITEST-001,Passed,libs/logger/src/winston.logger.unit.spec.ts,16,
+vitest,VITEST-002,Passed,apps/auth/test/auth.service.integration-spec.ts,50,
+vitest,VITEST-002,Passed,apps/auth/test/auth.service.integration-spec.ts,85,
+vitest,VITEST-002,Passed,apps/cart/src/cart.service.unit.spec.ts,33,
+vitest,VITEST-002,Passed,apps/cart/src/cart.service.unit.spec.ts,194,
+vitest,VITEST-002,Passed,apps/cart/src/cart.service.unit.spec.ts,250,
+vitest,VITEST-002,Passed,apps/gateway/src/auth/auth.gateway.controller.unit.spec.ts,21,
+vitest,VITEST-002,Passed,apps/gateway/src/cart/cart.gateway.controller.unit.spec.ts,20,
+vitest,VITEST-002,Passed,apps/gateway/src/common/jwt-auth.guard.unit.spec.ts,21,
+vitest,VITEST-002,Passed,apps/gateway/src/common/roles.guard.unit.spec.ts,21,
+vitest,VITEST-002,Passed,apps/gateway/src/events/events.controller.unit.spec.ts,11,
+vitest,VITEST-002,Passed,apps/gateway/src/events/events.service.unit.spec.ts,18,
+vitest,VITEST-002,Passed,apps/gateway/src/events/events.service.unit.spec.ts,29,
+vitest,VITEST-002,Passed,apps/gateway/src/health.controller.unit.spec.ts,9,
+vitest,VITEST-002,Passed,apps/gateway/src/orders/orders-payment.gateway.controller.unit.spec.ts,14,
+vitest,VITEST-002,Passed,apps/gateway/src/orders/orders.gateway.controller.unit.spec.ts,21,
+vitest,VITEST-002,Passed,apps/gateway/src/products/products.gateway.controller.unit.spec.ts,18,
+vitest,VITEST-002,Passed,apps/gateway/src/users/users.gateway.controller.unit.spec.ts,15,
+vitest,VITEST-002,Passed,apps/orders/src/paypal/paypal.service.unit.spec.ts,60,
+vitest,VITEST-002,Passed,apps/orders/test/orders.service.integration-spec.ts,133,
+vitest,VITEST-002,Passed,apps/orders/test/orders.service.integration-spec.ts,181,
+vitest,VITEST-002,Passed,apps/products/test/products.service.integration-spec.ts,23,
+vitest,VITEST-002,Passed,apps/products/test/products.service.integration-spec.ts,40,
+vitest,VITEST-002,Passed,apps/users/test/users.service.integration-spec.ts,19,
+vitest,VITEST-002,Passed,apps/users/test/users.service.integration-spec.ts,36,
+vitest,VITEST-002,Passed,libs/cache/src/cache.options.unit.spec.ts,9,
+vitest,VITEST-002,Passed,libs/cache/src/cache.service.unit.spec.ts,10,
+vitest,VITEST-002,Passed,libs/config/src/runtime-config.unit.spec.ts,19,
+vitest,VITEST-002,Passed,libs/filters/src/rpc-exception.filter.unit.spec.ts,20,
+vitest,VITEST-002,Passed,libs/logger/src/winston.logger.unit.spec.ts,7,
+vitest,VITEST-004,Passed,libs/cache/src/cache.options.unit.spec.ts,7,
+vitest,VITEST-007,Passed,package.json,1,
+vitest,VITEST-008,Passed,apps/gateway/src/events/events.service.unit.spec.ts,19,
+zod,ZOD-027,Passed,apps/gateway/src/common/openapi.unit.spec.ts,10,
+zod,ZOD-027,Passed,apps/gateway/src/common/openapi.unit.spec.ts,22,
+zod,ZOD-027,Passed,apps/gateway/src/common/openapi.unit.spec.ts,33,
+zod,ZOD-027,Passed,apps/gateway/src/common/openapi.unit.spec.ts,44,
+zod,ZOD-027,Passed,apps/gateway/src/common/openapi.unit.spec.ts,45,
+zod,ZOD-027,Passed,apps/gateway/src/events/events.websocket.ts,18,
+zod,ZOD-027,Passed,apps/gateway/src/health.controller.ts,4,
+zod,ZOD-027,Passed,apps/gateway/src/orders/orders-payment.gateway.controller.ts,17,
+zod,ZOD-027,Passed,apps/users/src/scripts/create-admin.ts,10,
+zod,ZOD-027,Passed,libs/config/src/env.validation.ts,8,
+zod,ZOD-027,Passed,libs/domains/src/auth/auth.interface.ts,6,
+zod,ZOD-027,Passed,libs/domains/src/auth/auth.interface.ts,16,
+zod,ZOD-027,Passed,libs/domains/src/auth/auth.interface.ts,24,
+zod,ZOD-027,Passed,libs/domains/src/auth/auth.interface.ts,31,
+zod,ZOD-027,Passed,libs/domains/src/cart/cart.interface.ts,5,
+zod,ZOD-027,Passed,libs/domains/src/cart/cart.interface.ts,14,
+zod,ZOD-027,Passed,libs/domains/src/orders/order.dto.ts,47,
+zod,ZOD-027,Passed,libs/domains/src/orders/order.dto.ts,79,
+zod,ZOD-027,Passed,libs/domains/src/orders/order.interface.ts,15,
+zod,ZOD-027,Passed,libs/domains/src/orders/order.interface.ts,24,
+zod,ZOD-027,Passed,libs/domains/src/orders/order.interface.ts,38,
+zod,ZOD-027,Passed,libs/domains/src/products/product.interface.ts,5,
+zod,ZOD-027,Passed,libs/domains/src/products/product.interface.ts,16,
+zod,ZOD-027,Passed,libs/domains/src/users/user.interface.ts,12,
+zod,ZOD-029,Passed,libs/domains/src/orders/order.interface.ts,13,
+zod,ZOD-029,Passed,libs/domains/src/users/user.interface.ts,10,
+zod,ZOD-031,Passed,libs/domains/src/cart/cart.interface.ts,16,
+zod,ZOD-031,Passed,libs/domains/src/common.schema.ts,5,
+zod,ZOD-031,Passed,libs/domains/src/orders/order.dto.ts,80,
+zod,ZOD-031,Passed,libs/domains/src/orders/order.events.ts,17,
+zod,ZOD-031,Passed,libs/domains/src/orders/order.interface.ts,27,
+zod,ZOD-031,Passed,libs/domains/src/products/stock.dto.ts,4,
+zod,ZOD-056,Passed,apps/gateway/src/common/openapi.unit.spec.ts,10,
+zod,ZOD-056,Passed,apps/gateway/src/common/openapi.unit.spec.ts,22,
+zod,ZOD-056,Passed,apps/gateway/src/common/openapi.unit.spec.ts,33,
+zod,ZOD-056,Passed,apps/gateway/src/common/openapi.unit.spec.ts,44,
+zod,ZOD-056,Passed,apps/gateway/src/events/events.websocket.ts,20,
+zod,ZOD-056,Passed,apps/gateway/src/events/events.websocket.ts,23,
+zod,ZOD-056,Passed,apps/gateway/src/orders/orders-payment.gateway.controller.ts,16,
+zod,ZOD-056,Passed,apps/gateway/src/orders/orders-payment.gateway.controller.ts,17,
+zod,ZOD-056,Passed,apps/users/src/scripts/create-admin.ts,12,
+zod,ZOD-056,Passed,apps/users/src/scripts/create-admin.ts,13,
+zod,ZOD-056,Passed,libs/config/src/env.validation.ts,3,
+zod,ZOD-056,Passed,libs/config/src/env.validation.ts,11,
+zod,ZOD-056,Passed,libs/config/src/env.validation.ts,52,
+zod,ZOD-056,Passed,libs/domains/src/auth/auth.dto.ts,4,
+zod,ZOD-056,Passed,libs/domains/src/auth/auth.interface.ts,9,
+zod,ZOD-056,Passed,libs/domains/src/auth/auth.interface.ts,25,
+zod,ZOD-056,Passed,libs/domains/src/auth/auth.interface.ts,26,
+zod,ZOD-056,Passed,libs/domains/src/auth/auth.interface.ts,31,
+zod,ZOD-056,Passed,libs/domains/src/cart/cart.interface.ts,7,
+zod,ZOD-056,Passed,libs/domains/src/common.schema.ts,3,
+zod,ZOD-056,Passed,libs/domains/src/common.schema.ts,7,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.dto.ts,7,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.dto.ts,35,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.dto.ts,55,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.dto.ts,62,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.interface.ts,17,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.interface.ts,30,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.interface.ts,31,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.interface.ts,32,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.interface.ts,40,
+zod,ZOD-056,Passed,libs/domains/src/orders/order.interface.ts,41,
+zod,ZOD-056,Passed,libs/domains/src/products/create-product.dto.ts,4,
+zod,ZOD-056,Passed,libs/domains/src/products/create-product.dto.ts,5,
+zod,ZOD-056,Passed,libs/domains/src/products/create-product.dto.ts,9,
+zod,ZOD-056,Passed,libs/domains/src/products/product.interface.ts,7,
+zod,ZOD-056,Passed,libs/domains/src/products/product.interface.ts,8,
+zod,ZOD-056,Passed,libs/domains/src/users/user.dto.ts,5,
+zod,ZOD-056,Passed,libs/domains/src/users/user.dto.ts,6,
+zod,ZOD-056,Passed,libs/domains/src/users/user.dto.ts,12,
+zod,ZOD-056,Passed,libs/domains/src/users/user.interface.ts,15,
+zod,ZOD-056,Passed,libs/domains/src/users/user.interface.ts,16,

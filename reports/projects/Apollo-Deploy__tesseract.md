@@ -1,0 +1,39 @@
+# Apollo-Deploy/tesseract
+
+No rule applied to this repository, so it says nothing about the rules. The section "Not covered" gives the details.
+
+| | |
+|---|---|
+| Project | [Apollo-Deploy/tesseract](https://github.com/Apollo-Deploy/tesseract), "SDK generator for sdk-manifold/v1 and OpenAPI 3.0 across TypeScript, Python, Ruby, PHP, Go, Rust, Kotlin, and C#" |
+| Commit | [`3176c97`](https://github.com/Apollo-Deploy/tesseract/tree/3176c972cb6fd5d05c09df7b77b9aff8ec8d3e68) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 59 JavaScript and TypeScript files, not counting type declarations |
+
+## Not covered
+
+- **Version not found.** The lock file does not show a usable version of `@nestjs/core`, `elysia`, `express`, `fastify`, `hono`, `vitest`, so their rules did not run.
+- **No rule pack.** 10 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@apidevtools/swagger-parser`, `@types/node`, `@vitest/coverage-v8`, `change-case`, `commander`, `fastify-plugin`, `handlebars`, `prettier`, `ts-morph`, `typescript`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/Apollo-Deploy/tesseract.git
+cd tesseract
+git checkout 3176c972cb6fd5d05c09df7b77b9aff8ec8d3e68
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

@@ -1,0 +1,1349 @@
+library,rule,outcome,file,line,reason
+@anthropic-ai/sdk,ANTHROPIC-001,Open,src/server/anthropic.ts,41,"Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile"
+@anthropic-ai/sdk,ANTHROPIC-002,Open,src/server/anthropic.ts,41,Cannot verify @anthropic-ai/sdk#default maxRetries
+better-auth,BETTER-AUTH-003,Passed,src/lib/auth.ts,42,
+better-auth,BETTER-AUTH-004,Open,src/lib/auth.ts,42,Cannot verify better-auth#betterAuth secret
+better-auth,BETTER-AUTH-005,Not applicable,src/lib/auth.ts,42,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/auth.ts,12,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/auth.ts,33,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/auth.ts,52,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/auth.ts,76,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/auth.ts,93,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/auth.ts,113,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/auth.ts,138,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,66,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,87,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,103,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,136,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,157,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,184,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,255,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,281,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,318,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,344,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,372,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,431,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,455,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,477,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,495,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,509,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,521,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,546,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,569,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,585,
+drizzle-orm,DRIZZLE-001,Passed,src/db/schema/finance.ts,609,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/auth.ts,145,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/auth.ts,152,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/auth.ts,159,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/auth.ts,166,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/auth.ts,173,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,632,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,643,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,647,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,655,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,660,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,664,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,670,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,682,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,687,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,712,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,726,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,734,
+drizzle-orm,DRIZZLE-004,Passed,src/db/schema/finance.ts,757,
+drizzle-orm,DRIZZLE-005,Open,src/server/categories.ts,290,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,src/server/ledger.ts,136,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,src/server/wallets.ts,158,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-009,Passed,src/server/budgets.ts,279,
+drizzle-orm,DRIZZLE-009,Open,src/server/notifications.ts,36,"Cannot verify drizzle-orm/postgres-js#drizzle target, set"
+drizzle-orm,DRIZZLE-009,Open,src/server/notifications.ts,83,"Cannot verify drizzle-orm/postgres-js#drizzle target, set"
+drizzle-orm,DRIZZLE-009,Passed,src/server/rules.ts,69,
+drizzle-orm,DRIZZLE-009,Open,src/server/space-admin.ts,247,"Cannot verify drizzle-orm/postgres-js#drizzle target, set"
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed-big.ts,21,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed-big.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed-big.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed-big.ts,27,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed-big.ts,27,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed-big.ts,30,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed-big.ts,36,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,44,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,45,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,61,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,74,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,79,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,79,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,80,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,80,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,102,
+drizzle-orm,DRIZZLE-012,Passed,scripts/seed.ts,120,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-accounts.ts,50,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-accounts.ts,50,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,85,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,85,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,93,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,93,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,103,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,103,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,180,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,180,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,221,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,224,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,224,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,225,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,307,
+drizzle-orm,DRIZZLE-012,Passed,src/db/demo-data.ts,1132,
+drizzle-orm,DRIZZLE-012,Passed,src/db/spaces.ts,81,
+drizzle-orm,DRIZZLE-012,Passed,src/db/spaces.ts,81,
+drizzle-orm,DRIZZLE-012,Passed,src/lib/auth.ts,200,
+drizzle-orm,DRIZZLE-012,Passed,src/lib/auth.ts,200,
+drizzle-orm,DRIZZLE-012,Passed,src/lib/auth.ts,210,
+drizzle-orm,DRIZZLE-012,Passed,src/lib/auth.ts,210,
+drizzle-orm,DRIZZLE-012,Passed,src/lib/auth.ts,225,
+drizzle-orm,DRIZZLE-012,Passed,src/lib/auth.ts,225,
+drizzle-orm,DRIZZLE-012,Passed,src/routes/api/health.ts,9,
+drizzle-orm,DRIZZLE-012,Passed,src/routes/api/receipts/$transactionId.ts,19,
+drizzle-orm,DRIZZLE-012,Passed,src/server/account.ts,18,
+drizzle-orm,DRIZZLE-012,Passed,src/server/account.ts,18,
+drizzle-orm,DRIZZLE-012,Passed,src/server/account.ts,36,
+drizzle-orm,DRIZZLE-012,Passed,src/server/account.ts,36,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ai.ts,38,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ai.ts,38,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ai.ts,134,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ai.ts,134,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ai.ts,140,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ai.ts,140,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ask.ts,74,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ask.ts,74,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ask.ts,84,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ask.ts,84,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ask.ts,136,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ask.ts,211,
+drizzle-orm,DRIZZLE-012,Passed,src/server/balances.ts,17,
+drizzle-orm,DRIZZLE-012,Passed,src/server/balances.ts,34,
+drizzle-orm,DRIZZLE-012,Passed,src/server/balances.ts,62,
+drizzle-orm,DRIZZLE-012,Passed,src/server/balances.ts,62,
+drizzle-orm,DRIZZLE-012,Passed,src/server/balances.ts,62,
+drizzle-orm,DRIZZLE-012,Passed,src/server/balances.ts,124,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,46,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,77,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,91,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,91,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,104,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,104,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,114,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,270,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,270,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,279,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,279,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,306,
+drizzle-orm,DRIZZLE-012,Passed,src/server/budgets.ts,306,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,75,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,75,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,86,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,86,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,98,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,98,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,98,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,108,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,108,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,133,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,133,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,136,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,136,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,157,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,157,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,169,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,169,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,176,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,176,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,181,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,181,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,199,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,199,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,203,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,203,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,207,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,207,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,226,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,226,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,294,
+drizzle-orm,DRIZZLE-012,Passed,src/server/categories.ts,294,
+drizzle-orm,DRIZZLE-012,Passed,src/server/category-lines.ts,12,
+drizzle-orm,DRIZZLE-012,Passed,src/server/convert.ts,34,
+drizzle-orm,DRIZZLE-012,Passed,src/server/exchange-rates.ts,24,
+drizzle-orm,DRIZZLE-012,Passed,src/server/exchange-rates.ts,42,
+drizzle-orm,DRIZZLE-012,Passed,src/server/exchange-rates.ts,42,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,26,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,81,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,81,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,86,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,86,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,105,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,105,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,112,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,122,
+drizzle-orm,DRIZZLE-012,Passed,src/server/goals.ts,122,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,40,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,40,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,61,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,61,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,105,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,105,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,152,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,152,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,205,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,205,
+drizzle-orm,DRIZZLE-012,Passed,src/server/import.ts,274,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ledger.ts,156,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ledger.ts,156,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ledger.ts,170,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ledger.ts,170,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ledger.ts,187,
+drizzle-orm,DRIZZLE-012,Passed,src/server/ledger.ts,187,
+drizzle-orm,DRIZZLE-012,Passed,src/server/membership.ts,15,
+drizzle-orm,DRIZZLE-012,Passed,src/server/movement.ts,35,
+drizzle-orm,DRIZZLE-012,Passed,src/server/movement.ts,35,
+drizzle-orm,DRIZZLE-012,Passed,src/server/movement.ts,40,
+drizzle-orm,DRIZZLE-012,Passed,src/server/movement.ts,40,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,129,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,170,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,170,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,181,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,181,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,196,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,196,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,209,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,235,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,251,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,284,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,319,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notification-jobs.ts,319,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,18,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,18,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,36,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,36,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,83,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,83,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,94,
+drizzle-orm,DRIZZLE-012,Passed,src/server/notifications.ts,94,
+drizzle-orm,DRIZZLE-012,Passed,src/server/receipts.ts,88,
+drizzle-orm,DRIZZLE-012,Passed,src/server/receipts.ts,88,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring-due.ts,21,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring-due.ts,21,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring-due.ts,21,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,47,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,47,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,47,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,56,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,56,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,75,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,75,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,182,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,227,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,227,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,235,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,235,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,250,
+drizzle-orm,DRIZZLE-012,Passed,src/server/recurring.ts,250,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,45,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,96,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,96,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,105,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,119,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,178,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,220,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,220,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,231,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,383,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,413,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,442,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,442,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,449,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,516,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,535,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,556,
+drizzle-orm,DRIZZLE-012,Passed,src/server/reports.ts,556,
+drizzle-orm,DRIZZLE-012,Passed,src/server/rules.ts,17,
+drizzle-orm,DRIZZLE-012,Passed,src/server/rules.ts,53,
+drizzle-orm,DRIZZLE-012,Passed,src/server/rules.ts,53,
+drizzle-orm,DRIZZLE-012,Passed,src/server/rules.ts,69,
+drizzle-orm,DRIZZLE-012,Passed,src/server/rules.ts,69,
+drizzle-orm,DRIZZLE-012,Passed,src/server/rules.ts,88,
+drizzle-orm,DRIZZLE-012,Passed,src/server/rules.ts,88,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,191,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,191,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,201,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,216,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,216,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,216,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,247,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,247,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,247,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,292,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,364,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,364,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,377,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,547,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,547,
+drizzle-orm,DRIZZLE-012,Passed,src/server/space-admin.ts,556,
+drizzle-orm,DRIZZLE-012,Passed,src/server/spaces.ts,18,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,19,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,19,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,19,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,24,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,24,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,59,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,59,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,73,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,73,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,73,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,81,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,81,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,94,
+drizzle-orm,DRIZZLE-012,Passed,src/server/tags.ts,94,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,84,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,84,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,89,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,89,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,100,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,100,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,106,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,106,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,112,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,112,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,120,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,120,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,179,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transaction-history.ts,179,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,52,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,52,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,52,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,63,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,63,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,63,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,75,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,75,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,75,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,80,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,80,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,88,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,122,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,122,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,147,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,147,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,147,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,147,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,218,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,218,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,224,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,224,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,235,
+drizzle-orm,DRIZZLE-012,Passed,src/server/transactions.ts,235,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallet-balances.ts,22,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,76,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,76,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,102,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,102,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,123,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,123,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,126,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,126,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,144,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,144,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,144,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,162,
+drizzle-orm,DRIZZLE-012,Passed,src/server/wallets.ts,162,
+drizzle-orm,DRIZZLE-014,Open,src/server/categories.ts,133,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-014,Passed,src/server/categories.ts,169,
+drizzle-orm,DRIZZLE-014,Passed,src/server/categories.ts,294,
+drizzle-orm,DRIZZLE-014,Open,src/server/goals.ts,105,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-014,Passed,src/server/notification-jobs.ts,170,
+drizzle-orm,DRIZZLE-014,Passed,src/server/notification-jobs.ts,319,
+drizzle-orm,DRIZZLE-014,Passed,src/server/recurring.ts,235,
+drizzle-orm,DRIZZLE-014,Open,src/server/tags.ts,73,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-014,Open,src/server/wallets.ts,123,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-014,Passed,src/server/wallets.ts,144,
+drizzle-orm,DRIZZLE-014,Passed,src/server/wallets.ts,162,
+drizzle-orm,DRIZZLE-015,Passed,src/db/demo-accounts.ts,54,
+drizzle-orm,DRIZZLE-015,Passed,src/db/demo-accounts.ts,66,
+drizzle-orm,DRIZZLE-015,Passed,src/server/categories.ts,252,
+drizzle-orm,DRIZZLE-015,Passed,src/server/import.ts,232,
+drizzle-orm,DRIZZLE-015,Passed,src/server/import.ts,310,
+drizzle-orm,DRIZZLE-015,Passed,src/server/receipts.ts,36,
+drizzle-orm,DRIZZLE-015,Passed,src/server/recurring-due.ts,28,
+drizzle-orm,DRIZZLE-015,Open,src/server/recurring.ts,191,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-015,Passed,src/server/space-admin.ts,103,
+drizzle-orm,DRIZZLE-015,Passed,src/server/space-admin.ts,135,
+drizzle-orm,DRIZZLE-015,Passed,src/server/space-admin.ts,310,
+drizzle-orm,DRIZZLE-015,Passed,src/server/space-admin.ts,434,
+drizzle-orm,DRIZZLE-015,Passed,src/server/space-admin.ts,472,
+drizzle-orm,DRIZZLE-015,Passed,src/server/space-admin.ts,508,
+drizzle-orm,DRIZZLE-015,Passed,src/server/transactions.ts,300,
+drizzle-orm,DRIZZLE-015,Passed,src/server/transactions.ts,330,
+drizzle-orm,DRIZZLE-015,Passed,src/server/transactions.ts,356,
+drizzle-orm,DRIZZLE-015,Passed,src/server/transactions.ts,396,
+drizzle-orm,DRIZZLE-015,Passed,src/server/transactions.ts,426,
+drizzle-orm,DRIZZLE-018,Passed,scripts/seed-big.ts,30,
+drizzle-orm,DRIZZLE-018,Passed,scripts/seed-big.ts,36,
+drizzle-orm,DRIZZLE-018,Passed,scripts/seed.ts,44,
+drizzle-orm,DRIZZLE-018,Passed,scripts/seed.ts,45,
+drizzle-orm,DRIZZLE-018,Passed,scripts/seed.ts,61,
+drizzle-orm,DRIZZLE-018,Passed,scripts/seed.ts,102,
+drizzle-orm,DRIZZLE-018,Passed,scripts/seed.ts,120,
+drizzle-orm,DRIZZLE-018,Open,src/db/demo-data.ts,85,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/db/demo-data.ts,93,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Passed,src/db/demo-data.ts,180,
+drizzle-orm,DRIZZLE-018,Open,src/db/demo-data.ts,221,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/db/demo-data.ts,224,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/db/demo-data.ts,225,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Passed,src/db/demo-data.ts,307,
+drizzle-orm,DRIZZLE-018,Passed,src/db/demo-data.ts,1132,
+drizzle-orm,DRIZZLE-018,Passed,src/server/balances.ts,124,
+drizzle-orm,DRIZZLE-018,Passed,src/server/budgets.ts,279,
+drizzle-orm,DRIZZLE-018,Passed,src/server/categories.ts,136,
+drizzle-orm,DRIZZLE-018,Open,src/server/exchange-rates.ts,42,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/server/goals.ts,112,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Passed,src/server/notifications.ts,36,
+drizzle-orm,DRIZZLE-018,Passed,src/server/notifications.ts,83,
+drizzle-orm,DRIZZLE-018,Open,src/server/recurring.ts,182,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/server/rules.ts,69,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-018,Passed,src/server/space-admin.ts,247,
+drizzle-orm,DRIZZLE-018,Passed,src/server/tags.ts,81,
+drizzle-orm,DRIZZLE-018,Passed,src/server/wallets.ts,126,
+drizzle-orm,DRIZZLE-019,Passed,scripts/seed-big.ts,26,
+drizzle-orm,DRIZZLE-019,Passed,scripts/seed-big.ts,27,
+drizzle-orm,DRIZZLE-019,Passed,scripts/seed.ts,79,
+drizzle-orm,DRIZZLE-019,Passed,scripts/seed.ts,80,
+drizzle-orm,DRIZZLE-019,Passed,src/lib/auth.ts,225,
+drizzle-orm,DRIZZLE-019,Passed,src/server/budgets.ts,306,
+drizzle-orm,DRIZZLE-019,Passed,src/server/categories.ts,133,
+drizzle-orm,DRIZZLE-019,Passed,src/server/categories.ts,169,
+drizzle-orm,DRIZZLE-019,Passed,src/server/categories.ts,226,
+drizzle-orm,DRIZZLE-019,Passed,src/server/categories.ts,294,
+drizzle-orm,DRIZZLE-019,Passed,src/server/goals.ts,105,
+drizzle-orm,DRIZZLE-019,Passed,src/server/goals.ts,122,
+drizzle-orm,DRIZZLE-019,Passed,src/server/notification-jobs.ts,170,
+drizzle-orm,DRIZZLE-019,Passed,src/server/notification-jobs.ts,196,
+drizzle-orm,DRIZZLE-019,Passed,src/server/notification-jobs.ts,319,
+drizzle-orm,DRIZZLE-019,Passed,src/server/notifications.ts,94,
+drizzle-orm,DRIZZLE-019,Passed,src/server/receipts.ts,88,
+drizzle-orm,DRIZZLE-019,Passed,src/server/recurring.ts,235,
+drizzle-orm,DRIZZLE-019,Passed,src/server/recurring.ts,250,
+drizzle-orm,DRIZZLE-019,Passed,src/server/rules.ts,88,
+drizzle-orm,DRIZZLE-019,Passed,src/server/space-admin.ts,364,
+drizzle-orm,DRIZZLE-019,Passed,src/server/space-admin.ts,547,
+drizzle-orm,DRIZZLE-019,Passed,src/server/tags.ts,73,
+drizzle-orm,DRIZZLE-019,Passed,src/server/tags.ts,94,
+drizzle-orm,DRIZZLE-019,Passed,src/server/wallets.ts,123,
+drizzle-orm,DRIZZLE-019,Passed,src/server/wallets.ts,144,
+drizzle-orm,DRIZZLE-019,Passed,src/server/wallets.ts,162,
+drizzle-orm,DRIZZLE-020,Passed,src/server/budgets.ts,279,
+drizzle-orm,DRIZZLE-020,Passed,src/server/notifications.ts,36,
+drizzle-orm,DRIZZLE-020,Open,src/server/notifications.ts,83,Cannot verify drizzle-orm/postgres-js#drizzle set
+drizzle-orm,DRIZZLE-020,Passed,src/server/rules.ts,69,
+drizzle-orm,DRIZZLE-020,Passed,src/server/space-admin.ts,247,
+drizzle-orm,DRIZZLE-025,Passed,src/server/account.ts,25,
+drizzle-orm,DRIZZLE-025,Passed,src/server/account.ts,40,
+drizzle-orm,DRIZZLE-025,Passed,src/server/account.ts,73,
+drizzle-orm,DRIZZLE-025,Passed,src/server/ledger.ts,90,
+drizzle-orm,DRIZZLE-025,Passed,src/server/ledger.ts,100,
+drizzle-orm,DRIZZLE-025,Passed,src/server/ledger.ts,220,
+drizzle-orm,DRIZZLE-025,Passed,src/server/ledger.ts,259,
+drizzle-orm,DRIZZLE-025,Passed,src/server/reports.ts,302,
+drizzle-orm,DRIZZLE-025,Passed,src/server/reports.ts,309,
+react,REACT-005,Passed,src/components/ui/chart.tsx,30,
+react,REACT-007,Passed,src/routes/_app/index.tsx,403,
+react,REACT-013,Passed,src/components/app-sync.tsx,69,
+react,REACT-013,Passed,src/hooks/use-is-client.ts,6,
+react,REACT-013,Passed,src/hooks/use-media-query.ts,5,
+react,REACT-013,Passed,src/lib/theme.ts,29,
+react,REACT-014,Passed,src/components/app-sync.tsx,69,
+react,REACT-014,Passed,src/hooks/use-is-client.ts,6,
+react,REACT-014,Passed,src/hooks/use-media-query.ts,5,
+react,REACT-014,Open,src/lib/theme.ts,29,Unresolved argument of react#useSyncExternalStore
+react,REACT-016,Passed,src/components/app-sync.tsx,34,
+react,REACT-016,Passed,src/components/app-sync.tsx,56,
+react,REACT-016,Passed,src/components/app-sync.tsx,99,
+react,REACT-016,Passed,src/components/guilloche.tsx,36,
+react,REACT-016,Passed,src/components/notification-settings.tsx,40,
+react,REACT-016,Passed,src/components/password-input.tsx,18,
+react,REACT-016,Passed,src/routes/__root.tsx,125,
+react,REACT-016,Passed,src/routes/__root.tsx,136,
+react,REACT-016,Passed,src/routes/_app/activity.tsx,82,
+react,REACT-016,Passed,src/routes/_app/index.tsx,64,
+react,REACT-017,Passed,src/components/ui/chart.tsx,146,
+react,REACT-018,Passed,src/components/app-sync.tsx,34,
+react,REACT-018,Passed,src/components/app-sync.tsx,56,
+react,REACT-018,Passed,src/components/app-sync.tsx,99,
+react,REACT-018,Passed,src/components/guilloche.tsx,36,
+react,REACT-018,Passed,src/components/notification-settings.tsx,40,
+react,REACT-018,Passed,src/components/password-input.tsx,18,
+react,REACT-018,Passed,src/components/ui/chart.tsx,146,
+react,REACT-018,Passed,src/routes/__root.tsx,125,
+react,REACT-018,Passed,src/routes/__root.tsx,136,
+react,REACT-018,Passed,src/routes/_app/activity.tsx,82,
+react,REACT-018,Passed,src/routes/_app/index.tsx,64,
+@tanstack/react-form,TQ-FORM-001,Passed,src/components/space-settings-form.tsx,46,
+@tanstack/react-form,TQ-FORM-001,Passed,src/components/transaction-form.tsx,192,
+@tanstack/react-form,TQ-FORM-009,Passed,src/components/space-settings-form.tsx,46,
+@tanstack/react-form,TQ-FORM-009,Passed,src/components/transaction-form.tsx,192,
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,320,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Passed,src/components/transaction-form.tsx,321,
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,323,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,324,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,325,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,326,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,336,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,338,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,413,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Passed,src/components/transaction-form.tsx,415,
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,568,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,581,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/transaction-form.tsx,587,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Passed,src/components/transaction-form.tsx,688,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/account-data.tsx,131,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/account-security.tsx,156,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/account-security.tsx,157,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/account-security.tsx,443,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/account-security.tsx,447,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/account-security.tsx,460,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/account-security.tsx,539,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/account-security.tsx,541,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/account-security.tsx,545,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/activity-filters.tsx,33,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/command-palette.tsx,100,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/command-palette.tsx,109,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/insights.tsx,14,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/member-balances.tsx,15,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/member-balances.tsx,16,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/notification-settings.tsx,36,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/transaction-form.tsx,982,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/lib/mutations.ts,119,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/activity.tsx,62,
+@tanstack/react-query,TQ-QUERY-001,Open,src/routes/_app/ask.tsx,24,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/ask.tsx,27,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/budgets.tsx,69,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/budgets.tsx,340,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/budgets.tsx,349,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/categories.tsx,65,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/categories.tsx,79,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/categories.tsx,94,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/categories.tsx,105,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/categories.tsx,116,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/goals.tsx,56,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/goals.tsx,63,
+@tanstack/react-query,TQ-QUERY-001,Open,src/routes/_app/import.tsx,480,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/import.tsx,482,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/index.tsx,223,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/index.tsx,410,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/invite/$token.tsx,39,
+@tanstack/react-query,TQ-QUERY-001,Open,src/routes/_app/monthly-report.tsx,302,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/monthly-report.tsx,303,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/recurring.tsx,76,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/recurring.tsx,85,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/recurring.tsx,92,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/rules.tsx,49,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/rules.tsx,60,
+@tanstack/react-query,TQ-QUERY-001,Open,src/routes/_app/settings.tsx,133,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,98,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,191,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,196,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,303,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,315,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,520,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,529,
+@tanstack/react-query,TQ-QUERY-001,Open,src/routes/_app/spaces/$spaceId.tsx,632,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,633,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/$spaceId.tsx,641,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/spaces/index.tsx,42,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/tags.tsx,45,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/tags.tsx,50,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/wallets.tsx,57,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/wallets.tsx,69,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/wallets.tsx,82,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/_app/year-in-review.tsx,59,
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/auth-page.tsx,129,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/recurring-form.tsx,47,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/transaction-form.tsx,144,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/lib/queries.ts,224,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/categories.tsx,53,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/goals.tsx,44,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/goals.tsx,205,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/import.tsx,154,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/index.tsx,58,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/index.tsx,351,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/invite/$token.tsx,32,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/monthly-report.tsx,68,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/monthly-report.tsx,69,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/recurring.tsx,59,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/recurring.tsx,60,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/reports.tsx,46,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/reports.tsx,47,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/reports.tsx,48,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/reports.tsx,49,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/reports.tsx,50,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/reports.tsx,51,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/rules.tsx,39,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/rules.tsx,40,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/spaces/$spaceId.tsx,85,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/tags.tsx,34,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/_app/wallets.tsx,45,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,40,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,46,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,51,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,57,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,64,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,73,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,82,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,89,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,95,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,101,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,107,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,113,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,119,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,125,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,131,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,137,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,143,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,149,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,155,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,161,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,167,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,173,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,179,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,186,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,194,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,200,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,206,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,212,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/lib/queries.ts,218,
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/account-data.tsx,131,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/account-security.tsx,156,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/account-security.tsx,443,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/account-security.tsx,539,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/account-security.tsx,541,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/activity-filters.tsx,33,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/auth-page.tsx,129,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/command-palette.tsx,100,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/command-palette.tsx,109,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/insights.tsx,14,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/member-balances.tsx,15,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/notification-settings.tsx,36,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/recurring-form.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/transaction-form.tsx,144,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/transaction-form.tsx,982,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,40,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,46,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,51,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,57,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,64,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,73,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,82,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,89,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,95,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,101,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,107,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,113,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,119,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,125,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,131,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,137,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,143,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,149,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,155,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,161,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,167,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,173,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,179,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,186,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,194,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,200,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,206,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,212,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/lib/queries.ts,218,
+@tanstack/react-query,TQ-QUERY-006,Open,src/lib/queries.ts,224,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/activity.tsx,62,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/ask.tsx,24,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/budgets.tsx,69,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/categories.tsx,53,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/goals.tsx,44,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/goals.tsx,205,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/import.tsx,154,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/import.tsx,480,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/index.tsx,58,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/index.tsx,223,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/index.tsx,351,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/index.tsx,410,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/invite/$token.tsx,32,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/monthly-report.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/monthly-report.tsx,69,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/monthly-report.tsx,302,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/recurring.tsx,59,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/recurring.tsx,60,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/reports.tsx,46,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/reports.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/reports.tsx,48,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/reports.tsx,49,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/reports.tsx,50,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/reports.tsx,51,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/rules.tsx,39,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/rules.tsx,40,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/settings.tsx,133,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/spaces/$spaceId.tsx,85,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/spaces/$spaceId.tsx,632,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/tags.tsx,34,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/wallets.tsx,45,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/_app/year-in-review.tsx,59,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-008,Passed,src/lib/queries.ts,73,
+@tanstack/react-query,TQ-QUERY-008,Open,src/routes/_app/activity.tsx,62,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/account-data.tsx,131,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/account-security.tsx,156,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/account-security.tsx,443,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/account-security.tsx,539,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/account-security.tsx,541,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/activity-filters.tsx,33,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/command-palette.tsx,100,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/command-palette.tsx,109,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/insights.tsx,14,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/member-balances.tsx,15,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/notification-settings.tsx,36,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/transaction-form.tsx,982,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/activity.tsx,62,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/ask.tsx,24,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/budgets.tsx,69,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/import.tsx,480,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/index.tsx,223,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/index.tsx,410,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/monthly-report.tsx,302,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/settings.tsx,133,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/spaces/$spaceId.tsx,632,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/_app/year-in-review.tsx,59,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-013,Passed,src/integrations/tanstack-query/root-provider.tsx,4,
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/account-data.tsx,131,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/account-security.tsx,156,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/account-security.tsx,443,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/account-security.tsx,539,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/account-security.tsx,541,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/activity-filters.tsx,33,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/auth-page.tsx,129,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/command-palette.tsx,100,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/command-palette.tsx,109,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/insights.tsx,14,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/member-balances.tsx,15,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/notification-settings.tsx,36,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/recurring-form.tsx,47,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/transaction-form.tsx,144,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/transaction-form.tsx,982,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,40,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,46,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,51,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,57,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,64,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,73,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,82,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,89,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,95,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,101,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,107,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,113,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,119,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,125,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,131,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,137,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,143,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,149,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,155,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,161,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,167,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,173,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,179,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,186,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,194,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,200,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,206,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,212,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/lib/queries.ts,218,
+@tanstack/react-query,TQ-QUERY-014,Open,src/lib/queries.ts,224,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/activity.tsx,62,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/ask.tsx,24,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/budgets.tsx,69,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/categories.tsx,53,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/goals.tsx,44,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/goals.tsx,205,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/import.tsx,154,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/import.tsx,480,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/index.tsx,58,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/index.tsx,223,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/index.tsx,351,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/index.tsx,410,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/invite/$token.tsx,32,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/monthly-report.tsx,68,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/monthly-report.tsx,69,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/monthly-report.tsx,302,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/recurring.tsx,59,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/recurring.tsx,60,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/reports.tsx,46,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/reports.tsx,47,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/reports.tsx,48,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/reports.tsx,49,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/reports.tsx,50,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/reports.tsx,51,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/rules.tsx,39,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/rules.tsx,40,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/settings.tsx,133,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/spaces/$spaceId.tsx,85,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/spaces/$spaceId.tsx,632,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/tags.tsx,34,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/wallets.tsx,45,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/_app/year-in-review.tsx,59,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/account-data.tsx,131,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/account-security.tsx,156,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/account-security.tsx,157,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/account-security.tsx,443,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/account-security.tsx,447,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/account-security.tsx,460,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/account-security.tsx,539,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/account-security.tsx,541,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/account-security.tsx,545,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/activity-filters.tsx,33,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/auth-page.tsx,129,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/command-palette.tsx,100,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/command-palette.tsx,109,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/insights.tsx,14,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/member-balances.tsx,15,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/member-balances.tsx,16,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/notification-settings.tsx,36,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/recurring-form.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/transaction-form.tsx,144,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/transaction-form.tsx,982,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/lib/mutations.ts,119,
+@tanstack/react-query,TQ-QUERY-015,Open,src/lib/queries.ts,224,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/activity.tsx,62,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/ask.tsx,24,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/ask.tsx,27,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/budgets.tsx,69,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/budgets.tsx,340,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/budgets.tsx,349,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/categories.tsx,53,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/categories.tsx,65,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/categories.tsx,79,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/categories.tsx,94,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/categories.tsx,105,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/categories.tsx,116,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/goals.tsx,44,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/goals.tsx,56,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/goals.tsx,63,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/goals.tsx,205,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/import.tsx,154,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/import.tsx,480,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/import.tsx,482,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/index.tsx,58,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/index.tsx,223,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/index.tsx,351,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/index.tsx,410,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/invite/$token.tsx,32,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/invite/$token.tsx,39,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/monthly-report.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/monthly-report.tsx,69,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/monthly-report.tsx,302,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/monthly-report.tsx,303,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/recurring.tsx,59,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/recurring.tsx,60,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/recurring.tsx,76,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/recurring.tsx,85,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/recurring.tsx,92,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/reports.tsx,46,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/reports.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/reports.tsx,48,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/reports.tsx,49,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/reports.tsx,50,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/reports.tsx,51,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/rules.tsx,39,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/rules.tsx,40,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/rules.tsx,49,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/rules.tsx,60,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/settings.tsx,133,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/spaces/$spaceId.tsx,85,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,98,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,191,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,196,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,303,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,315,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,520,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,529,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/spaces/$spaceId.tsx,632,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,633,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/$spaceId.tsx,641,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/spaces/index.tsx,42,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/tags.tsx,34,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/tags.tsx,45,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/tags.tsx,50,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/wallets.tsx,45,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/wallets.tsx,57,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/wallets.tsx,69,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/routes/_app/wallets.tsx,82,
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/_app/year-in-review.tsx,59,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/account-data.tsx,131,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/account-security.tsx,156,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/account-security.tsx,443,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/account-security.tsx,539,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/account-security.tsx,541,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/activity-filters.tsx,33,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/auth-page.tsx,129,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/command-palette.tsx,100,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/command-palette.tsx,109,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/insights.tsx,14,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/member-balances.tsx,15,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/notification-settings.tsx,36,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/recurring-form.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/transaction-form.tsx,144,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/transaction-form.tsx,982,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,40,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,46,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,51,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,57,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,64,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,73,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,82,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,89,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,95,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,101,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,107,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,113,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,119,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,125,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,131,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,137,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,143,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,149,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,155,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,161,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,167,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,173,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,179,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,186,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,194,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,200,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,206,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,212,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/lib/queries.ts,218,
+@tanstack/react-query,TQ-QUERY-016,Open,src/lib/queries.ts,224,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/activity.tsx,62,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/ask.tsx,24,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/budgets.tsx,69,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/categories.tsx,53,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/goals.tsx,44,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/goals.tsx,205,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/import.tsx,154,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/import.tsx,480,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/index.tsx,58,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/index.tsx,223,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/index.tsx,351,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/index.tsx,410,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/invite/$token.tsx,32,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/monthly-report.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/monthly-report.tsx,69,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/monthly-report.tsx,302,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/recurring.tsx,59,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/recurring.tsx,60,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/reports.tsx,46,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/reports.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/reports.tsx,48,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/reports.tsx,49,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/reports.tsx,50,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/reports.tsx,51,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/rules.tsx,39,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/rules.tsx,40,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/settings.tsx,133,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/spaces/$spaceId.tsx,85,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/spaces/$spaceId.tsx,632,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/tags.tsx,34,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/wallets.tsx,45,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/_app/year-in-review.tsx,59,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/account-data.tsx,131,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/account-security.tsx,156,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/account-security.tsx,443,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/account-security.tsx,539,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/account-security.tsx,541,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/activity-filters.tsx,33,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/auth-page.tsx,129,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/command-palette.tsx,100,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/command-palette.tsx,109,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/insights.tsx,14,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/member-balances.tsx,15,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/notification-settings.tsx,36,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/recurring-form.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/transaction-form.tsx,144,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/transaction-form.tsx,982,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,40,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,46,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,51,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,57,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,64,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,73,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,82,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,89,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,95,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,101,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,107,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,113,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,119,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,125,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,131,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,137,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,143,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,149,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,155,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,161,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,167,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,173,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,179,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,186,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,194,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,200,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,206,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,212,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/lib/queries.ts,218,
+@tanstack/react-query,TQ-QUERY-017,Open,src/lib/queries.ts,224,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/activity.tsx,62,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/ask.tsx,24,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/budgets.tsx,69,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/categories.tsx,53,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/goals.tsx,44,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/goals.tsx,205,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/import.tsx,154,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/import.tsx,480,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/index.tsx,58,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/index.tsx,223,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/index.tsx,351,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/index.tsx,410,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/invite/$token.tsx,32,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/monthly-report.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/monthly-report.tsx,69,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/monthly-report.tsx,302,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/recurring.tsx,59,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/recurring.tsx,60,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/reports.tsx,46,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/reports.tsx,47,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/reports.tsx,48,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/reports.tsx,49,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/reports.tsx,50,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/reports.tsx,51,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/rules.tsx,39,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/rules.tsx,40,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/settings.tsx,133,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/spaces/$spaceId.tsx,85,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/spaces/$spaceId.tsx,632,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/tags.tsx,34,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/wallets.tsx,45,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/_app/year-in-review.tsx,59,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/account-data.tsx,131,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/account-security.tsx,156,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/account-security.tsx,443,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/account-security.tsx,539,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/account-security.tsx,541,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/activity-filters.tsx,33,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/command-palette.tsx,100,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/command-palette.tsx,109,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/insights.tsx,14,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/member-balances.tsx,15,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/notification-settings.tsx,36,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/transaction-form.tsx,982,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,40,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,46,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,51,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,57,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,64,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,73,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,82,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,89,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,95,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,101,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,107,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,113,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,119,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,125,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,131,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,137,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,143,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,149,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,155,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,161,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,167,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,173,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,179,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,186,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,194,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,200,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,206,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,212,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/lib/queries.ts,218,
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/activity.tsx,62,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/ask.tsx,24,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/budgets.tsx,69,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/import.tsx,480,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/index.tsx,223,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/index.tsx,410,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/monthly-report.tsx,302,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/settings.tsx,133,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/spaces/$spaceId.tsx,632,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/_app/year-in-review.tsx,59,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-router,TQ-ROUTER-004,Open,src/router.tsx,27,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_app.tsx,29,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_app.tsx,30,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_app/welcome.tsx,30,
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/sign-in.tsx,27,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/sign-up.tsx,25,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/start.tsx,29,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-010,Passed,src/router.tsx,27,
+@tanstack/react-router,TQ-ROUTER-016,Passed,src/router.tsx,27,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/app-nav.tsx,45,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/app-nav.tsx,127,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/app-nav.tsx,161,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/app-nav.tsx,206,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/back-link.tsx,14,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/cash-flow-chart.tsx,168,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/demo-banner.tsx,20,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/insights.tsx,66,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/insights.tsx,86,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/public-page.tsx,50,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/public-page.tsx,82,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/public-page.tsx,86,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/route-status.tsx,49,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/route-status.tsx,63,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/space-switcher.tsx,89,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/transaction-form.tsx,352,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/ask.tsx,50,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/budgets.tsx,98,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/budgets.tsx,122,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/index.tsx,90,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/index.tsx,139,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/index.tsx,177,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/index.tsx,363,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/index.tsx,421,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/invite/$token.tsx,128,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/monthly-report.tsx,92,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/monthly-report.tsx,112,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/more.tsx,119,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/reports.tsx,61,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/reports.tsx,67,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/spaces/$spaceId.tsx,109,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/spaces/index.tsx,72,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/tags.tsx,77,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/_app/welcome.tsx,201,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/about.tsx,55,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/faq.tsx,30,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/forgot-password.tsx,70,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/privacy.tsx,66,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/reset-password.tsx,38,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/sign-in.tsx,69,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/sign-in.tsx,99,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/sign-up.tsx,100,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/start.tsx,103,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/start.tsx,118,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/start.tsx,181,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/terms.tsx,32,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/two-factor.tsx,90,
+@tanstack/react-router,TQ-ROUTER-018,Passed,src/router.tsx,27,
+@vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,30,
+@vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,30,
+@vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,30,
+@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,30,
+@vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,30,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,30,
+zod,ZOD-015,Passed,src/lib/auth.ts,124,
+zod,ZOD-023,Passed,src/env.ts,12,
+zod,ZOD-023,Passed,src/env.ts,18,
+zod,ZOD-023,Passed,src/env.ts,22,
+zod,ZOD-023,Passed,src/env.ts,28,
+zod,ZOD-023,Passed,src/env.ts,32,
+zod,ZOD-023,Passed,src/env.ts,39,
+zod,ZOD-023,Passed,src/env.ts,43,
+zod,ZOD-023,Passed,src/env.ts,49,
+zod,ZOD-023,Passed,src/env.ts,53,
+zod,ZOD-023,Passed,src/env.ts,59,
+zod,ZOD-023,Passed,src/env.ts,66,
+zod,ZOD-023,Passed,src/env.ts,70,
+zod,ZOD-025,Passed,src/env.ts,12,
+zod,ZOD-025,Passed,src/env.ts,18,
+zod,ZOD-025,Passed,src/env.ts,22,
+zod,ZOD-025,Passed,src/env.ts,28,
+zod,ZOD-025,Passed,src/env.ts,32,
+zod,ZOD-025,Passed,src/env.ts,39,
+zod,ZOD-025,Passed,src/env.ts,43,
+zod,ZOD-025,Passed,src/env.ts,49,
+zod,ZOD-025,Passed,src/env.ts,53,
+zod,ZOD-025,Passed,src/env.ts,59,
+zod,ZOD-025,Passed,src/env.ts,66,
+zod,ZOD-025,Passed,src/env.ts,70,
+zod,ZOD-027,Passed,src/components/auth-page.tsx,17,
+zod,ZOD-027,Passed,src/components/space-settings-form.tsx,18,
+zod,ZOD-027,Passed,src/components/transaction-form.tsx,78,
+zod,ZOD-027,Passed,src/components/transaction-form.tsx,93,
+zod,ZOD-027,Passed,src/env.ts,5,
+zod,ZOD-027,Passed,src/lib/import.ts,61,
+zod,ZOD-027,Passed,src/lib/transaction-filters.ts,8,
+zod,ZOD-027,Passed,src/routes/_app/budgets.tsx,42,
+zod,ZOD-027,Passed,src/routes/_app/index.tsx,35,
+zod,ZOD-027,Passed,src/routes/_app/monthly-report.tsx,22,
+zod,ZOD-027,Passed,src/routes/_app/year-in-review.tsx,20,
+zod,ZOD-027,Passed,src/routes/reset-password.tsx,16,
+zod,ZOD-027,Passed,src/server/ai.ts,49,
+zod,ZOD-027,Passed,src/server/ai.ts,147,
+zod,ZOD-027,Passed,src/server/ai.ts,238,
+zod,ZOD-027,Passed,src/server/ai.ts,244,
+zod,ZOD-027,Passed,src/server/ask.ts,55,
+zod,ZOD-027,Passed,src/server/ask.ts,100,
+zod,ZOD-027,Passed,src/server/ask.ts,155,
+zod,ZOD-027,Passed,src/server/ask.ts,180,
+zod,ZOD-027,Passed,src/server/ask.ts,208,
+zod,ZOD-027,Passed,src/server/devices.ts,39,
+zod,ZOD-027,Passed,src/server/import.ts,69,
+zod,ZOD-027,Passed,src/server/import.ts,193,
+zod,ZOD-027,Passed,src/server/ledger.ts,203,
+zod,ZOD-027,Passed,src/server/notifications.ts,48,
+zod,ZOD-027,Passed,src/server/notifications.ts,62,
+zod,ZOD-027,Passed,src/server/notifications.ts,64,
+zod,ZOD-027,Passed,src/server/notifications.ts,92,
+zod,ZOD-027,Passed,src/server/rules.ts,34,
+zod,ZOD-027,Passed,src/server/space-admin.ts,88,
+zod,ZOD-027,Passed,src/server/space-admin.ts,374,
+zod,ZOD-027,Passed,src/server/spaces.ts,13,
+zod,ZOD-027,Passed,src/server/transactions.ts,186,
+zod,ZOD-029,Passed,src/components/space-settings-form.tsx,24,
+zod,ZOD-029,Passed,src/components/transaction-form.tsx,80,
+zod,ZOD-029,Passed,src/lib/import.ts,63,
+zod,ZOD-029,Passed,src/lib/transaction-filters.ts,16,
+zod,ZOD-029,Passed,src/routes/_app/index.tsx,38,
+zod,ZOD-029,Open,src/server/ai.ts,67,Unresolved argument of zod#z.enum
+zod,ZOD-029,Open,src/server/ai.ts,146,Unresolved argument of zod#z.enum
+zod,ZOD-029,Passed,src/server/ai.ts,148,
+zod,ZOD-029,Passed,src/server/ask.ts,101,
+zod,ZOD-029,Passed,src/server/ask.ts,104,
+zod,ZOD-029,Passed,src/server/categories.ts,55,
+zod,ZOD-029,Passed,src/server/recurring.ts,133,
+zod,ZOD-029,Passed,src/server/recurring.ts,141,
+zod,ZOD-029,Passed,src/server/rules.ts,35,
+zod,ZOD-029,Passed,src/server/space-admin.ts,94,
+zod,ZOD-029,Passed,src/server/space-admin.ts,276,
+zod,ZOD-029,Passed,src/server/space-admin.ts,462,
+zod,ZOD-029,Passed,src/server/transactions.ts,171,
+zod,ZOD-029,Passed,src/server/wallets.ts,51,
+zod,ZOD-029,Passed,src/server/wallets.ts,52,
+zod,ZOD-031,Passed,src/components/transaction-form.tsx,91,
+zod,ZOD-031,Passed,src/components/transaction-form.tsx,93,
+zod,ZOD-031,Passed,src/server/ai.ts,242,
+zod,ZOD-031,Passed,src/server/ask.ts,53,
+zod,ZOD-031,Passed,src/server/categories.ts,287,
+zod,ZOD-031,Passed,src/server/import.ts,32,
+zod,ZOD-031,Passed,src/server/import.ts,89,
+zod,ZOD-031,Passed,src/server/import.ts,187,
+zod,ZOD-031,Passed,src/server/rules.ts,49,
+zod,ZOD-031,Passed,src/server/transactions.ts,180,
+zod,ZOD-031,Passed,src/server/transactions.ts,184,
+zod,ZOD-031,Passed,src/server/wallets.ts,155,
+zod,ZOD-056,Passed,src/components/auth-page.tsx,18,
+zod,ZOD-056,Passed,src/components/space-settings-form.tsx,19,
+zod,ZOD-056,Passed,src/components/space-settings-form.tsx,25,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,69,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,82,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,83,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,84,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,85,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,86,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,90,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,91,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,92,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,93,
+zod,ZOD-056,Passed,src/components/transaction-form.tsx,93,
+zod,ZOD-056,Passed,src/env.ts,7,
+zod,ZOD-056,Passed,src/env.ts,14,
+zod,ZOD-056,Passed,src/env.ts,20,
+zod,ZOD-056,Passed,src/env.ts,24,
+zod,ZOD-056,Passed,src/env.ts,30,
+zod,ZOD-056,Passed,src/env.ts,34,
+zod,ZOD-056,Passed,src/env.ts,41,
+zod,ZOD-056,Passed,src/env.ts,45,
+zod,ZOD-056,Passed,src/env.ts,51,
+zod,ZOD-056,Passed,src/env.ts,55,
+zod,ZOD-056,Passed,src/env.ts,61,
+zod,ZOD-056,Passed,src/env.ts,68,
+zod,ZOD-056,Passed,src/env.ts,72,
+zod,ZOD-056,Passed,src/env.ts,74,
+zod,ZOD-056,Passed,src/env.ts,76,
+zod,ZOD-056,Passed,src/lib/auth.ts,130,
+zod,ZOD-056,Passed,src/lib/import.ts,68,
+zod,ZOD-056,Passed,src/lib/transaction-filters.ts,10,
+zod,ZOD-056,Passed,src/lib/transaction-filters.ts,23,
+zod,ZOD-056,Passed,src/lib/transaction-filters.ts,24,
+zod,ZOD-056,Passed,src/routes/reset-password.tsx,17,
+zod,ZOD-056,Passed,src/routes/reset-password.tsx,18,
+zod,ZOD-056,Passed,src/server/ai.ts,30,
+zod,ZOD-056,Passed,src/server/ai.ts,50,
+zod,ZOD-056,Passed,src/server/ai.ts,53,
+zod,ZOD-056,Passed,src/server/ai.ts,57,
+zod,ZOD-056,Passed,src/server/ai.ts,61,
+zod,ZOD-056,Passed,src/server/ai.ts,62,
+zod,ZOD-056,Open,src/server/ai.ts,68,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/server/ai.ts,127,
+zod,ZOD-056,Passed,src/server/ai.ts,146,
+zod,ZOD-056,Passed,src/server/ai.ts,152,
+zod,ZOD-056,Passed,src/server/ai.ts,158,
+zod,ZOD-056,Passed,src/server/ai.ts,162,
+zod,ZOD-056,Passed,src/server/ai.ts,229,
+zod,ZOD-056,Passed,src/server/ai.ts,239,
+zod,ZOD-056,Passed,src/server/ai.ts,245,
+zod,ZOD-056,Passed,src/server/ai.ts,246,
+zod,ZOD-056,Passed,src/server/ai.ts,251,
+zod,ZOD-056,Passed,src/server/ask.ts,51,
+zod,ZOD-056,Passed,src/server/ask.ts,56,
+zod,ZOD-056,Passed,src/server/ask.ts,57,
+zod,ZOD-056,Passed,src/server/ask.ts,105,
+zod,ZOD-056,Passed,src/server/ask.ts,109,
+zod,ZOD-056,Passed,src/server/balances.ts,107,
+zod,ZOD-056,Passed,src/server/balances.ts,108,
+zod,ZOD-056,Passed,src/server/budgets.ts,260,
+zod,ZOD-056,Passed,src/server/categories.ts,49,
+zod,ZOD-056,Passed,src/server/categories.ts,56,
+zod,ZOD-056,Passed,src/server/categories.ts,59,
+zod,ZOD-056,Passed,src/server/categories.ts,154,
+zod,ZOD-056,Passed,src/server/devices.ts,39,
+zod,ZOD-056,Passed,src/server/goals.ts,65,
+zod,ZOD-056,Passed,src/server/import.ts,32,
+zod,ZOD-056,Passed,src/server/import.ts,79,
+zod,ZOD-056,Passed,src/server/import.ts,191,
+zod,ZOD-056,Passed,src/server/ledger.ts,255,
+zod,ZOD-056,Passed,src/server/notifications.ts,49,
+zod,ZOD-056,Passed,src/server/notifications.ts,50,
+zod,ZOD-056,Passed,src/server/notifications.ts,63,
+zod,ZOD-056,Passed,src/server/notifications.ts,65,
+zod,ZOD-056,Passed,src/server/notifications.ts,66,
+zod,ZOD-056,Passed,src/server/notifications.ts,92,
+zod,ZOD-056,Passed,src/server/receipts.ts,25,
+zod,ZOD-056,Passed,src/server/recurring.ts,123,
+zod,ZOD-056,Passed,src/server/recurring.ts,224,
+zod,ZOD-056,Passed,src/server/rules.ts,36,
+zod,ZOD-056,Passed,src/server/space-admin.ts,89,
+zod,ZOD-056,Passed,src/server/space-admin.ts,278,
+zod,ZOD-056,Passed,src/server/space-admin.ts,374,
+zod,ZOD-056,Passed,src/server/space-admin.ts,461,
+zod,ZOD-056,Passed,src/server/space-admin.ts,495,
+zod,ZOD-056,Passed,src/server/tags.ts,44,
+zod,ZOD-056,Passed,src/server/tags.ts,49,
+zod,ZOD-056,Passed,src/server/transactions.ts,117,
+zod,ZOD-056,Passed,src/server/transactions.ts,161,
+zod,ZOD-056,Passed,src/server/transactions.ts,182,
+zod,ZOD-056,Passed,src/server/wallets.ts,46,
+zod,ZOD-056,Passed,src/server/wallets.ts,58,
+zod,ZOD-056,Passed,src/server/wallets.ts,61,
+zod,ZOD-056,Passed,src/server/wallets.ts,141,
+zustand,ZUSTAND-003,Passed,src/stores/command-palette.ts,11,
+zustand,ZUSTAND-003,Passed,src/stores/command-palette.ts,29,
+zustand,ZUSTAND-003,Passed,src/stores/quick-add.ts,26,
+zustand,ZUSTAND-004,Passed,src/stores/command-palette.ts,11,
+zustand,ZUSTAND-004,Passed,src/stores/command-palette.ts,29,
+zustand,ZUSTAND-004,Passed,src/stores/quick-add.ts,26,

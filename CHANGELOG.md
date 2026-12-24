@@ -4,6 +4,9 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
+### Added
+- `reports/`: the results of these packs on public GitHub projects, with one page and one list of checks per project ([format](reports/FORMAT.md)).
+
 ## v2026.12.24 - 2026-12-24
 
 Needs `code-assist` 0.1.0-pre.20 or later. Older versions reject 20 of these packs: `@anthropic-ai/sdk`, `@mikro-orm/core`, `@mikro-orm/postgresql`, `@nestjs/core`, `@nestjs/cqrs`, `@nestjs/platform-fastify`, `ai`, `date-fns`, `drizzle-orm`, `elysia`, `helmet`, `jose`, `mongoose`, `mysql2`, `next`, `openai`, `rxjs`, `supertest`, `typeorm` and `zod`. This release is therefore not marked as latest on GitHub, and older versions keep getting `v2026.12.19.6`. Update the plugin first.

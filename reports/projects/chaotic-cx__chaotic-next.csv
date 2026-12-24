@@ -1,0 +1,2264 @@
+library,rule,outcome,file,line,reason
+better-auth,BETTER-AUTH-003,Passed,backend/src/auth/auth.ts,154,
+better-auth,BETTER-AUTH-004,Open,backend/src/auth/auth.ts,154,Cannot verify better-auth#betterAuth secret
+better-auth,BETTER-AUTH-005,Not applicable,backend/src/auth/auth.ts,154,
+ioredis,IOREDIS-004,Not applicable,package.json,1,
+ioredis,IOREDIS-009,Open,backend/src/builder/builder.service.ts,97,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,backend/src/health/redis.health.ts,12,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-010,Open,backend/src/builder/builder.service.ts,97,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,backend/src/health/redis.health.ts,12,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-011,Open,backend/src/builder/builder.service.ts,97,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Not applicable,backend/src/health/redis.health.ts,12,
+ioredis,IOREDIS-016,Open,backend/src/builder/builder.service.ts,97,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,backend/src/health/redis.health.ts,12,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-017,Open,backend/src/builder/builder.service.ts,97,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,backend/src/health/redis.health.ts,12,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,backend/src/builder/builder.service.ts,97,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,backend/src/health/redis.health.ts,12,Cannot verify ioredis#default himportFieldsets
+@nestjs/cache-manager,NEST-CACHE-002,Passed,backend/src/cache/lru-cache.module.ts,8,
+@nestjs/config,NEST-CONFIG-001,Passed,backend/src/app.module.ts,40,
+@nestjs/config,NEST-CONFIG-002,Passed,backend/src/builder/builder.module.ts,28,
+@nestjs/config,NEST-CONFIG-002,Passed,backend/src/diff-scan/diff-scan.module.ts,23,
+@nestjs/config,NEST-CONFIG-002,Passed,backend/src/diff-scan/diff-scan.module.ts,24,
+@nestjs/config,NEST-CONFIG-002,Passed,backend/src/repo-manager/repo-manager.module.ts,23,
+@nestjs/config,NEST-CONFIG-003,Passed,backend/src/config/app.config.ts,3,
+@nestjs/config,NEST-CONFIG-003,Passed,backend/src/config/aur.config.ts,3,
+@nestjs/config,NEST-CONFIG-003,Passed,backend/src/config/builder.config.ts,18,
+@nestjs/config,NEST-CONFIG-003,Passed,backend/src/config/portable-builder.config.ts,38,
+@nestjs/config,NEST-CONFIG-003,Passed,backend/src/config/repo-manager.config.ts,3,
+@nestjs/config,NEST-CONFIG-003,Passed,backend/src/config/virustotal.config.ts,3,
+@nestjs/config,NEST-CONFIG-004,Passed,backend/src/app.module.ts,40,
+@nestjs/config,NEST-CONFIG-005,Open,backend/src/app.module.ts,40,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/admin/admin.controller.ts,78,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/aur/aur.controller.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/builder/build-api.controller.ts,42,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/builder/builder.controller.ts,104,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/builder/package-logs.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/events/event.controller.ts,8,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/gitlab/gitlab.controller.ts,129,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/health/health.controller.ts,23,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/issue-tracker/issue-tracker.controller.ts,29,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/metrics/metrics.controller.ts,25,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/notifications/notification.controller.ts,18,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/portable-builder/portable-builder.controller.ts,33,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/repo-manager/repo-manager.controller.ts,40,
+@nestjs/core,NEST-CTRL-002,Passed,backend/src/router/router.controller.ts,25,
+@nestjs/core,NEST-DI-002,Open,backend/src/main.ts,26,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,backend/src/main.ts,30,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,backend/src/main.ts,26,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,backend/src/main.ts,30,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.controller.ts,84,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.controller.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,113,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,114,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,115,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,116,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,117,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,118,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,119,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,121,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,122,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,123,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,124,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,125,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/admin/admin.service.ts,126,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/api/all-exceptions.filter.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/aur/aur.controller.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/aur/aur.service.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/aur/aur.service.ts,16,unavailable value CACHE_MANAGER at backend/src/aur/aur.service.ts:16
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-api.controller.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-api.controller.ts,49,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-api.controller.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-api.controller.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-class-suggester.service.ts,33,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-class-sync.service.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-class-sync.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-class-sync.service.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-class-sync.service.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-dependency-issue.subscriber.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-dependency-issue.subscriber.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-dependency-issue.subscriber.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-failure-notifier.service.ts,60,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-failure-notifier.service.ts,61,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-failure-notifier.service.ts,62,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-failure-notifier.service.ts,63,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-log.service.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-log.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/build-log.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.controller.ts,108,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.controller.ts,109,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,73,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,75,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,77,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,79,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,81,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,83,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,84,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,87,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,88,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,89,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,90,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/builder.service.ts,91,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/database-cleanup.service.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/database-cleanup.service.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/database-cleanup.service.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/database-cleanup.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/database-cleanup.service.ts,52,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/entity-lookup.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/entity-lookup.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/entity-lookup.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/entity-lookup.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/builder/package-logs.controller.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-auth.service.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-auth.service.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-auth.service.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-mirror.service.ts,37,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-mirror.service.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-scan.service.ts,76,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-scan.service.ts,77,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-scan.service.ts,78,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-scan.service.ts,79,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-scan.service.ts,80,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-scan.service.ts,83,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/aur-scan.service.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/diff-scan.service.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/diff-scan.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/diff-scan.service.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/diff-scan.service.ts,49,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/llm-scan.service.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/llm-scan.service.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/rule-data.service.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/rule-data.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/virustotal.service.ts,43,unavailable value CACHE_MANAGER at backend/src/diff-scan/virustotal.service.ts:43
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/virustotal.service.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/virustotal.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/diff-scan/virustotal.service.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/events/event.controller.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-api.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-api.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-api.service.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-job-trace.service.ts,33,unavailable value CACHE_MANAGER at backend/src/gitlab/gitlab-job-trace.service.ts:33
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-job-trace.service.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,189,unavailable value CACHE_MANAGER at backend/src/gitlab/gitlab-merge-request.service.ts:189
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,190,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,191,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,192,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,193,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,194,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,195,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,196,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,197,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-merge-request.service.ts,199,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-package-ops.service.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-package-ops.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-package-ops.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-package-ops.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-package-ops.service.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-package-ops.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-pipeline.service.ts,38,unavailable value CACHE_MANAGER at backend/src/gitlab/gitlab-pipeline.service.ts:38
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-pipeline.service.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-pipeline.service.ts,40,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-pipeline.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-pipeline.service.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab-pipeline.service.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab.controller.ts,136,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab.controller.ts,137,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab.controller.ts,138,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab.controller.ts,139,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab.controller.ts,140,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab.controller.ts,141,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/gitlab/gitlab.controller.ts,142,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/health/db.health.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/health/health.controller.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/health/health.controller.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/health/redis.health.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/github-issues.service.ts,60,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/github-issues.service.ts,61,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/github-issues.service.ts,62,unavailable value CACHE_MANAGER at backend/src/issue-tracker/github-issues.service.ts:62
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-closure.subscriber.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-closure.subscriber.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-closure.subscriber.ts,49,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-closure.subscriber.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.controller.ts,33,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.controller.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.controller.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.service.ts,55,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.service.ts,56,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.service.ts,57,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.service.ts,58,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.service.ts,60,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/issue-tracker/issue-tracker.service.ts,62,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/metrics/metrics.controller.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/metrics/metrics.service.ts,90,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/metrics/metrics.service.ts,91,unavailable value CACHE_MANAGER at backend/src/metrics/metrics.service.ts:91
+@nestjs/core,NEST-DI-006,Open,backend/src/metrics/metrics.service.ts,92,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/metrics/metrics.service.ts,93,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/notifications/notification.controller.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/notifications/notification.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/notifications/notification.service.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/notifications/notification.service.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/notifications/notification.service.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/artifact-scan.service.ts,97,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/artifact-scan.service.ts,98,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/artifact-scan.service.ts,99,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/artifact-scan.service.ts,100,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/artifact-scan.service.ts,101,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/docker.service.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/docker.service.ts,31,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/portable-builder.controller.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/portable-builder.service.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/portable-builder.service.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/portable-builder.service.ts,87,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/portable-builder.service.ts,88,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/portable-builder/portable-builder.service.ts,89,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/arch-mirror.service.ts,78,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/arch-mirror.service.ts,80,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/arch-mirror.service.ts,82,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/arch-mirror.service.ts,84,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/arch-mirror.service.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/arch-mirror.service.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/bump/bump.service.ts,67,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/repo-manager/bump/bump.service.ts,69,
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/bump/bump.service.ts,71,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/bump/bump.service.ts,72,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/chaotic-index.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/chaotic-index.service.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/chaotic-index.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/chaotic-index.service.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/chaotic-index.service.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/chaotic-index.service.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/compute/signal-compute.client.ts,37,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/compute/signal-compute.client.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/compute/signal-compute.client.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/compute/signal-compute.client.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.controller.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.controller.ts,47,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,82,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,83,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,84,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,87,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,89,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,91,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,93,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,94,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,95,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,96,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,97,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,98,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,backend/src/repo-manager/repo-manager.service.ts,99,
+@nestjs/core,NEST-DI-006,Passed,backend/src/repo-manager/repo-manager.service.ts,100,
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-manager.service.ts,101,unavailable value CACHE_MANAGER at backend/src/repo-manager/repo-manager.service.ts:101
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-rw/repo-reader.ts,64,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/repo-rw/repo-writer.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/rebuild-triggers.service.ts,40,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/rebuild-triggers.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/rebuild-triggers.service.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/rebuild-triggers.service.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/rebuild-triggers.service.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/signal-scan.service.ts,49,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/signal-scan.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/repo-manager/scan/signal-scan.service.ts,52,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/router/router.controller.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/router/router.service.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/router/router.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,backend/src/router/router.service.ts,25,unavailable value CACHE_MANAGER at backend/src/router/router.service.ts:25
+@nestjs/core,NEST-DI-009,Open,backend/src/admin/admin.controller.ts,84,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/admin/admin.controller.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,113,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,114,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,115,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,116,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,117,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,118,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,119,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,121,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,122,
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,123,
+@nestjs/core,NEST-DI-009,Open,backend/src/admin/admin.service.ts,124,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/admin/admin.service.ts,125,
+@nestjs/core,NEST-DI-009,Open,backend/src/admin/admin.service.ts,126,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/api/all-exceptions.filter.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/aur/aur.controller.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/aur/aur.service.ts,15,
+@nestjs/core,NEST-DI-009,Open,backend/src/aur/aur.service.ts,16,unavailable value CACHE_MANAGER at backend/src/aur/aur.service.ts:16
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-api.controller.ts,48,
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/build-api.controller.ts,49,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/build-api.controller.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-api.controller.ts,51,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-class-suggester.service.ts,33,
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/build-class-sync.service.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/build-class-sync.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/build-class-sync.service.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-class-sync.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-dependency-issue.subscriber.ts,15,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-dependency-issue.subscriber.ts,16,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-dependency-issue.subscriber.ts,17,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-failure-notifier.service.ts,60,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-failure-notifier.service.ts,61,
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/build-failure-notifier.service.ts,62,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-failure-notifier.service.ts,63,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-log.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-log.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/build-log.service.ts,18,
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.controller.ts,108,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.controller.ts,109,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/builder.service.ts,73,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/builder.service.ts,75,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/builder.service.ts,77,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/builder.service.ts,79,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/builder.service.ts,81,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/builder.service.ts,83,
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.service.ts,84,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.service.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.service.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.service.ts,87,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.service.ts,88,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.service.ts,89,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/builder.service.ts,90,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/builder.service.ts,91,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/database-cleanup.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/database-cleanup.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/database-cleanup.service.ts,50,
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/database-cleanup.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/database-cleanup.service.ts,52,
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/entity-lookup.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/entity-lookup.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/builder/entity-lookup.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/entity-lookup.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,backend/src/builder/package-logs.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-auth.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-auth.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-auth.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-mirror.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-mirror.service.ts,38,
+@nestjs/core,NEST-DI-009,Open,backend/src/diff-scan/aur-scan.service.ts,76,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/diff-scan/aur-scan.service.ts,77,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/diff-scan/aur-scan.service.ts,78,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-scan.service.ts,79,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-scan.service.ts,80,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/aur-scan.service.ts,83,
+@nestjs/core,NEST-DI-009,Open,backend/src/diff-scan/aur-scan.service.ts,86,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/diff-scan.service.ts,44,
+@nestjs/core,NEST-DI-009,Open,backend/src/diff-scan/diff-scan.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/diff-scan.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/diff-scan.service.ts,49,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/llm-scan.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/llm-scan.service.ts,36,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/rule-data.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/rule-data.service.ts,12,
+@nestjs/core,NEST-DI-009,Open,backend/src/diff-scan/virustotal.service.ts,43,unavailable value CACHE_MANAGER at backend/src/diff-scan/virustotal.service.ts:43
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/virustotal.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/virustotal.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,backend/src/diff-scan/virustotal.service.ts,46,
+@nestjs/core,NEST-DI-009,Open,backend/src/events/event.controller.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-api.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-api.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-api.service.ts,23,
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-job-trace.service.ts,33,unavailable value CACHE_MANAGER at backend/src/gitlab/gitlab-job-trace.service.ts:33
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-job-trace.service.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,189,unavailable value CACHE_MANAGER at backend/src/gitlab/gitlab-merge-request.service.ts:189
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-merge-request.service.ts,190,
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,191,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,192,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,193,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,194,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,195,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,196,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-merge-request.service.ts,197,
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-merge-request.service.ts,199,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-package-ops.service.ts,19,
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-package-ops.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-package-ops.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-package-ops.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-package-ops.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-package-ops.service.ts,25,
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-pipeline.service.ts,38,unavailable value CACHE_MANAGER at backend/src/gitlab/gitlab-pipeline.service.ts:38
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-pipeline.service.ts,39,
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-pipeline.service.ts,40,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab-pipeline.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-pipeline.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab-pipeline.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,backend/src/gitlab/gitlab.controller.ts,136,
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab.controller.ts,137,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab.controller.ts,138,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab.controller.ts,139,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab.controller.ts,140,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab.controller.ts,141,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/gitlab/gitlab.controller.ts,142,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/health/db.health.ts,8,
+@nestjs/core,NEST-DI-009,Open,backend/src/health/health.controller.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/health/health.controller.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/health/redis.health.ts,9,
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/github-issues.service.ts,60,
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/github-issues.service.ts,61,
+@nestjs/core,NEST-DI-009,Open,backend/src/issue-tracker/github-issues.service.ts,62,unavailable value CACHE_MANAGER at backend/src/issue-tracker/github-issues.service.ts:62
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/issue-closure.subscriber.ts,11,
+@nestjs/core,NEST-DI-009,Open,backend/src/issue-tracker/issue-closure.subscriber.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/issue-closure.subscriber.ts,49,
+@nestjs/core,NEST-DI-009,Open,backend/src/issue-tracker/issue-closure.subscriber.ts,50,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/issue-tracker.controller.ts,33,
+@nestjs/core,NEST-DI-009,Open,backend/src/issue-tracker/issue-tracker.controller.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/issue-tracker.controller.ts,35,
+@nestjs/core,NEST-DI-009,Open,backend/src/issue-tracker/issue-tracker.service.ts,55,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/issue-tracker/issue-tracker.service.ts,56,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/issue-tracker/issue-tracker.service.ts,57,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/issue-tracker.service.ts,58,
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/issue-tracker.service.ts,60,
+@nestjs/core,NEST-DI-009,Passed,backend/src/issue-tracker/issue-tracker.service.ts,62,
+@nestjs/core,NEST-DI-009,Open,backend/src/metrics/metrics.controller.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/metrics/metrics.service.ts,90,
+@nestjs/core,NEST-DI-009,Open,backend/src/metrics/metrics.service.ts,91,unavailable value CACHE_MANAGER at backend/src/metrics/metrics.service.ts:91
+@nestjs/core,NEST-DI-009,Passed,backend/src/metrics/metrics.service.ts,92,
+@nestjs/core,NEST-DI-009,Passed,backend/src/metrics/metrics.service.ts,93,
+@nestjs/core,NEST-DI-009,Open,backend/src/notifications/notification.controller.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/notifications/notification.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,backend/src/notifications/notification.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,backend/src/notifications/notification.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,backend/src/notifications/notification.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,backend/src/portable-builder/artifact-scan.service.ts,97,
+@nestjs/core,NEST-DI-009,Open,backend/src/portable-builder/artifact-scan.service.ts,98,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/portable-builder/artifact-scan.service.ts,99,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/portable-builder/artifact-scan.service.ts,100,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/portable-builder/artifact-scan.service.ts,101,
+@nestjs/core,NEST-DI-009,Passed,backend/src/portable-builder/docker.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,backend/src/portable-builder/docker.service.ts,31,
+@nestjs/core,NEST-DI-009,Open,backend/src/portable-builder/portable-builder.controller.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/portable-builder/portable-builder.service.ts,85,
+@nestjs/core,NEST-DI-009,Passed,backend/src/portable-builder/portable-builder.service.ts,86,
+@nestjs/core,NEST-DI-009,Open,backend/src/portable-builder/portable-builder.service.ts,87,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/portable-builder/portable-builder.service.ts,88,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/portable-builder/portable-builder.service.ts,89,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/arch-mirror.service.ts,78,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/arch-mirror.service.ts,80,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/arch-mirror.service.ts,82,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/arch-mirror.service.ts,84,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/arch-mirror.service.ts,85,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/arch-mirror.service.ts,86,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/bump/bump.service.ts,67,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/bump/bump.service.ts,69,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/bump/bump.service.ts,71,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/bump/bump.service.ts,72,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/chaotic-index.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/chaotic-index.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/chaotic-index.service.ts,25,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/chaotic-index.service.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/chaotic-index.service.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/chaotic-index.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,37,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,39,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,41,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,43,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-manager.controller.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.controller.ts,47,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,82,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,83,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,84,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,85,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,87,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,89,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,91,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-manager.service.ts,93,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-manager.service.ts,94,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-manager.service.ts,95,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-manager.service.ts,96,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-manager.service.ts,97,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,98,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,99,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/repo-manager.service.ts,100,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-manager.service.ts,101,unavailable value CACHE_MANAGER at backend/src/repo-manager/repo-manager.service.ts:101
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-rw/repo-reader.ts,64,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/repo-rw/repo-writer.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/scan/rebuild-triggers.service.ts,40,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/scan/rebuild-triggers.service.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/scan/rebuild-triggers.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/scan/rebuild-triggers.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/scan/rebuild-triggers.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/scan/signal-scan.service.ts,49,
+@nestjs/core,NEST-DI-009,Open,backend/src/repo-manager/scan/signal-scan.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/repo-manager/scan/signal-scan.service.ts,52,
+@nestjs/core,NEST-DI-009,Open,backend/src/router/router.controller.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,backend/src/router/router.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,backend/src/router/router.service.ts,24,
+@nestjs/core,NEST-DI-009,Open,backend/src/router/router.service.ts,25,unavailable value CACHE_MANAGER at backend/src/router/router.service.ts:25
+@nestjs/core,NEST-GLOBAL-001,Open,backend/src/app.module.ts,98,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,backend/src/app.module.ts,98,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,backend/src/app.module.ts,98,Unresolved shared registration
+@nestjs/core,NEST-GUARD-001,Open,backend/src/admin/admin.controller.ts,80,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/aur/aur.controller.ts,16,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/auth/auth.spec.ts,16,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/builder/build-api.controller.ts,44,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/builder/builder.controller.ts,435,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/builder/builder.controller.ts,450,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,198,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,210,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,344,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,379,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,395,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,417,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,433,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,457,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,473,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/gitlab/gitlab.controller.ts,492,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/notifications/notification.controller.ts,20,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/portable-builder/portable-builder.controller.ts,84,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/repo-manager/repo-manager.controller.ts,42,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/repo-manager/repo-manager.controller.ts,91,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/repo-manager/repo-manager.controller.ts,103,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,backend/src/repo-manager/repo-manager.controller.ts,115,Unresolved callable member canActivate
+@nestjs/core,NEST-LIFE-001,Passed,backend/src/main.ts,28,
+@nestjs/core,NEST-LOG-001,Open,backend-e2e/src/test/e2e-app.ts,209,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-LOG-001,Open,backend-e2e/src/test/silence-nest-logger.ts,4,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-MOD-001,Open,backend/src/admin/admin.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/admin/admin.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/admin/admin.module.ts,18,
+@nestjs/core,NEST-MOD-001,Open,backend/src/admin/admin.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,35,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,36,
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,37,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,38,
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,47,
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,80,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,82,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/app.module.ts,89,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/app.module.ts,90,
+@nestjs/core,NEST-MOD-001,Open,backend/src/builder/builder.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/builder/builder.module.ts,29,
+@nestjs/core,NEST-MOD-001,Open,backend/src/builder/builder.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/builder/builder.module.ts,31,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/builder/builder.module.ts,32,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/builder/builder.module.ts,33,
+@nestjs/core,NEST-MOD-001,Open,backend/src/builder/builder.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/diff-scan/diff-scan.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/diff-scan/diff-scan.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/diff-scan/diff-scan.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/gitlab/gitlab.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/gitlab/gitlab.module.ts,20,
+@nestjs/core,NEST-MOD-001,Open,backend/src/gitlab/gitlab.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/gitlab/gitlab.module.ts,22,
+@nestjs/core,NEST-MOD-001,Open,backend/src/gitlab/gitlab.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,backend/src/issue-tracker/issue-tracker.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/metrics/metrics.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/notifications/notifications.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/portable-builder/portable-builder.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,backend/src/portable-builder/portable-builder.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,backend/src/repo-manager/repo-manager.module.ts,22,
+@nestjs/core,NEST-MOD-001,Open,backend/src/repo-manager/repo-manager.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/repo-manager/repo-manager.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,backend/src/repo-manager/repo-manager.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/admin/admin.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/admin/admin.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/admin/admin.module.ts,18,
+@nestjs/core,NEST-MOD-002,Open,backend/src/admin/admin.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,35,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,36,
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,37,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,38,
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,47,
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,80,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,82,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/app.module.ts,89,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/app.module.ts,90,
+@nestjs/core,NEST-MOD-002,Open,backend/src/builder/builder.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/builder/builder.module.ts,29,
+@nestjs/core,NEST-MOD-002,Open,backend/src/builder/builder.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/builder/builder.module.ts,31,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/builder/builder.module.ts,32,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/builder/builder.module.ts,33,
+@nestjs/core,NEST-MOD-002,Open,backend/src/builder/builder.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/diff-scan/diff-scan.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/diff-scan/diff-scan.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/diff-scan/diff-scan.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/gitlab/gitlab.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/gitlab/gitlab.module.ts,20,
+@nestjs/core,NEST-MOD-002,Open,backend/src/gitlab/gitlab.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/gitlab/gitlab.module.ts,22,
+@nestjs/core,NEST-MOD-002,Open,backend/src/gitlab/gitlab.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,backend/src/issue-tracker/issue-tracker.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/metrics/metrics.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/notifications/notifications.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/portable-builder/portable-builder.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,backend/src/portable-builder/portable-builder.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,backend/src/repo-manager/repo-manager.module.ts,22,
+@nestjs/core,NEST-MOD-002,Open,backend/src/repo-manager/repo-manager.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/repo-manager/repo-manager.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,backend/src/repo-manager/repo-manager.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/admin/admin.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/admin/admin.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/admin/admin.module.ts,18,
+@nestjs/core,NEST-MOD-003,Open,backend/src/admin/admin.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,35,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,36,
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,37,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,38,
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,47,
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,80,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,82,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/app.module.ts,89,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/app.module.ts,90,
+@nestjs/core,NEST-MOD-003,Open,backend/src/builder/builder.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/builder/builder.module.ts,29,
+@nestjs/core,NEST-MOD-003,Open,backend/src/builder/builder.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/builder/builder.module.ts,31,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/builder/builder.module.ts,32,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/builder/builder.module.ts,33,
+@nestjs/core,NEST-MOD-003,Open,backend/src/builder/builder.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/diff-scan/diff-scan.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/diff-scan/diff-scan.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/diff-scan/diff-scan.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/gitlab/gitlab.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/gitlab/gitlab.module.ts,20,
+@nestjs/core,NEST-MOD-003,Open,backend/src/gitlab/gitlab.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/gitlab/gitlab.module.ts,22,
+@nestjs/core,NEST-MOD-003,Open,backend/src/gitlab/gitlab.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,backend/src/issue-tracker/issue-tracker.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/metrics/metrics.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/notifications/notifications.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/portable-builder/portable-builder.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,backend/src/portable-builder/portable-builder.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,backend/src/repo-manager/repo-manager.module.ts,22,
+@nestjs/core,NEST-MOD-003,Open,backend/src/repo-manager/repo-manager.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/repo-manager/repo-manager.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,backend/src/repo-manager/repo-manager.module.ts,25,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,backend/src/admin/admin.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/admin/admin.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/admin/admin.module.ts,18,
+@nestjs/core,NEST-MOD-004,Open,backend/src/admin/admin.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,35,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,36,
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,37,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,38,
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,40,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,47,
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,80,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,82,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,83,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/app.module.ts,89,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/app.module.ts,90,
+@nestjs/core,NEST-MOD-004,Open,backend/src/builder/builder.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/builder/builder.module.ts,29,
+@nestjs/core,NEST-MOD-004,Open,backend/src/builder/builder.module.ts,30,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/builder/builder.module.ts,31,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/builder/builder.module.ts,32,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/builder/builder.module.ts,33,
+@nestjs/core,NEST-MOD-004,Open,backend/src/builder/builder.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/diff-scan/diff-scan.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/diff-scan/diff-scan.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/diff-scan/diff-scan.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/gitlab/gitlab.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/gitlab/gitlab.module.ts,20,
+@nestjs/core,NEST-MOD-004,Open,backend/src/gitlab/gitlab.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/gitlab/gitlab.module.ts,22,
+@nestjs/core,NEST-MOD-004,Open,backend/src/gitlab/gitlab.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,backend/src/issue-tracker/issue-tracker.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/metrics/metrics.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/notifications/notifications.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/portable-builder/portable-builder.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,backend/src/portable-builder/portable-builder.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,backend/src/repo-manager/repo-manager.module.ts,22,
+@nestjs/core,NEST-MOD-004,Open,backend/src/repo-manager/repo-manager.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/repo-manager/repo-manager.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,backend/src/repo-manager/repo-manager.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/admin/admin.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/admin/admin.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/admin/admin.module.ts,18,
+@nestjs/core,NEST-MOD-005,Open,backend/src/admin/admin.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,35,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,36,
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,37,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,38,
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,40,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,47,
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,78,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,79,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,80,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,82,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,83,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/app.module.ts,89,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/app.module.ts,90,
+@nestjs/core,NEST-MOD-005,Open,backend/src/builder/builder.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/builder/builder.module.ts,29,
+@nestjs/core,NEST-MOD-005,Open,backend/src/builder/builder.module.ts,30,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/builder/builder.module.ts,31,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/builder/builder.module.ts,32,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/builder/builder.module.ts,33,
+@nestjs/core,NEST-MOD-005,Open,backend/src/builder/builder.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/diff-scan/diff-scan.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/diff-scan/diff-scan.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/diff-scan/diff-scan.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/gitlab/gitlab.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/gitlab/gitlab.module.ts,20,
+@nestjs/core,NEST-MOD-005,Open,backend/src/gitlab/gitlab.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/gitlab/gitlab.module.ts,22,
+@nestjs/core,NEST-MOD-005,Open,backend/src/gitlab/gitlab.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,backend/src/issue-tracker/issue-tracker.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,backend/src/issue-tracker/issue-tracker.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/metrics/metrics.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/notifications/notifications.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/portable-builder/portable-builder.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,backend/src/portable-builder/portable-builder.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,backend/src/repo-manager/repo-manager.module.ts,22,
+@nestjs/core,NEST-MOD-005,Open,backend/src/repo-manager/repo-manager.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/repo-manager/repo-manager.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,backend/src/repo-manager/repo-manager.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,backend/src/admin/admin.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/app.module.ts,94,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/app.module.ts,98,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/app.module.ts,102,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/aur/aur.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,37,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,39,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,40,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,41,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,42,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,43,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/builder/builder.module.ts,44,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/diff-scan/diff-scan.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/diff-scan/diff-scan.module.ts,37,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/diff-scan/diff-scan.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/diff-scan/diff-scan.module.ts,39,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/diff-scan/diff-scan.module.ts,40,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/diff-scan/diff-scan.module.ts,41,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/diff-scan/diff-scan.module.ts,42,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/events/event.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/gitlab/gitlab.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/gitlab/gitlab.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/gitlab/gitlab.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/gitlab/gitlab.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/gitlab/gitlab.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/issue-tracker/issue-tracker.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/issue-tracker/issue-tracker.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/issue-tracker/issue-tracker.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/issue-tracker/issue-tracker.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/metrics/metrics.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/portable-builder/portable-builder.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/portable-builder/portable-builder.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/portable-builder/portable-builder.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,32,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,33,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,34,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/repo-manager/repo-manager.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,backend/src/router/router.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/admin/admin.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/app.module.ts,92,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/aur/aur.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/builder/builder.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/builder/builder.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/builder/builder.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/events/event.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/gitlab/gitlab.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/issue-tracker/issue-tracker.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/metrics/metrics.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/notifications/notifications.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/portable-builder/portable-builder.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/repo-manager/repo-manager.module.ts,19,
+@nestjs/core,NEST-MOD-007,Passed,backend/src/router/router.module.ts,6,
+@nestjs/core,NEST-MOD-008,Open,backend/src/builder/builder.module.ts,26,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,backend/src/builder/builder.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/builder/builder.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/builder/builder.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/builder/builder.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/diff-scan/diff-scan.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/diff-scan/diff-scan.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/diff-scan/diff-scan.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/diff-scan/diff-scan.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/diff-scan/diff-scan.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/diff-scan/diff-scan.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/events/event.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/gitlab/gitlab.module.ts,34,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/gitlab/gitlab.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/gitlab/gitlab.module.ts,36,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/gitlab/gitlab.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/gitlab/gitlab.module.ts,38,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/metrics/metrics.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/notifications/notifications.module.ts,12,
+@nestjs/core,NEST-MOD-008,Open,backend/src/notifications/notifications.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,backend/src/portable-builder/portable-builder.module.ts,14,
+@nestjs/core,NEST-MOD-008,Open,backend/src/repo-manager/repo-manager.module.ts,20,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,backend/src/repo-manager/repo-manager.module.ts,20,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/repo-manager/repo-manager.module.ts,20,
+@nestjs/core,NEST-MOD-008,Passed,backend/src/router/router.module.ts,7,
+@nestjs/core,NEST-MOD-009,Open,backend/src/builder/builder.module.ts,26,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,backend/src/notifications/notifications.module.ts,12,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,backend/src/repo-manager/repo-manager.module.ts,20,Unresolved local export token
+@nestjs/core,NEST-NODE-001,Not applicable,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Not applicable,package.json,1,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/app.module.ts,94,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/app.module.ts,98,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/app.module.ts,102,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/repo-manager/repo-manager.module.ts,35,
+@nestjs/core,NEST-PRV-001,Passed,backend/src/repo-manager/repo-manager.module.ts,36,
+@nestjs/core,NEST-REFLECTOR-001,Open,backend/src/guards/require-group.guard.ts,35,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,backend/src/guards/require-group.guard.ts,41,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,backend-e2e/src/api/docs.e2e-spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,backend-e2e/src/auth/security.e2e-spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,backend-e2e/src/builder/builder-broker.e2e-spec.ts,93,
+@nestjs/testing,NEST-TEST-002,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,92,
+@nestjs/testing,NEST-TEST-002,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,backend-e2e/src/test/e2e-app.ts,210,
+@nestjs/testing,NEST-TEST-002,Passed,backend/src/auth/auth.spec.ts,44,
+@nestjs/throttler,NEST-THROTTLE-003,Not applicable,package.json,1,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/builder/builder.controller.ts,398,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/gitlab/gitlab.controller.ts,209,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/gitlab/gitlab.controller.ts,274,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,backend/src/gitlab/gitlab.controller.ts,297,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/builder/builder.controller.ts,398,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/gitlab/gitlab.controller.ts,209,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/gitlab/gitlab.controller.ts,274,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,backend/src/gitlab/gitlab.controller.ts,297,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,114,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,115,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,116,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,117,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,118,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,119,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,121,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/admin/admin.service.ts,122,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/build-class-suggester.service.ts,33,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/build-class-sync.service.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/build-dependency-issue.subscriber.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/build-failure-notifier.service.ts,63,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/build-log.service.ts,17,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/builder.service.ts,73,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/builder.service.ts,75,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/builder.service.ts,77,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/builder.service.ts,79,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/builder.service.ts,81,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/database-cleanup.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/database-cleanup.service.ts,48,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/entity-lookup.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/entity-lookup.service.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/builder/entity-lookup.service.ts,22,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/diff-scan/aur-auth.service.ts,27,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/diff-scan/aur-scan.service.ts,81,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/diff-scan/aur-scan.service.ts,84,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/diff-scan/diff-scan.service.ts,47,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/diff-scan/diff-scan.service.ts,50,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/diff-scan/rule-data.service.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/diff-scan/virustotal.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/gitlab/gitlab-api.service.ts,23,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/gitlab/gitlab-merge-request.service.ts,197,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/gitlab/gitlab-package-ops.service.ts,23,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/gitlab/gitlab-package-ops.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/gitlab/gitlab-pipeline.service.ts,42,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/gitlab/gitlab-pipeline.service.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/issue-tracker/issue-tracker.service.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/issue-tracker/issue-tracker.service.ts,60,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/notifications/notification.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/notifications/notification.service.ts,48,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/portable-builder/portable-builder.service.ts,86,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/arch-mirror.service.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/arch-mirror.service.ts,80,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/arch-mirror.service.ts,82,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/bump/bump.service.ts,67,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/chaotic-index.service.ts,23,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/chaotic-index.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,37,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,41,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/repo-manager.service.ts,85,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/repo-manager.service.ts,87,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/repo-manager.service.ts,89,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/repo-manager.service.ts,91,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/scan/rebuild-triggers.service.ts,42,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/scan/rebuild-triggers.service.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,backend/src/repo-manager/scan/signal-scan.service.ts,49,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,114,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,115,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,116,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,117,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,118,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,119,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,121,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/admin/admin.service.ts,122,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/build-class-suggester.service.ts,33,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/build-class-sync.service.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/build-dependency-issue.subscriber.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/build-failure-notifier.service.ts,63,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/build-log.service.ts,17,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/builder.service.ts,73,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/builder.service.ts,75,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/builder.service.ts,77,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/builder.service.ts,79,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/builder.service.ts,81,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/database-cleanup.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/database-cleanup.service.ts,48,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/entity-lookup.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/entity-lookup.service.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/builder/entity-lookup.service.ts,22,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/diff-scan/aur-auth.service.ts,27,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/diff-scan/aur-scan.service.ts,81,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/diff-scan/aur-scan.service.ts,84,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/diff-scan/diff-scan.service.ts,47,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/diff-scan/diff-scan.service.ts,50,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/diff-scan/rule-data.service.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/diff-scan/virustotal.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/gitlab/gitlab-api.service.ts,23,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/gitlab/gitlab-merge-request.service.ts,197,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/gitlab/gitlab-package-ops.service.ts,23,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/gitlab/gitlab-package-ops.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/gitlab/gitlab-pipeline.service.ts,42,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/gitlab/gitlab-pipeline.service.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/issue-tracker/issue-tracker.service.ts,58,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/issue-tracker/issue-tracker.service.ts,60,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/notifications/notification.service.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/notifications/notification.service.ts,48,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/portable-builder/portable-builder.service.ts,86,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/arch-mirror.service.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/arch-mirror.service.ts,80,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/arch-mirror.service.ts,82,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/bump/bump.service.ts,67,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/chaotic-index.service.ts,23,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/chaotic-index.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,37,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/compute/signal-compute.client.ts,41,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/repo-manager.service.ts,85,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/repo-manager.service.ts,87,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/repo-manager.service.ts,89,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/repo-manager.service.ts,91,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/scan/rebuild-triggers.service.ts,42,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/scan/rebuild-triggers.service.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,backend/src/repo-manager/scan/signal-scan.service.ts,49,
+@nestjs/typeorm,NEST-TYPEORM-004,Not applicable,package.json,1,
+@nestjs/platform-fastify,NEST-UPLOAD-003,Open,backend/src/main.ts,39,Unresolved argument of @nestjs/platform-fastify#FastifyAdapter
+@nestjs/core,NEST-VALIDATE-001,Open,backend/src/app.module.ts,96,Unresolved argument of @nestjs/common#StandardSchemaValidationPipe
+pg,PG-003,Not applicable,package.json,1,
+rxjs,RXJS-002,Passed,frontend/src/app/auth/auth-callback.component.ts,63,
+rxjs,RXJS-002,Passed,frontend/src/app/auth/gitlab-login.service.ts,88,
+rxjs,RXJS-002,Passed,frontend/src/app/auth/gitlab-login.service.ts,154,
+rxjs,RXJS-002,Passed,frontend/src/app/notification/notification.service.ts,139,
+rxjs,RXJS-006,Passed,backend-e2e/src/events/events.e2e-spec.ts,36,
+rxjs,RXJS-006,Passed,backend-e2e/src/events/events.e2e-spec.ts,48,
+rxjs,RXJS-006,Passed,backend-e2e/src/events/events.e2e-spec.ts,60,
+rxjs,RXJS-006,Passed,frontend/src/app/app.service.ts,150,
+rxjs,RXJS-006,Passed,frontend/src/app/app.service.ts,386,
+rxjs,RXJS-006,Passed,frontend/src/app/i18n/active-translation.spec.ts,41,
+rxjs,RXJS-006,Passed,frontend/src/app/i18n/active-translation.spec.ts,55,
+rxjs,RXJS-006,Passed,frontend/src/app/i18n/i18n.providers.ts,31,
+rxjs,RXJS-006,Passed,frontend/src/app/i18n/translation-scope.resolver.spec.ts,45,
+rxjs,RXJS-006,Passed,frontend/src/app/i18n/translation-scope.resolver.ts,17,
+rxjs,RXJS-006,Passed,frontend/src/app/notification/notification.service.ts,114,
+rxjs,RXJS-006,Passed,frontend/src/app/settings/sections/notification-settings-section.component.ts,61,
+rxjs,RXJS-007,Passed,frontend/src/app/admin/admin.service.ts,402,
+rxjs,RXJS-007,Passed,frontend/src/app/admin/admin.service.ts,763,
+rxjs,RXJS-007,Passed,frontend/src/app/admin/admin.service.ts,777,
+rxjs,RXJS-007,Passed,frontend/src/app/admin/admin.service.ts,792,
+rxjs,RXJS-007,Passed,frontend/src/app/admin/admin.service.ts,829,
+rxjs,RXJS-007,Passed,frontend/src/app/admin/admin.service.ts,844,
+rxjs,RXJS-007,Passed,frontend/src/app/app.service.ts,257,
+rxjs,RXJS-007,Passed,frontend/src/app/app.service.ts,266,
+rxjs,RXJS-007,Passed,frontend/src/app/aur-scan/aur-scan.service.ts,87,
+rxjs,RXJS-007,Passed,frontend/src/app/build-status/build-status.service.ts,582,
+rxjs,RXJS-007,Passed,frontend/src/app/mr-overview/mr-overview.service.ts,79,
+rxjs,RXJS-007,Passed,frontend/src/app/mr-overview/mr-overview.service.ts,126,
+rxjs,RXJS-007,Passed,frontend/src/app/mr-overview/mr-overview.service.ts,180,
+rxjs,RXJS-007,Passed,frontend/src/app/notification/notification.service.ts,74,
+rxjs,RXJS-007,Passed,frontend/src/app/notification/notification.service.ts,149,
+rxjs,RXJS-008,Open,frontend/src/app/auth/gitlab-login.service.ts,69,Unresolved argument of rxjs#throwError
+rxjs,RXJS-011,Failed,frontend/src/app/auth/auth-button.component.ts,9,
+rxjs,RXJS-011,Failed,frontend/src/app/auth/gitlab-login.service.ts,7,
+rxjs,RXJS-011,Failed,frontend/src/app/auth/session-expired-banner.component.ts,6,
+rxjs,RXJS-011,Failed,frontend/src/app/loading/loading.interceptor.ts,4,
+typeorm,TYPEORM-001,Not applicable,package.json,1,
+typeorm,TYPEORM-007,Open,backend-e2e/src/test/e2e-app.ts,450,Cannot verify typeorm#DataSource.getRepository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,177,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,220,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,273,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,337,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,478,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,550,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,707,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,726,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/admin/admin.service.ts,843,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/builder/builder.service.ts,384,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/builder/builder.service.ts,410,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/builder/builder.service.ts,819,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/builder/builder.service.ts,987,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/diff-scan/aur-auth.service.ts,33,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/diff-scan/aur-scan.service.ts,353,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/diff-scan/rule-data.service.ts,27,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/diff-scan/virustotal.service.ts,121,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/diff-scan/virustotal.service.ts,129,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-api.service.ts,34,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-api.service.ts,65,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-api.service.ts,73,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-package-ops.service.ts,200,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-pipeline.service.ts,162,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-pipeline.service.ts,172,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-pipeline.service.ts,366,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/gitlab/gitlab-pipeline.service.ts,393,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/issue-tracker/issue-tracker.service.ts,439,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/issue-tracker/issue-tracker.service.ts,515,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/issue-tracker/issue-tracker.service.ts,528,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/notifications/notification.service.ts,71,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,backend/src/portable-builder/portable-builder.service.ts,142,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-009,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,477,Unresolved argument of typeorm#DataSource.getRepository
+typeorm,TYPEORM-009,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,481,Unresolved argument of typeorm#DataSource.getRepository
+typeorm,TYPEORM-009,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,483,Unresolved argument of typeorm#DataSource.getRepository
+typeorm,TYPEORM-009,Open,backend/src/admin/admin.service.ts,203,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/admin/admin.service.ts,240,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/admin/admin.service.ts,305,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/admin/admin.service.ts,357,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/admin/admin.service.ts,575,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/builder/build-failure-notifier.service.ts,121,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/builder/build-log.service.ts,36,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/builder/builder.service.ts,677,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/builder/database-cleanup.service.ts,233,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/diff-scan/virustotal.service.ts,154,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/gitlab/gitlab-pipeline.service.ts,155,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/gitlab/gitlab-pipeline.service.ts,167,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/gitlab/gitlab-pipeline.service.ts,176,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/notifications/notification.service.ts,98,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/notifications/notification.service.ts,179,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/portable-builder/portable-builder.service.ts,104,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/portable-builder/portable-builder.service.ts,225,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/portable-builder/portable-builder.service.ts,231,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/portable-builder/portable-builder.service.ts,420,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,backend/src/repo-manager/arch-mirror.service.ts,178,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,162,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,188,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,191,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,194,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,204,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,207,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,210,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,213,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,225,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,263,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,271,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,275,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,280,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,284,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,291,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,300,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,309,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,319,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,350,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,367,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,379,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/builder/builder-broker.e2e-spec.ts,527,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,212,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,226,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,240,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,255,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,269,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,275,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,289,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,399,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,404,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,410,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,413,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/test/e2e-app.ts,353,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/test/e2e-app.ts,543,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/test/e2e-app.ts,548,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/test/e2e-app.ts,667,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/test/e2e-app.ts,694,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/test/e2e-app.ts,710,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend-e2e/src/test/e2e-app.ts,740,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/health/db.health.ts,17,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/metrics/metrics.service.ts,137,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/router/router.service.ts,38,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/router/router.service.ts,52,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/router/router.service.ts,65,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,backend/src/router/router.service.ts,206,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,backend/src/auth/auth.ts,32,
+typeorm,TYPEORM-013,Passed,backend/src/repo-manager/compute/compute-worker.ts,56,
+vite,VITE-005,Not applicable,package.json,1,
+vitest,VITEST-001,Passed,backend-e2e/src/auth/auth.e2e-spec.ts,56,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/aur-scan.e2e-spec.ts,237,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,151,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,161,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,379,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,492,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,503,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,513,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,529,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,556,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,590,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,634,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,654,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,780,
+vitest,VITEST-001,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,804,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,66,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,67,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,68,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,69,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,70,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,71,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,72,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,73,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,74,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,75,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,82,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,83,
+vitest,VITEST-001,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,105,
+vitest,VITEST-001,Passed,backend-e2e/src/metrics/metrics.e2e-spec.ts,207,
+vitest,VITEST-001,Passed,backend-e2e/src/portable-builder/portable-builder.e2e-spec.ts,36,
+vitest,VITEST-001,Passed,backend-e2e/src/portable-builder/portable-builder.e2e-spec.ts,39,
+vitest,VITEST-001,Passed,backend-e2e/src/portable-builder/portable-builder.e2e-spec.ts,43,
+vitest,VITEST-001,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,31,
+vitest,VITEST-001,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,42,
+vitest,VITEST-001,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,53,
+vitest,VITEST-001,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,64,
+vitest,VITEST-001,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,75,
+vitest,VITEST-001,Passed,backend/src/admin/admin-rescan.spec.ts,42,
+vitest,VITEST-001,Passed,backend/src/builder/build-class-sync.service.spec.ts,92,
+vitest,VITEST-001,Passed,backend/src/builder/build-class-sync.service.spec.ts,279,
+vitest,VITEST-001,Passed,backend/src/builder/build-dependency-issue.subscriber.spec.ts,22,
+vitest,VITEST-001,Passed,backend/src/builder/build-dependency-issue.subscriber.spec.ts,26,
+vitest,VITEST-001,Passed,backend/src/builder/build-dependency-issue.subscriber.spec.ts,27,
+vitest,VITEST-001,Passed,backend/src/builder/build-dependency-issue.subscriber.spec.ts,28,
+vitest,VITEST-001,Passed,backend/src/builder/build-dependency-issue.subscriber.spec.ts,29,
+vitest,VITEST-001,Passed,backend/src/builder/build-dependency-issue.subscriber.spec.ts,67,
+vitest,VITEST-001,Passed,backend/src/builder/build-dependency-issue.subscriber.spec.ts,88,
+vitest,VITEST-001,Passed,backend/src/repo-manager/arch-mirror.service.spec.ts,153,
+vitest,VITEST-001,Passed,backend/src/repo-manager/compute/signal-compute.client.spec.ts,45,
+vitest,VITEST-001,Passed,backend/src/repo-manager/scan/detect-arch-triggers.spec.ts,242,
+vitest,VITEST-001,Passed,backend/src/repo-manager/scan/detect-arch-triggers.spec.ts,256,
+vitest,VITEST-002,Passed,backend-e2e/src/admin/admin.e2e-spec.ts,7,
+vitest,VITEST-002,Passed,backend-e2e/src/admin/admin.e2e-spec.ts,11,
+vitest,VITEST-002,Passed,backend-e2e/src/admin/admin.e2e-spec.ts,15,
+vitest,VITEST-002,Passed,backend-e2e/src/api/docs.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,backend-e2e/src/api/docs.e2e-spec.ts,19,
+vitest,VITEST-002,Passed,backend-e2e/src/api/logs-stream.e2e-spec.ts,30,
+vitest,VITEST-002,Passed,backend-e2e/src/api/logs-stream.e2e-spec.ts,34,
+vitest,VITEST-002,Passed,backend-e2e/src/api/root.e2e-spec.ts,7,
+vitest,VITEST-002,Passed,backend-e2e/src/api/root.e2e-spec.ts,11,
+vitest,VITEST-002,Passed,backend-e2e/src/api/validation.e2e-spec.ts,13,
+vitest,VITEST-002,Passed,backend-e2e/src/api/validation.e2e-spec.ts,17,
+vitest,VITEST-002,Passed,backend-e2e/src/aur/aur.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,backend-e2e/src/aur/aur.e2e-spec.ts,21,
+vitest,VITEST-002,Passed,backend-e2e/src/aur/aur.e2e-spec.ts,26,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/auth.e2e-spec.ts,8,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/auth.e2e-spec.ts,12,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/guarded-routes.e2e-spec.ts,62,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/guarded-routes.e2e-spec.ts,66,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/real-auth.e2e-spec.ts,7,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/real-auth.e2e-spec.ts,11,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/repo-write-auth.e2e-spec.ts,29,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/repo-write-auth.e2e-spec.ts,33,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/repo-write-auth.e2e-spec.ts,37,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/security.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,backend-e2e/src/auth/security.e2e-spec.ts,18,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/build-api.e2e-spec.ts,11,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/build-api.e2e-spec.ts,15,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/build-api.e2e-spec.ts,19,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/build-api.e2e-spec.ts,40,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/build-insights.e2e-spec.ts,14,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/build-insights.e2e-spec.ts,18,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/build-insights.e2e-spec.ts,22,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/builder-broker.e2e-spec.ts,92,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/builder-broker.e2e-spec.ts,108,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/builder-broker.e2e-spec.ts,114,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/builder-broker.e2e-spec.ts,385,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/builder.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/builder.e2e-spec.ts,14,
+vitest,VITEST-002,Passed,backend-e2e/src/builder/builder.e2e-spec.ts,18,
+vitest,VITEST-002,Passed,backend-e2e/src/events/events.e2e-spec.ts,13,
+vitest,VITEST-002,Passed,backend-e2e/src/events/events.e2e-spec.ts,18,
+vitest,VITEST-002,Passed,backend-e2e/src/gitlab/aur-scan.e2e-spec.ts,91,
+vitest,VITEST-002,Passed,backend-e2e/src/gitlab/aur-scan.e2e-spec.ts,106,
+vitest,VITEST-002,Passed,backend-e2e/src/gitlab/aur-scan.e2e-spec.ts,111,
+vitest,VITEST-002,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,91,
+vitest,VITEST-002,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,137,
+vitest,VITEST-002,Passed,backend-e2e/src/gitlab/gitlab.e2e-spec.ts,143,
+vitest,VITEST-002,Passed,backend-e2e/src/health/health.e2e-spec.ts,7,
+vitest,VITEST-002,Passed,backend-e2e/src/health/health.e2e-spec.ts,11,
+vitest,VITEST-002,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,57,
+vitest,VITEST-002,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,61,
+vitest,VITEST-002,Passed,backend-e2e/src/issue-tracker/issue-tracker.e2e-spec.ts,108,
+vitest,VITEST-002,Passed,backend-e2e/src/metrics/metrics.e2e-spec.ts,9,
+vitest,VITEST-002,Passed,backend-e2e/src/metrics/metrics.e2e-spec.ts,13,
+vitest,VITEST-002,Passed,backend-e2e/src/metrics/metrics.e2e-spec.ts,17,
+vitest,VITEST-002,Passed,backend-e2e/src/notifications/notifications.e2e-spec.ts,29,
+vitest,VITEST-002,Passed,backend-e2e/src/notifications/notifications.e2e-spec.ts,33,
+vitest,VITEST-002,Passed,backend-e2e/src/notifications/notifications.e2e-spec.ts,37,
+vitest,VITEST-002,Passed,backend-e2e/src/portable-builder/portable-builder.e2e-spec.ts,27,
+vitest,VITEST-002,Passed,backend-e2e/src/portable-builder/portable-builder.e2e-spec.ts,32,
+vitest,VITEST-002,Passed,backend-e2e/src/portable-builder/portable-builder.e2e-spec.ts,47,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,34,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,39,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/bump-pipeline.e2e-spec.ts,43,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/real-world-recompute.e2e-spec.ts,158,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/real-world-recompute.e2e-spec.ts,163,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/real-world-recompute.e2e-spec.ts,167,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,14,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/repo-manager-triggers.e2e-spec.ts,25,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/repo-manager.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/repo-manager.e2e-spec.ts,14,
+vitest,VITEST-002,Passed,backend-e2e/src/repo-manager/repo-manager.e2e-spec.ts,18,
+vitest,VITEST-002,Passed,backend-e2e/src/router/router.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,backend-e2e/src/router/router.e2e-spec.ts,14,
+vitest,VITEST-002,Passed,backend-e2e/src/router/router.e2e-spec.ts,18,
+vitest,VITEST-002,Passed,backend/src/aur/aur.service.spec.ts,21,
+vitest,VITEST-002,Passed,backend/src/auth/auth.spec.ts,43,
+vitest,VITEST-002,Passed,backend/src/auth/auth.spec.ts,53,
+vitest,VITEST-002,Passed,backend/src/builder/build-failure-notifier.service.spec.ts,57,
+vitest,VITEST-002,Passed,backend/src/builder/build-failure-notifier.service.spec.ts,69,
+vitest,VITEST-002,Passed,backend/src/builder/build-log.service.spec.ts,20,
+vitest,VITEST-002,Passed,backend/src/diff-scan/aur-scan.service.spec.ts,107,
+vitest,VITEST-002,Passed,backend/src/diff-scan/diff-scan.service.spec.ts,18,
+vitest,VITEST-002,Passed,backend/src/diff-scan/diff-scan.service.spec.ts,22,
+vitest,VITEST-002,Passed,backend/src/diff-scan/eol-dependencies.spec.ts,34,
+vitest,VITEST-002,Passed,backend/src/diff-scan/llm-scan.service.spec.ts,22,
+vitest,VITEST-002,Passed,backend/src/diff-scan/llm-scan.service.spec.ts,31,
+vitest,VITEST-002,Passed,backend/src/diff-scan/rule-data.service.spec.ts,28,
+vitest,VITEST-002,Passed,backend/src/diff-scan/rules/network.rules.spec.ts,101,
+vitest,VITEST-002,Passed,backend/src/diff-scan/rules/real-world-campaign.spec.ts,65,
+vitest,VITEST-002,Passed,backend/src/diff-scan/rules/real-world-campaign.spec.ts,69,
+vitest,VITEST-002,Passed,backend/src/diff-scan/virustotal.service.spec.ts,45,
+vitest,VITEST-002,Passed,backend/src/issue-tracker/issue-tracker.service.spec.ts,122,
+vitest,VITEST-002,Passed,backend/src/issue-tracker/issue-tracker.service.spec.ts,490,
+vitest,VITEST-002,Passed,backend/src/issue-tracker/issue-tracker.service.spec.ts,629,
+vitest,VITEST-002,Passed,backend/src/issue-tracker/issue-tracker.service.spec.ts,714,
+vitest,VITEST-002,Passed,backend/src/issue-tracker/issue-tracker.service.spec.ts,835,
+vitest,VITEST-002,Passed,backend/src/notifications/notification.service.spec.ts,64,
+vitest,VITEST-002,Passed,backend/src/notifications/notification.service.spec.ts,81,
+vitest,VITEST-002,Passed,backend/src/portable-builder/container-activity-watchdog.spec.ts,44,
+vitest,VITEST-002,Passed,backend/src/portable-builder/container-activity-watchdog.spec.ts,48,
+vitest,VITEST-002,Passed,backend/src/portable-builder/portable-builder.service.spec.ts,184,
+vitest,VITEST-002,Passed,backend/src/portable-builder/portable-builder.service.spec.ts,188,
+vitest,VITEST-002,Passed,backend/src/repo-manager/compute/signal-compute.client.spec.ts,51,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/pacman-parse.spec.ts,18,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/pacman-parse.spec.ts,24,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/pacman-parse.spec.ts,61,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/pacman-parse.spec.ts,66,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/pacman-parse.spec.ts,119,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/pacman-parse.spec.ts,124,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/scan-archive.spec.ts,71,
+vitest,VITEST-002,Passed,backend/src/repo-manager/offline/scan-archive.spec.ts,78,
+vitest,VITEST-002,Passed,backend/src/repo-manager/repo-rw/repo-reader.spec.ts,58,
+vitest,VITEST-002,Passed,backend/src/repo-manager/repo-rw/repo-writer.spec.ts,51,
+vitest,VITEST-002,Passed,backend/src/repo-manager/scan.spec.ts,33,
+vitest,VITEST-002,Passed,backend/src/utils/functions.spec.ts,91,
+vitest,VITEST-002,Passed,backend/src/utils/functions.spec.ts,95,
+vitest,VITEST-002,Passed,backend/src/utils/functions.spec.ts,146,
+vitest,VITEST-002,Passed,backend/src/utils/functions.spec.ts,150,
+vitest,VITEST-002,Passed,backend/src/utils/sse.spec.ts,6,
+vitest,VITEST-002,Passed,frontend/src/app/admin/admin-url-sync.spec.ts,20,
+vitest,VITEST-002,Passed,frontend/src/app/pipes/relative-time.pipe.spec.ts,7,
+vitest,VITEST-002,Passed,frontend/src/app/pipes/relative-time.pipe.spec.ts,11,
+vitest,VITEST-002,Passed,frontend/src/app/stats/charts/chart-resource.spec.ts,12,
+vitest,VITEST-003,Passed,backend/src/repo-manager/repo-rw/repo-reader.spec.ts,15,
+vitest,VITEST-003,Passed,backend/src/repo-manager/repo-rw/repo-writer.spec.ts,10,
+vitest,VITEST-004,Passed,backend-e2e/src/notifications/notifications.e2e-spec.ts,3,
+vitest,VITEST-004,Passed,backend/src/builder/build-failure-notifier.service.spec.ts,13,
+vitest,VITEST-004,Passed,backend/src/notifications/notification.service.spec.ts,12,
+vitest,VITEST-004,Passed,backend/src/repo-manager/repo-rw/repo-reader.spec.ts,27,
+vitest,VITEST-004,Passed,backend/src/repo-manager/repo-rw/repo-writer.spec.ts,22,
+vitest,VITEST-007,Not applicable,package.json,1,
+vitest,VITEST-008,Passed,backend-e2e/src/builder/builder-broker.e2e-spec.ts,459,
+vitest,VITEST-008,Passed,backend/src/builder/build-failure-notifier.service.spec.ts,188,
+vitest,VITEST-008,Passed,backend/src/diff-scan/llm-scan.service.spec.ts,23,
+vitest,VITEST-008,Passed,backend/src/gitlab/gitlab-merge-request.service.spec.ts,406,
+vitest,VITEST-008,Passed,backend/src/gitlab/gitlab-merge-request.service.spec.ts,586,
+vitest,VITEST-008,Passed,backend/src/issue-tracker/issue-tracker.service.spec.ts,158,
+vitest,VITEST-008,Passed,backend/src/issue-tracker/issue-tracker.service.spec.ts,172,
+vitest,VITEST-008,Passed,backend/src/portable-builder/container-activity-watchdog.spec.ts,45,
+vitest,VITEST-008,Passed,backend/src/utils/functions.spec.ts,147,
+vitest,VITEST-008,Passed,backend/src/utils/sse.spec.ts,11,
+vitest,VITEST-008,Passed,backend/src/utils/sse.spec.ts,27,
+vitest,VITEST-008,Passed,backend/src/utils/sse.spec.ts,38,
+vitest,VITEST-008,Passed,frontend/src/app/pipes/relative-time.pipe.spec.ts,8,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/repo-manager.ts,31,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/repo-manager.ts,32,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/repo-manager.ts,33,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/repo-manager.ts,34,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/responses.ts,146,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/responses.ts,149,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/responses.ts,152,
+zod,ZOD-001,Passed,shared-lib/src/lib/schemas/responses.ts,280,
+zod,ZOD-001,Passed,shared-lib/src/lib/types/gitlab.ts,123,
+zod,ZOD-001,Passed,shared-lib/src/lib/types/package.ts,91,
+zod,ZOD-001,Passed,shared-lib/src/lib/types/package.ts,97,
+zod,ZOD-001,Passed,shared-lib/src/lib/types/package.ts,102,
+zod,ZOD-001,Passed,shared-lib/src/lib/types/package.ts,110,
+zod,ZOD-015,Passed,shared-lib/src/lib/schemas/builder.ts,13,
+zod,ZOD-015,Passed,shared-lib/src/lib/schemas/notifications.ts,6,
+zod,ZOD-015,Passed,shared-lib/src/lib/types/core.ts,34,
+zod,ZOD-017,Passed,shared-lib/src/lib/types/mirror.ts,5,
+zod,ZOD-017,Passed,shared-lib/src/lib/types/mirror.ts,15,
+zod,ZOD-019,Passed,shared-lib/src/lib/schemas/gitlab.ts,302,
+zod,ZOD-019,Passed,shared-lib/src/lib/types/events.ts,6,
+zod,ZOD-021,Passed,shared-lib/src/lib/schemas/gitlab.ts,302,
+zod,ZOD-021,Passed,shared-lib/src/lib/types/events.ts,6,
+zod,ZOD-023,Passed,shared-lib/src/lib/schemas/builder.ts,25,
+zod,ZOD-023,Passed,shared-lib/src/lib/schemas/builder.ts,32,
+zod,ZOD-023,Passed,shared-lib/src/lib/schemas/builder.ts,69,
+zod,ZOD-023,Passed,shared-lib/src/lib/schemas/builder.ts,75,
+zod,ZOD-025,Passed,shared-lib/src/lib/schemas/builder.ts,25,
+zod,ZOD-025,Passed,shared-lib/src/lib/schemas/builder.ts,32,
+zod,ZOD-025,Passed,shared-lib/src/lib/schemas/builder.ts,69,
+zod,ZOD-025,Passed,shared-lib/src/lib/schemas/builder.ts,75,
+zod,ZOD-027,Passed,backend/src/issue-tracker/issue-event.dto.ts,3,
+zod,ZOD-027,Passed,backend/src/issue-tracker/issue-event.dto.ts,5,
+zod,ZOD-027,Passed,backend/src/issue-tracker/issue-event.dto.ts,10,
+zod,ZOD-027,Passed,backend/src/issue-tracker/issue-event.dto.ts,12,
+zod,ZOD-027,Passed,backend/src/issue-tracker/issue-event.dto.ts,15,
+zod,ZOD-027,Passed,backend/src/issue-tracker/issue-event.dto.ts,19,
+zod,ZOD-027,Passed,backend/src/issue-tracker/issue-event.dto.ts,22,
+zod,ZOD-027,Open,backend/src/notifications/notification.controller.ts,30,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,backend/src/notifications/notification.controller.ts,61,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,backend/src/portable-builder/portable-builder.dto.ts,5,
+zod,ZOD-027,Passed,backend/src/portable-builder/portable-builder.dto.ts,19,
+zod,ZOD-027,Passed,backend/src/portable-builder/portable-builder.dto.ts,25,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/repo-manager.ts,20,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,30,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,39,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,42,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,45,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,48,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,51,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,57,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,60,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,66,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,69,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,72,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,75,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,78,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,84,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,92,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,103,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,109,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,112,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,115,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,118,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,125,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,132,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,141,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,144,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,147,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,150,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,153,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,161,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,172,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,185,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,190,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,197,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,204,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,212,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,219,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,231,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,236,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,247,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,256,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,262,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,281,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,288,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,293,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,299,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,307,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,313,
+zod,ZOD-027,Passed,shared-lib/src/lib/schemas/responses.ts,319,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,5,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,26,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,39,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,48,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,75,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,83,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,91,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,100,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,108,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,117,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,135,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,142,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/aur.ts,148,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/build.ts,83,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/build.ts,96,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/build.ts,112,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/build.ts,125,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/build.ts,176,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/build.ts,187,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/build.ts,199,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/core.ts,74,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/core.ts,82,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,7,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,17,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,21,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,27,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,37,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,38,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,42,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,43,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/events.ts,44,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,11,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,31,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,43,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,104,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,111,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,118,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,132,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,144,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/gitlab.ts,161,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,4,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,5,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,8,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,17,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,19,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,21,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,23,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,28,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,36,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,43,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,51,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,62,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,77,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/metrics.ts,80,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/mirror.ts,3,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/mirror.ts,13,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/mirror.ts,20,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,4,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,22,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,31,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,72,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,141,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,164,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,174,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,185,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,194,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,202,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,205,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,216,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,225,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,236,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,248,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,254,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,260,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,264,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/package.ts,281,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/queue.ts,4,
+zod,ZOD-027,Passed,shared-lib/src/lib/types/queue.ts,6,
+zod,ZOD-029,Passed,backend/src/config/env.validation.ts,29,
+zod,ZOD-029,Passed,backend/src/config/env.validation.ts,30,
+zod,ZOD-029,Passed,backend/src/config/env.validation.ts,35,
+zod,ZOD-029,Passed,backend/src/config/env.validation.ts,36,
+zod,ZOD-029,Passed,backend/src/config/env.validation.ts,37,
+zod,ZOD-029,Passed,backend/src/issue-tracker/issue-event.dto.ts,20,
+zod,ZOD-029,Passed,backend/src/portable-builder/portable-builder.dto.ts,8,
+zod,ZOD-029,Passed,backend/src/portable-builder/portable-builder.dto.ts,29,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/admin.ts,15,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/gitlab.ts,23,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/notifications.ts,17,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/repo-manager.ts,22,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/responses.ts,145,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/responses.ts,147,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/responses.ts,150,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/responses.ts,153,
+zod,ZOD-029,Passed,shared-lib/src/lib/schemas/responses.ts,300,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/aur.ts,8,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/aur.ts,40,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/aur.ts,43,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/aur.ts,120,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/build.ts,117,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/build.ts,131,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/build.ts,189,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/events.ts,15,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/events.ts,45,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/gitlab.ts,44,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/package.ts,143,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/package.ts,161,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/package.ts,238,
+zod,ZOD-029,Passed,shared-lib/src/lib/types/package.ts,250,
+zod,ZOD-031,Open,backend/src/aur/aur.controller.ts,25,Unresolved argument of zod#z.array
+zod,ZOD-031,Passed,backend/src/issue-tracker/issue-event.dto.ts,19,
+zod,ZOD-031,Passed,backend/src/portable-builder/portable-builder.dto.ts,11,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/admin.ts,19,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/admin.ts,129,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/build-api.ts,20,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/builder.ts,28,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/builder.ts,35,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/builder.ts,72,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/builder.ts,78,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/gitlab.ts,30,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/gitlab.ts,43,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/gitlab.ts,54,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/notifications.ts,26,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,7,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,27,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,28,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,29,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,30,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,31,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,32,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,33,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,34,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,35,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,36,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,37,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/repo-manager.ts,39,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,162,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,191,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,232,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,270,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,274,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,275,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,276,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,277,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,278,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,303,
+zod,ZOD-031,Passed,shared-lib/src/lib/schemas/responses.ts,304,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,49,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,50,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,52,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,55,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,57,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,59,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,66,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,67,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,77,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,85,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,101,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,102,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,103,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,122,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,123,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,124,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,125,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,129,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,131,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,135,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/aur.ts,137,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/build.ts,140,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/events.ts,19,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/events.ts,24,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/gitlab.ts,137,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/gitlab.ts,163,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/gitlab.ts,166,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/metrics.ts,7,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/metrics.ts,19,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/metrics.ts,23,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/metrics.ts,39,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/mirror.ts,22,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,6,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,7,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,8,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,12,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,13,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,15,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,16,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,17,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,31,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,75,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,77,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,79,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,86,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,91,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,97,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,102,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,110,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,112,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,118,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,123,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,131,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,148,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,179,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,180,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,189,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,190,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,203,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,210,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,214,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,223,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,227,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,228,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,244,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,256,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,262,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,270,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/package.ts,271,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/queue.ts,7,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/queue.ts,8,
+zod,ZOD-031,Passed,shared-lib/src/lib/types/queue.ts,9,
+zod,ZOD-056,Open,backend/src/aur/aur.controller.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,backend/src/builder/builder.controller.ts,261,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,4,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,6,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,7,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,9,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,10,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,11,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,12,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,13,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,14,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,15,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,16,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,17,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,19,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,20,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,21,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,22,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,23,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,24,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,25,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,26,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,27,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,31,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,32,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,33,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,34,
+zod,ZOD-056,Passed,backend/src/config/env.validation.ts,38,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,4,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,7,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,12,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,16,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,17,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,18,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,19,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,21,
+zod,ZOD-056,Passed,backend/src/issue-tracker/issue-event.dto.ts,24,
+zod,ZOD-056,Open,backend/src/metrics/metrics.controller.ts,32,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,backend/src/notifications/notification.controller.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,6,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,7,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,9,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,10,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,11,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,13,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,14,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,15,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,20,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,21,
+zod,ZOD-056,Passed,backend/src/portable-builder/portable-builder.dto.ts,28,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,6,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,7,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,8,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,9,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,16,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,17,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,18,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,19,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,25,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,26,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,27,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,28,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,35,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,36,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,37,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,41,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,42,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,43,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,44,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,45,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,46,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,47,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,48,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,54,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,56,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,64,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,72,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,73,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,81,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,82,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,90,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,91,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,99,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,115,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,116,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,117,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,123,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,124,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/admin.ts,125,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/aur.ts,5,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/build-api.ts,20,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/build-api.ts,21,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/build-api.ts,22,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/build-api.ts,28,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/build-api.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/build-api.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,13,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,17,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,18,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,19,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,28,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,40,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,41,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,42,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,72,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/builder.ts,78,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/common.ts,58,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/common.ts,64,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,4,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,10,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,11,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,22,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,24,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,32,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,38,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,39,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,44,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,45,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,46,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,47,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,48,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,54,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,55,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,56,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,62,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,63,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,69,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,70,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,71,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,72,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,73,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,74,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,75,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,76,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,310,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/gitlab.ts,316,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/notifications.ts,4,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/notifications.ts,6,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/notifications.ts,6,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/notifications.ts,8,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/notifications.ts,9,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/notifications.ts,23,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/notifications.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,7,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,23,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,24,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,25,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,26,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,27,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,28,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,32,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,32,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,33,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,33,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,35,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,36,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,37,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,38,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/repo-manager.ts,39,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,16,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,17,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,18,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,19,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,20,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,21,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,22,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,23,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,24,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,25,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,26,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,32,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,33,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,35,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,52,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,61,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,62,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,79,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,87,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,88,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,94,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,95,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,96,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,97,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,104,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,109,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,120,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,127,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,134,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,141,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,147,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,150,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,150,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,153,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,153,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,163,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,164,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,165,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,166,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,173,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,174,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,175,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,181,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,186,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,187,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,191,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,199,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,200,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,201,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,206,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,207,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,213,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,220,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,221,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,222,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,223,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,224,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,225,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,226,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,227,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,228,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,237,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,238,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,239,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,240,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,241,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,242,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,243,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,244,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,248,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,249,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,250,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,251,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,252,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,253,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,257,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,258,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,263,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,264,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,265,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,266,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,267,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,268,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,269,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,271,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,272,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,273,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,275,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,280,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,282,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,282,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,282,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,289,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,290,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,294,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,295,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,296,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,301,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,302,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,303,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,304,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,310,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,314,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,320,
+zod,ZOD-056,Passed,shared-lib/src/lib/schemas/responses.ts,321,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,6,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,7,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,9,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,10,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,11,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,12,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,13,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,17,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,27,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,28,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,41,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,42,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,49,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,50,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,51,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,52,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,53,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,54,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,55,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,56,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,57,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,58,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,59,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,60,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,61,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,62,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,63,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,64,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,65,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,66,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,67,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,68,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,69,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,70,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,71,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,76,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,78,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,79,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,84,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,86,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,87,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,92,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,93,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,94,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,95,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,96,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,101,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,102,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,103,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,104,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,109,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,110,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,111,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,112,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,113,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,118,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,119,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,121,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,122,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,123,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,126,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,130,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,135,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,135,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,137,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,138,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,144,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,149,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,150,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,151,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/aur.ts,152,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,84,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,85,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,86,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,87,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,88,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,89,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,90,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,91,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,92,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,93,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,97,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,98,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,99,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,100,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,101,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,113,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,114,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,115,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,116,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,118,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,119,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,120,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,121,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,126,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,128,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,132,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,134,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,135,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,136,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,137,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,139,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,141,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,177,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,178,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,179,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,180,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,181,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,182,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,183,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,188,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,190,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,191,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,192,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,193,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,194,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,195,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,200,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/build.ts,201,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,75,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,76,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,77,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,78,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,83,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,84,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/core.ts,85,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,9,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,10,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,11,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,12,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,13,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,14,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,23,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,32,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,39,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,40,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,41,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/events.ts,46,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,12,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,13,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,14,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,15,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,16,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,17,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,18,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,19,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,20,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,32,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,33,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,35,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,36,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,37,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,38,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,39,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,45,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,46,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,47,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,105,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,106,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,107,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,112,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,113,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,114,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,119,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,120,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,121,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,122,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,123,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,123,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,124,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,125,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,126,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,127,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,128,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,133,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,134,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,135,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,136,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,137,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,138,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,139,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,140,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,145,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,146,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,147,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,148,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,149,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,150,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,151,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,152,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,162,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,163,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,164,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,165,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,166,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/gitlab.ts,167,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,6,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,9,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,10,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,11,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,13,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,18,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,19,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,22,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,23,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,37,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,38,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,44,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,45,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,52,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,53,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,54,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,55,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,56,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,63,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,64,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,65,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,66,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,67,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,68,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,69,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,70,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,71,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,77,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,81,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/metrics.ts,82,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,4,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,5,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,5,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,6,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,7,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,8,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,9,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,14,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,15,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,15,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/mirror.ts,16,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,5,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,6,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,7,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,8,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,9,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,10,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,11,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,12,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,13,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,14,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,15,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,16,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,17,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,18,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,23,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,24,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,25,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,26,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,27,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,28,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,29,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,30,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,31,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,33,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,34,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,36,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,38,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,39,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,41,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,43,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,73,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,75,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,77,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,79,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,86,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,91,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,91,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,97,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,97,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,102,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,102,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,110,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,110,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,112,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,118,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,123,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,129,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,131,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,136,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,137,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,142,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,144,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,145,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,146,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,147,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,148,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,149,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,150,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,151,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,165,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,176,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,177,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,178,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,179,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,186,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,187,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,188,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,189,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,190,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,195,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,196,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,197,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,198,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,206,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,207,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,208,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,209,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,210,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,217,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,218,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,219,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,226,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,227,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,228,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,237,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,239,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,241,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,242,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,244,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,249,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,255,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,261,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,265,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,266,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,282,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,283,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,284,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,285,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,286,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,287,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/package.ts,288,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/queue.ts,5,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/queue.ts,8,
+zod,ZOD-056,Passed,shared-lib/src/lib/types/queue.ts,9,

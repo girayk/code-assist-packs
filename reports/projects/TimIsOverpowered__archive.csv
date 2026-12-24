@@ -1,0 +1,607 @@
+library,rule,outcome,file,line,reason
+bullmq,BULLMQ-001,Passed,package.json,1,
+bullmq,BULLMQ-002,Open,src/api/routes/health.ts,162,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,src/workers/index.ts,55,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,src/workers/queues/queue.ts,113,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-003,Open,src/workers/create-worker.ts,65,Unresolved argument of bullmq#Worker
+fastify,FASTIFY-003,Passed,src/api/server.ts,55,
+fastify,FASTIFY-003,Passed,tests/helpers/build-test-server.ts,21,
+fastify,FASTIFY-005,Passed,src/api/server.ts,74,
+fastify,FASTIFY-005,Passed,src/api/server.ts,75,
+fastify,FASTIFY-006,Passed,src/api/server.ts,74,
+fastify,FASTIFY-006,Passed,src/api/server.ts,75,
+fastify,FASTIFY-011,Passed,src/api/server.ts,38,
+fastify,FASTIFY-011,Passed,tests/helpers/build-test-server.ts,11,
+ioredis,IOREDIS-004,Passed,package.json,1,
+ioredis,IOREDIS-009,Open,src/utils/redis-service.ts,143,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,src/utils/redis-service.ts,143,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Not applicable,src/utils/redis-service.ts,143,
+ioredis,IOREDIS-016,Open,src/utils/redis-service.ts,143,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,src/utils/redis-service.ts,143,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,src/utils/redis-service.ts,143,Cannot verify ioredis#Redis himportFieldsets
+kysely,KYSELY-001,Passed,package.json,1,
+kysely,KYSELY-002,Passed,src/db/meta-client.ts,45,
+kysely,KYSELY-002,Passed,src/db/streamer-client.ts,88,
+kysely,KYSELY-003,Open,src/db/utils/migrations.ts,154,Unresolved argument of kysely#sql.raw
+pg,PG-002,Open,scripts/create-tenant.ts,47,Unresolved argument of pg#Pool
+pg,PG-002,Open,scripts/create-tenant.ts,81,Unresolved argument of pg#Pool
+pg,PG-002,Open,scripts/create-tenant.ts,99,Unresolved argument of pg#Pool
+pg,PG-002,Open,scripts/create-tenant.ts,127,Unresolved argument of pg#Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,514,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,518,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,532,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,533,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,534,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,535,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,588,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,598,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,709,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,737,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,828,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,838,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,842,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,843,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,861,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,862,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,869,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,892,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,893,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,897,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,908,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,934,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,935,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,936,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,937,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,938,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,939,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,952,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,953,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,954,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,955,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,956,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,957,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,958,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,959,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/migrate-streamer.ts,962,Unresolved argument of pg#default.Pool
+pg,PG-003,Passed,package.json,1,
+pg,PG-005,Open,scripts/create-tenant.ts,47,Unresolved argument of pg#Pool
+pg,PG-005,Open,scripts/create-tenant.ts,81,Unresolved argument of pg#Pool
+pg,PG-005,Open,scripts/create-tenant.ts,99,Unresolved argument of pg#Pool
+pg,PG-005,Open,scripts/create-tenant.ts,127,Unresolved argument of pg#Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,514,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,518,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,532,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,533,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,534,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,535,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,588,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,598,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,709,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,737,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,828,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,838,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,842,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,843,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,861,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,862,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,869,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,892,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,893,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,897,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,908,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,934,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,935,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,936,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,937,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,938,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,939,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,952,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,953,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,954,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,955,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,956,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,957,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,958,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,959,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/migrate-streamer.ts,962,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/create-tenant.ts,47,Unresolved argument of pg#Pool
+pg,PG-006,Open,scripts/create-tenant.ts,81,Unresolved argument of pg#Pool
+pg,PG-006,Open,scripts/create-tenant.ts,99,Unresolved argument of pg#Pool
+pg,PG-006,Open,scripts/create-tenant.ts,127,Unresolved argument of pg#Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,514,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,518,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,532,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,533,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,534,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,535,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,588,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,598,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,709,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,737,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,828,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,838,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,842,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,843,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,861,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,862,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,869,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,892,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,893,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,897,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,908,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,934,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,935,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,936,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,937,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,938,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,939,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,952,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,953,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,954,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,955,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,956,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,957,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,958,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,959,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/migrate-streamer.ts,962,Unresolved argument of pg#default.Pool
+pg,PG-008,Open,scripts/create-tenant.ts,47,Cannot verify pg#Pool text
+pg,PG-008,Open,scripts/create-tenant.ts,81,Cannot verify pg#Pool text
+pg,PG-008,Open,scripts/create-tenant.ts,99,Cannot verify pg#Pool text
+pg,PG-008,Open,scripts/create-tenant.ts,127,Cannot verify pg#Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,514,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,518,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,532,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,533,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,534,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,535,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,588,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,598,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,709,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,737,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,828,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,838,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,842,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,843,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,861,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,862,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,869,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,892,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,893,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,897,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,908,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,934,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,935,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,936,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,937,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,938,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,939,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,952,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,953,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,954,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,955,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,956,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,957,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,958,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,959,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/migrate-streamer.ts,962,Cannot verify pg#default.Pool text
+pg,PG-009,Passed,scripts/create-tenant.ts,47,
+pg,PG-009,Passed,scripts/create-tenant.ts,81,
+pg,PG-009,Passed,scripts/create-tenant.ts,99,
+pg,PG-009,Passed,scripts/create-tenant.ts,127,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,514,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,518,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,532,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,533,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,534,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,535,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,588,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,598,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,709,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,737,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,828,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,838,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,842,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,843,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,861,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,862,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,869,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,892,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,893,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,897,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,908,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,934,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,935,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,936,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,937,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,938,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,939,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,952,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,953,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,954,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,955,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,956,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,957,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,958,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,959,
+pg,PG-009,Passed,scripts/migrate-streamer.ts,962,
+pg,PG-010,Open,scripts/create-tenant.ts,47,Unresolved argument of pg#Pool
+pg,PG-010,Open,scripts/create-tenant.ts,81,Unresolved argument of pg#Pool
+pg,PG-010,Open,scripts/create-tenant.ts,99,Unresolved argument of pg#Pool
+pg,PG-010,Open,scripts/create-tenant.ts,127,Unresolved argument of pg#Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,514,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,518,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,532,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,533,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,534,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,535,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,588,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,598,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,709,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,737,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,828,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,838,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,842,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,843,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,861,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,862,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,869,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,892,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,893,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,897,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,908,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,934,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,935,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,936,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,937,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,938,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,939,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,952,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,953,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,954,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,955,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,956,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,957,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,958,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,959,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/migrate-streamer.ts,962,Unresolved argument of pg#default.Pool
+pg,PG-012,Passed,scripts/create-tenant.ts,151,
+pg,PG-012,Passed,scripts/migrate-streamer.ts,569,
+pg,PG-017,Passed,scripts/create-tenant.ts,151,
+pg,PG-017,Passed,scripts/migrate-streamer.ts,569,
+pg,PG-018,Open,scripts/create-tenant.ts,48,pg#Pool.end is guarded or defined by the project
+pg,PG-018,Open,scripts/create-tenant.ts,93,pg#Pool.end is guarded or defined by the project
+pg,PG-018,Open,scripts/create-tenant.ts,101,pg#Pool.end is guarded or defined by the project
+pg,PG-018,Open,scripts/create-tenant.ts,128,pg#Pool.end is guarded or defined by the project
+pg,PG-018,Passed,scripts/create-tenant.ts,164,
+pg,PG-018,Passed,scripts/migrate-streamer.ts,527,
+pg,PG-018,Passed,scripts/migrate-streamer.ts,555,
+pg,PG-018,Passed,scripts/migrate-streamer.ts,818,
+pg,PG-018,Passed,scripts/migrate-streamer.ts,999,
+pg,PG-018,Passed,scripts/migrate-streamer.ts,1018,
+pg,PG-019,Open,scripts/create-tenant.ts,47,Unresolved argument of pg#Pool
+pg,PG-019,Open,scripts/create-tenant.ts,81,Unresolved argument of pg#Pool
+pg,PG-019,Open,scripts/create-tenant.ts,99,Unresolved argument of pg#Pool
+pg,PG-019,Open,scripts/create-tenant.ts,127,Unresolved argument of pg#Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,514,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,518,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,532,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,533,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,534,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,535,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,588,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,598,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,709,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,737,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,828,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,838,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,842,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,843,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,861,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,862,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,869,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,892,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,893,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,897,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,908,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,934,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,935,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,936,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,937,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,938,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,939,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,952,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,953,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,954,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,955,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,956,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,957,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,958,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,959,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/migrate-streamer.ts,962,Unresolved argument of pg#default.Pool
+pg,PG-021,Passed,scripts/create-tenant.ts,47,
+pg,PG-021,Passed,scripts/create-tenant.ts,81,
+pg,PG-021,Passed,scripts/create-tenant.ts,99,
+pg,PG-021,Passed,scripts/create-tenant.ts,127,
+pg,PG-021,Passed,scripts/create-tenant.ts,151,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,514,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,518,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,532,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,533,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,534,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,535,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,569,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,588,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,598,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,709,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,737,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,828,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,838,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,842,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,843,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,861,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,862,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,869,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,892,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,893,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,897,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,908,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,934,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,935,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,936,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,937,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,938,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,939,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,952,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,953,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,954,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,955,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,956,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,957,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,958,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,959,
+pg,PG-021,Passed,scripts/migrate-streamer.ts,962,
+pg,PG-022,Passed,scripts/create-tenant.ts,48,
+pg,PG-022,Passed,scripts/create-tenant.ts,93,
+pg,PG-022,Passed,scripts/create-tenant.ts,101,
+pg,PG-022,Passed,scripts/create-tenant.ts,128,
+pg,PG-022,Passed,scripts/create-tenant.ts,164,
+pg,PG-022,Passed,scripts/migrate-streamer.ts,527,
+pg,PG-022,Passed,scripts/migrate-streamer.ts,555,
+pg,PG-022,Passed,scripts/migrate-streamer.ts,818,
+pg,PG-022,Passed,scripts/migrate-streamer.ts,999,
+pg,PG-022,Open,scripts/migrate-streamer.ts,1018,pg#default.Pool.end may run after the instance was ended
+pg,PG-023,Passed,scripts/create-tenant.ts,163,
+pg,PG-023,Passed,scripts/migrate-streamer.ts,817,
+pg,PG-023,Open,scripts/migrate-streamer.ts,822,pg#default.Pool.release may run after the instance was ended
+pino,PINO-001,Open,src/utils/logger.ts,66,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,src/utils/logger.ts,79,Cannot verify pino#default prettyPrint
+pino,PINO-002,Open,src/utils/logger.ts,66,Cannot verify pino#default customLevels
+pino,PINO-002,Open,src/utils/logger.ts,79,Cannot verify pino#default customLevels
+pino,PINO-003,Open,src/utils/logger.ts,66,Cannot verify pino#default transport
+pino,PINO-003,Open,src/utils/logger.ts,79,Cannot verify pino#default transport
+pino,PINO-006,Passed,src/utils/logger.ts,69,
+pino,PINO-007,Open,src/utils/logger.ts,66,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,src/utils/logger.ts,79,Cannot verify pino#default transport.targets
+pino,PINO-009,Open,src/utils/logger.ts,66,Cannot verify pino#default mixin
+pino,PINO-009,Open,src/utils/logger.ts,79,Cannot verify pino#default mixin
+pino,PINO-010,Open,src/utils/logger.ts,66,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,src/utils/logger.ts,79,Cannot verify pino#default levelComparison
+pino,PINO-011,Open,src/utils/logger.ts,66,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,src/utils/logger.ts,79,Cannot verify pino#default redact.paths
+zod,ZOD-023,Passed,src/config/env.ts,16,
+zod,ZOD-025,Passed,src/config/env.ts,16,
+zod,ZOD-027,Passed,scripts/auth-youtube.ts,24,
+zod,ZOD-027,Passed,src/api/routes/all-tenants-vods.ts,28,
+zod,ZOD-027,Passed,src/api/routes/logs.ts,12,
+zod,ZOD-027,Passed,src/api/routes/tenants.ts,38,
+zod,ZOD-027,Passed,src/config/env.ts,34,
+zod,ZOD-027,Passed,src/config/schemas.ts,24,
+zod,ZOD-027,Passed,src/config/schemas.ts,33,
+zod,ZOD-027,Passed,src/config/schemas.ts,51,
+zod,ZOD-027,Passed,src/config/schemas.ts,85,
+zod,ZOD-027,Passed,src/config/schemas.ts,117,
+zod,ZOD-027,Passed,src/config/schemas.ts,142,
+zod,ZOD-027,Passed,src/config/schemas.ts,156,
+zod,ZOD-027,Passed,src/config/schemas.ts,174,
+zod,ZOD-027,Passed,src/config/schemas.ts,188,
+zod,ZOD-027,Passed,src/config/schemas.ts,204,
+zod,ZOD-027,Passed,src/config/schemas.ts,218,
+zod,ZOD-027,Passed,src/config/schemas.ts,228,
+zod,ZOD-027,Passed,src/config/schemas.ts,233,
+zod,ZOD-027,Passed,src/config/schemas.ts,237,
+zod,ZOD-027,Passed,src/config/schemas.ts,242,
+zod,ZOD-027,Passed,src/config/schemas.ts,259,
+zod,ZOD-027,Passed,src/config/schemas.ts,273,
+zod,ZOD-027,Passed,src/config/schemas.ts,284,
+zod,ZOD-027,Passed,src/config/schemas.ts,294,
+zod,ZOD-027,Passed,src/config/schemas.ts,309,
+zod,ZOD-027,Passed,src/config/schemas.ts,323,
+zod,ZOD-027,Passed,src/config/schemas.ts,334,
+zod,ZOD-027,Passed,src/services/chapters.service.ts,12,
+zod,ZOD-027,Passed,src/services/games.service.ts,16,
+zod,ZOD-027,Passed,src/services/games.service.ts,131,
+zod,ZOD-027,Passed,src/services/vods.service.ts,84,
+zod,ZOD-029,Passed,src/api/routes/all-tenants-vods.ts,31,
+zod,ZOD-029,Passed,src/config/env.ts,35,
+zod,ZOD-029,Passed,src/config/env.ts,43,
+zod,ZOD-029,Passed,src/config/env.ts,45,
+zod,ZOD-029,Passed,src/config/schemas.ts,81,
+zod,ZOD-029,Passed,src/config/schemas.ts,168,
+zod,ZOD-029,Passed,src/config/schemas.ts,265,
+zod,ZOD-029,Passed,src/services/chapters.service.ts,14,
+zod,ZOD-029,Passed,src/services/chapters.service.ts,15,
+zod,ZOD-029,Passed,src/services/games.service.ts,19,
+zod,ZOD-029,Passed,src/services/games.service.ts,25,
+zod,ZOD-029,Passed,src/services/games.service.ts,26,
+zod,ZOD-029,Passed,src/services/games.service.ts,134,
+zod,ZOD-029,Passed,src/services/games.service.ts,135,
+zod,ZOD-029,Passed,src/services/vods.service.ts,85,
+zod,ZOD-029,Passed,src/services/vods.service.ts,95,
+zod,ZOD-029,Passed,src/services/vods.service.ts,96,
+zod,ZOD-031,Passed,src/config/schemas.ts,103,
+zod,ZOD-031,Passed,src/config/schemas.ts,232,
+zod,ZOD-031,Passed,src/config/schemas.ts,236,
+zod,ZOD-031,Passed,src/config/schemas.ts,240,
+zod,ZOD-056,Passed,scripts/auth-youtube.ts,26,
+zod,ZOD-056,Passed,scripts/auth-youtube.ts,27,
+zod,ZOD-056,Passed,scripts/auth-youtube.ts,28,
+zod,ZOD-056,Passed,scripts/auth-youtube.ts,29,
+zod,ZOD-056,Passed,scripts/auth-youtube.ts,30,
+zod,ZOD-056,Passed,scripts/auth-youtube.ts,31,
+zod,ZOD-056,Passed,scripts/auth-youtube.ts,32,
+zod,ZOD-056,Passed,src/api/routes/logs.ts,13,
+zod,ZOD-056,Passed,src/api/routes/logs.ts,14,
+zod,ZOD-056,Passed,src/api/routes/tenants.ts,42,
+zod,ZOD-056,Passed,src/api/routes/vods.ts,14,
+zod,ZOD-056,Passed,src/config/env.ts,18,
+zod,ZOD-056,Passed,src/config/env.ts,36,
+zod,ZOD-056,Passed,src/config/env.ts,37,
+zod,ZOD-056,Passed,src/config/env.ts,38,
+zod,ZOD-056,Passed,src/config/env.ts,44,
+zod,ZOD-056,Passed,src/config/env.ts,49,
+zod,ZOD-056,Passed,src/config/env.ts,52,
+zod,ZOD-056,Passed,src/config/env.ts,55,
+zod,ZOD-056,Passed,src/config/env.ts,56,
+zod,ZOD-056,Passed,src/config/env.ts,59,
+zod,ZOD-056,Passed,src/config/env.ts,68,
+zod,ZOD-056,Passed,src/config/env.ts,71,
+zod,ZOD-056,Passed,src/config/env.ts,80,
+zod,ZOD-056,Passed,src/config/env.ts,88,
+zod,ZOD-056,Passed,src/config/env.ts,99,
+zod,ZOD-056,Passed,src/config/env.ts,100,
+zod,ZOD-056,Passed,src/config/schemas.ts,12,
+zod,ZOD-056,Passed,src/config/schemas.ts,26,
+zod,ZOD-056,Passed,src/config/schemas.ts,28,
+zod,ZOD-056,Passed,src/config/schemas.ts,35,
+zod,ZOD-056,Passed,src/config/schemas.ts,37,
+zod,ZOD-056,Passed,src/config/schemas.ts,39,
+zod,ZOD-056,Passed,src/config/schemas.ts,41,
+zod,ZOD-056,Passed,src/config/schemas.ts,43,
+zod,ZOD-056,Passed,src/config/schemas.ts,45,
+zod,ZOD-056,Passed,src/config/schemas.ts,53,
+zod,ZOD-056,Passed,src/config/schemas.ts,55,
+zod,ZOD-056,Passed,src/config/schemas.ts,57,
+zod,ZOD-056,Passed,src/config/schemas.ts,59,
+zod,ZOD-056,Passed,src/config/schemas.ts,61,
+zod,ZOD-056,Passed,src/config/schemas.ts,71,
+zod,ZOD-056,Passed,src/config/schemas.ts,91,
+zod,ZOD-056,Passed,src/config/schemas.ts,93,
+zod,ZOD-056,Passed,src/config/schemas.ts,95,
+zod,ZOD-056,Passed,src/config/schemas.ts,97,
+zod,ZOD-056,Passed,src/config/schemas.ts,99,
+zod,ZOD-056,Passed,src/config/schemas.ts,101,
+zod,ZOD-056,Passed,src/config/schemas.ts,103,
+zod,ZOD-056,Passed,src/config/schemas.ts,105,
+zod,ZOD-056,Passed,src/config/schemas.ts,107,
+zod,ZOD-056,Passed,src/config/schemas.ts,109,
+zod,ZOD-056,Passed,src/config/schemas.ts,119,
+zod,ZOD-056,Passed,src/config/schemas.ts,121,
+zod,ZOD-056,Passed,src/config/schemas.ts,123,
+zod,ZOD-056,Passed,src/config/schemas.ts,129,
+zod,ZOD-056,Passed,src/config/schemas.ts,144,
+zod,ZOD-056,Passed,src/config/schemas.ts,146,
+zod,ZOD-056,Passed,src/config/schemas.ts,148,
+zod,ZOD-056,Passed,src/config/schemas.ts,150,
+zod,ZOD-056,Passed,src/config/schemas.ts,158,
+zod,ZOD-056,Passed,src/config/schemas.ts,160,
+zod,ZOD-056,Passed,src/config/schemas.ts,164,
+zod,ZOD-056,Passed,src/config/schemas.ts,166,
+zod,ZOD-056,Passed,src/config/schemas.ts,170,
+zod,ZOD-056,Passed,src/config/schemas.ts,176,
+zod,ZOD-056,Passed,src/config/schemas.ts,178,
+zod,ZOD-056,Passed,src/config/schemas.ts,182,
+zod,ZOD-056,Passed,src/config/schemas.ts,184,
+zod,ZOD-056,Passed,src/config/schemas.ts,190,
+zod,ZOD-056,Passed,src/config/schemas.ts,192,
+zod,ZOD-056,Passed,src/config/schemas.ts,194,
+zod,ZOD-056,Passed,src/config/schemas.ts,196,
+zod,ZOD-056,Passed,src/config/schemas.ts,198,
+zod,ZOD-056,Passed,src/config/schemas.ts,200,
+zod,ZOD-056,Passed,src/config/schemas.ts,206,
+zod,ZOD-056,Passed,src/config/schemas.ts,208,
+zod,ZOD-056,Passed,src/config/schemas.ts,210,
+zod,ZOD-056,Passed,src/config/schemas.ts,212,
+zod,ZOD-056,Passed,src/config/schemas.ts,214,
+zod,ZOD-056,Passed,src/config/schemas.ts,220,
+zod,ZOD-056,Passed,src/config/schemas.ts,222,
+zod,ZOD-056,Passed,src/config/schemas.ts,224,
+zod,ZOD-056,Passed,src/config/schemas.ts,230,
+zod,ZOD-056,Passed,src/config/schemas.ts,233,
+zod,ZOD-056,Passed,src/config/schemas.ts,233,
+zod,ZOD-056,Passed,src/config/schemas.ts,233,
+zod,ZOD-056,Passed,src/config/schemas.ts,233,
+zod,ZOD-056,Passed,src/config/schemas.ts,237,
+zod,ZOD-056,Passed,src/config/schemas.ts,237,
+zod,ZOD-056,Passed,src/config/schemas.ts,237,
+zod,ZOD-056,Passed,src/config/schemas.ts,237,
+zod,ZOD-056,Passed,src/config/schemas.ts,243,
+zod,ZOD-056,Passed,src/config/schemas.ts,244,
+zod,ZOD-056,Passed,src/config/schemas.ts,245,
+zod,ZOD-056,Passed,src/config/schemas.ts,246,
+zod,ZOD-056,Passed,src/config/schemas.ts,247,
+zod,ZOD-056,Passed,src/config/schemas.ts,260,
+zod,ZOD-056,Passed,src/config/schemas.ts,261,
+zod,ZOD-056,Passed,src/config/schemas.ts,263,
+zod,ZOD-056,Passed,src/config/schemas.ts,266,
+zod,ZOD-056,Passed,src/config/schemas.ts,267,
+zod,ZOD-056,Passed,src/config/schemas.ts,274,
+zod,ZOD-056,Passed,src/config/schemas.ts,275,
+zod,ZOD-056,Passed,src/config/schemas.ts,276,
+zod,ZOD-056,Passed,src/config/schemas.ts,277,
+zod,ZOD-056,Passed,src/config/schemas.ts,278,
+zod,ZOD-056,Passed,src/config/schemas.ts,279,
+zod,ZOD-056,Passed,src/config/schemas.ts,280,
+zod,ZOD-056,Passed,src/config/schemas.ts,285,
+zod,ZOD-056,Passed,src/config/schemas.ts,286,
+zod,ZOD-056,Passed,src/config/schemas.ts,287,
+zod,ZOD-056,Passed,src/config/schemas.ts,288,
+zod,ZOD-056,Passed,src/config/schemas.ts,289,
+zod,ZOD-056,Passed,src/config/schemas.ts,290,
+zod,ZOD-056,Passed,src/config/schemas.ts,295,
+zod,ZOD-056,Passed,src/config/schemas.ts,296,
+zod,ZOD-056,Passed,src/config/schemas.ts,297,
+zod,ZOD-056,Passed,src/config/schemas.ts,298,
+zod,ZOD-056,Passed,src/config/schemas.ts,299,
+zod,ZOD-056,Passed,src/config/schemas.ts,300,
+zod,ZOD-056,Passed,src/config/schemas.ts,301,
+zod,ZOD-056,Passed,src/config/schemas.ts,302,
+zod,ZOD-056,Passed,src/config/schemas.ts,303,
+zod,ZOD-056,Passed,src/config/schemas.ts,304,
+zod,ZOD-056,Passed,src/config/schemas.ts,305,
+zod,ZOD-056,Passed,src/config/schemas.ts,310,
+zod,ZOD-056,Passed,src/config/schemas.ts,311,
+zod,ZOD-056,Passed,src/config/schemas.ts,312,
+zod,ZOD-056,Passed,src/config/schemas.ts,313,
+zod,ZOD-056,Passed,src/config/schemas.ts,314,
+zod,ZOD-056,Passed,src/config/schemas.ts,315,
+zod,ZOD-056,Passed,src/config/schemas.ts,316,
+zod,ZOD-056,Passed,src/config/schemas.ts,317,
+zod,ZOD-056,Passed,src/config/schemas.ts,318,
+zod,ZOD-056,Passed,src/config/schemas.ts,319,
+zod,ZOD-056,Passed,src/config/schemas.ts,324,
+zod,ZOD-056,Passed,src/config/schemas.ts,325,
+zod,ZOD-056,Passed,src/config/schemas.ts,326,
+zod,ZOD-056,Passed,src/config/schemas.ts,327,
+zod,ZOD-056,Passed,src/config/schemas.ts,328,
+zod,ZOD-056,Passed,src/config/schemas.ts,329,
+zod,ZOD-056,Passed,src/config/schemas.ts,330,
+zod,ZOD-056,Passed,src/config/schemas.ts,335,
+zod,ZOD-056,Passed,src/config/schemas.ts,336,
+zod,ZOD-056,Passed,src/config/schemas.ts,337,
+zod,ZOD-056,Passed,src/config/schemas.ts,338,
+zod,ZOD-056,Passed,src/config/schemas.ts,339,
+zod,ZOD-056,Passed,src/config/schemas.ts,340,
+zod,ZOD-056,Passed,src/services/chapters.service.ts,13,
+zod,ZOD-056,Passed,src/services/games.service.ts,17,
+zod,ZOD-056,Passed,src/services/games.service.ts,18,
+zod,ZOD-056,Passed,src/services/games.service.ts,20,
+zod,ZOD-056,Passed,src/services/games.service.ts,21,
+zod,ZOD-056,Passed,src/services/games.service.ts,22,
+zod,ZOD-056,Passed,src/services/games.service.ts,132,
+zod,ZOD-056,Passed,src/services/games.service.ts,133,
+zod,ZOD-056,Passed,src/services/vods.service.ts,86,
+zod,ZOD-056,Passed,src/services/vods.service.ts,87,
+zod,ZOD-056,Passed,src/services/vods.service.ts,89,
+zod,ZOD-056,Passed,src/services/vods.service.ts,90,
+zod,ZOD-056,Passed,src/services/vods.service.ts,91,
+zod,ZOD-056,Passed,src/services/vods.service.ts,92,

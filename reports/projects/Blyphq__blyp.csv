@@ -1,0 +1,135 @@
+library,rule,outcome,file,line,reason
+ai,AI-SDK-006,Not applicable,tests/ai-vercel.test.ts,117,
+ai,AI-SDK-006,Not applicable,tests/ai-vercel.test.ts,131,
+ai,AI-SDK-006,Not applicable,tests/ai-vercel.test.ts,272,
+ai,AI-SDK-009,Not applicable,tests/ai-vercel.test.ts,117,
+ai,AI-SDK-009,Not applicable,tests/ai-vercel.test.ts,131,
+ai,AI-SDK-009,Not applicable,tests/ai-vercel.test.ts,217,
+ai,AI-SDK-009,Not applicable,tests/ai-vercel.test.ts,272,
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/validate-s3-storage.ts,47,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/validate-s3-storage.ts,74,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/validate-s3-storage.ts,83,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/validate-s3-storage.ts,89,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/validate-s3-storage.ts,148,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/validate-s3-storage.ts,152,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3/sink.ts,31,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,scripts/validate-s3-storage.ts,83,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,scripts/validate-s3-storage.ts,89,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3/sink.ts,31,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,scripts/validate-s3-storage.ts,47,
+@aws-sdk/client-s3,AWS-S3-006,Passed,scripts/validate-s3-storage.ts,73,
+@aws-sdk/client-s3,AWS-S3-006,Passed,scripts/validate-s3-storage.ts,82,
+@aws-sdk/client-s3,AWS-S3-006,Passed,scripts/validate-s3-storage.ts,88,
+@aws-sdk/client-s3,AWS-S3-006,Passed,scripts/validate-s3-storage.ts,147,
+@aws-sdk/client-s3,AWS-S3-006,Passed,scripts/validate-s3-storage.ts,151,
+@aws-sdk/client-s3,AWS-S3-006,Passed,src/s3/sink.ts,30,
+@aws-sdk/client-s3,AWS-S3-007,Open,scripts/validate-s3-storage.ts,40,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Passed,src/s3/sink.ts,20,
+@aws-sdk/client-s3,AWS-S3-008,Open,scripts/validate-s3-storage.ts,40,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,src/s3/sink.ts,20,
+elysia,ELYSIA-004,Not applicable,src/frameworks/elysia/logger.ts,38,
+elysia,ELYSIA-004,Not applicable,tests/newrelic-framework-telemetry.test.ts,50,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,34,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,73,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,84,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,85,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,109,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,130,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,131,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,182,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,233,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,290,
+express,EXPRESS-005,Passed,tests/frameworks/express.test.ts,350,
+express,EXPRESS-005,Passed,tests/newrelic-framework-telemetry.test.ts,31,
+express,EXPRESS-007,Passed,tests/frameworks/express.test.ts,42,
+express,EXPRESS-007,Passed,tests/frameworks/express.test.ts,79,
+express,EXPRESS-007,Passed,tests/frameworks/express.test.ts,116,
+express,EXPRESS-007,Passed,tests/frameworks/express.test.ts,119,
+express,EXPRESS-007,Passed,tests/frameworks/express.test.ts,128,
+express,EXPRESS-007,Passed,tests/frameworks/express.test.ts,246,
+express,EXPRESS-007,Passed,tests/frameworks/express.test.ts,362,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,39,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,78,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,81,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,115,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,118,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,121,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,124,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,127,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,244,
+express,EXPRESS-022,Passed,tests/frameworks/express.test.ts,355,
+express,EXPRESS-022,Passed,tests/newrelic-framework-telemetry.test.ts,32,
+fastify,FASTIFY-005,Passed,tests/frameworks/fastify.test.ts,97,
+fastify,FASTIFY-006,Passed,tests/frameworks/fastify.test.ts,97,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,27,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,66,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,92,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,113,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,145,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,202,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,253,
+fastify,FASTIFY-011,Passed,tests/frameworks/fastify.test.ts,300,
+fastify,FASTIFY-011,Passed,tests/newrelic-framework-telemetry.test.ts,38,
+fastify,FASTIFY-013,Not applicable,tests/frameworks/fastify.test.ts,34,
+fastify,FASTIFY-013,Not applicable,tests/frameworks/fastify.test.ts,72,
+fastify,FASTIFY-013,Not applicable,tests/frameworks/fastify.test.ts,73,
+fastify,FASTIFY-013,Not applicable,tests/frameworks/fastify.test.ts,100,
+fastify,FASTIFY-013,Not applicable,tests/frameworks/fastify.test.ts,155,
+fastify,FASTIFY-013,Not applicable,tests/frameworks/fastify.test.ts,275,
+fastify,FASTIFY-013,Not applicable,tests/frameworks/fastify.test.ts,306,
+fastify,FASTIFY-013,Not applicable,tests/newrelic-framework-telemetry.test.ts,39,
+fastify,FASTIFY-014,Open,tests/frameworks/fastify.test.ts,34,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/frameworks/fastify.test.ts,72,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/frameworks/fastify.test.ts,73,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/frameworks/fastify.test.ts,100,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/frameworks/fastify.test.ts,155,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/frameworks/fastify.test.ts,275,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/frameworks/fastify.test.ts,306,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,tests/newrelic-framework-telemetry.test.ts,39,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-015,Not applicable,tests/frameworks/fastify.test.ts,34,
+fastify,FASTIFY-015,Not applicable,tests/frameworks/fastify.test.ts,72,
+fastify,FASTIFY-015,Not applicable,tests/frameworks/fastify.test.ts,73,
+fastify,FASTIFY-015,Not applicable,tests/frameworks/fastify.test.ts,100,
+fastify,FASTIFY-015,Not applicable,tests/frameworks/fastify.test.ts,155,
+fastify,FASTIFY-015,Not applicable,tests/frameworks/fastify.test.ts,275,
+fastify,FASTIFY-015,Not applicable,tests/frameworks/fastify.test.ts,306,
+fastify,FASTIFY-015,Not applicable,tests/newrelic-framework-telemetry.test.ts,39,
+fastify,FASTIFY-016,Open,tests/frameworks/fastify.test.ts,34,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/frameworks/fastify.test.ts,72,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/frameworks/fastify.test.ts,73,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/frameworks/fastify.test.ts,100,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/frameworks/fastify.test.ts,155,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/frameworks/fastify.test.ts,275,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/frameworks/fastify.test.ts,306,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,tests/newrelic-framework-telemetry.test.ts,39,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-021,Open,tests/frameworks/fastify.test.ts,34,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,tests/frameworks/fastify.test.ts,72,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,tests/frameworks/fastify.test.ts,73,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,tests/frameworks/fastify.test.ts,100,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,tests/frameworks/fastify.test.ts,155,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,tests/frameworks/fastify.test.ts,275,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,tests/newrelic-framework-telemetry.test.ts,39,Cannot verify fastify#default schema.body
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Not applicable,src/connectors/newrelic/request-context-bridge.ts,48,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Not applicable,src/connectors/newrelic/request-context-bridge.ts,58,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Not applicable,tests/fixtures/packed-connectors/collector.cjs,59,
+pino,PINO-001,Not applicable,src/core/logger.ts,396,
+pino,PINO-001,Not applicable,src/core/logger.ts,405,
+pino,PINO-002,Not applicable,src/core/logger.ts,396,
+pino,PINO-002,Not applicable,src/core/logger.ts,405,
+pino,PINO-003,Not applicable,src/core/logger.ts,396,
+pino,PINO-003,Not applicable,src/core/logger.ts,405,
+pino,PINO-007,Not applicable,src/core/logger.ts,396,
+pino,PINO-007,Not applicable,src/core/logger.ts,405,
+pino,PINO-009,Not applicable,src/core/logger.ts,396,
+pino,PINO-009,Not applicable,src/core/logger.ts,405,
+pino,PINO-010,Not applicable,src/core/logger.ts,396,
+pino,PINO-010,Not applicable,src/core/logger.ts,405,
+pino,PINO-011,Not applicable,src/core/logger.ts,396,
+pino,PINO-011,Not applicable,src/core/logger.ts,405,
+zod,ZOD-015,Passed,src/shared/client-log.ts,61,
+zod,ZOD-027,Passed,src/shared/client-log.ts,68,
+zod,ZOD-027,Passed,src/shared/client-log.ts,72,
+zod,ZOD-027,Passed,tests/fixtures/eve/agent/tools/lookup.ts,5,
+zod,ZOD-056,Passed,src/shared/validation.ts,3,
+zod,ZOD-056,Passed,src/shared/validation.ts,23,
+zod,ZOD-056,Passed,tests/fixtures/eve/agent/tools/lookup.ts,5,

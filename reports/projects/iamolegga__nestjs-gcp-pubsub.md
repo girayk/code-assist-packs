@@ -1,0 +1,77 @@
+# iamolegga/nestjs-gcp-pubsub
+
+The scan reported no problems.
+
+| | |
+|---|---|
+| Project | [iamolegga/nestjs-gcp-pubsub](https://github.com/iamolegga/nestjs-gcp-pubsub), "NestJS microservice transport for GCP PubSub" |
+| Commit | [`562b789`](https://github.com/iamolegga/nestjs-gcp-pubsub/tree/562b789056d1d3aa08555d146e8adab010c55c16) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 20 JavaScript and TypeScript files, not counting type declarations |
+
+## Results
+
+Code Assist made 2 checks. A check is one rule applied to one place in the code.
+
+| Outcome | Checks | Meaning |
+|---|---:|---|
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 2 | The code follows the rule |
+| Open | 0 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 0 | The rule does not concern this place or the installed version |
+| **Total** | **2** | |
+
+An open check is not a pass. There may or may not be a problem at that place.
+
+Every check is listed in [iamolegga__nestjs-gcp-pubsub.csv](iamolegga__nestjs-gcp-pubsub.csv).
+
+## Results by library
+
+The following table lists the libraries in this project that have a rule pack.
+
+| Library | Installed | Failed | Passed | Open | Not applicable |
+|---|---|---:|---:|---:|---:|
+| `@nestjs/core` | 12.7.2 | 0 | 1 | 0 | 0 |
+| `vitest` | 5.1.2 | 0 | 1 | 0 | 0 |
+| `@nestjs/microservices` | 12.7.2 | 0 | 0 | 0 | 0 |
+| `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
+| **Total** | | **0** | **2** | **0** | **0** |
+
+<details>
+<summary>Results by rule (2 rules)</summary>
+
+| Rule | Failed | Passed | Open | Not applicable |
+|---|---:|---:|---:|---:|
+| [`NEST-NODE-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json) | 0 | 1 | 0 | 0 |
+| [`VITEST-007`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116) | 0 | 1 | 0 | 0 |
+
+</details>
+
+## Not covered
+
+- **No matching code.** The rules for `@nestjs/microservices`, `rxjs` found no place to check. This does not mean that their use is correct.
+- **No rule pack.** 11 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@biomejs/biome`, `@google-cloud/pubsub`, `@nestjs/common`, `@swc/core`, `@types/node`, `@vitest/coverage-v8`, `dotenv`, `reflect-metadata`, `rimraf`, `typescript`, `unplugin-swc`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/iamolegga/nestjs-gcp-pubsub.git
+cd nestjs-gcp-pubsub
+git checkout 562b789056d1d3aa08555d146e8adab010c55c16
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

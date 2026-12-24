@@ -1,0 +1,250 @@
+# Nutlope/whisper
+
+The scan reported no problems. 80 of the 463 checks stayed open.
+
+| | |
+|---|---|
+| Project | [Nutlope/whisper](https://github.com/Nutlope/whisper) |
+| Commit | [`8fc093a`](https://github.com/Nutlope/whisper/tree/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 50 JavaScript and TypeScript files, not counting type declarations |
+
+## Results
+
+Code Assist made 463 checks. A check is one rule applied to one place in the code.
+
+| Outcome | Checks | Meaning |
+|---|---:|---|
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 128 | The code follows the rule |
+| Open | 80 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 255 | The rule does not concern this place or the installed version |
+| **Total** | **463** | |
+
+An open check is not a pass. There may or may not be a problem at that place.
+
+Every check is listed in [Nutlope__whisper.csv](Nutlope__whisper.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
+
+## Open checks
+
+The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
+
+| Cause | Checks | Explanation |
+|---|---:|---|
+| A value cannot be read with certainty | 53 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 25 | Another function builds it. |
+| The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| **Total** | **80** | |
+
+<details>
+<summary>All 80 open checks</summary>
+
+| # | Rule | Location | Recorded reason |
+|---:|---|---|---|
+| 1 | `DATEFNS-008` | [lib/utils.ts:82](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/lib/utils.ts#L82) | Unresolved argument of date-fns#format |
+| 2 | `DATEFNS-009` | [lib/utils.ts:64](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/lib/utils.ts#L64) | Unresolved argument of date-fns#parseISO |
+| 3 | `DATEFNS-015` | [lib/utils.ts:77](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/lib/utils.ts#L77) | Unresolved argument of date-fns#formatDistanceToNow |
+| 4 | `NEXT-HANDLER-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 5 | `NEXT-HANDLER-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 6 | `NEXT-HANDLER-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 7 | `NEXT-HANDLER-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 8 | `NEXT-HANDLER-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 9 | `NEXT-HANDLER-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 10 | `NEXT-HANDLER-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 11 | `NEXT-HANDLER-001` | [app/api/transform/route.ts:10](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/transform/route.ts#L10) | Unresolved result flow for POST |
+| 12 | `NEXT-HANDLER-001` | [app/api/trpc/\[trpc\]/route.ts:9](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/trpc/%5Btrpc%5D/route.ts#L9) | Unresolved result for GET |
+| 13 | `NEXT-HANDLER-001` | [app/api/trpc/\[trpc\]/route.ts:9](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/trpc/%5Btrpc%5D/route.ts#L9) | Unresolved result for POST |
+| 14 | `NEXT-HANDLER-001` | [app/api/validate-key/route.ts:6](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/validate-key/route.ts#L6) | Unresolved result flow for POST |
+| 15 | `NEXT-ISR-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 16 | `NEXT-ISR-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 17 | `NEXT-ISR-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 18 | `NEXT-ISR-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 19 | `NEXT-ISR-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 20 | `NEXT-ISR-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 21 | `NEXT-ISR-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved flow exports |
+| 22 | `NEXT-ISR-001` | [app/api/transform/route.ts:10](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/transform/route.ts#L10) | Unresolved invocation target |
+| 23 | `NEXT-ISR-001` | [app/api/validate-key/route.ts:6](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/validate-key/route.ts#L6) | Unresolved invocation target |
+| 24 | `NEXT-RUNTIME-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved entry mode |
+| 25 | `NEXT-RUNTIME-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved entry mode |
+| 26 | `NEXT-RUNTIME-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved entry mode |
+| 27 | `NEXT-RUNTIME-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved entry mode |
+| 28 | `NEXT-RUNTIME-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved entry mode |
+| 29 | `NEXT-RUNTIME-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved entry mode |
+| 30 | `NEXT-RUNTIME-001` | [app/api/s3-upload/route.ts:1](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/api/s3-upload/route.ts#L1) | Unresolved entry mode |
+| 31 | `TQ-QUERY-001` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Unresolved argument of @tanstack/react-query#useQuery |
+| 32 | `TQ-QUERY-001` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:45](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L45) | Unresolved argument of @tanstack/react-query#useMutation |
+| 33 | `TQ-QUERY-001` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:48](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L48) | Unresolved argument of @tanstack/react-query#useMutation |
+| 34 | `TQ-QUERY-001` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Unresolved argument of @tanstack/react-query#useQuery |
+| 35 | `TQ-QUERY-001` | [components/RecordingModal.tsx:64](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/RecordingModal.tsx#L64) | Unresolved argument of @tanstack/react-query#useMutation |
+| 36 | `TQ-QUERY-001` | [components/UploadModal.tsx:48](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/UploadModal.tsx#L48) | Unresolved argument of @tanstack/react-query#useMutation |
+| 37 | `TQ-QUERY-001` | [components/dashboard.tsx:33](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/dashboard.tsx#L33) | Unresolved argument of @tanstack/react-query#useMutation |
+| 38 | `TQ-QUERY-001` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Unresolved argument of @tanstack/react-query#useQuery |
+| 39 | `TQ-QUERY-001` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Unresolved argument of @tanstack/react-query#useQuery |
+| 40 | `TQ-QUERY-002` | [trpc/client.tsx:56](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/trpc/client.tsx#L56) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 41 | `TQ-QUERY-006` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 42 | `TQ-QUERY-006` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 43 | `TQ-QUERY-006` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 44 | `TQ-QUERY-006` | [components/hooks/useLimits.ts:14](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L14) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 45 | `TQ-QUERY-006` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 46 | `TQ-QUERY-012` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 47 | `TQ-QUERY-012` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 48 | `TQ-QUERY-012` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 49 | `TQ-QUERY-012` | [components/hooks/useLimits.ts:14](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L14) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 50 | `TQ-QUERY-012` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 51 | `TQ-QUERY-014` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 52 | `TQ-QUERY-014` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 53 | `TQ-QUERY-014` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 54 | `TQ-QUERY-014` | [components/hooks/useLimits.ts:14](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L14) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 55 | `TQ-QUERY-014` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 56 | `TQ-QUERY-015` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 57 | `TQ-QUERY-015` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:45](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L45) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 58 | `TQ-QUERY-015` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:48](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L48) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 59 | `TQ-QUERY-015` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 60 | `TQ-QUERY-015` | [components/RecordingModal.tsx:64](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/RecordingModal.tsx#L64) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 61 | `TQ-QUERY-015` | [components/UploadModal.tsx:48](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/UploadModal.tsx#L48) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 62 | `TQ-QUERY-015` | [components/dashboard.tsx:33](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/dashboard.tsx#L33) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 63 | `TQ-QUERY-015` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 64 | `TQ-QUERY-015` | [components/hooks/useLimits.ts:14](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L14) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 65 | `TQ-QUERY-015` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 66 | `TQ-QUERY-016` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 67 | `TQ-QUERY-016` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 68 | `TQ-QUERY-016` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 69 | `TQ-QUERY-016` | [components/hooks/useLimits.ts:14](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L14) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 70 | `TQ-QUERY-016` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 71 | `TQ-QUERY-017` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 72 | `TQ-QUERY-017` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 73 | `TQ-QUERY-017` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 74 | `TQ-QUERY-017` | [components/hooks/useLimits.ts:14](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L14) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 75 | `TQ-QUERY-017` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 76 | `TQ-QUERY-019` | [app/whispers/\[id\]/TranscriptionPageClient.tsx:38](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/%5Bid%5D/TranscriptionPageClient.tsx#L38) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 77 | `TQ-QUERY-019` | [app/whispers/page.tsx:49](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/app/whispers/page.tsx#L49) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 78 | `TQ-QUERY-019` | [components/hooks/ModalCustomApiKey.tsx:32](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/ModalCustomApiKey.tsx#L32) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 79 | `TQ-QUERY-019` | [components/hooks/useLimits.ts:14](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L14) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 80 | `TQ-QUERY-019` | [components/hooks/useLimits.ts:19](https://github.com/Nutlope/whisper/blob/8fc093a0de3ba3fc6e8b0c2d436701d84135acd7/components/hooks/useLimits.ts#L19) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+
+</details>
+
+## Results by library
+
+The following table lists the libraries in this project that have a rule pack.
+
+| Library | Installed | Failed | Passed | Open | Not applicable |
+|---|---|---:|---:|---:|---:|
+| `next` | 16.3.8 | 0 | 47 | 27 | 242 |
+| `@tanstack/react-query` | 5.100.11 | 0 | 3 | 50 | 0 |
+| `react` | 19.2.9 | 0 | 47 | 0 | 0 |
+| `zod` | 4.4.3 | 0 | 17 | 0 | 0 |
+| `@trpc/server` | 11.17.0 | 0 | 11 | 0 | 1 |
+| `@prisma/client` | 6.19.3 | 0 | 0 | 0 | 7 |
+| `ai` | 6.0.189 | 0 | 0 | 0 | 5 |
+| `date-fns` | 4.2.1 | 0 | 1 | 3 | 0 |
+| `@clerk/nextjs` | 7.4.0 | 0 | 2 | 0 | 0 |
+| `react-dom` | 19.2.9 | 0 | 0 | 0 | 0 |
+| `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
+| **Total** | | **0** | **128** | **80** | **255** |
+
+<details>
+<summary>Results by rule (68 rules)</summary>
+
+| Rule | Failed | Passed | Open | Not applicable |
+|---|---:|---:|---:|---:|
+| [`AI-SDK-006`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L258-L267) | 0 | 0 | 0 | 2 |
+| [`AI-SDK-009`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L199-L201) | 0 | 0 | 0 | 3 |
+| [`CLERK-NEXT-006`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L74-L81) | 0 | 1 | 0 | 0 |
+| [`CLERK-NEXT-008`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/clerkClient.ts#L13-L36) | 0 | 1 | 0 | 0 |
+| [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 1 | 1 | 0 |
+| [`DATEFNS-009`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59) | 0 | 0 | 1 | 0 |
+| [`DATEFNS-015`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistance/index.ts#L100-L112) | 0 | 0 | 1 | 0 |
+| [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 106 |
+| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 7 | 0 | 0 |
+| [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 0 | 106 |
+| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 4 | 0 | 4 |
+| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 0 | 1 |
+| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 2 | 0 | 2 |
+| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 2 | 0 | 0 |
+| [`NEXT-HANDLER-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/route-modules/app-route/module.ts#L504-L520) | 0 | 0 | 11 | 0 |
+| [`NEXT-ISR-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/09-revalidating.mdx#L119-L165) | 0 | 2 | 9 | 0 |
+| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 1 | 0 | 0 |
+| [`NEXT-LINK-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/link.mdx#L58-L81) | 0 | 6 | 0 | 0 |
+| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 4 | 0 | 0 |
+| [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 1 | 0 | 0 |
+| [`NEXT-PROXY-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68) | 0 | 1 | 0 | 0 |
+| [`NEXT-PROXY-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260) | 0 | 1 | 0 | 0 |
+| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 16 | 0 | 2 |
+| [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 7 | 4 |
+| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 8 |
+| [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 0 | 0 | 3 |
+| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 0 | 1 |
+| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 0 | 1 |
+| [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 0 | 0 | 0 | 1 |
+| [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 0 | 0 | 1 |
+| [`PRISMA-015`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L277) | 0 | 0 | 0 | 1 |
+| [`PRISMA-016`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L199-L215) | 0 | 0 | 0 | 1 |
+| [`PRISMA-017`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L179-L198) | 0 | 0 | 0 | 1 |
+| [`PRISMA-018`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L39-L55) | 0 | 0 | 0 | 1 |
+| [`PRISMA-019`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L143-L150) | 0 | 0 | 0 | 1 |
+| [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 1 | 0 | 0 |
+| [`REACT-008`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactForwardRef.js#L12-L29) | 0 | 1 | 0 | 0 |
+| [`REACT-009`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/startTransition.md#L42-L48) | 0 | 1 | 0 | 0 |
+| [`REACT-010`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/cache.md#L47-L55) | 0 | 1 | 0 | 0 |
+| [`REACT-015`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L2852-L2870) | 0 | 1 | 0 | 0 |
+| [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 16 | 0 | 0 |
+| [`REACT-017`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53) | 0 | 1 | 0 | 0 |
+| [`REACT-018`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349) | 0 | 25 | 0 | 0 |
+| [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 1 | 9 | 0 |
+| [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 0 | 1 | 0 |
+| [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 0 | 5 | 0 |
+| [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 0 | 5 | 0 |
+| [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 1 | 0 | 0 |
+| [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 0 | 5 | 0 |
+| [`TQ-QUERY-015`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 0 | 10 | 0 |
+| [`TQ-QUERY-016`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 0 | 5 | 0 |
+| [`TQ-QUERY-017`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 0 | 5 | 0 |
+| [`TQ-QUERY-018`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryClientProvider.tsx#L37-L48) | 0 | 1 | 0 | 0 |
+| [`TQ-QUERY-019`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 0 | 5 | 0 |
+| [`TRPC-003`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L331-L342) | 0 | 3 | 0 | 0 |
+| [`TRPC-005`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L135-L163) | 0 | 1 | 0 | 0 |
+| [`TRPC-007`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L173-L186) | 0 | 1 | 0 | 0 |
+| [`TRPC-009`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/transformer.ts#L80-L87) | 0 | 0 | 0 | 1 |
+| [`TRPC-010`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/rpc/codes.ts#L11-L44) | 0 | 1 | 0 | 0 |
+| [`TRPC-011`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/error/TRPCError.ts#L95-L122) | 0 | 1 | 0 | 0 |
+| [`TRPC-012`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/error/TRPCError.ts#L95-L122) | 0 | 1 | 0 | 0 |
+| [`TRPC-014`](https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L331-L342) | 0 | 3 | 0 | 0 |
+| [`ZOD-027`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1731-L1741) | 0 | 6 | 0 | 0 |
+| [`ZOD-056`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L54-L92) | 0 | 11 | 0 | 0 |
+
+</details>
+
+## Not covered
+
+- **Other major versions.** The rules do not cover these installed versions: `@prisma/client` 6.19.3 (rules cover 7.x), `ai` 6.0.189 (rules cover 7.x).
+- **No matching code.** The rules for `react-dom`, `tailwindcss` found no place to check. This does not mean that their use is correct.
+- **No rule pack.** 30 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@ai-sdk/togetherai`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-select`, `@radix-ui/react-slot`, `@tailwindcss/postcss`, `@trpc/client`, `@trpc/tanstack-react-query`, `@types/node`, `@types/react`, `@types/react-dom`, `@upstash/ratelimit`, `@upstash/redis`, `class-variance-authority`, `client-only`, `clsx`, `lucide-react`, `next-plausible`, `next-s3-upload`, `next-themes`, `prisma`, `react-dropzone`, `react-markdown`, `server-only`, `sonner`, `tailwind-merge`, `together-ai`, `tw-animate-css`, `typescript`, `uuid`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/Nutlope/whisper.git
+cd whisper
+git checkout 8fc093a0de3ba3fc6e8b0c2d436701d84135acd7
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

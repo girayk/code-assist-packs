@@ -1,0 +1,93 @@
+library,rule,outcome,file,line,reason
+better-auth,BETTER-AUTH-003,Passed,backend/auth/auth.ts,22,
+better-auth,BETTER-AUTH-004,Open,backend/auth/auth.ts,22,Cannot verify better-auth#betterAuth secret
+better-auth,BETTER-AUTH-005,Not applicable,backend/auth/auth.ts,22,
+@prisma/client,PRISMA-006,Not applicable,package.json,1,
+@prisma/client,PRISMA-011,Passed,backend/db/client.ts,6,
+@prisma/client,PRISMA-012,Passed,backend/db/client.ts,6,
+@prisma/client,PRISMA-015,Passed,backend/db/client.ts,6,
+@prisma/client,PRISMA-016,Passed,backend/db/client.ts,6,
+@prisma/client,PRISMA-017,Passed,backend/db/client.ts,6,
+@prisma/client,PRISMA-018,Passed,backend/db/client.ts,6,
+@prisma/client,PRISMA-019,Passed,backend/db/client.ts,6,
+react,REACT-007,Passed,frontend/components/devtools.tsx,3,
+react-dom,REACT-DOM-001,Passed,frontend/main.tsx,17,
+@tanstack/react-form,TQ-FORM-001,Passed,frontend/components/auth-form.tsx,11,
+@tanstack/react-form,TQ-FORM-001,Passed,frontend/components/note-form.tsx,10,
+@tanstack/react-form,TQ-FORM-009,Passed,frontend/components/auth-form.tsx,11,
+@tanstack/react-form,TQ-FORM-009,Passed,frontend/components/note-form.tsx,10,
+@tanstack/react-query,TQ-QUERY-001,Open,frontend/components/note-form.tsx,23,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,frontend/components/note-list.tsx,7,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,frontend/components/note-list.tsx,8,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,frontend/routes/home.tsx,7,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-002,Passed,frontend/main.tsx,18,
+@tanstack/react-query,TQ-QUERY-006,Open,frontend/components/note-list.tsx,7,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,frontend/routes/home.tsx,7,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-012,Open,frontend/components/note-list.tsx,7,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,frontend/routes/home.tsx,7,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-013,Passed,frontend/main.tsx,9,
+@tanstack/react-query,TQ-QUERY-014,Open,frontend/components/note-list.tsx,7,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,frontend/routes/home.tsx,7,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-015,Open,frontend/components/note-form.tsx,23,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,frontend/components/note-list.tsx,7,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,frontend/components/note-list.tsx,8,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,frontend/routes/home.tsx,7,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-016,Open,frontend/components/note-list.tsx,7,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,frontend/routes/home.tsx,7,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-017,Open,frontend/components/note-list.tsx,7,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,frontend/routes/home.tsx,7,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-018,Passed,frontend/main.tsx,18,
+@tanstack/react-query,TQ-QUERY-019,Open,frontend/components/note-list.tsx,7,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,frontend/routes/home.tsx,7,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-router,TQ-ROUTER-001,Passed,frontend/router.tsx,18,
+@tanstack/react-router,TQ-ROUTER-001,Passed,frontend/router.tsx,24,
+@tanstack/react-router,TQ-ROUTER-001,Passed,frontend/router.tsx,30,
+@tanstack/react-router,TQ-ROUTER-002,Passed,frontend/router.tsx,18,
+@tanstack/react-router,TQ-ROUTER-002,Passed,frontend/router.tsx,24,
+@tanstack/react-router,TQ-ROUTER-002,Passed,frontend/router.tsx,30,
+@tanstack/react-router,TQ-ROUTER-003,Passed,frontend/router.tsx,18,
+@tanstack/react-router,TQ-ROUTER-003,Passed,frontend/router.tsx,24,
+@tanstack/react-router,TQ-ROUTER-003,Passed,frontend/router.tsx,30,
+@tanstack/react-router,TQ-ROUTER-004,Open,frontend/router.tsx,44,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-005,Open,frontend/main.tsx,20,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-008,Passed,frontend/router.tsx,37,
+@tanstack/react-router,TQ-ROUTER-010,Passed,frontend/router.tsx,44,
+@tanstack/react-router,TQ-ROUTER-011,Passed,frontend/router.tsx,18,
+@tanstack/react-router,TQ-ROUTER-011,Passed,frontend/router.tsx,24,
+@tanstack/react-router,TQ-ROUTER-011,Passed,frontend/router.tsx,30,
+@tanstack/react-router,TQ-ROUTER-016,Passed,frontend/router.tsx,44,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/components/app-layout.tsx,33,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/components/sidebar.tsx,20,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/components/sidebar.tsx,30,
+@tanstack/react-router,TQ-ROUTER-018,Passed,frontend/router.tsx,44,
+@trpc/server,TRPC-003,Open,backend/trpc/notes.ts,15,Unresolved argument of @trpc/server#initTRPC.context
+@trpc/server,TRPC-003,Open,backend/trpc/public.ts,6,Unresolved argument of @trpc/server#initTRPC.context
+@trpc/server,TRPC-003,Open,backend/trpc/root.ts,8,Unresolved argument of @trpc/server#initTRPC.context
+@trpc/server,TRPC-005,Passed,backend/trpc/notes.ts,6,
+@trpc/server,TRPC-005,Passed,backend/trpc/public.ts,4,
+@trpc/server,TRPC-005,Passed,backend/trpc/root.ts,6,
+@trpc/server,TRPC-007,Passed,backend/trpc/notes.ts,6,
+@trpc/server,TRPC-007,Passed,backend/trpc/public.ts,4,
+@trpc/server,TRPC-007,Passed,backend/trpc/root.ts,6,
+@trpc/server,TRPC-009,Not applicable,backend/trpc/notes.ts,6,
+@trpc/server,TRPC-009,Not applicable,backend/trpc/public.ts,4,
+@trpc/server,TRPC-009,Not applicable,backend/trpc/root.ts,6,
+@trpc/server,TRPC-010,Passed,backend/trpc/notes.ts,10,
+@trpc/server,TRPC-011,Passed,backend/trpc/notes.ts,10,
+@trpc/server,TRPC-012,Passed,backend/trpc/notes.ts,10,
+@trpc/server,TRPC-014,Open,backend/trpc/notes.ts,15,Unresolved argument of @trpc/server#initTRPC.context
+@trpc/server,TRPC-014,Open,backend/trpc/public.ts,6,Unresolved argument of @trpc/server#initTRPC.context
+@trpc/server,TRPC-014,Open,backend/trpc/root.ts,8,Unresolved argument of @trpc/server#initTRPC.context
+zod,ZOD-027,Passed,backend/trpc/notes.ts,29,
+zod,ZOD-027,Passed,shared/schemas/auth.ts,3,
+zod,ZOD-027,Passed,shared/schemas/note.ts,3,
+zod,ZOD-056,Passed,backend/trpc/notes.ts,29,
+zod,ZOD-056,Passed,shared/schemas/auth.ts,4,
+zod,ZOD-056,Passed,shared/schemas/auth.ts,5,
+zod,ZOD-056,Passed,shared/schemas/auth.ts,9,
+zod,ZOD-056,Passed,shared/schemas/note.ts,4,
+zod,ZOD-056,Passed,shared/schemas/note.ts,5,
+zustand,ZUSTAND-001,Not applicable,package.json,1,
+zustand,ZUSTAND-003,Passed,frontend/stores/ui-store.ts,15,
+zustand,ZUSTAND-004,Passed,frontend/stores/ui-store.ts,15,
+zustand,ZUSTAND-005,Passed,frontend/stores/ui-store.ts,30,

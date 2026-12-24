@@ -1,0 +1,89 @@
+library,rule,outcome,file,line,reason
+express,EXPRESS-013,Not applicable,src/xmpp/main.ts,30,
+express,EXPRESS-022,Not applicable,src/xmpp/main.ts,28,
+express,EXPRESS-022,Not applicable,src/xmpp/main.ts,42,
+fastify,FASTIFY-005,Passed,index.ts,20,
+fastify,FASTIFY-006,Passed,index.ts,20,
+fastify,FASTIFY-011,Passed,index.ts,12,
+jsonwebtoken,JWT-001,Open,src/routes/auth.ts,60,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-001,Open,src/routes/auth.ts,64,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,src/routes/auth.ts,60,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,src/routes/auth.ts,64,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-003,Open,src/routes/auth.ts,142,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,src/xmpp/main.ts,120,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,src/routes/auth.ts,142,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,src/xmpp/main.ts,120,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-006,Open,src/routes/auth.ts,60,Cannot verify jsonwebtoken#default.sign expiresInSeconds
+jsonwebtoken,JWT-006,Open,src/routes/auth.ts,64,Cannot verify jsonwebtoken#default.sign expiresInSeconds
+jsonwebtoken,JWT-007,Open,src/routes/auth.ts,60,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-007,Open,src/routes/auth.ts,64,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-008,Open,src/routes/auth.ts,60,Cannot verify jsonwebtoken#default.sign algorithm
+jsonwebtoken,JWT-008,Open,src/routes/auth.ts,64,Cannot verify jsonwebtoken#default.sign algorithm
+jsonwebtoken,JWT-009,Passed,src/routes/auth.ts,142,
+jsonwebtoken,JWT-009,Passed,src/xmpp/main.ts,120,
+jsonwebtoken,JWT-010,Not applicable,src/routes/auth.ts,142,
+jsonwebtoken,JWT-010,Not applicable,src/xmpp/main.ts,120,
+jsonwebtoken,JWT-011,Open,src/routes/auth.ts,60,Cannot verify jsonwebtoken#default.sign noTimestamp
+jsonwebtoken,JWT-011,Open,src/routes/auth.ts,64,Cannot verify jsonwebtoken#default.sign noTimestamp
+jsonwebtoken,JWT-012,Open,src/routes/auth.ts,60,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-012,Open,src/routes/auth.ts,64,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-013,Not applicable,src/routes/auth.ts,142,
+jsonwebtoken,JWT-013,Not applicable,src/xmpp/main.ts,120,
+jsonwebtoken,JWT-014,Not applicable,src/routes/auth.ts,142,
+jsonwebtoken,JWT-014,Not applicable,src/xmpp/main.ts,120,
+jsonwebtoken,JWT-015,Open,src/routes/auth.ts,60,Cannot verify jsonwebtoken#default.sign header
+jsonwebtoken,JWT-015,Open,src/routes/auth.ts,64,Cannot verify jsonwebtoken#default.sign header
+jsonwebtoken,JWT-016,Not applicable,src/routes/auth.ts,142,
+jsonwebtoken,JWT-016,Not applicable,src/xmpp/main.ts,120,
+jsonwebtoken,JWT-017,Not applicable,src/routes/auth.ts,142,
+jsonwebtoken,JWT-017,Not applicable,src/xmpp/main.ts,120,
+mongoose,MONGOOSE-005,Not applicable,src/database/connect.ts,6,
+mongoose,MONGOOSE-007,Not applicable,src/discord/commands/ban.ts,33,
+mongoose,MONGOOSE-007,Not applicable,src/discord/commands/details.ts,12,
+mongoose,MONGOOSE-007,Not applicable,src/discord/commands/lookup.ts,23,
+mongoose,MONGOOSE-007,Not applicable,src/discord/commands/register.ts,53,
+mongoose,MONGOOSE-007,Not applicable,src/discord/commands/unban.ts,26,
+mongoose,MONGOOSE-007,Not applicable,src/operations/ClientQuestLogin.ts,14,
+mongoose,MONGOOSE-007,Not applicable,src/operations/EquipBattleRoyaleCustomization.ts,21,
+mongoose,MONGOOSE-007,Not applicable,src/operations/Fallback.ts,6,
+mongoose,MONGOOSE-007,Not applicable,src/operations/GetMcpTimeForLogin.ts,14,
+mongoose,MONGOOSE-007,Not applicable,src/operations/IncrementNamedCounterStat.ts,18,
+mongoose,MONGOOSE-007,Not applicable,src/operations/QueryProfile.ts,14,
+mongoose,MONGOOSE-007,Not applicable,src/operations/RefreshExpeditions.ts,14,
+mongoose,MONGOOSE-007,Not applicable,src/operations/SetBattleRoyaleBanner.ts,19,
+mongoose,MONGOOSE-007,Not applicable,src/operations/SetCosmeticLockerBanner.ts,20,
+mongoose,MONGOOSE-007,Not applicable,src/operations/SetHardcoreModifier.ts,14,
+mongoose,MONGOOSE-007,Not applicable,src/routes/account.ts,30,
+mongoose,MONGOOSE-007,Not applicable,src/routes/account.ts,49,
+mongoose,MONGOOSE-007,Not applicable,src/routes/auth.ts,34,
+mongoose,MONGOOSE-007,Not applicable,src/routes/stats.ts,42,
+mongoose,MONGOOSE-007,Not applicable,src/utils/user/profileman.ts,55,
+mongoose,MONGOOSE-007,Not applicable,src/utils/user/profileman.ts,105,
+mongoose,MONGOOSE-007,Not applicable,src/xmpp/main.ts,127,
+mongoose,MONGOOSE-007,Not applicable,src/xmpp/main.ts,448,
+mongoose,MONGOOSE-007,Not applicable,src/xmpp/main.ts,479,
+mongoose,MONGOOSE-008,Not applicable,src/discord/commands/ban.ts,33,
+mongoose,MONGOOSE-008,Not applicable,src/discord/commands/details.ts,12,
+mongoose,MONGOOSE-008,Not applicable,src/discord/commands/lookup.ts,23,
+mongoose,MONGOOSE-008,Not applicable,src/discord/commands/register.ts,53,
+mongoose,MONGOOSE-008,Not applicable,src/discord/commands/unban.ts,26,
+mongoose,MONGOOSE-008,Not applicable,src/operations/ClientQuestLogin.ts,14,
+mongoose,MONGOOSE-008,Not applicable,src/operations/EquipBattleRoyaleCustomization.ts,21,
+mongoose,MONGOOSE-008,Not applicable,src/operations/Fallback.ts,6,
+mongoose,MONGOOSE-008,Not applicable,src/operations/GetMcpTimeForLogin.ts,14,
+mongoose,MONGOOSE-008,Not applicable,src/operations/IncrementNamedCounterStat.ts,18,
+mongoose,MONGOOSE-008,Not applicable,src/operations/QueryProfile.ts,14,
+mongoose,MONGOOSE-008,Not applicable,src/operations/RefreshExpeditions.ts,14,
+mongoose,MONGOOSE-008,Not applicable,src/operations/SetBattleRoyaleBanner.ts,19,
+mongoose,MONGOOSE-008,Not applicable,src/operations/SetCosmeticLockerBanner.ts,20,
+mongoose,MONGOOSE-008,Not applicable,src/operations/SetHardcoreModifier.ts,14,
+mongoose,MONGOOSE-008,Not applicable,src/routes/account.ts,30,
+mongoose,MONGOOSE-008,Not applicable,src/routes/account.ts,49,
+mongoose,MONGOOSE-008,Not applicable,src/routes/auth.ts,34,
+mongoose,MONGOOSE-008,Not applicable,src/routes/stats.ts,42,
+mongoose,MONGOOSE-008,Not applicable,src/utils/user/profileman.ts,55,
+mongoose,MONGOOSE-008,Not applicable,src/utils/user/profileman.ts,105,
+mongoose,MONGOOSE-008,Not applicable,src/xmpp/main.ts,127,
+mongoose,MONGOOSE-008,Not applicable,src/xmpp/main.ts,448,
+mongoose,MONGOOSE-008,Not applicable,src/xmpp/main.ts,479,
+mongoose,MONGOOSE-012,Not applicable,src/database/connect.ts,6,

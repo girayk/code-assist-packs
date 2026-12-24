@@ -1,0 +1,288 @@
+library,rule,outcome,file,line,reason
+better-auth,BETTER-AUTH-003,Passed,src/contexts/user/infrastructure/auth.ts,8,
+better-auth,BETTER-AUTH-004,Open,src/contexts/user/infrastructure/auth.ts,8,Cannot verify better-auth#betterAuth secret
+better-auth,BETTER-AUTH-005,Not applicable,src/contexts/user/infrastructure/auth.ts,8,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/category/application/commands/create-category/create-category.handler.ts,19,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/category/application/commands/delete-category/delete-category.handler.ts,19,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/category/application/commands/update-category/update-category.handler.ts,20,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/category/application/queries/list-categories/list-categories.handler.ts,10,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,24,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,20,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,20,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,24,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/board/ticket/application/queries/get-board/get-board.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/wedding/application/commands/create-wedding/create-wedding.handler.ts,14,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/wedding/application/commands/join-wedding/join-wedding.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/contexts/wedding/application/queries/get-wedding/get-wedding.handler.ts,12,
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/board/category/presentation/controllers/categories.controller.ts,61,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/board/category/presentation/controllers/categories.controller.ts,78,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/board/category/presentation/controllers/categories.controller.ts,92,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/board/ticket/presentation/controllers/tickets.controller.ts,40,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/board/ticket/presentation/controllers/tickets.controller.ts,61,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/board/ticket/presentation/controllers/tickets.controller.ts,76,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/board/ticket/presentation/controllers/tickets.controller.ts,87,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/wedding/presentation/controllers/wedding.controller.ts,47,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/contexts/wedding/presentation/controllers/wedding.controller.ts,62,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/contexts/board/category/presentation/controllers/categories.controller.ts,49,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/contexts/board/ticket/presentation/controllers/board.controller.ts,19,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/contexts/wedding/presentation/controllers/wedding.controller.ts,38,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-CTRL-002,Passed,src/contexts/board/category/presentation/controllers/categories.controller.ts,36,
+@nestjs/core,NEST-CTRL-002,Passed,src/contexts/board/ticket/presentation/controllers/board.controller.ts,9,
+@nestjs/core,NEST-CTRL-002,Passed,src/contexts/board/ticket/presentation/controllers/tickets.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,src/contexts/user/presentation/controllers/users.controller.ts,8,
+@nestjs/core,NEST-CTRL-002,Passed,src/contexts/wedding/presentation/controllers/wedding.controller.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/create-category/create-category.handler.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/create-category/create-category.handler.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/create-category/create-category.handler.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/delete-category/delete-category.handler.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/delete-category/delete-category.handler.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/delete-category/delete-category.handler.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/update-category/update-category.handler.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/update-category/update-category.handler.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/commands/update-category/update-category.handler.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/category/application/queries/list-categories/list-categories.handler.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/category/infrastructure/repositories/categories-read-typeorm.repository.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/category/infrastructure/repositories/categories-typeorm.repository.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/category/presentation/controllers/categories.controller.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/category/presentation/controllers/categories.controller.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/board/ticket/application/queries/get-board/get-board.handler.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/ticket/infrastructure/repositories/board-read-typeorm.repository.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/ticket/infrastructure/repositories/tickets-typeorm.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/ticket/presentation/controllers/board.controller.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/board/ticket/presentation/controllers/tickets.controller.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/user/user.module.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/contexts/wedding/application/commands/create-wedding/create-wedding.handler.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/wedding/application/commands/create-wedding/create-wedding.handler.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/wedding/application/commands/join-wedding/join-wedding.handler.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/contexts/wedding/application/queries/get-wedding/get-wedding.handler.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/wedding/presentation/controllers/wedding.controller.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/contexts/wedding/presentation/controllers/wedding.controller.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shared/infrastructure/domain-event-publisher-event-bus.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shared/infrastructure/wedding-transaction-typeorm.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/create-category/create-category.handler.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/create-category/create-category.handler.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/create-category/create-category.handler.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/delete-category/delete-category.handler.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/delete-category/delete-category.handler.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/delete-category/delete-category.handler.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/update-category/update-category.handler.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/update-category/update-category.handler.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/commands/update-category/update-category.handler.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/application/queries/list-categories/list-categories.handler.ts,13,
+@nestjs/core,NEST-DI-009,Open,src/contexts/board/category/infrastructure/repositories/categories-read-typeorm.repository.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/contexts/board/category/infrastructure/repositories/categories-typeorm.repository.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/presentation/controllers/categories.controller.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/category/presentation/controllers/categories.controller.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/create-ticket/create-ticket.handler.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/delete-ticket/delete-ticket.handler.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/move-ticket/move-ticket.handler.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/commands/update-ticket/update-ticket.handler.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/application/queries/get-board/get-board.handler.ts,13,
+@nestjs/core,NEST-DI-009,Open,src/contexts/board/ticket/infrastructure/repositories/board-read-typeorm.repository.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/contexts/board/ticket/infrastructure/repositories/tickets-typeorm.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/presentation/controllers/board.controller.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/board/ticket/presentation/controllers/tickets.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/user/user.module.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/wedding/application/commands/create-wedding/create-wedding.handler.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/wedding/application/commands/create-wedding/create-wedding.handler.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/wedding/application/commands/join-wedding/join-wedding.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/wedding/application/queries/get-wedding/get-wedding.handler.ts,14,
+@nestjs/core,NEST-DI-009,Open,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/contexts/wedding/presentation/controllers/wedding.controller.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/contexts/wedding/presentation/controllers/wedding.controller.ts,30,
+@nestjs/core,NEST-DI-009,Open,src/shared/infrastructure/domain-event-publisher-event-bus.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/shared/infrastructure/wedding-transaction-typeorm.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-001,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-001,Open,src/contexts/board/category/category.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/contexts/board/ticket/ticket.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/contexts/board/ticket/ticket.module.ts,19,
+@nestjs/core,NEST-MOD-001,Open,src/contexts/user/user.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/contexts/wedding/wedding.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/database/database.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/shared.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-002,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-002,Open,src/contexts/board/category/category.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/contexts/board/ticket/ticket.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/contexts/board/ticket/ticket.module.ts,19,
+@nestjs/core,NEST-MOD-002,Open,src/contexts/user/user.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/contexts/wedding/wedding.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/database/database.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/shared.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-003,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-003,Open,src/contexts/board/category/category.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/contexts/board/ticket/ticket.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/contexts/board/ticket/ticket.module.ts,19,
+@nestjs/core,NEST-MOD-003,Open,src/contexts/user/user.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/contexts/wedding/wedding.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/database/database.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/shared.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-004,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-004,Open,src/contexts/board/category/category.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/contexts/board/ticket/ticket.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/contexts/board/ticket/ticket.module.ts,19,
+@nestjs/core,NEST-MOD-004,Open,src/contexts/user/user.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/contexts/wedding/wedding.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/database/database.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/shared.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-005,Passed,src/contexts/board/board.module.ts,5,
+@nestjs/core,NEST-MOD-005,Open,src/contexts/board/category/category.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/contexts/board/ticket/ticket.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/contexts/board/ticket/ticket.module.ts,19,
+@nestjs/core,NEST-MOD-005,Open,src/contexts/user/user.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/contexts/wedding/wedding.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/database/database.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/shared.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/config/config.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/category/category.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/category/category.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/category/category.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/category/category.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/category/category.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/category/category.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/board/ticket/ticket.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/wedding/wedding.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/wedding/wedding.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/wedding/wedding.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/contexts/wedding/wedding.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/shared/shared.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/shared/shared.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/contexts/board/category/category.module.ts,16,
+@nestjs/core,NEST-MOD-007,Passed,src/contexts/board/ticket/ticket.module.ts,20,
+@nestjs/core,NEST-MOD-007,Passed,src/contexts/board/ticket/ticket.module.ts,20,
+@nestjs/core,NEST-MOD-007,Passed,src/contexts/user/user.module.ts,19,
+@nestjs/core,NEST-MOD-007,Passed,src/contexts/wedding/wedding.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,src/config/config.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/contexts/board/category/category.module.ts,25,
+@nestjs/core,NEST-MOD-008,Open,src/shared/shared.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/shared/shared.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/shared/shared.module.ts,15,
+@nestjs/core,NEST-MOD-009,Open,src/shared/shared.module.ts,15,Unresolved local export token
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.config.ts,17,
+@nestjs/core,NEST-PRV-001,Passed,src/config/config.module.ts,8,
+@nestjs/core,NEST-PRV-001,Passed,src/contexts/board/category/category.module.ts,18,
+@nestjs/core,NEST-PRV-001,Passed,src/contexts/board/category/category.module.ts,19,
+@nestjs/core,NEST-PRV-001,Passed,src/contexts/board/ticket/ticket.module.ts,22,
+@nestjs/core,NEST-PRV-001,Passed,src/contexts/board/ticket/ticket.module.ts,23,
+@nestjs/core,NEST-PRV-001,Passed,src/contexts/wedding/wedding.module.ts,16,
+@nestjs/core,NEST-PRV-001,Passed,src/shared/shared.module.ts,12,
+@nestjs/core,NEST-PRV-001,Passed,src/shared/shared.module.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/support/test-app.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/contexts/board/category/infrastructure/repositories/categories-read-typeorm.repository.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/contexts/board/category/infrastructure/repositories/categories-typeorm.repository.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/contexts/board/ticket/infrastructure/repositories/board-read-typeorm.repository.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/contexts/board/ticket/infrastructure/repositories/tickets-typeorm.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/contexts/board/category/infrastructure/repositories/categories-read-typeorm.repository.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/contexts/board/category/infrastructure/repositories/categories-typeorm.repository.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/contexts/board/ticket/infrastructure/repositories/board-read-typeorm.repository.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/contexts/board/ticket/infrastructure/repositories/tickets-typeorm.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/database/database.module.ts,13,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/shared/presentation/pipes/validation.pipe.ts,21,
+pg,PG-003,Passed,package.json,1,
+supertest,SUPERTEST-002,Passed,test/e2e/support/test-app.ts,29,
+supertest,SUPERTEST-003,Passed,package.json,1,
+typeorm,TYPEORM-001,Passed,package.json,1,
+typeorm,TYPEORM-009,Open,src/contexts/board/category/infrastructure/repositories/categories-typeorm.repository.ts,45,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/contexts/board/ticket/infrastructure/repositories/tickets-typeorm.repository.ts,43,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/contexts/wedding/infrastructure/repositories/weddings-typeorm.repository.ts,34,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-011,Open,src/shared/infrastructure/wedding-transaction-typeorm.ts,14,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,src/database/data-source.ts,14,
+vite,VITE-005,Passed,package.json,1,
+vitest,VITEST-002,Passed,src/contexts/board/category/application/__tests/category-command-handlers.spec.ts,39,
+vitest,VITEST-002,Passed,src/contexts/board/ticket/application/__tests/ticket-command-handlers.spec.ts,45,
+vitest,VITEST-002,Passed,src/contexts/wedding/application/__tests/wedding-command-handlers.spec.ts,19,
+vitest,VITEST-002,Passed,test/e2e/api.e2e-spec.ts,8,
+vitest,VITEST-002,Passed,test/e2e/api.e2e-spec.ts,12,
+vitest,VITEST-002,Passed,test/e2e/categories.e2e-spec.ts,5,
+vitest,VITEST-002,Passed,test/e2e/categories.e2e-spec.ts,9,
+vitest,VITEST-002,Passed,test/e2e/categories.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,test/e2e/tickets.e2e-spec.ts,5,
+vitest,VITEST-002,Passed,test/e2e/tickets.e2e-spec.ts,9,
+vitest,VITEST-002,Passed,test/e2e/tickets.e2e-spec.ts,10,
+vitest,VITEST-002,Passed,test/e2e/users.e2e-spec.ts,8,
+vitest,VITEST-002,Passed,test/e2e/users.e2e-spec.ts,11,
+vitest,VITEST-002,Passed,test/e2e/users.e2e-spec.ts,12,
+vitest,VITEST-002,Passed,test/e2e/wedding.e2e-spec.ts,8,
+vitest,VITEST-002,Passed,test/e2e/wedding.e2e-spec.ts,11,
+vitest,VITEST-002,Passed,test/e2e/wedding.e2e-spec.ts,12,
+vitest,VITEST-007,Passed,package.json,1,

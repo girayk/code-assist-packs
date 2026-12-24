@@ -1,0 +1,410 @@
+library,rule,outcome,file,line,reason
+axios,AXIOS-005,Passed,src/api/redmine/RedmineApiClient.ts,31,
+axios,AXIOS-008,Passed,src/api/redmine/RedmineApiClient.ts,31,
+axios,AXIOS-011,Not applicable,src/api/redmine/RedmineApiClient.ts,31,
+date-fns,DATEFNS-008,Open,src/components/time-entry/TimeEntryWeekOverview.tsx,63,Unresolved argument of date-fns#format
+date-fns,DATEFNS-009,Open,src/components/issue/IssueInfoTooltip.tsx,66,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,src/components/issue/IssueInfoTooltip.tsx,72,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,src/components/issue/VersionTooltip.tsx,29,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,src/components/issue/VersionTooltip.tsx,42,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,src/components/issue/form/IssueForm.tsx,105,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,src/components/issue/form/IssueForm.tsx,106,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,src/components/time-entry/EditTimeEntryModal.tsx,60,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,src/routes/time.tsx,27,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-010,Open,src/components/time-entry/TimeEntryWeekOverview.tsx,31,Unresolved argument of date-fns#addDays
+react,REACT-005,Passed,src/components/ui/toggle-group.tsx,54,
+react,REACT-006,Passed,src/components/issue/Filter.tsx,50,
+react,REACT-006,Passed,src/components/issue/IssueSearch.tsx,287,
+react,REACT-006,Passed,src/components/timer/TimerSearch.tsx,96,
+react,REACT-006,Passed,src/components/timer/timer/TimerRoot.tsx,50,
+react,REACT-006,Passed,src/provider/PermissionsProvider.tsx,76,
+react,REACT-006,Passed,src/provider/RedmineApiProvider.tsx,13,
+react,REACT-006,Passed,src/provider/SettingsProvider.tsx,153,
+react,REACT-006,Passed,src/provider/TimerApiProvider.tsx,15,
+react,REACT-016,Passed,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,66,
+react,REACT-016,Passed,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,113,
+react,REACT-016,Passed,src/components/form/DateField.tsx,30,
+react,REACT-016,Passed,src/components/form/HoursField.tsx,60,
+react,REACT-016,Passed,src/components/general/BrowserNotificationBadge.tsx,10,
+react,REACT-016,Passed,src/components/general/Portal.tsx,16,
+react,REACT-016,Passed,src/components/general/SidebarScrollspy.tsx,86,
+react,REACT-016,Passed,src/components/issue/IssueSearch.tsx,145,
+react,REACT-016,Passed,src/components/timer/TimerSearch.tsx,74,
+react,REACT-016,Passed,src/components/timer/timer/TimerNameField.tsx,14,
+react,REACT-016,Passed,src/components/timer/timer/TimerRoot.tsx,26,
+react,REACT-016,Passed,src/components/timer/timer/TimerRoot.tsx,30,
+react,REACT-016,Passed,src/components/timer/timer/TimerSessions.tsx,72,
+react,REACT-016,Passed,src/components/ui/calendar.tsx,110,
+react,REACT-016,Passed,src/hooks/useActiveRedmineTab.ts,18,
+react,REACT-016,Passed,src/hooks/useHotkey.ts,16,
+react,REACT-016,Passed,src/hooks/useStorage.ts,48,
+react,REACT-016,Passed,src/hooks/useStorage.ts,79,
+react,REACT-016,Passed,src/provider/IntlProvider.tsx,40,
+react,REACT-016,Passed,src/provider/QueryClientProvider.tsx,157,
+react,REACT-016,Passed,src/routes/settings.tsx,303,
+react,REACT-017,Passed,src/components/issue/form/fields/AssigneeField.tsx,21,
+react,REACT-017,Passed,src/components/time-entry/form/fields/UserField.tsx,21,
+react,REACT-017,Passed,src/components/timer/timer/TimerSessions.tsx,133,
+react,REACT-017,Passed,src/components/ui/field.tsx,122,
+react,REACT-017,Passed,src/hooks/useRedmineUrl.ts,7,
+react,REACT-017,Passed,src/routes/issues.tsx,83,
+react,REACT-017,Passed,src/routes/issues.tsx,149,
+react,REACT-017,Passed,src/routes/timers.tsx,45,
+react,REACT-017,Passed,src/routes/timers.tsx,92,
+react,REACT-018,Passed,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,66,
+react,REACT-018,Passed,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,113,
+react,REACT-018,Passed,src/components/form/DateField.tsx,30,
+react,REACT-018,Passed,src/components/form/HoursField.tsx,60,
+react,REACT-018,Passed,src/components/general/BrowserNotificationBadge.tsx,10,
+react,REACT-018,Passed,src/components/general/Portal.tsx,16,
+react,REACT-018,Passed,src/components/general/SidebarScrollspy.tsx,35,
+react,REACT-018,Passed,src/components/general/SidebarScrollspy.tsx,86,
+react,REACT-018,Passed,src/components/issue/IssueSearch.tsx,145,
+react,REACT-018,Passed,src/components/issue/form/fields/AssigneeField.tsx,21,
+react,REACT-018,Passed,src/components/time-entry/form/fields/UserField.tsx,21,
+react,REACT-018,Passed,src/components/timer/TimerSearch.tsx,74,
+react,REACT-018,Passed,src/components/timer/timer/TimerNameField.tsx,14,
+react,REACT-018,Passed,src/components/timer/timer/TimerRoot.tsx,26,
+react,REACT-018,Passed,src/components/timer/timer/TimerRoot.tsx,30,
+react,REACT-018,Passed,src/components/timer/timer/TimerSessions.tsx,72,
+react,REACT-018,Passed,src/components/timer/timer/TimerSessions.tsx,133,
+react,REACT-018,Passed,src/components/ui/calendar.tsx,110,
+react,REACT-018,Passed,src/components/ui/field.tsx,122,
+react,REACT-018,Passed,src/hooks/useActiveRedmineTab.ts,18,
+react,REACT-018,Passed,src/hooks/useHotkey.ts,4,
+react,REACT-018,Passed,src/hooks/useHotkey.ts,16,
+react,REACT-018,Passed,src/hooks/useRedmineUrl.ts,7,
+react,REACT-018,Passed,src/hooks/useStorage.ts,48,
+react,REACT-018,Passed,src/hooks/useStorage.ts,79,
+react,REACT-018,Passed,src/provider/IntlProvider.tsx,40,
+react,REACT-018,Passed,src/provider/QueryClientProvider.tsx,157,
+react,REACT-018,Passed,src/routes/issues.tsx,83,
+react,REACT-018,Passed,src/routes/issues.tsx,149,
+react,REACT-018,Passed,src/routes/settings.tsx,303,
+react,REACT-018,Passed,src/routes/timers.tsx,45,
+react,REACT-018,Passed,src/routes/timers.tsx,92,
+react,REACT-022,Open,src/components/form/HoursField.tsx,59,Unresolved argument of react#useEffectEvent
+react,REACT-022,Passed,src/components/general/Portal.tsx,14,
+react,REACT-022,Open,src/components/general/SidebarScrollspy.tsx,84,Unresolved argument of react#useEffectEvent
+react,REACT-022,Open,src/components/timer/timer/TimerNameField.tsx,13,Unresolved argument of react#useEffectEvent
+react,REACT-022,Passed,src/components/timer/timer/TimerRoot.tsx,24,
+react,REACT-022,Passed,src/components/timer/timer/TimerRoot.tsx,29,
+react,REACT-022,Passed,src/components/timer/timer/TimerSessions.tsx,71,
+react,REACT-022,Passed,src/hooks/useStorage.ts,44,
+react,REACT-022,Passed,src/hooks/useStorage.ts,75,
+react-dom,REACT-DOM-001,Passed,src/entrypoints/content.tsx,31,
+react-dom,REACT-DOM-001,Passed,src/main.tsx,62,
+react-dom,REACT-DOM-003,Passed,src/components/general/Portal.tsx,19,
+@tanstack/react-form,TQ-FORM-005,Passed,src/hooks/useAppForm.ts,17,
+@tanstack/react-form,TQ-FORM-006,Open,src/hooks/useAppForm.ts,17,"Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents"
+@tanstack/react-form,TQ-FORM-013,Passed,src/hooks/useAppForm.ts,17,
+@tanstack/react-form,TQ-FORM-014,Failed,src/routes/settings.tsx,302,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineIssue.ts,8,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineProject.ts,8,
+@tanstack/react-query,TQ-QUERY-001,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,
+@tanstack/react-query,TQ-QUERY-001,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/issue/AddIssueNotesModal.tsx,33,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/issue/CreateIssueModal.tsx,20,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/issue/EditIssueModal.tsx,27,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,65,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,78,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/time-entry/EditTimeEntryModal.tsx,47,
+@tanstack/react-query,TQ-QUERY-001,Open,src/hooks/useStorage.ts,42,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-003,Passed,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,104,
+@tanstack/react-query,TQ-QUERY-003,Open,src/hooks/useStorage.ts,73,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,28,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/currentUser.ts,8,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/issuePriorities.ts,8,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/issueStatuses.ts,8,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/issueTrackers.ts,8,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/issues.ts,16,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/projectVersions.ts,9,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/projects.ts,9,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/roles.ts,8,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/roles.ts,17,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/api/redmine/queries/timeEntryActivities.ts,8,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/hooks/useStorage.ts,30,
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineIssue.ts,8,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,28,Cannot verify @tanstack/react-query#infiniteQueryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,104,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineProject.ts,8,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/currentUser.ts,8,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/issuePriorities.ts,8,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/issueStatuses.ts,8,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/issueTrackers.ts,8,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/issues.ts,16,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/projectVersions.ts,9,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/projects.ts,9,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/roles.ts,8,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/roles.ts,17,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/api/redmine/queries/timeEntryActivities.ts,8,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/hooks/useStorage.ts,30,
+@tanstack/react-query,TQ-QUERY-006,Open,src/hooks/useStorage.ts,42,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/hooks/useStorage.ts,73,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-007,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,39,Cannot verify @tanstack/react-query#useSuspenseQueries queries
+@tanstack/react-query,TQ-QUERY-007,Open,src/api/redmine/hooks/useRedmineMultipleProjectVersions.ts,18,Cannot verify @tanstack/react-query#useSuspenseQueries queries
+@tanstack/react-query,TQ-QUERY-007,Passed,src/provider/PermissionsProvider.tsx,22,
+@tanstack/react-query,TQ-QUERY-008,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,28,Cannot verify @tanstack/react-query#infiniteQueryOptions getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,104,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-011,Passed,src/api/redmine/hooks/useRedmineIssuePriorities.ts,39,
+@tanstack/react-query,TQ-QUERY-011,Passed,src/api/redmine/hooks/useRedmineMultipleProjectVersions.ts,18,
+@tanstack/react-query,TQ-QUERY-011,Passed,src/provider/PermissionsProvider.tsx,22,
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineIssue.ts,8,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineProject.ts,8,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-012,Open,src/hooks/useStorage.ts,42,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-013,Passed,src/provider/QueryClientProvider.tsx,35,
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineIssue.ts,8,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,28,"Cannot verify @tanstack/react-query#infiniteQueryOptions onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,104,"Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineProject.ts,8,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/currentUser.ts,8,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/issuePriorities.ts,8,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/issueStatuses.ts,8,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/issueTrackers.ts,8,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/issues.ts,16,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/projectVersions.ts,9,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/projects.ts,9,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/roles.ts,8,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/roles.ts,17,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/api/redmine/queries/timeEntryActivities.ts,8,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/hooks/useStorage.ts,30,
+@tanstack/react-query,TQ-QUERY-014,Open,src/hooks/useStorage.ts,42,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/hooks/useStorage.ts,73,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineIssue.ts,8,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,104,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineProject.ts,8,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/issue/AddIssueNotesModal.tsx,33,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/issue/CreateIssueModal.tsx,20,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/issue/EditIssueModal.tsx,27,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,65,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,78,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/time-entry/EditTimeEntryModal.tsx,47,
+@tanstack/react-query,TQ-QUERY-015,Open,src/hooks/useStorage.ts,42,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/hooks/useStorage.ts,73,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineIssue.ts,8,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,28,Cannot verify @tanstack/react-query#infiniteQueryOptions cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,104,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineProject.ts,8,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/currentUser.ts,8,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/issuePriorities.ts,8,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/issueStatuses.ts,8,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/issueTrackers.ts,8,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/issues.ts,16,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/projectVersions.ts,9,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/projects.ts,9,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/roles.ts,8,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/roles.ts,17,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/api/redmine/queries/timeEntryActivities.ts,8,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/hooks/useStorage.ts,30,
+@tanstack/react-query,TQ-QUERY-016,Open,src/hooks/useStorage.ts,42,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/hooks/useStorage.ts,73,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineIssue.ts,8,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,28,Cannot verify @tanstack/react-query#infiniteQueryOptions keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,104,Cannot verify @tanstack/react-query#useSuspenseInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineProject.ts,8,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/currentUser.ts,8,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/issuePriorities.ts,8,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/issueStatuses.ts,8,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/issueTrackers.ts,8,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/issues.ts,16,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/projectVersions.ts,9,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/projects.ts,9,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/roles.ts,8,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/roles.ts,17,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/api/redmine/queries/timeEntryActivities.ts,8,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/hooks/useStorage.ts,30,
+@tanstack/react-query,TQ-QUERY-017,Open,src/hooks/useStorage.ts,42,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/hooks/useStorage.ts,73,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineCurrentUser.ts,8,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineIssue.ts,8,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,12,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineIssueAllowedStatuses.ts,19,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineIssuePriorities.ts,17,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineIssueStatuses.ts,8,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,28,Cannot verify @tanstack/react-query#infiniteQueryOptions isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedminePaginatedInfiniteQuery.ts,56,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineProject.ts,8,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,9,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineProjectIssueTrackers.ts,10,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineProjectMembers.ts,26,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,9,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineProjectTimeEntryActivities.ts,10,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/api/redmine/hooks/useRedmineProjectVersions.ts,8,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/hooks/useTestRedmineConnection.ts,9,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/currentUser.ts,8,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/issuePriorities.ts,8,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/issueStatuses.ts,8,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/issueTrackers.ts,8,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/issues.ts,16,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/projectVersions.ts,9,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/projects.ts,9,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/roles.ts,8,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/roles.ts,17,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/api/redmine/queries/timeEntryActivities.ts,8,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/hooks/useStorage.ts,30,
+@tanstack/react-query,TQ-QUERY-019,Open,src/hooks/useStorage.ts,42,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-router,TQ-ROUTER-004,Open,src/main.tsx,27,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-005,Open,src/main.tsx,52,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-010,Passed,src/main.tsx,27,
+@tanstack/react-router,TQ-ROUTER-016,Passed,src/main.tsx,27,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/general/Navbar.tsx,23,
+@tanstack/react-router,TQ-ROUTER-018,Passed,src/main.tsx,27,
+@vitejs/plugin-react,VITE-REACT-002,Passed,wxt.config.ts,18,
+@vitejs/plugin-react,VITE-REACT-003,Passed,wxt.config.ts,18,
+@vitejs/plugin-react,VITE-REACT-004,Passed,wxt.config.ts,18,
+@vitejs/plugin-react,VITE-REACT-005,Passed,wxt.config.ts,18,
+@vitejs/plugin-react,VITE-REACT-006,Passed,wxt.config.ts,18,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,wxt.config.ts,18,
+zod,ZOD-027,Passed,src/components/issue/AddIssueNotesModal.tsx,14,
+zod,ZOD-027,Passed,src/components/issue/Filter.tsx,17,
+zod,ZOD-027,Passed,src/components/issue/IssueSearch.tsx,24,
+zod,ZOD-027,Passed,src/components/issue/IssueSearch.tsx,26,
+zod,ZOD-027,Passed,src/components/issue/form/IssueForm.tsx,34,
+zod,ZOD-027,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,35,
+zod,ZOD-027,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,45,
+zod,ZOD-027,Passed,src/components/time-entry/EditTimeEntryModal.tsx,25,
+zod,ZOD-027,Passed,src/provider/SettingsProvider.tsx,10,
+zod,ZOD-027,Passed,src/provider/SettingsProvider.tsx,17,
+zod,ZOD-027,Passed,src/provider/SettingsProvider.tsx,32,
+zod,ZOD-029,Passed,src/components/issue/IssueSearch.tsx,25,
+zod,ZOD-029,Passed,src/provider/SettingsProvider.tsx,11,
+zod,ZOD-029,Passed,src/provider/SettingsProvider.tsx,22,
+zod,ZOD-029,Passed,src/provider/SettingsProvider.tsx,46,
+zod,ZOD-031,Passed,src/components/issue/Filter.tsx,18,
+zod,ZOD-031,Passed,src/components/issue/Filter.tsx,19,
+zod,ZOD-031,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,37,
+zod,ZOD-056,Open,src/components/issue/AddIssueNotesModal.tsx,15,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/components/issue/AddIssueNotesModal.tsx,16,
+zod,ZOD-056,Passed,src/components/issue/Filter.tsx,18,
+zod,ZOD-056,Passed,src/components/issue/Filter.tsx,19,
+zod,ZOD-056,Passed,src/components/issue/Filter.tsx,20,
+zod,ZOD-056,Passed,src/components/issue/IssueSearch.tsx,27,
+zod,ZOD-056,Passed,src/components/issue/IssueSearch.tsx,28,
+zod,ZOD-056,Passed,src/components/issue/IssueSearch.tsx,29,
+zod,ZOD-056,Passed,src/components/issue/form/IssueForm.tsx,39,
+zod,ZOD-056,Passed,src/components/issue/form/IssueForm.tsx,40,
+zod,ZOD-056,Passed,src/components/issue/form/IssueForm.tsx,45,
+zod,ZOD-056,Passed,src/components/issue/form/IssueForm.tsx,46,
+zod,ZOD-056,Passed,src/components/issue/form/IssueForm.tsx,47,
+zod,ZOD-056,Open,src/components/time-entry/CreateTimeEntryModal.tsx,38,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/components/time-entry/CreateTimeEntryModal.tsx,42,"Cannot verify zod#z.date errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,43,
+zod,ZOD-056,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,46,
+zod,ZOD-056,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,47,
+zod,ZOD-056,Passed,src/components/time-entry/CreateTimeEntryModal.tsx,48,
+zod,ZOD-056,Open,src/components/time-entry/EditTimeEntryModal.tsx,26,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/components/time-entry/EditTimeEntryModal.tsx,30,"Cannot verify zod#z.date errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/components/time-entry/EditTimeEntryModal.tsx,31,
+zod,ZOD-056,Open,src/provider/SettingsProvider.tsx,12,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,16,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,18,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,19,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,20,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,21,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,27,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,28,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,29,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,30,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,33,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,34,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,35,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,36,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,37,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,38,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,39,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,40,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,41,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,42,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,43,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,44,
+zod,ZOD-056,Passed,src/provider/SettingsProvider.tsx,45,

@@ -1,0 +1,36 @@
+library,rule,outcome,file,line,reason
+pg,PG-001,Passed,src/queue/listener.ts,117,
+pg,PG-002,Passed,src/db/init.ts,9,
+pg,PG-003,Passed,package.json,1,
+pg,PG-004,Passed,src/queue/listener.ts,117,
+pg,PG-005,Passed,src/db/init.ts,9,
+pg,PG-006,Open,src/db/init.ts,9,Unresolved argument of pg#Pool
+pg,PG-006,Passed,src/queue/listener.ts,117,
+pg,PG-008,Open,src/db/init.ts,9,Cannot verify pg#Pool text
+pg,PG-008,Not applicable,src/queue/listener.ts,117,
+pg,PG-009,Passed,src/db/init.ts,9,
+pg,PG-009,Passed,src/queue/listener.ts,117,
+pg,PG-010,Open,src/db/init.ts,9,Unresolved condition argument of pg#Pool
+pg,PG-010,Passed,src/queue/listener.ts,117,
+pg,PG-011,Open,src/queue/listener.ts,106,Cannot verify pg#Client sslnegotiation
+pg,PG-012,Passed,src/queue/worker.ts,19,
+pg,PG-012,Passed,src/services/pipeline.service.ts,7,
+pg,PG-014,Not applicable,src/queue/listener.ts,106,
+pg,PG-015,Passed,src/queue/listener.ts,116,
+pg,PG-017,Passed,src/queue/worker.ts,19,
+pg,PG-017,Passed,src/services/pipeline.service.ts,7,
+pg,PG-018,Passed,src/db/init.ts,15,
+pg,PG-018,Passed,src/scripts/ingest.ts,19,
+pg,PG-019,Open,src/db/init.ts,9,Unresolved argument of pg#Pool
+pg,PG-020,Passed,src/queue/listener.ts,117,
+pg,PG-021,Passed,src/db/init.ts,9,
+pg,PG-021,Passed,src/queue/worker.ts,19,
+pg,PG-021,Passed,src/services/pipeline.service.ts,7,
+pg,PG-022,Passed,src/db/init.ts,15,
+pg,PG-022,Passed,src/scripts/ingest.ts,19,
+pg,PG-023,Passed,src/queue/worker.ts,30,
+pg,PG-023,Passed,src/services/pipeline.service.ts,55,
+pg-boss,PGBOSS-001,Passed,src/queue/pgboss.ts,6,
+pg-boss,PGBOSS-003,Passed,src/queue/worker.ts,37,
+pg-boss,PGBOSS-005,Open,src/queue/listener.ts,55,Unresolved argument of pg-boss#PgBoss
+pg-boss,PGBOSS-006,Passed,package.json,1,

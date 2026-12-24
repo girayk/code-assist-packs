@@ -1,0 +1,290 @@
+library,rule,outcome,file,line,reason
+kysely,KYSELY-001,Passed,package.json,1,
+kysely,KYSELY-002,Open,scripts/benchmark/concurrency.mjs,114,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Passed,scripts/lib/schema-snapshots.mjs,97,
+kysely,KYSELY-002,Passed,src/database/connection.ts,57,
+kysely,KYSELY-002,Passed,test/contracts/borrowed-write-transactions.test.ts,29,
+kysely,KYSELY-002,Passed,test/contracts/nullable-properties.test.ts,17,
+kysely,KYSELY-002,Passed,test/contracts/operation-cancellation.test.ts,125,
+kysely,KYSELY-002,Passed,test/contracts/operation-cancellation.test.ts,370,
+kysely,KYSELY-002,Passed,test/contracts/operation-concurrency.test.ts,27,
+kysely,KYSELY-002,Passed,test/contracts/operation-concurrency.test.ts,324,
+kysely,KYSELY-002,Passed,test/contracts/schedule-writer-duplicates.test.ts,77,
+kysely,KYSELY-002,Passed,test/contracts/schema.test.ts,23,
+kysely,KYSELY-002,Passed,test/contracts/transaction-failures.test.ts,322,
+kysely,KYSELY-002,Passed,test/contracts/transaction-failures.test.ts,469,
+kysely,KYSELY-002,Passed,test/contracts/transaction-failures.test.ts,597,
+kysely,KYSELY-002,Passed,test/helpers/database-contract.ts,36,
+kysely,KYSELY-002,Passed,test/helpers/duplicate-writer-memory.ts,20,
+kysely,KYSELY-002,Passed,test/integration/advanced-filters.test.ts,53,
+kysely,KYSELY-002,Passed,test/integration/advanced-summary.test.ts,53,
+kysely,KYSELY-002,Passed,test/integration/database-cleanup.test.ts,123,
+kysely,KYSELY-002,Open,test/integration/database-connection.test.ts,122,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Passed,test/integration/database-connection.test.ts,189,
+kysely,KYSELY-002,Passed,test/integration/database-connection.test.ts,275,
+kysely,KYSELY-002,Passed,test/integration/diagnostics.test.ts,134,
+kysely,KYSELY-002,Passed,test/integration/exclude-files.test.ts,96,
+kysely,KYSELY-002,Passed,test/integration/export-gtfs.test.ts,104,
+kysely,KYSELY-002,Passed,test/integration/export-gtfs.test.ts,161,
+kysely,KYSELY-002,Passed,test/integration/export-gtfs.test.ts,200,
+kysely,KYSELY-002,Passed,test/integration/export-iteration.test.ts,105,
+kysely,KYSELY-002,Passed,test/integration/export-iteration.test.ts,193,
+kysely,KYSELY-002,Passed,test/integration/export-overwrite.test.ts,29,
+kysely,KYSELY-002,Passed,test/integration/export-policy.test.ts,146,
+kysely,KYSELY-002,Passed,test/integration/export-policy.test.ts,211,
+kysely,KYSELY-002,Passed,test/integration/export-policy.test.ts,246,
+kysely,KYSELY-002,Passed,test/integration/extension-policy.test.ts,47,
+kysely,KYSELY-002,Passed,test/integration/geojson-association-query.test.ts,25,
+kysely,KYSELY-002,Passed,test/integration/geojson-association-query.test.ts,172,
+kysely,KYSELY-002,Passed,test/integration/geojson-association-query.test.ts,232,
+kysely,KYSELY-002,Passed,test/integration/geojson-association-query.test.ts,343,
+kysely,KYSELY-002,Passed,test/integration/geojson-association-query.test.ts,482,
+kysely,KYSELY-002,Passed,test/integration/geojson-parent-stations.test.ts,59,
+kysely,KYSELY-002,Passed,test/integration/gtfs-geojson.test.ts,265,
+kysely,KYSELY-002,Passed,test/integration/gtfs-instance.test.ts,15,
+kysely,KYSELY-002,Passed,test/integration/gtfs-instance.test.ts,215,
+kysely,KYSELY-002,Passed,test/integration/gtfs-realtime-cleanup-dialects.test.ts,13,
+kysely,KYSELY-002,Passed,test/integration/gtfs-realtime-cleanup.test.ts,87,
+kysely,KYSELY-002,Passed,test/integration/gtfs-repositories.test.ts,155,
+kysely,KYSELY-002,Passed,test/integration/import-results.test.ts,36,
+kysely,KYSELY-002,Passed,test/integration/import-results.test.ts,57,
+kysely,KYSELY-002,Passed,test/integration/instance-operation-options.test.ts,182,
+kysely,KYSELY-002,Passed,test/integration/kysely-gtfs-realtime-writer.test.ts,21,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,89,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,164,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,221,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,263,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,318,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,421,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,544,
+kysely,KYSELY-002,Passed,test/integration/kysely-import.test.ts,601,
+kysely,KYSELY-002,Passed,test/integration/kysely-query.test.ts,79,
+kysely,KYSELY-002,Passed,test/integration/kysely-query.test.ts,145,
+kysely,KYSELY-002,Passed,test/integration/kysely-query.test.ts,184,
+kysely,KYSELY-002,Passed,test/integration/kysely-query.test.ts,215,
+kysely,KYSELY-002,Passed,test/integration/kysely-query.test.ts,406,
+kysely,KYSELY-002,Passed,test/integration/kysely-query.test.ts,449,
+kysely,KYSELY-002,Passed,test/integration/kysely-query.test.ts,495,
+kysely,KYSELY-002,Passed,test/integration/query-streaming.test.ts,24,
+kysely,KYSELY-002,Passed,test/integration/realtime-feed-types.test.ts,21,
+kysely,KYSELY-002,Passed,test/integration/relationship-query-plan.test.ts,14,
+kysely,KYSELY-002,Passed,test/integration/reporting-contract.test.ts,215,
+kysely,KYSELY-002,Passed,test/integration/schedule-import-target.test.ts,69,
+kysely,KYSELY-002,Passed,test/integration/schedule-import-target.test.ts,127,
+kysely,KYSELY-002,Passed,test/integration/schema-error-context.test.ts,28,
+kysely,KYSELY-002,Passed,test/integration/schema-error-context.test.ts,183,
+kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,32,
+kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,140,
+kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,215,
+kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,380,
+kysely,KYSELY-002,Open,test/integration/schema-validation-lifetime.test.ts,21,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Open,test/integration/schema-validation-lifetime.test.ts,109,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Passed,test/integration/service-date-query-plan.test.ts,17,
+kysely,KYSELY-002,Passed,test/integration/service-date-query-plan.test.ts,104,
+kysely,KYSELY-002,Passed,test/integration/source-revision.test.ts,33,
+kysely,KYSELY-002,Open,test/integration/source-revision.test.ts,40,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Passed,test/integration/sqlite-connection.test.ts,76,
+kysely,KYSELY-002,Passed,test/integration/sqlite-optimize.test.ts,41,
+kysely,KYSELY-002,Passed,test/integration/sqlite-optimize.test.ts,106,
+kysely,KYSELY-002,Passed,test/integration/sqlite-schema-conformance.test.ts,181,
+kysely,KYSELY-002,Passed,test/integration/sqlite-trip-statistics.test.ts,18,
+kysely,KYSELY-002,Passed,test/integration/sqlite-trip-statistics.test.ts,119,
+kysely,KYSELY-002,Passed,test/integration/sqlite-trip-statistics.test.ts,141,
+kysely,KYSELY-002,Passed,test/integration/text-filters.test.ts,72,
+kysely,KYSELY-002,Passed,test/integration/validation-off.test.ts,42,
+kysely,KYSELY-002,Passed,test/integration/validation-shapes.test.ts,394,
+kysely,KYSELY-002,Passed,test/package/input-boundaries.test.ts,39,
+kysely,KYSELY-002,Passed,test/package/public-exports.test.ts,15,
+kysely,KYSELY-002,Passed,test/package/public-exports.test.ts,83,
+kysely,KYSELY-002,Passed,test/unit/gtfs-source-position.test.ts,67,
+kysely,KYSELY-002,Passed,test/unit/option-validation.test.ts,155,
+kysely,KYSELY-002,Passed,test/unit/portable-key.test.ts,111,
+kysely,KYSELY-002,Passed,test/unit/postgres-query-stream.test.ts,62,
+kysely,KYSELY-002,Passed,test/unit/query-schema.test.ts,23,
+kysely,KYSELY-002,Passed,test/unit/query-schema.test.ts,94,
+kysely,KYSELY-002,Passed,test/unit/query-schema.test.ts,138,
+kysely,KYSELY-002,Passed,test/unit/realtime-snapshot-application.test.ts,93,
+kysely,KYSELY-002,Passed,test/unit/realtime-snapshot-application.test.ts,690,
+kysely,KYSELY-002,Passed,test/unit/repository-key-membership.test.ts,11,
+kysely,KYSELY-003,Open,src/database/kysely/money.ts,10,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/query/count.ts,18,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/query/execute.ts,141,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-inspector.ts,31,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-inspector.ts,159,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,72,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,102,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,107,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,107,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,110,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,113,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,118,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,204,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,259,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,327,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,333,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/trip-statistics.ts,23,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,test/contracts/cases/advanced-summary.ts,352,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-realtime.ts,525,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-realtime.ts,550,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Passed,test/contracts/cases/database-replacement.ts,93,
+kysely,KYSELY-003,Open,test/contracts/cases/database-replacement.ts,168,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,186,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,190,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,234,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,242,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,257,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,270,
+kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,293,
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,297,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,345,
+kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,348,
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,362,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,371,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-values.ts,143,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/transaction-failures.test.ts,630,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,test/helpers/advanced-summary-recipes.ts,12,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,86,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,86,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,86,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,109,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,109,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,181,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,181,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,181,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,208,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,208,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,303,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,303,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,329,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,329,
+kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,329,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-realtime.ts,50,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-realtime.ts,50,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-realtime.ts,50,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-realtime.ts,291,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-realtime.ts,291,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-realtime.ts,291,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,151,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,151,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,151,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,151,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,159,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,159,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,159,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-replacement.ts,159,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-repositories.ts,91,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-repositories.ts,91,
+kysely,KYSELY-004,Not applicable,test/contracts/cases/database-repositories.ts,91,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,40,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,40,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,40,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,47,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,47,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,105,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,105,
+kysely,KYSELY-004,Not applicable,test/contracts/operation-cancellation.test.ts,105,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,174,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,174,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,174,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,237,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,237,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,237,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,245,
+kysely,KYSELY-004,Passed,test/contracts/operation-cancellation.test.ts,245,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,183,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,183,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,183,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,228,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,228,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,228,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,228,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,240,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,240,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,240,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,240,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,262,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,262,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,285,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,285,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,285,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,285,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,296,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,296,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,296,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,296,
+kysely,KYSELY-004,Passed,test/contracts/schedule-writer-duplicates.test.ts,296,
+kysely,KYSELY-004,Passed,test/contracts/transaction-failures.test.ts,641,
+kysely,KYSELY-004,Passed,test/contracts/transaction-failures.test.ts,641,
+kysely,KYSELY-004,Passed,test/integration/advanced-filters.test.ts,81,
+kysely,KYSELY-004,Passed,test/integration/advanced-filters.test.ts,81,
+kysely,KYSELY-004,Passed,test/integration/advanced-filters.test.ts,81,
+kysely,KYSELY-004,Passed,test/integration/advanced-filters.test.ts,81,
+kysely,KYSELY-004,Passed,test/integration/advanced-summary.test.ts,62,
+kysely,KYSELY-004,Passed,test/integration/advanced-summary.test.ts,62,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,122,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,122,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,122,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,148,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,148,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,148,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,199,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,199,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,199,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,247,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,247,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,247,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,302,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,302,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,302,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,379,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,379,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,379,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,383,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,383,
+kysely,KYSELY-004,Passed,test/integration/kysely-import.test.ts,383,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,88,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,88,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,154,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,154,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,154,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,160,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,160,
+kysely,KYSELY-004,Passed,test/integration/kysely-query.test.ts,160,
+kysely,KYSELY-004,Passed,test/integration/relationship-query-plan.test.ts,31,
+kysely,KYSELY-004,Passed,test/integration/relationship-query-plan.test.ts,31,
+kysely,KYSELY-004,Passed,test/integration/relationship-query-plan.test.ts,31,
+kysely,KYSELY-004,Passed,test/integration/relationship-query-plan.test.ts,40,
+kysely,KYSELY-004,Passed,test/integration/relationship-query-plan.test.ts,40,
+kysely,KYSELY-004,Passed,test/integration/relationship-query-plan.test.ts,40,
+kysely,KYSELY-004,Passed,test/integration/relationship-query-plan.test.ts,40,
+kysely,KYSELY-004,Passed,test/integration/sqlite-optimize.test.ts,114,
+kysely,KYSELY-004,Passed,test/integration/sqlite-optimize.test.ts,114,
+kysely,KYSELY-004,Passed,test/integration/sqlite-trip-statistics.test.ts,154,
+kysely,KYSELY-004,Passed,test/integration/sqlite-trip-statistics.test.ts,154,
+kysely,KYSELY-006,Passed,test/contracts/borrowed-write-transactions.test.ts,109,
+kysely,KYSELY-006,Passed,test/contracts/borrowed-write-transactions.test.ts,208,
+kysely,KYSELY-006,Open,test/contracts/borrowed-write-transactions.test.ts,303,Unresolved argument of kysely#Kysely.transaction
+kysely,KYSELY-006,Open,test/contracts/operation-cancellation.test.ts,47,Unresolved argument of kysely#Kysely.transaction
+kysely,KYSELY-006,Passed,test/contracts/operation-cancellation.test.ts,245,
+kysely,KYSELY-006,Open,test/contracts/schedule-writer-duplicates.test.ts,262,Unresolved argument of kysely#Kysely.transaction
+kysely,KYSELY-006,Passed,test/contracts/transaction-failures.test.ts,641,
+kysely,KYSELY-006,Open,test/integration/sqlite-optimize.test.ts,114,Unresolved argument of kysely#Kysely.transaction
+kysely,KYSELY-006,Passed,test/integration/sqlite-trip-statistics.test.ts,154,
+mysql2,MYSQL2-001,Passed,package.json,1,
+mysql2,MYSQL2-002,Open,scripts/benchmark/concurrency.mjs,122,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-002,Open,test/contracts/borrowed-write-transactions.test.ts,46,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-002,Open,test/contracts/operation-cancellation.test.ts,133,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-002,Passed,test/contracts/operation-concurrency.test.ts,36,
+mysql2,MYSQL2-002,Open,test/contracts/schedule-writer-duplicates.test.ts,86,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-002,Open,test/contracts/transaction-failures.test.ts,601,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-002,Open,test/helpers/database-contract.ts,34,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-003,Open,scripts/benchmark/concurrency.mjs,122,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,test/contracts/borrowed-write-transactions.test.ts,46,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,test/contracts/operation-cancellation.test.ts,133,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,test/contracts/operation-concurrency.test.ts,36,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,test/contracts/schedule-writer-duplicates.test.ts,86,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,test/contracts/transaction-failures.test.ts,601,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,test/helpers/database-contract.ts,34,Cannot verify mysql2#default.createPool maxPreparedStatements
+pg,PG-003,Passed,package.json,1,
+kysely,KYSELY-003,Failed,,,location withheld
+kysely,KYSELY-003,Failed,,,location withheld

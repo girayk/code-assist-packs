@@ -1,0 +1,107 @@
+library,rule,outcome,file,line,reason
+express,EXPRESS-017,Passed,src/main.ts,58,
+graphql,GRAPHQL-014,Not applicable,src/presentation/http/common/filters/core-exception.filter.ts,53,
+graphql,GRAPHQL-015,Not applicable,src/presentation/http/common/filters/core-exception.filter.ts,53,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/infrastructure/config/env-config.module.ts,9,
+@nestjs/config,NEST-CONFIG-004,Passed,src/infrastructure/config/env-config.module.ts,9,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/infrastructure/config/env-config.module.ts,9,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/polls/application/commands/handlers/cast-vote.handler.ts,7,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/polls/application/queries/handlers/get-poll-results.handler.ts,7,
+@nestjs/cqrs,NEST-CQRS-004,Open,src/polls/presenters/http/polls.controller.ts,30,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/polls/presenters/graphql/polls.resolver.ts,20,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/polls/presenters/http/polls.controller.ts,38,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,src/polls/presenters/http/polls.controller.ts,16,
+@nestjs/core,NEST-DI-002,Open,src/main.ts,24,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,24,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-006,Open,src/infrastructure/config/env-config.service.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/polls/application/commands/handlers/cast-vote.handler.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/polls/application/commands/handlers/cast-vote.handler.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/polls/application/queries/handlers/get-poll-results.handler.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/polls/application/queries/handlers/vote-cast-event.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/polls/infrastructure/repositories/in-memory/in-memory-poll-read.repository.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/polls/infrastructure/repositories/in-memory/in-memory-poll.repository.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/polls/presenters/graphql/polls.resolver.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/polls/presenters/graphql/polls.resolver.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/polls/presenters/http/polls.controller.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/polls/presenters/http/polls.controller.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-009,Passed,src/infrastructure/config/env-config.service.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/polls/application/commands/handlers/cast-vote.handler.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/polls/application/commands/handlers/cast-vote.handler.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/polls/application/queries/handlers/get-poll-results.handler.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/polls/application/queries/handlers/vote-cast-event.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/polls/infrastructure/repositories/in-memory/in-memory-poll-read.repository.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/polls/infrastructure/repositories/in-memory/in-memory-poll.repository.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/polls/presenters/graphql/polls.resolver.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/polls/presenters/graphql/polls.resolver.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/polls/presenters/http/polls.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/polls/presenters/http/polls.controller.ts,20,
+@nestjs/graphql,NEST-GQL-006,Open,src/presentation/graphql/graphql.module.ts,12,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRootAsync
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/infrastructure/config/env-config.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/presentation/graphql/graphql.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/infrastructure/config/env-config.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/presentation/graphql/graphql.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/infrastructure/config/env-config.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/presentation/graphql/graphql.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/infrastructure/config/env-config.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/presentation/graphql/graphql.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/infrastructure/config/env-config.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/presentation/graphql/graphql.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,42,
+@nestjs/core,NEST-MOD-006,Passed,src/infrastructure/config/env-config.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/polls/polls.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/polls/polls.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/polls/polls.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/polls/polls.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/polls/polls.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/polls/polls.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/polls/polls.module.ts,34,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,41,
+@nestjs/core,NEST-MOD-007,Passed,src/polls/polls.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,src/infrastructure/config/env-config.module.ts,17,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,144,
+@nestjs/core,NEST-PRV-001,Passed,src/polls/polls.module.ts,30,
+@nestjs/core,NEST-PRV-001,Passed,src/polls/polls.module.ts,34,
+@nestjs/core,NEST-SERIALIZE-001,Open,src/main.ts,93,Unresolved argument of @nestjs/common#ClassSerializerInterceptor
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,src/app.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+@nestjs/throttler,NEST-THROTTLE-002,Passed,src/app.module.ts,24,
+@nestjs/throttler,NEST-THROTTLE-004,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,75,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,

@@ -1,0 +1,226 @@
+library,rule,outcome,file,line,reason
+axios,AXIOS-003,Passed,src/config/cargar-configuracion-remota.ts,48,
+axios,AXIOS-003,Passed,src/proxy/eureka-discovery.service.ts,32,
+axios,AXIOS-006,Passed,src/config/cargar-configuracion-remota.ts,48,
+axios,AXIOS-006,Passed,src/proxy/eureka-discovery.service.ts,32,
+axios,AXIOS-009,Passed,src/config/cargar-configuracion-remota.ts,48,
+axios,AXIOS-009,Passed,src/proxy/eureka-discovery.service.ts,32,
+axios,AXIOS-012,Not applicable,src/config/cargar-configuracion-remota.ts,48,
+axios,AXIOS-012,Not applicable,src/proxy/eureka-discovery.service.ts,32,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,16,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,16,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,12,
+@nestjs/core,NEST-CTRL-002,Passed,src/proxy/condominios-proxy.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/proxy/espacios-proxy.controller.ts,31,
+@nestjs/core,NEST-CTRL-002,Passed,src/proxy/gastos-pdf-proxy.controller.ts,22,
+@nestjs/core,NEST-CTRL-002,Passed,src/proxy/gastos-proxy.controller.ts,25,
+@nestjs/core,NEST-CTRL-002,Passed,src/proxy/jobs-proxy.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,src/proxy/panel.controller.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/auth/cognito-email.service.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/identity-mapper.ts,31,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/jwt-auth.guard.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/jwt-auth.guard.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/jwt-cognito.strategy.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/jwt-cognito.strategy.ts,15,
+@nestjs/core,NEST-DI-006,Open,src/auth/jwt.strategy.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/jwt.strategy.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/authorization/asignacion.guard.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/authorization/roles.guard.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/messaging/messaging.service.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/proxy/async-mutation.service.ts,54,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/async-mutation.service.ts,55,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/condominios-proxy.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/condominios-proxy.controller.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/espacios-proxy.controller.ts,34,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/espacios-proxy.controller.ts,35,
+@nestjs/core,NEST-DI-006,Open,src/proxy/eureka-discovery.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/proxy/gastos-pdf-proxy.controller.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/gastos-pdf-proxy.controller.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/gastos-pdf-proxy.controller.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/gastos-proxy.controller.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/gastos-proxy.controller.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/jobs-proxy.controller.ts,9,
+@nestjs/core,NEST-DI-006,Passed,src/proxy/panel.controller.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/proxy/proxy.service.ts,59,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/proxy/proxy.service.ts,60,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/proxy/proxy.service.ts,61,
+@nestjs/core,NEST-DI-009,Passed,src/auth/cognito-email.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/auth/identity-mapper.ts,31,
+@nestjs/core,NEST-DI-009,Open,src/auth/jwt-auth.guard.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt-auth.guard.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt-cognito.strategy.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt-cognito.strategy.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt.strategy.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt.strategy.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/authorization/asignacion.guard.ts,14,
+@nestjs/core,NEST-DI-009,Open,src/authorization/roles.guard.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/messaging/messaging.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/async-mutation.service.ts,54,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/async-mutation.service.ts,55,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/condominios-proxy.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/condominios-proxy.controller.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/espacios-proxy.controller.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/espacios-proxy.controller.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/eureka-discovery.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/gastos-pdf-proxy.controller.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/gastos-pdf-proxy.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/gastos-pdf-proxy.controller.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/gastos-proxy.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/gastos-proxy.controller.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/jobs-proxy.controller.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/panel.controller.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/proxy.service.ts,59,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/proxy.service.ts,60,
+@nestjs/core,NEST-DI-009,Passed,src/proxy/proxy.service.ts,61,
+@nestjs/core,NEST-GLOBAL-001,Open,src/app.module.ts,28,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-001,Not applicable,src/app.module.ts,32,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,src/authorization/authorization.module.ts,6,
+@nestjs/core,NEST-GLOBAL-002,Open,src/app.module.ts,28,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Not applicable,src/app.module.ts,32,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,src/authorization/authorization.module.ts,6,
+@nestjs/core,NEST-GLOBAL-003,Open,src/app.module.ts,28,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-GLOBAL-003,Passed,src/authorization/authorization.module.ts,6,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/proxy/proxy.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/proxy/proxy.module.ts,16,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/proxy/proxy.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/proxy/proxy.module.ts,16,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/proxy/proxy.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/proxy/proxy.module.ts,16,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/proxy/proxy.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/proxy/proxy.module.ts,16,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/proxy/proxy.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/proxy/proxy.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/authorization/authorization.module.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/common/common.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/messaging/messaging.module.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/proxy/proxy.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/proxy/proxy.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/proxy/proxy.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,5,
+@nestjs/core,NEST-MOD-007,Passed,src/proxy/proxy.module.ts,18,
+@nestjs/core,NEST-MOD-007,Passed,src/proxy/proxy.module.ts,19,
+@nestjs/core,NEST-MOD-007,Passed,src/proxy/proxy.module.ts,20,
+@nestjs/core,NEST-MOD-007,Passed,src/proxy/proxy.module.ts,21,
+@nestjs/core,NEST-MOD-007,Passed,src/proxy/proxy.module.ts,22,
+@nestjs/core,NEST-MOD-007,Passed,src/proxy/proxy.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/messaging/messaging.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,src/proxy/proxy.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/proxy/proxy.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/proxy/proxy.module.ts,26,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/jwt-cognito.strategy.ts,10,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/jwt.strategy.ts,11,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,24,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-PRV-001,Passed,src/authorization/authorization.module.ts,6,
+@nestjs/core,NEST-PRV-001,Passed,src/common/common.module.ts,8,
+@nestjs/core,NEST-REFLECTOR-001,Passed,src/auth/jwt-auth.guard.ts,39,
+@nestjs/core,NEST-REFLECTOR-001,Passed,src/authorization/roles.guard.ts,21,
+@nestjs/core,NEST-RESP-001,Open,src/proxy/espacios-proxy.controller.ts,49,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/espacios-proxy.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/espacios-proxy.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/gastos-pdf-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/gastos-pdf-proxy.controller.ts,87,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/gastos-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/gastos-proxy.controller.ts,96,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/jobs-proxy.controller.ts,11,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/jobs-proxy.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/proxy/panel.controller.ts,15,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/espacios-proxy.controller.ts,49,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/espacios-proxy.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/espacios-proxy.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/gastos-pdf-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/gastos-pdf-proxy.controller.ts,87,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/gastos-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/gastos-proxy.controller.ts,96,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/jobs-proxy.controller.ts,11,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/jobs-proxy.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/proxy/panel.controller.ts,15,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/espacios-proxy.controller.ts,49,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/espacios-proxy.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/espacios-proxy.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/gastos-pdf-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/gastos-pdf-proxy.controller.ts,87,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/gastos-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/gastos-proxy.controller.ts,96,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/jobs-proxy.controller.ts,11,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/jobs-proxy.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/proxy/panel.controller.ts,15,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/espacios-proxy.controller.ts,49,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/espacios-proxy.controller.ts,70,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/espacios-proxy.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/gastos-pdf-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/gastos-pdf-proxy.controller.ts,87,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/gastos-proxy.controller.ts,32,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/gastos-proxy.controller.ts,96,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/jobs-proxy.controller.ts,11,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/jobs-proxy.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/proxy/panel.controller.ts,15,Unresolved application route settings
+@nestjs/testing,NEST-TEST-002,Passed,src/proxy/espacios-kafka.routing.spec.ts,34,
+@nestjs/testing,NEST-TEST-002,Passed,src/proxy/espacios-reservas.routing.spec.ts,39,
+@nestjs/testing,NEST-TEST-002,Passed,src/proxy/gastos-pdf-proxy.controller.spec.ts,29,
+@nestjs/testing,NEST-TEST-002,Passed,src/proxy/gastos.routing.spec.ts,46,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,24,
+passport,PASSPORT-001,Passed,package.json,1,
+rxjs,RXJS-006,Open,src/auth/jwt-auth.guard.ts,53,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,src/auth/jwt-auth.guard.ts,62,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-007,Passed,src/proxy/proxy.service.ts,80,
+rxjs,RXJS-008,Passed,src/proxy/proxy.service.spec.ts,140,
+rxjs,RXJS-008,Passed,src/proxy/proxy.service.spec.ts,150,
+rxjs,RXJS-008,Passed,src/proxy/proxy.service.spec.ts,160,

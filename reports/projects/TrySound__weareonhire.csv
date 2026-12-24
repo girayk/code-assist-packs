@@ -1,0 +1,243 @@
+library,rule,outcome,file,line,reason
+kysely,KYSELY-001,Passed,package.json,1,
+kysely,KYSELY-002,Passed,netlify/functions/parse-pdf-background.mts,196,
+kysely,KYSELY-002,Open,scripts/migrate.ts,27,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Open,scripts/migrate.ts,32,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Passed,src/lib/dbkit.ts,11,
+kysely,KYSELY-002,Open,src/lib/dbkit.ts,16,Cannot verify kysely#Kysely dialect
+svelte,SVELTE-001,Passed,package.json,1,
+@sveltejs/kit,SVELTEKIT-001,Not applicable,package.json,1,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/profile.remote.ts,103,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/profile.remote.ts,162,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/profile.remote.ts,193,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/profile.remote.ts,221,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/recommendation.remote.ts,67,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/recommendation.remote.ts,71,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/recommendation.remote.ts,82,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/api/parse-pdf/+server.ts,9,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/getting-started/checks.remote.ts,8,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/getting-started/checks.remote.ts,19,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/profile/[handle]/+page.server.ts,10,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/profile/[handle]/resume.json/+server.ts,9,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/profile/[handle]/resume.json/+server.ts,13,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/profile/[handle]/resume.json/+server.ts,18,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/routes/resume/[handle]/+page.server.ts,7,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/auth/callback/+server.ts,81,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/auth/callback/+server.ts,115,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/auth/login/+server.ts,33,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/auth/login/+server.ts,45,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/auth/logout/+server.ts,8,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/getting-started/+page.server.ts,6,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/profile/[handle]/+page.server.ts,6,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/hooks.server.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/auth.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/dbkit.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/api/parse-pdf/+server.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/auth/callback/+server.ts,5,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/jwks.json/+server.ts,1,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf-status/+server.ts,12,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf-status/+server.ts,22,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf-status/+server.ts,31,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf-status/+server.ts,37,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf-status/+server.ts,45,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf-status/+server.ts,52,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf-status/+server.ts,60,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf/+server.ts,20,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf/+server.ts,25,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf/+server.ts,30,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf/+server.ts,86,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/api/parse-pdf/+server.ts,98,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/profile/[handle]/resume.json/+server.ts,20,
+valibot,VALIBOT-006,Open,netlify/functions/parse-pdf-background.mts,263,Cannot verify valibot#safeParse ~run
+valibot,VALIBOT-007,Open,src/lib/jsonresume.ts,6,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/recommendation.remote.ts,58,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/recommendation.remote.ts,59,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-008,Open,src/lib/jsonresume.ts,6,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/recommendation.remote.ts,58,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/recommendation.remote.ts,59,Unresolved argument of valibot#pipe
+valibot,VALIBOT-009,Open,src/lib/jsonresume.ts,6,Unresolved argument of valibot#regex
+valibot,VALIBOT-010,Passed,src/lib/recommendation.remote.ts,61,
+valibot,VALIBOT-011,Passed,src/lib/jsonresume.ts,10,
+valibot,VALIBOT-011,Passed,src/lib/jsonresume.ts,20,
+valibot,VALIBOT-011,Passed,src/lib/profile.remote.ts,78,
+valibot,VALIBOT-011,Passed,src/lib/profile.remote.ts,139,
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,29,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,30,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,31,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,32,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,33,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,39,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,40,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,47,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,48,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,49,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,50,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,51,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,52,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,53,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,54,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,55,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,55,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,61,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,62,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,63,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,64,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,65,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,66,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,67,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,68,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,69,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,69,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,70,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,72,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,73,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,81,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,82,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,83,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,84,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,85,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,86,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,87,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,87,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,93,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,94,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,95,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,96,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,97,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,98,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,99,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,100,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,100,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,101,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,103,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,111,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,112,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,113,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,114,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,120,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,121,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,122,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,123,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,129,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,130,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,131,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,132,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,133,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,139,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,140,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,141,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,141,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,147,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,148,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,154,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,155,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,155,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,161,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,162,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,168,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,169,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,170,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,170,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,171,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,171,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,172,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,173,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,174,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,175,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,175,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,176,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,177,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,183,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,184,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,185,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,191,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,192,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,193,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,193,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,194,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,194,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,195,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,195,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,196,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,196,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,197,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,197,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,198,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,198,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,199,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,199,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,200,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,200,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,201,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,201,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,202,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,202,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,203,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,203,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,204,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,205,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,207,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,208,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/jsonresume.ts,208,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,72,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,73,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,74,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,75,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,76,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,77,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,84,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,84,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,132,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,133,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,134,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,135,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,136,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,137,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,138,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,142,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,142,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,143,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,143,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/profile.remote.ts,184,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/publication.remote.ts,8,Cannot verify valibot#optional ~run
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,28,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,38,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,46,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,60,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,71,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,80,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,92,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,102,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,110,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,119,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,128,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,138,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,146,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,153,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,160,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,167,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,182,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,190,
+valibot,VALIBOT-016,Passed,src/lib/jsonresume.ts,206,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,26,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,28,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,32,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,42,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,52,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,62,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,71,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,131,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,183,
+valibot,VALIBOT-016,Passed,src/lib/profile.remote.ts,205,
+valibot,VALIBOT-016,Passed,src/lib/profile.server.ts,148,
+valibot,VALIBOT-016,Passed,src/lib/profile.server.ts,150,
+valibot,VALIBOT-016,Passed,src/lib/publication.remote.ts,6,
+valibot,VALIBOT-016,Passed,src/lib/recommendation.remote.ts,14,
+valibot,VALIBOT-016,Passed,src/lib/recommendation.remote.ts,57,
+valibot,VALIBOT-016,Passed,src/lib/resume.server.ts,163,
+valibot,VALIBOT-016,Passed,src/lib/resume.server.ts,165,
+valibot,VALIBOT-016,Passed,src/lib/resume.server.ts,215,
+valibot,VALIBOT-016,Passed,src/lib/resume.server.ts,217,
+valibot,VALIBOT-016,Passed,src/lib/search.remote.ts,8,
+vite,VITE-005,Passed,package.json,1,
+vitest,VITEST-007,Not applicable,package.json,1,

@@ -1,0 +1,47 @@
+library,rule,outcome,file,line,reason
+axios,AXIOS-003,Passed,src/routes/app.routes.ts,72,
+axios,AXIOS-006,Passed,src/routes/app.routes.ts,72,
+axios,AXIOS-009,Passed,src/routes/app.routes.ts,72,
+axios,AXIOS-012,Not applicable,src/routes/app.routes.ts,72,
+cors,CORS-002,Not applicable,src/middleware/cors.ts,59,
+cors,CORS-003,Passed,src/middleware/cors.ts,59,
+express,EXPRESS-005,Not applicable,src/app.ts,16,
+express,EXPRESS-005,Open,src/app.ts,17,Unresolved condition argument of express#default
+express,EXPRESS-005,Passed,src/app.ts,24,
+express,EXPRESS-005,Passed,src/app.ts,25,
+express,EXPRESS-005,Passed,src/app.ts,29,
+express,EXPRESS-005,Passed,src/app.ts,32,
+express,EXPRESS-007,Passed,src/routes/health.routes.ts,11,
+express,EXPRESS-007,Open,src/routes/health.routes.ts,39,Unresolved argument of express#Router
+express,EXPRESS-007,Passed,src/server.ts,72,
+express,EXPRESS-010,Not applicable,src/app.ts,26,
+express,EXPRESS-011,Not applicable,src/app.ts,26,
+express,EXPRESS-013,Open,src/server.ts,67,Unresolved argument of express#default
+express,EXPRESS-017,Passed,src/app.ts,24,
+express,EXPRESS-017,Passed,src/middleware/rpc-body.ts,158,
+express,EXPRESS-022,Open,src/app.ts,22,Unresolved argument of express#default
+express,EXPRESS-022,Open,src/routes/app.routes.ts,32,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,src/routes/health.routes.ts,10,
+express,EXPRESS-022,Passed,src/routes/health.routes.ts,32,
+express,EXPRESS-022,Passed,src/routes/ipfs.routes.ts,438,
+express,EXPRESS-022,Passed,src/routes/ipfs.routes.ts,439,
+express,EXPRESS-022,Passed,src/routes/rpc.routes.ts,27,
+express,EXPRESS-022,Passed,src/routes/rpc.routes.ts,64,
+express,EXPRESS-022,Passed,src/server.ts,55,
+express,EXPRESS-022,Passed,src/server.ts,61,
+pino,PINO-001,Passed,src/utils/logger.ts,8,
+pino,PINO-002,Not applicable,src/utils/logger.ts,8,
+pino,PINO-003,Not applicable,src/utils/logger.ts,8,
+pino,PINO-007,Open,src/utils/logger.ts,8,Cannot verify pino#pino transport.targets
+pino,PINO-008,Passed,src/middleware/rpc-security.ts,11,
+pino,PINO-008,Passed,src/routes/app.routes.ts,10,
+pino,PINO-008,Passed,src/routes/ipfs.routes.ts,13,
+pino,PINO-009,Not applicable,src/utils/logger.ts,8,
+pino,PINO-010,Passed,src/utils/logger.ts,8,
+pino,PINO-011,Passed,src/utils/logger.ts,8,
+socket.io,SOCKETIO-002,Open,src/relay/relayServer.ts,500,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Passed,src/relay/relayServer.ts,526,
+socket.io,SOCKETIO-002,Open,src/relay/relayServer.ts,723,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Passed,src/relay/relayServer.ts,780,
+socket.io,SOCKETIO-002,Open,src/relay/relayServer.ts,819,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-004,Open,src/relay/relayServer.ts,119,Unresolved argument of socket.io#Server

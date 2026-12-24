@@ -1,0 +1,41 @@
+library,rule,outcome,file,line,reason
+ioredis,IOREDIS-004,Passed,package.json,1,
+ioredis,IOREDIS-008,Passed,test/redis-suite.ts,29,
+ioredis,IOREDIS-009,Open,test/ioredis.test.ts,6,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,test/redis-suite.ts,26,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-010,Open,test/ioredis.test.ts,6,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,test/redis-suite.ts,26,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-011,Open,test/ioredis.test.ts,6,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,test/redis-suite.ts,26,Cannot verify ioredis#default name
+ioredis,IOREDIS-012,Passed,test/redis-suite.ts,28,
+ioredis,IOREDIS-016,Open,test/ioredis.test.ts,6,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,test/redis-suite.ts,26,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-017,Open,test/ioredis.test.ts,6,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,test/redis-suite.ts,26,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,test/ioredis.test.ts,6,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,test/redis-suite.ts,26,Cannot verify ioredis#default himportFieldsets
+kysely,KYSELY-001,Passed,package.json,1,
+kysely,KYSELY-002,Open,test/kysely-table.test.ts,20,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Passed,test/kysely-table.test.ts,55,
+kysely,KYSELY-002,Passed,test/kysely.test.ts,8,
+kysely,KYSELY-003,Open,test/kysely-table.test.ts,31,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/kysely-table.test.ts,35,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/kysely.test.ts,20,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-004,Passed,test/kysely-table.test.ts,39,
+kysely,KYSELY-004,Passed,test/kysely-table.test.ts,39,
+kysely,KYSELY-006,Passed,test/kysely-table.test.ts,39,
+redis,REDIS-001,Passed,package.json,1,
+redis,REDIS-002,Passed,test/redis.test.ts,7,
+redis,REDIS-003,Not applicable,test/redis.test.ts,7,
+redis,REDIS-006,Not applicable,test/redis.test.ts,7,
+redis,REDIS-007,Not applicable,test/redis.test.ts,7,
+redis,REDIS-008,Not applicable,test/redis.test.ts,7,
+redis,REDIS-010,Passed,test/redis.test.ts,8,
+vitest,VITEST-001,Passed,test/redis-suite.ts,71,
+vitest,VITEST-001,Passed,test/redis.test.ts,9,
+vitest,VITEST-002,Passed,test/redis-suite.ts,52,
+vitest,VITEST-002,Passed,test/redis-suite.ts,56,
+vitest,VITEST-002,Passed,test/suite.ts,43,
+vitest,VITEST-002,Passed,test/table-suite.ts,84,
+vitest,VITEST-002,Passed,test/table-suite.ts,85,
+vitest,VITEST-007,Passed,package.json,1,

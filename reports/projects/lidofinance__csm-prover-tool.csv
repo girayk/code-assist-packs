@@ -1,0 +1,10 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Not applicable,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/common/config/config.module.ts,10,
+@nestjs/config,NEST-CONFIG-004,Passed,src/common/config/config.module.ts,10,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/common/config/config.module.ts,10,
+@nestjs/terminus,NEST-HEALTH-002,Open,src/common/health/health.controller.ts,21,Unresolved unit value
+@nestjs/terminus,NEST-HEALTH-006,Open,src/common/health/readiness.service.ts,17,Cannot verify @nestjs/terminus#HealthIndicatorService.check status
+@nestjs/core,NEST-NODE-001,Not applicable,package.json,1,
+@nestjs/testing,NEST-TEST-002,Not applicable,test/daemon.e2e-spec.ts,13,
+supertest,SUPERTEST-003,Passed,package.json,1,

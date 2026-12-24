@@ -1,0 +1,1114 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,31,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,39,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,55,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,67,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,86,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,app/shared/storage/storage.server.ts,55,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,app/shared/storage/storage.server.ts,67,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,app/shared/storage/storage.server.ts,86,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,app/shared/storage/storage.server.ts,30,
+@aws-sdk/client-s3,AWS-S3-006,Passed,app/shared/storage/storage.server.ts,38,
+@aws-sdk/client-s3,AWS-S3-006,Passed,app/shared/storage/storage.server.ts,54,
+@aws-sdk/client-s3,AWS-S3-006,Passed,app/shared/storage/storage.server.ts,66,
+@aws-sdk/client-s3,AWS-S3-006,Passed,app/shared/storage/storage.server.ts,85,
+@aws-sdk/client-s3,AWS-S3-007,Passed,app/shared/storage/s3-client.server.ts,6,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,app/shared/storage/s3-client.server.ts,6,
+better-auth,BETTER-AUTH-003,Passed,app/shared/authentication/auth.server.ts,19,
+better-auth,BETTER-AUTH-004,Passed,app/shared/authentication/auth.server.ts,19,
+better-auth,BETTER-AUTH-005,Not applicable,app/shared/authentication/auth.server.ts,19,
+bullmq,BULLMQ-002,Open,app/shared/jobs/job.ts,30,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-003,Open,app/shared/jobs/worker.ts,35,Unresolved argument of bullmq#Worker
+date-fns,DATEFNS-010,Passed,app/shared/datetimes/datetimes.ts,159,
+date-fns,DATEFNS-011,Passed,app/shared/datetimes/timezone.ts,68,
+date-fns,DATEFNS-011,Passed,app/shared/datetimes/timezone.ts,75,
+fastify,FASTIFY-003,Passed,servers/web.ts,57,
+fastify,FASTIFY-005,Passed,servers/web.ts,35,
+fastify,FASTIFY-005,Passed,servers/web.ts,40,
+fastify,FASTIFY-006,Passed,servers/web.ts,35,
+fastify,FASTIFY-006,Passed,servers/web.ts,40,
+fastify,FASTIFY-011,Passed,servers/web.ts,28,
+i18next,I18NEXT-001,Passed,app/shared/i18n/i18n.browser.ts,8,
+i18next,I18NEXT-015,Passed,tests/i18n-helpers.ts,8,
+nodemailer,NODEMAILER-002,Passed,app/shared/emails/providers/mailpit-provider.ts,10,
+nodemailer,NODEMAILER-003,Not applicable,app/shared/emails/providers/mailpit-provider.ts,10,
+nodemailer,NODEMAILER-004,Not applicable,app/shared/emails/providers/mailpit-provider.ts,10,
+nodemailer,NODEMAILER-007,Passed,app/shared/emails/providers/mailpit-provider.ts,10,
+nodemailer,NODEMAILER-008,Not applicable,app/shared/emails/providers/mailpit-provider.ts,10,
+nodemailer,NODEMAILER-009,Passed,app/shared/emails/providers/mailpit-provider.ts,10,
+nodemailer,NODEMAILER-010,Passed,app/shared/emails/providers/mailpit-provider.ts,10,
+pino,PINO-001,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino prettyPrint
+pino,PINO-001,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino prettyPrint
+pino,PINO-001,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino prettyPrint
+pino,PINO-002,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino customLevels
+pino,PINO-002,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino customLevels
+pino,PINO-002,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino customLevels
+pino,PINO-003,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino transport
+pino,PINO-003,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport
+pino,PINO-003,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport
+pino,PINO-007,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino transport.targets
+pino,PINO-007,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport.targets
+pino,PINO-007,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport.targets
+pino,PINO-009,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino mixin
+pino,PINO-009,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino mixin
+pino,PINO-009,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino mixin
+pino,PINO-010,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino levelComparison
+pino,PINO-010,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino levelComparison
+pino,PINO-010,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino levelComparison
+pino,PINO-011,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino redact.paths
+pino,PINO-011,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino redact.paths
+pino,PINO-011,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino redact.paths
+@prisma/client,PRISMA-001,Open,app/features/conversations/services/conversation-service.server.ts,86,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/proposals/services/proposal-management.server.ts,34,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/schedule/services/autofill.server.ts,36,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/schedule/services/schedule.server.ts,122,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/schedule/services/schedule.server.ts,130,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/schedule/services/schedule.server.ts,139,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/schedule/services/schedule.server.ts,200,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/settings/services/event-tracks-settings.server.ts,49,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/settings/services/event-tracks-settings.server.ts,88,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/settings/services/event-tracks-settings.server.ts,101,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-management/settings/services/event-tracks-settings.server.ts,128,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-participation/cfp-submission/services/talk-submission.server.ts,53,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-participation/cfp-submission/services/talk-submission.server.ts,136,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/event-participation/proposal-invitation/services/co-speaker-proposal-invite.server.ts,57,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/features/team-management/creation/services/team-access-request.server.ts,66,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,11,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,22,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,25,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,28,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,42,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,45,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,48,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,61,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,80,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/counters/proposal-counter.server.test.ts,93,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/shared/user/user-account.server.ts,90,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,tests/db-helpers.ts,16,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,tests/factories/proposals.ts,96,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/overview/services/cfp-metrics.server.ts,51,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/overview/services/cfp-metrics.server.ts,73,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/overview/services/cfp-metrics.server.ts,95,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/overview/services/reviewers-metrics.server.ts,31,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/overview/services/reviews-metrics.server.ts,74,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/overview/services/reviews-metrics.server.ts,90,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/overview/services/reviews-metrics.server.ts,135,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/proposals/services/cfp-reviews-search.server.ts,58,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,105,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,151,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,168,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,197,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-002,Open,app/features/speaker/activity/services/activity.server.ts,65,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/overview/services/cfp-metrics.server.ts,51,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/overview/services/cfp-metrics.server.ts,73,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/overview/services/cfp-metrics.server.ts,95,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/overview/services/reviewers-metrics.server.ts,31,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/overview/services/reviews-metrics.server.ts,74,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/overview/services/reviews-metrics.server.ts,90,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/overview/services/reviews-metrics.server.ts,135,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/proposals/services/cfp-reviews-search.server.ts,58,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,105,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,151,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,168,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/event-management/proposals/services/proposal-search-builder.server.ts,197,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-007,Open,app/features/speaker/activity/services/activity.server.ts,65,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Passed,prisma/db.server.ts,34,
+@prisma/client,PRISMA-012,Passed,prisma/db.server.ts,34,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/overview/services/cfp-metrics.server.ts,51,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/overview/services/cfp-metrics.server.ts,73,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/overview/services/cfp-metrics.server.ts,95,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/overview/services/reviewers-metrics.server.ts,31,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/overview/services/reviews-metrics.server.ts,74,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/overview/services/reviews-metrics.server.ts,90,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/overview/services/reviews-metrics.server.ts,135,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/proposals/services/cfp-reviews-search.server.ts,58,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/proposals/services/proposal-search-builder.server.ts,105,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/proposals/services/proposal-search-builder.server.ts,151,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/proposals/services/proposal-search-builder.server.ts,168,
+@prisma/client,PRISMA-014,Not applicable,app/features/event-management/proposals/services/proposal-search-builder.server.ts,197,
+@prisma/client,PRISMA-014,Not applicable,app/features/speaker/activity/services/activity.server.ts,65,
+@prisma/client,PRISMA-015,Passed,prisma/db.server.ts,34,
+@prisma/client,PRISMA-016,Passed,prisma/db.server.ts,34,
+@prisma/client,PRISMA-017,Passed,prisma/db.server.ts,34,
+@prisma/client,PRISMA-018,Passed,prisma/db.server.ts,34,
+@prisma/client,PRISMA-019,Passed,prisma/db.server.ts,34,
+react,REACT-002,Open,app/design-system/join.tsx,24,Unresolved argument of react#cloneElement
+react,REACT-003,Passed,app/app-platform/components/global-loading.tsx,45,
+react,REACT-003,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,16,
+react,REACT-003,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,139,
+react,REACT-003,Passed,app/features/event-management/schedule/components/grid/grid-ghost.tsx,13,
+react,REACT-003,Passed,app/features/event-management/schedule/components/grid/session-item.tsx,26,
+react,REACT-003,Passed,app/features/event-management/schedule/components/grid/track-column.tsx,29,
+react,REACT-003,Passed,app/features/event-management/schedule/components/header/display-days.tsx,14,
+react,REACT-003,Passed,app/features/event-management/schedule/components/header/display-times.tsx,12,
+react,REACT-003,Passed,app/features/event-management/schedule/components/header/schedule-header.tsx,21,
+react,REACT-005,Passed,app/app-platform/components/user-context.tsx,24,
+react,REACT-005,Passed,app/features/event-management/creation/team-context.tsx,19,
+react,REACT-005,Passed,app/features/event-management/event-team-context.tsx,19,
+react,REACT-005,Passed,app/features/event-management/schedule/context/schedule-context.tsx,27,
+react,REACT-005,Passed,app/features/event-management/schedule/store/gesture-store.ts,33,
+react,REACT-005,Passed,app/features/event-management/schedule/store/schedule-store.ts,113,
+react,REACT-005,Passed,app/features/event-participation/cfp-submission/components/submission-context.tsx,74,
+react,REACT-005,Passed,app/features/event-participation/event-page-context.tsx,23,
+react,REACT-005,Passed,app/features/speaker/speaker-profile-context.tsx,19,
+react,REACT-005,Passed,app/features/team-management/team-context.tsx,19,
+react,REACT-005,Passed,app/shared/feature-flags/flags-context.tsx,25,
+react,REACT-005,Passed,app/shared/nonce/use-nonce.ts,29,
+react,REACT-008,Passed,app/design-system/charts/category-bar.tsx,15,
+react,REACT-009,Passed,app/entry.client.tsx,11,
+react,REACT-013,Passed,app/design-system/utils/use-hydrated.ts,28,
+react,REACT-013,Open,app/features/event-management/schedule/store/gesture-store.ts,40,Unresolved argument of react#useSyncExternalStore
+react,REACT-013,Open,app/features/event-management/schedule/store/schedule-store.ts,121,Unresolved argument of react#useSyncExternalStore
+react,REACT-013,Open,app/features/event-management/schedule/store/schedule-store.ts,127,Unresolved argument of react#useSyncExternalStore
+react,REACT-013,Open,app/features/event-management/schedule/store/schedule-store.ts,132,Unresolved argument of react#useSyncExternalStore
+react,REACT-014,Passed,app/design-system/utils/use-hydrated.ts,28,
+react,REACT-014,Passed,app/features/event-management/schedule/store/gesture-store.ts,40,
+react,REACT-014,Passed,app/features/event-management/schedule/store/schedule-store.ts,121,
+react,REACT-014,Passed,app/features/event-management/schedule/store/schedule-store.ts,127,
+react,REACT-014,Open,app/features/event-management/schedule/store/schedule-store.ts,132,Unresolved argument of react#useSyncExternalStore
+react,REACT-016,Passed,app/app-platform/components/global-loading.tsx,21,
+react,REACT-016,Passed,app/design-system/forms/color-input.tsx,25,
+react,REACT-016,Passed,app/design-system/list/sortable-list.tsx,66,
+react,REACT-016,Passed,app/design-system/list/use-list-selection.tsx,52,
+react,REACT-016,Passed,app/features/event-management/proposals/components/form-panels/speaker-modal.tsx,36,
+react,REACT-016,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,36,
+react,REACT-016,Passed,app/features/event-management/settings/components/email-preview.tsx,15,
+react,REACT-016,Passed,app/features/event-management/settings/submission-passes.tsx,62,
+react,REACT-016,Passed,app/features/speaker/settings/components/social-accounts-section.tsx,124,
+react,REACT-016,Passed,app/shared/i18n/use-change-language.ts,7,
+react,REACT-016,Passed,app/shared/toasts/toaster.tsx,34,
+react,REACT-017,Passed,app/design-system/charts/bar-list.tsx,31,
+react,REACT-017,Passed,app/design-system/charts/bar-list.tsx,40,
+react,REACT-017,Passed,app/design-system/charts/category-bar.tsx,17,
+react,REACT-017,Passed,app/design-system/forms/select-panel.tsx,67,
+react,REACT-017,Passed,app/design-system/forms/select-panel.tsx,232,
+react,REACT-017,Passed,app/design-system/list/pagination.tsx,30,
+react,REACT-017,Passed,app/design-system/list/use-list-selection.tsx,59,
+react,REACT-017,Passed,app/design-system/list/use-list-selection.tsx,66,
+react,REACT-017,Passed,app/features/event-management/command-palette/components/command-palette/command-palette.tsx,52,
+react,REACT-017,Passed,app/features/event-management/command-palette/components/event-command-palette.tsx,23,
+react,REACT-017,Passed,app/features/event-management/proposals/components/form-panels/speakers-panel.tsx,53,
+react,REACT-017,Passed,app/features/event-management/proposals/components/form-panels/speakers-panel.tsx,87,
+react,REACT-017,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,43,
+react,REACT-017,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,22,
+react,REACT-017,Passed,app/features/event-management/schedule/components/grid/schedule-grid.tsx,45,
+react,REACT-017,Passed,app/features/event-management/schedule/components/grid/schedule-grid.tsx,49,
+react,REACT-017,Passed,app/features/event-management/schedule/components/header/use-zoom-handlers.tsx,18,
+react,REACT-017,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,16,
+react,REACT-017,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,44,
+react,REACT-017,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,50,
+react,REACT-017,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,21,
+react,REACT-017,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,23,
+react,REACT-017,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,31,
+react,REACT-017,Passed,app/features/event-management/schedule/context/use-session-mutations.ts,36,
+react,REACT-017,Passed,app/features/event-participation/cfp-submission/components/submission-context.tsx,27,
+react,REACT-017,Passed,app/features/event-participation/cfp-submission/components/submission-context.tsx,107,
+react,REACT-018,Passed,app/app-platform/components/global-loading.tsx,21,
+react,REACT-018,Passed,app/design-system/charts/bar-list.tsx,31,
+react,REACT-018,Passed,app/design-system/charts/bar-list.tsx,40,
+react,REACT-018,Passed,app/design-system/charts/category-bar.tsx,17,
+react,REACT-018,Passed,app/design-system/forms/color-input.tsx,25,
+react,REACT-018,Passed,app/design-system/forms/date-range-input.tsx,25,
+react,REACT-018,Passed,app/design-system/forms/date-range-input.tsx,45,
+react,REACT-018,Passed,app/design-system/forms/select-panel.tsx,67,
+react,REACT-018,Passed,app/design-system/forms/select-panel.tsx,232,
+react,REACT-018,Passed,app/design-system/forms/select.tsx,40,
+react,REACT-018,Passed,app/design-system/forms/toggles.tsx,15,
+react,REACT-018,Passed,app/design-system/list/pagination.tsx,30,
+react,REACT-018,Passed,app/design-system/list/sortable-list.tsx,66,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,11,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,20,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,33,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,38,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,43,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,52,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,59,
+react,REACT-018,Passed,app/design-system/list/use-list-selection.tsx,66,
+react,REACT-018,Passed,app/design-system/navigation/search-param-selector.tsx,18,
+react,REACT-018,Passed,app/features/event-management/command-palette/components/command-palette/command-palette.tsx,52,
+react,REACT-018,Passed,app/features/event-management/command-palette/components/command-palette/command-palette.tsx,64,
+react,REACT-018,Passed,app/features/event-management/command-palette/components/command-palette/command-palette.tsx,74,
+react,REACT-018,Passed,app/features/event-management/command-palette/components/event-command-palette.tsx,23,
+react,REACT-018,Passed,app/features/event-management/proposals/components/form-panels/speaker-modal.tsx,36,
+react,REACT-018,Passed,app/features/event-management/proposals/components/form-panels/speakers-panel.tsx,53,
+react,REACT-018,Passed,app/features/event-management/proposals/components/form-panels/speakers-panel.tsx,87,
+react,REACT-018,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,43,
+react,REACT-018,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,22,
+react,REACT-018,Passed,app/features/event-management/schedule/components/grid/schedule-grid.tsx,45,
+react,REACT-018,Passed,app/features/event-management/schedule/components/grid/schedule-grid.tsx,49,
+react,REACT-018,Passed,app/features/event-management/schedule/components/grid/use-conflict-report.ts,8,
+react,REACT-018,Passed,app/features/event-management/schedule/components/header/schedule-header.tsx,30,
+react,REACT-018,Passed,app/features/event-management/schedule/components/header/use-zoom-handlers.tsx,18,
+react,REACT-018,Passed,app/features/event-management/schedule/components/session/use-proposal-search.ts,32,
+react,REACT-018,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,16,
+react,REACT-018,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,36,
+react,REACT-018,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,41,
+react,REACT-018,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,44,
+react,REACT-018,Passed,app/features/event-management/schedule/context/schedule-provider.tsx,50,
+react,REACT-018,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,21,
+react,REACT-018,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,23,
+react,REACT-018,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,31,
+react,REACT-018,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,40,
+react,REACT-018,Passed,app/features/event-management/schedule/context/use-display-settings.tsx,51,
+react,REACT-018,Passed,app/features/event-management/schedule/context/use-session-mutations.ts,23,
+react,REACT-018,Passed,app/features/event-management/schedule/context/use-session-mutations.ts,36,
+react,REACT-018,Passed,app/features/event-management/settings/components/email-preview.tsx,15,
+react,REACT-018,Passed,app/features/event-management/settings/submission-passes.tsx,62,
+react,REACT-018,Passed,app/features/event-participation/cfp-submission/components/submission-context.tsx,27,
+react,REACT-018,Passed,app/features/event-participation/cfp-submission/components/submission-context.tsx,107,
+react,REACT-018,Passed,app/features/speaker/settings/components/social-accounts-section.tsx,124,
+react,REACT-018,Passed,app/shared/i18n/use-change-language.ts,7,
+react,REACT-018,Passed,app/shared/toasts/toaster.tsx,34,
+react-dom,REACT-DOM-002,Passed,app/entry.client.tsx,12,
+react-i18next,REACT-I18NEXT-001,Open,app/app-platform/components/navbar/buttons/back-button.test.tsx,53,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/app-platform/components/navbar/dropdowns/events-dropdown.test.tsx,34,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/app-platform/components/navbar/navbar-event.test.tsx,31,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/app-platform/components/navbar/navbar-fullscreen.test.tsx,17,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/app-platform/components/navbar/navbar-speaker.test.tsx,32,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/app-platform/components/navbar/navbar-team.test.tsx,40,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/code-block.test.tsx,10,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/code-examples.test.tsx,14,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/dialogs/delete-modal.test.tsx,13,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/emojis/emoji-picker.test.tsx,18,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/emojis/emoji-reactions.test.tsx,22,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/forms/color-input.test.tsx,13,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/forms/input-password.test.tsx,13,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/forms/multi-select.test.tsx,15,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/forms/select-panel.test.tsx,33,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/forms/time-range-input.test.tsx,9,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/links.test.tsx,9,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/design-system/list/sortable-list.test.tsx,18,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/entry.client.tsx,14,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/entry.server.tsx,42,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/auth/components/auth-providers-signin.test.tsx,28,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/auth/components/forgot-password-form.test.tsx,35,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/auth/components/reset-password-form.test.tsx,27,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/auth/components/signin-form.test.tsx,38,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/auth/components/signup-form.test.tsx,36,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/conversations/components/message-actions-menu.test.tsx,38,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/conversations/components/message-block.test.tsx,47,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/conversations/components/message-input-form.test.tsx,15,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette-empty-state.test.tsx,10,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,47,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,73,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,108,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,136,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,167,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,190,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,217,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,249,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,273,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/command-palette/components/command-palette/command-palette.test.tsx,306,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/overview/components/dashboard-tabs.test.tsx,16,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/discussion/discussion-card.test.tsx,69,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/metadata/categories-section.test.tsx,51,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/metadata/formats-section.test.tsx,51,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/metadata/speakers-section.test.tsx,89,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/metadata/tags-section.test.tsx,51,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/navigation-header.test.tsx,32,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/proposal-actions-menu.test.tsx,31,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/review/proposal-status-select.test.tsx,28,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/review/review-form.test.tsx,20,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/review/review-sidebar.test.tsx,24,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/detail/share-proposal-modal.test.tsx,21,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/form-panels/categories-panel.test.tsx,23,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/form-panels/formats-panel.test.tsx,23,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/form-panels/speaker-modal.test.tsx,22,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/form-panels/speakers-panel.test.tsx,52,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/form-panels/tags-panel.test.tsx,23,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/list/toolbar/filters-tags.test.tsx,22,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/proposals/components/shared/review-note.test.tsx,9,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/schedule/components/autofill/autofill-panel.test.tsx,136,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/schedule/components/grid/day-grid.test.tsx,43,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/schedule/components/header/display-days.test.tsx,13,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/schedule/components/header/tracks-modal.test.tsx,25,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/schedule/components/session/session-block.test.tsx,42,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/schedule/components/session/session-form.test.tsx,76,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/schedule/components/session/session-identity-field.test.tsx,38,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/settings/components/save-track-form.test.tsx,10,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/settings/components/survey-question-modal.test.tsx,14,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/settings/components/survey-settings-form.test.tsx,13,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-management/settings/components/tag-modal.test.tsx,14,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/cfp-submission/components/submission-context.test.tsx,19,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/cfp-submission/components/submission-context.test.tsx,45,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/cfp-submission/components/submission-context.test.tsx,66,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/cfp-submission/components/submission-context.test.tsx,89,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/cfp-submission/components/submission-context.test.tsx,129,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/cfp-submission/components/submission-context.test.tsx,151,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/cfp-submission/components/submission-context.test.tsx,173,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/cfp.test.tsx,51,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/cfp.test.tsx,111,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/cfp.test.tsx,201,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,31,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,41,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,51,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,63,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,74,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,88,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,102,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,116,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,131,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,142,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,153,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/event-participation/event-page/components/details-section.test.tsx,164,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/speaker/settings/components/delete-account-section.test.tsx,12,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/speaker/settings/components/email-password-section.test.tsx,43,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/speaker/settings/components/social-accounts-section.test.tsx,37,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-001,Open,app/features/speaker/talk-library/components/talk-forms/talk-form.test.tsx,24,Cannot verify react-i18next#I18nextProvider i18n
+react-i18next,REACT-I18NEXT-004,Passed,app/design-system/emojis/emoji-reactions.tsx,40,
+react-i18next,REACT-I18NEXT-004,Passed,app/design-system/list/list.tsx,75,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/auth/components/auth-providers-signin.tsx,51,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/components/list/header/deliberation-button.tsx,75,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/components/list/header/header.tsx,39,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/components/list/header/header.tsx,50,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/components/list/header/select-all-banner.tsx,25,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/components/list/header/select-all-banner.tsx,43,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/components/list/items/proposal-item.tsx,85,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/components/shared/reviews-progress.tsx,16,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/proposal.tsx,334,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/proposals/proposal.tsx,341,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/schedule/components/session/session-form.tsx,222,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/schedule/components/session/session-identity-field.tsx,144,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/settings/components/api-key-section.tsx,40,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/settings/components/survey-settings-form.tsx,82,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/settings/customize.tsx,89,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/settings/general.tsx,154,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/settings/integrations.tsx,109,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/settings/integrations.tsx,130,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-management/settings/integrations.tsx,154,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/event-participation/cfp-submission/6-submit.tsx,59,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/notifications/notifications.tsx,50,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/speaker/settings/components/email-password-section.tsx,168,
+react-i18next,REACT-I18NEXT-004,Passed,app/features/team-management/settings/settings.general.tsx,110,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/errors/forbidden.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/errors/internal-server-error.tsx,6,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/errors/maintenance.tsx,5,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/errors/not-found.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/errors/unexpected-error.tsx,9,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/footer.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/footer.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/buttons/event-command-palette-button.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/buttons/login-button.tsx,6,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/buttons/logo-button.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/buttons/user-menu-button.tsx,28,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/buttons/user-menu-button.tsx,164,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/buttons/user-menu-button.tsx,186,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/dropdowns/events-dropdown.tsx,30,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/dropdowns/teams-dropdown.tsx,22,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/navbar-event.tsx,46,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/navbar-fullscreen.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/navbar-speaker.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/navbar/navbar-team.tsx,63,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/components/sponsor-link.tsx,5,
+react-i18next,REACT-I18NEXT-007,Passed,app/app-platform/legal/layout.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/badges.tsx,92,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/charts/progress-circle.tsx,26,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/code-block.tsx,13,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/dashboard/bar-list-card.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/dashboard/no-data.tsx,9,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/dialogs/close-button.tsx,9,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/dialogs/delete-modal.tsx,47,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/dialogs/invitation-modal.tsx,15,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/emojis/emoji-picker.tsx,18,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/emojis/emoji-reactions.tsx,26,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/emojis/emoji-select.tsx,14,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/color-input.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/copy-input.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/input-link.tsx,19,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/input-password.tsx,31,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/input-password.tsx,79,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/input-timezone.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/markdown-textarea.tsx,36,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/markdown-textarea.tsx,108,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/markdown-textarea.tsx,124,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/multi-select.tsx,29,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/select-panel.tsx,56,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/forms/time-range-input.tsx,36,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/links.tsx,115,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/list/pagination.tsx,26,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/list/pagination.tsx,87,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/list/sort-menu.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/list/sortable-list.tsx,46,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/list/sortable-list.tsx,212,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/navigation/nav-side-menu.tsx,21,
+react-i18next,REACT-I18NEXT-007,Passed,app/design-system/utils/time-distance.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/dashboard/dashboard.tsx,26,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/debug/debug.tsx,42,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/feature-flags/feature-flags.tsx,32,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/feature-flags/feature-flags.tsx,69,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/layout.tsx,12,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/requests/requests.tsx,67,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/teams/teams.tsx,29,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/users/user.tsx,41,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/admin/users/users.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/components/auth-providers-signin.tsx,15,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/components/auth-providers-signin.tsx,37,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/components/forgot-password-form.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/components/last-sign-in-used.tsx,5,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/components/reset-password-form.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/components/signin-form.tsx,36,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/components/signup-form.tsx,24,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/email-verification.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/error.tsx,18,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/forgot-password.tsx,30,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/reset-password.tsx,19,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/signin.tsx,35,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/auth/signup.tsx,30,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/conversations/components/message-actions-menu.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/conversations/components/message-block.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/conversations/components/message-input-form.tsx,31,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/command-palette/components/command-palette/command-palette-empty-state.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/command-palette/components/command-palette/command-palette-input.tsx,16,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/command-palette/components/event-command-palette.tsx,16,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/1-type-step.tsx,13,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/2-event-step.tsx,39,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/3-details-step.tsx,39,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/4-cfp-step.tsx,40,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/components/event-cfp-conference-form.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/components/event-creation-stepper.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/components/event-details-form.tsx,41,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/components/event-form.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/components/event-type-radio-group.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/creation/components/event-visibility-radio-group.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/layout.tsx,70,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/cfp-status-card.tsx,24,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/proposals-by-days-chart.tsx,21,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/proposals-by-days-chart.tsx,41,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/proposals-by-days-chart.tsx,93,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/proposals-by-days-chart.tsx,139,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/proposals-by-days-chart.tsx,167,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/review-status-card.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/cfp-tab/visibility-status-card.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/dashboard-tabs.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/reviews-tab/proposal-notes-distribution.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/reviews-tab/proposal-notes-distribution.tsx,90,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/reviews-tab/review-count-distribution.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/components/reviews-tab/review-count-distribution.tsx,80,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/overview.cfp.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/overview.reviewers.tsx,48,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/overview.reviewers.tsx,141,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/overview.reviews.tsx,18,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/overview/overview.tsx,14,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals-export/cards.tsx,28,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/discussion/comments-panel.tsx,14,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/discussion/discussion-card.tsx,35,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/discussion/reviews-panel.tsx,41,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/discussion/reviews-panel.tsx,106,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/discussion/speakers-panel.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/navigation-header.tsx,43,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/navigation-header.tsx,117,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/other-proposals-disclosure.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/proposal-actions-menu.tsx,50,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/review/proposal-status-select.tsx,85,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/review/proposal-status-select.tsx,122,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/review/review-form.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/review/review-sidebar.tsx,21,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/detail/share-proposal-modal.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/categories-panel.tsx,42,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/categories-panel.tsx,88,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/categories-panel.tsx,109,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/formats-panel.tsx,42,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/formats-panel.tsx,88,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/formats-panel.tsx,109,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/speaker-modal.tsx,18,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/speakers-panel.tsx,47,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/speakers-panel.tsx,180,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/tags-panel.tsx,37,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/tags-panel.tsx,82,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/form-panels/tags-panel.tsx,94,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/header/deliberation-button.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/header/header.tsx,30,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/header/header.tsx,90,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/header/select-all-banner.tsx,19,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/items/proposal-item.tsx,36,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/items/proposal-item.tsx,111,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/items/proposal-item.tsx,123,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/items/review-section.tsx,14,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/items/review-section.tsx,40,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/proposals-list.tsx,21,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/toolbar/export-menu.tsx,13,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/toolbar/filters-menu.tsx,29,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/toolbar/filters-menu.tsx,65,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/toolbar/filters-menu.tsx,206,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/toolbar/filters-tags.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/list/toolbar/sort-menu.tsx,6,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/components/shared/review-note.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/new-proposal.tsx,95,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/proposals/proposals.tsx,63,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/publication/components/publication-confirm-modal.tsx,19,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/publication/components/publication-confirm-modal.tsx,55,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/publication/publication.tsx,42,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,30,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,115,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,137,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,183,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,232,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,298,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,364,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/autofill/autofill-panel.tsx,381,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,18,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,148,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/grid/session-item.tsx,31,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/grid/use-conflict-report.ts,7,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/header/display-days.tsx,15,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/header/display-times.tsx,13,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/header/options-menu.tsx,24,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/header/schedule-header.tsx,22,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/header/tracks-modal.tsx,21,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/session/session-block.tsx,109,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/session/session-block.tsx,139,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/session/session-form.tsx,52,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/session/session-identity-field.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/session/session-identity-field.tsx,187,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/components/session/session-modal.tsx,15,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/new.tsx,38,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/schedule/schedule.tsx,120,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/api-key-section.tsx,15,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/api-tryout-section.tsx,45,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/api-tryout-section.tsx,212,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/api-tryout-section.tsx,259,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/api-tryout-section.tsx,283,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/api-tryout-section.tsx,306,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/common-cfp-setting.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/conference-cfp-opening.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/email-custom-actions.tsx,22,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/email-custom-actions.tsx,37,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/email-custom-actions.tsx,56,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/email-custom-badge.tsx,7,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/email-preview.tsx,12,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/meetup-cfp-opening.tsx,12,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/save-track-form.tsx,22,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/save-track-form.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/save-track-form.tsx,67,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/survey-question-modal.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/survey-question-modal.tsx,115,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/survey-question-modal.tsx,162,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/survey-settings-form.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/tag-modal.tsx,43,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/components/track-list.tsx,23,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/customize.tsx,52,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/emails.template.tsx,66,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/emails.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/general.tsx,63,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/integrations.tsx,84,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/notifications.tsx,47,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/review.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/settings.tsx,32,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/submission-passes.tsx,56,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/submission-passes.tsx,155,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/submission-passes.tsx,170,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/tags.tsx,57,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/settings/tracks.tsx,76,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/filters-menu.tsx,22,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/filters-menu.tsx,58,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/filters-tags.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/filters.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/sort-menu.tsx,5,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/speaker-details/speaker-drawer.tsx,22,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/speaker-details/speaker-drawer.tsx,61,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/speaker-details/speaker-info.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/speaker-form.tsx,31,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/components/speakers-empty-state.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/edit-speaker.tsx,49,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/new-speaker.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/speaker.tsx,31,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-management/speakers/speakers.tsx,23,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/1-selection.tsx,31,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/2-talk.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/3-speakers.tsx,56,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/4-tracks.tsx,41,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/5-survey.tsx,39,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/6-submit.tsx,37,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/cfp-submission.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/co-speakers-list.tsx,21,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/co-speakers-list.tsx,84,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/max-proposals.tsx,9,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/no-submissions-state.tsx,7,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/steps.tsx,12,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/steps.tsx,48,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/submission-context.tsx,24,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/cfp-submission/components/submission-talks-list.tsx,12,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/event-page/components/cfp-section.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/event-page/components/cfp.tsx,15,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/event-page/components/cfp.tsx,32,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/event-page/components/cfp.tsx,59,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/event-page/components/details-section.tsx,39,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/event-page/event-page.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/layout.tsx,42,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/proposal-invitation/proposal-invitation.tsx,34,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-delete.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-delete.tsx,26,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-label.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-section.tsx,40,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-section.tsx,68,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-section.tsx,89,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-section.tsx,99,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-section.tsx,125,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-section.tsx,135,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/components/proposal-status-section.tsx,145,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/speaker-proposal.tsx,103,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/speaker-proposal.tsx,147,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-proposals/speaker-proposals.tsx,26,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/speaker-survey/speaker-survey.tsx,40,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/submission-pass/submission-pass.tsx,37,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-participation/submission-pass/submission-pass.tsx,87,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-search/components/event-card.tsx,41,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-search/components/search-events-filters.tsx,5,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-search/components/search-events-input.tsx,11,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/event-search/event-search.tsx,29,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/notifications/notifications.tsx,27,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/activity/activity.tsx,24,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/activity/components/speaker-activities-section.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/activity/components/speaker-details-section.tsx,20,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/layout.tsx,26,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/delete-account-section.tsx,7,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/email-password-section.tsx,24,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/email-password-section.tsx,85,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/email-password-section.tsx,135,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/email-password-section.tsx,209,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/social-accounts-section.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/social-accounts-section.tsx,67,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/components/social-accounts-section.tsx,94,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/settings.account.tsx,49,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/settings.preferences.tsx,38,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/settings.profile.tsx,40,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/settings/settings.tsx,23,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-invitation/talk-invitation.tsx,32,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/speakers.tsx,40,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/speakers.tsx,79,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/speakers.tsx,105,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/speakers.tsx,119,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/speakers.tsx,147,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/categories-form.tsx,22,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/categories-form.tsx,44,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/formats-form.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/formats-form.tsx,47,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/level-form.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/references-form.tsx,18,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/survey-form.tsx,18,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/talk-archive-button.tsx,9,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/talk-form-drawer.tsx,33,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/talk-form-drawer.tsx,54,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/talk-form.tsx,49,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-forms/talk-submit-button.tsx,8,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-section.tsx,56,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-section.tsx,170,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/talk-submissions-section.tsx,24,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/tracks-section.tsx,17,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/components/tracks-section.tsx,56,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/talk.tsx,59,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/talks.new.tsx,36,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/speaker/talk-library/talks.tsx,31,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/creation/components/team-form.tsx,13,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/creation/new.tsx,34,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/creation/request-access.tsx,51,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/event-list/event-list.tsx,25,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/layout.tsx,27,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/components/member-actions.tsx,16,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/components/member-actions.tsx,46,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/components/member-actions.tsx,71,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/components/member-actions.tsx,103,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/components/member-actions.tsx,141,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/components/member-filters.tsx,9,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/settings.general.tsx,50,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/settings.members.tsx,52,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/settings/settings.tsx,10,
+react-i18next,REACT-I18NEXT-007,Passed,app/features/team-management/team-invitation/team-invitation.tsx,30,
+react-i18next,REACT-I18NEXT-007,Passed,app/root.tsx,71,
+react-i18next,REACT-I18NEXT-007,Passed,app/shared/i18n/use-change-language.ts,5,
+react-router,REACT-ROUTER-008,Passed,app/features/auth/forgot-password.tsx,22,
+react-router,REACT-ROUTER-008,Passed,app/features/auth/signin.tsx,23,
+react-router,REACT-ROUTER-008,Passed,app/features/auth/signup.tsx,22,
+react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/2-event-step.tsx,35,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/3-details-step.tsx,35,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/4-cfp-step.tsx,24,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/4-cfp-step.tsx,36,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/layout.tsx,41,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/proposals/new-proposal.tsx,69,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/proposals/proposals.tsx,33,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule-export/json.tsx,10,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/new.tsx,22,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/new.tsx,34,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/schedule.tsx,35,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/settings/general.tsx,35,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/settings/general.tsx,56,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/speakers/edit-speaker.tsx,39,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/speakers/new-speaker.tsx,34,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/cfp-submission/2-talk.tsx,40,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/cfp-submission/3-speakers.tsx,52,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/cfp-submission/4-tracks.tsx,37,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/cfp-submission/5-survey.tsx,35,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/cfp-submission/6-submit.tsx,33,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/event-page/event-page.legacy.tsx,8,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/proposal-invitation/proposal-invitation.tsx,30,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/speaker-proposals/speaker-proposal.tsx,55,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/submission-pass/submission-pass.tsx,26,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/submission-pass/submission-pass.tsx,33,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Passed,app/features/speaker/settings/settings.account.tsx,41,
+react-router,REACT-ROUTER-008,Open,app/features/speaker/talk-invitation/talk-invitation.tsx,28,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/speaker/talk-library/talks.new.tsx,32,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/team-management/creation/activate-access.tsx,17,Unresolved argument of react-router#replace
+react-router,REACT-ROUTER-008,Open,app/features/team-management/creation/activate-access.tsx,23,Unresolved argument of react-router#replace
+react-router,REACT-ROUTER-008,Passed,app/features/team-management/creation/activate-access.tsx,28,
+react-router,REACT-ROUTER-008,Passed,app/features/team-management/creation/new.tsx,19,
+react-router,REACT-ROUTER-008,Open,app/features/team-management/creation/new.tsx,30,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/team-management/settings/settings.general.tsx,33,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/team-management/settings/settings.general.tsx,38,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/team-management/settings/settings.general.tsx,43,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/team-management/team-invitation/team-invitation.tsx,26,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/shared/authentication/auth.middleware.ts,21,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/shared/authentication/auth.middleware.ts,34,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-009,Open,app/app-platform/locales.ts,17,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/app-platform/locales.ts,23,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Passed,app/app-platform/locales.ts,35,
+react-router,REACT-ROUTER-009,Passed,app/features/event-management/settings/submission-passes.tsx,42,
+react-router,REACT-ROUTER-009,Passed,app/features/speaker/settings/settings.preferences.tsx,29,
+react-router,REACT-ROUTER-009,Passed,app/root.tsx,62,
+react-router,REACT-ROUTER-009,Passed,app/shared/toasts/toast.server.ts,34,
+react-router,REACT-ROUTER-014,Passed,app/app-platform/components/navbar/navbar-event.tsx,47,
+react-router,REACT-ROUTER-014,Passed,app/app-platform/components/navbar/navbar-team.tsx,67,
+react-router,REACT-ROUTER-014,Passed,app/app-platform/components/navbar/navbar-team.tsx,70,
+redis,REDIS-002,Passed,app/shared/cache/redis.server.ts,7,
+redis,REDIS-003,Not applicable,app/shared/cache/redis.server.ts,7,
+redis,REDIS-006,Not applicable,app/shared/cache/redis.server.ts,7,
+redis,REDIS-007,Not applicable,app/shared/cache/redis.server.ts,7,
+redis,REDIS-008,Not applicable,app/shared/cache/redis.server.ts,7,
+redis,REDIS-009,Passed,app/shared/authentication/auth.server.ts,131,
+redis,REDIS-010,Passed,app/shared/authentication/auth.server.ts,118,
+redis,REDIS-010,Passed,app/shared/authentication/auth.server.ts,121,
+redis,REDIS-010,Passed,app/shared/authentication/auth.server.ts,122,
+redis,REDIS-010,Passed,app/shared/authentication/auth.server.ts,125,
+redis,REDIS-010,Passed,app/shared/cache/redis.server.ts,19,
+vitest,VITEST-002,Passed,app/shared/storage/storage.server.test.ts,15,
+vitest,VITEST-004,Passed,app/app-platform/storage/services/storage.server.test.ts,5,
+vitest,VITEST-004,Passed,app/shared/storage/storage-utils.test.ts,4,
+zod,ZOD-019,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,8,
+zod,ZOD-019,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,16,
+zod,ZOD-021,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,8,
+zod,ZOD-021,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,16,
+zod,ZOD-023,Passed,app/shared/types/speaker.types.ts,19,
+zod,ZOD-025,Passed,app/shared/types/speaker.types.ts,19,
+zod,ZOD-027,Passed,app/features/admin/debug/services/admin-debug.server.ts,7,
+zod,ZOD-027,Passed,app/features/admin/teams/services/admin-teams.server.ts,8,
+zod,ZOD-027,Passed,app/features/admin/users/services/admin-users.server.ts,9,
+zod,ZOD-027,Passed,app/features/conversations/services/conversation.schema.server.ts,6,
+zod,ZOD-027,Passed,app/features/conversations/services/conversation.schema.server.ts,11,
+zod,ZOD-027,Passed,app/features/conversations/services/conversation.schema.server.ts,16,
+zod,ZOD-027,Passed,app/features/event-management/autocomplete/types/autocomplete.types.ts,6,
+zod,ZOD-027,Passed,app/features/event-management/creation/services/event-creation.server.ts,119,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,4,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,20,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,32,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,38,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,44,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,50,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-review.schema.server.ts,3,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,27,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-status-updater.server.ts,9,
+zod,ZOD-027,Passed,app/features/event-management/proposals/services/proposal-status-updater.server.ts,14,
+zod,ZOD-027,Passed,app/features/event-management/publication/services/publication.server.ts,9,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,5,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,5,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,28,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,29,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,32,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,48,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,69,
+zod,ZOD-027,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,76,
+zod,ZOD-027,Passed,app/features/event-management/settings/customize.tsx,21,
+zod,ZOD-027,Passed,app/features/event-management/settings/integrations.tsx,57,
+zod,ZOD-027,Passed,app/features/event-management/settings/integrations.tsx,71,
+zod,ZOD-027,Passed,app/features/event-management/settings/models/survey-config.ts,5,
+zod,ZOD-027,Passed,app/features/event-management/settings/models/survey-config.ts,9,
+zod,ZOD-027,Passed,app/features/event-management/settings/models/survey-config.ts,13,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,3,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,9,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,17,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,4,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,10,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,12,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,5,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,12,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,39,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,46,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,50,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,72,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,76,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,80,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-survey-settings.server.ts,8,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-survey-settings.server.ts,9,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,4,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,21,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,28,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/submission-passes.schema.server.ts,3,
+zod,ZOD-027,Passed,app/features/event-management/settings/services/submission-passes.schema.server.ts,5,
+zod,ZOD-027,Passed,app/features/event-management/speakers/services/event-speakers.server.ts,13,
+zod,ZOD-027,Passed,app/features/event-participation/event-page/services/event-page.server.ts,76,
+zod,ZOD-027,Passed,app/features/event-participation/speaker-proposals/speaker-proposal.tsx,70,
+zod,ZOD-027,Passed,app/features/event-participation/speaker-survey/services/speaker-survey.server.ts,47,
+zod,ZOD-027,Passed,app/features/event-search/services/event-search.schema.server.ts,4,
+zod,ZOD-027,Passed,app/features/team-management/creation/services/team-access-request.schema.server.ts,3,
+zod,ZOD-027,Passed,app/features/team-management/creation/services/team-creation.server.ts,29,
+zod,ZOD-027,Passed,app/features/team-management/settings/services/team-members.server.ts,10,
+zod,ZOD-027,Passed,app/features/team-management/settings/services/team-settings.server.ts,7,
+zod,ZOD-027,Passed,app/shared/authorization/authorization.middleware.ts,68,
+zod,ZOD-027,Passed,app/shared/emails/email.types.ts,25,
+zod,ZOD-027,Passed,app/shared/emails/email.types.ts,34,
+zod,ZOD-027,Passed,app/shared/integrations/open-planner.server.ts,6,
+zod,ZOD-027,Passed,app/shared/integrations/open-planner.server.ts,8,
+zod,ZOD-027,Passed,app/shared/integrations/open-planner.server.ts,23,
+zod,ZOD-027,Passed,app/shared/integrations/open-planner.server.ts,29,
+zod,ZOD-027,Passed,app/shared/pagination/pagination.ts,34,
+zod,ZOD-027,Passed,app/shared/toasts/toast.server.ts,12,
+zod,ZOD-027,Passed,app/shared/types/speaker-talk.types.ts,16,
+zod,ZOD-027,Passed,app/shared/types/speaker-talk.types.ts,30,
+zod,ZOD-027,Passed,app/shared/types/speaker-talk.types.ts,34,
+zod,ZOD-027,Passed,app/shared/types/speaker.types.ts,24,
+zod,ZOD-027,Passed,app/shared/types/speaker.types.ts,38,
+zod,ZOD-027,Passed,app/shared/validators/auth.ts,18,
+zod,ZOD-027,Passed,app/shared/validators/auth.ts,21,
+zod,ZOD-027,Passed,app/shared/validators/auth.ts,26,
+zod,ZOD-027,Passed,servers/environment.server.ts,12,
+zod,ZOD-027,Passed,servers/environment.server.ts,23,
+zod,ZOD-027,Passed,servers/environment.server.ts,46,
+zod,ZOD-029,Passed,app/app-platform/locales.ts,15,
+zod,ZOD-029,Passed,app/app-platform/locales.ts,21,
+zod,ZOD-029,Passed,app/features/admin/teams/services/admin-teams.server.ts,10,
+zod,ZOD-029,Passed,app/features/admin/teams/services/admin-teams.server.ts,11,
+zod,ZOD-029,Passed,app/features/conversations/services/conversation.schema.server.ts,4,
+zod,ZOD-029,Passed,app/features/event-management/autocomplete/types/autocomplete.types.ts,4,
+zod,ZOD-029,Passed,app/features/event-management/creation/2-event-step.tsx,20,
+zod,ZOD-029,Passed,app/features/event-management/creation/services/event-creation.server.ts,121,
+zod,ZOD-029,Passed,app/features/event-management/creation/services/event-creation.server.ts,122,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,11,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,27,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-review.schema.server.ts,5,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,3,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,15,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,17,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,19,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,21,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,23,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-status-updater.server.ts,10,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-status-updater.server.ts,11,
+zod,ZOD-029,Passed,app/features/event-management/proposals/services/proposal-status-updater.server.ts,15,
+zod,ZOD-029,Passed,app/features/event-management/publication/services/publication.server.ts,10,
+zod,ZOD-029,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,9,
+zod,ZOD-029,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,78,
+zod,ZOD-029,Passed,app/features/event-management/settings/models/survey-config.ts,8,
+zod,ZOD-029,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,7,
+zod,ZOD-029,Passed,app/features/event-management/speakers/services/event-speakers.server.ts,15,
+zod,ZOD-029,Passed,app/features/event-management/speakers/services/event-speakers.server.ts,16,
+zod,ZOD-029,Passed,app/features/event-management/speakers/services/event-speakers.server.ts,17,
+zod,ZOD-029,Passed,app/features/event-search/services/event-search.schema.server.ts,6,
+zod,ZOD-029,Passed,app/features/team-management/event-list/services/team-events.schema.server.ts,3,
+zod,ZOD-029,Passed,app/features/team-management/settings/services/team-members.server.ts,12,
+zod,ZOD-029,Passed,app/shared/emails/email.types.ts,23,
+zod,ZOD-029,Passed,app/shared/toasts/toast.server.ts,10,
+zod,ZOD-029,Passed,app/shared/types/speaker-talk.types.ts,4,
+zod,ZOD-029,Passed,app/shared/types/speaker-talk.types.ts,22,
+zod,ZOD-029,Passed,app/shared/types/speaker-talk.types.ts,34,
+zod,ZOD-029,Passed,servers/environment.server.ts,13,
+zod,ZOD-029,Passed,servers/environment.server.ts,14,
+zod,ZOD-031,Passed,app/features/event-management/autocomplete/types/autocomplete.types.ts,8,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,10,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,12,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,13,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,14,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,15,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,26,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,33,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,39,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,45,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,51,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,25,
+zod,ZOD-031,Passed,app/features/event-management/proposals/services/proposal-status-updater.server.ts,16,
+zod,ZOD-031,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,7,
+zod,ZOD-031,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,8,
+zod,ZOD-031,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,29,
+zod,ZOD-031,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,54,
+zod,ZOD-031,Passed,app/features/event-management/settings/models/survey-config.ts,9,
+zod,ZOD-031,Passed,app/features/event-management/settings/models/survey-config.ts,15,
+zod,ZOD-031,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,77,
+zod,ZOD-031,Passed,app/features/event-participation/speaker-survey/services/speaker-survey.server.ts,37,
+zod,ZOD-031,Passed,app/features/event-participation/speaker-survey/services/speaker-survey.server.ts,38,
+zod,ZOD-031,Passed,app/shared/integrations/open-planner.server.ts,7,
+zod,ZOD-031,Passed,app/shared/integrations/open-planner.server.ts,12,
+zod,ZOD-031,Passed,app/shared/integrations/open-planner.server.ts,22,
+zod,ZOD-031,Passed,app/shared/integrations/open-planner.server.ts,29,
+zod,ZOD-031,Passed,app/shared/types/speaker-talk.types.ts,23,
+zod,ZOD-031,Passed,app/shared/types/speaker-talk.types.ts,28,
+zod,ZOD-031,Passed,app/shared/types/speaker-talk.types.ts,29,
+zod,ZOD-031,Passed,app/shared/types/speaker.types.ts,21,
+zod,ZOD-056,Passed,app/features/admin/teams/services/admin-teams.server.ts,9,
+zod,ZOD-056,Passed,app/features/admin/users/services/admin-users.server.ts,9,
+zod,ZOD-056,Passed,app/features/conversations/services/conversation.schema.server.ts,7,
+zod,ZOD-056,Passed,app/features/conversations/services/conversation.schema.server.ts,8,
+zod,ZOD-056,Passed,app/features/conversations/services/conversation.schema.server.ts,12,
+zod,ZOD-056,Passed,app/features/conversations/services/conversation.schema.server.ts,13,
+zod,ZOD-056,Passed,app/features/conversations/services/conversation.schema.server.ts,17,
+zod,ZOD-056,Passed,app/features/event-management/autocomplete/types/autocomplete.types.ts,7,
+zod,ZOD-056,Passed,app/features/event-management/creation/services/event-creation.server.ts,120,
+zod,ZOD-056,Passed,app/features/event-management/creation/services/event-creation.server.ts,123,
+zod,ZOD-056,Passed,app/features/event-management/creation/services/event-creation.server.ts,125,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,5,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,6,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,7,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,10,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,12,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,13,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,14,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,15,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,21,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,22,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,23,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,26,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,33,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,39,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,45,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-management.schema.server.ts,51,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-review.schema.server.ts,4,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,28,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,35,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,36,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,37,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-search-builder.schema.ts,38,
+zod,ZOD-056,Passed,app/features/event-management/proposals/services/proposal-status-updater.server.ts,16,
+zod,ZOD-056,Passed,app/features/event-management/publication/services/publication.server.ts,11,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,7,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,8,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,10,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,11,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/autofill.schema.server.ts,12,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,7,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,8,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,9,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,10,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,29,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,29,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,49,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,52,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,53,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,54,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,55,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,56,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,64,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,70,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,71,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,74,
+zod,ZOD-056,Passed,app/features/event-management/schedule/services/schedule.schema.server.ts,77,
+zod,ZOD-056,Passed,app/features/event-management/settings/customize.tsx,21,
+zod,ZOD-056,Passed,app/features/event-management/settings/integrations.tsx,57,
+zod,ZOD-056,Passed,app/features/event-management/settings/integrations.tsx,71,
+zod,ZOD-056,Passed,app/features/event-management/settings/models/survey-config.ts,6,
+zod,ZOD-056,Passed,app/features/event-management/settings/models/survey-config.ts,7,
+zod,ZOD-056,Passed,app/features/event-management/settings/models/survey-config.ts,9,
+zod,ZOD-056,Passed,app/features/event-management/settings/models/survey-config.ts,9,
+zod,ZOD-056,Passed,app/features/event-management/settings/models/survey-config.ts,10,
+zod,ZOD-056,Passed,app/features/event-management/settings/models/survey-config.ts,14,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,4,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,5,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,10,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-integrations.schema.server.ts,18,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,5,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,6,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,7,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,10,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-proposal-tags.schema.server.ts,13,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,6,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,9,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,14,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,15,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,16,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,17,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,18,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,19,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,41,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,42,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,43,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,52,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,53,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,54,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-settings.schema.server.ts,77,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-survey-settings.server.ts,8,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-survey-settings.server.ts,9,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,5,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,6,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,7,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,8,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/event-tracks-settings.schema.server.ts,29,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/submission-passes.schema.server.ts,3,
+zod,ZOD-056,Passed,app/features/event-management/settings/services/submission-passes.schema.server.ts,5,
+zod,ZOD-056,Passed,app/features/event-management/speakers/services/event-speakers.server.ts,14,
+zod,ZOD-056,Passed,app/features/event-participation/speaker-survey/services/speaker-survey.server.ts,37,
+zod,ZOD-056,Passed,app/features/event-participation/speaker-survey/services/speaker-survey.server.ts,38,
+zod,ZOD-056,Passed,app/features/event-participation/speaker-survey/services/speaker-survey.server.ts,43,
+zod,ZOD-056,Passed,app/features/event-participation/speaker-survey/services/speaker-survey.server.ts,44,
+zod,ZOD-056,Passed,app/features/event-search/services/event-search.schema.server.ts,5,
+zod,ZOD-056,Passed,app/features/event-search/services/event-search.schema.server.ts,7,
+zod,ZOD-056,Passed,app/features/team-management/creation/services/team-access-request.schema.server.ts,4,
+zod,ZOD-056,Passed,app/features/team-management/creation/services/team-access-request.schema.server.ts,6,
+zod,ZOD-056,Passed,app/features/team-management/creation/services/team-creation.server.ts,30,
+zod,ZOD-056,Passed,app/features/team-management/settings/services/team-members.server.ts,11,
+zod,ZOD-056,Passed,app/features/team-management/settings/services/team-settings.server.ts,8,
+zod,ZOD-056,Passed,app/shared/authorization/authorization.middleware.ts,68,
+zod,ZOD-056,Passed,app/shared/emails/email.types.ts,27,
+zod,ZOD-056,Passed,app/shared/emails/email.types.ts,28,
+zod,ZOD-056,Passed,app/shared/emails/email.types.ts,29,
+zod,ZOD-056,Passed,app/shared/emails/email.types.ts,36,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,9,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,10,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,11,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,12,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,13,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,14,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,15,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,16,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,17,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,18,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,19,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,24,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,25,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,26,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,27,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,28,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,29,
+zod,ZOD-056,Passed,app/shared/integrations/open-planner.server.ts,29,
+zod,ZOD-056,Passed,app/shared/pagination/pagination.ts,34,
+zod,ZOD-056,Passed,app/shared/toasts/toast.server.ts,13,
+zod,ZOD-056,Passed,app/shared/toasts/toast.server.ts,14,
+zod,ZOD-056,Passed,app/shared/types/speaker-talk.types.ts,17,
+zod,ZOD-056,Passed,app/shared/types/speaker-talk.types.ts,18,
+zod,ZOD-056,Passed,app/shared/types/speaker-talk.types.ts,19,
+zod,ZOD-056,Passed,app/shared/types/speaker-talk.types.ts,23,
+zod,ZOD-056,Passed,app/shared/types/speaker-talk.types.ts,28,
+zod,ZOD-056,Passed,app/shared/types/speaker-talk.types.ts,29,
+zod,ZOD-056,Passed,app/shared/types/speaker.types.ts,25,
+zod,ZOD-056,Passed,app/shared/types/speaker.types.ts,27,
+zod,ZOD-056,Passed,app/shared/types/speaker.types.ts,28,
+zod,ZOD-056,Passed,app/shared/types/speaker.types.ts,29,
+zod,ZOD-056,Passed,app/shared/types/speaker.types.ts,30,
+zod,ZOD-056,Passed,app/shared/types/speaker.types.ts,39,
+zod,ZOD-056,Passed,app/shared/validators/auth.ts,5,
+zod,ZOD-056,Passed,app/shared/validators/auth.ts,7,
+zod,ZOD-056,Passed,app/shared/validators/auth.ts,11,
+zod,ZOD-056,Passed,app/shared/validators/slug.ts,3,
+zod,ZOD-056,Passed,servers/environment.server.ts,15,
+zod,ZOD-056,Passed,servers/environment.server.ts,24,
+zod,ZOD-056,Passed,servers/environment.server.ts,27,
+zod,ZOD-056,Passed,servers/environment.server.ts,28,
+zod,ZOD-056,Passed,servers/environment.server.ts,29,
+zod,ZOD-056,Passed,servers/environment.server.ts,30,
+zod,ZOD-056,Passed,servers/environment.server.ts,31,
+zod,ZOD-056,Passed,servers/environment.server.ts,32,
+zod,ZOD-056,Passed,servers/environment.server.ts,33,
+zod,ZOD-056,Passed,servers/environment.server.ts,34,
+zod,ZOD-056,Passed,servers/environment.server.ts,35,
+zod,ZOD-056,Passed,servers/environment.server.ts,39,
+zod,ZOD-056,Passed,servers/environment.server.ts,40,
+zod,ZOD-056,Passed,servers/environment.server.ts,41,
+zod,ZOD-056,Passed,servers/environment.server.ts,42,
+zod,ZOD-056,Passed,servers/environment.server.ts,43,
+zod,ZOD-056,Passed,servers/environment.server.ts,47,
+zod,ZOD-056,Passed,servers/environment.server.ts,48,
+zod,ZOD-056,Passed,servers/environment.server.ts,49,

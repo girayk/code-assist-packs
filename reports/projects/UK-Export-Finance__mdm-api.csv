@@ -1,0 +1,92 @@
+library,rule,outcome,file,line,reason
+express,EXPRESS-002,Passed,package.json,1,
+express,EXPRESS-017,Passed,src/app.ts,67,
+express,EXPRESS-017,Passed,src/app.ts,68,
+express,EXPRESS-018,Passed,src/app.ts,68,
+@nestjs/axios,NEST-AXIOS-002,Passed,src/modules/http/http.module.ts,18,
+@nestjs/axios,NEST-AXIOS-003,Open,src/modules/http/http.client.ts,19,Unresolved argument of @nestjs/axios#HttpService
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/main.module.ts,18,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/app.config.ts,38,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/companies-house.config.ts,12,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/database.config.ts,6,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/doc.config.ts,6,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/dun-and-bradstreet.config.ts,12,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/ordnance-survey.config.ts,15,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/salesforce.config.ts,17,
+@nestjs/config,NEST-CONFIG-004,Passed,src/main.module.ts,18,
+@nestjs/config,NEST-CONFIG-005,Passed,src/main.module.ts,18,
+@nestjs/terminus,NEST-HEALTH-002,Open,src/modules/healthcheck/healthcheck.controller.ts,35,Unresolved unit value
+@nestjs/core,NEST-INT-001,Open,src/modules/currencies/entities/currency-exchange.entity.ts,9,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/currencies/entities/currency.entity.ts,9,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/dom/entities/credit-risk-rating.entity.ts,9,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/interest-rates/entities/interest-rate.entity.ts,9,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/markets/entities/market.entity.ts,10,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/premium-schedules/entities/premium-schedule.entity.ts,9,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/sector-industries/entities/sector-industry.entity.ts,9,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/modules/yield-rates/entities/yield-rate.entity.ts,10,Unresolved callable member intercept
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-005,Passed,src/swagger.ts,18,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/swagger.ts,48,
+@nestjs/passport,NEST-PASSPORT-001,Open,src/modules/auth/strategy/api-key.strategy.ts,32,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/auth/auth.service.test.ts,23,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/currencies/currencies.controller.test.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/exposure-period/exposure-period.controller.test.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/interest-rates/interest-rates.controller.test.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/numbers/numbers.service.test.ts,133,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/premium-schedules/premium-schedules.controller.test.ts,23,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/sector-industries/sector-industries.controller.test.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/yield-rates/yield-rates.controller.test.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,test/support/app.ts,7,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/currencies/currencies.service.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/currencies/currencies.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/currencies/currencies.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/dom/credit-risk-ratings/credit-risk-ratings.service.ts,12,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/interest-rates/interest-rates.service.ts,12,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/markets/markets.service.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/numbers/numbers.service.ts,13,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/premium-schedules/premium-schedules.service.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/sector-industries/sector-industries.service.ts,12,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/yield-rates/yield-rates.service.ts,12,
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/currencies/currencies.service.ts,14,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/currencies/currencies.service.ts,16,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/currencies/currencies.service.ts,18,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/dom/credit-risk-ratings/credit-risk-ratings.service.ts,12,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/interest-rates/interest-rates.service.ts,12,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/markets/markets.service.ts,13,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/numbers/numbers.service.ts,13,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/premium-schedules/premium-schedules.service.ts,15,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/sector-industries/sector-industries.service.ts,12,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-003,Open,src/modules/yield-rates/yield-rates.service.ts,12,Unresolved token in InjectRepository
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/modules/database/mssql-cedar-database.module.ts,8,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/modules/database/mssql-cis-database.module.ts,8,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/modules/database/mssql-mdm-database.module.ts,8,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/modules/database/mssql-number-generator-database.module.ts,8,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/modules/database/mssql-ods-database.module.ts,8,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/app.ts,35,
+passport,PASSPORT-001,Passed,package.json,1,
+rxjs,RXJS-007,Passed,src/modules/http/http.client.ts,46,
+rxjs,RXJS-008,Passed,src/helper-modules/companies-house/companies-house.service.test.ts,119,
+rxjs,RXJS-008,Passed,src/helper-modules/companies-house/companies-house.service.test.ts,143,
+rxjs,RXJS-008,Passed,src/helper-modules/companies-house/companies-house.service.test.ts,167,
+rxjs,RXJS-008,Passed,src/helper-modules/companies-house/companies-house.service.test.ts,183,
+rxjs,RXJS-008,Passed,src/helper-modules/companies-house/wrap-companies-house-http-error-callback.ts,20,
+rxjs,RXJS-008,Passed,src/helper-modules/dun-and-bradstreet/dun-and-bradstreet.service.test.ts,118,
+rxjs,RXJS-008,Passed,src/helper-modules/dun-and-bradstreet/dun-and-bradstreet.service.test.ts,186,
+rxjs,RXJS-008,Passed,src/helper-modules/dun-and-bradstreet/wrap-dun-and-bradstreet-http-error-callback.ts,38,
+rxjs,RXJS-008,Passed,src/helper-modules/ordnance-survey/ordnance-survey.service.test.ts,114,
+rxjs,RXJS-008,Passed,src/modules/http/http.client.test.ts,87,
+rxjs,RXJS-008,Passed,src/modules/http/http.client.test.ts,90,
+rxjs,RXJS-008,Passed,src/modules/salesforce/salesforce.service.test.ts,259,
+rxjs,RXJS-008,Passed,src/modules/salesforce/salesforce.service.test.ts,361,
+rxjs,RXJS-008,Passed,src/modules/salesforce/wrap-salesforce-http-error-callback.ts,38,
+rxjs,RXJS-011,Failed,src/helpers/transform-interceptor.helper.ts,3,
+rxjs,RXJS-011,Failed,src/logging/logging-interceptor.helper.ts,4,
+supertest,SUPERTEST-001,Passed,test/support/api.ts,52,
+supertest,SUPERTEST-003,Passed,package.json,1,
+typeorm,TYPEORM-001,Passed,package.json,1,
+typeorm,TYPEORM-011,Open,src/modules/currencies/currencies.service.ts,77,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/exposure-period/exposure-period.service.ts,20,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-012,Open,src/modules/ods/ods-stored-procedure.service.ts,45,Unresolved argument of typeorm#DataSource.createQueryRunner

@@ -1,0 +1,316 @@
+library,rule,outcome,file,line,reason
+bullmq,BULLMQ-001,Passed,package.json,1,
+bullmq,BULLMQ-002,Open,src/job-queue.ts,50,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,src/queue-operations.ts,61,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,tests/integration/outbox.test.ts,47,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,tests/integration/outbox.test.ts,50,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-003,Open,src/job-worker.ts,219,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-005,Passed,src/job-queue.ts,56,
+bullmq,BULLMQ-005,Open,tests/integration/outbox.test.ts,221,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Not applicable,src/job-queue.ts,56,
+bullmq,BULLMQ-006,Open,tests/integration/outbox.test.ts,221,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,src/job-queue.ts,56,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,tests/integration/outbox.test.ts,221,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Passed,src/job-queue.ts,56,
+bullmq,BULLMQ-008,Open,tests/integration/outbox.test.ts,221,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Not applicable,src/job-queue.ts,56,
+bullmq,BULLMQ-016,Open,tests/integration/outbox.test.ts,221,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Not applicable,src/job-queue.ts,56,
+bullmq,BULLMQ-017,Open,tests/integration/outbox.test.ts,221,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+fastify,FASTIFY-005,Passed,src/server.ts,50,
+fastify,FASTIFY-006,Passed,src/server.ts,50,
+fastify,FASTIFY-011,Passed,src/app.ts,36,
+fastify,FASTIFY-013,Not applicable,src/app.ts,65,
+fastify,FASTIFY-013,Not applicable,src/app.ts,67,
+fastify,FASTIFY-013,Not applicable,src/app.ts,77,
+fastify,FASTIFY-013,Not applicable,src/app.ts,101,
+fastify,FASTIFY-013,Not applicable,src/app.ts,117,
+fastify,FASTIFY-013,Not applicable,src/app.ts,134,
+fastify,FASTIFY-013,Not applicable,src/app.ts,151,
+fastify,FASTIFY-013,Not applicable,src/app.ts,188,
+fastify,FASTIFY-014,Open,src/app.ts,65,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/app.ts,67,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/app.ts,77,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Passed,src/app.ts,101,
+fastify,FASTIFY-014,Passed,src/app.ts,117,
+fastify,FASTIFY-014,Passed,src/app.ts,134,
+fastify,FASTIFY-014,Passed,src/app.ts,151,
+fastify,FASTIFY-014,Open,src/app.ts,188,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-015,Not applicable,src/app.ts,65,
+fastify,FASTIFY-015,Not applicable,src/app.ts,67,
+fastify,FASTIFY-015,Not applicable,src/app.ts,77,
+fastify,FASTIFY-015,Not applicable,src/app.ts,101,
+fastify,FASTIFY-015,Not applicable,src/app.ts,117,
+fastify,FASTIFY-015,Not applicable,src/app.ts,134,
+fastify,FASTIFY-015,Not applicable,src/app.ts,151,
+fastify,FASTIFY-015,Not applicable,src/app.ts,188,
+fastify,FASTIFY-016,Open,src/app.ts,65,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/app.ts,67,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/app.ts,77,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Passed,src/app.ts,101,
+fastify,FASTIFY-016,Passed,src/app.ts,117,
+fastify,FASTIFY-016,Passed,src/app.ts,134,
+fastify,FASTIFY-016,Passed,src/app.ts,151,
+fastify,FASTIFY-016,Open,src/app.ts,188,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-021,Open,src/app.ts,65,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/app.ts,67,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/app.ts,77,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Passed,src/app.ts,101,
+ioredis,IOREDIS-004,Passed,package.json,1,
+pg,PG-002,Open,tests/integration/outbox.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,110,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,121,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,138,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,158,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,170,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,214,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,267,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,295,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,308,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,320,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,326,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,354,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,361,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,376,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,411,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,463,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,490,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,502,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/integration/outbox.test.ts,503,Unresolved argument of pg#Pool
+pg,PG-002,Passed,tests/integration/postgres.test.ts,62,
+pg,PG-002,Passed,tests/integration/postgres.test.ts,82,
+pg,PG-002,Passed,tests/integration/postgres.test.ts,104,
+pg,PG-002,Passed,tests/integration/postgres.test.ts,111,
+pg,PG-002,Passed,tests/integration/postgres.test.ts,140,
+pg,PG-002,Passed,tests/integration/postgres.test.ts,166,
+pg,PG-002,Passed,tests/integration/postgres.test.ts,192,
+pg,PG-002,Passed,tests/integration/postgres.test.ts,195,
+pg,PG-003,Passed,package.json,1,
+pg,PG-005,Open,tests/integration/outbox.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,110,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,121,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,138,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,158,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,170,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,214,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,267,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,295,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,308,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,320,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,326,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,354,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,361,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,376,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,411,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,463,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,490,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,502,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/integration/outbox.test.ts,503,Unresolved argument of pg#Pool
+pg,PG-005,Passed,tests/integration/postgres.test.ts,62,
+pg,PG-005,Passed,tests/integration/postgres.test.ts,82,
+pg,PG-005,Passed,tests/integration/postgres.test.ts,104,
+pg,PG-005,Passed,tests/integration/postgres.test.ts,111,
+pg,PG-005,Passed,tests/integration/postgres.test.ts,140,
+pg,PG-005,Passed,tests/integration/postgres.test.ts,166,
+pg,PG-005,Passed,tests/integration/postgres.test.ts,192,
+pg,PG-005,Passed,tests/integration/postgres.test.ts,195,
+pg,PG-006,Open,tests/integration/outbox.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,110,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,121,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,138,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,158,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,170,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,214,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,267,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,295,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,308,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,320,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,326,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,354,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,361,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,376,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,411,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,463,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,490,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,502,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/integration/outbox.test.ts,503,Unresolved argument of pg#Pool
+pg,PG-006,Passed,tests/integration/postgres.test.ts,62,
+pg,PG-006,Passed,tests/integration/postgres.test.ts,82,
+pg,PG-006,Passed,tests/integration/postgres.test.ts,104,
+pg,PG-006,Passed,tests/integration/postgres.test.ts,111,
+pg,PG-006,Passed,tests/integration/postgres.test.ts,140,
+pg,PG-006,Passed,tests/integration/postgres.test.ts,166,
+pg,PG-006,Passed,tests/integration/postgres.test.ts,192,
+pg,PG-006,Passed,tests/integration/postgres.test.ts,195,
+pg,PG-008,Open,tests/integration/outbox.test.ts,87,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,110,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,121,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,138,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,158,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,170,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,214,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,267,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,295,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,308,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,320,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,326,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,354,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,361,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,376,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,411,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,463,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,490,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,502,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/integration/outbox.test.ts,503,Cannot verify pg#Pool text
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,62,
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,82,
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,104,
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,111,
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,140,
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,166,
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,192,
+pg,PG-008,Not applicable,tests/integration/postgres.test.ts,195,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,87,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,110,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,121,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,138,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,158,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,170,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,214,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,267,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,295,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,308,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,320,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,326,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,354,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,361,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,376,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,411,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,463,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,490,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,502,
+pg,PG-009,Not applicable,tests/integration/outbox.test.ts,503,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,62,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,82,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,104,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,111,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,140,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,166,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,192,
+pg,PG-009,Passed,tests/integration/postgres.test.ts,195,
+pg,PG-010,Open,tests/integration/outbox.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,110,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,121,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,138,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,158,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,170,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,214,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,267,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,295,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,308,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,320,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,326,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,354,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,361,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,376,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,411,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,463,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,490,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,502,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/integration/outbox.test.ts,503,Unresolved argument of pg#Pool
+pg,PG-010,Passed,tests/integration/postgres.test.ts,62,
+pg,PG-010,Passed,tests/integration/postgres.test.ts,82,
+pg,PG-010,Passed,tests/integration/postgres.test.ts,104,
+pg,PG-010,Passed,tests/integration/postgres.test.ts,111,
+pg,PG-010,Passed,tests/integration/postgres.test.ts,140,
+pg,PG-010,Passed,tests/integration/postgres.test.ts,166,
+pg,PG-010,Passed,tests/integration/postgres.test.ts,192,
+pg,PG-010,Passed,tests/integration/postgres.test.ts,195,
+pg,PG-018,Passed,src/migrate.ts,14,
+pg,PG-018,Passed,src/server.ts,27,
+pg,PG-018,Passed,src/server.ts,55,
+pg,PG-018,Passed,src/worker.ts,25,
+pg,PG-018,Passed,src/worker.ts,46,
+pg,PG-018,Passed,tests/database.test.ts,13,
+pg,PG-018,Passed,tests/database.test.ts,24,
+pg,PG-018,Not applicable,tests/integration/outbox.test.ts,75,
+pg,PG-018,Passed,tests/integration/postgres.test.ts,19,
+pg,PG-019,Open,tests/integration/outbox.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,110,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,121,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,138,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,158,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,170,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,214,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,267,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,295,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,308,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,320,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,326,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,354,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,361,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,376,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,411,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,463,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,490,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,502,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/integration/outbox.test.ts,503,Unresolved argument of pg#Pool
+pg,PG-019,Passed,tests/integration/postgres.test.ts,62,
+pg,PG-019,Passed,tests/integration/postgres.test.ts,82,
+pg,PG-019,Passed,tests/integration/postgres.test.ts,104,
+pg,PG-019,Passed,tests/integration/postgres.test.ts,111,
+pg,PG-019,Passed,tests/integration/postgres.test.ts,140,
+pg,PG-019,Passed,tests/integration/postgres.test.ts,166,
+pg,PG-019,Passed,tests/integration/postgres.test.ts,192,
+pg,PG-019,Passed,tests/integration/postgres.test.ts,195,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,87,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,110,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,121,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,138,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,158,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,170,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,214,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,267,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,295,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,308,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,320,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,326,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,354,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,361,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,376,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,411,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,463,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,490,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,502,
+pg,PG-021,Not applicable,tests/integration/outbox.test.ts,503,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,62,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,82,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,104,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,111,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,140,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,166,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,192,
+pg,PG-021,Passed,tests/integration/postgres.test.ts,195,
+pg,PG-022,Passed,src/migrate.ts,14,
+pg,PG-022,Passed,src/server.ts,27,
+pg,PG-022,Passed,src/server.ts,55,
+pg,PG-022,Passed,src/worker.ts,25,
+pg,PG-022,Passed,src/worker.ts,46,
+pg,PG-022,Passed,tests/database.test.ts,13,
+pg,PG-022,Passed,tests/database.test.ts,24,
+pg,PG-022,Not applicable,tests/integration/outbox.test.ts,75,
+pg,PG-022,Passed,tests/integration/postgres.test.ts,19,
+vitest,VITEST-002,Passed,tests/integration/outbox.test.ts,41,
+vitest,VITEST-002,Passed,tests/integration/outbox.test.ts,66,
+vitest,VITEST-002,Passed,tests/integration/postgres.test.ts,14,
+vitest,VITEST-002,Passed,tests/integration/postgres.test.ts,18,
+vitest,VITEST-007,Passed,package.json,1,
+zod,ZOD-001,Not applicable,src/app.ts,13,
+zod,ZOD-027,Not applicable,src/app.ts,11,
+zod,ZOD-027,Not applicable,src/app.ts,26,
+zod,ZOD-056,Not applicable,src/app.ts,13,
+zod,ZOD-056,Not applicable,src/app.ts,14,
+zod,ZOD-056,Not applicable,src/app.ts,15,
+zod,ZOD-056,Not applicable,src/app.ts,16,
+zod,ZOD-056,Not applicable,src/app.ts,17,
+zod,ZOD-056,Not applicable,src/app.ts,26,

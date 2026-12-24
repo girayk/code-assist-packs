@@ -1,0 +1,1643 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/services/s3-storage.service.ts,57,Cannot verify @aws-sdk/client-s3#HeadBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/services/s3-storage.service.ts,84,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/services/s3-storage.service.ts,106,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/services/s3-storage.service.ts,120,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/services/s3-storage.service.ts,143,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/services/s3-storage.service.ts,208,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/services/s3-storage.service.ts,240,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/services/s3-storage.service.ts,106,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/services/s3-storage.service.ts,120,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/services/s3-storage.service.ts,143,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/services/s3-storage.service.ts,208,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/services/s3-storage.service.ts,240,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/files/services/s3-storage.service.ts,57,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/files/services/s3-storage.service.ts,84,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/files/services/s3-storage.service.ts,105,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/files/services/s3-storage.service.ts,119,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/files/services/s3-storage.service.ts,147,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/files/services/s3-storage.service.ts,239,
+@aws-sdk/client-s3,AWS-S3-007,Passed,src/files/services/s3-storage.service.ts,36,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,src/files/services/s3-storage.service.ts,36,
+bullmq,BULLMQ-005,Open,src/exports/exports.service.ts,71,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/files/files.service.ts,249,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/logs/logs.service.ts,131,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/mail/mail.service.ts,31,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/mail/mail.service.ts,40,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/mail/mail.service.ts,49,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/pdf/controllers/pdf.controller.ts,48,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/webhooks/webhooks.service.ts,163,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,src/exports/exports.service.ts,71,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/files/files.service.ts,249,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/logs/logs.service.ts,131,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/mail/mail.service.ts,31,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/mail/mail.service.ts,40,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/mail/mail.service.ts,49,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/pdf/controllers/pdf.controller.ts,48,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/webhooks/webhooks.service.ts,163,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,src/exports/exports.service.ts,71,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/files/files.service.ts,249,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/logs/logs.service.ts,131,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/mail/mail.service.ts,31,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/mail/mail.service.ts,40,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/mail/mail.service.ts,49,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/pdf/controllers/pdf.controller.ts,48,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/webhooks/webhooks.service.ts,163,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,src/exports/exports.service.ts,71,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/files/files.service.ts,249,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/logs/logs.service.ts,131,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/mail/mail.service.ts,31,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/mail/mail.service.ts,40,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/mail/mail.service.ts,49,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/pdf/controllers/pdf.controller.ts,48,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/webhooks/webhooks.service.ts,163,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Open,src/exports/exports.service.ts,71,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/files/files.service.ts,249,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/logs/logs.service.ts,131,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/mail/mail.service.ts,31,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/mail/mail.service.ts,40,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/mail/mail.service.ts,49,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/pdf/controllers/pdf.controller.ts,48,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/webhooks/webhooks.service.ts,163,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,src/exports/exports.service.ts,71,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/files/files.service.ts,249,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/logs/logs.service.ts,131,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/mail/mail.service.ts,31,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/mail/mail.service.ts,40,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/mail/mail.service.ts,49,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/pdf/controllers/pdf.controller.ts,48,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/webhooks/webhooks.service.ts,163,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+express,EXPRESS-017,Passed,src/main.ts,170,
+express,EXPRESS-017,Passed,src/main.ts,171,
+express,EXPRESS-018,Passed,src/main.ts,171,
+helmet,HELMET-002,Not applicable,src/main.ts,128,
+helmet,HELMET-002,Not applicable,src/main.ts,153,
+helmet,HELMET-005,Not applicable,src/main.ts,128,
+helmet,HELMET-005,Not applicable,src/main.ts,153,
+helmet,HELMET-006,Not applicable,src/main.ts,128,
+helmet,HELMET-006,Not applicable,src/main.ts,153,
+helmet,HELMET-007,Not applicable,src/main.ts,128,
+helmet,HELMET-007,Not applicable,src/main.ts,153,
+helmet,HELMET-008,Not applicable,src/main.ts,128,
+helmet,HELMET-008,Not applicable,src/main.ts,153,
+helmet,HELMET-009,Not applicable,src/main.ts,128,
+helmet,HELMET-009,Not applicable,src/main.ts,153,
+helmet,HELMET-010,Not applicable,src/main.ts,128,
+helmet,HELMET-010,Not applicable,src/main.ts,153,
+helmet,HELMET-011,Not applicable,src/main.ts,128,
+helmet,HELMET-011,Not applicable,src/main.ts,153,
+helmet,HELMET-012,Not applicable,src/main.ts,128,
+helmet,HELMET-012,Not applicable,src/main.ts,153,
+helmet,HELMET-013,Not applicable,src/main.ts,128,
+helmet,HELMET-013,Not applicable,src/main.ts,153,
+helmet,HELMET-014,Not applicable,src/main.ts,128,
+helmet,HELMET-014,Not applicable,src/main.ts,153,
+helmet,HELMET-015,Not applicable,src/main.ts,128,
+helmet,HELMET-015,Not applicable,src/main.ts,153,
+helmet,HELMET-016,Not applicable,src/main.ts,128,
+helmet,HELMET-016,Not applicable,src/main.ts,153,
+helmet,HELMET-017,Not applicable,src/main.ts,128,
+helmet,HELMET-017,Not applicable,src/main.ts,153,
+ioredis,IOREDIS-008,Not applicable,src/auth/email-verification.service.ts,25,
+ioredis,IOREDIS-008,Not applicable,src/auth/session.service.ts,58,
+ioredis,IOREDIS-008,Not applicable,src/auth/session.service.ts,80,
+ioredis,IOREDIS-008,Not applicable,src/auth/session.service.ts,126,
+ioredis,IOREDIS-008,Not applicable,src/auth/session.service.ts,198,
+ioredis,IOREDIS-009,Not applicable,src/redis/redis.provider.ts,15,
+ioredis,IOREDIS-010,Not applicable,src/redis/redis.provider.ts,15,
+ioredis,IOREDIS-011,Not applicable,src/redis/redis.provider.ts,15,
+ioredis,IOREDIS-012,Not applicable,src/auth/email-verification.service.ts,61,
+ioredis,IOREDIS-012,Not applicable,src/auth/email-verification.service.ts,116,
+ioredis,IOREDIS-012,Not applicable,src/auth/session.service.ts,45,
+ioredis,IOREDIS-012,Not applicable,src/auth/session.service.ts,225,
+ioredis,IOREDIS-012,Not applicable,src/auth/session.service.ts,227,
+ioredis,IOREDIS-012,Not applicable,src/auth/session.service.ts,233,
+ioredis,IOREDIS-012,Not applicable,src/auth/session.service.ts,263,
+ioredis,IOREDIS-012,Not applicable,src/auth/session.service.ts,276,
+ioredis,IOREDIS-012,Not applicable,src/common/interceptors/idempotency.interceptor.ts,85,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,100,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,167,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,185,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,289,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,291,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,293,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,329,
+ioredis,IOREDIS-012,Not applicable,src/features/feature-flags.service.ts,331,
+ioredis,IOREDIS-012,Not applicable,src/two-factor/device-trust.service.ts,26,
+ioredis,IOREDIS-012,Not applicable,src/two-factor/two-factor.service.ts,51,
+ioredis,IOREDIS-012,Not applicable,src/two-factor/two-factor.service.ts,113,
+ioredis,IOREDIS-012,Not applicable,src/two-factor/two-factor.service.ts,182,
+ioredis,IOREDIS-012,Not applicable,src/two-factor/two-factor.service.ts,236,
+ioredis,IOREDIS-016,Passed,src/redis/redis.provider.ts,15,
+ioredis,IOREDIS-017,Passed,src/redis/redis.provider.ts,15,
+ioredis,IOREDIS-019,Passed,src/redis/redis.provider.ts,15,
+@nestjs/cli,NEST-CLI-001,Not applicable,nest-cli.json,1,
+@nestjs/core,NEST-CTRL-002,Passed,src/alerts/alerts.controller.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/api-keys/controllers/api-keys.controller.ts,23,
+@nestjs/core,NEST-CTRL-002,Passed,src/api-keys/controllers/external.controller.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/audit/audit.controller.ts,22,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/auth.controller.ts,50,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/mobile-auth.controller.ts,34,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/session.controller.ts,21,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/social-auth.controller.ts,17,
+@nestjs/core,NEST-CTRL-002,Passed,src/discord-bot/controllers/discord-bot.controller.ts,187,
+@nestjs/core,NEST-CTRL-002,Passed,src/discord-bot/controllers/now-playing.controller.ts,43,
+@nestjs/core,NEST-CTRL-002,Passed,src/discord-bot/twitch/twitch.controller.ts,62,
+@nestjs/core,NEST-CTRL-002,Passed,src/exports/exports.controller.ts,41,
+@nestjs/core,NEST-CTRL-002,Passed,src/features/feature-flags.controller.ts,32,
+@nestjs/core,NEST-CTRL-002,Passed,src/files/files.controller.ts,72,
+@nestjs/core,NEST-CTRL-002,Passed,src/files/mobile-files.controller.ts,31,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,25,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/telemetry.controller.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/logs/logs.controller.ts,30,
+@nestjs/core,NEST-CTRL-002,Passed,src/mobile/controllers/mobile-config.controller.ts,12,
+@nestjs/core,NEST-CTRL-002,Passed,src/notifications/notifications.controller.ts,30,
+@nestjs/core,NEST-CTRL-002,Passed,src/pdf/controllers/pdf.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,src/roles/roles.controller.ts,37,
+@nestjs/core,NEST-CTRL-002,Passed,src/two-factor/two-factor.controller.ts,38,
+@nestjs/core,NEST-CTRL-002,Passed,src/users/users.controller.ts,35,
+@nestjs/core,NEST-CTRL-002,Passed,src/webhooks/webhooks.controller.ts,27,
+@nestjs/core,NEST-DI-002,Open,src/main.ts,183,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,src/main.ts,184,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,183,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,184,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Passed,src/alerts/alerts.controller.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/api-keys/controllers/api-keys.controller.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/api-keys/guards/api-key-auth.guard.ts,21,
+@nestjs/core,NEST-DI-006,Open,src/api-keys/guards/api-key-auth.guard.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/api-keys/services/api-keys.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/app.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/audit/audit-query.service.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/audit/audit.controller.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/audit/audit.service.ts,52,
+@nestjs/core,NEST-DI-006,Open,src/auth/auth-token.service.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth-token.service.ts,45,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,54,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,55,
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.controller.ts,56,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,119,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,120,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,121,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,122,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,123,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,124,
+@nestjs/core,NEST-DI-006,Passed,src/auth/email-verification.service.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/auth/email-verification.service.ts,14,Unresolved registration path declaration:src/mail/mail.service.ts#MailService
+@nestjs/core,NEST-DI-006,Open,src/auth/email-verification.service.ts,15,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Passed,src/auth/guards/facebook-oauth.guard.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/auth/guards/facebook-oauth.guard.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/auth/guards/google-oauth.guard.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/auth/guards/google-oauth.guard.ts,20,
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/jwt-auth.guard.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/jwt-mobile-auth.guard.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/permissions.guard.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/roles.guard.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/jwt.strategy.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/auth/jwt.strategy.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/auth/mobile-auth.controller.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/auth/mobile-auth.controller.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/auth/mobile-auth.controller.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/auth/mobile-auth.controller.ts,41,
+@nestjs/core,NEST-DI-006,Open,src/auth/mobile-auth.controller.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/session.controller.ts,26,
+@nestjs/core,NEST-DI-006,Open,src/auth/session.service.ts,29,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Passed,src/auth/social-auth.controller.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/auth/social-auth.service.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/auth/social-auth.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/auth/social-auth.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/auth/strategies/jwt-mobile.strategy.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/auth/strategies/jwt-mobile.strategy.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/audio/discord-playback.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/audio/discord-playback.service.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/audio/discord-playback.service.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/audio/discord-playback.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/back.command.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/clear.command.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/clear.command.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,34,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,35,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,36,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/command-registry.service.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/join.command.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/join.command.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/leave.command.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/pause.command.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/play.command.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/play.command.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/queue.command.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/remove.command.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/remove.command.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/resume.command.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/seek.command.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/setchannel.command.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/skip.command.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/commands/stop.command.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/discord-bot.controller.ts,193,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/discord-bot.controller.ts,194,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/discord-bot.controller.ts,195,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/discord-bot.controller.ts,196,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/discord-bot.controller.ts,197,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/discord-bot.controller.ts,198,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/discord-bot.controller.ts,199,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,47,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,48,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,49,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,50,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,71,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,72,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/gateway/discord.gateway.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/gateway/discord.gateway.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/gateway/discord.gateway.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/gateway/discord.gateway.ts,34,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/guards/guild-access.guard.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/oauth/discord-oauth.service.ts,50,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/oauth/discord-oauth.service.ts,51,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/overlay/now-playing-cache.service.ts,67,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/overlay/now-playing-cache.service.ts,68,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/persistence/discord-guild.service.ts,34,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch-chat.service.ts,359,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch-chat.service.ts,360,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch-chat.service.ts,361,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch-chat.service.ts,362,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch-chat.service.ts,363,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch-chat.service.ts,364,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch-rate-limiter.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch.controller.ts,68,
+@nestjs/core,NEST-DI-006,Passed,src/discord-bot/twitch/twitch.controller.ts,69,
+@nestjs/core,NEST-DI-006,Open,src/exports/exports.controller.ts,46,Unresolved registration path declaration:src/exports/exports.service.ts#ExportsService
+@nestjs/core,NEST-DI-006,Open,src/exports/exports.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/exports/exports.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/exports/exports.service.ts,23,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/exports/exports.service.ts,23,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/exports/exports.service.ts,24,Unresolved registration path declaration:src/prisma/prisma.service.ts#PrismaService
+@nestjs/core,NEST-DI-006,Passed,src/exports/exports.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/exports/processors/exports.processor.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/exports/processors/exports.processor.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/exports/processors/exports.processor.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/features/feature-flags.controller.ts,35,
+@nestjs/core,NEST-DI-006,Passed,src/features/feature-flags.service.ts,75,
+@nestjs/core,NEST-DI-006,Open,src/features/feature-flags.service.ts,76,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Passed,src/features/feature-flags.service.ts,77,
+@nestjs/core,NEST-DI-006,Open,src/features/guards/feature-flag.guard.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/features/guards/feature-flag.guard.ts,23,
+@nestjs/core,NEST-DI-006,Open,src/files/files.controller.ts,78,Unresolved registration path declaration:src/files/files.service.ts#FilesService
+@nestjs/core,NEST-DI-006,Open,src/files/files.service.ts,42,Unresolved registration path declaration:src/files/services/virus-scan.service.ts#VirusScanService
+@nestjs/core,NEST-DI-006,Passed,src/files/files.service.ts,42,
+@nestjs/core,NEST-DI-006,Open,src/files/files.service.ts,43,Unresolved registration path declaration:src/files/services/image-processing.service.ts#ImageProcessingService
+@nestjs/core,NEST-DI-006,Passed,src/files/files.service.ts,43,
+@nestjs/core,NEST-DI-006,Open,src/files/files.service.ts,44,Unresolved registration path declaration:src/files/services/s3-storage.service.ts#S3StorageService
+@nestjs/core,NEST-DI-006,Passed,src/files/files.service.ts,44,
+@nestjs/core,NEST-DI-006,Open,src/files/files.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/files/files.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/files/mobile-files.controller.ts,37,Unresolved registration path declaration:src/files/services/s3-storage.service.ts#S3StorageService
+@nestjs/core,NEST-DI-006,Open,src/files/mobile-files.controller.ts,38,Unresolved registration path declaration:src/prisma/prisma.service.ts#PrismaService
+@nestjs/core,NEST-DI-006,Passed,src/files/processors/image-processing.processor.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/files/processors/image-processing.processor.ts,22,
+@nestjs/core,NEST-DI-006,Open,src/files/services/s3-storage.service.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/files/services/s3-storage.service.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/health/health.controller.ts,31,
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,32,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,33,Unresolved registration path declaration:src/files/services/s3-storage.service.ts#S3StorageService
+@nestjs/core,NEST-DI-006,Passed,src/health/telemetry.controller.ts,19,
+@nestjs/core,NEST-DI-006,Open,src/health/telemetry.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/telemetry.service.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/health/telemetry.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/health/telemetry.service.ts,28,
+@nestjs/core,NEST-DI-006,Open,src/health/telemetry.service.ts,29,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/health/telemetry.service.ts,30,Unresolved registration path declaration:src/files/services/virus-scan.service.ts#VirusScanService
+@nestjs/core,NEST-DI-006,Open,src/logs/logs.controller.ts,33,Unresolved registration path declaration:src/logs/logs.service.ts#LogsService
+@nestjs/core,NEST-DI-006,Open,src/logs/logs.service.ts,43,Unresolved registration path declaration:src/prisma/prisma.service.ts#PrismaService
+@nestjs/core,NEST-DI-006,Passed,src/logs/logs.service.ts,43,
+@nestjs/core,NEST-DI-006,Open,src/logs/logs.service.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/logs/logs.service.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/logs/processors/logs.processor.ts,17,
+@nestjs/core,NEST-DI-006,Open,src/mail/mail.service.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/mail/mail.service.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/mobile/controllers/mobile-config.controller.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.controller.ts,35,
+@nestjs/core,NEST-DI-006,Open,src/notifications/notifications.gateway.ts,41,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.gateway.ts,42,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.gateway.ts,43,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.service.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.service.ts,30,
+@nestjs/core,NEST-DI-006,Open,src/pdf/controllers/pdf.controller.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/pdf/controllers/pdf.controller.ts,31,Unresolved registration path declaration:src/pdf/services/pdf-generator.service.ts#PdfGeneratorService
+@nestjs/core,NEST-DI-006,Passed,src/pdf/processors/pdf-generator.processor.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/pdf/processors/pdf-generator.processor.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/pdf/processors/pdf-generator.processor.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/prisma/prisma.service.ts,80,
+@nestjs/core,NEST-DI-006,Passed,src/prisma/prisma.service.ts,80,
+@nestjs/core,NEST-DI-006,Passed,src/prisma/prisma.service.ts,80,
+@nestjs/core,NEST-DI-006,Open,src/redis/redis.module.ts,12,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/redis/redis.module.ts,12,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Passed,src/roles/roles-query.service.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/roles/roles.controller.ts,43,
+@nestjs/core,NEST-DI-006,Passed,src/roles/roles.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/roles/roles.service.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/roles/roles.service.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/roles/roles.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/tasks/tasks.service.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/tasks/tasks.service.ts,12,
+@nestjs/core,NEST-DI-006,Open,src/tasks/tasks.service.ts,13,Unresolved registration path declaration:src/files/files.service.ts#FilesService
+@nestjs/core,NEST-DI-006,Passed,src/tasks/tasks.service.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/tasks/tasks.service.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/tasks/tasks.service.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/two-factor/device-trust.service.ts,11,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/two-factor/guards/two-factor.guard.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/two-factor/guards/two-factor.guard.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/two-factor/two-factor.controller.ts,42,
+@nestjs/core,NEST-DI-006,Passed,src/two-factor/two-factor.controller.ts,43,
+@nestjs/core,NEST-DI-006,Passed,src/two-factor/two-factor.service.ts,37,
+@nestjs/core,NEST-DI-006,Open,src/two-factor/two-factor.service.ts,38,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Passed,src/two-factor/two-factor.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/two-factor/two-factor.service.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/users/users-query.service.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.controller.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,28,
+@nestjs/core,NEST-DI-006,Open,src/webhooks/webhooks.controller.ts,32,Unresolved registration path declaration:src/webhooks/webhooks.service.ts#WebhooksService
+@nestjs/core,NEST-DI-006,Open,src/webhooks/webhooks.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/webhooks/webhooks.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/webhooks/webhooks.service.ts,26,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/webhooks/webhooks.service.ts,26,Unresolved registration path symbol:src/redis/redis.constants.ts#REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/websockets/guards/ws-2fa.guard.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/websockets/guards/ws-2fa.guard.ts,12,
+@nestjs/core,NEST-DI-006,Open,src/websockets/guards/ws-feature.guard.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/websockets/guards/ws-feature.guard.ts,12,
+@nestjs/core,NEST-DI-006,Open,src/websockets/guards/ws-jwt.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/websockets/guards/ws-jwt.guard.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/websockets/guards/ws-jwt.guard.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/websockets/guards/ws-jwt.guard.ts,17,
+@nestjs/core,NEST-DI-006,Open,src/websockets/guards/ws-permissions.guard.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/websockets/guards/ws-roles.guard.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/alerts/alerts.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/api-keys/controllers/api-keys.controller.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/api-keys/guards/api-key-auth.guard.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/api-keys/guards/api-key-auth.guard.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/api-keys/services/api-keys.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/audit/audit-query.service.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/audit/audit.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/audit/audit.service.ts,52,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth-token.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth-token.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,54,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,55,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,56,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,119,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,120,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,121,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,122,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,123,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,124,
+@nestjs/core,NEST-DI-009,Passed,src/auth/email-verification.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/auth/email-verification.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/auth/email-verification.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/facebook-oauth.guard.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/facebook-oauth.guard.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/google-oauth.guard.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/google-oauth.guard.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/jwt-auth.guard.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/jwt-mobile-auth.guard.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/permissions.guard.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/roles.guard.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt.strategy.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/auth/jwt.strategy.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/auth/mobile-auth.controller.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/auth/mobile-auth.controller.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/auth/mobile-auth.controller.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/auth/mobile-auth.controller.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/auth/mobile-auth.controller.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/auth/session.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/auth/session.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/auth/social-auth.controller.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/auth/social-auth.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/auth/social-auth.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/auth/social-auth.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/auth/strategies/jwt-mobile.strategy.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/auth/strategies/jwt-mobile.strategy.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/audio/discord-playback.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/audio/discord-playback.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/audio/discord-playback.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/audio/discord-playback.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/back.command.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/clear.command.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/clear.command.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,36,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/command-registry.service.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/join.command.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/join.command.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/leave.command.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/pause.command.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/play.command.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/play.command.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/queue.command.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/remove.command.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/remove.command.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/resume.command.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/seek.command.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/setchannel.command.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/skip.command.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/commands/stop.command.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/discord-bot.controller.ts,193,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/discord-bot.controller.ts,194,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/discord-bot.controller.ts,195,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/discord-bot.controller.ts,196,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/discord-bot.controller.ts,197,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/discord-bot.controller.ts,198,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/discord-bot.controller.ts,199,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/now-playing.controller.ts,47,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/now-playing.controller.ts,48,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/now-playing.controller.ts,49,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/controllers/now-playing.controller.ts,50,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,71,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,72,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/gateway/discord.gateway.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/gateway/discord.gateway.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/gateway/discord.gateway.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/gateway/discord.gateway.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/guards/guild-access.guard.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/oauth/discord-oauth.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/oauth/discord-oauth.service.ts,51,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/overlay/now-playing-cache.service.ts,67,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/overlay/now-playing-cache.service.ts,68,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/persistence/discord-guild.service.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch-chat.service.ts,359,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch-chat.service.ts,360,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch-chat.service.ts,361,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch-chat.service.ts,362,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch-chat.service.ts,363,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch-chat.service.ts,364,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch-rate-limiter.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch.controller.ts,68,
+@nestjs/core,NEST-DI-009,Passed,src/discord-bot/twitch/twitch.controller.ts,69,
+@nestjs/core,NEST-DI-009,Passed,src/exports/exports.controller.ts,46,
+@nestjs/core,NEST-DI-009,Passed,src/exports/exports.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/exports/exports.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/exports/exports.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/exports/exports.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/exports/exports.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/exports/exports.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/exports/processors/exports.processor.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/exports/processors/exports.processor.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/exports/processors/exports.processor.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/features/feature-flags.controller.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/features/feature-flags.service.ts,75,
+@nestjs/core,NEST-DI-009,Passed,src/features/feature-flags.service.ts,76,
+@nestjs/core,NEST-DI-009,Passed,src/features/feature-flags.service.ts,77,
+@nestjs/core,NEST-DI-009,Passed,src/features/guards/feature-flag.guard.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/features/guards/feature-flag.guard.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.controller.ts,78,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,src/files/files.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,src/files/mobile-files.controller.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/files/mobile-files.controller.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/files/processors/image-processing.processor.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/files/processors/image-processing.processor.ts,22,
+@nestjs/core,NEST-DI-009,Open,src/files/services/s3-storage.service.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/files/services/s3-storage.service.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/health/telemetry.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/health/telemetry.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/health/telemetry.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/health/telemetry.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/health/telemetry.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/health/telemetry.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/health/telemetry.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/logs/logs.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/logs/logs.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/logs/logs.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/logs/logs.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/logs/logs.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/logs/processors/logs.processor.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/mail/mail.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/mail/mail.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/mobile/controllers/mobile-config.controller.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.controller.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.gateway.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.gateway.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.gateway.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/pdf/controllers/pdf.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/pdf/controllers/pdf.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/pdf/processors/pdf-generator.processor.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/pdf/processors/pdf-generator.processor.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/pdf/processors/pdf-generator.processor.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/prisma/prisma.service.ts,80,
+@nestjs/core,NEST-DI-009,Passed,src/prisma/prisma.service.ts,80,
+@nestjs/core,NEST-DI-009,Passed,src/prisma/prisma.service.ts,80,
+@nestjs/core,NEST-DI-009,Passed,src/redis/redis.module.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/redis/redis.module.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/roles/roles-query.service.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/roles/roles.controller.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/roles/roles.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/roles/roles.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/roles/roles.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/roles/roles.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/tasks/tasks.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/tasks/tasks.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/tasks/tasks.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/tasks/tasks.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/tasks/tasks.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/tasks/tasks.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/device-trust.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/guards/two-factor.guard.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/guards/two-factor.guard.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/two-factor.controller.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/two-factor.controller.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/two-factor.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/two-factor.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/two-factor.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/two-factor/two-factor.service.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/users/users-query.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.controller.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/webhooks/webhooks.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/webhooks/webhooks.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/webhooks/webhooks.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/webhooks/webhooks.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/webhooks/webhooks.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-2fa.guard.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-2fa.guard.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-feature.guard.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-feature.guard.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-jwt.guard.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-jwt.guard.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-jwt.guard.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-jwt.guard.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-permissions.guard.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/websockets/guards/ws-roles.guard.ts,9,
+@nestjs/core,NEST-FILTER-001,Open,src/websockets/gateways/events.gateway.ts,29,Unproven argument context
+@nestjs/core,NEST-GLOBAL-001,Open,src/app.module.ts,90,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-001,Open,src/exports/exports.module.ts,27,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/files/files.module.ts,32,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/logs/logs.module.ts,21,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/mail/mail.module.ts,15,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/pdf/pdf.module.ts,23,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/redis/redis.module.ts,8,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/redis/redis.module.ts,8,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,src/webhooks/webhooks.module.ts,21,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/app.module.ts,90,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,src/exports/exports.module.ts,27,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/files/files.module.ts,32,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/logs/logs.module.ts,21,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/mail/mail.module.ts,15,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/pdf/pdf.module.ts,23,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/redis/redis.module.ts,8,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/redis/redis.module.ts,8,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/webhooks/webhooks.module.ts,21,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/app.module.ts,90,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,src/exports/exports.module.ts,27,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/files/files.module.ts,32,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/logs/logs.module.ts,21,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/mail/mail.module.ts,15,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/pdf/pdf.module.ts,23,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/redis/redis.module.ts,8,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/redis/redis.module.ts,8,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/webhooks/webhooks.module.ts,21,Unresolved shared token
+@nestjs/core,NEST-GUARD-001,Passed,src/alerts/alerts.controller.ts,16,
+@nestjs/core,NEST-GUARD-001,Passed,src/api-keys/controllers/api-keys.controller.ts,26,
+@nestjs/core,NEST-GUARD-001,Passed,src/api-keys/controllers/external.controller.ts,16,
+@nestjs/core,NEST-GUARD-001,Passed,src/app.controller.ts,30,
+@nestjs/core,NEST-GUARD-001,Passed,src/audit/audit.controller.ts,24,
+@nestjs/core,NEST-GUARD-001,Open,src/auth/auth.controller.ts,83,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,src/auth/auth.controller.ts,258,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,src/auth/auth.controller.ts,336,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,src/auth/auth.controller.ts,356,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,src/auth/auth.controller.ts,377,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/mobile-auth.controller.ts,129,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/mobile-auth.controller.ts,220,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/session.controller.ts,23,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/social-auth.controller.ts,23,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/social-auth.controller.ts,38,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/social-auth.controller.ts,57,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/social-auth.controller.ts,72,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/discord-bot.controller.ts,190,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/discord-bot.controller.ts,843,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/discord-bot.controller.ts,887,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/discord-bot.controller.ts,1075,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/discord-bot.controller.ts,1117,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/discord-bot.controller.ts,1213,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/now-playing.controller.ts,132,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/now-playing.controller.ts,151,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/controllers/now-playing.controller.ts,169,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/twitch/twitch.controller.ts,65,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/twitch/twitch.controller.ts,101,
+@nestjs/core,NEST-GUARD-001,Passed,src/discord-bot/twitch/twitch.controller.ts,153,
+@nestjs/core,NEST-GUARD-001,Passed,src/exports/exports.controller.ts,43,
+@nestjs/core,NEST-GUARD-001,Passed,src/features/feature-flags.controller.ts,77,
+@nestjs/core,NEST-GUARD-001,Passed,src/features/feature-flags.controller.ts,104,
+@nestjs/core,NEST-GUARD-001,Passed,src/files/files.controller.ts,76,
+@nestjs/core,NEST-GUARD-001,Passed,src/files/mobile-files.controller.ts,34,
+@nestjs/core,NEST-GUARD-001,Passed,src/health/health.controller.ts,170,
+@nestjs/core,NEST-GUARD-001,Passed,src/health/telemetry.controller.ts,17,
+@nestjs/core,NEST-GUARD-001,Passed,src/logs/logs.controller.ts,60,
+@nestjs/core,NEST-GUARD-001,Passed,src/logs/logs.controller.ts,76,
+@nestjs/core,NEST-GUARD-001,Passed,src/notifications/notifications.controller.ts,33,
+@nestjs/core,NEST-GUARD-001,Passed,src/pdf/controllers/pdf.controller.ts,27,
+@nestjs/core,NEST-GUARD-001,Passed,src/roles/roles.controller.ts,40,
+@nestjs/core,NEST-GUARD-001,Open,src/two-factor/two-factor.controller.ts,48,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,src/two-factor/two-factor.controller.ts,67,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,src/two-factor/two-factor.controller.ts,85,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,src/two-factor/two-factor.controller.ts,111,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Passed,src/users/users.controller.ts,38,
+@nestjs/core,NEST-GUARD-001,Passed,src/webhooks/webhooks.controller.ts,29,
+@nestjs/core,NEST-GUARD-001,Passed,src/websockets/gateways/events.gateway.ts,76,
+@nestjs/core,NEST-GUARD-001,Passed,src/websockets/gateways/events.gateway.ts,88,
+@nestjs/core,NEST-GUARD-001,Passed,src/websockets/gateways/events.gateway.ts,106,
+@nestjs/core,NEST-GUARD-001,Passed,src/websockets/gateways/events.gateway.ts,123,
+@nestjs/core,NEST-GUARD-001,Passed,src/websockets/gateways/events.gateway.ts,136,
+@nestjs/core,NEST-GUARD-001,Passed,src/websockets/gateways/events.gateway.ts,152,
+@nestjs/core,NEST-INT-001,Open,src/files/files.controller.ts,110,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/files/files.controller.ts,162,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/files/files.controller.ts,221,Unresolved callable member intercept
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth-token.service.ts,77,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth-token.service.ts,83,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-002,Passed,src/auth/auth.module.ts,35,
+@nestjs/jwt,NEST-JWT-002,Passed,src/notifications/notifications.module.ts,13,
+@nestjs/jwt,NEST-JWT-002,Passed,src/websockets/websockets.module.ts,17,
+@nestjs/jwt,NEST-JWT-006,Open,src/auth/auth.module.ts,35,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@nestjs/jwt,NEST-JWT-006,Open,src/notifications/notifications.module.ts,13,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@nestjs/jwt,NEST-JWT-006,Open,src/websockets/websockets.module.ts,17,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@nestjs/core,NEST-LIFE-001,Passed,src/main.ts,54,
+@nestjs/core,NEST-LIFE-001,Passed,src/worker.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/api-keys/api-keys.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,56,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,76,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,77,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,78,
+@nestjs/core,NEST-MOD-001,Not applicable,src/app.module.ts,79,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,80,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,81,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,82,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,83,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,84,
+@nestjs/core,NEST-MOD-001,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-001,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,36,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,37,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,38,
+@nestjs/core,NEST-MOD-001,Passed,src/discord-bot/discord-bot.module.ts,38,
+@nestjs/core,NEST-MOD-001,Passed,src/exports/exports.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/exports/exports.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,src/exports/exports.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/exports/exports.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/exports/exports.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,src/exports/exports.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/features/feature-flags.module.ts,12,
+@nestjs/core,NEST-MOD-001,Passed,src/features/feature-flags.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,src/features/feature-flags.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/files/files.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/files/files.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/files/files.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,src/files/files.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/health/health.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/health/health.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/health/health.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/health/health.module.ts,18,
+@nestjs/core,NEST-MOD-001,Open,src/health/health.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/logs/logs.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/logs/logs.module.ts,15,
+@nestjs/core,NEST-MOD-001,Open,src/logs/logs.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/mail/mail.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/notifications/notifications.module.ts,12,
+@nestjs/core,NEST-MOD-001,Open,src/notifications/notifications.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/pdf/pdf.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/pdf/pdf.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/pdf/pdf.module.ts,18,
+@nestjs/core,NEST-MOD-001,Open,src/prisma/prisma.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/prisma/prisma.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,src/tasks/tasks.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-001,Open,src/two-factor/two-factor.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/two-factor/two-factor.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/webhooks/webhooks.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/webhooks/webhooks.module.ts,15,
+@nestjs/core,NEST-MOD-001,Open,src/webhooks/webhooks.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/websockets/websockets.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/websockets/websockets.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/websockets/websockets.module.ts,21,
+@nestjs/core,NEST-MOD-001,Passed,src/websockets/websockets.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,src/websockets/websockets.module.ts,23,
+@nestjs/core,NEST-MOD-001,Open,src/worker.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/worker.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/worker.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/worker.module.ts,72,
+@nestjs/core,NEST-MOD-001,Passed,src/worker.module.ts,73,
+@nestjs/core,NEST-MOD-002,Passed,src/api-keys/api-keys.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,56,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,76,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,77,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,78,
+@nestjs/core,NEST-MOD-002,Not applicable,src/app.module.ts,79,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,80,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,81,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,82,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,83,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,84,
+@nestjs/core,NEST-MOD-002,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-002,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,36,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,37,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,38,
+@nestjs/core,NEST-MOD-002,Passed,src/discord-bot/discord-bot.module.ts,38,
+@nestjs/core,NEST-MOD-002,Passed,src/exports/exports.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/exports/exports.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,src/exports/exports.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/exports/exports.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/exports/exports.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,src/exports/exports.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/features/feature-flags.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/features/feature-flags.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,src/features/feature-flags.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/files/files.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/files/files.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/files/files.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,src/files/files.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/health/health.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/health/health.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/health/health.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/health/health.module.ts,18,
+@nestjs/core,NEST-MOD-002,Open,src/health/health.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/logs/logs.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/logs/logs.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,src/logs/logs.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/mail/mail.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/notifications/notifications.module.ts,12,
+@nestjs/core,NEST-MOD-002,Open,src/notifications/notifications.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/pdf/pdf.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/pdf/pdf.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/pdf/pdf.module.ts,18,
+@nestjs/core,NEST-MOD-002,Open,src/prisma/prisma.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/prisma/prisma.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,src/tasks/tasks.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-002,Open,src/two-factor/two-factor.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/two-factor/two-factor.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/webhooks/webhooks.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/webhooks/webhooks.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,src/webhooks/webhooks.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/websockets/websockets.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/websockets/websockets.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/websockets/websockets.module.ts,21,
+@nestjs/core,NEST-MOD-002,Passed,src/websockets/websockets.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,src/websockets/websockets.module.ts,23,
+@nestjs/core,NEST-MOD-002,Open,src/worker.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/worker.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/worker.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/worker.module.ts,72,
+@nestjs/core,NEST-MOD-002,Passed,src/worker.module.ts,73,
+@nestjs/core,NEST-MOD-003,Passed,src/api-keys/api-keys.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,56,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,76,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,77,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,78,
+@nestjs/core,NEST-MOD-003,Not applicable,src/app.module.ts,79,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,80,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,81,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,82,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,83,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,84,
+@nestjs/core,NEST-MOD-003,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-003,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,34,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,35,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,36,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,37,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,38,
+@nestjs/core,NEST-MOD-003,Passed,src/discord-bot/discord-bot.module.ts,38,
+@nestjs/core,NEST-MOD-003,Passed,src/exports/exports.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/exports/exports.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,src/exports/exports.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/exports/exports.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/exports/exports.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,src/exports/exports.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/features/feature-flags.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/features/feature-flags.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,src/features/feature-flags.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/files/files.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/files/files.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/files/files.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,src/files/files.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/health/health.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/health/health.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/health/health.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/health/health.module.ts,18,
+@nestjs/core,NEST-MOD-003,Open,src/health/health.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/logs/logs.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/logs/logs.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,src/logs/logs.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/mail/mail.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/notifications/notifications.module.ts,12,
+@nestjs/core,NEST-MOD-003,Open,src/notifications/notifications.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/pdf/pdf.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/pdf/pdf.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/pdf/pdf.module.ts,18,
+@nestjs/core,NEST-MOD-003,Open,src/prisma/prisma.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/prisma/prisma.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,src/tasks/tasks.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-003,Open,src/two-factor/two-factor.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/two-factor/two-factor.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/webhooks/webhooks.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/webhooks/webhooks.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,src/webhooks/webhooks.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/websockets/websockets.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/websockets/websockets.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/websockets/websockets.module.ts,21,
+@nestjs/core,NEST-MOD-003,Passed,src/websockets/websockets.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,src/websockets/websockets.module.ts,23,
+@nestjs/core,NEST-MOD-003,Open,src/worker.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/worker.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/worker.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/worker.module.ts,72,
+@nestjs/core,NEST-MOD-003,Passed,src/worker.module.ts,73,
+@nestjs/core,NEST-MOD-004,Passed,src/api-keys/api-keys.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,56,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,76,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,77,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,78,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,79,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,80,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,81,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,82,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,83,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,84,
+@nestjs/core,NEST-MOD-004,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-004,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,35,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,36,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,37,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,38,
+@nestjs/core,NEST-MOD-004,Passed,src/discord-bot/discord-bot.module.ts,38,
+@nestjs/core,NEST-MOD-004,Passed,src/exports/exports.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/exports/exports.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,src/exports/exports.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/exports/exports.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/exports/exports.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,src/exports/exports.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/features/feature-flags.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/features/feature-flags.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,src/features/feature-flags.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/files/files.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/files/files.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/files/files.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,src/files/files.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/health/health.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/health/health.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/health/health.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/health/health.module.ts,18,
+@nestjs/core,NEST-MOD-004,Open,src/health/health.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/logs/logs.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/logs/logs.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,src/logs/logs.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/mail/mail.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/notifications/notifications.module.ts,12,
+@nestjs/core,NEST-MOD-004,Open,src/notifications/notifications.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/pdf/pdf.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/pdf/pdf.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/pdf/pdf.module.ts,18,
+@nestjs/core,NEST-MOD-004,Open,src/prisma/prisma.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/prisma/prisma.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,src/tasks/tasks.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-004,Open,src/two-factor/two-factor.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/two-factor/two-factor.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/webhooks/webhooks.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/webhooks/webhooks.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,src/webhooks/webhooks.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/websockets/websockets.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/websockets/websockets.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/websockets/websockets.module.ts,21,
+@nestjs/core,NEST-MOD-004,Passed,src/websockets/websockets.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,src/websockets/websockets.module.ts,23,
+@nestjs/core,NEST-MOD-004,Open,src/worker.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/worker.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/worker.module.ts,71,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,72,
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,73,
+@nestjs/core,NEST-MOD-005,Passed,src/api-keys/api-keys.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,56,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,76,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,77,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,78,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,79,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,80,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,81,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,82,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,83,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,84,
+@nestjs/core,NEST-MOD-005,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-005,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,34,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,35,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,36,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,37,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,38,
+@nestjs/core,NEST-MOD-005,Passed,src/discord-bot/discord-bot.module.ts,38,
+@nestjs/core,NEST-MOD-005,Passed,src/exports/exports.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/exports/exports.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,src/exports/exports.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/exports/exports.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/exports/exports.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,src/exports/exports.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/features/feature-flags.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/features/feature-flags.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,src/features/feature-flags.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/files/files.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/files/files.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/files/files.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,src/files/files.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/health/health.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/health/health.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/health/health.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/health/health.module.ts,18,
+@nestjs/core,NEST-MOD-005,Open,src/health/health.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/logs/logs.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/logs/logs.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,src/logs/logs.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/mail/mail.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/notifications/notifications.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/notifications/notifications.module.ts,12,
+@nestjs/core,NEST-MOD-005,Open,src/notifications/notifications.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/pdf/pdf.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/pdf/pdf.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/pdf/pdf.module.ts,18,
+@nestjs/core,NEST-MOD-005,Open,src/prisma/prisma.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/prisma/prisma.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/roles/roles.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,src/tasks/tasks.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/tasks/tasks.module.ts,8,
+@nestjs/core,NEST-MOD-005,Open,src/two-factor/two-factor.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/two-factor/two-factor.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/webhooks/webhooks.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/webhooks/webhooks.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,src/webhooks/webhooks.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/websockets/websockets.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/websockets/websockets.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/websockets/websockets.module.ts,21,
+@nestjs/core,NEST-MOD-005,Passed,src/websockets/websockets.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,src/websockets/websockets.module.ts,23,
+@nestjs/core,NEST-MOD-005,Open,src/worker.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/worker.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/worker.module.ts,71,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,72,
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,73,
+@nestjs/core,NEST-MOD-006,Passed,src/alerts/alerts.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/api-keys/api-keys.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/api-keys/api-keys.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,88,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,89,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,90,
+@nestjs/core,NEST-MOD-006,Passed,src/audit/audit.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/audit/audit.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,47,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,48,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,49,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,50,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,51,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,52,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,53,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,54,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,55,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,56,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,57,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,58,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,59,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,60,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,61,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,62,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,45,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,46,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,47,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,48,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,49,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,50,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,51,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,52,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,53,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,54,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,55,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,56,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,57,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,58,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,59,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,60,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,61,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,62,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,63,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,64,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,65,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,66,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,67,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,68,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,69,
+@nestjs/core,NEST-MOD-006,Passed,src/discord-bot/discord-bot.module.ts,70,
+@nestjs/core,NEST-MOD-006,Passed,src/exports/exports.module.ts,27,
+@nestjs/core,NEST-MOD-006,Open,src/exports/exports.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/features/feature-flags.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/features/feature-flags.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/files/files.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/files/files.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/files/files.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/files/files.module.ts,31,
+@nestjs/core,NEST-MOD-006,Open,src/files/files.module.ts,32,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/health/health.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/logs/logs.module.ts,21,
+@nestjs/core,NEST-MOD-006,Open,src/logs/logs.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/mail/mail.module.ts,15,
+@nestjs/core,NEST-MOD-006,Open,src/mail/mail.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/mobile/mobile.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/notifications/notifications.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/notifications/notifications.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/pdf/pdf.module.ts,22,
+@nestjs/core,NEST-MOD-006,Open,src/pdf/pdf.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/prisma/prisma.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/prisma/prisma.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/prisma/prisma.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/prisma/prisma.module.ts,23,
+@nestjs/core,NEST-MOD-006,Open,src/redis/redis.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Open,src/redis/redis.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/roles/roles.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/roles/roles.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/tasks/tasks.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/two-factor/two-factor.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/two-factor/two-factor.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/two-factor/two-factor.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/two-factor/two-factor.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/webhooks/webhooks.module.ts,21,
+@nestjs/core,NEST-MOD-006,Open,src/webhooks/webhooks.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/websockets/websockets.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/websockets/websockets.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,src/websockets/websockets.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/websockets/websockets.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/websockets/websockets.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/websockets/websockets.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,src/websockets/websockets.module.ts,32,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,77,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,78,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,79,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,80,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,81,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,84,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,87,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,88,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,91,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,92,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,95,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,96,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,99,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,100,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,103,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,104,
+@nestjs/core,NEST-MOD-006,Passed,src/worker.module.ts,107,
+@nestjs/core,NEST-MOD-007,Passed,src/alerts/alerts.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,src/api-keys/api-keys.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/api-keys/api-keys.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,86,
+@nestjs/core,NEST-MOD-007,Passed,src/audit/audit.module.ts,11,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,41,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,42,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,43,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,44,
+@nestjs/core,NEST-MOD-007,Passed,src/discord-bot/discord-bot.module.ts,40,
+@nestjs/core,NEST-MOD-007,Passed,src/discord-bot/discord-bot.module.ts,41,
+@nestjs/core,NEST-MOD-007,Passed,src/discord-bot/discord-bot.module.ts,42,
+@nestjs/core,NEST-MOD-007,Passed,src/exports/exports.module.ts,26,
+@nestjs/core,NEST-MOD-007,Passed,src/features/feature-flags.module.ts,16,
+@nestjs/core,NEST-MOD-007,Passed,src/files/files.module.ts,26,
+@nestjs/core,NEST-MOD-007,Passed,src/files/files.module.ts,26,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,21,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,21,
+@nestjs/core,NEST-MOD-007,Passed,src/logs/logs.module.ts,20,
+@nestjs/core,NEST-MOD-007,Passed,src/mobile/mobile.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/notifications/notifications.module.ts,17,
+@nestjs/core,NEST-MOD-007,Passed,src/pdf/pdf.module.ts,20,
+@nestjs/core,NEST-MOD-007,Passed,src/roles/roles.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/two-factor/two-factor.module.ts,15,
+@nestjs/core,NEST-MOD-007,Passed,src/users/users.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/webhooks/webhooks.module.ts,20,
+@nestjs/core,NEST-MOD-008,Passed,src/alerts/alerts.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/api-keys/api-keys.module.ts,12,
+@nestjs/core,NEST-MOD-008,Passed,src/api-keys/api-keys.module.ts,12,
+@nestjs/core,NEST-MOD-008,Passed,src/app.module.ts,95,
+@nestjs/core,NEST-MOD-008,Passed,src/audit/audit.module.ts,12,
+@nestjs/core,NEST-MOD-008,Passed,src/audit/audit.module.ts,12,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,65,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,66,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,67,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,68,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,69,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,70,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,71,
+@nestjs/core,NEST-MOD-008,Open,src/auth/auth.module.ts,72,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,73,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,74,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,75,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,76,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,77,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,73,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,74,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,75,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,76,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,77,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,78,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,79,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,80,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,81,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,82,
+@nestjs/core,NEST-MOD-008,Passed,src/discord-bot/discord-bot.module.ts,83,
+@nestjs/core,NEST-MOD-008,Passed,src/exports/exports.module.ts,28,
+@nestjs/core,NEST-MOD-008,Open,src/exports/exports.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/features/feature-flags.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/features/feature-flags.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/files/files.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,src/files/files.module.ts,36,
+@nestjs/core,NEST-MOD-008,Passed,src/files/files.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,src/files/files.module.ts,38,
+@nestjs/core,NEST-MOD-008,Open,src/files/files.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/health/health.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,src/logs/logs.module.ts,22,
+@nestjs/core,NEST-MOD-008,Open,src/logs/logs.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/mail/mail.module.ts,16,
+@nestjs/core,NEST-MOD-008,Open,src/mail/mail.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/mobile/mobile.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/notifications/notifications.module.ts,19,
+@nestjs/core,NEST-MOD-008,Passed,src/notifications/notifications.module.ts,19,
+@nestjs/core,NEST-MOD-008,Passed,src/pdf/pdf.module.ts,25,
+@nestjs/core,NEST-MOD-008,Open,src/pdf/pdf.module.ts,25,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/prisma/prisma.module.ts,24,
+@nestjs/core,NEST-MOD-008,Passed,src/prisma/prisma.module.ts,24,
+@nestjs/core,NEST-MOD-008,Passed,src/prisma/prisma.module.ts,24,
+@nestjs/core,NEST-MOD-008,Passed,src/prisma/prisma.module.ts,24,
+@nestjs/core,NEST-MOD-008,Open,src/redis/redis.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,src/redis/redis.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/roles/roles.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,src/roles/roles.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,src/tasks/tasks.module.ts,10,
+@nestjs/core,NEST-MOD-008,Passed,src/two-factor/two-factor.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,src/two-factor/two-factor.module.ts,24,
+@nestjs/core,NEST-MOD-008,Passed,src/two-factor/two-factor.module.ts,25,
+@nestjs/core,NEST-MOD-008,Passed,src/two-factor/two-factor.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/users/users.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,src/users/users.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,src/users/users.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,src/webhooks/webhooks.module.ts,22,
+@nestjs/core,NEST-MOD-008,Open,src/webhooks/webhooks.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/websockets/websockets.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,src/websockets/websockets.module.ts,36,
+@nestjs/core,NEST-MOD-008,Passed,src/websockets/websockets.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,src/websockets/websockets.module.ts,38,
+@nestjs/core,NEST-MOD-008,Passed,src/websockets/websockets.module.ts,39,
+@nestjs/core,NEST-MOD-008,Passed,src/websockets/websockets.module.ts,40,
+@nestjs/core,NEST-MOD-008,Passed,src/websockets/websockets.module.ts,41,
+@nestjs/core,NEST-MOD-009,Open,src/auth/auth.module.ts,72,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/exports/exports.module.ts,28,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/files/files.module.ts,39,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/logs/logs.module.ts,22,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/mail/mail.module.ts,16,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/pdf/pdf.module.ts,25,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/redis/redis.module.ts,9,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/redis/redis.module.ts,9,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/webhooks/webhooks.module.ts,22,Unresolved local export token
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/jwt.strategy.ts,27,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/facebook.strategy.ts,7,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/google.strategy.ts,7,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/jwt-mobile.strategy.ts,16,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,175,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,90,
+@nestjs/core,NEST-PRV-001,Open,src/exports/exports.module.ts,27,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/files/files.module.ts,32,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/logs/logs.module.ts,21,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/mail/mail.module.ts,15,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/pdf/pdf.module.ts,23,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/redis/redis.module.ts,8,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/redis/redis.module.ts,8,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,src/webhooks/webhooks.module.ts,21,Unresolved registration token
+@nestjs/bullmq,NEST-QUEUE-001,Open,src/exports/processors/exports.processor.ts,11,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Open,src/files/processors/image-processing.processor.ts,16,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Open,src/logs/processors/logs.processor.ts,13,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Passed,src/mail/mail.processor.ts,17,
+@nestjs/bullmq,NEST-QUEUE-001,Open,src/pdf/processors/pdf-generator.processor.ts,17,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-001,Passed,src/webhooks/processors/webhooks.processor.ts,9,
+@nestjs/bullmq,NEST-QUEUE-004,Open,src/exports/exports.service.ts,22,"Unproven registration of ""exports-queue"" in ExportsService"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/files/files.service.ts,46,
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/health/telemetry.service.ts,25,
+@nestjs/bullmq,NEST-QUEUE-004,Open,src/health/telemetry.service.ts,26,"Unproven registration of ""logs-queue"" in TelemetryService"
+@nestjs/bullmq,NEST-QUEUE-004,Open,src/logs/logs.service.ts,44,"Unproven registration of ""logs-queue"" in LogsService"
+@nestjs/bullmq,NEST-QUEUE-004,Open,src/mail/mail.service.ts,15,"Unproven registration of ""mail-queue"" in MailService"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/pdf/controllers/pdf.controller.ts,30,
+@nestjs/bullmq,NEST-QUEUE-004,Open,src/webhooks/webhooks.service.ts,25,"Unproven registration of ""webhooks-queue"" in WebhooksService"
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/exports/exports.module.ts,22,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/files/files.module.ts,22,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/health/health.module.ts,19,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/logs/logs.module.ts,16,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/mail/mail.module.ts,11,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/pdf/pdf.module.ts,14,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/webhooks/webhooks.module.ts,16,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/worker.module.ts,55,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,src/app.module.ts,56,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,src/worker.module.ts,48,
+@nestjs/core,NEST-REFLECTOR-001,Open,src/api-keys/guards/api-key-auth.guard.ts,47,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/jwt-auth.guard.ts,13,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/jwt-mobile-auth.guard.ts,13,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/permissions.guard.ts,31,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/permissions.guard.ts,40,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/permissions.guard.ts,44,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/roles.guard.ts,27,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/roles.guard.ts,36,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/roles.guard.ts,52,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/roles.guard.ts,96,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/features/guards/feature-flag.guard.ts,27,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/two-factor/guards/two-factor.guard.ts,30,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/websockets/guards/ws-2fa.guard.ts,16,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/websockets/guards/ws-feature.guard.ts,16,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/websockets/guards/ws-jwt.guard.ts,21,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/websockets/guards/ws-permissions.guard.ts,12,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/websockets/guards/ws-roles.guard.ts,12,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,84,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,85,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,91,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,95,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,101,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,106,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,107,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,113,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,114,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,120,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,121,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,127,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/files/files.controller.spec.ts,128,Unresolved argument of @nestjs/core#Reflector
+@nestjs/schedule,NEST-SCHED-001,Open,src/worker.ts,13,Unresolved named registration
+@nestjs/schedule,NEST-SCHED-001,Open,src/worker.ts,13,Unresolved named registration
+@nestjs/schedule,NEST-SCHED-001,Open,src/worker.ts,13,Unresolved named registration
+@nestjs/schedule,NEST-SCHED-001,Open,src/worker.ts,13,Unresolved named registration
+@nestjs/schedule,NEST-SCHED-001,Open,src/worker.ts,13,Unresolved named registration
+@nestjs/testing,NEST-TEST-001,Passed,src/alerts/alerts.service.spec.ts,26,
+@nestjs/testing,NEST-TEST-001,Passed,src/alerts/alerts.service.spec.ts,26,
+@nestjs/testing,NEST-TEST-001,Passed,src/discord-bot/audio/lavalink.service.spec.ts,13,
+@nestjs/testing,NEST-TEST-001,Passed,src/discord-bot/audio/lavalink.service.spec.ts,13,
+@nestjs/testing,NEST-TEST-001,Open,src/mail/mail.processor.spec.ts,21,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/mail/mail.processor.spec.ts,21,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/mobile/controllers/mobile-config.controller.spec.ts,16,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/mobile/controllers/mobile-config.controller.spec.ts,16,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Passed,src/mobile/controllers/mobile-config.controller.spec.ts,17,
+@nestjs/testing,NEST-TEST-001,Passed,src/mobile/controllers/mobile-config.controller.spec.ts,17,
+@nestjs/testing,NEST-TEST-001,Passed,src/pdf/services/pdf-generator.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-001,Passed,src/pdf/services/pdf-generator.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-001,Open,src/webhooks/processors/webhooks.processor.spec.ts,19,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/webhooks/processors/webhooks.processor.spec.ts,19,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,src/alerts/alerts.controller.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/alerts/alerts.service.spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,src/api-keys/controllers/api-keys.controller.spec.ts,27,
+@nestjs/testing,NEST-TEST-002,Passed,src/api-keys/controllers/external.controller.spec.ts,25,
+@nestjs/testing,NEST-TEST-002,Passed,src/api-keys/services/api-keys.service.spec.ts,43,
+@nestjs/testing,NEST-TEST-002,Passed,src/app.controller.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,src/audit/audit-query.service.spec.ts,25,
+@nestjs/testing,NEST-TEST-002,Passed,src/audit/audit.controller.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,src/audit/audit.service.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/auth-token.service.spec.ts,32,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/auth.controller.spec.ts,75,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/auth.service.spec.ts,92,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/email-verification.service.spec.ts,53,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/jwt.strategy.spec.ts,41,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/mobile-auth.controller.spec.ts,94,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/session.service.spec.ts,58,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/social-auth.controller.spec.ts,30,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/social-auth.service.spec.ts,79,
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/strategies/jwt-mobile.strategy.spec.ts,62,
+@nestjs/testing,NEST-TEST-002,Passed,src/discord-bot/audio/lavalink.service.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,src/discord-bot/controllers/discord-bot.controller.spec.ts,198,
+@nestjs/testing,NEST-TEST-002,Passed,src/discord-bot/persistence/discord-guild.service.spec.ts,32,
+@nestjs/testing,NEST-TEST-002,Passed,src/discord-bot/twitch/twitch-chat.service.spec.ts,68,
+@nestjs/testing,NEST-TEST-002,Passed,src/exports/exports.controller.spec.ts,37,
+@nestjs/testing,NEST-TEST-002,Passed,src/exports/exports.service.spec.ts,51,
+@nestjs/testing,NEST-TEST-002,Passed,src/exports/processors/exports.processor.spec.ts,40,
+@nestjs/testing,NEST-TEST-002,Passed,src/features/feature-flags.controller.spec.ts,30,
+@nestjs/testing,NEST-TEST-002,Passed,src/features/feature-flags.service.spec.ts,46,
+@nestjs/testing,NEST-TEST-002,Passed,src/files/files.service.spec.ts,49,
+@nestjs/testing,NEST-TEST-002,Passed,src/files/mobile-files.controller.spec.ts,55,
+@nestjs/testing,NEST-TEST-002,Passed,src/files/processors/image-processing.processor.spec.ts,56,
+@nestjs/testing,NEST-TEST-002,Passed,src/health/health.controller.spec.ts,93,
+@nestjs/testing,NEST-TEST-002,Passed,src/health/telemetry.controller.spec.ts,43,
+@nestjs/testing,NEST-TEST-002,Passed,src/health/telemetry.service.spec.ts,61,
+@nestjs/testing,NEST-TEST-002,Passed,src/logs/logs.controller.spec.ts,32,
+@nestjs/testing,NEST-TEST-002,Passed,src/logs/logs.service.spec.ts,34,
+@nestjs/testing,NEST-TEST-002,Passed,src/logs/processors/logs.processor.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,src/mail/mail.processor.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/mail/mail.service.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/mobile/controllers/mobile-config.controller.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,src/notifications/notifications.controller.spec.ts,50,
+@nestjs/testing,NEST-TEST-002,Passed,src/notifications/notifications.service.spec.ts,46,
+@nestjs/testing,NEST-TEST-002,Passed,src/pdf/controllers/pdf.controller.spec.ts,31,
+@nestjs/testing,NEST-TEST-002,Passed,src/pdf/processors/pdf-generator.processor.spec.ts,27,
+@nestjs/testing,NEST-TEST-002,Passed,src/pdf/services/pdf-generator.service.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,src/roles/roles-query.service.spec.ts,31,
+@nestjs/testing,NEST-TEST-002,Passed,src/roles/roles.controller.spec.ts,67,
+@nestjs/testing,NEST-TEST-002,Passed,src/roles/roles.service.spec.ts,92,
+@nestjs/testing,NEST-TEST-002,Passed,src/tasks/tasks.service.spec.ts,43,
+@nestjs/testing,NEST-TEST-002,Passed,src/two-factor/device-trust.service.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,src/two-factor/two-factor.controller.spec.ts,56,
+@nestjs/testing,NEST-TEST-002,Passed,src/two-factor/two-factor.service.spec.ts,63,
+@nestjs/testing,NEST-TEST-002,Passed,src/users/users.controller.spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,src/users/users.service.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/webhooks/processors/webhooks.processor.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/webhooks/webhooks.controller.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,src/webhooks/webhooks.service.spec.ts,38,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,60,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,107,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,132,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,151,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,188,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,376,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/mobile-auth.controller.ts,46,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/mobile-auth.controller.ts,198,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/discord-bot/controllers/now-playing.controller.ts,133,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/discord-bot/controllers/now-playing.controller.ts,152,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/discord-bot/controllers/now-playing.controller.ts,170,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/discord-bot/controllers/now-playing.controller.ts,188,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/files/files.controller.ts,83,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/files/files.controller.ts,139,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/files/files.controller.ts,191,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/files/mobile-files.controller.ts,44,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/files/mobile-files.controller.ts,82,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/logs/logs.controller.ts,37,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/two-factor/two-factor.controller.ts,66,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/two-factor/two-factor.controller.ts,84,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/two-factor/two-factor.controller.ts,110,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/two-factor/two-factor.controller.ts,130,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,60,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,107,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,132,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,151,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,188,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,376,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/mobile-auth.controller.ts,46,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/mobile-auth.controller.ts,198,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,133,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,152,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,170,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/discord-bot/controllers/now-playing.controller.ts,188,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/files/files.controller.ts,83,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/files/files.controller.ts,139,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/files/files.controller.ts,191,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/files/mobile-files.controller.ts,44,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/files/mobile-files.controller.ts,82,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/logs/logs.controller.ts,37,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/two-factor/two-factor.controller.ts,66,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/two-factor/two-factor.controller.ts,84,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/two-factor/two-factor.controller.ts,110,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/two-factor/two-factor.controller.ts,130,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,176,
+@nestjs/websockets,NEST-WS-003,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,214,
+@nestjs/websockets,NEST-WS-003,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,307,
+@nestjs/websockets,NEST-WS-003,Passed,src/notifications/notifications.gateway.ts,90,
+@nestjs/websockets,NEST-WS-003,Passed,src/websockets/gateways/events.gateway.ts,77,
+@nestjs/websockets,NEST-WS-003,Passed,src/websockets/gateways/events.gateway.ts,89,
+@nestjs/websockets,NEST-WS-003,Passed,src/websockets/gateways/events.gateway.ts,108,
+@nestjs/websockets,NEST-WS-003,Passed,src/websockets/gateways/events.gateway.ts,125,
+@nestjs/websockets,NEST-WS-003,Passed,src/websockets/gateways/events.gateway.ts,138,
+@nestjs/websockets,NEST-WS-003,Passed,src/websockets/gateways/events.gateway.ts,154,
+@nestjs/websockets,NEST-WS-004,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,46,
+@nestjs/websockets,NEST-WS-004,Passed,src/notifications/notifications.gateway.ts,20,
+@nestjs/websockets,NEST-WS-004,Passed,src/websockets/gateways/events.gateway.ts,30,
+@nestjs/websockets,NEST-WS-005,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,46,
+@nestjs/websockets,NEST-WS-005,Passed,src/notifications/notifications.gateway.ts,20,
+@nestjs/websockets,NEST-WS-005,Passed,src/websockets/gateways/events.gateway.ts,30,
+@nestjs/websockets,NEST-WS-006,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,214,
+@nestjs/websockets,NEST-WS-006,Passed,src/discord-bot/gateway/discord-bot-ws.gateway.ts,307,
+@nestjs/websockets,NEST-WS-006,Passed,src/notifications/notifications.gateway.ts,90,
+@nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,77,
+@nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,89,
+@nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,108,
+@nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,125,
+@nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,138,
+@nestjs/websockets,NEST-WS-006,Passed,src/websockets/gateways/events.gateway.ts,154,
+nodemailer,NODEMAILER-002,Open,src/mail/mail.processor.ts,62,Unresolved argument of nodemailer#createTransport
+nodemailer,NODEMAILER-002,Open,src/mail/mail.processor.ts,91,Unresolved argument of nodemailer#createTransport
+nodemailer,NODEMAILER-003,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport SES.ses
+nodemailer,NODEMAILER-003,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport SES.ses
+nodemailer,NODEMAILER-004,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport SES.sesClient
+nodemailer,NODEMAILER-004,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport SES.sesClient
+nodemailer,NODEMAILER-007,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport pool
+nodemailer,NODEMAILER-007,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport pool
+nodemailer,NODEMAILER-008,Open,src/mail/mail.processor.ts,62,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-008,Open,src/mail/mail.processor.ts,91,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-009,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport secure
+nodemailer,NODEMAILER-009,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport secure
+nodemailer,NODEMAILER-010,Open,src/mail/mail.processor.ts,62,Cannot verify nodemailer#createTransport tls
+nodemailer,NODEMAILER-010,Open,src/mail/mail.processor.ts,91,Cannot verify nodemailer#createTransport tls
+pg,PG-018,Passed,prisma/seeds/main.seed.ts,126,
+pg,PG-018,Passed,scripts/inspect-and-fix-2fa.ts,159,
+pg,PG-018,Passed,scripts/reset-2fa.ts,70,
+pg,PG-018,Passed,scripts/rotate-2fa-keys.ts,200,
+pg,PG-018,Not applicable,src/prisma/prisma.service.ts,183,
+pg,PG-018,Not applicable,src/prisma/prisma.service.ts,221,
+pg,PG-018,Not applicable,src/prisma/prisma.service.ts,223,
+pg,PG-022,Passed,prisma/seeds/main.seed.ts,126,
+pg,PG-022,Passed,scripts/inspect-and-fix-2fa.ts,159,
+pg,PG-022,Passed,scripts/reset-2fa.ts,70,
+pg,PG-022,Passed,scripts/rotate-2fa-keys.ts,200,
+pg,PG-022,Not applicable,src/prisma/prisma.service.ts,183,
+pg,PG-022,Not applicable,src/prisma/prisma.service.ts,221,
+pg,PG-022,Not applicable,src/prisma/prisma.service.ts,223,
+rxjs,RXJS-006,Passed,src/notifications/notifications.service.spec.ts,79,
+rxjs,RXJS-007,Passed,src/common/interceptors/idempotency.interceptor.spec.ts,42,
+rxjs,RXJS-007,Passed,src/common/interceptors/idempotency.interceptor.spec.ts,53,
+rxjs,RXJS-007,Passed,src/common/interceptors/idempotency.interceptor.spec.ts,71,
+rxjs,RXJS-007,Passed,src/common/interceptors/idempotency.interceptor.spec.ts,85,
+rxjs,RXJS-011,Failed,src/common/interceptors/idempotency.interceptor.ts,10,
+rxjs,RXJS-011,Failed,src/notifications/notifications.service.ts,16,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+zod,ZOD-027,Passed,src/discord-bot/config/discord-bot.config.ts,3,
+zod,ZOD-027,Passed,src/discord-bot/config/discord-bot.config.ts,7,
+zod,ZOD-027,Passed,src/discord-bot/config/discord-bot.config.ts,14,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,4,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,5,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,6,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,8,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,9,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,10,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,11,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,12,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,16,
+zod,ZOD-056,Passed,src/discord-bot/config/discord-bot.config.ts,17,

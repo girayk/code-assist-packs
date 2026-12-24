@@ -1,0 +1,34 @@
+library,rule,outcome,file,line,reason
+nuxt,NUXT-001,Passed,package.json,1,
+stripe,STRIPE-001,Passed,package.json,1,
+stripe,STRIPE-002,Open,src/runtime/server/services/useServerStripe.ts,38,Unresolved condition argument of stripe#default
+stripe,STRIPE-003,Open,src/runtime/server/services/useServerStripe.ts,38,Unresolved argument of stripe#default
+stripe,STRIPE-008,Open,src/runtime/server/services/useServerStripe.ts,38,Unresolved condition argument of stripe#default
+stripe,STRIPE-009,Open,src/runtime/server/services/useServerStripe.ts,38,"Cannot verify stripe#default authenticator, apiVersion, typescript, maxNetworkRetries, httpAgent, httpClient, timeout, host, port, protocol, telemetry, emitEventBodies, appInfo, stripeAccount, stripeContext"
+stripe,STRIPE-010,Open,src/runtime/server/services/useServerStripe.ts,38,Cannot verify stripe#default appInfo
+vitest,VITEST-001,Passed,test/nuxt/useClientStripe.test.ts,238,
+vitest,VITEST-001,Passed,test/nuxt/useClientStripe.test.ts,254,
+vitest,VITEST-001,Passed,test/nuxt/useClientStripe.test.ts,281,
+vitest,VITEST-001,Passed,test/nuxt/useClientStripe.test.ts,381,
+vitest,VITEST-001,Passed,test/nuxt/useClientStripe.test.ts,390,
+vitest,VITEST-001,Passed,test/nuxt/useClientStripe.test.ts,400,
+vitest,VITEST-001,Passed,test/unit/module.test.ts,178,
+vitest,VITEST-001,Passed,test/unit/module.test.ts,179,
+vitest,VITEST-001,Passed,test/unit/module.test.ts,199,
+vitest,VITEST-001,Passed,test/unit/module.test.ts,200,
+vitest,VITEST-001,Passed,test/unit/module.test.ts,235,
+vitest,VITEST-001,Passed,test/unit/module.test.ts,236,
+vitest,VITEST-002,Passed,test/nuxt/useClientStripe.test.ts,67,
+vitest,VITEST-002,Passed,test/nuxt/useClientStripe.test.ts,77,
+vitest,VITEST-002,Passed,test/nuxt/useClientStripe.test.ts,142,
+vitest,VITEST-002,Passed,test/nuxt/useClientStripe.test.ts,334,
+vitest,VITEST-002,Passed,test/unit/module.test.ts,17,
+vitest,VITEST-002,Passed,test/unit/publishableKeyGuard.test.ts,17,
+vitest,VITEST-002,Passed,test/unit/useServerStripe.test.ts,20,
+vitest,VITEST-003,Passed,test/nuxt/useClientStripe.test.ts,17,
+vitest,VITEST-003,Passed,test/unit/publishableKeyGuard.test.ts,3,
+vitest,VITEST-003,Passed,test/unit/useServerStripe.test.ts,6,
+vitest,VITEST-004,Passed,test/nuxt/useClientStripe.test.ts,35,
+vitest,VITEST-004,Passed,test/unit/publishableKeyGuard.test.ts,5,
+vitest,VITEST-004,Passed,test/unit/useServerStripe.test.ts,11,
+vitest,VITEST-007,Passed,package.json,1,

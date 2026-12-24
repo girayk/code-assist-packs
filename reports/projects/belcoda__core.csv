@@ -1,0 +1,363 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,src/lib/server/utils/s3/put.ts,18,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/lib/server/utils/s3/put.ts,28,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/lib/server/utils/s3/put.ts,34,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,src/lib/server/utils/s3/put.ts,18,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/lib/server/utils/s3/put.ts,28,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/lib/server/utils/s3/put.ts,34,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,src/lib/server/utils/s3/put.ts,35,
+@aws-sdk/client-s3,AWS-S3-007,Passed,src/lib/server/utils/s3/put.ts,5,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,src/lib/server/utils/s3/put.ts,5,
+jose,JOSE-011,Passed,src/routes/(utility)/onboarding/auth/google/+server.ts,55,
+jose,JOSE-012,Passed,src/routes/(utility)/onboarding/survey/+page.server.ts,8,
+jose,JOSE-012,Passed,src/routes/(utility)/onboarding/survey/onboard/+server.ts,87,
+jose,JOSE-013,Passed,src/routes/(utility)/onboarding/auth/google/+server.ts,55,
+openai,OPENAI-002,Not applicable,src/lib/server/utils/openai/index.ts,3,
+openai,OPENAI-003,Not applicable,src/lib/server/utils/openai/index.ts,3,
+openai,OPENAI-012,Not applicable,src/lib/server/utils/openai/index.ts,5,
+pino,PINO-001,Not applicable,src/lib/server/utils/logs/pino.ts,13,
+pino,PINO-001,Not applicable,src/lib/server/utils/logs/pino.ts,25,
+pino,PINO-002,Not applicable,src/lib/server/utils/logs/pino.ts,13,
+pino,PINO-002,Not applicable,src/lib/server/utils/logs/pino.ts,25,
+pino,PINO-003,Not applicable,src/lib/server/utils/logs/pino.ts,13,
+pino,PINO-003,Not applicable,src/lib/server/utils/logs/pino.ts,25,
+pino,PINO-006,Not applicable,src/lib/server/utils/logs/pino.ts,15,
+pino,PINO-006,Not applicable,src/lib/server/utils/logs/pino.ts,27,
+pino,PINO-007,Not applicable,src/lib/server/utils/logs/pino.ts,13,
+pino,PINO-007,Not applicable,src/lib/server/utils/logs/pino.ts,25,
+pino,PINO-009,Not applicable,src/lib/server/utils/logs/pino.ts,13,
+pino,PINO-009,Not applicable,src/lib/server/utils/logs/pino.ts,25,
+pino,PINO-010,Not applicable,src/lib/server/utils/logs/pino.ts,13,
+pino,PINO-010,Not applicable,src/lib/server/utils/logs/pino.ts,25,
+pino,PINO-011,Not applicable,src/lib/server/utils/logs/pino.ts,13,
+pino,PINO-011,Not applicable,src/lib/server/utils/logs/pino.ts,25,
+redis,REDIS-002,Not applicable,src/lib/server/utils/redis.ts,14,
+redis,REDIS-002,Not applicable,src/lib/server/utils/redis.ts,15,
+redis,REDIS-003,Not applicable,src/lib/server/utils/redis.ts,14,
+redis,REDIS-003,Not applicable,src/lib/server/utils/redis.ts,15,
+redis,REDIS-006,Not applicable,src/lib/server/utils/redis.ts,14,
+redis,REDIS-006,Not applicable,src/lib/server/utils/redis.ts,15,
+redis,REDIS-007,Not applicable,src/lib/server/utils/redis.ts,14,
+redis,REDIS-007,Not applicable,src/lib/server/utils/redis.ts,15,
+redis,REDIS-008,Not applicable,src/lib/server/utils/redis.ts,14,
+redis,REDIS-008,Not applicable,src/lib/server/utils/redis.ts,15,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/index.ts,37,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/index.ts,48,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/index.ts,58,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/index.ts,67,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/index.ts,76,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/index.ts,138,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/utils/error/index.ts,14,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/utils/error/index.ts,25,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/utils/error/index.ts,35,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/utils/error/index.ts,44,
+@sveltejs/kit,SVELTEKIT-002,Not applicable,src/lib/server/utils/error/index.ts,53,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(app)/communications/email/+page.server.ts,3,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(app)/events/[event_id]/preview/+page.server.ts,34,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(app)/petitions/[petition_id]/preview/+page.server.ts,27,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(app)/website/pages/[page_id]/preview/+page.server.ts,16,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(app)/website/posts/[post_id]/preview/+page.server.ts,16,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(utility)/auth/google/+server.ts,39,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(utility)/onboarding/auth/google/+server.ts,32,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(utility)/onboarding/auth/google/+server.ts,35,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(utility)/onboarding/survey/+page.server.ts,13,
+@sveltejs/kit,SVELTEKIT-003,Not applicable,src/routes/(utility)/onboarding/survey/onboard/+server.ts,78,
+@sveltejs/kit,SVELTEKIT-004,Not applicable,src/lib/comps/nav/breadcrumbs/actions.ts,1,
+@sveltejs/kit,SVELTEKIT-004,Not applicable,src/routes/(app)/people/[person_id]/edit/+page.server.ts,4,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/hooks.client.ts,3,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/hooks.server.ts,20,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/lib/server/hooks/analytics/log.ts,9,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/lib/server/utils/db/index.ts,2,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/lib/server/utils/email/context/events.ts,13,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/lib/server/utils/email/context/petition.ts,13,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/lib/server/utils/logs/pino.ts,10,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/lib/server/utils/queue/add_job.ts,5,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/lib/server/utils/redis.ts,9,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/routes/(utility)/auth/google/+server.ts,9,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/routes/(utility)/onboarding/auth/google/+server.ts,4,
+@sveltejs/kit,SVELTEKIT-008,Not applicable,src/routes/(utility)/onboarding/survey/onboard/+server.ts,3,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/hooks.client.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/hooks.server.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/hooks.server.ts,21,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/i18n/index.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/schema/core/instance.ts,16,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/api/communications/email/from_signatures.ts,13,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/analytics/log.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/analytics/log.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/email/postmark.ts,9,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/get_api_key.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/get_session.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/handlers.ts,8,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/website/handler.ts,14,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/whatsapp/ycloud.ts,5,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/whatsapp/ycloud.ts,6,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/hooks/worker.ts,16,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/db/index.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/email/context/eventCancellation.ts,7,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/email/context/events.ts,5,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/email/context/petition.ts,5,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/email/context/transactional.ts,4,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/email/send_email_postmark.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/email/send_template_email_postmark.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/handlebars/render_email.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/install/data/test/testData.ts,27,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/install/default_instance.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/install/default_instance.ts,7,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/install/default_instance_settings.ts,3,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/install/default_instance_settings.ts,4,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/install/index.ts,10,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/install/templates/create_templates.ts,6,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/logs/pino.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/logs/pino.ts,8,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/openai/index.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/redis.ts,3,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/s3/put.ts,3,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/lib/server/utils/whapi/apiClient.ts,1,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(api)/api/v1/people/imports/link/+server.ts,5,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(api)/api/v1/website/uploads/link/+server.ts,5,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(api)/worker/imports/people/[import_id]/+server.ts,3,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(api)/worker/utils/email/send_email/template/+server.ts,17,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(api)/worker/utils/people/match_sanction/+server.ts,11,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(api)/worker/whatsapp/send_message/+server.ts,15,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(app)/events/[event_id]/preview/+page.server.ts,12,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(app)/petitions/[petition_id]/preview/+page.server.ts,13,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(app)/settings/+page.server.ts,6,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(app)/website/pages/[page_id]/preview/+page.server.ts,4,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(app)/website/posts/[post_id]/preview/+page.server.ts,4,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(utility)/auth/google/+server.ts,6,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(utility)/auth/google/verifyIdToken.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(utility)/onboarding/auth/google/+server.ts,2,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(utility)/onboarding/survey/+page.server.ts,3,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(utility)/onboarding/survey/onboard/+server.ts,8,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(utility)/onboarding/survey/onboard/+server.ts,14,
+@sveltejs/kit,SVELTEKIT-009,Not applicable,src/routes/(utility)/onboarding/survey/upload/+server.ts,7,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/(api)/api/v1/_schema/+server.ts,4,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/(api)/api/v1/admins/+server.ts,20,
+@sveltejs/kit,SVELTEKIT-010,Not applicable,src/routes/(api)/api/v1/admins/+server.ts,29,
+tailwindcss,TAILWIND-003,Not applicable,postcss.config.cjs,7,
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,18,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,27,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,35,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,43,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,51,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,60,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,69,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,80,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,85,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,86,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,95,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,109,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,111,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,112,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,113,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,117,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,127,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,129,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,141,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,144,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,164,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,173,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,182,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,191,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,200,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,209,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,218,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,229,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,230,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,291,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/lib/schema/valibot.ts,349,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,18,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,27,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,35,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,43,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,51,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,60,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,69,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,80,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,85,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,86,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,95,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,109,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,111,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,112,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,113,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,117,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Passed,src/lib/schema/valibot.ts,127,
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,129,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,141,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,144,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,164,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,173,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,182,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,191,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,200,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,209,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,218,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,229,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,230,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,291,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/lib/schema/valibot.ts,349,Unresolved argument of valibot#pipe
+valibot,VALIBOT-009,Passed,src/lib/schema/valibot.ts,76,
+valibot,VALIBOT-009,Open,src/lib/schema/valibot.ts,82,Unresolved argument of valibot#regex
+valibot,VALIBOT-009,Open,src/lib/schema/valibot.ts,352,Unresolved argument of valibot#regex
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,20,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,21,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,29,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,30,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,37,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,38,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,45,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,46,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,53,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,54,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,62,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,63,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,71,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,72,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,88,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,166,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,175,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,184,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,193,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,202,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,211,
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,220,
+valibot,VALIBOT-010,Open,src/lib/schema/valibot.ts,294,Unresolved argument of valibot#maxBytes
+valibot,VALIBOT-010,Passed,src/lib/schema/valibot.ts,351,
+valibot,VALIBOT-011,Passed,src/lib/schema/valibot.ts,115,
+valibot,VALIBOT-011,Passed,src/lib/schema/valibot.ts,126,
+valibot,VALIBOT-011,Passed,src/lib/schema/valibot.ts,128,
+valibot,VALIBOT-011,Open,src/lib/schema/valibot.ts,147,Unresolved argument of valibot#picklist
+valibot,VALIBOT-011,Open,src/lib/schema/valibot.ts,153,Unresolved argument of valibot#picklist
+valibot,VALIBOT-011,Open,src/lib/schema/valibot.ts,156,Unresolved argument of valibot#picklist
+valibot,VALIBOT-011,Passed,src/lib/schema/valibot.ts,272,
+valibot,VALIBOT-011,Passed,src/lib/schema/valibot.ts,316,
+valibot,VALIBOT-013,Passed,src/lib/schema/valibot.ts,97,
+valibot,VALIBOT-013,Passed,src/lib/schema/valibot.ts,119,
+valibot,VALIBOT-013,Passed,src/lib/schema/valibot.ts,121,
+valibot,VALIBOT-013,Passed,src/lib/schema/valibot.ts,131,
+valibot,VALIBOT-013,Passed,src/lib/schema/valibot.ts,133,
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,116,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,163,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,172,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,181,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,190,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,199,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,208,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,217,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,226,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,240,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,240,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,241,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,241,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,242,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,242,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,243,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,243,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,255,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,255,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,259,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,277,Cannot verify valibot#record ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,278,Cannot verify valibot#array ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,283,Cannot verify valibot#record ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,300,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,301,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,301,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,302,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,302,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,303,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,303,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,304,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,304,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,306,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,306,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,307,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,307,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,308,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,308,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,309,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,309,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,312,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,312,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,313,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,313,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,314,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,315,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,323,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,323,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,324,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/lib/schema/valibot.ts,324,Cannot verify valibot#nullable ~run
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,162,
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,239,
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,253,
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,289,
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,299,
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,305,
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,311,
+valibot,VALIBOT-016,Passed,src/lib/schema/valibot.ts,391,
+vitest,VITEST-001,Not applicable,src/routes/(app)/people/[person_id]/activity_feed/notes/actions.test.ts,54,
+vitest,VITEST-002,Not applicable,src/lib/comps/ui/copy-button/copy-button.test.ts,14,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.data.test.ts,60,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.data.test.ts,71,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.test.ts,61,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.test.ts,65,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.test.ts,81,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.test.ts,188,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.test.ts,299,
+vitest,VITEST-002,Not applicable,src/lib/server/api/people/imports.test.ts,350,
+vitest,VITEST-002,Not applicable,src/lib/server/hooks/whatsapp/ycloud.test.ts,45,
+vitest,VITEST-002,Not applicable,src/lib/server/hooks/whatsapp/ycloud.test.ts,76,
+vitest,VITEST-002,Not applicable,src/lib/server/utils/openai/schemas/HTMLMeta.test.ts,71,
+vitest,VITEST-002,Not applicable,src/routes/(api)/api/v1/admins/[admin_id]/server.test.ts,56,
+vitest,VITEST-002,Not applicable,src/routes/(api)/api/v1/settings/secrets/secrets.test.ts,32,
+vitest,VITEST-002,Not applicable,src/routes/(api)/api/v1/settings/secrets/server.test.ts,33,
+vitest,VITEST-002,Not applicable,src/routes/(api)/worker/whatsapp/send_message/actions.test.ts,109,
+vitest,VITEST-002,Not applicable,src/routes/(app)/people/[person_id]/server.test.ts,9,
+vitest,VITEST-002,Not applicable,src/routes/(app)/settings/admins/admins.test.ts,28,
+vitest,VITEST-002,Not applicable,src/routes/(app)/settings/admins/admins.test.ts,54,
+vitest,VITEST-002,Not applicable,src/routes/(app)/settings/admins/server.test.ts,28,
+vitest,VITEST-002,Not applicable,src/routes/(app)/settings/admins/server.test.ts,54,
+vitest,VITEST-002,Not applicable,src/routes/(app)/settings/secrets/secrets.test.ts,46,
+vitest,VITEST-002,Not applicable,src/routes/(app)/settings/secrets/server.test.ts,33,
+vitest,VITEST-004,Not applicable,src/lib/comps/forms/whatsapp/messages/builder/actions/buttons.test.ts,8,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.data.test.ts,5,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.data.test.ts,14,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.data.test.ts,18,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.data.test.ts,23,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.data.test.ts,27,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.data.test.ts,31,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.data.test.ts,35,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.test.ts,7,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.test.ts,30,
+vitest,VITEST-004,Not applicable,src/lib/server/api/people/imports.test.ts,38,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/website/handlers/content.test.ts,11,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/website/handlers/content.test.ts,14,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/website/handlers/content.test.ts,17,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/website/handlers/event.test.ts,7,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/website/handlers/event.test.ts,10,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/website/handlers/petition.test.ts,7,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/website/handlers/petition.test.ts,10,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/whatsapp/ycloud.test.ts,46,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/whatsapp/ycloud.test.ts,53,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/whatsapp/ycloud.test.ts,63,
+vitest,VITEST-004,Not applicable,src/lib/server/hooks/whatsapp/ycloud.test.ts,69,
+vitest,VITEST-004,Not applicable,src/lib/server/utils/openai/schemas/HTMLMeta.test.ts,41,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/admins/[admin_id]/server.test.ts,9,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/admins/[admin_id]/server.test.ts,30,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/secrets.test.ts,7,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/secrets.test.ts,13,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/secrets.test.ts,17,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/secrets.test.ts,29,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/server.test.ts,9,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/server.test.ts,15,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/server.test.ts,18,
+vitest,VITEST-004,Not applicable,src/routes/(api)/api/v1/settings/secrets/server.test.ts,30,
+vitest,VITEST-004,Not applicable,src/routes/(api)/worker/whatsapp/send_message/actions.test.ts,5,
+vitest,VITEST-004,Not applicable,src/routes/(api)/worker/whatsapp/send_message/actions.test.ts,42,
+vitest,VITEST-004,Not applicable,src/routes/(api)/worker/whatsapp/send_message/actions.test.ts,46,
+vitest,VITEST-004,Not applicable,src/routes/(api)/worker/whatsapp/send_message/actions.test.ts,92,
+vitest,VITEST-004,Not applicable,src/routes/(app)/settings/secrets/secrets.test.ts,6,
+vitest,VITEST-004,Not applicable,src/routes/(app)/settings/secrets/secrets.test.ts,30,
+vitest,VITEST-004,Not applicable,src/routes/(app)/settings/secrets/server.test.ts,8,
+vitest,VITEST-004,Not applicable,src/routes/(app)/settings/secrets/server.test.ts,17,
+vitest,VITEST-008,Not applicable,src/lib/comps/ui/copy-button/copy-button.test.ts,45,

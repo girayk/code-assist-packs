@@ -1,0 +1,793 @@
+library,rule,outcome,file,line,reason
+helmet,HELMET-002,Passed,src/configure-app.ts,12,
+helmet,HELMET-005,Passed,src/configure-app.ts,12,
+helmet,HELMET-006,Passed,src/configure-app.ts,12,
+helmet,HELMET-007,Passed,src/configure-app.ts,12,
+helmet,HELMET-008,Passed,src/configure-app.ts,12,
+helmet,HELMET-009,Passed,src/configure-app.ts,12,
+helmet,HELMET-010,Passed,src/configure-app.ts,12,
+helmet,HELMET-011,Passed,src/configure-app.ts,12,
+helmet,HELMET-012,Passed,src/configure-app.ts,12,
+helmet,HELMET-013,Not applicable,src/configure-app.ts,12,
+helmet,HELMET-014,Not applicable,src/configure-app.ts,12,
+helmet,HELMET-015,Not applicable,src/configure-app.ts,12,
+helmet,HELMET-016,Not applicable,src/configure-app.ts,12,
+helmet,HELMET-017,Not applicable,src/configure-app.ts,12,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,src/common/request-context.ts,29,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,src/common/request-context.ts,43,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/config/config.module.ts,17,
+@nestjs/config,NEST-CONFIG-004,Passed,src/config/config.module.ts,17,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/config/config.module.ts,17,
+@nestjs/core,NEST-CTRL-002,Passed,src/abuse/abuse.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,src/abuse/abuse.controller.ts,91,
+@nestjs/core,NEST-CTRL-002,Passed,src/aid/aid.controller.ts,27,
+@nestjs/core,NEST-CTRL-002,Passed,src/audit/audit.controller.ts,19,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/auth.controller.ts,27,
+@nestjs/core,NEST-CTRL-002,Passed,src/charities/charities.controller.ts,25,
+@nestjs/core,NEST-CTRL-002,Passed,src/distributions/distributions.controller.ts,35,
+@nestjs/core,NEST-CTRL-002,Passed,src/fundraising/fundraising.controller.ts,31,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,src/indigents/import/import.controller.ts,43,
+@nestjs/core,NEST-CTRL-002,Passed,src/indigents/indigents.controller.ts,28,
+@nestjs/core,NEST-CTRL-002,Passed,src/indigents/requests.controller.ts,33,
+@nestjs/core,NEST-CTRL-002,Passed,src/lists/lists.controller.ts,26,
+@nestjs/core,NEST-CTRL-002,Passed,src/notifications/notifications.controller.ts,16,
+@nestjs/core,NEST-CTRL-002,Passed,src/reports/reports.controller.ts,27,
+@nestjs/core,NEST-CTRL-002,Passed,src/users/admins.controller.ts,28,
+@nestjs/core,NEST-CTRL-002,Passed,src/users/charity-users.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/users/users.controller.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/abuse/abuse.controller.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/abuse/abuse.controller.ts,93,
+@nestjs/core,NEST-DI-006,Passed,src/abuse/abuse.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/abuse/abuse.service.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/abuse/abuse.service.ts,41,
+@nestjs/core,NEST-DI-006,Passed,src/aid/aid.controller.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/aid/aid.service.ts,115,
+@nestjs/core,NEST-DI-006,Passed,src/aid/aid.service.ts,116,
+@nestjs/core,NEST-DI-006,Open,src/app.module.ts,86,Unresolved registration path declaration:src/config/config.module.ts#AppConfig
+@nestjs/core,NEST-DI-006,Passed,src/audit/audit-log.service.ts,61,
+@nestjs/core,NEST-DI-006,Passed,src/audit/audit.controller.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/audit/audit.service.ts,20,
+@nestjs/core,NEST-DI-006,Open,src/auth/access.guard.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/access.guard.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/auth/access.guard.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/auth/session.service.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/auth/session.service.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/charities/charities.controller.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/charities/charities.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/charities/charities.service.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/charities/charities.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/charities/charities.service.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/charities/charities.service.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/distributions/distributions.controller.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/distributions/distributions.service.ts,77,
+@nestjs/core,NEST-DI-006,Passed,src/distributions/distributions.service.ts,78,
+@nestjs/core,NEST-DI-006,Passed,src/distributions/distributions.service.ts,79,
+@nestjs/core,NEST-DI-006,Passed,src/fundraising/fundraising.controller.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/fundraising/fundraising.service.ts,53,
+@nestjs/core,NEST-DI-006,Passed,src/fundraising/fundraising.service.ts,54,
+@nestjs/core,NEST-DI-006,Passed,src/fundraising/fundraising.service.ts,55,
+@nestjs/core,NEST-DI-006,Passed,src/health/health.controller.ts,7,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/import/import.controller.ts,46,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/import/import.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/import/import.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/indigents.controller.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/indigents.service.ts,122,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/indigents.service.ts,123,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/indigents.service.ts,124,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/requests.controller.ts,36,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/requests.service.ts,87,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/requests.service.ts,88,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/requests.service.ts,89,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/requests.service.ts,90,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/requests.service.ts,91,
+@nestjs/core,NEST-DI-006,Passed,src/indigents/requests.service.ts,92,
+@nestjs/core,NEST-DI-006,Passed,src/lists/lists.controller.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/lists/lists.service.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/lists/lists.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.controller.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/notifications/notifications.service.ts,99,
+@nestjs/core,NEST-DI-006,Passed,src/prisma/prisma.service.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/reports/figures.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/reports/figures.service.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/reports/reports.controller.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/reports/reports.controller.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/reports/reports.controller.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/reports/reports.controller.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/reports/reports.controller.ts,34,
+@nestjs/core,NEST-DI-006,Passed,src/reports/reports.service.ts,36,
+@nestjs/core,NEST-DI-006,Passed,src/users/admins.controller.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/users/admins.service.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/users/admins.service.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/users/admins.service.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/users/charity-users.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.controller.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/abuse/abuse.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/abuse/abuse.controller.ts,93,
+@nestjs/core,NEST-DI-009,Passed,src/abuse/abuse.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/abuse/abuse.service.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/abuse/abuse.service.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/aid/aid.controller.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/aid/aid.service.ts,115,
+@nestjs/core,NEST-DI-009,Passed,src/aid/aid.service.ts,116,
+@nestjs/core,NEST-DI-009,Passed,src/app.module.ts,86,
+@nestjs/core,NEST-DI-009,Passed,src/audit/audit-log.service.ts,61,
+@nestjs/core,NEST-DI-009,Passed,src/audit/audit.controller.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/audit/audit.service.ts,20,
+@nestjs/core,NEST-DI-009,Open,src/auth/access.guard.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/auth/access.guard.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/auth/access.guard.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/auth/session.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/auth/session.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/charities/charities.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/charities/charities.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/charities/charities.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/charities/charities.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/charities/charities.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/charities/charities.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/distributions/distributions.controller.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/distributions/distributions.service.ts,77,
+@nestjs/core,NEST-DI-009,Passed,src/distributions/distributions.service.ts,78,
+@nestjs/core,NEST-DI-009,Passed,src/distributions/distributions.service.ts,79,
+@nestjs/core,NEST-DI-009,Passed,src/fundraising/fundraising.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/fundraising/fundraising.service.ts,53,
+@nestjs/core,NEST-DI-009,Passed,src/fundraising/fundraising.service.ts,54,
+@nestjs/core,NEST-DI-009,Passed,src/fundraising/fundraising.service.ts,55,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/import/import.controller.ts,46,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/import/import.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/import/import.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/indigents.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/indigents.service.ts,122,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/indigents.service.ts,123,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/indigents.service.ts,124,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/requests.controller.ts,36,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/requests.service.ts,87,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/requests.service.ts,88,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/requests.service.ts,89,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/requests.service.ts,90,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/requests.service.ts,91,
+@nestjs/core,NEST-DI-009,Passed,src/indigents/requests.service.ts,92,
+@nestjs/core,NEST-DI-009,Passed,src/lists/lists.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/lists/lists.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/lists/lists.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/notifications/notifications.service.ts,99,
+@nestjs/core,NEST-DI-009,Passed,src/prisma/prisma.service.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/reports/figures.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/reports/figures.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/reports/reports.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/reports/reports.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/reports/reports.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/reports/reports.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/reports/reports.controller.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/reports/reports.service.ts,36,
+@nestjs/core,NEST-DI-009,Passed,src/users/admins.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/users/admins.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/users/admins.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/users/admins.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/users/charity-users.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.controller.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,40,
+@nestjs/core,NEST-GLOBAL-001,Open,src/app.module.ts,80,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-001,Not applicable,src/auth/auth.module.ts,16,
+@nestjs/core,NEST-GLOBAL-002,Open,src/app.module.ts,80,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Not applicable,src/auth/auth.module.ts,16,
+@nestjs/core,NEST-GLOBAL-003,Open,src/app.module.ts,80,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Passed,src/auth/auth.module.ts,16,
+@nestjs/core,NEST-LIFE-001,Passed,src/configure-app.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,32,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-001,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-001,Open,src/config/config.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/distributions/distributions.module.ts,7,
+@nestjs/core,NEST-MOD-001,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-001,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-001,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,32,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-002,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-002,Open,src/config/config.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/distributions/distributions.module.ts,7,
+@nestjs/core,NEST-MOD-002,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,32,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-003,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-003,Open,src/config/config.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/distributions/distributions.module.ts,7,
+@nestjs/core,NEST-MOD-003,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,32,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-004,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-004,Open,src/config/config.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/distributions/distributions.module.ts,7,
+@nestjs/core,NEST-MOD-004,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,32,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,64,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,65,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,66,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,67,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,68,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,69,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,70,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,71,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,72,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,73,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,74,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,75,
+@nestjs/core,NEST-MOD-005,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/charities/charities.module.ts,8,
+@nestjs/core,NEST-MOD-005,Open,src/config/config.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/distributions/distributions.module.ts,7,
+@nestjs/core,NEST-MOD-005,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/indigents/indigents.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/reports/reports.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/abuse/abuse.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/aid/aid.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,80,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,81,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,82,
+@nestjs/core,NEST-MOD-006,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/audit/audit.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/charities/charities.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/config/config.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/distributions/distributions.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/fundraising/fundraising.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/indigents/indigents.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/indigents/indigents.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/indigents/indigents.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/lists/lists.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/notifications/notifications.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/prisma/prisma.module.ts,5,
+@nestjs/core,NEST-MOD-006,Passed,src/reports/reports.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/reports/reports.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/abuse/abuse.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/abuse/abuse.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/aid/aid.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,77,
+@nestjs/core,NEST-MOD-007,Passed,src/audit/audit.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,11,
+@nestjs/core,NEST-MOD-007,Passed,src/charities/charities.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/distributions/distributions.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/fundraising/fundraising.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/indigents/indigents.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/indigents/indigents.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/indigents/indigents.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/lists/lists.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/notifications/notifications.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/reports/reports.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,src/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/abuse/abuse.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/aid/aid.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/audit/audit.module.ts,10,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,src/config/config.module.ts,25,
+@nestjs/core,NEST-MOD-008,Passed,src/fundraising/fundraising.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/indigents/indigents.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/lists/lists.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/notifications/notifications.module.ts,10,
+@nestjs/core,NEST-MOD-008,Passed,src/prisma/prisma.module.ts,5,
+@nestjs/core,NEST-MOD-008,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MW-001,Passed,src/app.module.ts,91,
+@nestjs/core,NEST-MW-001,Open,src/app.module.ts,92,Unresolved builder input
+@nestjs/core,NEST-PRV-001,Open,src/app.module.ts,80,Unresolved registration strategy
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,81,
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,82,
+@nestjs/core,NEST-PRV-001,Passed,src/auth/auth.module.ts,16,
+@nestjs/core,NEST-PRV-001,Passed,src/config/config.module.ts,20,
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/access.guard.ts,44,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,test/helpers.ts,19,
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,src/health/health.controller.ts,9,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-002,Passed,src/app.module.ts,55,
+@nestjs/throttler,NEST-THROTTLE-004,Passed,src/app.module.ts,55,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,src/auth/auth.controller.ts,45,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,src/auth/auth.controller.ts,45,
+@nestjs/core,NEST-VALIDATE-001,Passed,src/common/validation.ts,8,
+@prisma/client,PRISMA-001,Passed,prisma/seed.ts,34,
+@prisma/client,PRISMA-001,Open,prisma/test-indigents.ts,166,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Passed,prisma/test-indigents.ts,182,
+@prisma/client,PRISMA-011,Open,prisma/seed.ts,11,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,prisma/test-indigents.ts,22,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-012,Passed,prisma/seed.ts,11,
+@prisma/client,PRISMA-012,Passed,prisma/test-indigents.ts,22,
+@prisma/client,PRISMA-015,Passed,prisma/seed.ts,11,
+@prisma/client,PRISMA-015,Passed,prisma/test-indigents.ts,22,
+@prisma/client,PRISMA-016,Passed,prisma/seed.ts,11,
+@prisma/client,PRISMA-016,Passed,prisma/test-indigents.ts,22,
+@prisma/client,PRISMA-017,Passed,prisma/seed.ts,11,
+@prisma/client,PRISMA-017,Passed,prisma/test-indigents.ts,22,
+@prisma/client,PRISMA-018,Passed,prisma/seed.ts,11,
+@prisma/client,PRISMA-018,Passed,prisma/test-indigents.ts,22,
+@prisma/client,PRISMA-019,Passed,prisma/seed.ts,11,
+@prisma/client,PRISMA-019,Passed,prisma/test-indigents.ts,22,
+supertest,SUPERTEST-001,Passed,test/helpers.ts,28,
+zod,ZOD-015,Passed,src/common/fields.ts,33,
+zod,ZOD-015,Passed,src/indigents/import/import.controller.ts,34,
+zod,ZOD-019,Passed,src/indigents/indigents.schemas.ts,108,
+zod,ZOD-021,Passed,src/indigents/indigents.schemas.ts,108,
+zod,ZOD-027,Passed,src/abuse/abuse.schemas.ts,14,
+zod,ZOD-027,Passed,src/abuse/abuse.schemas.ts,23,
+zod,ZOD-027,Passed,src/abuse/abuse.schemas.ts,33,
+zod,ZOD-027,Passed,src/abuse/abuse.schemas.ts,34,
+zod,ZOD-027,Passed,src/abuse/abuse.schemas.ts,35,
+zod,ZOD-027,Passed,src/aid/aid.schemas.ts,6,
+zod,ZOD-027,Passed,src/aid/aid.schemas.ts,19,
+zod,ZOD-027,Passed,src/aid/aid.schemas.ts,38,
+zod,ZOD-027,Passed,src/aid/aid.schemas.ts,40,
+zod,ZOD-027,Passed,src/audit/audit.controller.ts,10,
+zod,ZOD-027,Passed,src/auth/auth.controller.ts,17,
+zod,ZOD-027,Passed,src/auth/auth.controller.ts,22,
+zod,ZOD-027,Passed,src/charities/charities.schemas.ts,18,
+zod,ZOD-027,Passed,src/common/paging.ts,8,
+zod,ZOD-027,Passed,src/config/env.ts,4,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,15,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,32,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,38,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,45,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,46,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,57,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,63,
+zod,ZOD-027,Passed,src/distributions/distributions.schemas.ts,66,
+zod,ZOD-027,Passed,src/fundraising/fundraising.schemas.ts,14,
+zod,ZOD-027,Passed,src/fundraising/fundraising.schemas.ts,31,
+zod,ZOD-027,Passed,src/fundraising/fundraising.schemas.ts,38,
+zod,ZOD-027,Passed,src/fundraising/fundraising.schemas.ts,49,
+zod,ZOD-027,Passed,src/fundraising/fundraising.schemas.ts,51,
+zod,ZOD-027,Passed,src/indigents/import/import.controller.ts,32,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,52,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,74,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,97,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,109,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,114,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,117,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,168,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,170,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,182,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,189,
+zod,ZOD-027,Passed,src/indigents/indigents.schemas.ts,190,
+zod,ZOD-027,Passed,src/lists/lists.schemas.ts,5,
+zod,ZOD-027,Passed,src/notifications/notifications.schemas.ts,4,
+zod,ZOD-027,Passed,src/reports/reports.schemas.ts,5,
+zod,ZOD-027,Passed,src/users/admins.controller.ts,20,
+zod,ZOD-027,Passed,src/users/users.controller.ts,13,
+zod,ZOD-027,Passed,src/users/users.controller.ts,17,
+zod,ZOD-027,Passed,src/users/users.schemas.ts,6,
+zod,ZOD-029,Passed,src/abuse/abuse.schemas.ts,16,
+zod,ZOD-029,Passed,src/abuse/abuse.schemas.ts,25,
+zod,ZOD-029,Passed,src/abuse/abuse.schemas.ts,27,
+zod,ZOD-029,Passed,src/abuse/abuse.schemas.ts,28,
+zod,ZOD-029,Passed,src/aid/aid.schemas.ts,13,
+zod,ZOD-029,Passed,src/aid/aid.schemas.ts,51,
+zod,ZOD-029,Passed,src/aid/aid.schemas.ts,52,
+zod,ZOD-029,Passed,src/audit/audit.controller.ts,13,
+zod,ZOD-029,Passed,src/config/env.ts,5,
+zod,ZOD-029,Passed,src/distributions/distributions.schemas.ts,28,
+zod,ZOD-029,Passed,src/distributions/distributions.schemas.ts,33,
+zod,ZOD-029,Passed,src/distributions/distributions.schemas.ts,38,
+zod,ZOD-029,Passed,src/distributions/distributions.schemas.ts,56,
+zod,ZOD-029,Passed,src/fundraising/fundraising.schemas.ts,16,
+zod,ZOD-029,Passed,src/fundraising/fundraising.schemas.ts,33,
+zod,ZOD-029,Passed,src/fundraising/fundraising.schemas.ts,40,
+zod,ZOD-029,Passed,src/fundraising/fundraising.schemas.ts,53,
+zod,ZOD-029,Passed,src/fundraising/fundraising.schemas.ts,55,
+zod,ZOD-029,Passed,src/fundraising/fundraising.schemas.ts,56,
+zod,ZOD-029,Open,src/indigents/import/import.controller.ts,50,Unresolved argument of zod#z.enum
+zod,ZOD-029,Passed,src/indigents/indigents.schemas.ts,59,
+zod,ZOD-029,Passed,src/indigents/indigents.schemas.ts,86,
+zod,ZOD-029,Passed,src/indigents/indigents.schemas.ts,92,
+zod,ZOD-029,Passed,src/indigents/indigents.schemas.ts,173,
+zod,ZOD-029,Passed,src/indigents/indigents.schemas.ts,183,
+zod,ZOD-029,Passed,src/indigents/indigents.schemas.ts,184,
+zod,ZOD-029,Passed,src/lists/lists.schemas.ts,13,
+zod,ZOD-029,Passed,src/notifications/notifications.schemas.ts,5,
+zod,ZOD-029,Passed,src/reports/reports.schemas.ts,28,
+zod,ZOD-029,Passed,src/users/admins.controller.ts,22,
+zod,ZOD-031,Passed,src/aid/aid.schemas.ts,17,
+zod,ZOD-031,Passed,src/distributions/distributions.schemas.ts,40,
+zod,ZOD-031,Passed,src/indigents/indigents.schemas.ts,34,
+zod,ZOD-031,Passed,src/indigents/indigents.schemas.ts,41,
+zod,ZOD-031,Passed,src/users/admins.controller.ts,21,
+zod,ZOD-056,Passed,src/aid/aid.schemas.ts,9,
+zod,ZOD-056,Passed,src/aid/aid.schemas.ts,47,
+zod,ZOD-056,Passed,src/auth/auth.controller.ts,18,
+zod,ZOD-056,Passed,src/auth/auth.controller.ts,19,
+zod,ZOD-056,Passed,src/auth/auth.controller.ts,23,
+zod,ZOD-056,Passed,src/auth/auth.controller.ts,24,
+zod,ZOD-056,Passed,src/charities/charities.schemas.ts,14,
+zod,ZOD-056,Passed,src/common/fields.ts,23,
+zod,ZOD-056,Passed,src/common/fields.ts,26,
+zod,ZOD-056,Passed,src/common/fields.ts,28,
+zod,ZOD-056,Passed,src/common/fields.ts,31,
+zod,ZOD-056,Passed,src/common/fields.ts,39,
+zod,ZOD-056,Passed,src/config/env.ts,11,
+zod,ZOD-056,Passed,src/config/env.ts,13,
+zod,ZOD-056,Passed,src/distributions/distributions.schemas.ts,24,
+zod,ZOD-056,Passed,src/distributions/distributions.schemas.ts,26,
+zod,ZOD-056,Passed,src/distributions/distributions.schemas.ts,58,
+zod,ZOD-056,Passed,src/fundraising/fundraising.schemas.ts,18,
+zod,ZOD-056,Passed,src/fundraising/fundraising.schemas.ts,43,
+zod,ZOD-056,Passed,src/indigents/indigents.schemas.ts,35,
+zod,ZOD-056,Passed,src/indigents/indigents.schemas.ts,38,
+zod,ZOD-056,Passed,src/indigents/indigents.schemas.ts,46,
+zod,ZOD-056,Passed,src/indigents/indigents.schemas.ts,47,
+zod,ZOD-056,Passed,src/indigents/indigents.schemas.ts,172,
+zod,ZOD-056,Passed,src/indigents/indigents.schemas.ts,177,
+zod,ZOD-056,Passed,src/indigents/national-id.ts,40,
+zod,ZOD-056,Passed,src/lists/lists.schemas.ts,9,
+zod,ZOD-056,Passed,src/lists/lists.schemas.ts,15,
+zod,ZOD-056,Passed,src/users/users.controller.ts,14,
+zod,ZOD-056,Passed,src/users/users.schemas.ts,10,

@@ -1,0 +1,310 @@
+library,rule,outcome,file,line,reason
+drizzle-orm,DRIZZLE-001,Passed,tests/fixtures/analytics/database/schema.ts,4,
+drizzle-orm,DRIZZLE-001,Passed,tests/fixtures/analytics/database/schema.ts,19,
+drizzle-orm,DRIZZLE-001,Passed,tests/fixtures/database/schema.ts,6,
+drizzle-orm,DRIZZLE-001,Passed,tests/fixtures/database/schema.ts,15,
+drizzle-orm,DRIZZLE-001,Passed,tests/fixtures/database/schema.ts,26,
+drizzle-orm,DRIZZLE-001,Passed,tests/fixtures/database/schema.ts,49,
+drizzle-orm,DRIZZLE-001,Passed,tests/fixtures/database/schema.ts,69,
+drizzle-orm,DRIZZLE-001,Passed,tests/postgres/support.ts,55,
+drizzle-orm,DRIZZLE-002,Passed,tests/mysql/support.ts,50,
+drizzle-orm,DRIZZLE-007,Passed,tests/postgres/migrations.spec.ts,344,
+drizzle-orm,DRIZZLE-007,Passed,tests/postgres/migrations.spec.ts,360,
+drizzle-orm,DRIZZLE-007,Passed,tests/postgres/migrations.spec.ts,363,
+drizzle-orm,DRIZZLE-007,Passed,tests/postgres/migrations.spec.ts,367,
+drizzle-orm,DRIZZLE-007,Passed,tests/postgres/migrations.spec.ts,371,
+drizzle-orm,DRIZZLE-007,Open,tests/postgres/support.ts,142,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-007,Open,tests/postgres/support.ts,244,Unresolved argument of drizzle-orm/pglite#drizzle
+drizzle-orm,DRIZZLE-010,Passed,tests/databases.ts,164,
+drizzle-orm,DRIZZLE-010,Passed,tests/databases.ts,179,
+drizzle-orm,DRIZZLE-010,Passed,tests/integration.ts,198,
+drizzle-orm,DRIZZLE-010,Passed,tests/postgres/executor-types.spec.ts,20,
+drizzle-orm,DRIZZLE-010,Passed,tests/postgres/support.ts,137,
+drizzle-orm,DRIZZLE-011,Not applicable,tests/mysql/migrations.spec.ts,367,
+drizzle-orm,DRIZZLE-011,Not applicable,tests/mysql/support.ts,108,
+drizzle-orm,DRIZZLE-011,Not applicable,tests/postgres/executor-types.spec.ts,21,
+drizzle-orm,DRIZZLE-012,Passed,tests/postgres/support.ts,238,
+drizzle-orm,DRIZZLE-017,Open,tests/mysql/support.ts,113,Unresolved argument of drizzle-orm/mysql2#drizzle
+kysely,KYSELY-001,Passed,package.json,1,
+kysely,KYSELY-002,Passed,tests/mysql/support.ts,167,
+kysely,KYSELY-002,Passed,tests/postgres/support.ts,196,
+kysely,KYSELY-004,Passed,tests/mysql/support.ts,172,
+kysely,KYSELY-004,Passed,tests/mysql/support.ts,172,
+kysely,KYSELY-004,Passed,tests/mysql/support.ts,172,
+kysely,KYSELY-004,Passed,tests/postgres/support.ts,202,
+kysely,KYSELY-004,Passed,tests/postgres/support.ts,202,
+kysely,KYSELY-004,Passed,tests/postgres/support.ts,202,
+kysely,KYSELY-006,Open,tests/mysql/support.ts,172,Unresolved argument of kysely#Kysely.transaction
+kysely,KYSELY-006,Open,tests/postgres/support.ts,202,Unresolved argument of kysely#Kysely.transaction
+@mikro-orm/core,MIKRO-002,Passed,package.json,1,
+@mikro-orm/core,MIKRO-006,Passed,tests/mysql/support.ts,65,
+@mikro-orm/core,MIKRO-006,Passed,tests/postgres/support.ts,85,
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,tests/postgres/support.ts,217,
+mysql2,MYSQL2-001,Passed,package.json,1,
+mysql2,MYSQL2-002,Passed,tests/integration.ts,526,
+mysql2,MYSQL2-002,Open,tests/mysql/migrations.spec.ts,32,Cannot verify mysql2/promise#default.createPool ssl
+mysql2,MYSQL2-002,Passed,tests/mysql/migrations.spec.ts,263,
+mysql2,MYSQL2-002,Passed,tests/mysql/migrations.spec.ts,274,
+mysql2,MYSQL2-002,Passed,tests/mysql/races.spec.ts,82,
+mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,74,
+mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,107,
+mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,167,
+mysql2,MYSQL2-002,Passed,tests/mysql/support.ts,239,
+mysql2,MYSQL2-002,Passed,tests/postgres/executor-types.spec.ts,18,
+mysql2,MYSQL2-002,Passed,tests/postgres/migrations.spec.ts,296,
+mysql2,MYSQL2-002,Passed,tests/support/mysql.ts,125,
+mysql2,MYSQL2-003,Open,tests/integration.ts,526,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/migrations.spec.ts,32,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/migrations.spec.ts,263,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Passed,tests/mysql/migrations.spec.ts,274,
+mysql2,MYSQL2-003,Open,tests/mysql/races.spec.ts,82,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/support.ts,74,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/support.ts,107,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/support.ts,167,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/mysql/support.ts,239,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Passed,tests/postgres/executor-types.spec.ts,18,
+mysql2,MYSQL2-003,Passed,tests/postgres/migrations.spec.ts,296,
+mysql2,MYSQL2-003,Open,tests/support/mysql.ts,125,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
+mysql2,MYSQL2-004,Open,tests/integration.ts,532,Unresolved argument of mysql2/promise#default.createPool
+mysql2,MYSQL2-004,Open,tests/integration.ts,535,Unresolved argument of mysql2/promise#default.createPool
+mysql2,MYSQL2-004,Passed,tests/mysql/support.ts,244,
+mysql2,MYSQL2-004,Passed,tests/support/mysql.ts,129,
+mysql2,MYSQL2-006,Passed,tests/integration.ts,532,
+mysql2,MYSQL2-006,Passed,tests/integration.ts,535,
+mysql2,MYSQL2-006,Passed,tests/integration.ts,548,
+mysql2,MYSQL2-006,Passed,tests/integration.ts,551,
+mysql2,MYSQL2-006,Passed,tests/mysql/races.spec.ts,96,
+mysql2,MYSQL2-006,Passed,tests/mysql/support.ts,99,
+mysql2,MYSQL2-006,Passed,tests/mysql/support.ts,117,
+mysql2,MYSQL2-006,Passed,tests/mysql/support.ts,244,
+mysql2,MYSQL2-006,Passed,tests/mysql/support.ts,246,
+mysql2,MYSQL2-006,Passed,tests/postgres/executor-types.spec.ts,31,
+mysql2,MYSQL2-006,Passed,tests/support/mysql.ts,129,
+mysql2,MYSQL2-006,Passed,tests/support/mysql.ts,132,
+mysql2,MYSQL2-007,Passed,tests/mysql/migrations.spec.ts,373,
+mysql2,MYSQL2-007,Passed,tests/mysql/migrations.spec.ts,395,
+mysql2,MYSQL2-007,Passed,tests/mysql/support.ts,80,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,tests/http.integration.spec.ts,74,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,tests/relay.spec.ts,331,
+@nestjs/core,NEST-GUARD-001,Passed,tests/http.integration.spec.ts,166,
+@nestjs/core,NEST-LOG-001,Open,tests/outbox.e2e.spec.ts,493,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/testing,NEST-TEST-002,Passed,tests/client-proxy.e2e.spec.ts,92,
+@nestjs/testing,NEST-TEST-002,Passed,tests/client-proxy.e2e.spec.ts,128,
+@nestjs/testing,NEST-TEST-002,Passed,tests/client-proxy.e2e.spec.ts,225,
+@nestjs/testing,NEST-TEST-002,Passed,tests/client-proxy.e2e.spec.ts,270,
+@nestjs/testing,NEST-TEST-002,Passed,tests/handlers.spec.ts,68,
+@nestjs/testing,NEST-TEST-002,Passed,tests/inbox.spec.ts,305,
+@nestjs/testing,NEST-TEST-002,Passed,tests/inbox.spec.ts,352,
+@nestjs/testing,NEST-TEST-002,Passed,tests/instances.integration.spec.ts,132,
+@nestjs/testing,NEST-TEST-002,Passed,tests/microservices.integration.spec.ts,151,
+@nestjs/testing,NEST-TEST-002,Passed,tests/microservices.integration.spec.ts,172,
+@nestjs/testing,NEST-TEST-002,Passed,tests/microservices.integration.spec.ts,293,
+@nestjs/testing,NEST-TEST-002,Passed,tests/microservices.integration.spec.ts,322,
+@nestjs/testing,NEST-TEST-002,Passed,tests/module-lifecycle.spec.ts,45,
+@nestjs/testing,NEST-TEST-002,Passed,tests/module-lifecycle.spec.ts,62,
+@nestjs/testing,NEST-TEST-002,Passed,tests/module-lifecycle.spec.ts,68,
+@nestjs/testing,NEST-TEST-002,Passed,tests/module.spec.ts,82,
+@nestjs/testing,NEST-TEST-002,Passed,tests/outbox.e2e.spec.ts,211,
+@nestjs/testing,NEST-TEST-002,Passed,tests/storage.spec.ts,108,
+@nestjs/testing,NEST-TEST-002,Passed,tests/storage.spec.ts,301,
+@nestjs/testing,NEST-TEST-002,Passed,tests/storage.spec.ts,402,
+@nestjs/testing,NEST-TEST-002,Passed,tests/storage.spec.ts,421,
+@nestjs/testing,NEST-TEST-002,Passed,tests/storage.spec.ts,439,
+@nestjs/testing,NEST-TEST-002,Passed,tests/support/adapters.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+pg,PG-002,Passed,tests/integration.ts,200,
+pg,PG-002,Passed,tests/integration.ts,204,
+pg,PG-002,Passed,tests/integration.ts,346,
+pg,PG-002,Passed,tests/integration.ts,349,
+pg,PG-002,Passed,tests/integration.ts,354,
+pg,PG-002,Open,tests/integration.ts,412,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,tests/integration.ts,436,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,tests/integration.ts,461,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,tests/postgres/support.ts,270,Unresolved argument of pg#default.Pool
+pg,PG-003,Passed,package.json,1,
+pg,PG-005,Passed,tests/integration.ts,200,
+pg,PG-005,Passed,tests/integration.ts,204,
+pg,PG-005,Passed,tests/integration.ts,346,
+pg,PG-005,Passed,tests/integration.ts,349,
+pg,PG-005,Passed,tests/integration.ts,354,
+pg,PG-005,Open,tests/integration.ts,412,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,tests/integration.ts,436,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,tests/integration.ts,461,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,tests/postgres/support.ts,270,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,200,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,204,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,346,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,349,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,354,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,412,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,436,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/integration.ts,461,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,tests/postgres/support.ts,270,Unresolved argument of pg#default.Pool
+pg,PG-008,Open,tests/integration.ts,200,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/integration.ts,204,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/integration.ts,346,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/integration.ts,349,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/integration.ts,354,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/integration.ts,412,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/integration.ts,436,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/integration.ts,461,Cannot verify pg#default.Pool text
+pg,PG-008,Open,tests/postgres/support.ts,270,Cannot verify pg#default.Pool text
+pg,PG-009,Passed,tests/integration.ts,200,
+pg,PG-009,Passed,tests/integration.ts,204,
+pg,PG-009,Passed,tests/integration.ts,346,
+pg,PG-009,Passed,tests/integration.ts,349,
+pg,PG-009,Passed,tests/integration.ts,354,
+pg,PG-009,Passed,tests/integration.ts,412,
+pg,PG-009,Passed,tests/integration.ts,436,
+pg,PG-009,Passed,tests/integration.ts,461,
+pg,PG-009,Passed,tests/postgres/support.ts,270,
+pg,PG-010,Open,tests/integration.ts,200,Unresolved condition argument of pg#default.Pool
+pg,PG-010,Open,tests/integration.ts,204,Unresolved condition argument of pg#default.Pool
+pg,PG-010,Open,tests/integration.ts,346,Unresolved condition argument of pg#default.Pool
+pg,PG-010,Open,tests/integration.ts,349,Unresolved condition argument of pg#default.Pool
+pg,PG-010,Open,tests/integration.ts,354,Unresolved condition argument of pg#default.Pool
+pg,PG-010,Open,tests/integration.ts,412,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,tests/integration.ts,436,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,tests/integration.ts,461,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,tests/postgres/support.ts,270,Unresolved argument of pg#default.Pool
+pg,PG-012,Passed,tests/postgres/migrations.spec.ts,147,
+pg,PG-012,Passed,tests/postgres/support.ts,106,
+pg,PG-017,Passed,tests/postgres/migrations.spec.ts,147,
+pg,PG-017,Passed,tests/postgres/support.ts,106,
+pg,PG-018,Passed,tests/databases.ts,184,
+pg,PG-018,Passed,tests/integration.ts,215,
+pg,PG-018,Passed,tests/integration.ts,359,
+pg,PG-018,Passed,tests/postgres/executor-types.spec.ts,30,
+pg,PG-019,Open,tests/integration.ts,200,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/integration.ts,204,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/integration.ts,346,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/integration.ts,349,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/integration.ts,354,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/integration.ts,412,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/integration.ts,436,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/integration.ts,461,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,tests/postgres/support.ts,270,Unresolved argument of pg#default.Pool
+pg,PG-021,Passed,tests/integration.ts,200,
+pg,PG-021,Passed,tests/integration.ts,204,
+pg,PG-021,Passed,tests/integration.ts,346,
+pg,PG-021,Passed,tests/integration.ts,349,
+pg,PG-021,Passed,tests/integration.ts,354,
+pg,PG-021,Not applicable,tests/integration.ts,412,
+pg,PG-021,Not applicable,tests/integration.ts,436,
+pg,PG-021,Not applicable,tests/integration.ts,461,
+pg,PG-021,Not applicable,tests/postgres/migrations.spec.ts,147,
+pg,PG-021,Not applicable,tests/postgres/support.ts,106,
+pg,PG-021,Not applicable,tests/postgres/support.ts,270,
+pg,PG-022,Passed,tests/databases.ts,184,
+pg,PG-022,Passed,tests/integration.ts,215,
+pg,PG-022,Passed,tests/integration.ts,359,
+pg,PG-022,Passed,tests/postgres/executor-types.spec.ts,30,
+pg,PG-023,Passed,tests/postgres/migrations.spec.ts,151,
+pg,PG-023,Passed,tests/postgres/support.ts,116,
+@prisma/client,PRISMA-001,Passed,tests/mysql/support.ts,151,
+@prisma/client,PRISMA-001,Passed,tests/postgres/support.ts,180,
+@prisma/client,PRISMA-006,Passed,package.json,1,
+@prisma/client,PRISMA-011,Passed,tests/mysql/support.ts,143,
+@prisma/client,PRISMA-011,Passed,tests/postgres/support.ts,172,
+@prisma/client,PRISMA-012,Passed,tests/mysql/support.ts,143,
+@prisma/client,PRISMA-012,Passed,tests/postgres/support.ts,172,
+@prisma/client,PRISMA-015,Passed,tests/mysql/support.ts,143,
+@prisma/client,PRISMA-015,Passed,tests/postgres/support.ts,172,
+@prisma/client,PRISMA-016,Passed,tests/mysql/support.ts,143,
+@prisma/client,PRISMA-016,Passed,tests/postgres/support.ts,172,
+@prisma/client,PRISMA-017,Passed,tests/mysql/support.ts,143,
+@prisma/client,PRISMA-017,Passed,tests/postgres/support.ts,172,
+@prisma/client,PRISMA-018,Passed,tests/mysql/support.ts,143,
+@prisma/client,PRISMA-018,Passed,tests/postgres/support.ts,172,
+@prisma/client,PRISMA-019,Passed,tests/mysql/support.ts,143,
+@prisma/client,PRISMA-019,Passed,tests/postgres/support.ts,172,
+rxjs,RXJS-007,Passed,lib/transports/client-proxy.transport.ts,40,
+rxjs,RXJS-008,Passed,tests/client-proxy.spec.ts,128,
+rxjs,RXJS-008,Passed,tests/handlers.spec.ts,269,
+rxjs,RXJS-008,Passed,tests/handlers.spec.ts,286,
+supertest,SUPERTEST-001,Passed,tests/http.integration.spec.ts,217,
+supertest,SUPERTEST-003,Passed,package.json,1,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,262,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,262,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,262,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,288,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,288,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,288,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,297,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,297,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,297,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,303,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,308,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,308,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,308,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,310,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,316,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,316,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,316,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,335,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,335,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,335,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,338,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,338,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,339,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,343,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,345,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,347,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,354,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,358,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,365,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,366,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,370,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,370,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,370,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,372,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,373,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,374,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,379,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,379,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,379,
+supertest,SUPERTEST-004,Passed,tests/http.integration.spec.ts,397,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,262,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,288,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,297,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,303,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,308,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,310,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,316,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,335,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,338,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,339,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,343,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,345,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,347,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,354,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,358,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,365,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,366,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,370,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,372,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,373,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,374,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,379,
+supertest,SUPERTEST-007,Passed,tests/http.integration.spec.ts,397,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,262,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,288,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,297,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,308,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,316,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,335,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,338,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,370,
+supertest,SUPERTEST-009,Passed,tests/http.integration.spec.ts,379,
+typeorm,TYPEORM-001,Passed,package.json,1,
+typeorm,TYPEORM-010,Open,tests/fixtures/typeorm/typeorm-outbox.store.ts,121,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-010,Open,tests/fixtures/typeorm/typeorm-outbox.store.ts,179,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-010,Open,tests/fixtures/typeorm/typeorm-outbox.store.ts,278,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,tests/fixtures/typeorm/data-source.ts,18,
+typeorm,TYPEORM-013,Passed,tests/integration.ts,247,
+typeorm,TYPEORM-013,Passed,tests/mysql/support.ts,125,
+typeorm,TYPEORM-013,Passed,tests/postgres/support.ts,154,
+vite,VITE-005,Passed,package.json,1,
+vitest,VITEST-007,Passed,package.json,1,
+mysql2,MYSQL2-004,Failed,,,location withheld

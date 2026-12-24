@@ -1,0 +1,72 @@
+library,rule,outcome,file,line,reason
+axios,AXIOS-003,Passed,packages/cache/src/guest-cache/guest-cache.warmer.ts,17,
+axios,AXIOS-003,Passed,packages/cache/src/guest-cache/guest-cache.warmer.ts,26,
+axios,AXIOS-005,Passed,packages/http/src/api/api.service.ts,22,
+axios,AXIOS-006,Passed,packages/cache/src/guest-cache/guest-cache.warmer.ts,17,
+axios,AXIOS-007,Passed,packages/cache/src/guest-cache/guest-cache.warmer.ts,26,
+axios,AXIOS-008,Passed,packages/http/src/api/api.service.ts,22,
+axios,AXIOS-009,Passed,packages/cache/src/guest-cache/guest-cache.warmer.ts,17,
+axios,AXIOS-010,Passed,packages/cache/src/guest-cache/guest-cache.warmer.ts,26,
+axios,AXIOS-011,Not applicable,packages/http/src/api/api.service.ts,22,
+axios,AXIOS-012,Not applicable,packages/cache/src/guest-cache/guest-cache.warmer.ts,17,
+axios,AXIOS-013,Not applicable,packages/cache/src/guest-cache/guest-cache.warmer.ts,26,
+ioredis,IOREDIS-003,Open,packages/cache/src/redis-cache/redis-cache.service.ts,1002,Unresolved argument of ioredis#default
+ioredis,IOREDIS-004,Passed,packages/cache/package.json,1,
+ioredis,IOREDIS-004,Passed,packages/redis/package.json,1,
+ioredis,IOREDIS-007,Open,packages/cache/src/redis-cache/redis-cache.service.ts,1002,Cannot verify ioredis#default lua
+ioredis,IOREDIS-008,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,71,
+ioredis,IOREDIS-008,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,113,
+ioredis,IOREDIS-008,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,1161,
+ioredis,IOREDIS-008,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,1188,
+ioredis,IOREDIS-009,Open,packages/cache/src/redlock/redlock.module.ts,72,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,packages/redis/src/redis.module.ts,49,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-010,Open,packages/cache/src/redlock/redlock.module.ts,72,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,packages/redis/src/redis.module.ts,49,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-011,Open,packages/cache/src/redlock/redlock.module.ts,72,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,packages/redis/src/redis.module.ts,49,Cannot verify ioredis#default name
+ioredis,IOREDIS-012,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,187,
+ioredis,IOREDIS-012,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,189,
+ioredis,IOREDIS-012,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,245,
+ioredis,IOREDIS-012,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,260,
+ioredis,IOREDIS-012,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,277,
+ioredis,IOREDIS-012,Passed,packages/cache/src/redis-cache/redis-cache.service.ts,724,
+ioredis,IOREDIS-012,Not applicable,packages/cache/src/redlock/redlock.service.ts,22,
+ioredis,IOREDIS-012,Not applicable,packages/cache/src/redlock/redlock.service.ts,80,
+ioredis,IOREDIS-012,Not applicable,packages/cache/src/redlock/redlock.service.ts,95,
+ioredis,IOREDIS-016,Open,packages/cache/src/redlock/redlock.module.ts,72,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,packages/redis/src/redis.module.ts,49,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-017,Open,packages/cache/src/redlock/redlock.module.ts,72,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,packages/redis/src/redis.module.ts,49,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,packages/cache/src/redlock/redlock.module.ts,72,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,packages/redis/src/redis.module.ts,49,Cannot verify ioredis#default himportFieldsets
+jsonwebtoken,JWT-003,Open,packages/auth/src/jwt.authenticate.guard.ts,37,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,packages/auth/src/jwt.authenticate.guard.ts,37,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-005,Passed,packages/auth/package.json,1,
+jsonwebtoken,JWT-009,Open,packages/auth/src/jwt.authenticate.guard.ts,37,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-010,Open,packages/auth/src/jwt.authenticate.guard.ts,37,Cannot verify jsonwebtoken#verify nonce
+jsonwebtoken,JWT-013,Open,packages/auth/src/jwt.authenticate.guard.ts,37,Cannot verify jsonwebtoken#verify clockTimestamp
+jsonwebtoken,JWT-014,Open,packages/auth/src/jwt.authenticate.guard.ts,37,Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-016,Open,packages/auth/src/jwt.authenticate.guard.ts,37,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-017,Open,packages/auth/src/jwt.authenticate.guard.ts,37,"Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore"
+@nestjs/core,NEST-LOG-001,Open,packages/common/src/utils/logger.initializer.ts,5,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-NODE-001,Passed,packages/cache/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/common/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/http/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/monitoring/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/rabbitmq/package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,packages/common/package.json,1,
+rxjs,RXJS-008,Open,packages/cache/src/interceptors/caching.interceptor.ts,56,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Passed,packages/cache/src/interceptors/caching.interceptor.ts,89,
+rxjs,RXJS-008,Passed,packages/http/src/interceptors/origin.interceptor.ts,39,
+rxjs,RXJS-008,Passed,packages/monitoring/src/interceptors/logging.interceptor.ts,48,
+rxjs,RXJS-008,Passed,packages/monitoring/src/interceptors/request.cpu.time.interceptor.ts,44,
+rxjs,RXJS-008,Passed,packages/rabbitmq/src/interceptors/rabbitmq-consumer-monitoring.interceptor.ts,37,
+rxjs,RXJS-011,Failed,packages/cache/src/interceptors/caching.interceptor.ts,4,
+rxjs,RXJS-011,Failed,packages/http/src/interceptors/cleanup.interceptor.ts,3,
+rxjs,RXJS-011,Failed,packages/http/src/interceptors/exclude.fields.interceptor.ts,3,
+rxjs,RXJS-011,Failed,packages/http/src/interceptors/extract.interceptor.ts,3,
+rxjs,RXJS-011,Failed,packages/http/src/interceptors/fields.interceptor.ts,4,
+rxjs,RXJS-011,Failed,packages/http/src/interceptors/origin.interceptor.ts,3,
+rxjs,RXJS-011,Failed,packages/monitoring/src/interceptors/logging.interceptor.ts,3,
+rxjs,RXJS-011,Failed,packages/monitoring/src/interceptors/request.cpu.time.interceptor.ts,3,
+rxjs,RXJS-011,Failed,packages/rabbitmq/src/interceptors/rabbitmq-consumer-monitoring.interceptor.ts,5,

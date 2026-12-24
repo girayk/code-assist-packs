@@ -1,0 +1,146 @@
+library,rule,outcome,file,line,reason
+jsonwebtoken,JWT-001,Passed,src/user/user.service.ts,109,
+jsonwebtoken,JWT-002,Open,src/user/user.service.ts,109,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-003,Open,src/user/auth.middleware.ts,21,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,src/user/user.decorator.ts,17,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,src/user/auth.middleware.ts,21,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,src/user/user.decorator.ts,17,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-006,Passed,src/user/user.service.ts,109,
+jsonwebtoken,JWT-007,Passed,src/user/user.service.ts,109,
+jsonwebtoken,JWT-008,Not applicable,src/user/user.service.ts,109,
+jsonwebtoken,JWT-009,Passed,src/user/auth.middleware.ts,21,
+jsonwebtoken,JWT-009,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-010,Not applicable,src/user/auth.middleware.ts,21,
+jsonwebtoken,JWT-010,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-011,Not applicable,src/user/user.service.ts,109,
+jsonwebtoken,JWT-012,Not applicable,src/user/user.service.ts,109,
+jsonwebtoken,JWT-013,Not applicable,src/user/auth.middleware.ts,21,
+jsonwebtoken,JWT-013,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-014,Not applicable,src/user/auth.middleware.ts,21,
+jsonwebtoken,JWT-014,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-015,Not applicable,src/user/user.service.ts,109,
+jsonwebtoken,JWT-016,Not applicable,src/user/auth.middleware.ts,21,
+jsonwebtoken,JWT-016,Open,src/user/user.decorator.ts,17,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-017,Not applicable,src/user/auth.middleware.ts,21,
+jsonwebtoken,JWT-017,Open,src/user/user.decorator.ts,17,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+@mikro-orm/core,MIKRO-012,Open,src/user/auth.middleware.ts,22,"Cannot verify @mikro-orm/mysql#EntityManager fields, exclude"
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,3,
+@nestjs/core,NEST-CTRL-002,Passed,src/article/article.controller.ts,12,
+@nestjs/core,NEST-CTRL-002,Passed,src/profile/profile.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,src/tag/tag.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,src/user/user.controller.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/app.module.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/article/article.controller.ts,16,
+@nestjs/core,NEST-DI-006,Open,src/article/article.service.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/article/article.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/article/article.service.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/article/article.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/profile/profile.controller.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/profile/profile.service.ts,10,Unresolved registration path declaration:src/user/user.repository.ts#UserRepository
+@nestjs/core,NEST-DI-006,Open,src/profile/profile.service.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/tag/tag.controller.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/tag/tag.service.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/user/user.controller.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/user/user.service.ts,15,Unresolved registration path declaration:src/user/user.repository.ts#UserRepository
+@nestjs/core,NEST-DI-006,Open,src/user/user.service.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/article/article.controller.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/article/article.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/article/article.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/article/article.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/article/article.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/profile/profile.controller.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/profile/profile.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/profile/profile.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/tag/tag.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/tag/tag.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/user/user.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/user/user.service.ts,15,
+@nestjs/core,NEST-DI-009,Open,src/user/user.service.ts,16,Unsupported or implicit key
+@mikro-orm/nestjs,NEST-MIKRO-001,Open,src/app.module.ts,14,Unresolved argument of @mikro-orm/nestjs#MikroOrmModule.forRoot
+@mikro-orm/nestjs,NEST-MIKRO-001,Passed,src/tag/tag.controller.spec.ts,17,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,src/article/article.service.ts,17,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,src/article/article.service.ts,19,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,src/article/article.service.ts,21,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,src/tag/tag.service.ts,10,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-001,Open,src/article/article.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/article/article.module.ts,14,
+@nestjs/core,NEST-MOD-001,Open,src/profile/profile.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/profile/profile.module.ts,12,
+@nestjs/core,NEST-MOD-001,Open,src/tag/tag.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/tag/tag.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,src/user/user.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-002,Open,src/article/article.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/article/article.module.ts,14,
+@nestjs/core,NEST-MOD-002,Open,src/profile/profile.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/profile/profile.module.ts,12,
+@nestjs/core,NEST-MOD-002,Open,src/tag/tag.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/tag/tag.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,src/user/user.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-003,Open,src/article/article.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/article/article.module.ts,14,
+@nestjs/core,NEST-MOD-003,Open,src/profile/profile.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/profile/profile.module.ts,12,
+@nestjs/core,NEST-MOD-003,Open,src/tag/tag.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/tag/tag.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,src/user/user.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-004,Open,src/article/article.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/article/article.module.ts,14,
+@nestjs/core,NEST-MOD-004,Open,src/profile/profile.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/profile/profile.module.ts,12,
+@nestjs/core,NEST-MOD-004,Open,src/tag/tag.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/tag/tag.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,src/user/user.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,14,
+@nestjs/core,NEST-MOD-005,Open,src/article/article.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/article/article.module.ts,14,
+@nestjs/core,NEST-MOD-005,Open,src/profile/profile.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/profile/profile.module.ts,12,
+@nestjs/core,NEST-MOD-005,Open,src/tag/tag.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/tag/tag.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,src/user/user.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/article/article.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/profile/profile.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/tag/tag.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/user/user.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/article/article.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/profile/profile.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/tag/tag.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/user/user.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/user/user.module.ts,10,
+@nestjs/core,NEST-MW-001,Passed,src/article/article.module.ts,20,
+@nestjs/core,NEST-MW-001,Passed,src/profile/profile.module.ts,17,
+@nestjs/core,NEST-MW-001,Passed,src/user/user.module.ts,17,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,18,
+@nestjs/core,NEST-PIPE-001,Open,src/user/user.controller.ts,26,Unresolved callable member transform
+@nestjs/core,NEST-PIPE-001,Open,src/user/user.controller.ts,37,Unresolved callable member transform
+@nestjs/testing,NEST-TEST-002,Passed,src/tag/tag.controller.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/user/test/user.controller.spec.ts,44,
+@nestjs/testing,NEST-TEST-002,Passed,src/user/test/user.service.spec.ts,44,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/user/test/user.controller.spec.ts,51,

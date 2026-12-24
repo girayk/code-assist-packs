@@ -1,0 +1,279 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/database.config.ts,26,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,13,
+@nestjs/cqrs,NEST-CQRS-001,Open,src/auth/commands/login/login.handler.ts,10,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,src/auth/commands/register/register.handler.ts,8,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,src/users/commands/create-user/create-user.handler.ts,11,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,src/users/queries/list-users/list-users.handler.ts,17,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/auth/commands/login/login.handler.ts,10,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/auth/commands/register/register.handler.ts,8,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/users/commands/create-user/create-user.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/users/queries/list-users/list-users.handler.ts,17,
+@nestjs/cqrs,NEST-CQRS-004,Open,src/auth/commands/register/register.handler.ts,16,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/auth/controllers/auth.controller.ts,60,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/auth/controllers/auth.controller.ts,84,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/users/controllers/users.controller.ts,84,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/users/controllers/users.controller.ts,78,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/controllers/auth.controller.ts,22,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/controllers/email-verification.controller.ts,27,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/controllers/google-auth.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/controllers/password-reset.controller.ts,18,
+@nestjs/core,NEST-CTRL-002,Passed,src/users/controllers/users.controller.ts,33,
+@nestjs/core,NEST-DI-002,Open,src/main.ts,11,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,11,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Open,src/auth/commands/login/login.handler.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/commands/login/login.handler.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/commands/login/login.handler.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/commands/register/register.handler.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/commands/register/register.handler.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/controllers/auth.controller.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/controllers/auth.controller.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/controllers/email-verification.controller.ts,31,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/controllers/email-verification.controller.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/controllers/google-auth.controller.ts,27,
+@nestjs/core,NEST-DI-006,Open,src/auth/controllers/password-reset.controller.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/email-verification.handler.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/email-verification.handler.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/email-verification.handler.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/google-account.resolver.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/google-account.resolver.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/google-oidc.client.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/jwt-auth.provider.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/jwt-auth.provider.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/password-reset.handler.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/password-reset.handler.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/providers/password-reset.handler.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/services/google-login.service.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/services/google-login.service.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/auth/services/google-login.service.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/auth/services/google-login.service.ts,22,
+@nestjs/core,NEST-DI-006,Open,src/auth/services/google-login.service.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/services/google-login.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/services/oidc-flow.store.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/users/commands/create-user/create-user.handler.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/users/commands/create-user/create-user.handler.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/users/controllers/users.controller.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/users/controllers/users.controller.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/users/queries/list-users/list-users.handler.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/auth/commands/login/login.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/auth/commands/login/login.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/auth/commands/login/login.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/auth/commands/register/register.handler.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/auth/commands/register/register.handler.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/auth/controllers/auth.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/auth/controllers/auth.controller.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/auth/controllers/email-verification.controller.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/auth/controllers/email-verification.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/auth/controllers/google-auth.controller.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/auth/controllers/password-reset.controller.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/email-verification.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/email-verification.handler.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/email-verification.handler.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/google-account.resolver.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/google-account.resolver.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/google-oidc.client.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/jwt-auth.provider.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/jwt-auth.provider.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/password-reset.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/password-reset.handler.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/auth/providers/password-reset.handler.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/auth/services/google-login.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/auth/services/google-login.service.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/auth/services/google-login.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/auth/services/google-login.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/auth/services/google-login.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/auth/services/google-login.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/auth/services/oidc-flow.store.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/users/commands/create-user/create-user.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/users/commands/create-user/create-user.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/users/controllers/users.controller.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/users/controllers/users.controller.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/users/queries/list-users/list-users.handler.ts,20,
+@nestjs/core,NEST-GUARD-001,Passed,src/users/controllers/users.controller.ts,44,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,20,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/config/authentication-config.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/config/mail-config.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/database/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/users/users.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,20,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/config/authentication-config.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/config/mail-config.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/database/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/users/users.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,20,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/config/authentication-config.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/config/mail-config.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/database/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/users/users.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,20,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/config/authentication-config.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/config/mail-config.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/database/database.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/users/users.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,20,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/config/authentication-config.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/config/mail-config.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/database/database.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/users/users.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,32,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,33,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,34,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,22,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,24,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,src/users/users.module.ts,11,
+@nestjs/core,NEST-MOD-008,Open,src/database/database.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-009,Open,src/database/database.module.ts,16,Unresolved local export token
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,29,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,40,
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,20,Unresolved callable member transform
+@nestjs/testing,NEST-TEST-002,Passed,src/auth/providers/jwt-auth.provider.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,test/users-list.e2e-spec.ts,36,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,src/auth/providers/jwt-auth.provider.spec.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/auth/commands/login/login.handler.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/auth/providers/email-verification.handler.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/auth/providers/jwt-auth.provider.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/auth/providers/password-reset.handler.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/auth/services/google-login.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/users/queries/list-users/list-users.handler.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/auth/commands/login/login.handler.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/auth/providers/email-verification.handler.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/auth/providers/jwt-auth.provider.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/auth/providers/password-reset.handler.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/auth/services/google-login.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/users/queries/list-users/list-users.handler.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/database/database.module.ts,10,
+@nestjs/core,NEST-VALIDATE-001,Passed,src/main.ts,20,
+@nestjs/core,NEST-VALIDATE-001,Passed,test/users-list.e2e-spec.ts,53,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-001,Passed,test/users-list.e2e-spec.ts,102,
+supertest,SUPERTEST-001,Passed,test/users-list.e2e-spec.ts,110,
+supertest,SUPERTEST-001,Passed,test/users-list.e2e-spec.ts,111,
+supertest,SUPERTEST-001,Passed,test/users-list.e2e-spec.ts,115,
+supertest,SUPERTEST-001,Passed,test/users-list.e2e-spec.ts,119,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,102,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,102,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,110,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,110,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,111,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,111,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,111,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,115,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,115,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,115,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,119,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,119,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,119,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,136,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,140,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,168,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,176,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,183,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,188,
+supertest,SUPERTEST-004,Passed,test/users-list.e2e-spec.ts,196,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,test/users-list.e2e-spec.ts,102,
+supertest,SUPERTEST-007,Passed,test/users-list.e2e-spec.ts,110,
+supertest,SUPERTEST-007,Passed,test/users-list.e2e-spec.ts,111,
+supertest,SUPERTEST-007,Passed,test/users-list.e2e-spec.ts,115,
+supertest,SUPERTEST-007,Passed,test/users-list.e2e-spec.ts,119,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,110,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,111,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,115,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,119,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,136,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,140,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,168,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,176,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,183,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,188,
+supertest,SUPERTEST-009,Passed,test/users-list.e2e-spec.ts,196,
+typeorm,TYPEORM-009,Open,src/auth/commands/login/login.handler.ts,33,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/auth/providers/email-verification.handler.ts,32,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/auth/providers/password-reset.handler.ts,34,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-013,Open,src/database/data-source.ts,6,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,test/users-list.e2e-spec.ts,42,
+zod,ZOD-027,Passed,src/auth/controllers/email-verification.controller.ts,24,
+zod,ZOD-027,Passed,src/auth/controllers/password-reset.controller.ts,12,
+zod,ZOD-027,Passed,src/auth/controllers/password-reset.controller.ts,13,
+zod,ZOD-027,Passed,src/auth/dtos/google-auth.dto.ts,3,
+zod,ZOD-027,Passed,src/auth/dtos/google-auth.dto.ts,9,
+zod,ZOD-027,Passed,src/auth/dtos/login.dto.ts,3,
+zod,ZOD-027,Passed,src/auth/dtos/register.dto.ts,3,
+zod,ZOD-027,Passed,src/users/dtos/list-users.dto.ts,16,
+zod,ZOD-029,Passed,src/users/dtos/list-users.dto.ts,20,
+zod,ZOD-029,Passed,src/users/dtos/list-users.dto.ts,21,
+zod,ZOD-056,Passed,src/auth/controllers/email-verification.controller.ts,24,
+zod,ZOD-056,Passed,src/auth/controllers/password-reset.controller.ts,14,
+zod,ZOD-056,Passed,src/auth/controllers/password-reset.controller.ts,15,
+zod,ZOD-056,Passed,src/auth/dtos/email.dto.ts,3,
+zod,ZOD-056,Passed,src/auth/dtos/google-auth.dto.ts,4,
+zod,ZOD-056,Passed,src/auth/dtos/google-auth.dto.ts,5,
+zod,ZOD-056,Passed,src/auth/dtos/google-auth.dto.ts,10,
+zod,ZOD-056,Passed,src/auth/dtos/login.dto.ts,5,
+zod,ZOD-056,Passed,src/auth/dtos/register.dto.ts,4,
+zod,ZOD-056,Passed,src/auth/dtos/register.dto.ts,6,
+zod,ZOD-056,Passed,src/users/dtos/create-user.dto.ts,5,
+zod,ZOD-056,Passed,src/users/dtos/create-user.dto.ts,6,
+zod,ZOD-056,Passed,src/users/dtos/create-user.dto.ts,7,
+zod,ZOD-056,Passed,src/users/dtos/create-user.dto.ts,9,
+zod,ZOD-056,Passed,src/users/dtos/list-users.dto.ts,10,
+zod,ZOD-056,Passed,src/users/dtos/list-users.dto.ts,19,

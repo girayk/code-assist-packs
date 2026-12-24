@@ -1,0 +1,346 @@
+library,rule,outcome,file,line,reason
+bullmq,BULLMQ-005,Open,libs/common/src/mail/mail.service.ts,18,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,libs/common/src/mail/mail.service.ts,18,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,libs/common/src/mail/mail.service.ts,18,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,libs/common/src/mail/mail.service.ts,18,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Open,libs/common/src/mail/mail.service.ts,18,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,libs/common/src/mail/mail.service.ts,18,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+drizzle-orm,DRIZZLE-001,Passed,libs/repositories/src/schema/email-verification.schema.ts,5,
+drizzle-orm,DRIZZLE-001,Passed,libs/repositories/src/schema/rbac.schema.ts,12,
+drizzle-orm,DRIZZLE-001,Passed,libs/repositories/src/schema/rbac.schema.ts,24,
+drizzle-orm,DRIZZLE-001,Passed,libs/repositories/src/schema/rbac.schema.ts,39,
+drizzle-orm,DRIZZLE-001,Passed,libs/repositories/src/schema/rbac.schema.ts,69,
+drizzle-orm,DRIZZLE-001,Passed,libs/repositories/src/schema/reset-password-token.schema.ts,5,
+drizzle-orm,DRIZZLE-001,Passed,libs/repositories/src/schema/user.schema.ts,30,
+drizzle-orm,DRIZZLE-004,Passed,libs/repositories/src/schema/email-verification.schema.ts,28,
+drizzle-orm,DRIZZLE-004,Passed,libs/repositories/src/schema/rbac.schema.ts,19,
+drizzle-orm,DRIZZLE-004,Passed,libs/repositories/src/schema/rbac.schema.ts,32,
+drizzle-orm,DRIZZLE-004,Passed,libs/repositories/src/schema/rbac.schema.ts,55,
+drizzle-orm,DRIZZLE-004,Passed,libs/repositories/src/schema/rbac.schema.ts,86,
+drizzle-orm,DRIZZLE-004,Passed,libs/repositories/src/schema/reset-password-token.schema.ts,28,
+drizzle-orm,DRIZZLE-004,Passed,libs/repositories/src/schema/user.schema.ts,68,
+drizzle-orm,DRIZZLE-006,Passed,src/profile/profile.service.ts,44,
+drizzle-orm,DRIZZLE-006,Passed,src/settings/users/users.service.ts,290,
+drizzle-orm,DRIZZLE-007,Passed,src/auth/auth.service.ts,204,
+drizzle-orm,DRIZZLE-007,Passed,src/auth/auth.service.ts,264,
+drizzle-orm,DRIZZLE-007,Passed,src/auth/auth.service.ts,314,
+drizzle-orm,DRIZZLE-007,Passed,src/auth/auth.service.ts,348,
+drizzle-orm,DRIZZLE-007,Passed,src/auth/auth.service.ts,433,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/permissions/permissions.service.ts,46,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/permissions/permissions.service.ts,81,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/permissions/permissions.service.ts,102,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/roles/roles.service.ts,67,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/roles/roles.service.ts,125,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/roles/roles.service.ts,136,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/users/users.service.ts,70,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/users/users.service.ts,211,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/users/users.service.ts,248,
+drizzle-orm,DRIZZLE-007,Passed,src/settings/users/users.service.ts,268,
+drizzle-orm,DRIZZLE-010,Passed,libs/repositories/src/index.ts,34,
+drizzle-orm,DRIZZLE-012,Passed,src/health/health.controller.ts,31,
+drizzle-orm,DRIZZLE-012,Passed,src/profile/profile.service.ts,44,
+drizzle-orm,DRIZZLE-012,Passed,src/profile/profile.service.ts,44,
+drizzle-orm,DRIZZLE-012,Passed,src/settings/users/users.service.ts,142,
+drizzle-orm,DRIZZLE-012,Passed,src/settings/users/users.service.ts,290,
+drizzle-orm,DRIZZLE-012,Passed,src/settings/users/users.service.ts,290,
+drizzle-orm,DRIZZLE-012,Passed,src/settings/users/users.service.ts,307,
+drizzle-orm,DRIZZLE-018,Passed,src/settings/users/users.service.ts,142,
+drizzle-orm,DRIZZLE-018,Passed,src/settings/users/users.service.ts,307,
+drizzle-orm,DRIZZLE-019,Passed,src/profile/profile.service.ts,44,
+drizzle-orm,DRIZZLE-019,Passed,src/settings/users/users.service.ts,290,
+drizzle-orm,DRIZZLE-025,Passed,libs/repositories/src/repositories/permission.repository.ts,191,
+drizzle-orm,DRIZZLE-025,Passed,src/auth/auth.service.ts,284,
+drizzle-orm,DRIZZLE-025,Passed,src/auth/auth.service.ts,370,
+drizzle-orm,DRIZZLE-025,Passed,src/auth/auth.service.ts,395,
+drizzle-orm,DRIZZLE-025,Passed,src/profile/profile.service.ts,23,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/permissions/permissions.service.ts,72,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/permissions/permissions.service.ts,93,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/roles/roles.service.ts,38,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/roles/roles.service.ts,52,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/roles/roles.service.ts,93,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/roles/roles.service.ts,110,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/users/users.service.ts,49,
+drizzle-orm,DRIZZLE-025,Passed,src/settings/users/users.service.ts,196,
+jsonwebtoken,JWT-001,Passed,libs/utils/src/jwt/jwt.utils.ts,24,
+jsonwebtoken,JWT-001,Passed,libs/utils/src/jwt/jwt.utils.ts,34,
+jsonwebtoken,JWT-002,Open,libs/utils/src/jwt/jwt.utils.ts,24,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-002,Open,libs/utils/src/jwt/jwt.utils.ts,34,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-003,Open,libs/utils/src/jwt/jwt.utils.ts,49,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,libs/utils/src/jwt/jwt.utils.ts,62,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,libs/utils/src/jwt/jwt.utils.ts,49,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,libs/utils/src/jwt/jwt.utils.ts,62,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-006,Passed,libs/utils/src/jwt/jwt.utils.ts,24,
+jsonwebtoken,JWT-006,Passed,libs/utils/src/jwt/jwt.utils.ts,34,
+jsonwebtoken,JWT-007,Passed,libs/utils/src/jwt/jwt.utils.ts,24,
+jsonwebtoken,JWT-007,Passed,libs/utils/src/jwt/jwt.utils.ts,34,
+jsonwebtoken,JWT-008,Passed,libs/utils/src/jwt/jwt.utils.ts,24,
+jsonwebtoken,JWT-008,Passed,libs/utils/src/jwt/jwt.utils.ts,34,
+jsonwebtoken,JWT-009,Passed,libs/utils/src/jwt/jwt.utils.ts,49,
+jsonwebtoken,JWT-009,Passed,libs/utils/src/jwt/jwt.utils.ts,62,
+jsonwebtoken,JWT-010,Not applicable,libs/utils/src/jwt/jwt.utils.ts,49,
+jsonwebtoken,JWT-010,Not applicable,libs/utils/src/jwt/jwt.utils.ts,62,
+jsonwebtoken,JWT-011,Passed,libs/utils/src/jwt/jwt.utils.ts,24,
+jsonwebtoken,JWT-011,Passed,libs/utils/src/jwt/jwt.utils.ts,34,
+jsonwebtoken,JWT-012,Passed,libs/utils/src/jwt/jwt.utils.ts,24,
+jsonwebtoken,JWT-012,Passed,libs/utils/src/jwt/jwt.utils.ts,34,
+jsonwebtoken,JWT-013,Not applicable,libs/utils/src/jwt/jwt.utils.ts,49,
+jsonwebtoken,JWT-013,Not applicable,libs/utils/src/jwt/jwt.utils.ts,62,
+jsonwebtoken,JWT-014,Not applicable,libs/utils/src/jwt/jwt.utils.ts,49,
+jsonwebtoken,JWT-014,Not applicable,libs/utils/src/jwt/jwt.utils.ts,62,
+jsonwebtoken,JWT-015,Passed,libs/utils/src/jwt/jwt.utils.ts,24,
+jsonwebtoken,JWT-015,Passed,libs/utils/src/jwt/jwt.utils.ts,34,
+jsonwebtoken,JWT-016,Not applicable,libs/utils/src/jwt/jwt.utils.ts,49,
+jsonwebtoken,JWT-016,Not applicable,libs/utils/src/jwt/jwt.utils.ts,62,
+jsonwebtoken,JWT-017,Not applicable,libs/utils/src/jwt/jwt.utils.ts,49,
+jsonwebtoken,JWT-017,Not applicable,libs/utils/src/jwt/jwt.utils.ts,62,
+@nestjs/cache-manager,NEST-CACHE-002,Passed,libs/common/src/cache/cache.module.ts,28,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,10,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/auth.controller.ts,24,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,12,
+@nestjs/core,NEST-CTRL-002,Passed,src/profile/profile.controller.ts,16,
+@nestjs/core,NEST-CTRL-002,Passed,src/settings/permissions/permissions.controller.ts,37,
+@nestjs/core,NEST-CTRL-002,Passed,src/settings/roles/roles.controller.ts,34,
+@nestjs/core,NEST-CTRL-002,Passed,src/settings/users/users.controller.ts,41,
+@nestjs/core,NEST-DI-006,Open,libs/common/src/cache/cache.service.ts,9,unavailable value CACHE_MANAGER at libs/common/src/cache/cache.service.ts:9
+@nestjs/core,NEST-DI-006,Open,libs/common/src/guards/auth/auth.guard.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,libs/common/src/guards/permission/permission.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,libs/common/src/guards/role/role.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,libs/common/src/mail/mail.processor.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,libs/common/src/mail/mail.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,libs/common/src/mail/mail.service.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,libs/common/src/strategies/auth.strategy.ts,16,
+@nestjs/core,NEST-DI-006,Open,src/app.controller.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,28,
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.controller.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,46,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,47,
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.service.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/profile/profile.controller.ts,21,
+@nestjs/core,NEST-DI-006,Open,src/profile/profile.controller.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/profile/profile.service.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/profile/profile.service.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/settings/permissions/permissions.controller.ts,43,
+@nestjs/core,NEST-DI-006,Open,src/settings/permissions/permissions.controller.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/settings/permissions/permissions.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/settings/roles/roles.controller.ts,39,
+@nestjs/core,NEST-DI-006,Open,src/settings/roles/roles.controller.ts,40,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/settings/roles/roles.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/settings/roles/roles.service.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/settings/users/users.controller.ts,46,
+@nestjs/core,NEST-DI-006,Open,src/settings/users/users.controller.ts,47,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/settings/users/users.service.ts,31,
+@nestjs/core,NEST-DI-006,Open,src/settings/users/users.service.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/settings/users/users.service.ts,33,
+@nestjs/core,NEST-DI-009,Open,libs/common/src/cache/cache.service.ts,9,unavailable value CACHE_MANAGER at libs/common/src/cache/cache.service.ts:9
+@nestjs/core,NEST-DI-009,Open,libs/common/src/guards/auth/auth.guard.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,libs/common/src/guards/permission/permission.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,libs/common/src/guards/role/role.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,libs/common/src/mail/mail.processor.ts,20,
+@nestjs/core,NEST-DI-009,Passed,libs/common/src/mail/mail.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,libs/common/src/mail/mail.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,libs/common/src/strategies/auth.strategy.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,47,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/profile/profile.controller.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/profile/profile.controller.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/profile/profile.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/profile/profile.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/settings/permissions/permissions.controller.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/settings/permissions/permissions.controller.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/settings/permissions/permissions.service.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/settings/roles/roles.controller.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/settings/roles/roles.controller.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/settings/roles/roles.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/settings/roles/roles.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/settings/users/users.controller.ts,46,
+@nestjs/core,NEST-DI-009,Passed,src/settings/users/users.controller.ts,47,
+@nestjs/core,NEST-DI-009,Passed,src/settings/users/users.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/settings/users/users.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/settings/users/users.service.ts,33,
+@nestjs/core,NEST-GLOBAL-001,Open,libs/common/src/common.module.ts,22,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-001,Not applicable,libs/common/src/common.module.ts,23,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,libs/common/src/common.module.ts,24,
+@nestjs/core,NEST-GLOBAL-001,Open,libs/common/src/throttler/throttler.module.ts,22,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,libs/common/src/common.module.ts,22,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Not applicable,libs/common/src/common.module.ts,23,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,libs/common/src/common.module.ts,24,
+@nestjs/core,NEST-GLOBAL-002,Open,libs/common/src/throttler/throttler.module.ts,22,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,libs/common/src/common.module.ts,22,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Passed,libs/common/src/common.module.ts,23,
+@nestjs/core,NEST-GLOBAL-003,Passed,libs/common/src/common.module.ts,24,
+@nestjs/core,NEST-GLOBAL-003,Open,libs/common/src/throttler/throttler.module.ts,22,Unresolved shared registration
+@nestjs/terminus,NEST-HEALTH-002,Open,src/health/health.controller.ts,33,Unresolved unit value
+@nestjs/core,NEST-MOD-001,Open,libs/common/src/cache/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/common/src/common.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,libs/common/src/common.module.ts,29,
+@nestjs/core,NEST-MOD-001,Passed,libs/common/src/common.module.ts,30,
+@nestjs/core,NEST-MOD-001,Passed,libs/common/src/common.module.ts,31,
+@nestjs/core,NEST-MOD-001,Passed,libs/common/src/common.module.ts,32,
+@nestjs/core,NEST-MOD-001,Open,libs/common/src/i18n/i18n.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/common/src/mail/mail.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/common/src/mail/mail.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,libs/common/src/throttler/throttler.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/profile/profile.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/settings/settings.module.ts,9,
+@nestjs/core,NEST-MOD-001,Passed,src/settings/settings.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/settings/settings.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,src/settings/settings.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/settings/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,libs/common/src/cache/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/common/src/common.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,libs/common/src/common.module.ts,29,
+@nestjs/core,NEST-MOD-002,Passed,libs/common/src/common.module.ts,30,
+@nestjs/core,NEST-MOD-002,Passed,libs/common/src/common.module.ts,31,
+@nestjs/core,NEST-MOD-002,Passed,libs/common/src/common.module.ts,32,
+@nestjs/core,NEST-MOD-002,Open,libs/common/src/i18n/i18n.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/common/src/mail/mail.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/common/src/mail/mail.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,libs/common/src/throttler/throttler.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/profile/profile.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/settings/settings.module.ts,9,
+@nestjs/core,NEST-MOD-002,Passed,src/settings/settings.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/settings/settings.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,src/settings/settings.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/settings/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,libs/common/src/cache/cache.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/common/src/common.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,libs/common/src/common.module.ts,29,
+@nestjs/core,NEST-MOD-003,Passed,libs/common/src/common.module.ts,30,
+@nestjs/core,NEST-MOD-003,Passed,libs/common/src/common.module.ts,31,
+@nestjs/core,NEST-MOD-003,Passed,libs/common/src/common.module.ts,32,
+@nestjs/core,NEST-MOD-003,Open,libs/common/src/i18n/i18n.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/common/src/mail/mail.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/common/src/mail/mail.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,libs/common/src/throttler/throttler.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,src/health/health.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/profile/profile.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/settings/settings.module.ts,9,
+@nestjs/core,NEST-MOD-003,Passed,src/settings/settings.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/settings/settings.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,src/settings/settings.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/settings/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,libs/common/src/cache/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/common/src/common.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,libs/common/src/common.module.ts,29,
+@nestjs/core,NEST-MOD-004,Passed,libs/common/src/common.module.ts,30,
+@nestjs/core,NEST-MOD-004,Passed,libs/common/src/common.module.ts,31,
+@nestjs/core,NEST-MOD-004,Passed,libs/common/src/common.module.ts,32,
+@nestjs/core,NEST-MOD-004,Open,libs/common/src/i18n/i18n.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/common/src/mail/mail.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/common/src/mail/mail.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,libs/common/src/throttler/throttler.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,src/health/health.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/profile/profile.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/settings/settings.module.ts,9,
+@nestjs/core,NEST-MOD-004,Passed,src/settings/settings.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/settings/settings.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,src/settings/settings.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/settings/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,libs/common/src/cache/cache.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/common/src/common.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,libs/common/src/common.module.ts,29,
+@nestjs/core,NEST-MOD-005,Passed,libs/common/src/common.module.ts,30,
+@nestjs/core,NEST-MOD-005,Passed,libs/common/src/common.module.ts,31,
+@nestjs/core,NEST-MOD-005,Passed,libs/common/src/common.module.ts,32,
+@nestjs/core,NEST-MOD-005,Open,libs/common/src/i18n/i18n.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/common/src/mail/mail.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/common/src/mail/mail.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,libs/common/src/throttler/throttler.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,src/health/health.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/profile/profile.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/settings/settings.module.ts,9,
+@nestjs/core,NEST-MOD-005,Passed,src/settings/settings.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/settings/settings.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,src/settings/settings.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/settings/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/cache/cache.module.ts,44,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/common.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/common.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/common.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/common.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/common.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/mail/mail.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/mail/mail.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,libs/common/src/throttler/throttler.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/profile/profile.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/settings/permissions/permissions.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/settings/roles/roles.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/settings/users/users.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/profile/profile.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/settings/permissions/permissions.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/settings/roles/roles.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/settings/users/users.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,libs/common/src/cache/cache.module.ts,45,
+@nestjs/core,NEST-MOD-008,Passed,libs/common/src/common.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,libs/common/src/common.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,libs/common/src/mail/mail.module.ts,68,
+@nestjs/passport,NEST-PASSPORT-001,Open,libs/common/src/strategies/auth.strategy.ts,15,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,22,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Passed,libs/common/src/common.module.ts,22,
+@nestjs/core,NEST-PRV-001,Passed,libs/common/src/common.module.ts,23,
+@nestjs/core,NEST-PRV-001,Passed,libs/common/src/common.module.ts,24,
+@nestjs/core,NEST-PRV-001,Open,libs/common/src/throttler/throttler.module.ts,22,Unresolved registration strategy
+@nestjs/bullmq,NEST-QUEUE-001,Open,libs/common/src/mail/mail.processor.ts,17,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-004,Passed,libs/common/src/mail/mail.service.ts,12,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,libs/common/src/mail/mail.module.ts,49,
+@nestjs/core,NEST-REFLECTOR-001,Open,libs/common/src/guards/auth/auth.guard.ts,25,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,libs/common/src/guards/permission/permission.guard.ts,21,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,libs/common/src/guards/role/role.guard.ts,20,Unresolved argument of @nestjs/core#Reflector
+@nestjs/serve-static,NEST-STATIC-002,Open,src/app.module.ts,13,Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot

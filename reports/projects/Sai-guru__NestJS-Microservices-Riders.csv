@@ -1,0 +1,179 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,apps/gateway/src/gateway.module.ts,15,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/gateway/src/gateway.module.ts,15,
+@nestjs/config,NEST-CONFIG-005,Passed,apps/gateway/src/gateway.module.ts,15,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/auth/auth.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,apps/gateway/src/gateway.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,apps/nestjs-microservices-Riders/src/app.controller.ts,4,
+@nestjs/core,NEST-DI-006,Passed,apps/catalog/src/catalog.controller.ts,7,
+@nestjs/core,NEST-DI-006,Passed,apps/gateway/src/auth/auth.controller.ts,8,
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/auth/jwt-auth-guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/gateway/src/auth/jwt-auth-guard.ts,15,
+@nestjs/core,NEST-DI-006,Passed,apps/gateway/src/auth/jwt-auth-guard.ts,16,
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/gateway.controller.ts,11,Unresolved registration path string:CATALOG_CLIENT
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/gateway.controller.ts,12,Unresolved registration path string:SEARCH_CLIENT
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/gateway.controller.ts,13,Unresolved registration path string:MEDIA_CLIENT
+@nestjs/core,NEST-DI-006,Passed,apps/gateway/src/gateway.controller.ts,14,
+@nestjs/core,NEST-DI-006,Open,apps/gateway/src/users/user.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/media/src/media.controller.ts,7,
+@nestjs/core,NEST-DI-006,Passed,apps/nestjs-microservices-Riders/src/app.controller.ts,6,
+@nestjs/core,NEST-DI-006,Passed,apps/search/src/search.controller.ts,7,
+@nestjs/core,NEST-DI-009,Passed,apps/catalog/src/catalog.controller.ts,7,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/auth/auth.controller.ts,8,
+@nestjs/core,NEST-DI-009,Open,apps/gateway/src/auth/jwt-auth-guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/auth/jwt-auth-guard.ts,15,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/auth/jwt-auth-guard.ts,16,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/gateway.controller.ts,11,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/gateway.controller.ts,12,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/gateway.controller.ts,13,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/gateway.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,apps/gateway/src/users/user.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,apps/media/src/media.controller.ts,7,
+@nestjs/core,NEST-DI-009,Passed,apps/nestjs-microservices-Riders/src/app.controller.ts,6,
+@nestjs/core,NEST-DI-009,Passed,apps/search/src/search.controller.ts,7,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,apps/gateway/src/auth/auth.module.ts,13,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,apps/gateway/src/auth/auth.module.ts,13,
+@nestjs/core,NEST-GLOBAL-003,Passed,apps/gateway/src/auth/auth.module.ts,13,
+@nestjs/core,NEST-LIFE-001,Passed,apps/catalog/src/main.ts,54,
+@nestjs/core,NEST-LIFE-001,Passed,apps/gateway/src/main.ts,14,
+@nestjs/core,NEST-LIFE-001,Passed,apps/media/src/main.ts,44,
+@nestjs/core,NEST-LIFE-001,Passed,apps/search/src/main.ts,43,
+@nestjs/core,NEST-MOD-001,Passed,apps/gateway/src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,apps/gateway/src/gateway.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/gateway/src/gateway.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/gateway/src/gateway.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-001,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-001,Open,apps/gateway/src/users/user.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/nestjs-microservices-Riders/src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/gateway/src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,apps/gateway/src/gateway.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/gateway/src/gateway.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/gateway/src/gateway.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-002,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-002,Open,apps/gateway/src/users/user.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/nestjs-microservices-Riders/src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/gateway/src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,apps/gateway/src/gateway.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/gateway/src/gateway.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/gateway/src/gateway.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-003,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-003,Open,apps/gateway/src/users/user.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/nestjs-microservices-Riders/src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Passed,apps/gateway/src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,apps/gateway/src/gateway.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/gateway/src/gateway.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/gateway/src/gateway.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-004,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-004,Open,apps/gateway/src/users/user.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/nestjs-microservices-Riders/src/app.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/gateway/src/auth/auth.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,apps/gateway/src/gateway.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/gateway/src/gateway.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/gateway/src/gateway.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-005,Passed,apps/gateway/src/gateway.module.ts,62,
+@nestjs/core,NEST-MOD-005,Open,apps/gateway/src/users/user.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/nestjs-microservices-Riders/src/app.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,apps/catalog/src/catalog.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,apps/gateway/src/auth/auth.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,apps/gateway/src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,apps/gateway/src/gateway.module.ts,67,
+@nestjs/core,NEST-MOD-006,Passed,apps/gateway/src/users/user.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,apps/media/src/media.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,apps/nestjs-microservices-Riders/src/app.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,apps/search/src/search.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,apps/catalog/src/catalog.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/auth/auth.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,apps/gateway/src/gateway.module.ts,66,
+@nestjs/core,NEST-MOD-007,Passed,apps/media/src/media.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,apps/nestjs-microservices-Riders/src/app.module.ts,18,
+@nestjs/core,NEST-MOD-007,Passed,apps/search/src/search.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,apps/gateway/src/auth/auth.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,apps/gateway/src/users/user.module.ts,15,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,apps/gateway/src/users/user.module.ts,10,
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,apps/gateway/src/users/user.service.ts,17,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,apps/gateway/src/users/user.service.ts,17,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,apps/gateway/src/users/user.schema.ts,34,
+@nestjs/microservices,NEST-MS-001,Passed,apps/catalog/src/catalog.controller.ts,14,
+@nestjs/microservices,NEST-MS-001,Passed,apps/media/src/media.controller.ts,14,
+@nestjs/microservices,NEST-MS-001,Passed,apps/search/src/search.controller.ts,14,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/catalog/src/catalog.controller.ts,14,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/media/src/media.controller.ts,14,
+@nestjs/microservices,NEST-MS-002,Not applicable,apps/search/src/search.controller.ts,14,
+@nestjs/core,NEST-PRV-001,Passed,apps/gateway/src/auth/auth.module.ts,13,
+@nestjs/core,NEST-REFLECTOR-001,Open,apps/gateway/src/auth/jwt-auth-guard.ts,23,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,apps/gateway/src/auth/jwt-auth-guard.ts,66,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-RESP-001,Open,apps/gateway/src/auth/auth.controller.ts,10,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/gateway/src/gateway.controller.ts,17,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/nestjs-microservices-Riders/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/gateway/src/auth/auth.controller.ts,10,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/gateway/src/gateway.controller.ts,17,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/nestjs-microservices-Riders/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/gateway/src/auth/auth.controller.ts,10,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/gateway/src/gateway.controller.ts,17,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/nestjs-microservices-Riders/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/gateway/src/auth/auth.controller.ts,10,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/gateway/src/gateway.controller.ts,17,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/nestjs-microservices-Riders/src/app.controller.ts,8,Unresolved application route settings
+@nestjs/testing,NEST-TEST-001,Open,apps/catalog/src/catalog.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/catalog/src/catalog.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/gateway/src/gateway.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/gateway/src/gateway.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/media/src/media.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/media/src/media.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/nestjs-microservices-Riders/src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/nestjs-microservices-Riders/src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/search/src/search.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,apps/search/src/search.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,apps/catalog/src/catalog.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,apps/catalog/test/app.e2e-spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/src/gateway.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,apps/gateway/test/app.e2e-spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,apps/media/src/media.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,apps/media/test/app.e2e-spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,apps/nestjs-microservices-Riders/src/app.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,apps/search/src/search.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,apps/search/test/app.e2e-spec.ts,11,
+@nestjs/core,NEST-VALIDATE-002,Passed,libs/rpc/src/rpc.setup.ts,7,
+rxjs,RXJS-006,Passed,apps/gateway/src/gateway.controller.ts,39,
+supertest,SUPERTEST-001,Passed,apps/catalog/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-001,Passed,apps/gateway/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-001,Passed,apps/media/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-001,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-001,Passed,apps/search/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/catalog/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/catalog/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/catalog/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/gateway/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/media/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/media/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/media/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/search/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/search/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,apps/search/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,apps/catalog/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,apps/gateway/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,apps/media/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,apps/search/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/catalog/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/catalog/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/gateway/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/media/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/media/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/nestjs-microservices-Riders/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/search/test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,apps/search/test/app.e2e-spec.ts,20,

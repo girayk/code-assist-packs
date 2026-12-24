@@ -1,0 +1,1823 @@
+library,rule,outcome,file,line,reason
+graphql,GRAPHQL-001,Passed,api-gateway/package.json,1,
+graphql,GRAPHQL-001,Passed,web-app/package.json,1,
+graphql,GRAPHQL-014,Passed,api-gateway/src/auth/rate-limiter.ts,87,
+graphql,GRAPHQL-014,Passed,api-gateway/src/graphql/errors.spec.ts,14,
+graphql,GRAPHQL-014,Passed,api-gateway/src/graphql/errors.spec.ts,75,
+graphql,GRAPHQL-014,Passed,api-gateway/src/graphql/errors.ts,64,
+graphql,GRAPHQL-014,Passed,api-gateway/src/graphql/errors.ts,67,
+graphql,GRAPHQL-014,Passed,api-gateway/src/graphql/errors.ts,98,
+graphql,GRAPHQL-014,Open,api-gateway/src/search/search.resolver.ts,103,Unresolved argument of graphql#GraphQLError
+graphql,GRAPHQL-015,Passed,api-gateway/src/auth/rate-limiter.ts,87,
+graphql,GRAPHQL-015,Open,api-gateway/src/graphql/errors.spec.ts,14,Cannot verify graphql#GraphQLError originalError
+graphql,GRAPHQL-015,Passed,api-gateway/src/graphql/errors.spec.ts,75,
+graphql,GRAPHQL-015,Passed,api-gateway/src/graphql/errors.ts,64,
+graphql,GRAPHQL-015,Passed,api-gateway/src/graphql/errors.ts,67,
+graphql,GRAPHQL-015,Passed,api-gateway/src/graphql/errors.ts,98,
+graphql,GRAPHQL-015,Open,api-gateway/src/search/search.resolver.ts,103,Cannot verify graphql#GraphQLError originalError
+graphql,GRAPHQL-016,Passed,api-gateway/src/app.e2e.spec.ts,218,
+graphql,GRAPHQL-016,Open,api-gateway/src/app.e2e.spec.ts,223,Cannot verify graphql#parse maxTokens
+graphql,GRAPHQL-016,Passed,api-gateway/src/graphql/operation-tracing.spec.ts,16,
+graphql,GRAPHQL-016,Open,api-gateway/src/graphql/operation-tracing.spec.ts,116,Cannot verify graphql#parse maxTokens
+graphql,GRAPHQL-017,Passed,api-gateway/src/app.e2e.spec.ts,218,
+graphql,GRAPHQL-017,Passed,api-gateway/src/app.e2e.spec.ts,223,
+graphql,GRAPHQL-017,Passed,api-gateway/src/graphql/operation-tracing.spec.ts,16,
+graphql,GRAPHQL-017,Open,api-gateway/src/graphql/operation-tracing.spec.ts,116,Cannot verify graphql#parse noLocation
+graphql,GRAPHQL-018,Passed,api-gateway/src/app.e2e.spec.ts,218,
+graphql,GRAPHQL-018,Passed,api-gateway/src/app.e2e.spec.ts,223,
+graphql,GRAPHQL-018,Passed,api-gateway/src/graphql/operation-tracing.spec.ts,16,
+graphql,GRAPHQL-018,Open,api-gateway/src/graphql/operation-tracing.spec.ts,116,Cannot verify graphql#parse allowEmptySelectionSets
+graphql,GRAPHQL-019,Passed,api-gateway/src/app.e2e.spec.ts,225,
+graphql,GRAPHQL-020,Passed,api-gateway/src/app.e2e.spec.ts,225,
+ioredis,IOREDIS-004,Passed,api-gateway/package.json,1,
+ioredis,IOREDIS-004,Passed,microservices/comments-svc/package.json,1,
+ioredis,IOREDIS-004,Passed,microservices/posts-svc/package.json,1,
+ioredis,IOREDIS-004,Passed,microservices/users-svc/package.json,1,
+ioredis,IOREDIS-008,Passed,microservices/comments-svc/src/cache/entity-cache.ts,137,
+ioredis,IOREDIS-008,Passed,microservices/comments-svc/src/cache/entity-cache.ts,155,
+ioredis,IOREDIS-008,Passed,microservices/posts-svc/src/cache/entity-cache.ts,137,
+ioredis,IOREDIS-008,Passed,microservices/posts-svc/src/cache/entity-cache.ts,155,
+ioredis,IOREDIS-008,Passed,microservices/users-svc/src/cache/entity-cache.ts,137,
+ioredis,IOREDIS-008,Passed,microservices/users-svc/src/cache/entity-cache.ts,155,
+ioredis,IOREDIS-009,Open,api-gateway/src/commons/commons.module.ts,26,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,api-gateway/src/commons/commons.module.ts,27,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,api-gateway/src/redis/redis.module.ts,20,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,microservices/comments-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Not applicable,microservices/comments-svc/src/comments/comments.service.int-spec.ts,31,
+ioredis,IOREDIS-009,Open,microservices/posts-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Not applicable,microservices/posts-svc/src/posts/posts.service.int-spec.ts,30,
+ioredis,IOREDIS-009,Open,microservices/users-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Not applicable,microservices/users-svc/src/users/users.service.int-spec.ts,27,
+ioredis,IOREDIS-010,Open,api-gateway/src/commons/commons.module.ts,26,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,api-gateway/src/commons/commons.module.ts,27,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,api-gateway/src/redis/redis.module.ts,20,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,microservices/comments-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Not applicable,microservices/comments-svc/src/comments/comments.service.int-spec.ts,31,
+ioredis,IOREDIS-010,Open,microservices/posts-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Not applicable,microservices/posts-svc/src/posts/posts.service.int-spec.ts,30,
+ioredis,IOREDIS-010,Open,microservices/users-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Not applicable,microservices/users-svc/src/users/users.service.int-spec.ts,27,
+ioredis,IOREDIS-011,Open,api-gateway/src/commons/commons.module.ts,26,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,api-gateway/src/commons/commons.module.ts,27,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,api-gateway/src/redis/redis.module.ts,20,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,microservices/comments-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Not applicable,microservices/comments-svc/src/comments/comments.service.int-spec.ts,31,
+ioredis,IOREDIS-011,Open,microservices/posts-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Not applicable,microservices/posts-svc/src/posts/posts.service.int-spec.ts,30,
+ioredis,IOREDIS-011,Open,microservices/users-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Not applicable,microservices/users-svc/src/users/users.service.int-spec.ts,27,
+ioredis,IOREDIS-012,Not applicable,api-gateway/src/app.e2e.spec.ts,522,
+ioredis,IOREDIS-012,Not applicable,api-gateway/src/app.e2e.spec.ts,640,
+ioredis,IOREDIS-012,Not applicable,api-gateway/src/app.e2e.spec.ts,677,
+ioredis,IOREDIS-012,Not applicable,api-gateway/src/app.e2e.spec.ts,729,
+ioredis,IOREDIS-012,Not applicable,api-gateway/src/app.e2e.spec.ts,756,
+ioredis,IOREDIS-012,Passed,api-gateway/src/auth/password-resets.ts,90,
+ioredis,IOREDIS-012,Passed,api-gateway/src/auth/password-resets.ts,127,
+ioredis,IOREDIS-012,Passed,api-gateway/src/auth/rate-limiter.ts,148,
+ioredis,IOREDIS-012,Passed,api-gateway/src/auth/refresh-sessions.ts,29,
+ioredis,IOREDIS-012,Passed,api-gateway/src/auth/refresh-sessions.ts,38,
+ioredis,IOREDIS-012,Not applicable,microservices/comments-svc/src/cache/entity-cache.spec.ts,127,
+ioredis,IOREDIS-012,Not applicable,microservices/comments-svc/src/cache/entity-cache.spec.ts,151,
+ioredis,IOREDIS-012,Not applicable,microservices/comments-svc/src/cache/entity-cache.spec.ts,177,
+ioredis,IOREDIS-012,Not applicable,microservices/comments-svc/src/cache/entity-cache.spec.ts,186,
+ioredis,IOREDIS-012,Not applicable,microservices/posts-svc/src/cache/entity-cache.spec.ts,127,
+ioredis,IOREDIS-012,Not applicable,microservices/posts-svc/src/cache/entity-cache.spec.ts,151,
+ioredis,IOREDIS-012,Not applicable,microservices/posts-svc/src/cache/entity-cache.spec.ts,177,
+ioredis,IOREDIS-012,Not applicable,microservices/posts-svc/src/cache/entity-cache.spec.ts,186,
+ioredis,IOREDIS-012,Not applicable,microservices/users-svc/src/cache/entity-cache.spec.ts,127,
+ioredis,IOREDIS-012,Not applicable,microservices/users-svc/src/cache/entity-cache.spec.ts,151,
+ioredis,IOREDIS-012,Not applicable,microservices/users-svc/src/cache/entity-cache.spec.ts,177,
+ioredis,IOREDIS-012,Not applicable,microservices/users-svc/src/cache/entity-cache.spec.ts,186,
+ioredis,IOREDIS-016,Open,api-gateway/src/commons/commons.module.ts,26,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,api-gateway/src/commons/commons.module.ts,27,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,api-gateway/src/redis/redis.module.ts,20,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,microservices/comments-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Passed,microservices/comments-svc/src/comments/comments.service.int-spec.ts,31,
+ioredis,IOREDIS-016,Open,microservices/posts-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Passed,microservices/posts-svc/src/posts/posts.service.int-spec.ts,30,
+ioredis,IOREDIS-016,Open,microservices/users-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Passed,microservices/users-svc/src/users/users.service.int-spec.ts,27,
+ioredis,IOREDIS-017,Open,api-gateway/src/commons/commons.module.ts,26,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,api-gateway/src/commons/commons.module.ts,27,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,api-gateway/src/redis/redis.module.ts,20,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,microservices/comments-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Passed,microservices/comments-svc/src/comments/comments.service.int-spec.ts,31,
+ioredis,IOREDIS-017,Open,microservices/posts-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Passed,microservices/posts-svc/src/posts/posts.service.int-spec.ts,30,
+ioredis,IOREDIS-017,Open,microservices/users-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Passed,microservices/users-svc/src/users/users.service.int-spec.ts,27,
+ioredis,IOREDIS-019,Open,api-gateway/src/commons/commons.module.ts,26,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,api-gateway/src/commons/commons.module.ts,27,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,api-gateway/src/redis/redis.module.ts,20,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,microservices/comments-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Passed,microservices/comments-svc/src/comments/comments.service.int-spec.ts,31,
+ioredis,IOREDIS-019,Open,microservices/posts-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Passed,microservices/posts-svc/src/posts/posts.service.int-spec.ts,30,
+ioredis,IOREDIS-019,Open,microservices/users-svc/src/cache/cache.module.ts,23,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Passed,microservices/users-svc/src/users/users.service.int-spec.ts,27,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/graphql/errors.spec.ts,59,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/graphql/yoga.driver.ts,43,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/graphql/yoga.driver.ts,44,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/graphql/yoga.driver.ts,87,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/grpc/client-options.spec.ts,25,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/loaders/data-loaders.spec.ts,86,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/logging/logger.options.spec.ts,63,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/logging/logger.options.spec.ts,71,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,api-gateway/src/logging/request-context.spec.ts,17,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/comments-svc/src/logging/logger.options.spec.ts,63,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/comments-svc/src/logging/logger.options.spec.ts,71,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/comments-svc/src/logging/request-context.spec.ts,17,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.ts,38,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/mailer-svc/src/logging/logger.options.spec.ts,63,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/mailer-svc/src/logging/logger.options.spec.ts,71,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/mailer-svc/src/logging/request-context.spec.ts,17,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.ts,37,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/posts-svc/src/logging/logger.options.spec.ts,63,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/posts-svc/src/logging/logger.options.spec.ts,71,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/posts-svc/src/logging/request-context.spec.ts,17,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.ts,38,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/search-svc/src/logging/logger.options.spec.ts,62,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/search-svc/src/logging/logger.options.spec.ts,70,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/search-svc/src/logging/request-context.spec.ts,17,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.ts,41,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/users-svc/src/logging/logger.options.spec.ts,63,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/users-svc/src/logging/logger.options.spec.ts,71,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/users-svc/src/logging/request-context.spec.ts,17,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.ts,38,
+@nestjs/core,NEST-CIRC-002,Open,microservices/comments-svc/src/cache/cache.module.ts,19,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Passed,microservices/comments-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-CIRC-002,Open,microservices/posts-svc/src/cache/cache.module.ts,19,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Passed,microservices/posts-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-CIRC-002,Passed,microservices/search-svc/src/search/search.module.ts,76,
+@nestjs/core,NEST-CIRC-002,Open,microservices/search-svc/src/search/search.module.ts,91,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Passed,microservices/search-svc/src/search/search.module.ts,96,
+@nestjs/core,NEST-CIRC-002,Open,microservices/users-svc/src/cache/cache.module.ts,19,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Passed,microservices/users-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-CIRC-003,Open,microservices/comments-svc/src/cache/cache.module.ts,19,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,microservices/comments-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-CIRC-003,Open,microservices/posts-svc/src/cache/cache.module.ts,19,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,microservices/posts-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-CIRC-003,Passed,microservices/search-svc/src/search/search.module.ts,76,
+@nestjs/core,NEST-CIRC-003,Open,microservices/search-svc/src/search/search.module.ts,91,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,microservices/search-svc/src/search/search.module.ts,96,
+@nestjs/core,NEST-CIRC-003,Open,microservices/users-svc/src/cache/cache.module.ts,19,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,microservices/users-svc/src/search/search-feed.module.ts,9,
+@nestjs/cli,NEST-CLI-001,Passed,api-gateway/nest-cli.json,1,
+@nestjs/cli,NEST-CLI-001,Passed,microservices/comments-svc/nest-cli.json,1,
+@nestjs/cli,NEST-CLI-001,Passed,microservices/mailer-svc/nest-cli.json,1,
+@nestjs/cli,NEST-CLI-001,Passed,microservices/posts-svc/nest-cli.json,1,
+@nestjs/cli,NEST-CLI-001,Passed,microservices/search-svc/nest-cli.json,1,
+@nestjs/cli,NEST-CLI-001,Passed,microservices/users-svc/nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,api-gateway/src/app.module.ts,30,
+@nestjs/config,NEST-CONFIG-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-001,Passed,microservices/mailer-svc/src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-001,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/config,NEST-CONFIG-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-004,Passed,api-gateway/src/app.module.ts,30,
+@nestjs/config,NEST-CONFIG-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-004,Passed,microservices/mailer-svc/src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-004,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/config,NEST-CONFIG-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-005,Passed,api-gateway/src/app.module.ts,30,
+@nestjs/config,NEST-CONFIG-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-005,Passed,microservices/mailer-svc/src/app.module.ts,14,
+@nestjs/config,NEST-CONFIG-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-005,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/config,NEST-CONFIG-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-DI-001,Open,microservices/comments-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/comments-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-001,Passed,microservices/comments-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-001,Open,microservices/posts-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/posts-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-001,Passed,microservices/posts-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-001,Open,microservices/search-svc/src/search/search.module.ts,78,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:78
+@nestjs/core,NEST-DI-001,Open,microservices/search-svc/src/search/search.module.ts,78,unavailable value PinoLogger at microservices/search-svc/src/search/search.module.ts:78
+@nestjs/core,NEST-DI-001,Open,microservices/search-svc/src/search/search.module.ts,93,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:93
+@nestjs/core,NEST-DI-001,Passed,microservices/search-svc/src/search/search.module.ts,98,
+@nestjs/core,NEST-DI-001,Passed,microservices/search-svc/src/search/search.module.ts,98,
+@nestjs/core,NEST-DI-001,Open,microservices/search-svc/src/search/search.module.ts,98,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:98
+@nestjs/core,NEST-DI-001,Open,microservices/search-svc/src/search/search.module.ts,98,unavailable value PinoLogger at microservices/search-svc/src/search/search.module.ts:98
+@nestjs/core,NEST-DI-001,Open,microservices/users-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/users-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-001,Passed,microservices/users-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-006,Open,microservices/comments-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/comments-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/cache/cache.module.ts,42,
+@nestjs/core,NEST-DI-006,Open,microservices/comments-svc/src/cache/cache.module.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/cache/entity-cache.ts,51,
+@nestjs/core,NEST-DI-006,Open,microservices/comments-svc/src/cache/entity-cache.ts,52,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,microservices/comments-svc/src/cache/entity-cache.ts,53,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/comments/comments.controller.ts,19,
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/comments/comments.service.ts,38,
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/comments/comments.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/health/health.controller.ts,33,
+@nestjs/core,NEST-DI-006,Open,microservices/comments-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/search/search-feed.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,microservices/comments-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-006,Open,microservices/mailer-svc/src/logging/rpc-logging.interceptor.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,microservices/mailer-svc/src/mailer/mailer.controller.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,microservices/posts-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/posts-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/cache/cache.module.ts,42,
+@nestjs/core,NEST-DI-006,Open,microservices/posts-svc/src/cache/cache.module.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/cache/entity-cache.ts,51,
+@nestjs/core,NEST-DI-006,Open,microservices/posts-svc/src/cache/entity-cache.ts,52,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,microservices/posts-svc/src/cache/entity-cache.ts,53,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/health/health.controller.ts,33,
+@nestjs/core,NEST-DI-006,Open,microservices/posts-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/posts/posts.controller.ts,19,
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/posts/posts.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/posts/posts.service.ts,30,
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/search/search-feed.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,microservices/posts-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-006,Passed,microservices/search-svc/src/health/health.controller.ts,41,
+@nestjs/core,NEST-DI-006,Open,microservices/search-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/search-svc/src/search/search.controller.ts,15,
+@nestjs/core,NEST-DI-006,Open,microservices/search-svc/src/search/search.module.ts,78,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:78
+@nestjs/core,NEST-DI-006,Open,microservices/search-svc/src/search/search.module.ts,78,unavailable value PinoLogger at microservices/search-svc/src/search/search.module.ts:78
+@nestjs/core,NEST-DI-006,Open,microservices/search-svc/src/search/search.module.ts,93,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:93
+@nestjs/core,NEST-DI-006,Passed,microservices/search-svc/src/search/search.module.ts,98,
+@nestjs/core,NEST-DI-006,Passed,microservices/search-svc/src/search/search.module.ts,98,
+@nestjs/core,NEST-DI-006,Open,microservices/search-svc/src/search/search.module.ts,98,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:98
+@nestjs/core,NEST-DI-006,Open,microservices/search-svc/src/search/search.module.ts,98,unavailable value PinoLogger at microservices/search-svc/src/search/search.module.ts:98
+@nestjs/core,NEST-DI-006,Passed,microservices/search-svc/src/search/search.module.ts,110,
+@nestjs/core,NEST-DI-006,Passed,microservices/search-svc/src/search/search.module.ts,111,
+@nestjs/core,NEST-DI-006,Open,microservices/users-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/users-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/cache/cache.module.ts,42,
+@nestjs/core,NEST-DI-006,Open,microservices/users-svc/src/cache/cache.module.ts,43,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/cache/entity-cache.ts,51,
+@nestjs/core,NEST-DI-006,Open,microservices/users-svc/src/cache/entity-cache.ts,52,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,microservices/users-svc/src/cache/entity-cache.ts,53,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/health/health.controller.ts,33,
+@nestjs/core,NEST-DI-006,Open,microservices/users-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/search/search-feed.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/users/users.controller.ts,17,
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/users/users.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,microservices/users-svc/src/users/users.service.ts,34,
+@nestjs/core,NEST-DI-009,Open,microservices/comments-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/comments-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/cache/cache.module.ts,42,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/cache/cache.module.ts,43,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/cache/entity-cache.ts,51,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/cache/entity-cache.ts,52,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/cache/entity-cache.ts,53,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/comments/comments.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/comments/comments.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/comments/comments.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/health/health.controller.ts,33,
+@nestjs/core,NEST-DI-009,Open,microservices/comments-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/search/search-feed.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,microservices/comments-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-009,Open,microservices/mailer-svc/src/logging/rpc-logging.interceptor.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,microservices/mailer-svc/src/mailer/mailer.controller.ts,18,
+@nestjs/core,NEST-DI-009,Open,microservices/posts-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/posts-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/cache/cache.module.ts,42,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/cache/cache.module.ts,43,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/cache/entity-cache.ts,51,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/cache/entity-cache.ts,52,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/cache/entity-cache.ts,53,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/health/health.controller.ts,33,
+@nestjs/core,NEST-DI-009,Open,microservices/posts-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/posts/posts.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/posts/posts.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/posts/posts.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/search/search-feed.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,microservices/posts-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-009,Passed,microservices/search-svc/src/health/health.controller.ts,41,
+@nestjs/core,NEST-DI-009,Open,microservices/search-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,microservices/search-svc/src/search/search.controller.ts,15,
+@nestjs/core,NEST-DI-009,Open,microservices/search-svc/src/search/search.module.ts,78,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:78
+@nestjs/core,NEST-DI-009,Open,microservices/search-svc/src/search/search.module.ts,78,unavailable value PinoLogger at microservices/search-svc/src/search/search.module.ts:78
+@nestjs/core,NEST-DI-009,Open,microservices/search-svc/src/search/search.module.ts,93,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:93
+@nestjs/core,NEST-DI-009,Passed,microservices/search-svc/src/search/search.module.ts,98,
+@nestjs/core,NEST-DI-009,Passed,microservices/search-svc/src/search/search.module.ts,98,
+@nestjs/core,NEST-DI-009,Open,microservices/search-svc/src/search/search.module.ts,98,unavailable value ConfigService at microservices/search-svc/src/search/search.module.ts:98
+@nestjs/core,NEST-DI-009,Open,microservices/search-svc/src/search/search.module.ts,98,unavailable value PinoLogger at microservices/search-svc/src/search/search.module.ts:98
+@nestjs/core,NEST-DI-009,Passed,microservices/search-svc/src/search/search.module.ts,110,
+@nestjs/core,NEST-DI-009,Passed,microservices/search-svc/src/search/search.module.ts,111,
+@nestjs/core,NEST-DI-009,Open,microservices/users-svc/src/cache/cache.module.ts,21,unavailable value ConfigService at microservices/users-svc/src/cache/cache.module.ts:21
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/cache/cache.module.ts,42,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/cache/cache.module.ts,43,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/cache/entity-cache.ts,51,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/cache/entity-cache.ts,52,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/cache/entity-cache.ts,53,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/health/health.controller.ts,33,
+@nestjs/core,NEST-DI-009,Open,microservices/users-svc/src/logging/rpc-logging.interceptor.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/search/search-feed.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/users/users.controller.ts,17,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/users/users.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,microservices/users-svc/src/users/users.service.ts,34,
+@nestjs/graphql,NEST-GQL-001,Passed,api-gateway/src/commons/commons.inputs.ts,18,
+@nestjs/graphql,NEST-GQL-001,Passed,api-gateway/src/commons/commons.inputs.ts,19,
+@nestjs/graphql,NEST-GQL-001,Passed,api-gateway/src/search/search.model.ts,14,
+@nestjs/graphql,NEST-GQL-001,Passed,api-gateway/src/search/search.model.ts,21,
+@nestjs/graphql,NEST-GQL-002,Passed,api-gateway/src/search/search.model.ts,45,
+@nestjs/graphql,NEST-GQL-003,Passed,api-gateway/src/search/search.model.ts,45,
+@nestjs/graphql,NEST-GQL-004,Passed,api-gateway/src/comments/comments-type.resolver.ts,15,
+@nestjs/graphql,NEST-GQL-004,Passed,api-gateway/src/comments/comments-type.resolver.ts,21,
+@nestjs/graphql,NEST-GQL-004,Passed,api-gateway/src/posts/posts-type.resolver.ts,20,
+@nestjs/graphql,NEST-GQL-004,Passed,api-gateway/src/posts/posts-type.resolver.ts,25,
+@nestjs/graphql,NEST-GQL-004,Passed,api-gateway/src/users/users-type.resolver.ts,35,
+@nestjs/graphql,NEST-GQL-004,Passed,api-gateway/src/users/users-type.resolver.ts,41,
+@nestjs/graphql,NEST-GQL-004,Passed,api-gateway/src/users/users-type.resolver.ts,48,
+@nestjs/graphql,NEST-GQL-006,Not applicable,api-gateway/src/app.module.ts,33,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/auth/auth.resolver.ts,146,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,53,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,128,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,152,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/comments/comments-query.resolver.ts,34,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/comments/comments-query.resolver.ts,40,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,57,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,75,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,152,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/posts/posts-query.resolver.ts,35,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/posts/posts-query.resolver.ts,42,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/posts/posts-query.resolver.ts,52,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/posts/posts-query.resolver.ts,60,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/search/search.resolver.ts,69,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-mutation.resolver.ts,69,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-mutation.resolver.ts,94,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-mutation.resolver.ts,135,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-mutation.resolver.ts,167,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-query.resolver.ts,31,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-query.resolver.ts,37,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-query.resolver.ts,43,
+@nestjs/core,NEST-GUARD-001,Passed,api-gateway/src/users/users-query.resolver.ts,51,
+@nestjs/jwt,NEST-JWT-001,Open,api-gateway/src/auth/auth.service.ts,49,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,api-gateway/src/auth/auth.service.ts,118,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-004,Passed,api-gateway/src/auth/auth.service.ts,102,
+@nestjs/core,NEST-LIFE-001,Passed,microservices/comments-svc/src/main.ts,36,
+@nestjs/core,NEST-LIFE-001,Passed,microservices/mailer-svc/src/main.ts,35,
+@nestjs/core,NEST-LIFE-001,Passed,microservices/posts-svc/src/main.ts,36,
+@nestjs/core,NEST-LIFE-001,Passed,microservices/search-svc/src/main.ts,35,
+@nestjs/core,NEST-LIFE-001,Passed,microservices/users-svc/src/main.ts,36,
+@nestjs/core,NEST-MOD-001,Open,microservices/comments-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,microservices/comments-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/comments-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/mailer-svc/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,microservices/mailer-svc/src/app.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,microservices/mailer-svc/src/app.module.ts,16,
+@nestjs/core,NEST-MOD-001,Open,microservices/mailer-svc/src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,microservices/mailer-svc/src/app.module.ts,31,
+@nestjs/core,NEST-MOD-001,Passed,microservices/mailer-svc/src/app.module.ts,32,
+@nestjs/core,NEST-MOD-001,Open,microservices/mailer-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/mailer-svc/src/mailer/mailer.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/posts-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,microservices/posts-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/posts-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/search-svc/src/app.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,microservices/search-svc/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-001,Open,microservices/search-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/search-svc/src/search/search.module.ts,73,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/users-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,microservices/users-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,microservices/users-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/comments-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,microservices/comments-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/comments-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/mailer-svc/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,microservices/mailer-svc/src/app.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,microservices/mailer-svc/src/app.module.ts,16,
+@nestjs/core,NEST-MOD-002,Open,microservices/mailer-svc/src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,microservices/mailer-svc/src/app.module.ts,31,
+@nestjs/core,NEST-MOD-002,Passed,microservices/mailer-svc/src/app.module.ts,32,
+@nestjs/core,NEST-MOD-002,Open,microservices/mailer-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/mailer-svc/src/mailer/mailer.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/posts-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,microservices/posts-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/posts-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/search-svc/src/app.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,microservices/search-svc/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-002,Open,microservices/search-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/search-svc/src/search/search.module.ts,73,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/users-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,microservices/users-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,microservices/users-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/comments-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,microservices/comments-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/comments-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/mailer-svc/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,microservices/mailer-svc/src/app.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,microservices/mailer-svc/src/app.module.ts,16,
+@nestjs/core,NEST-MOD-003,Open,microservices/mailer-svc/src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,microservices/mailer-svc/src/app.module.ts,31,
+@nestjs/core,NEST-MOD-003,Passed,microservices/mailer-svc/src/app.module.ts,32,
+@nestjs/core,NEST-MOD-003,Open,microservices/mailer-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/mailer-svc/src/mailer/mailer.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/posts-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,microservices/posts-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/posts-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/search-svc/src/app.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,microservices/search-svc/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-003,Open,microservices/search-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/search-svc/src/search/search.module.ts,73,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/users-svc/src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,microservices/users-svc/src/cache/cache.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,microservices/users-svc/src/logging/logging.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,microservices/comments-svc/src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,microservices/comments-svc/src/cache/cache.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/comments-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/mailer-svc/src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,microservices/mailer-svc/src/app.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,microservices/mailer-svc/src/app.module.ts,16,
+@nestjs/core,NEST-MOD-004,Open,microservices/mailer-svc/src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,microservices/mailer-svc/src/app.module.ts,31,
+@nestjs/core,NEST-MOD-004,Passed,microservices/mailer-svc/src/app.module.ts,32,
+@nestjs/core,NEST-MOD-004,Open,microservices/mailer-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/mailer-svc/src/mailer/mailer.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/posts-svc/src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,microservices/posts-svc/src/cache/cache.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/posts-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/search-svc/src/app.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,microservices/search-svc/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-004,Open,microservices/search-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/search-svc/src/search/search.module.ts,73,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/users-svc/src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,microservices/users-svc/src/cache/cache.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,microservices/users-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/comments-svc/src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/comments-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,microservices/comments-svc/src/cache/cache.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/comments-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/mailer-svc/src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,microservices/mailer-svc/src/app.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,microservices/mailer-svc/src/app.module.ts,16,
+@nestjs/core,NEST-MOD-005,Open,microservices/mailer-svc/src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,microservices/mailer-svc/src/app.module.ts,31,
+@nestjs/core,NEST-MOD-005,Passed,microservices/mailer-svc/src/app.module.ts,32,
+@nestjs/core,NEST-MOD-005,Open,microservices/mailer-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/mailer-svc/src/mailer/mailer.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/posts-svc/src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/posts-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,microservices/posts-svc/src/cache/cache.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/posts-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/search-svc/src/app.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,microservices/search-svc/src/app.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,microservices/search-svc/src/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-005,Open,microservices/search-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/search-svc/src/search/search.module.ts,73,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/users-svc/src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,microservices/users-svc/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,microservices/users-svc/src/cache/cache.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,microservices/users-svc/src/logging/logging.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/cache/cache.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/cache/cache.module.ts,34,
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/comments/comments.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/prisma/prisma.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,microservices/comments-svc/src/tracing/tracing.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,microservices/mailer-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,microservices/mailer-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,microservices/mailer-svc/src/tracing/tracing.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/cache/cache.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/cache/cache.module.ts,34,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/posts/posts.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/prisma/prisma.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,microservices/posts-svc/src/tracing/tracing.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,microservices/search-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,microservices/search-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,microservices/search-svc/src/search/search.module.ts,76,
+@nestjs/core,NEST-MOD-006,Passed,microservices/search-svc/src/search/search.module.ts,91,
+@nestjs/core,NEST-MOD-006,Passed,microservices/search-svc/src/search/search.module.ts,96,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/cache/cache.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/cache/cache.module.ts,34,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/prisma/prisma.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/tracing/tracing.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,microservices/users-svc/src/users/users.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,microservices/comments-svc/src/comments/comments.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,microservices/comments-svc/src/health/health.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,microservices/comments-svc/src/search/search-feed.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,microservices/mailer-svc/src/health/health.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,microservices/mailer-svc/src/mailer/mailer.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,microservices/posts-svc/src/health/health.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,microservices/posts-svc/src/posts/posts.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,microservices/posts-svc/src/search/search-feed.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,microservices/search-svc/src/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,microservices/search-svc/src/search/search.module.ts,74,
+@nestjs/core,NEST-MOD-007,Passed,microservices/users-svc/src/health/health.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,microservices/users-svc/src/search/search-feed.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,microservices/users-svc/src/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,microservices/comments-svc/src/cache/cache.module.ts,36,
+@nestjs/core,NEST-MOD-008,Passed,microservices/comments-svc/src/prisma/prisma.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,microservices/posts-svc/src/cache/cache.module.ts,36,
+@nestjs/core,NEST-MOD-008,Passed,microservices/posts-svc/src/prisma/prisma.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,microservices/search-svc/src/search/search.module.ts,106,
+@nestjs/core,NEST-MOD-008,Passed,microservices/users-svc/src/cache/cache.module.ts,36,
+@nestjs/core,NEST-MOD-008,Passed,microservices/users-svc/src/prisma/prisma.module.ts,8,
+@nestjs/core,NEST-MOD-009,Passed,microservices/search-svc/src/search/search.module.ts,106,
+@nestjs/core,NEST-NODE-001,Passed,api-gateway/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,microservices/comments-svc/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,microservices/mailer-svc/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,microservices/posts-svc/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,microservices/search-svc/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,microservices/users-svc/package.json,1,
+@nestjs/passport,NEST-PASSPORT-001,Open,api-gateway/src/auth/jwt-refresh.strategy.ts,18,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,api-gateway/src/auth/jwt.strategy.ts,20,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PRV-001,Passed,microservices/comments-svc/src/cache/cache.module.ts,19,
+@nestjs/core,NEST-PRV-001,Passed,microservices/comments-svc/src/comments/comments.module.ts,8,
+@nestjs/core,NEST-PRV-001,Passed,microservices/comments-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-PRV-001,Passed,microservices/comments-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-PRV-001,Passed,microservices/comments-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-PRV-001,Passed,microservices/mailer-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-PRV-001,Passed,microservices/mailer-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-PRV-001,Passed,microservices/posts-svc/src/cache/cache.module.ts,19,
+@nestjs/core,NEST-PRV-001,Passed,microservices/posts-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-PRV-001,Passed,microservices/posts-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-PRV-001,Passed,microservices/posts-svc/src/posts/posts.module.ts,8,
+@nestjs/core,NEST-PRV-001,Passed,microservices/posts-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-PRV-001,Passed,microservices/search-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-PRV-001,Passed,microservices/search-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-PRV-001,Passed,microservices/search-svc/src/search/search.module.ts,76,
+@nestjs/core,NEST-PRV-001,Passed,microservices/search-svc/src/search/search.module.ts,91,
+@nestjs/core,NEST-PRV-001,Passed,microservices/search-svc/src/search/search.module.ts,96,
+@nestjs/core,NEST-PRV-001,Passed,microservices/users-svc/src/cache/cache.module.ts,19,
+@nestjs/core,NEST-PRV-001,Passed,microservices/users-svc/src/logging/logging.module.ts,27,
+@nestjs/core,NEST-PRV-001,Passed,microservices/users-svc/src/logging/logging.module.ts,28,
+@nestjs/core,NEST-PRV-001,Passed,microservices/users-svc/src/search/search-feed.module.ts,9,
+@nestjs/core,NEST-PRV-001,Passed,microservices/users-svc/src/users/users.module.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,api-gateway/src/app.module.spec.ts,35,
+@nestjs/testing,NEST-TEST-002,Passed,api-gateway/src/testing/app.ts,72,
+@nestjs/testing,NEST-TEST-002,Passed,microservices/comments-svc/src/app.module.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,microservices/mailer-svc/src/app.module.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,microservices/mailer-svc/src/mailer/templates.render.spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,microservices/posts-svc/src/app.module.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,microservices/search-svc/src/app.module.spec.ts,20,
+@nestjs/testing,NEST-TEST-002,Passed,microservices/search-svc/src/app.module.spec.ts,28,
+@nestjs/testing,NEST-TEST-002,Passed,microservices/users-svc/src/app.module.spec.ts,14,
+nodemailer,NODEMAILER-001,Passed,microservices/mailer-svc/package.json,1,
+passport,PASSPORT-001,Passed,api-gateway/package.json,1,
+pg,PG-003,Passed,microservices/comments-svc/package.json,1,
+pg,PG-003,Passed,microservices/posts-svc/package.json,1,
+pg,PG-003,Passed,microservices/users-svc/package.json,1,
+pino,PINO-001,Passed,api-gateway/src/graphql/errors.spec.ts,49,
+pino,PINO-001,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,23,
+pino,PINO-001,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,60,
+pino,PINO-001,Open,api-gateway/src/logging/logger.options.spec.ts,21,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,16,
+pino,PINO-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,44,
+pino,PINO-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,54,
+pino,PINO-001,Open,api-gateway/src/logging/process-handlers.ts,7,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,api-gateway/src/tracing/tracing.spec.ts,50,
+pino,PINO-001,Open,api-gateway/src/tracing/tracing.ts,55,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,microservices/comments-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-001,Open,microservices/comments-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-001,Open,microservices/comments-svc/src/tracing/tracing.ts,58,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,microservices/mailer-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-001,Open,microservices/mailer-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-001,Open,microservices/mailer-svc/src/tracing/tracing.ts,51,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,microservices/posts-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-001,Open,microservices/posts-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-001,Open,microservices/posts-svc/src/tracing/tracing.ts,58,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,microservices/search-svc/src/logging/logger.options.spec.ts,20,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-001,Open,microservices/search-svc/src/logging/process-handlers.ts,11,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,microservices/users-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-001,Open,microservices/users-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-001,Open,microservices/users-svc/src/tracing/tracing.ts,58,Cannot verify pino#default prettyPrint
+pino,PINO-002,Not applicable,api-gateway/src/graphql/errors.spec.ts,49,
+pino,PINO-002,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,23,
+pino,PINO-002,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,60,
+pino,PINO-002,Open,api-gateway/src/logging/logger.options.spec.ts,21,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,16,
+pino,PINO-002,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,44,
+pino,PINO-002,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,54,
+pino,PINO-002,Open,api-gateway/src/logging/process-handlers.ts,7,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,api-gateway/src/tracing/tracing.spec.ts,50,
+pino,PINO-002,Open,api-gateway/src/tracing/tracing.ts,55,Cannot verify pino#default customLevels
+pino,PINO-002,Open,microservices/comments-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-002,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-002,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-002,Open,microservices/comments-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/comments-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-002,Open,microservices/comments-svc/src/tracing/tracing.ts,58,Cannot verify pino#default customLevels
+pino,PINO-002,Open,microservices/mailer-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-002,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-002,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-002,Open,microservices/mailer-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/mailer-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-002,Open,microservices/mailer-svc/src/tracing/tracing.ts,51,Cannot verify pino#default customLevels
+pino,PINO-002,Open,microservices/posts-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-002,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-002,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-002,Open,microservices/posts-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/posts-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-002,Open,microservices/posts-svc/src/tracing/tracing.ts,58,Cannot verify pino#default customLevels
+pino,PINO-002,Open,microservices/search-svc/src/logging/logger.options.spec.ts,20,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-002,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-002,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-002,Open,microservices/search-svc/src/logging/process-handlers.ts,11,Cannot verify pino#default customLevels
+pino,PINO-002,Open,microservices/users-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-002,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-002,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-002,Open,microservices/users-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,microservices/users-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-002,Open,microservices/users-svc/src/tracing/tracing.ts,58,Cannot verify pino#default customLevels
+pino,PINO-003,Not applicable,api-gateway/src/graphql/errors.spec.ts,49,
+pino,PINO-003,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,23,
+pino,PINO-003,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,60,
+pino,PINO-003,Open,api-gateway/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport
+pino,PINO-003,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,16,
+pino,PINO-003,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,44,
+pino,PINO-003,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,54,
+pino,PINO-003,Not applicable,api-gateway/src/logging/process-handlers.ts,7,
+pino,PINO-003,Passed,api-gateway/src/tracing/tracing.spec.ts,50,
+pino,PINO-003,Not applicable,api-gateway/src/tracing/tracing.ts,55,
+pino,PINO-003,Open,microservices/comments-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport
+pino,PINO-003,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-003,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-003,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-003,Not applicable,microservices/comments-svc/src/logging/process-handlers.ts,7,
+pino,PINO-003,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-003,Not applicable,microservices/comments-svc/src/tracing/tracing.ts,58,
+pino,PINO-003,Open,microservices/mailer-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport
+pino,PINO-003,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-003,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-003,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-003,Not applicable,microservices/mailer-svc/src/logging/process-handlers.ts,7,
+pino,PINO-003,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-003,Not applicable,microservices/mailer-svc/src/tracing/tracing.ts,51,
+pino,PINO-003,Open,microservices/posts-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport
+pino,PINO-003,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-003,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-003,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-003,Not applicable,microservices/posts-svc/src/logging/process-handlers.ts,7,
+pino,PINO-003,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-003,Not applicable,microservices/posts-svc/src/tracing/tracing.ts,58,
+pino,PINO-003,Open,microservices/search-svc/src/logging/logger.options.spec.ts,20,Cannot verify pino#default transport
+pino,PINO-003,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-003,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-003,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-003,Not applicable,microservices/search-svc/src/logging/process-handlers.ts,11,
+pino,PINO-003,Open,microservices/users-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport
+pino,PINO-003,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-003,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-003,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-003,Not applicable,microservices/users-svc/src/logging/process-handlers.ts,7,
+pino,PINO-003,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-003,Not applicable,microservices/users-svc/src/tracing/tracing.ts,58,
+pino,PINO-007,Not applicable,api-gateway/src/graphql/errors.spec.ts,49,
+pino,PINO-007,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,23,
+pino,PINO-007,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,60,
+pino,PINO-007,Open,api-gateway/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,16,
+pino,PINO-007,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,44,
+pino,PINO-007,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,54,
+pino,PINO-007,Open,api-gateway/src/logging/process-handlers.ts,7,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,api-gateway/src/tracing/tracing.spec.ts,50,
+pino,PINO-007,Open,api-gateway/src/tracing/tracing.ts,55,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,microservices/comments-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-007,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-007,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-007,Open,microservices/comments-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/comments-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-007,Open,microservices/comments-svc/src/tracing/tracing.ts,58,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,microservices/mailer-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-007,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-007,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-007,Open,microservices/mailer-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/mailer-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-007,Open,microservices/mailer-svc/src/tracing/tracing.ts,51,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,microservices/posts-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-007,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-007,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-007,Open,microservices/posts-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/posts-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-007,Open,microservices/posts-svc/src/tracing/tracing.ts,58,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,microservices/search-svc/src/logging/logger.options.spec.ts,20,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-007,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-007,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-007,Open,microservices/search-svc/src/logging/process-handlers.ts,11,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,microservices/users-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-007,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-007,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-007,Open,microservices/users-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,microservices/users-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-007,Open,microservices/users-svc/src/tracing/tracing.ts,58,Cannot verify pino#default transport.targets
+pino,PINO-008,Passed,api-gateway/src/tracing/tracing.ts,55,
+pino,PINO-008,Passed,microservices/comments-svc/src/tracing/tracing.ts,58,
+pino,PINO-008,Passed,microservices/mailer-svc/src/tracing/tracing.ts,51,
+pino,PINO-008,Passed,microservices/posts-svc/src/tracing/tracing.ts,58,
+pino,PINO-008,Passed,microservices/users-svc/src/tracing/tracing.ts,58,
+pino,PINO-009,Not applicable,api-gateway/src/graphql/errors.spec.ts,49,
+pino,PINO-009,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,23,
+pino,PINO-009,Not applicable,api-gateway/src/graphql/yoga-logger.spec.ts,60,
+pino,PINO-009,Open,api-gateway/src/logging/logger.options.spec.ts,21,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,16,
+pino,PINO-009,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,44,
+pino,PINO-009,Not applicable,api-gateway/src/logging/process-handlers.spec.ts,54,
+pino,PINO-009,Open,api-gateway/src/logging/process-handlers.ts,7,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,api-gateway/src/tracing/tracing.spec.ts,50,
+pino,PINO-009,Open,api-gateway/src/tracing/tracing.ts,55,Cannot verify pino#default mixin
+pino,PINO-009,Open,microservices/comments-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-009,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-009,Not applicable,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-009,Open,microservices/comments-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/comments-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-009,Open,microservices/comments-svc/src/tracing/tracing.ts,58,Cannot verify pino#default mixin
+pino,PINO-009,Open,microservices/mailer-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-009,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-009,Not applicable,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-009,Open,microservices/mailer-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/mailer-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-009,Open,microservices/mailer-svc/src/tracing/tracing.ts,51,Cannot verify pino#default mixin
+pino,PINO-009,Open,microservices/posts-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-009,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-009,Not applicable,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-009,Open,microservices/posts-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/posts-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-009,Open,microservices/posts-svc/src/tracing/tracing.ts,58,Cannot verify pino#default mixin
+pino,PINO-009,Open,microservices/search-svc/src/logging/logger.options.spec.ts,20,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-009,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-009,Not applicable,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-009,Open,microservices/search-svc/src/logging/process-handlers.ts,11,Cannot verify pino#default mixin
+pino,PINO-009,Open,microservices/users-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-009,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-009,Not applicable,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-009,Open,microservices/users-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,microservices/users-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-009,Open,microservices/users-svc/src/tracing/tracing.ts,58,Cannot verify pino#default mixin
+pino,PINO-010,Passed,api-gateway/src/graphql/errors.spec.ts,49,
+pino,PINO-010,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,23,
+pino,PINO-010,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,60,
+pino,PINO-010,Open,api-gateway/src/logging/logger.options.spec.ts,21,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,api-gateway/src/logging/process-handlers.spec.ts,16,
+pino,PINO-010,Passed,api-gateway/src/logging/process-handlers.spec.ts,44,
+pino,PINO-010,Passed,api-gateway/src/logging/process-handlers.spec.ts,54,
+pino,PINO-010,Open,api-gateway/src/logging/process-handlers.ts,7,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,api-gateway/src/tracing/tracing.spec.ts,50,
+pino,PINO-010,Open,api-gateway/src/tracing/tracing.ts,55,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,microservices/comments-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-010,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-010,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-010,Open,microservices/comments-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-010,Open,microservices/comments-svc/src/tracing/tracing.ts,58,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,microservices/mailer-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-010,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-010,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-010,Open,microservices/mailer-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-010,Open,microservices/mailer-svc/src/tracing/tracing.ts,51,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,microservices/posts-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-010,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-010,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-010,Open,microservices/posts-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-010,Open,microservices/posts-svc/src/tracing/tracing.ts,58,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,microservices/search-svc/src/logging/logger.options.spec.ts,20,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-010,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-010,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-010,Open,microservices/search-svc/src/logging/process-handlers.ts,11,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,microservices/users-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-010,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-010,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-010,Open,microservices/users-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-010,Open,microservices/users-svc/src/tracing/tracing.ts,58,Cannot verify pino#default levelComparison
+pino,PINO-011,Passed,api-gateway/src/graphql/errors.spec.ts,49,
+pino,PINO-011,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,23,
+pino,PINO-011,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,60,
+pino,PINO-011,Open,api-gateway/src/logging/logger.options.spec.ts,21,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,api-gateway/src/logging/process-handlers.spec.ts,16,
+pino,PINO-011,Passed,api-gateway/src/logging/process-handlers.spec.ts,44,
+pino,PINO-011,Passed,api-gateway/src/logging/process-handlers.spec.ts,54,
+pino,PINO-011,Open,api-gateway/src/logging/process-handlers.ts,7,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,api-gateway/src/tracing/tracing.spec.ts,50,
+pino,PINO-011,Open,api-gateway/src/tracing/tracing.ts,55,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,microservices/comments-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-011,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-011,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-011,Open,microservices/comments-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-011,Open,microservices/comments-svc/src/tracing/tracing.ts,58,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,microservices/mailer-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-011,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-011,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-011,Open,microservices/mailer-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-011,Open,microservices/mailer-svc/src/tracing/tracing.ts,51,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,microservices/posts-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-011,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-011,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-011,Open,microservices/posts-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-011,Open,microservices/posts-svc/src/tracing/tracing.ts,58,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,microservices/search-svc/src/logging/logger.options.spec.ts,20,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-011,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-011,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-011,Open,microservices/search-svc/src/logging/process-handlers.ts,11,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,microservices/users-svc/src/logging/logger.options.spec.ts,21,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,16,
+pino,PINO-011,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+pino,PINO-011,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+pino,PINO-011,Open,microservices/users-svc/src/logging/process-handlers.ts,7,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,50,
+pino,PINO-011,Open,microservices/users-svc/src/tracing/tracing.ts,58,Cannot verify pino#default redact.paths
+@prisma/client,PRISMA-006,Passed,microservices/comments-svc/package.json,1,
+@prisma/client,PRISMA-006,Passed,microservices/posts-svc/package.json,1,
+@prisma/client,PRISMA-006,Passed,microservices/users-svc/package.json,1,
+react,REACT-016,Passed,web-app/src/graphql/use-subscription.ts,11,
+react,REACT-016,Passed,web-app/src/ui/use-document-title.ts,7,
+react,REACT-018,Passed,web-app/src/graphql/use-subscription.ts,11,
+react,REACT-018,Passed,web-app/src/ui/use-document-title.ts,7,
+react,REACT-018,Passed,web-app/src/ui/use-fresh-ids.ts,6,
+react,REACT-022,Open,web-app/src/graphql/use-subscription.ts,8,Unresolved argument of react#useEffectEvent
+react-dom,REACT-DOM-001,Passed,web-app/src/main.tsx,14,
+react-router,REACT-ROUTER-001,Passed,web-app/package.json,1,
+react-router,REACT-ROUTER-005,Passed,web-app/src/app/app.spec.tsx,36,
+react-router,REACT-ROUTER-005,Passed,web-app/src/app/app.spec.tsx,45,
+react-router,REACT-ROUTER-005,Open,web-app/src/main.tsx,12,Unresolved argument of react-router#createBrowserRouter
+react-router,REACT-ROUTER-005,Open,web-app/src/testing/render.tsx,10,Unresolved argument of react-router#createMemoryRouter
+react-router,REACT-ROUTER-010,Open,web-app/src/app/App.tsx,18,Cannot verify react-router/dom#RouterProvider router
+react-router,REACT-ROUTER-011,Passed,web-app/src/app/App.tsx,18,
+react-router,REACT-ROUTER-012,Passed,web-app/src/main.tsx,12,
+react-router,REACT-ROUTER-013,Passed,web-app/src/app/app.spec.tsx,36,
+react-router,REACT-ROUTER-013,Passed,web-app/src/app/app.spec.tsx,45,
+react-router,REACT-ROUTER-013,Passed,web-app/src/testing/render.tsx,10,
+rxjs,RXJS-002,Passed,api-gateway/src/health/health.controller.ts,45,
+rxjs,RXJS-005,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,39,
+rxjs,RXJS-005,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.spec.ts,34,
+rxjs,RXJS-005,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,39,
+rxjs,RXJS-005,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.spec.ts,34,
+rxjs,RXJS-005,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,39,
+rxjs,RXJS-006,Passed,api-gateway/src/health/health.controller.ts,43,
+rxjs,RXJS-007,Passed,api-gateway/src/app.e2e.spec.ts,1109,
+rxjs,RXJS-007,Passed,api-gateway/src/auth/auth.resolver.ts,65,
+rxjs,RXJS-007,Passed,api-gateway/src/auth/auth.resolver.ts,74,
+rxjs,RXJS-007,Passed,api-gateway/src/auth/auth.resolver.ts,112,
+rxjs,RXJS-007,Passed,api-gateway/src/auth/auth.resolver.ts,219,
+rxjs,RXJS-007,Passed,api-gateway/src/auth/auth.resolver.ts,247,
+rxjs,RXJS-007,Passed,api-gateway/src/auth/jwt-refresh.strategy.ts,48,
+rxjs,RXJS-007,Passed,api-gateway/src/auth/jwt.strategy.ts,49,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comment-visibility-backfill.ts,127,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comment-visibility-backfill.ts,163,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comment-visibility-backfill.ts,168,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comment-visibility-backfill.ts,193,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,58,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,62,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,87,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,106,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,122,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,136,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-mutation.resolver.ts,154,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-query.resolver.ts,36,
+rxjs,RXJS-007,Passed,api-gateway/src/comments/comments-query.resolver.ts,42,
+rxjs,RXJS-007,Passed,api-gateway/src/loaders/data-loaders.ts,39,
+rxjs,RXJS-007,Passed,api-gateway/src/loaders/data-loaders.ts,67,
+rxjs,RXJS-007,Passed,api-gateway/src/loaders/data-loaders.ts,72,
+rxjs,RXJS-007,Passed,api-gateway/src/mailer/mailer.ts,46,
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,61,
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,92,
+rxjs,RXJS-007,Open,api-gateway/src/posts/posts-mutation.resolver.ts,98,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,106,
+rxjs,RXJS-007,Open,api-gateway/src/posts/posts-mutation.resolver.ts,126,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Open,api-gateway/src/posts/posts-mutation.resolver.ts,133,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,140,
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,146,
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-mutation.resolver.ts,154,
+rxjs,RXJS-007,Open,api-gateway/src/posts/posts-mutation.resolver.ts,163,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-query.resolver.ts,37,
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-query.resolver.ts,44,
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-query.resolver.ts,54,
+rxjs,RXJS-007,Passed,api-gateway/src/posts/posts-query.resolver.ts,62,
+rxjs,RXJS-007,Passed,api-gateway/src/search/search.resolver.ts,86,
+rxjs,RXJS-007,Passed,api-gateway/src/testing/fake-backend.spec.ts,6,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,79,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,105,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,114,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,148,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,175,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,178,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,180,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-mutation.resolver.ts,195,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-query.resolver.ts,33,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-query.resolver.ts,39,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-query.resolver.ts,45,
+rxjs,RXJS-007,Passed,api-gateway/src/users/users-query.resolver.ts,53,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/commons/rpc-exception.filter.spec.ts,14,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/commons/rpc-exception.filter.spec.ts,18,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/health/health.controller.spec.ts,40,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,48,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,64,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,76,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,90,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,96,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,112,
+rxjs,RXJS-007,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,128,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/commons/rpc-exception.filter.spec.ts,14,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/commons/rpc-exception.filter.spec.ts,18,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/health/health.controller.spec.ts,19,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.spec.ts,43,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.spec.ts,59,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.spec.ts,71,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.spec.ts,86,
+rxjs,RXJS-007,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.spec.ts,102,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/commons/rpc-exception.filter.spec.ts,14,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/commons/rpc-exception.filter.spec.ts,18,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/health/health.controller.spec.ts,40,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,48,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,64,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,76,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,90,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,96,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,112,
+rxjs,RXJS-007,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,128,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/commons/rpc-exception.filter.spec.ts,14,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/commons/rpc-exception.filter.spec.ts,18,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/health/health.controller.spec.ts,31,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.spec.ts,43,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.spec.ts,59,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.spec.ts,71,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.spec.ts,86,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.spec.ts,102,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/search/search.module.ts,56,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/search/search.module.ts,57,
+rxjs,RXJS-007,Passed,microservices/search-svc/src/search/search.module.ts,58,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/commons/rpc-exception.filter.spec.ts,14,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/commons/rpc-exception.filter.spec.ts,18,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/health/health.controller.spec.ts,40,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,48,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,64,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,76,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,90,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,96,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,112,
+rxjs,RXJS-007,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,128,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,101,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,232,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,255,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,549,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,687,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,941,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,1048,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,1124,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,1315,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,1729,
+rxjs,RXJS-008,Passed,api-gateway/src/app.e2e.spec.ts,2098,
+rxjs,RXJS-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,138,
+rxjs,RXJS-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,167,
+rxjs,RXJS-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,196,
+rxjs,RXJS-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,214,
+rxjs,RXJS-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,227,
+rxjs,RXJS-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,253,
+rxjs,RXJS-008,Passed,api-gateway/src/mailer/mailer.spec.ts,46,
+rxjs,RXJS-008,Passed,api-gateway/src/testing/fake-backend.ts,124,
+rxjs,RXJS-008,Passed,api-gateway/src/testing/fake-backend.ts,132,
+rxjs,RXJS-008,Passed,api-gateway/src/testing/fake-backend.ts,157,
+rxjs,RXJS-008,Passed,api-gateway/src/testing/fake-backend.ts,160,
+rxjs,RXJS-008,Passed,api-gateway/src/testing/fake-backend.ts,184,
+rxjs,RXJS-008,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.spec.ts,115,
+rxjs,RXJS-008,Passed,microservices/comments-svc/src/logging/rpc-logging.interceptor.ts,51,
+rxjs,RXJS-008,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.spec.ts,89,
+rxjs,RXJS-008,Passed,microservices/mailer-svc/src/logging/rpc-logging.interceptor.ts,50,
+rxjs,RXJS-008,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.spec.ts,115,
+rxjs,RXJS-008,Passed,microservices/posts-svc/src/logging/rpc-logging.interceptor.ts,51,
+rxjs,RXJS-008,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.spec.ts,89,
+rxjs,RXJS-008,Passed,microservices/search-svc/src/logging/rpc-logging.interceptor.ts,57,
+rxjs,RXJS-008,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.spec.ts,115,
+rxjs,RXJS-008,Passed,microservices/users-svc/src/logging/rpc-logging.interceptor.ts,51,
+supertest,SUPERTEST-001,Passed,api-gateway/src/app.e2e.spec.ts,42,
+supertest,SUPERTEST-001,Passed,api-gateway/src/app.production.e2e.spec.ts,14,
+supertest,SUPERTEST-003,Passed,api-gateway/package.json,1,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,45,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,45,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,45,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,83,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,93,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,103,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,114,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,114,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,114,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,117,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,117,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,117,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,119,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,119,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,119,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,120,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,120,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,121,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,131,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,131,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,137,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,137,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,144,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,144,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,144,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,149,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,150,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,151,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,155,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,155,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,158,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,159,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,160,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,166,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,167,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,169,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,169,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,171,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,175,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,175,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,177,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,191,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,191,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,280,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,281,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,281,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,282,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,282,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,350,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,353,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,358,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.e2e.spec.ts,358,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.production.e2e.spec.ts,17,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.production.e2e.spec.ts,17,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.production.e2e.spec.ts,17,
+supertest,SUPERTEST-004,Passed,api-gateway/src/app.production.e2e.spec.ts,32,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,45,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,83,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,93,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,103,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,114,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,117,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,119,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,120,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,121,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,131,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,137,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,144,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,155,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,169,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,175,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,191,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,280,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,281,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,282,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,350,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,353,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.e2e.spec.ts,358,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.production.e2e.spec.ts,17,
+supertest,SUPERTEST-007,Passed,api-gateway/src/app.production.e2e.spec.ts,32,
+@testing-library/react,TLR-001,Passed,web-app/src/app/app.spec.tsx,38,
+@testing-library/react,TLR-001,Passed,web-app/src/app/app.spec.tsx,60,
+@testing-library/react,TLR-001,Passed,web-app/src/testing/render.tsx,13,
+@testing-library/react,TLR-002,Passed,web-app/src/auth/session.spec.tsx,24,
+@testing-library/react,TLR-002,Passed,web-app/src/auth/session.spec.tsx,28,
+@testing-library/react,TLR-002,Passed,web-app/src/auth/session.spec.tsx,43,
+@testing-library/react,TLR-002,Passed,web-app/src/auth/session.spec.tsx,59,
+@testing-library/react,TLR-004,Passed,web-app/package.json,1,
+@testing-library/react,TLR-005,Passed,web-app/src/app/app.spec.tsx,38,
+@testing-library/react,TLR-005,Passed,web-app/src/app/app.spec.tsx,60,
+@testing-library/react,TLR-005,Passed,web-app/src/testing/render.tsx,13,
+@testing-library/react,TLR-006,Passed,web-app/src/auth/session.spec.tsx,24,
+@testing-library/react,TLR-006,Passed,web-app/src/auth/session.spec.tsx,28,
+@testing-library/react,TLR-006,Passed,web-app/src/auth/session.spec.tsx,43,
+@testing-library/react,TLR-006,Passed,web-app/src/auth/session.spec.tsx,59,
+@testing-library/react,TLR-007,Not applicable,web-app/src/app/app.spec.tsx,38,
+@testing-library/react,TLR-007,Not applicable,web-app/src/app/app.spec.tsx,60,
+@testing-library/react,TLR-007,Not applicable,web-app/src/testing/render.tsx,13,
+@testing-library/react,TLR-008,Passed,web-app/src/auth/session.spec.tsx,24,
+@testing-library/react,TLR-008,Passed,web-app/src/auth/session.spec.tsx,28,
+@testing-library/react,TLR-008,Passed,web-app/src/auth/session.spec.tsx,43,
+@testing-library/react,TLR-008,Passed,web-app/src/auth/session.spec.tsx,59,
+@testing-library/react,TLR-009,Passed,web-app/src/auth/auth.spec.tsx,98,
+@testing-library/react,TLR-009,Passed,web-app/src/auth/auth.spec.tsx,257,
+@testing-library/react,TLR-009,Passed,web-app/src/auth/session.spec.tsx,26,
+@testing-library/react,TLR-009,Passed,web-app/src/auth/session.spec.tsx,45,
+@testing-library/react,TLR-009,Passed,web-app/src/auth/session.spec.tsx,51,
+@testing-library/react,TLR-009,Passed,web-app/src/auth/session.spec.tsx,61,
+@testing-library/react,TLR-009,Passed,web-app/src/auth/session.spec.tsx,66,
+@testing-library/react,TLR-009,Passed,web-app/src/posts/posts.spec.tsx,111,
+@testing-library/react,TLR-009,Passed,web-app/src/posts/posts.spec.tsx,184,
+@testing-library/react,TLR-009,Passed,web-app/src/posts/posts.spec.tsx,217,
+@testing-library/react,TLR-009,Passed,web-app/src/users/users.spec.tsx,28,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,18,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,36,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,48,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,66,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,77,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,88,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,110,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,116,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,126,
+@testing-library/react,TLR-011,Passed,web-app/src/account/account.spec.tsx,130,
+@testing-library/react,TLR-011,Passed,web-app/src/app/app.spec.tsx,17,
+@testing-library/react,TLR-011,Passed,web-app/src/app/app.spec.tsx,24,
+@testing-library/react,TLR-011,Passed,web-app/src/app/app.spec.tsx,40,
+@testing-library/react,TLR-011,Passed,web-app/src/app/app.spec.tsx,62,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,18,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,23,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,33,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,37,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,45,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,49,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,56,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,60,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,67,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,76,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,82,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,94,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,102,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,110,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,115,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,123,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,128,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,137,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,142,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,150,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,158,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,160,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,168,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,171,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,179,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,181,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,190,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,196,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,203,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,210,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,213,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,222,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,226,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,234,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,245,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,249,
+@testing-library/react,TLR-011,Passed,web-app/src/auth/auth.spec.tsx,256,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,29,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,30,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,32,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,43,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,50,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,53,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,57,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,65,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,81,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,84,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,86,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,94,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,97,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,104,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,110,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,111,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,123,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,135,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,145,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,148,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,155,
+@testing-library/react,TLR-011,Passed,web-app/src/comments/comments.spec.tsx,160,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,22,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,27,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,39,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,43,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,51,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,59,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,66,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,73,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,80,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,105,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,118,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,125,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,138,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,143,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,154,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,158,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,168,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,172,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,180,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,192,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,193,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,200,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,208,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,216,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,224,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,232,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,241,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,246,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,253,
+@testing-library/react,TLR-011,Passed,web-app/src/posts/posts.spec.tsx,260,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,49,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,63,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,77,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,83,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,92,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,96,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,100,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,115,
+@testing-library/react,TLR-011,Passed,web-app/src/search/search.spec.tsx,122,
+@testing-library/react,TLR-011,Passed,web-app/src/users/users.spec.tsx,20,
+@testing-library/react,TLR-011,Passed,web-app/src/users/users.spec.tsx,26,
+@testing-library/react,TLR-011,Passed,web-app/src/users/users.spec.tsx,35,
+@testing-library/react,TLR-011,Passed,web-app/src/users/users.spec.tsx,42,
+@testing-library/react,TLR-011,Passed,web-app/src/users/users.spec.tsx,49,
+@testing-library/react,TLR-012,Passed,web-app/src/account/account.spec.tsx,27,
+@testing-library/react,TLR-012,Passed,web-app/src/account/account.spec.tsx,40,
+@testing-library/react,TLR-012,Passed,web-app/src/account/account.spec.tsx,56,
+@testing-library/react,TLR-012,Passed,web-app/src/account/account.spec.tsx,70,
+@testing-library/react,TLR-012,Passed,web-app/src/account/account.spec.tsx,81,
+@testing-library/react,TLR-012,Passed,web-app/src/account/account.spec.tsx,101,
+@testing-library/react,TLR-012,Passed,web-app/src/comments/comments.spec.tsx,84,
+@testing-library/react,TLR-014,Passed,web-app/src/app/app.spec.tsx,38,
+@testing-library/react,TLR-014,Passed,web-app/src/app/app.spec.tsx,60,
+@testing-library/react,TLR-014,Passed,web-app/src/testing/render.tsx,13,
+@testing-library/react,TLR-015,Passed,web-app/src/auth/session.spec.tsx,24,
+@testing-library/react,TLR-015,Passed,web-app/src/auth/session.spec.tsx,28,
+@testing-library/react,TLR-015,Passed,web-app/src/auth/session.spec.tsx,43,
+@testing-library/react,TLR-015,Passed,web-app/src/auth/session.spec.tsx,59,
+@testing-library/user-event,TLUE-007,Passed,web-app/package.json,1,
+@testing-library/user-event,TLUE-027,Passed,web-app/src/testing/render.tsx,11,
+@testing-library/user-event,TLUE-028,Passed,web-app/src/testing/render.tsx,11,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/account/AccountPage.tsx,36,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/account/AccountPage.tsx,62,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/account/AccountPage.tsx,91,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/account/AccountPage.tsx,127,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/auth/ForgotPasswordPage.tsx,17,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/auth/ResetPasswordPage.tsx,20,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/auth/SignupPage.tsx,26,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/auth/session.ts,58,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/auth/session.ts,74,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/auth/session.ts,93,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/comments/CommentEntry.tsx,36,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/comments/CommentEntry.tsx,49,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/comments/CommentsSection.tsx,35,
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/comments/CommentsSection.tsx,66,Unresolved argument of @tanstack/react-query#useInfiniteQuery
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/comments/CommentsSection.tsx,67,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/posts/FeedPage.tsx,48,Unresolved argument of @tanstack/react-query#useInfiniteQuery
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/posts/MyPostsPage.tsx,14,Unresolved argument of @tanstack/react-query#useInfiniteQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/posts/PostEditorPage.tsx,31,
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/posts/PostEditorPage.tsx,49,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/posts/PostEditorPage.tsx,51,
+@tanstack/react-query,TQ-QUERY-001,Passed,web-app/src/posts/PostPage.tsx,23,
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/posts/PostPage.tsx,57,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/search/SearchPage.tsx,77,Unresolved argument of @tanstack/react-query#useInfiniteQuery
+@tanstack/react-query,TQ-QUERY-001,Open,web-app/src/users/UserPage.tsx,16,Unresolved argument of @tanstack/react-query#useInfiniteQuery
+@tanstack/react-query,TQ-QUERY-002,Open,web-app/src/app/App.tsx,17,Cannot verify @tanstack/react-query#QueryClientProvider client
+@tanstack/react-query,TQ-QUERY-002,Open,web-app/src/auth/session.spec.tsx,13,Cannot verify @tanstack/react-query#QueryClientProvider client
+@tanstack/react-query,TQ-QUERY-005,Passed,web-app/src/comments/comments.queries.ts,20,
+@tanstack/react-query,TQ-QUERY-005,Passed,web-app/src/comments/comments.queries.ts,28,
+@tanstack/react-query,TQ-QUERY-005,Passed,web-app/src/posts/posts.queries.ts,21,
+@tanstack/react-query,TQ-QUERY-005,Passed,web-app/src/posts/posts.queries.ts,29,
+@tanstack/react-query,TQ-QUERY-005,Passed,web-app/src/posts/posts.queries.ts,37,
+@tanstack/react-query,TQ-QUERY-005,Passed,web-app/src/search/search.queries.ts,49,
+@tanstack/react-query,TQ-QUERY-005,Passed,web-app/src/users/users.queries.ts,17,
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/auth/session.ts,58,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/comments/CommentsSection.tsx,66,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/comments/CommentsSection.tsx,67,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/comments/comments.queries.ts,20,Cannot verify @tanstack/react-query#infiniteQueryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/comments/comments.queries.ts,28,Cannot verify @tanstack/react-query#queryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/posts/FeedPage.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/posts/MyPostsPage.tsx,14,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/posts/PostEditorPage.tsx,49,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/posts/PostPage.tsx,57,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/posts/posts.queries.ts,21,Cannot verify @tanstack/react-query#infiniteQueryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/posts/posts.queries.ts,29,Cannot verify @tanstack/react-query#infiniteQueryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/posts/posts.queries.ts,37,Cannot verify @tanstack/react-query#queryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/search/SearchPage.tsx,77,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/search/search.queries.ts,49,Cannot verify @tanstack/react-query#infiniteQueryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/users/UserPage.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,web-app/src/users/users.queries.ts,17,Cannot verify @tanstack/react-query#infiniteQueryOptions queryKey
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/comments/CommentsSection.tsx,66,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/comments/comments.queries.ts,20,Cannot verify @tanstack/react-query#infiniteQueryOptions getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/posts/FeedPage.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/posts/MyPostsPage.tsx,14,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/posts/posts.queries.ts,21,Cannot verify @tanstack/react-query#infiniteQueryOptions getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/posts/posts.queries.ts,29,Cannot verify @tanstack/react-query#infiniteQueryOptions getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/search/SearchPage.tsx,77,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/search/search.queries.ts,49,Cannot verify @tanstack/react-query#infiniteQueryOptions getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/users/UserPage.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-008,Open,web-app/src/users/users.queries.ts,17,Cannot verify @tanstack/react-query#infiniteQueryOptions getNextPageParam
+@tanstack/react-query,TQ-QUERY-012,Passed,web-app/src/auth/session.ts,58,
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/comments/CommentsSection.tsx,66,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/comments/CommentsSection.tsx,67,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/posts/FeedPage.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/posts/MyPostsPage.tsx,14,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/posts/PostEditorPage.tsx,49,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/posts/PostPage.tsx,57,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/search/SearchPage.tsx,77,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,web-app/src/users/UserPage.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-013,Passed,web-app/src/auth/session.spec.tsx,12,
+@tanstack/react-query,TQ-QUERY-013,Passed,web-app/src/graphql/query-client.ts,22,
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/auth/session.ts,58,
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/comments/CommentsSection.tsx,66,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/comments/CommentsSection.tsx,67,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/comments/comments.queries.ts,20,
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/comments/comments.queries.ts,28,
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/posts/FeedPage.tsx,48,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/posts/MyPostsPage.tsx,14,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/posts/PostEditorPage.tsx,49,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/posts/PostPage.tsx,57,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/posts/posts.queries.ts,21,
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/posts/posts.queries.ts,29,
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/posts/posts.queries.ts,37,
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/search/SearchPage.tsx,77,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/search/search.queries.ts,49,
+@tanstack/react-query,TQ-QUERY-014,Open,web-app/src/users/UserPage.tsx,16,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,web-app/src/users/users.queries.ts,17,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/account/AccountPage.tsx,36,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/account/AccountPage.tsx,62,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/account/AccountPage.tsx,91,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/account/AccountPage.tsx,127,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/auth/ForgotPasswordPage.tsx,17,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/auth/ResetPasswordPage.tsx,20,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/auth/SignupPage.tsx,26,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/auth/session.ts,58,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/auth/session.ts,74,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/auth/session.ts,93,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/comments/CommentEntry.tsx,36,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/comments/CommentEntry.tsx,49,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/comments/CommentsSection.tsx,35,
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/comments/CommentsSection.tsx,66,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/comments/CommentsSection.tsx,67,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/posts/FeedPage.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/posts/MyPostsPage.tsx,14,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/posts/PostEditorPage.tsx,31,
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/posts/PostEditorPage.tsx,49,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/posts/PostEditorPage.tsx,51,
+@tanstack/react-query,TQ-QUERY-015,Passed,web-app/src/posts/PostPage.tsx,23,
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/posts/PostPage.tsx,57,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/search/SearchPage.tsx,77,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,web-app/src/users/UserPage.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/auth/session.ts,58,
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/comments/CommentsSection.tsx,66,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/comments/CommentsSection.tsx,67,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/comments/comments.queries.ts,20,
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/comments/comments.queries.ts,28,
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/posts/FeedPage.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/posts/MyPostsPage.tsx,14,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/posts/PostEditorPage.tsx,49,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/posts/PostPage.tsx,57,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/posts/posts.queries.ts,21,
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/posts/posts.queries.ts,29,
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/posts/posts.queries.ts,37,
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/search/SearchPage.tsx,77,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/search/search.queries.ts,49,
+@tanstack/react-query,TQ-QUERY-016,Open,web-app/src/users/UserPage.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,web-app/src/users/users.queries.ts,17,
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/auth/session.ts,58,
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/comments/CommentsSection.tsx,66,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/comments/CommentsSection.tsx,67,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/comments/comments.queries.ts,20,
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/comments/comments.queries.ts,28,
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/posts/FeedPage.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/posts/MyPostsPage.tsx,14,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/posts/PostEditorPage.tsx,49,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/posts/PostPage.tsx,57,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/posts/posts.queries.ts,21,
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/posts/posts.queries.ts,29,
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/posts/posts.queries.ts,37,
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/search/SearchPage.tsx,77,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/search/search.queries.ts,49,
+@tanstack/react-query,TQ-QUERY-017,Open,web-app/src/users/UserPage.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,web-app/src/users/users.queries.ts,17,
+@tanstack/react-query,TQ-QUERY-018,Passed,web-app/src/app/App.tsx,17,
+@tanstack/react-query,TQ-QUERY-018,Passed,web-app/src/auth/session.spec.tsx,13,
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/auth/session.ts,58,
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/comments/CommentsSection.tsx,66,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/comments/CommentsSection.tsx,67,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/comments/comments.queries.ts,20,
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/comments/comments.queries.ts,28,
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/posts/FeedPage.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/posts/MyPostsPage.tsx,14,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/posts/PostEditorPage.tsx,49,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/posts/PostPage.tsx,57,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/posts/posts.queries.ts,21,
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/posts/posts.queries.ts,29,
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/posts/posts.queries.ts,37,
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/search/SearchPage.tsx,77,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/search/search.queries.ts,49,
+@tanstack/react-query,TQ-QUERY-019,Open,web-app/src/users/UserPage.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,web-app/src/users/users.queries.ts,17,
+vite,VITE-005,Passed,web-app/package.json,1,
+@vitejs/plugin-react,VITE-REACT-001,Passed,web-app/package.json,1,
+@vitejs/plugin-react,VITE-REACT-002,Passed,web-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-003,Passed,web-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-004,Passed,web-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-005,Passed,web-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-006,Passed,web-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,web-app/vite.config.ts,11,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,232,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,261,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,262,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,293,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,310,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,323,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,336,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,548,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,549,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,652,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,687,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1048,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1104,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1124,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1323,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1332,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1343,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1365,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1381,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1395,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1409,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,1420,
+vitest,VITEST-001,Passed,api-gateway/src/app.e2e.spec.ts,2098,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,76,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,96,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,119,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,138,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,167,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,184,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,214,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,248,
+vitest,VITEST-001,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,264,
+vitest,VITEST-001,Passed,api-gateway/src/commons/traced-pubsub.spec.ts,28,
+vitest,VITEST-001,Passed,api-gateway/src/commons/traced-pubsub.spec.ts,72,
+vitest,VITEST-001,Passed,api-gateway/src/commons/traced-pubsub.spec.ts,92,
+vitest,VITEST-001,Passed,api-gateway/src/commons/traced-pubsub.spec.ts,139,
+vitest,VITEST-001,Passed,api-gateway/src/graphql/errors.spec.ts,50,
+vitest,VITEST-001,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,24,
+vitest,VITEST-001,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,24,
+vitest,VITEST-001,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,24,
+vitest,VITEST-001,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,61,
+vitest,VITEST-001,Passed,api-gateway/src/graphql/yoga-logger.spec.ts,63,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,17,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,21,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,22,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,33,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,34,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,42,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,44,
+vitest,VITEST-001,Passed,api-gateway/src/logging/process-handlers.spec.ts,54,
+vitest,VITEST-001,Passed,api-gateway/src/tracing/tracing.spec.ts,75,
+vitest,VITEST-001,Passed,api-gateway/src/tracing/tracing.spec.ts,127,
+vitest,VITEST-001,Passed,api-gateway/src/tracing/tracing.spec.ts,143,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,76,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,84,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,85,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,94,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,142,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,194,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,210,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,226,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,17,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,21,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,34,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,44,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,54,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/prisma/prisma.service.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/prisma/prisma.service.spec.ts,23,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/prisma/prisma.service.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/prisma/prisma.service.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/prisma/prisma.service.spec.ts,55,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,75,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,111,
+vitest,VITEST-001,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,127,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,17,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,21,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,34,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,44,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,54,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/mailer/templates.render.spec.ts,30,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,75,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,102,
+vitest,VITEST-001,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,118,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,76,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,84,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,85,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,94,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,142,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,194,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,210,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,226,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,17,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,21,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,34,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,44,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,54,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/prisma/prisma.service.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/prisma/prisma.service.spec.ts,23,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/prisma/prisma.service.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/prisma/prisma.service.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/prisma/prisma.service.spec.ts,55,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,75,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,111,
+vitest,VITEST-001,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,127,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,17,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,21,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,34,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,44,
+vitest,VITEST-001,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,54,
+vitest,VITEST-001,Passed,microservices/search-svc/src/search/search.module.spec.ts,18,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,27,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,39,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,40,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,50,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,52,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,53,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,58,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,72,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,73,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,90,
+vitest,VITEST-001,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,146,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,76,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,84,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,85,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,94,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,142,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,194,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,210,
+vitest,VITEST-001,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,226,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,17,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,21,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,34,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,44,
+vitest,VITEST-001,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,54,
+vitest,VITEST-001,Passed,microservices/users-svc/src/prisma/prisma.service.spec.ts,22,
+vitest,VITEST-001,Passed,microservices/users-svc/src/prisma/prisma.service.spec.ts,23,
+vitest,VITEST-001,Passed,microservices/users-svc/src/prisma/prisma.service.spec.ts,33,
+vitest,VITEST-001,Passed,microservices/users-svc/src/prisma/prisma.service.spec.ts,42,
+vitest,VITEST-001,Passed,microservices/users-svc/src/prisma/prisma.service.spec.ts,55,
+vitest,VITEST-001,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,75,
+vitest,VITEST-001,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,111,
+vitest,VITEST-001,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,127,
+vitest,VITEST-001,Passed,web-app/src/app/app.spec.tsx,31,
+vitest,VITEST-002,Passed,api-gateway/src/app.e2e.spec.ts,63,
+vitest,VITEST-002,Passed,api-gateway/src/app.e2e.spec.ts,67,
+vitest,VITEST-002,Passed,api-gateway/src/app.e2e.spec.ts,71,
+vitest,VITEST-002,Passed,api-gateway/src/app.e2e.spec.ts,1512,
+vitest,VITEST-002,Passed,api-gateway/src/app.e2e.spec.ts,1596,
+vitest,VITEST-002,Passed,api-gateway/src/app.e2e.spec.ts,1731,
+vitest,VITEST-002,Passed,api-gateway/src/app.e2e.spec.ts,1937,
+vitest,VITEST-002,Passed,api-gateway/src/app.module.spec.ts,18,
+vitest,VITEST-002,Passed,api-gateway/src/app.production.e2e.spec.ts,22,
+vitest,VITEST-002,Passed,api-gateway/src/app.production.e2e.spec.ts,26,
+vitest,VITEST-002,Passed,api-gateway/src/auth/password-resets.spec.ts,31,
+vitest,VITEST-002,Passed,api-gateway/src/auth/password-resets.spec.ts,37,
+vitest,VITEST-002,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,21,
+vitest,VITEST-002,Passed,api-gateway/src/commons/traced-pubsub.spec.ts,13,
+vitest,VITEST-002,Passed,api-gateway/src/commons/traced-pubsub.spec.ts,17,
+vitest,VITEST-002,Passed,api-gateway/src/commons/traced-pubsub.spec.ts,19,
+vitest,VITEST-002,Passed,api-gateway/src/graphql/operation-tracing.spec.ts,63,
+vitest,VITEST-002,Passed,api-gateway/src/graphql/schema.spec.ts,17,
+vitest,VITEST-002,Passed,api-gateway/src/graphql/schema.spec.ts,21,
+vitest,VITEST-002,Passed,api-gateway/src/grpc/client-options.spec.ts,17,
+vitest,VITEST-002,Passed,api-gateway/src/loaders/data-loaders.spec.ts,30,
+vitest,VITEST-002,Passed,api-gateway/src/logging/process-handlers.spec.ts,9,
+vitest,VITEST-002,Passed,api-gateway/src/mailer/mailer.spec.ts,16,
+vitest,VITEST-002,Passed,api-gateway/src/tracing/tracing.spec.ts,20,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/cache/cache.module.spec.ts,15,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,23,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,28,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/cache/entity-cache.spec.ts,35,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/comments/comments.controller.spec.ts,17,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/comments/comments.service.int-spec.ts,28,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/comments/comments.service.int-spec.ts,36,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/comments/comments.service.int-spec.ts,47,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/comments/comments.service.spec.ts,28,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/commons/cursor-pagination.spec.ts,23,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/health/health.controller.spec.ts,12,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/logging/process-handlers.spec.ts,9,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/prisma/prisma.service.spec.ts,12,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/prisma/prisma.service.spec.ts,17,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/search/search-feed.int-spec.ts,16,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/search/search-feed.int-spec.ts,22,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/search/search-feed.int-spec.ts,27,
+vitest,VITEST-002,Passed,microservices/comments-svc/src/tracing/tracing.spec.ts,20,
+vitest,VITEST-002,Passed,microservices/mailer-svc/src/logging/process-handlers.spec.ts,9,
+vitest,VITEST-002,Passed,microservices/mailer-svc/src/mailer/mailer.controller.spec.ts,19,
+vitest,VITEST-002,Passed,microservices/mailer-svc/src/tracing/tracing.spec.ts,20,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/cache/cache.module.spec.ts,15,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,23,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,28,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/cache/entity-cache.spec.ts,35,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/commons/cursor-pagination.spec.ts,23,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/health/health.controller.spec.ts,12,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/logging/process-handlers.spec.ts,9,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/posts/posts.controller.spec.ts,17,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/posts/posts.service.int-spec.ts,27,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/posts/posts.service.int-spec.ts,35,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/posts/posts.service.int-spec.ts,46,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/posts/posts.service.spec.ts,28,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/prisma/prisma.service.spec.ts,12,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/prisma/prisma.service.spec.ts,17,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/search/search-feed.int-spec.ts,16,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/search/search-feed.int-spec.ts,22,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/search/search-feed.int-spec.ts,27,
+vitest,VITEST-002,Passed,microservices/posts-svc/src/tracing/tracing.spec.ts,20,
+vitest,VITEST-002,Passed,microservices/search-svc/src/app.module.spec.ts,12,
+vitest,VITEST-002,Passed,microservices/search-svc/src/logging/process-handlers.spec.ts,9,
+vitest,VITEST-002,Passed,microservices/search-svc/src/opensearch/opensearch.spec.ts,16,
+vitest,VITEST-002,Passed,microservices/search-svc/src/opensearch/opensearch.spec.ts,20,
+vitest,VITEST-002,Passed,microservices/search-svc/src/search/search.int-spec.ts,137,
+vitest,VITEST-002,Passed,microservices/search-svc/src/search/search.module.spec.ts,10,
+vitest,VITEST-002,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,14,
+vitest,VITEST-002,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,111,
+vitest,VITEST-002,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,115,
+vitest,VITEST-002,Passed,microservices/search-svc/src/tracing/tracing.spec.ts,117,
+vitest,VITEST-002,Passed,microservices/users-svc/src/cache/cache.module.spec.ts,15,
+vitest,VITEST-002,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,23,
+vitest,VITEST-002,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,28,
+vitest,VITEST-002,Passed,microservices/users-svc/src/cache/entity-cache.spec.ts,35,
+vitest,VITEST-002,Passed,microservices/users-svc/src/commons/cursor-pagination.spec.ts,23,
+vitest,VITEST-002,Passed,microservices/users-svc/src/health/health.controller.spec.ts,12,
+vitest,VITEST-002,Passed,microservices/users-svc/src/logging/process-handlers.spec.ts,9,
+vitest,VITEST-002,Passed,microservices/users-svc/src/prisma/prisma.service.spec.ts,12,
+vitest,VITEST-002,Passed,microservices/users-svc/src/prisma/prisma.service.spec.ts,17,
+vitest,VITEST-002,Passed,microservices/users-svc/src/search/search-feed.int-spec.ts,17,
+vitest,VITEST-002,Passed,microservices/users-svc/src/search/search-feed.int-spec.ts,23,
+vitest,VITEST-002,Passed,microservices/users-svc/src/search/search-feed.int-spec.ts,28,
+vitest,VITEST-002,Passed,microservices/users-svc/src/tracing/tracing.spec.ts,20,
+vitest,VITEST-002,Passed,microservices/users-svc/src/users/users.controller.spec.ts,15,
+vitest,VITEST-002,Passed,microservices/users-svc/src/users/users.service.int-spec.ts,24,
+vitest,VITEST-002,Passed,microservices/users-svc/src/users/users.service.int-spec.ts,32,
+vitest,VITEST-002,Passed,microservices/users-svc/src/users/users.service.int-spec.ts,43,
+vitest,VITEST-002,Passed,microservices/users-svc/src/users/users.service.spec.ts,29,
+vitest,VITEST-002,Passed,web-app/src/testing/setup.ts,9,
+vitest,VITEST-004,Passed,web-app/src/graphql/subscriptions.spec.ts,7,
+vitest,VITEST-004,Passed,web-app/src/testing/setup.ts,7,
+vitest,VITEST-007,Passed,api-gateway/package.json,1,
+vitest,VITEST-007,Passed,microservices/comments-svc/package.json,1,
+vitest,VITEST-007,Passed,microservices/mailer-svc/package.json,1,
+vitest,VITEST-007,Passed,microservices/posts-svc/package.json,1,
+vitest,VITEST-007,Passed,microservices/search-svc/package.json,1,
+vitest,VITEST-007,Passed,microservices/users-svc/package.json,1,
+vitest,VITEST-007,Passed,web-app/package.json,1,
+vitest,VITEST-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,176,
+vitest,VITEST-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,207,
+vitest,VITEST-008,Passed,api-gateway/src/comments/comment-visibility-backfill.spec.ts,238,
+vitest,VITEST-008,Passed,api-gateway/src/grpc/client-options.spec.ts,42,

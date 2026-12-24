@@ -1,0 +1,231 @@
+library,rule,outcome,file,line,reason
+astro,ASTRO-007,Passed,apps/site/astro.config.mjs,9,
+better-auth,BETTER-AUTH-003,Passed,apps/api/lib/auth.ts,407,
+better-auth,BETTER-AUTH-004,Open,apps/api/lib/auth.ts,407,Cannot verify better-auth#betterAuth secret
+better-auth,BETTER-AUTH-005,Not applicable,apps/api/lib/auth.ts,407,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/auth-email-limit.ts,7,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/invitation.ts,17,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/organization.ts,14,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/organization.ts,46,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/passkey.ts,24,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/subscription.ts,16,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/user.ts,23,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/user.ts,48,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/user.ts,90,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/schema/user.ts,131,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/schema/invitation.ts,61,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/schema/organization.ts,81,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/schema/organization.ts,86,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/schema/user.ts,166,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/schema/user.ts,171,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/schema/user.ts,178,
+drizzle-orm,DRIZZLE-010,Passed,apps/api/lib/db.ts,26,
+drizzle-orm,DRIZZLE-010,Passed,packages/db/scripts/seed.ts,18,
+pg,PG-001,Passed,packages/db/scripts/ensure-database.ts,35,
+pg,PG-004,Open,packages/db/scripts/ensure-database.ts,35,Unresolved condition argument of pg#Client
+pg,PG-007,Open,packages/db/scripts/ensure-database.ts,35,Unresolved argument of pg#escapeIdentifier
+pg,PG-008,Open,packages/db/scripts/ensure-database.ts,35,Cannot verify pg#Client text
+pg,PG-009,Passed,packages/db/scripts/ensure-database.ts,35,
+pg,PG-010,Open,packages/db/scripts/ensure-database.ts,35,Unresolved condition argument of pg#Client
+pg,PG-011,Open,packages/db/scripts/ensure-database.ts,15,Cannot verify pg#Client sslnegotiation
+pg,PG-011,Open,packages/db/scripts/ensure-database.ts,32,Cannot verify pg#Client sslnegotiation
+pg,PG-011,Open,packages/db/scripts/guard-push.ts,30,Cannot verify pg#Client sslnegotiation
+pg,PG-011,Open,packages/db/scripts/local-database.ts,16,Cannot verify pg#Client sslnegotiation
+pg,PG-014,Open,packages/db/scripts/ensure-database.ts,15,Cannot verify pg#Client ssl
+pg,PG-014,Open,packages/db/scripts/ensure-database.ts,32,Cannot verify pg#Client ssl
+pg,PG-014,Open,packages/db/scripts/guard-push.ts,30,Cannot verify pg#Client ssl
+pg,PG-014,Open,packages/db/scripts/local-database.ts,16,Cannot verify pg#Client ssl
+pg,PG-015,Passed,packages/db/scripts/ensure-database.ts,20,
+pg,PG-015,Passed,packages/db/scripts/ensure-database.ts,34,
+pg,PG-016,Passed,packages/db/scripts/ensure-database.ts,26,
+pg,PG-016,Passed,packages/db/scripts/ensure-database.ts,38,
+pg,PG-020,Passed,packages/db/scripts/ensure-database.ts,35,
+react,REACT-001,Passed,apps/app/lib/queries/session.test.ts,72,
+react,REACT-001,Passed,apps/app/lib/store.ts,12,
+react,REACT-006,Passed,packages/ui/components/toggle-group.tsx,57,
+react,REACT-016,Passed,apps/app/components/auth/otp-verification.tsx,46,
+react,REACT-016,Passed,apps/app/lib/theme.tsx,107,
+react,REACT-016,Passed,apps/app/routes/(app)/route.tsx,69,
+react,REACT-018,Passed,apps/app/components/auth/google-login.tsx,25,
+react,REACT-018,Passed,apps/app/components/auth/otp-verification.tsx,37,
+react,REACT-018,Passed,apps/app/components/auth/otp-verification.tsx,46,
+react,REACT-018,Passed,apps/app/components/auth/passkey-login.tsx,33,
+react,REACT-018,Passed,apps/app/components/auth/use-auth-form.ts,40,
+react,REACT-018,Passed,apps/app/lib/theme.tsx,107,
+react,REACT-018,Passed,apps/app/routes/(app)/route.tsx,69,
+react-dom,REACT-DOM-001,Passed,apps/app/index.tsx,22,
+resend,RESEND-002,Passed,apps/api/lib/email.ts,50,
+resend,RESEND-004,Open,apps/api/lib/email.ts,47,Unresolved argument of resend#Resend
+resend,RESEND-005,Passed,apps/api/lib/email.ts,50,
+stripe,STRIPE-002,Open,apps/api/lib/auth.ts,128,Unresolved argument of stripe#default
+stripe,STRIPE-003,Passed,apps/api/lib/auth.ts,128,
+stripe,STRIPE-008,Not applicable,apps/api/lib/auth.ts,128,
+stripe,STRIPE-009,Passed,apps/api/lib/auth.ts,128,
+stripe,STRIPE-010,Passed,apps/api/lib/auth.ts,128,
+@testing-library/react,TLR-001,Passed,apps/app/lib/theme.test.tsx,41,
+@testing-library/react,TLR-002,Passed,apps/app/lib/queries/session.test.ts,70,
+@testing-library/react,TLR-005,Passed,apps/app/lib/theme.test.tsx,41,
+@testing-library/react,TLR-006,Passed,apps/app/lib/queries/session.test.ts,70,
+@testing-library/react,TLR-007,Not applicable,apps/app/lib/theme.test.tsx,41,
+@testing-library/react,TLR-008,Passed,apps/app/lib/queries/session.test.ts,70,
+@testing-library/react,TLR-009,Passed,apps/app/lib/queries/session.test.ts,76,
+@testing-library/react,TLR-014,Passed,apps/app/lib/theme.test.tsx,41,
+@testing-library/react,TLR-015,Passed,apps/app/lib/queries/session.test.ts,70,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/app/lib/queries/billing.ts,28,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/app/lib/queries/billing.ts,49,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/app/lib/queries/billing.ts,65,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/app/lib/queries/config.ts,20,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/app/lib/queries/organization.ts,42,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/app/lib/queries/organization.ts,57,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/app/lib/queries/session.ts,50,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/app/lib/queries/session.ts,84,
+@tanstack/react-query,TQ-QUERY-002,Passed,apps/app/index.tsx,28,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/app/lib/queries/billing.ts,21,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/app/lib/queries/config.ts,8,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/app/lib/queries/session.ts,29,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/app/lib/queries/billing.ts,21,
+@tanstack/react-query,TQ-QUERY-006,Open,apps/app/lib/queries/billing.ts,28,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/app/lib/queries/config.ts,8,Cannot verify @tanstack/react-query#queryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/app/lib/queries/config.ts,20,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/app/lib/queries/organization.ts,42,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/app/lib/queries/session.ts,29,Cannot verify @tanstack/react-query#queryOptions queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/app/lib/queries/session.ts,50,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-012,Open,apps/app/lib/queries/billing.ts,28,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/app/lib/queries/config.ts,20,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/app/lib/queries/organization.ts,42,
+@tanstack/react-query,TQ-QUERY-012,Open,apps/app/lib/queries/session.ts,50,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-013,Passed,apps/app/lib/queries/session.test.ts,25,
+@tanstack/react-query,TQ-QUERY-013,Passed,apps/app/lib/query.ts,6,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/app/lib/queries/billing.ts,21,
+@tanstack/react-query,TQ-QUERY-014,Open,apps/app/lib/queries/billing.ts,28,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/app/lib/queries/config.ts,8,
+@tanstack/react-query,TQ-QUERY-014,Open,apps/app/lib/queries/config.ts,20,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/app/lib/queries/organization.ts,42,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/app/lib/queries/session.ts,29,
+@tanstack/react-query,TQ-QUERY-014,Open,apps/app/lib/queries/session.ts,50,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-015,Open,apps/app/lib/queries/billing.ts,28,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/app/lib/queries/billing.ts,49,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/app/lib/queries/billing.ts,65,
+@tanstack/react-query,TQ-QUERY-015,Open,apps/app/lib/queries/config.ts,20,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/app/lib/queries/organization.ts,42,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/app/lib/queries/organization.ts,57,
+@tanstack/react-query,TQ-QUERY-015,Open,apps/app/lib/queries/session.ts,50,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/app/lib/queries/session.ts,84,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/app/lib/queries/billing.ts,21,
+@tanstack/react-query,TQ-QUERY-016,Open,apps/app/lib/queries/billing.ts,28,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/app/lib/queries/config.ts,8,
+@tanstack/react-query,TQ-QUERY-016,Open,apps/app/lib/queries/config.ts,20,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/app/lib/queries/organization.ts,42,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/app/lib/queries/session.ts,29,
+@tanstack/react-query,TQ-QUERY-016,Open,apps/app/lib/queries/session.ts,50,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/app/lib/queries/billing.ts,21,
+@tanstack/react-query,TQ-QUERY-017,Open,apps/app/lib/queries/billing.ts,28,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/app/lib/queries/config.ts,8,
+@tanstack/react-query,TQ-QUERY-017,Open,apps/app/lib/queries/config.ts,20,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/app/lib/queries/organization.ts,42,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/app/lib/queries/session.ts,29,
+@tanstack/react-query,TQ-QUERY-017,Open,apps/app/lib/queries/session.ts,50,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-018,Passed,apps/app/index.tsx,28,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/app/lib/queries/billing.ts,21,
+@tanstack/react-query,TQ-QUERY-019,Open,apps/app/lib/queries/billing.ts,28,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/app/lib/queries/config.ts,8,
+@tanstack/react-query,TQ-QUERY-019,Open,apps/app/lib/queries/config.ts,20,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/app/lib/queries/organization.ts,42,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/app/lib/queries/session.ts,29,
+@tanstack/react-query,TQ-QUERY-019,Open,apps/app/lib/queries/session.ts,50,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-router,TQ-ROUTER-004,Open,apps/app/index.tsx,14,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-005,Open,apps/app/index.tsx,30,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(app)/route.tsx,32,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(auth)/login.tsx,46,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(auth)/signup.tsx,46,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-010,Passed,apps/app/index.tsx,14,
+@tanstack/react-router,TQ-ROUTER-016,Passed,apps/app/index.tsx,14,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/app/components/auth/auth-form.tsx,192,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/app/components/auth/auth-form.tsx,202,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/app/components/layout/sidebar-nav.tsx,20,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/app/components/not-found.tsx,13,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/app/routes/(app)/index.tsx,124,
+@tanstack/react-router,TQ-ROUTER-018,Passed,apps/app/index.tsx,14,
+@trpc/server,TRPC-005,Passed,apps/api/lib/trpc.ts,6,
+@trpc/server,TRPC-007,Passed,apps/api/lib/trpc.ts,6,
+@trpc/server,TRPC-009,Passed,apps/api/lib/trpc.ts,6,
+@trpc/server,TRPC-010,Passed,apps/api/lib/trpc.test.ts,17,
+@trpc/server,TRPC-010,Passed,apps/api/lib/trpc.ts,67,
+@trpc/server,TRPC-010,Passed,apps/api/routers/billing.ts,54,
+@trpc/server,TRPC-011,Passed,apps/api/lib/trpc.test.ts,17,
+@trpc/server,TRPC-011,Passed,apps/api/lib/trpc.ts,67,
+@trpc/server,TRPC-011,Passed,apps/api/routers/billing.ts,54,
+@trpc/server,TRPC-012,Passed,apps/api/lib/trpc.test.ts,17,
+@trpc/server,TRPC-012,Passed,apps/api/lib/trpc.ts,67,
+@trpc/server,TRPC-012,Passed,apps/api/routers/billing.ts,54,
+vite,VITE-004,Passed,apps/app/vite.config.ts,29,
+vite,VITE-004,Passed,apps/site/astro.config.mjs,7,
+vite,VITE-007,Open,apps/app/vite.config.ts,29,Unresolved argument of vite#loadEnv
+vite,VITE-007,Open,apps/site/astro.config.mjs,7,Unresolved argument of vite#loadEnv
+@vitejs/plugin-react,VITE-REACT-002,Passed,apps/app/vite.config.ts,75,
+@vitejs/plugin-react,VITE-REACT-003,Passed,apps/app/vite.config.ts,75,
+@vitejs/plugin-react,VITE-REACT-004,Passed,apps/app/vite.config.ts,75,
+@vitejs/plugin-react,VITE-REACT-005,Passed,apps/app/vite.config.ts,75,
+@vitejs/plugin-react,VITE-REACT-006,Passed,apps/app/vite.config.ts,75,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,apps/app/vite.config.ts,75,
+vitest,VITEST-001,Passed,apps/api/lib/auth-email-limit.test.ts,347,
+vitest,VITEST-001,Passed,apps/api/lib/auth-email-limit.test.ts,358,
+vitest,VITEST-001,Passed,apps/api/lib/request-logs.test.ts,34,
+vitest,VITEST-001,Passed,apps/api/lib/request-logs.test.ts,53,
+vitest,VITEST-001,Passed,apps/api/lib/request-logs.test.ts,54,
+vitest,VITEST-001,Passed,apps/api/lib/server-timing.test.ts,7,
+vitest,VITEST-001,Passed,apps/app/lib/theme.test.tsx,116,
+vitest,VITEST-001,Passed,apps/app/lib/theme.test.tsx,196,
+vitest,VITEST-001,Passed,apps/app/lib/theme.test.tsx,208,
+vitest,VITEST-001,Passed,scripts/deploy-target.test.ts,445,
+vitest,VITEST-002,Open,apps/api/lib/auth-email-limit.test.ts,44,Unresolved argument of vitest#afterAll
+vitest,VITEST-002,Passed,apps/api/lib/auth-email-limit.test.ts,45,
+vitest,VITEST-002,Passed,apps/api/lib/auth-email-limit.test.ts,49,
+vitest,VITEST-002,Open,apps/api/lib/auth.test.ts,9,Unresolved argument of vitest#afterAll
+vitest,VITEST-002,Open,apps/api/lib/auth.test.ts,10,Unresolved argument of vitest#beforeEach
+vitest,VITEST-002,Passed,apps/api/lib/request-logs.test.ts,6,
+vitest,VITEST-002,Open,apps/api/routers/billing.test.ts,13,Unresolved argument of vitest#afterAll
+vitest,VITEST-002,Open,apps/api/routers/billing.test.ts,14,Unresolved argument of vitest#beforeEach
+vitest,VITEST-002,Passed,apps/app/lib/theme.test.tsx,65,
+vitest,VITEST-002,Passed,apps/app/lib/theme.test.tsx,93,
+vitest,VITEST-002,Open,apps/app/vitest.setup.ts,16,Unresolved argument of vitest#afterEach
+vitest,VITEST-002,Passed,packages/db/drizzle.config.test.ts,34,
+vitest,VITEST-002,Passed,packages/db/drizzle.config.test.ts,39,
+vitest,VITEST-002,Passed,packages/db/drizzle.config.test.ts,40,
+vitest,VITEST-002,Open,packages/db/schema/index.test.ts,27,Unresolved argument of vitest#afterAll
+vitest,VITEST-002,Open,packages/db/schema/index.test.ts,28,Unresolved argument of vitest#beforeEach
+vitest,VITEST-002,Passed,packages/db/scripts/local-database.test.ts,8,
+vitest,VITEST-002,Passed,scripts/deploy-target.test.ts,469,
+vitest,VITEST-002,Passed,scripts/deploy-target.test.ts,493,
+vitest,VITEST-002,Passed,scripts/worktree.test.ts,60,
+vitest,VITEST-002,Passed,scripts/worktree.test.ts,76,
+vitest,VITEST-003,Passed,apps/app/lib/queries/session.test.ts,19,
+vitest,VITEST-004,Passed,apps/api/lib/auth-email-limit.test.ts,25,
+vitest,VITEST-004,Passed,apps/api/lib/auth-email-limit.test.ts,33,
+vitest,VITEST-004,Passed,apps/app/lib/queries/session.test.ts,20,
+vitest,VITEST-004,Passed,packages/db/drizzle.config.test.ts,19,
+vitest,VITEST-007,Not applicable,package.json,1,
+zod,ZOD-027,Passed,apps/api/lib/env.ts,4,
+zod,ZOD-027,Passed,apps/api/lib/trpc.test.ts,14,
+zod,ZOD-027,Passed,apps/api/lib/trpc.test.ts,20,
+zod,ZOD-027,Passed,apps/api/lib/trpc.test.ts,24,
+zod,ZOD-027,Passed,apps/app/routes/(auth)/login.tsx,20,
+zod,ZOD-027,Passed,apps/app/routes/(auth)/signup.tsx,20,
+zod,ZOD-029,Passed,apps/api/lib/env.ts,7,
+zod,ZOD-029,Passed,apps/api/lib/env.ts,35,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,9,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,16,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,18,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,22,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,23,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,25,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,26,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,27,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,28,
+zod,ZOD-056,Passed,apps/api/lib/env.ts,29,
+zod,ZOD-056,Passed,apps/api/lib/trpc.test.ts,14,
+zod,ZOD-056,Passed,apps/api/lib/trpc.test.ts,20,
+zod,ZOD-056,Passed,apps/api/lib/trpc.test.ts,24,
+zod,ZOD-056,Passed,apps/app/routes/(auth)/login.tsx,21,
+zod,ZOD-056,Passed,apps/app/routes/(auth)/signup.tsx,21,
+pg,PG-006,Failed,,,location withheld

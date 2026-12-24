@@ -1,0 +1,388 @@
+library,rule,outcome,file,line,reason
+drizzle-orm,DRIZZLE-001,Passed,src/shared/infrastructure/database/postgres/schema/customer.schema.ts,7,
+drizzle-orm,DRIZZLE-001,Passed,src/shared/infrastructure/database/postgres/schema/orders.schema.ts,20,
+drizzle-orm,DRIZZLE-001,Passed,src/shared/infrastructure/database/postgres/schema/orders.schema.ts,38,
+drizzle-orm,DRIZZLE-001,Passed,src/shared/infrastructure/database/postgres/schema/payment.schema.ts,12,
+drizzle-orm,DRIZZLE-001,Passed,src/shared/infrastructure/database/postgres/schema/product.schema.ts,3,
+drizzle-orm,DRIZZLE-004,Passed,src/shared/infrastructure/database/postgres/schema/orders.schema.ts,52,
+drizzle-orm,DRIZZLE-004,Passed,src/shared/infrastructure/database/postgres/schema/orders.schema.ts,56,
+drizzle-orm,DRIZZLE-012,Passed,src/shared/infrastructure/database/postgres/drizzle.provider.ts,19,
+@nestjs/core,NEST-CIRC-002,Passed,src/product/product.module.ts,20,
+@nestjs/core,NEST-CIRC-002,Open,src/shared/infrastructure/database/mongodb/mongo.module.ts,7,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Open,src/shared/infrastructure/database/postgres/drizzle.module.ts,7,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,src/product/product.module.ts,20,
+@nestjs/core,NEST-CIRC-003,Open,src/shared/infrastructure/database/mongodb/mongo.module.ts,7,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,src/shared/infrastructure/database/postgres/drizzle.module.ts,7,Unresolved factory cycle
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,13,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,13,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/customers/application/queries/handlers/get-customer.handle.ts,9,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/customers/application/queries/handlers/list-customers.handle.ts,8,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/customers/application/use-cases/delete-customer/delete-customer.handler.ts,11,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/customers/application/use-cases/register-customer/register-customer.handler.ts,10,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/order/application/query/handlers/get-order.handler.ts,9,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/order/application/query/handlers/list-order.handler.ts,7,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/order/application/use-cases/cancel-order/cancel-order.handler.ts,8,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/order/application/use-cases/confirm-order/confirm-order.handler.ts,8,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/order/application/use-cases/deliver-order/deliver.handler.ts,10,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,15,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/order/application/use-cases/ship-order/ship-order.handler.ts,9,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,16,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/product/application/queries/handler/get-product.handler.ts,10,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/product/application/queries/handler/list-product.handler.ts,8,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/product/application/use-cases/create-product/create-product.handler.ts,9,
+@nestjs/cqrs,NEST-CQRS-003,Passed,src/product/application/use-cases/delete-product/delete-product.handler.ts,8,
+@nestjs/cqrs,NEST-CQRS-004,Open,src/customers/presentation/customer.controller.ts,23,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/customers/presentation/customer.controller.ts,48,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/order/presentation/order.controller.ts,25,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/order/presentation/order.controller.ts,55,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/order/presentation/order.controller.ts,60,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/order/presentation/order.controller.ts,65,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/order/presentation/order.controller.ts,72,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/payment/presentation/payment.controller.ts,19,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/product/presentation/product.controller.ts,30,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,src/product/presentation/product.controller.ts,57,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/customers/presentation/customer.controller.ts,30,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/customers/presentation/customer.controller.ts,39,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/order/presentation/order.controller.ts,40,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/order/presentation/order.controller.ts,48,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/product/presentation/product.controller.ts,37,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,src/product/presentation/product.controller.ts,50,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-CTRL-002,Passed,src/customers/presentation/customer.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/order/presentation/order.controller.ts,15,
+@nestjs/core,NEST-CTRL-002,Passed,src/payment/presentation/payment.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,src/product/presentation/product.controller.ts,11,
+@nestjs/core,NEST-DI-001,Open,src/product/product.module.ts,25,unavailable value ConfigService at src/product/product.module.ts:25
+@nestjs/core,NEST-DI-001,Passed,src/product/product.module.ts,25,
+@nestjs/core,NEST-DI-001,Passed,src/product/product.module.ts,25,
+@nestjs/core,NEST-DI-001,Open,src/shared/infrastructure/database/mongodb/mongo.provider.ts,8,unavailable value ConfigService at src/shared/infrastructure/database/mongodb/mongo.provider.ts:8
+@nestjs/core,NEST-DI-001,Open,src/shared/infrastructure/database/postgres/drizzle.provider.ts,14,unavailable value ConfigService at src/shared/infrastructure/database/postgres/drizzle.provider.ts:14
+@nestjs/core,NEST-DI-006,Passed,src/customers/application/events/customer-registered-handler.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/customers/application/queries/handlers/get-customer.handle.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/customers/application/queries/handlers/list-customers.handle.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/customers/application/use-cases/delete-customer/delete-customer.handler.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/customers/application/use-cases/register-customer/register-customer.handler.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/customers/application/use-cases/register-customer/register-customer.handler.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/customers/infrastructure/adapters/drizzle-product.repository.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,15,
+@nestjs/core,NEST-DI-006,Open,src/customers/presentation/customer.controller.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/customers/presentation/customer.controller.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/application/events/order-canceled.handelrt.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/order/application/events/order-confirmed.handler.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/order/application/events/order-confirmed.handler.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/application/events/order-delivered.handler.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/order/application/events/order-place.handler.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/order/application/events/order-shipped.handler.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/order/application/events/order-shipped.handler.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/application/query/handlers/get-order.handler.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/order/application/query/handlers/list-order.handler.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/order/application/use-cases/cancel-order/cancel-order.handler.ts,12,
+@nestjs/core,NEST-DI-006,Open,src/order/application/use-cases/cancel-order/cancel-order.handler.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/application/use-cases/confirm-order/confirm-order.handler.ts,12,
+@nestjs/core,NEST-DI-006,Open,src/order/application/use-cases/confirm-order/confirm-order.handler.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/application/use-cases/deliver-order/deliver.handler.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/order/application/use-cases/deliver-order/deliver.handler.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,21,
+@nestjs/core,NEST-DI-006,Open,src/order/application/use-cases/place-order/place-order.handler.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/application/use-cases/ship-order/ship-order.handler.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/order/application/use-cases/ship-order/ship-order.handler.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/order/infrastructure/adapters/customer.adapter.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/order/infrastructure/adapters/drizzle-order.repository.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/order/infrastructure/adapters/product.adapter.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/order/presentation/order.controller.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/order/presentation/order.controller.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,22,
+@nestjs/core,NEST-DI-006,Open,src/payment/application/use-cases/create-payment/create-payment.handler.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/payment/infrastructure/adapters/drizzle-payment.adapter.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/payment/infrastructure/adapters/order-adapter.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/payment/presentation/payment.controller.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/product/application/queries/handler/get-product.handler.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/product/application/queries/handler/list-product.handler.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/product/application/use-cases/create-product/create-product.handler.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/product/application/use-cases/delete-product/delete-product.handler.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/product/infrastructure/adapters/drizzle-product.repository.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/product/infrastructure/adapters/mongo-product.repository.ts,29,
+@nestjs/core,NEST-DI-006,Open,src/product/presentation/product.controller.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/product/presentation/product.controller.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/product/product.module.ts,25,unavailable value ConfigService at src/product/product.module.ts:25
+@nestjs/core,NEST-DI-006,Passed,src/product/product.module.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/product/product.module.ts,25,
+@nestjs/core,NEST-DI-006,Open,src/shared/infrastructure/database/mongodb/mongo.provider.ts,8,unavailable value ConfigService at src/shared/infrastructure/database/mongodb/mongo.provider.ts:8
+@nestjs/core,NEST-DI-006,Open,src/shared/infrastructure/database/postgres/drizzle.provider.ts,14,unavailable value ConfigService at src/shared/infrastructure/database/postgres/drizzle.provider.ts:14
+@nestjs/core,NEST-DI-009,Passed,src/customers/application/events/customer-registered-handler.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/customers/application/queries/handlers/get-customer.handle.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/customers/application/queries/handlers/list-customers.handle.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/customers/application/use-cases/delete-customer/delete-customer.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/customers/application/use-cases/register-customer/register-customer.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/customers/application/use-cases/register-customer/register-customer.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/customers/infrastructure/adapters/drizzle-product.repository.ts,13,
+@nestjs/core,NEST-DI-009,Open,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/customers/presentation/customer.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/customers/presentation/customer.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/events/order-canceled.handelrt.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/events/order-confirmed.handler.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/events/order-confirmed.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/events/order-delivered.handler.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/events/order-place.handler.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/events/order-shipped.handler.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/events/order-shipped.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/query/handlers/get-order.handler.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/query/handlers/list-order.handler.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/cancel-order/cancel-order.handler.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/cancel-order/cancel-order.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/confirm-order/confirm-order.handler.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/confirm-order/confirm-order.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/deliver-order/deliver.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/deliver-order/deliver.handler.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/place-order/place-order.handler.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/ship-order/ship-order.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/order/application/use-cases/ship-order/ship-order.handler.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/order/infrastructure/adapters/customer.adapter.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/order/infrastructure/adapters/drizzle-order.repository.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/order/infrastructure/adapters/product.adapter.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/order/presentation/order.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/order/presentation/order.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/payment/application/use-cases/create-payment/create-payment.handler.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/payment/infrastructure/adapters/drizzle-payment.adapter.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/payment/infrastructure/adapters/order-adapter.ts,11,
+@nestjs/core,NEST-DI-009,Open,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/payment/presentation/payment.controller.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/product/application/queries/handler/get-product.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/product/application/queries/handler/list-product.handler.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/product/application/use-cases/create-product/create-product.handler.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/product/application/use-cases/delete-product/delete-product.handler.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/product/infrastructure/adapters/drizzle-product.repository.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/product/infrastructure/adapters/mongo-product.repository.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/product/presentation/product.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/product/presentation/product.controller.ts,14,
+@nestjs/core,NEST-DI-009,Open,src/product/product.module.ts,25,unavailable value ConfigService at src/product/product.module.ts:25
+@nestjs/core,NEST-DI-009,Passed,src/product/product.module.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/product/product.module.ts,25,
+@nestjs/core,NEST-DI-009,Open,src/shared/infrastructure/database/mongodb/mongo.provider.ts,8,unavailable value ConfigService at src/shared/infrastructure/database/mongodb/mongo.provider.ts:8
+@nestjs/core,NEST-DI-009,Open,src/shared/infrastructure/database/postgres/drizzle.provider.ts,14,unavailable value ConfigService at src/shared/infrastructure/database/postgres/drizzle.provider.ts:14
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-001,Open,src/customers/customer.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/payment/payment.module.ts,15,
+@nestjs/core,NEST-MOD-001,Open,src/product/product.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-002,Open,src/customers/customer.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/payment/payment.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,src/product/product.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-003,Open,src/customers/customer.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/payment/payment.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,src/product/product.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-004,Open,src/customers/customer.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/payment/payment.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,src/product/product.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-005,Open,src/customers/customer.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/order/order.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/payment/payment.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,src/product/product.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/customers/application/queries/handlers/index.ts,4,
+@nestjs/core,NEST-MOD-006,Passed,src/customers/application/queries/handlers/index.ts,4,
+@nestjs/core,NEST-MOD-006,Passed,src/customers/application/use-cases/index.ts,4,
+@nestjs/core,NEST-MOD-006,Passed,src/customers/application/use-cases/index.ts,4,
+@nestjs/core,NEST-MOD-006,Passed,src/customers/customer.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/customers/customer.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/customers/domain/events/index.ts,3,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/events/index.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/events/index.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/events/index.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/events/index.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/events/index.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/query/handlers/index.ts,5,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/query/handlers/index.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/use-cases/index.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/use-cases/index.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/use-cases/index.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/use-cases/index.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/order/application/use-cases/index.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/order/order.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/order/order.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/order/order.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/payment/application/use-cases/index.ts,3,
+@nestjs/core,NEST-MOD-006,Passed,src/payment/payment.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/payment/payment.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/payment/payment.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/product/application/index.ts,5,
+@nestjs/core,NEST-MOD-006,Passed,src/product/application/index.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/product/application/queries/handler/index.ts,5,
+@nestjs/core,NEST-MOD-006,Passed,src/product/application/queries/handler/index.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/product/product.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/product/product.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/product/product.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/shared/infrastructure/database/mongodb/mongo.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/shared/infrastructure/database/postgres/drizzle.module.ts,7,
+@nestjs/core,NEST-MOD-007,Passed,src/customers/customer.module.ts,15,
+@nestjs/core,NEST-MOD-007,Passed,src/order/order.module.ts,17,
+@nestjs/core,NEST-MOD-007,Passed,src/payment/payment.module.ts,30,
+@nestjs/core,NEST-MOD-007,Passed,src/product/product.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,src/customers/customer.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/customers/customer.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/order/order.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,src/product/product.module.ts,28,
+@nestjs/core,NEST-MOD-008,Passed,src/shared/infrastructure/database/mongodb/mongo.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/shared/infrastructure/database/postgres/drizzle.module.ts,8,
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,9,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Passed,src/customers/customer.module.ts,20,
+@nestjs/core,NEST-PRV-001,Passed,src/customers/customer.module.ts,24,
+@nestjs/core,NEST-PRV-001,Passed,src/order/order.module.ts,22,
+@nestjs/core,NEST-PRV-001,Passed,src/order/order.module.ts,26,
+@nestjs/core,NEST-PRV-001,Passed,src/order/order.module.ts,30,
+@nestjs/core,NEST-PRV-001,Passed,src/payment/payment.module.ts,16,
+@nestjs/core,NEST-PRV-001,Passed,src/payment/payment.module.ts,20,
+@nestjs/core,NEST-PRV-001,Passed,src/payment/payment.module.ts,24,
+@nestjs/core,NEST-PRV-001,Passed,src/product/product.module.ts,20,
+@nestjs/core,NEST-PRV-001,Passed,src/shared/infrastructure/database/mongodb/mongo.module.ts,7,
+@nestjs/core,NEST-PRV-001,Passed,src/shared/infrastructure/database/postgres/drizzle.module.ts,7,
+@nestjs/core,NEST-RESP-001,Open,src/customers/presentation/customer.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/customers/presentation/customer.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/customers/presentation/customer.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/customers/presentation/customer.controller.ts,43,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/order/presentation/order.controller.ts,22,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/order/presentation/order.controller.ts,37,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/order/presentation/order.controller.ts,45,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/order/presentation/order.controller.ts,52,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/order/presentation/order.controller.ts,58,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/order/presentation/order.controller.ts,63,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/order/presentation/order.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/payment/presentation/payment.controller.ts,14,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/product/presentation/product.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/product/presentation/product.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/product/presentation/product.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,src/product/presentation/product.controller.ts,54,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/customers/presentation/customer.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/customers/presentation/customer.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/customers/presentation/customer.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/customers/presentation/customer.controller.ts,43,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/order/presentation/order.controller.ts,22,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/order/presentation/order.controller.ts,37,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/order/presentation/order.controller.ts,45,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/order/presentation/order.controller.ts,52,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/order/presentation/order.controller.ts,58,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/order/presentation/order.controller.ts,63,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/order/presentation/order.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/payment/presentation/payment.controller.ts,14,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/product/presentation/product.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/product/presentation/product.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/product/presentation/product.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/product/presentation/product.controller.ts,54,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/customers/presentation/customer.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/customers/presentation/customer.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/customers/presentation/customer.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/customers/presentation/customer.controller.ts,43,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/order/presentation/order.controller.ts,22,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/order/presentation/order.controller.ts,37,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/order/presentation/order.controller.ts,45,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/order/presentation/order.controller.ts,52,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/order/presentation/order.controller.ts,58,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/order/presentation/order.controller.ts,63,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/order/presentation/order.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/payment/presentation/payment.controller.ts,14,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/product/presentation/product.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/product/presentation/product.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/product/presentation/product.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/product/presentation/product.controller.ts,54,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/customers/presentation/customer.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/customers/presentation/customer.controller.ts,27,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/customers/presentation/customer.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/customers/presentation/customer.controller.ts,43,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/order/presentation/order.controller.ts,22,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/order/presentation/order.controller.ts,37,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/order/presentation/order.controller.ts,45,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/order/presentation/order.controller.ts,52,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/order/presentation/order.controller.ts,58,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/order/presentation/order.controller.ts,63,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/order/presentation/order.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/payment/presentation/payment.controller.ts,14,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/product/presentation/product.controller.ts,19,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/product/presentation/product.controller.ts,34,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/product/presentation/product.controller.ts,47,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/product/presentation/product.controller.ts,54,Unresolved application route settings
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,9,
+nodemailer,NODEMAILER-002,Passed,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,18,
+nodemailer,NODEMAILER-003,Not applicable,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,18,
+nodemailer,NODEMAILER-004,Not applicable,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,18,
+nodemailer,NODEMAILER-007,Passed,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,18,
+nodemailer,NODEMAILER-008,Not applicable,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,18,
+nodemailer,NODEMAILER-009,Passed,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,18,
+nodemailer,NODEMAILER-010,Passed,src/customers/infrastructure/adapters/nodemailer-notification.adapter.ts,18,
+stripe,STRIPE-002,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,16,
+stripe,STRIPE-003,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,16,
+stripe,STRIPE-008,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,16,
+stripe,STRIPE-009,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,16,
+stripe,STRIPE-010,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,16,
+stripe,STRIPE-011,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,45,
+stripe,STRIPE-012,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,45,
+stripe,STRIPE-013,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,45,
+stripe,STRIPE-015,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,20,
+stripe,STRIPE-018,Not applicable,src/payment/infrastructure/adapters/stripe-payment.adapter.ts,20,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,

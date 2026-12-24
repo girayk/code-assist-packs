@@ -1,0 +1,941 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,67,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,133,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,211,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,67,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,133,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,211,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,67,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,133,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,211,
+@nestjs/core,NEST-LOG-001,Open,src/tunnel/commands/tunnel.command.ts,319,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-LOG-001,Open,src/tunnel/commands/tunnel.command.ts,321,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/core,NEST-REFLECTOR-002,Open,src/mcp/primitives/__tests__/tool-metadata-policy.spec.ts,45,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/mcp/primitives/essential/tools/__tests__/create-deck.tool.spec.ts,18,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/mcp/primitives/essential/tools/__tests__/notes-info.tool.spec.ts,36,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,src/__tests__/main-http.spec.ts,33,
+@nestjs/testing,NEST-TEST-002,Passed,src/__tests__/main-http.spec.ts,254,
+@nestjs/testing,NEST-TEST-002,Passed,src/app.module.spec.ts,39,
+@nestjs/testing,NEST-TEST-002,Passed,src/app.module.spec.ts,109,
+@nestjs/testing,NEST-TEST-002,Passed,src/app.module.spec.ts,366,
+@nestjs/testing,NEST-TEST-002,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/__tests__/disabled-tools.integration.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,122,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,179,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,205,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,493,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,547,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,1225,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,1370,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,1533,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/clients/__tests__/anki-connect.client.spec.ts,1792,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/add-model-field.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/add-notes.tool.spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/add-tags.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/are-suspended.tool.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/change-deck.tool.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/clear-unused-tags.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/create-deck.tool.spec.ts,45,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/create-model.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/deck-stats.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/delete-media-file.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/delete-notes.tool.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/find-notes.tool.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/forget-cards.tool.spec.ts,39,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/get-cards.tool.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/get-due-cards.tool.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/get-media-files-names.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/get-tags.tool.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/list-decks.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/model-field-names.tool.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/model-names.tool.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/model-styling.tool.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/model-templates.tool.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/notes-info.tool.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/present-card.tool.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/rate-card.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/remove-model-field.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/remove-tags.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/rename-model-field.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/replace-tags.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/reposition-model-field.tool.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/retrieve-media-file.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/set-due-date.tool.spec.ts,25,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/store-media-file.tool.spec.ts,57,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/suspend-cards.tool.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/unsuspend-cards.tool.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/update-model-styling.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/update-model-templates.tool.spec.ts,20,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/__tests__/update-note-fields.tool.spec.ts,40,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/collection-stats/__tests__/collection-stats.tool.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/review-stats/__tests__/review-stats.timezone.spec.ts,57,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/essential/tools/review-stats/__tests__/review-stats.tool.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-add-cards.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-browse.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-current-card.tool.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-deck-browser.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-deck-overview.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-edit-note.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-select-card.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-selected-notes.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-show-answer.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-show-question.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/primitives/gui/tools/__tests__/gui-undo.tool.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/utils/__tests__/card-suspension.utils.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/mcp/utils/__tests__/card-validation.utils.spec.ts,16,
+@nestjs/testing,NEST-TEST-002,Passed,src/tunnel/__tests__/device-flow.service.spec.ts,141,
+@nestjs/testing,NEST-TEST-002,Passed,test/workflows/note-management.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,test/workflows/review-session.spec.ts,22,
+pino,PINO-001,Passed,src/bootstrap.ts,47,
+pino,PINO-002,Not applicable,src/bootstrap.ts,47,
+pino,PINO-003,Not applicable,src/bootstrap.ts,47,
+pino,PINO-007,Passed,src/bootstrap.ts,47,
+pino,PINO-009,Not applicable,src/bootstrap.ts,47,
+pino,PINO-010,Passed,src/bootstrap.ts,47,
+pino,PINO-011,Passed,src/bootstrap.ts,47,
+supertest,SUPERTEST-001,Passed,src/__tests__/main-http.spec.ts,155,
+supertest,SUPERTEST-001,Passed,src/__tests__/main-http.spec.ts,165,
+supertest,SUPERTEST-001,Passed,src/__tests__/main-http.spec.ts,199,
+supertest,SUPERTEST-001,Passed,src/__tests__/main-http.spec.ts,213,
+supertest,SUPERTEST-001,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,88,
+supertest,SUPERTEST-001,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,98,
+supertest,SUPERTEST-001,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,109,
+supertest,SUPERTEST-001,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,124,
+supertest,SUPERTEST-001,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,169,
+supertest,SUPERTEST-001,Passed,src/mcp/__tests__/disabled-tools.integration.spec.ts,34,
+supertest,SUPERTEST-003,Passed,package.json,1,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,155,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,155,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,165,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,165,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,165,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,165,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,199,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,199,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,199,
+supertest,SUPERTEST-004,Passed,src/__tests__/main-http.spec.ts,213,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,88,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,88,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,88,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,88,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,98,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,98,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,98,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,98,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,98,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,109,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,109,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,109,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,109,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,109,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,124,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,124,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,124,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,124,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,169,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,169,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,169,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,169,
+supertest,SUPERTEST-004,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,169,
+supertest,SUPERTEST-004,Passed,src/mcp/__tests__/disabled-tools.integration.spec.ts,34,
+supertest,SUPERTEST-004,Passed,src/mcp/__tests__/disabled-tools.integration.spec.ts,34,
+supertest,SUPERTEST-004,Passed,src/mcp/__tests__/disabled-tools.integration.spec.ts,34,
+supertest,SUPERTEST-004,Passed,src/mcp/__tests__/disabled-tools.integration.spec.ts,34,
+supertest,SUPERTEST-007,Passed,src/__tests__/main-http.spec.ts,155,
+supertest,SUPERTEST-007,Passed,src/__tests__/main-http.spec.ts,165,
+supertest,SUPERTEST-007,Passed,src/__tests__/main-http.spec.ts,199,
+supertest,SUPERTEST-007,Passed,src/__tests__/main-http.spec.ts,213,
+supertest,SUPERTEST-007,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,88,
+supertest,SUPERTEST-007,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,98,
+supertest,SUPERTEST-007,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,109,
+supertest,SUPERTEST-007,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,124,
+supertest,SUPERTEST-007,Passed,src/http/guards/__tests__/dns-rebinding.integration.spec.ts,169,
+supertest,SUPERTEST-007,Passed,src/mcp/__tests__/disabled-tools.integration.spec.ts,34,
+supertest,SUPERTEST-009,Passed,src/__tests__/main-http.spec.ts,155,
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,28,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,59,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,101,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,109,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,66,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,74,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,33,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,32,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,40,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,45,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,35,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,30,Unresolved argument of zod#z.record
+zod,ZOD-001,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,36,Unresolved argument of zod#z.record
+zod,ZOD-023,Passed,src/config/config.schema.ts,54,
+zod,ZOD-023,Passed,src/config/config.schema.ts,58,
+zod,ZOD-023,Passed,src/config/config.schema.ts,74,
+zod,ZOD-023,Passed,src/config/config.schema.ts,76,
+zod,ZOD-023,Passed,src/config/config.schema.ts,82,
+zod,ZOD-023,Passed,src/config/config.schema.ts,87,
+zod,ZOD-023,Passed,src/config/config.schema.ts,91,
+zod,ZOD-023,Passed,src/config/config.schema.ts,104,
+zod,ZOD-023,Passed,src/config/config.schema.ts,111,
+zod,ZOD-023,Passed,src/config/config.schema.ts,121,
+zod,ZOD-025,Passed,src/config/config.schema.ts,54,
+zod,ZOD-025,Passed,src/config/config.schema.ts,58,
+zod,ZOD-025,Passed,src/config/config.schema.ts,74,
+zod,ZOD-025,Passed,src/config/config.schema.ts,76,
+zod,ZOD-025,Passed,src/config/config.schema.ts,82,
+zod,ZOD-025,Passed,src/config/config.schema.ts,87,
+zod,ZOD-025,Passed,src/config/config.schema.ts,91,
+zod,ZOD-025,Passed,src/config/config.schema.ts,104,
+zod,ZOD-025,Passed,src/config/config.schema.ts,111,
+zod,ZOD-025,Passed,src/config/config.schema.ts,121,
+zod,ZOD-027,Passed,src/config/config.schema.ts,47,
+zod,ZOD-027,Passed,src/config/config.schema.ts,64,
+zod,ZOD-027,Passed,src/config/config.schema.ts,81,
+zod,ZOD-027,Passed,src/config/config.schema.ts,98,
+zod,ZOD-027,Passed,src/config/config.schema.ts,103,
+zod,ZOD-027,Open,src/mcp/primitives/essential/prompts/review-session.prompt.ts,11,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/prompts/twenty-rules.prompt/index.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,24,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,46,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,46,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,66,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,72,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,37,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,58,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,76,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,85,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,29,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/mcp/primitives/essential/tools/are-suspended.tool.ts,19,
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/are-suspended.tool.ts,40,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,24,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,32,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/clear-unused-tags.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/clear-unused-tags.tool.ts,20,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,48,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,82,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,95,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,103,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,113,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,32,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,39,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,24,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,39,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,71,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,31,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,48,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,60,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,68,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/delete-media-file.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/delete-media-file.tool.ts,26,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,38,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,33,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/mcp/primitives/essential/tools/forget-cards.tool.ts,13,
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,44,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,50,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,44,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,67,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,70,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,27,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,57,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,60,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,25,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,26,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,34,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,28,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,31,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,33,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,75,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,21,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,27,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,21,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,27,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,21,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,27,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,31,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,29,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,34,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,33,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,36,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,42,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,26,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,33,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,35,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,28,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,38,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,44,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,40,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,29,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,24,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,40,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,28,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,24,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,41,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,26,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,38,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,76,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,77,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,83,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,88,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,92,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,98,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,106,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,108,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/mcp/primitives/essential/tools/set-due-date.tool.ts,23,
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,62,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,74,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,19,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,39,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,20,
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,44,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/sync.tool.ts,21,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/sync.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,20,
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,43,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,25,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,38,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,42,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,40,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,48,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,67,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,28,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,29,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,43,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,53,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,63,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,24,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,38,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,29,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,43,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,24,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,25,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,27,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,39,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-deck-browser.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-deck-browser.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-deck-overview.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-deck-overview.tool.ts,28,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-edit-note.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-edit-note.tool.ts,28,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,30,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-show-answer.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-show-answer.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-show-question.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-show-question.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-undo.tool.ts,22,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/mcp/primitives/gui/tools/gui-undo.tool.ts,23,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/mcp/utils/card-states.utils.ts,34,
+zod,ZOD-027,Open,src/mcp/utils/card-states.utils.ts,285,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/mcp/utils/card-suspension.utils.ts,24,
+zod,ZOD-027,Passed,src/mcp/utils/card-suspension.utils.ts,36,
+zod,ZOD-029,Passed,src/config/config.schema.ts,59,
+zod,ZOD-029,Passed,src/config/config.schema.ts,124,
+zod,ZOD-029,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,42,Unresolved argument of zod#z.enum
+zod,ZOD-029,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,75,Unresolved argument of zod#z.enum
+zod,ZOD-029,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,52,Unresolved argument of zod#z.enum
+zod,ZOD-029,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,87,Unresolved argument of zod#z.enum
+zod,ZOD-029,Passed,src/mcp/primitives/essential/tools/get-cards.tool.ts,17,
+zod,ZOD-029,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,31,Unresolved argument of zod#z.enum
+zod,ZOD-031,Passed,src/config/config.schema.ts,74,
+zod,ZOD-031,Passed,src/config/config.schema.ts,77,
+zod,ZOD-031,Passed,src/config/config.schema.ts,121,
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,33,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,43,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,56,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,64,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,84,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,20,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,33,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/are-suspended.tool.ts,43,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,25,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,49,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,65,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,111,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,45,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,47,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,31,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,37,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,75,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,80,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,33,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,40,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,24,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,41,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,44,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,35,Unresolved argument of zod#z.array
+zod,ZOD-031,Passed,src/mcp/primitives/essential/tools/forget-cards.tool.ts,14,
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,48,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,69,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,59,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,27,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,36,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,30,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,30,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,24,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,24,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,35,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,39,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,44,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,50,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,52,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,41,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,20,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,33,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,20,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,82,Unresolved argument of zod#z.array
+zod,ZOD-031,Passed,src/mcp/primitives/essential/tools/set-due-date.tool.ts,24,
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,72,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,61,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,64,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,60,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,63,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,41,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,46,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,51,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,56,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,66,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,35,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,45,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,34,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,35,Unresolved argument of zod#z.array
+zod,ZOD-031,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,25,Unresolved argument of zod#z.array
+zod,ZOD-031,Passed,src/mcp/utils/card-suspension.utils.ts,10,
+zod,ZOD-056,Passed,src/config/config.schema.ts,58,
+zod,ZOD-056,Passed,src/config/config.schema.ts,66,
+zod,ZOD-056,Passed,src/config/config.schema.ts,67,
+zod,ZOD-056,Passed,src/config/config.schema.ts,74,
+zod,ZOD-056,Passed,src/config/config.schema.ts,77,
+zod,ZOD-056,Passed,src/config/config.schema.ts,84,
+zod,ZOD-056,Passed,src/config/config.schema.ts,86,
+zod,ZOD-056,Passed,src/config/config.schema.ts,99,
+zod,ZOD-056,Passed,src/config/config.schema.ts,106,
+zod,ZOD-056,Passed,src/config/config.schema.ts,117,
+zod,ZOD-056,Passed,src/config/config.schema.ts,121,
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,37,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,47,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,48,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,49,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,50,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-model-field.tool.ts,51,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,23,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,24,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,34,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,37,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,48,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,52,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,57,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,67,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,68,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,69,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,70,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,71,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,73,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-note.tool.ts,74,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,39,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,44,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,47,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,60,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,60,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,65,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,77,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,78,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,79,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,80,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,81,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,82,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,83,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,86,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,88,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,89,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-notes.tool.ts,90,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,21,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,30,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,32,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/add-tags.tool.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/are-suspended.tool.ts,41,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/are-suspended.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,25,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,33,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,34,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,35,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/change-deck.tool.ts,36,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/clear-unused-tags.tool.ts,21,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/clear-unused-tags.tool.ts,22,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,50,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,66,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,83,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,96,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,97,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,98,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,99,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,100,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,101,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,101,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,104,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,105,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,106,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,107,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,108,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,109,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,109,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/collection-stats/collection-stats.tool.ts,114,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,40,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,41,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,43,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,45,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,46,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,47,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-deck.tool.ts,48,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,40,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,41,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,47,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,59,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,65,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,72,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,73,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,74,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,75,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,76,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,77,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,78,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,79,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/create-model.tool.ts,80,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,34,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,41,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,49,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,50,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,61,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,62,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,63,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,64,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,65,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,66,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,66,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,69,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,70,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,71,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,72,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,73,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,74,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/deck-stats.tool.ts,74,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-media-file.tool.ts,20,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-media-file.tool.ts,27,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-media-file.tool.ts,28,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-media-file.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,25,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,32,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,39,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,40,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,41,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,42,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,43,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,44,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,45,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,46,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/delete-notes.tool.ts,47,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,24,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,34,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,35,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,36,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,37,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/find-notes.tool.ts,39,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/mcp/primitives/essential/tools/forget-cards.tool.ts,15,
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,45,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,46,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,47,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,51,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,52,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,57,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,62,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/forget-cards.tool.ts,67,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,45,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,54,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,60,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,68,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,71,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,72,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,73,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,77,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,78,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,79,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,80,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,81,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,84,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,89,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-cards.tool.ts,90,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,28,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,34,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,40,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,46,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,50,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,58,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,61,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,62,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,63,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,67,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,68,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,69,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,70,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,71,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,74,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,79,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-due-cards.tool.ts,80,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,20,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,26,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,27,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,28,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-media-files-names.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,27,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,35,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,36,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,37,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,39,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/get-tags.tool.ts,40,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,23,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,29,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,35,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,36,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,37,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,43,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,48,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,54,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,60,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,74,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,77,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,84,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,92,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,98,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/list-decks.tool.ts,111,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,22,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,28,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,31,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-field-names.tool.ts,34,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,23,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,24,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,25,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,28,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-names.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,22,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,28,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,32,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,33,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,34,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,35,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,36,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-styling.tool.ts,39,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,24,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,30,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,35,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,36,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,39,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/model-templates.tool.ts,40,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,25,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,34,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,37,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,39,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,41,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,42,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,44,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,45,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,48,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,49,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,50,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,51,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,52,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,53,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/notes-info.tool.ts,54,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,27,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,28,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,34,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,36,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,37,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,39,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,40,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,47,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,48,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,49,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,50,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,51,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,52,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/present-card.tool.ts,54,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,29,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,30,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,39,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,40,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,41,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,43,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,46,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,47,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rate-card.tool.ts,48,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,24,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,34,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,41,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,43,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-model-field.tool.ts,44,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,21,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,30,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,32,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/remove-tags.tool.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,35,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,41,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,43,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,44,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/rename-model-field.tool.ts,45,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,21,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,29,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,31,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/replace-tags.tool.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,35,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,42,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,43,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,44,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,45,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/reposition-model-field.tool.ts,46,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,20,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,27,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,28,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/retrieve-media-file.tool.ts,31,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,40,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,48,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,57,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,78,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,79,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,81,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,84,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,85,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,89,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,90,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,91,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,94,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,95,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,100,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,101,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,104,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,107,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,109,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,110,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,111,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/review-stats/review-stats.tool.ts,112,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/mcp/primitives/essential/tools/set-due-date.tool.ts,25,
+zod,ZOD-056,Passed,src/mcp/primitives/essential/tools/set-due-date.tool.ts,32,
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,63,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,64,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,65,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,66,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,67,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,75,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,76,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/set-due-date.tool.ts,79,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,20,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,33,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,40,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,41,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/store-media-file.tool.ts,43,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,45,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,52,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,53,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,54,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/suspend-cards.tool.ts,62,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/sync.tool.ts,23,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/sync.tool.ts,24,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/sync.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,44,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,51,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,52,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,53,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/unsuspend-cards.tool.ts,61,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,39,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,40,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,41,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,43,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,44,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,45,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,46,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,47,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,49,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,50,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-styling.tool.ts,51,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,41,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,47,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,49,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,53,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,68,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,69,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,70,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,71,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-model-templates.tool.ts,72,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,30,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,36,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,36,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,44,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,45,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,46,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,54,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,55,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,56,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,64,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,65,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,66,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,67,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,68,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,69,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,70,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,71,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/essential/tools/update-note-fields.tool.ts,72,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,35,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,39,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,40,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,41,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,42,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,43,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-add-cards.tool.ts,44,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,23,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,34,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,44,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,45,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,46,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,47,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,48,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-browse.tool.ts,49,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,26,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,33,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,34,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,35,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,39,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,39,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,44,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,45,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-current-card.tool.ts,46,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-browser.tool.ts,24,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-browser.tool.ts,25,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-browser.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-overview.tool.ts,23,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-overview.tool.ts,29,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-overview.tool.ts,30,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-overview.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-deck-overview.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-edit-note.tool.ts,23,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-edit-note.tool.ts,29,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-edit-note.tool.ts,30,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-edit-note.tool.ts,31,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-edit-note.tool.ts,32,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,23,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,31,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,32,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,33,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,34,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-select-card.tool.ts,35,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,24,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,25,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,26,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,27,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-selected-notes.tool.ts,28,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-answer.tool.ts,24,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-answer.tool.ts,25,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-answer.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-answer.tool.ts,27,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-question.tool.ts,24,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-question.tool.ts,25,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-question.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-show-question.tool.ts,27,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-undo.tool.ts,24,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-undo.tool.ts,25,"Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-undo.tool.ts,26,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/mcp/primitives/gui/tools/gui-undo.tool.ts,27,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,35,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,41,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,47,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,53,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,56,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,223,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,224,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,231,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,237,
+zod,ZOD-056,Passed,src/mcp/utils/card-states.utils.ts,244,
+zod,ZOD-056,Passed,src/mcp/utils/card-suspension.utils.ts,11,
+zod,ZOD-056,Passed,src/mcp/utils/card-suspension.utils.ts,25,
+zod,ZOD-056,Passed,src/mcp/utils/card-suspension.utils.ts,26,
+zod,ZOD-056,Passed,src/mcp/utils/card-suspension.utils.ts,37,
+zod,ZOD-056,Passed,src/mcp/utils/card-suspension.utils.ts,38,
+zod,ZOD-056,Passed,src/mcp/utils/card-suspension.utils.ts,39,
+zod,ZOD-056,Passed,src/mcp/utils/card-suspension.utils.ts,40,

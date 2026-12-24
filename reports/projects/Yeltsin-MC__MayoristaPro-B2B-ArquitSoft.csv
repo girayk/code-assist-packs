@@ -1,0 +1,456 @@
+library,rule,outcome,file,line,reason
+@nestjs/axios,NEST-AXIOS-001,Not applicable,apps/api/src/ai/ai.module.ts,11,
+@nestjs/axios,NEST-AXIOS-003,Not applicable,apps/api/src/ai/application/ai.service.ts,114,
+@nestjs/core,NEST-CIRC-002,Not applicable,apps/api/src/catalog/catalog.module.ts,18,
+@nestjs/core,NEST-CIRC-002,Not applicable,apps/api/src/catalog/catalog.module.ts,24,
+@nestjs/core,NEST-CIRC-002,Not applicable,apps/api/src/catalog/catalog.module.ts,36,
+@nestjs/core,NEST-CIRC-002,Not applicable,apps/api/src/payments/payments.module.ts,22,
+@nestjs/core,NEST-CIRC-002,Not applicable,apps/api/src/trade/trade.module.ts,11,
+@nestjs/core,NEST-CIRC-003,Not applicable,apps/api/src/catalog/catalog.module.ts,18,
+@nestjs/core,NEST-CIRC-003,Not applicable,apps/api/src/catalog/catalog.module.ts,24,
+@nestjs/core,NEST-CIRC-003,Not applicable,apps/api/src/catalog/catalog.module.ts,36,
+@nestjs/core,NEST-CIRC-003,Not applicable,apps/api/src/payments/payments.module.ts,22,
+@nestjs/core,NEST-CIRC-003,Not applicable,apps/api/src/trade/trade.module.ts,11,
+@nestjs/core,NEST-CTRL-002,Not applicable,apps/api/src/ai/presentation/ai.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Not applicable,apps/api/src/catalog/presentation/imports.controller.ts,20,
+@nestjs/core,NEST-CTRL-002,Not applicable,apps/api/src/catalog/presentation/products.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Not applicable,apps/api/src/identity/identity.controller.ts,20,
+@nestjs/core,NEST-CTRL-002,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,22,
+@nestjs/core,NEST-CTRL-002,Not applicable,apps/api/src/trade/presentation/trade.controller.ts,3,
+@nestjs/core,NEST-DI-001,Not applicable,apps/api/src/catalog/catalog.module.ts,20,
+@nestjs/core,NEST-DI-001,Not applicable,apps/api/src/catalog/catalog.module.ts,26,
+@nestjs/core,NEST-DI-001,Not applicable,apps/api/src/catalog/catalog.module.ts,26,
+@nestjs/core,NEST-DI-001,Not applicable,apps/api/src/catalog/catalog.module.ts,38,
+@nestjs/core,NEST-DI-001,Not applicable,apps/api/src/payments/payments.module.ts,24,
+@nestjs/core,NEST-DI-001,Not applicable,apps/api/src/payments/payments.module.ts,24,
+@nestjs/core,NEST-DI-001,Not applicable,apps/api/src/trade/trade.module.ts,11,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/ai/application/ai.service.ts,25,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/ai/application/ai.service.ts,26,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/ai/application/ai.service.ts,27,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,8,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/ai/presentation/ai.controller.ts,6,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,38,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,39,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/catalog.module.ts,20,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/catalog.module.ts,26,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/catalog.module.ts,26,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/catalog.module.ts,35,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/catalog.module.ts,38,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/presentation/imports.controller.ts,22,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/catalog/presentation/products.controller.ts,6,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/database/database.module.ts,23,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/identity/identity.controller.ts,22,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/identity/identity.service.ts,45,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,11,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/payments/payments.module.ts,24,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/payments/payments.module.ts,24,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,25,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,26,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,27,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,26,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,27,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/trade/presentation/trade.controller.ts,5,
+@nestjs/core,NEST-DI-006,Not applicable,apps/api/src/trade/trade.module.ts,11,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/ai/application/ai.service.ts,25,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/ai/application/ai.service.ts,26,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/ai/application/ai.service.ts,27,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,8,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/ai/presentation/ai.controller.ts,6,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,38,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,39,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/catalog.module.ts,20,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/catalog.module.ts,26,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/catalog.module.ts,26,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/catalog.module.ts,35,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/catalog.module.ts,38,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/presentation/imports.controller.ts,22,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/catalog/presentation/products.controller.ts,6,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/database/database.module.ts,23,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/identity/identity.controller.ts,22,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/identity/identity.service.ts,45,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,11,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/payments/payments.module.ts,24,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/payments/payments.module.ts,24,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,25,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,26,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,27,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,26,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,27,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/trade/presentation/trade.controller.ts,5,
+@nestjs/core,NEST-DI-009,Not applicable,apps/api/src/trade/trade.module.ts,11,
+@nestjs/core,NEST-INT-001,Not applicable,apps/api/src/catalog/presentation/imports.controller.ts,43,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/ai/ai.module.ts,11,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/ai/ai.module.ts,15,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/catalog/catalog.module.ts,14,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/payments/payments.module.ts,11,
+@nestjs/core,NEST-MOD-001,Not applicable,apps/api/src/trade/trade.module.ts,7,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/ai/ai.module.ts,11,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/ai/ai.module.ts,15,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/catalog/catalog.module.ts,14,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/payments/payments.module.ts,11,
+@nestjs/core,NEST-MOD-002,Not applicable,apps/api/src/trade/trade.module.ts,7,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/ai/ai.module.ts,11,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/ai/ai.module.ts,15,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/catalog/catalog.module.ts,14,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/payments/payments.module.ts,11,
+@nestjs/core,NEST-MOD-003,Not applicable,apps/api/src/trade/trade.module.ts,7,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/ai/ai.module.ts,11,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/ai/ai.module.ts,15,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/catalog/catalog.module.ts,14,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/payments/payments.module.ts,11,
+@nestjs/core,NEST-MOD-004,Not applicable,apps/api/src/trade/trade.module.ts,7,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/ai/ai.module.ts,11,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/ai/ai.module.ts,15,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/catalog/catalog.module.ts,14,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/payments/payments.module.ts,11,
+@nestjs/core,NEST-MOD-005,Not applicable,apps/api/src/trade/trade.module.ts,7,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/ai/ai.module.ts,18,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/ai/ai.module.ts,18,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/app.module.ts,14,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/catalog/catalog.module.ts,17,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/catalog/catalog.module.ts,18,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/catalog/catalog.module.ts,23,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/catalog/catalog.module.ts,24,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/catalog/catalog.module.ts,35,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/catalog/catalog.module.ts,36,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/database/database.module.ts,19,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/identity/identity.module.ts,7,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/payments/payments.module.ts,14,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/payments/payments.module.ts,18,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/payments/payments.module.ts,22,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/trade/trade.module.ts,10,
+@nestjs/core,NEST-MOD-006,Not applicable,apps/api/src/trade/trade.module.ts,11,
+@nestjs/core,NEST-MOD-007,Not applicable,apps/api/src/ai/ai.module.ts,17,
+@nestjs/core,NEST-MOD-007,Not applicable,apps/api/src/catalog/catalog.module.ts,15,
+@nestjs/core,NEST-MOD-007,Not applicable,apps/api/src/catalog/catalog.module.ts,15,
+@nestjs/core,NEST-MOD-007,Not applicable,apps/api/src/identity/identity.module.ts,6,
+@nestjs/core,NEST-MOD-007,Not applicable,apps/api/src/payments/payments.module.ts,12,
+@nestjs/core,NEST-MOD-007,Not applicable,apps/api/src/trade/trade.module.ts,8,
+@nestjs/core,NEST-MOD-008,Not applicable,apps/api/src/ai/ai.module.ts,19,
+@nestjs/core,NEST-MOD-008,Not applicable,apps/api/src/database/database.module.ts,20,
+@nestjs/core,NEST-MOD-008,Not applicable,apps/api/src/identity/identity.module.ts,8,
+@nestjs/core,NEST-MOD-008,Not applicable,apps/api/src/payments/payments.module.ts,28,
+@nestjs/core,NEST-MOD-008,Not applicable,apps/api/src/trade/trade.module.ts,13,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/ai/ai.module.ts,18,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/app.module.ts,14,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/catalog/catalog.module.ts,18,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/catalog/catalog.module.ts,23,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/catalog/catalog.module.ts,24,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/catalog/catalog.module.ts,35,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/catalog/catalog.module.ts,36,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/database/database.module.ts,19,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/payments/payments.module.ts,14,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/payments/payments.module.ts,18,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/payments/payments.module.ts,22,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/trade/trade.module.ts,10,
+@nestjs/core,NEST-PRV-001,Not applicable,apps/api/src/trade/trade.module.ts,11,
+pg,PG-002,Open,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,28,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,64,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/identity/identity.service.ts,150,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/identity/identity.service.ts,157,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/identity/identity.service.ts,169,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/identity/identity.service.ts,178,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,35,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,40,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,72,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,141,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,150,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,157,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,164,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,171,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,188,Unresolved argument of pg#Pool
+pg,PG-002,Passed,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-002,Passed,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-002,Open,apps/api/src/workers/expire-orders.cjs,23,Unresolved argument of pg#Pool
+pg,PG-002,Passed,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-002,Open,apps/api/src/workers/expire-orders.cjs,37,Unresolved argument of pg#Pool
+pg,PG-002,Passed,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-002,Open,apps/api/src/workers/expire-orders.cjs,48,Unresolved argument of pg#Pool
+pg,PG-002,Open,apps/api/src/workers/expire-orders.cjs,55,Unresolved argument of pg#Pool
+pg,PG-002,Passed,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-002,Passed,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-002,Passed,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-002,Passed,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-005,Open,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,28,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,64,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/identity/identity.service.ts,150,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/identity/identity.service.ts,157,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/identity/identity.service.ts,169,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/identity/identity.service.ts,178,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,35,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,40,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,72,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,141,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,150,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,157,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,164,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,171,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,188,Unresolved argument of pg#Pool
+pg,PG-005,Passed,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-005,Passed,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-005,Open,apps/api/src/workers/expire-orders.cjs,23,Unresolved argument of pg#Pool
+pg,PG-005,Passed,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-005,Open,apps/api/src/workers/expire-orders.cjs,37,Unresolved argument of pg#Pool
+pg,PG-005,Passed,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-005,Open,apps/api/src/workers/expire-orders.cjs,48,Unresolved argument of pg#Pool
+pg,PG-005,Open,apps/api/src/workers/expire-orders.cjs,55,Unresolved argument of pg#Pool
+pg,PG-005,Passed,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-005,Passed,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-005,Passed,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-005,Passed,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-006,Open,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,28,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,64,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/identity/identity.service.ts,150,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/identity/identity.service.ts,157,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/identity/identity.service.ts,169,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/identity/identity.service.ts,178,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,35,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,40,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,72,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,141,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,150,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,157,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,164,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,171,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,188,Unresolved argument of pg#Pool
+pg,PG-006,Passed,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-006,Passed,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-006,Open,apps/api/src/workers/expire-orders.cjs,23,Unresolved argument of pg#Pool
+pg,PG-006,Passed,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-006,Open,apps/api/src/workers/expire-orders.cjs,37,Unresolved argument of pg#Pool
+pg,PG-006,Passed,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-006,Open,apps/api/src/workers/expire-orders.cjs,48,Unresolved argument of pg#Pool
+pg,PG-006,Open,apps/api/src/workers/expire-orders.cjs,55,Unresolved argument of pg#Pool
+pg,PG-006,Passed,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-006,Passed,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-006,Passed,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-006,Passed,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-008,Open,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,28,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,64,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/identity/identity.service.ts,150,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/identity/identity.service.ts,157,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/identity/identity.service.ts,169,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/identity/identity.service.ts,178,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,35,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,40,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,72,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,141,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,150,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,157,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,164,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,171,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,188,Cannot verify pg#Pool text
+pg,PG-008,Not applicable,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-008,Not applicable,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-008,Open,apps/api/src/workers/expire-orders.cjs,23,Cannot verify pg#Pool text
+pg,PG-008,Not applicable,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-008,Open,apps/api/src/workers/expire-orders.cjs,37,Cannot verify pg#Pool text
+pg,PG-008,Not applicable,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-008,Open,apps/api/src/workers/expire-orders.cjs,48,Cannot verify pg#Pool text
+pg,PG-008,Open,apps/api/src/workers/expire-orders.cjs,55,Cannot verify pg#Pool text
+pg,PG-008,Not applicable,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-008,Not applicable,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-008,Not applicable,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-008,Not applicable,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-009,Not applicable,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,
+pg,PG-009,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,18,
+pg,PG-009,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,28,
+pg,PG-009,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,64,
+pg,PG-009,Not applicable,apps/api/src/identity/identity.service.ts,150,
+pg,PG-009,Not applicable,apps/api/src/identity/identity.service.ts,157,
+pg,PG-009,Not applicable,apps/api/src/identity/identity.service.ts,169,
+pg,PG-009,Not applicable,apps/api/src/identity/identity.service.ts,178,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,35,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,40,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,72,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,141,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,150,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,157,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,164,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,171,
+pg,PG-009,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,188,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,23,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,37,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,48,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,55,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-009,Passed,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-009,Passed,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-009,Passed,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-010,Open,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,28,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,64,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/identity/identity.service.ts,150,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/identity/identity.service.ts,157,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/identity/identity.service.ts,169,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/identity/identity.service.ts,178,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,35,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,40,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,72,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,141,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,150,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,157,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,164,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,171,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,188,Unresolved argument of pg#Pool
+pg,PG-010,Passed,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-010,Passed,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-010,Open,apps/api/src/workers/expire-orders.cjs,23,Unresolved argument of pg#Pool
+pg,PG-010,Passed,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-010,Open,apps/api/src/workers/expire-orders.cjs,37,Unresolved argument of pg#Pool
+pg,PG-010,Passed,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-010,Open,apps/api/src/workers/expire-orders.cjs,48,Unresolved argument of pg#Pool
+pg,PG-010,Open,apps/api/src/workers/expire-orders.cjs,55,Unresolved argument of pg#Pool
+pg,PG-010,Passed,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-010,Passed,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-010,Passed,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-010,Passed,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-012,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,43,
+pg,PG-012,Not applicable,apps/api/src/identity/identity.service.ts,47,
+pg,PG-012,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,14,
+pg,PG-012,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,32,
+pg,PG-012,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,46,
+pg,PG-012,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,80,
+pg,PG-012,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,31,
+pg,PG-017,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,43,
+pg,PG-017,Not applicable,apps/api/src/identity/identity.service.ts,47,
+pg,PG-017,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,14,
+pg,PG-017,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,32,
+pg,PG-017,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,46,
+pg,PG-017,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,80,
+pg,PG-017,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,31,
+pg,PG-018,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,82,
+pg,PG-018,Not applicable,apps/api/src/database/database.module.ts,26,
+pg,PG-018,Passed,apps/api/src/workers/expire-orders.cjs,73,
+pg,PG-018,Passed,apps/api/src/workers/recover-webhooks.cjs,40,
+pg,PG-018,Passed,apps/api/src/workers/recover-webhooks.cjs,87,
+pg,PG-018,Passed,apps/api/src/workers/recover-webhooks.cjs,91,
+pg,PG-019,Open,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,28,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/catalog/infrastructure/postgres-products.ts,64,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/identity/identity.service.ts,150,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/identity/identity.service.ts,157,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/identity/identity.service.ts,169,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/identity/identity.service.ts,178,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,35,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,40,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,72,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,141,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,150,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,157,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,164,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,171,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/payments/infrastructure/postgres-payments.ts,188,Unresolved argument of pg#Pool
+pg,PG-019,Passed,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-019,Passed,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-019,Open,apps/api/src/workers/expire-orders.cjs,23,Unresolved argument of pg#Pool
+pg,PG-019,Passed,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-019,Open,apps/api/src/workers/expire-orders.cjs,37,Unresolved argument of pg#Pool
+pg,PG-019,Passed,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-019,Open,apps/api/src/workers/expire-orders.cjs,48,Unresolved argument of pg#Pool
+pg,PG-019,Open,apps/api/src/workers/expire-orders.cjs,55,Unresolved argument of pg#Pool
+pg,PG-019,Passed,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-019,Passed,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-019,Passed,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-019,Passed,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-021,Not applicable,apps/api/src/ai/infrastructure/postgres-offer-reputation.ts,11,
+pg,PG-021,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,43,
+pg,PG-021,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,18,
+pg,PG-021,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,28,
+pg,PG-021,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,64,
+pg,PG-021,Not applicable,apps/api/src/identity/identity.service.ts,47,
+pg,PG-021,Not applicable,apps/api/src/identity/identity.service.ts,150,
+pg,PG-021,Not applicable,apps/api/src/identity/identity.service.ts,157,
+pg,PG-021,Not applicable,apps/api/src/identity/identity.service.ts,169,
+pg,PG-021,Not applicable,apps/api/src/identity/identity.service.ts,178,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,14,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,35,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,40,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,72,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,141,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,150,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,157,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,164,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,171,
+pg,PG-021,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,188,
+pg,PG-021,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,32,
+pg,PG-021,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,46,
+pg,PG-021,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,80,
+pg,PG-021,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,31,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,10,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,13,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,23,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,32,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,37,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,44,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,48,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,55,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,66,
+pg,PG-021,Passed,apps/api/src/workers/expire-orders.cjs,69,
+pg,PG-021,Passed,apps/api/src/workers/recover-webhooks.cjs,34,
+pg,PG-021,Passed,apps/api/src/workers/recover-webhooks.cjs,75,
+pg,PG-022,Not applicable,apps/api/src/catalog/infrastructure/postgres-products.ts,82,
+pg,PG-022,Not applicable,apps/api/src/database/database.module.ts,26,
+pg,PG-022,Passed,apps/api/src/workers/expire-orders.cjs,73,
+pg,PG-022,Passed,apps/api/src/workers/recover-webhooks.cjs,40,
+pg,PG-022,Passed,apps/api/src/workers/recover-webhooks.cjs,87,
+pg,PG-022,Passed,apps/api/src/workers/recover-webhooks.cjs,91,
+pg,PG-023,Not applicable,apps/api/src/catalog/application/catalog-imports.ts,56,
+pg,PG-023,Not applicable,apps/api/src/identity/identity.service.ts,59,
+pg,PG-023,Not applicable,apps/api/src/payments/infrastructure/postgres-payments.ts,25,
+pg,PG-023,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,40,
+pg,PG-023,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,54,
+pg,PG-023,Not applicable,apps/api/src/payments/presentation/payments.controller.ts,87,
+pg,PG-023,Not applicable,apps/api/src/trade/infrastructure/postgres-trade.ts,46,
+redis,REDIS-002,Passed,apps/api/src/catalog/infrastructure/redis-catalog-cache.ts,32,
+redis,REDIS-003,Not applicable,apps/api/src/catalog/infrastructure/redis-catalog-cache.ts,32,
+redis,REDIS-006,Not applicable,apps/api/src/catalog/infrastructure/redis-catalog-cache.ts,32,
+redis,REDIS-007,Not applicable,apps/api/src/catalog/infrastructure/redis-catalog-cache.ts,32,
+redis,REDIS-008,Not applicable,apps/api/src/catalog/infrastructure/redis-catalog-cache.ts,32,
+redis,REDIS-010,Passed,apps/api/src/catalog/infrastructure/redis-catalog-cache.ts,50,
+rxjs,RXJS-006,Passed,apps/api/src/ai/application/ai.service.ts,64,
+rxjs,RXJS-006,Passed,apps/api/src/ai/application/ai.service.ts,114,

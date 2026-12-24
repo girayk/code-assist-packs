@@ -1,0 +1,1674 @@
+library,rule,outcome,file,line,reason
+ai,AI-SDK-006,Passed,src/routes/api/chat.ts,606,
+ai,AI-SDK-006,Passed,src/routes/api/chat.ts,679,
+ai,AI-SDK-006,Passed,src/routes/api/chat.ts,718,
+ai,AI-SDK-008,Open,src/routes/api/chat.ts,725,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
+ai,AI-SDK-008,Open,src/routes/api/chat.ts,738,"Cannot verify ai#tool inputSchema, outputSchema, contextSchema, execute, description, title, type, strict, inputExamples, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, providerOptions, metadata, deferLoading, replay, id, args, isProviderExecuted, supportsDeferredResults"
+ai,AI-SDK-008,Passed,src/routes/api/chat.ts,757,
+ai,AI-SDK-008,Passed,src/routes/api/chat.ts,767,
+ai,AI-SDK-008,Passed,src/routes/api/chat.ts,784,
+ai,AI-SDK-008,Passed,src/routes/api/chat.ts,798,
+ai,AI-SDK-009,Open,src/routes/api/chat.ts,679,"Cannot verify ai#generateText prompt, messages"
+ai,AI-SDK-009,Passed,src/routes/api/chat.ts,710,
+drizzle-orm,DRIZZLE-001,Passed,src/db/postgres/catalog.schema.ts,12,
+drizzle-orm,DRIZZLE-001,Passed,src/db/postgres/catalog.schema.ts,47,
+drizzle-orm,DRIZZLE-001,Passed,src/db/postgres/catalog.schema.ts,54,
+drizzle-orm,DRIZZLE-003,Passed,src/db/app.db.schema.ts,18,
+drizzle-orm,DRIZZLE-003,Passed,src/db/app.db.schema.ts,36,
+drizzle-orm,DRIZZLE-003,Passed,src/db/app.db.schema.ts,69,
+drizzle-orm,DRIZZLE-003,Passed,src/db/app.db.schema.ts,94,
+drizzle-orm,DRIZZLE-003,Passed,src/db/app.db.schema.ts,130,
+drizzle-orm,DRIZZLE-003,Passed,src/db/app.db.schema.ts,153,
+kysely,KYSELY-002,Passed,src/db/app.db.live.ts,19,
+kysely,KYSELY-002,Open,src/db/effect-kysely.pglite.ts,18,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-003,Open,src/db/app.db.migrate.ts,25,Unresolved argument of kysely#sql.raw
+mysql2,MYSQL2-002,Open,src/server/introspection/test-mysql-connection.ts,10,Cannot verify mysql2/promise#default.createConnection ssl
+mysql2,MYSQL2-003,Open,src/server/introspection/test-mysql-connection.ts,10,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
+mysql2,MYSQL2-004,Passed,src/server/introspection/test-mysql-connection.ts,11,
+mysql2,MYSQL2-006,Passed,src/server/introspection/test-mysql-connection.ts,11,
+mysql2,MYSQL2-006,Passed,src/server/introspection/test-mysql-connection.ts,12,
+pg,PG-012,Passed,src/server/introspection/test-pg-connection.ts,11,
+pg,PG-017,Passed,src/server/introspection/test-pg-connection.ts,11,
+pg,PG-021,Passed,src/server/introspection/test-pg-connection.ts,11,
+pg,PG-023,Passed,src/server/introspection/test-pg-connection.ts,13,
+react,REACT-001,Passed,src/lib/chat/react-hooks.ts,36,
+react,REACT-003,Passed,src/components/data-table/data-table.cell.tsx,16,
+react,REACT-003,Passed,src/components/data-table/data-table.row.tsx,45,
+react,REACT-003,Passed,src/components/data-table/data-table.tsx,865,
+react,REACT-003,Passed,src/components/memoized-data-cell.tsx,195,
+react,REACT-003,Passed,src/components/pages/connection-page/relationships/relationship-explorer.tsx,35,
+react,REACT-003,Passed,src/components/pages/connection-page/relationships/relationship-explorer.tsx,126,
+react,REACT-003,Passed,src/components/pages/connection-page/relationships/relationship-explorer.tsx,255,
+react,REACT-003,Passed,src/components/ui/json-viewer.tsx,14,
+react,REACT-003,Passed,src/components/ui/json-viewer.tsx,35,
+react,REACT-003,Passed,src/components/ui/json-viewer.tsx,96,
+react,REACT-003,Passed,src/components/ui/json-viewer.tsx,189,
+react,REACT-003,Passed,src/components/ui/json-viewer.tsx,250,
+react,REACT-003,Passed,src/lib/chat/web/thread/tool-result-content.tsx,172,
+react,REACT-005,Passed,src/components/data-table/column-header-context.tsx,12,
+react,REACT-005,Passed,src/components/data-table/table-find-context.tsx,15,
+react,REACT-005,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-context.tsx,58,
+react,REACT-005,Passed,src/lib/chat/react-hooks.ts,40,
+react,REACT-005,Passed,src/lib/chat/web/contributions.tsx,99,
+react,REACT-005,Passed,src/lib/chat/web/thread/markdown-text.tsx,20,
+react,REACT-008,Passed,src/components/ui/hovercard.tsx,13,
+react,REACT-008,Passed,src/components/ui/popover.tsx,13,
+react,REACT-011,Passed,src/components/pages/connection-page/use-relationships-panel-state.ts,114,
+react,REACT-013,Open,src/components/pages/connection.page.tsx,3918,Unresolved argument of react#useSyncExternalStore
+react,REACT-013,Open,src/lib/chat/react-hooks.ts,47,Unresolved argument of react#useSyncExternalStore
+react,REACT-013,Open,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,78,Unresolved argument of react#useSyncExternalStore
+react,REACT-014,Open,src/components/pages/connection.page.tsx,3918,Unresolved argument of react#useSyncExternalStore
+react,REACT-014,Open,src/lib/chat/react-hooks.ts,47,Unresolved argument of react#useSyncExternalStore
+react,REACT-014,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,78,
+react,REACT-016,Passed,src/components/app/inline-json-button.tsx,42,
+react,REACT-016,Passed,src/components/app/inline-references.button.tsx,75,
+react,REACT-016,Passed,src/components/app/order-by-select.tsx,81,
+react,REACT-016,Passed,src/components/data-table/column-header-filter.tsx,25,
+react,REACT-016,Passed,src/components/data-table/column-visibility.tsx,66,
+react,REACT-016,Passed,src/components/data-table/data-table.tsx,423,
+react,REACT-016,Passed,src/components/data-table/scroll-to-column.button.tsx,26,
+react,REACT-016,Passed,src/components/data-table/use-table-find.ts,51,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,196,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,275,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,279,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,306,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,352,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,492,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,500,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,535,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,956,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,966,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1267,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1373,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1571,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1968,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2002,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2059,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2336,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2362,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2581,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2588,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2612,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2654,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2670,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2681,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2696,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2761,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2787,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2877,
+react,REACT-016,Passed,src/components/pages/connection-page/ai-chat.page.tsx,3683,
+react,REACT-016,Passed,src/components/pages/connection-page/command-palette.tsx,30,
+react,REACT-016,Passed,src/components/pages/connection-page/connection-page-filters.tsx,150,
+react,REACT-016,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,645,
+react,REACT-016,Passed,src/components/pages/connection-page/empty-tab-state.tsx,51,
+react,REACT-016,Passed,src/components/pages/connection-page/empty-tab-state.tsx,221,
+react,REACT-016,Passed,src/components/pages/connection-page/empty-tab-state.tsx,250,
+react,REACT-016,Passed,src/components/pages/connection-page/empty-tab-state.tsx,435,
+react,REACT-016,Passed,src/components/pages/connection-page/er-diagram-view.tsx,106,
+react,REACT-016,Passed,src/components/pages/connection-page/er-diagram-view.tsx,113,
+react,REACT-016,Passed,src/components/pages/connection-page/global-data-search-sheet.tsx,44,
+react,REACT-016,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,60,
+react,REACT-016,Passed,src/components/pages/connection-page/relationships/quick-references-panel.tsx,149,
+react,REACT-016,Passed,src/components/pages/connection-page/row-editor/inline-cell-editor.tsx,69,
+react,REACT-016,Passed,src/components/pages/connection-page/row-editor/json-monaco-editor.tsx,44,
+react,REACT-016,Passed,src/components/pages/connection-page/row-editor/json-monaco-editor.tsx,56,
+react,REACT-016,Passed,src/components/pages/connection-page/row-editor/json-monaco-editor.tsx,69,
+react,REACT-016,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,109,
+react,REACT-016,Passed,src/components/pages/connection-page/schema-mutate-sheet.tsx,110,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,52,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,72,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,79,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,126,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,174,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,194,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,225,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,267,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,297,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,310,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-monaco-editor.tsx,48,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-query-preview.tsx,197,
+react,REACT-016,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,52,
+react,REACT-016,Passed,src/components/pages/connection-page/structure-table-filters.tsx,62,
+react,REACT-016,Passed,src/components/pages/connection-page/use-chat-runtime.tsx,191,
+react,REACT-016,Passed,src/components/pages/connection-page/use-chat-runtime.tsx,201,
+react,REACT-016,Passed,src/components/pages/connection-page/use-sticky-relationship-tracking.ts,13,
+react,REACT-016,Passed,src/components/pages/connection-page/use-zen-mode.ts,50,
+react,REACT-016,Passed,src/components/pages/connection-page/use-zen-mode.ts,60,
+react,REACT-016,Passed,src/components/pages/connection-page/use-zen-mode.ts,66,
+react,REACT-016,Passed,src/components/pages/connection.form.tsx,388,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,334,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,369,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,497,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,545,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,2127,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,2143,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,2149,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,2196,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,3907,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,4413,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,4505,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,4511,
+react,REACT-016,Passed,src/components/pages/connection.page.tsx,4560,
+react,REACT-016,Passed,src/components/pages/home.page.tsx,518,
+react,REACT-016,Passed,src/components/query-builder/query-filter-builder.tsx,283,
+react,REACT-016,Passed,src/components/query-builder/query-filter-builder.tsx,294,
+react,REACT-016,Passed,src/components/query-builder/query-filter-builder.tsx,302,
+react,REACT-016,Passed,src/components/query-logger/query-logger-panel.tsx,79,
+react,REACT-016,Passed,src/components/ui/aria-live.tsx,18,
+react,REACT-016,Passed,src/components/ui/editor-theme-picker.tsx,40,
+react,REACT-016,Passed,src/hooks/use-debounced-search-param.ts,61,
+react,REACT-016,Passed,src/hooks/use-debounced-search-param.ts,81,
+react,REACT-016,Passed,src/hooks/use-document-title.ts,9,
+react,REACT-016,Passed,src/hooks/use-local-storage.ts,7,
+react,REACT-016,Passed,src/hooks/use-monaco-theme.ts,28,
+react,REACT-016,Passed,src/hooks/use-theme.ts,27,
+react,REACT-016,Passed,src/lib/chat/react-hooks.ts,24,
+react,REACT-016,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,84,
+react,REACT-016,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,102,
+react,REACT-016,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,133,
+react,REACT-016,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,155,
+react,REACT-016,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,159,
+react,REACT-016,Passed,src/lib/csv-unsaved-changes.ts,56,
+react,REACT-016,Passed,src/lib/csv-unsaved-changes.ts,71,
+react,REACT-017,Passed,src/components/app/order-by-select.tsx,66,
+react,REACT-017,Passed,src/components/data-table/column-visibility.tsx,27,
+react,REACT-017,Passed,src/components/data-table/data-table.row.tsx,69,
+react,REACT-017,Passed,src/components/data-table/data-table.tsx,165,
+react,REACT-017,Passed,src/components/data-table/data-table.tsx,170,
+react,REACT-017,Passed,src/components/data-table/data-table.tsx,403,
+react,REACT-017,Passed,src/components/data-table/data-table.tsx,440,
+react,REACT-017,Passed,src/components/data-table/use-data-table-cell-selection.ts,75,
+react,REACT-017,Passed,src/components/data-table/use-data-table-cell-selection.ts,83,
+react,REACT-017,Passed,src/components/data-table/use-data-table-cell-selection.ts,93,
+react,REACT-017,Passed,src/components/data-table/use-data-table-cell-selection.ts,104,
+react,REACT-017,Passed,src/components/data-table/use-table-find.ts,78,
+react,REACT-017,Passed,src/components/data-table/use-table-find.ts,83,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,319,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,329,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1574,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1589,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1598,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1629,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1680,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2044,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2368,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2720,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2805,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2816,
+react,REACT-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2817,
+react,REACT-017,Passed,src/components/pages/connection-page/command-palette.tsx,48,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,113,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,119,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,127,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,559,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,568,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,23,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,34,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,119,
+react,REACT-017,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,139,
+react,REACT-017,Passed,src/components/pages/connection-page/empty-tab-state.tsx,244,
+react,REACT-017,Passed,src/components/pages/connection-page/er-diagram-view.tsx,46,
+react,REACT-017,Passed,src/components/pages/connection-page/er-diagram-view.tsx,74,
+react,REACT-017,Passed,src/components/pages/connection-page/er-diagram-view.tsx,78,
+react,REACT-017,Passed,src/components/pages/connection-page/er-diagram-view.tsx,94,
+react,REACT-017,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,44,
+react,REACT-017,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,49,
+react,REACT-017,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,54,
+react,REACT-017,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,59,
+react,REACT-017,Passed,src/components/pages/connection-page/import-data-sheet.tsx,70,
+react,REACT-017,Passed,src/components/pages/connection-page/index-fk-mutate-sheet.tsx,84,
+react,REACT-017,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,91,
+react,REACT-017,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,106,
+react,REACT-017,Passed,src/components/pages/connection-page/join-tables/use-joined-tables.ts,10,
+react,REACT-017,Passed,src/components/pages/connection-page/multi-table-structure-viewer.tsx,65,
+react,REACT-017,Passed,src/components/pages/connection-page/multi-table-structure-viewer.tsx,77,
+react,REACT-017,Passed,src/components/pages/connection-page/relationships/quick-references-panel.tsx,123,
+react,REACT-017,Passed,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,93,
+react,REACT-017,Passed,src/components/pages/connection-page/relationships/relationship-explorer.tsx,58,
+react,REACT-017,Passed,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,113,
+react,REACT-017,Passed,src/components/pages/connection-page/result-visualization.tsx,26,
+react,REACT-017,Passed,src/components/pages/connection-page/result-visualization.tsx,37,
+react,REACT-017,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,54,
+react,REACT-017,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,74,
+react,REACT-017,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-context.tsx,47,
+react,REACT-017,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,92,
+react,REACT-017,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,97,
+react,REACT-017,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,64,
+react,REACT-017,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,73,
+react,REACT-017,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,78,
+react,REACT-017,Passed,src/components/pages/connection-page/schema-mutate-sheet.tsx,125,
+react,REACT-017,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,44,
+react,REACT-017,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,48,
+react,REACT-017,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,58,
+react,REACT-017,Passed,src/components/pages/connection-page/structure-table.tsx,63,
+react,REACT-017,Passed,src/components/pages/connection-page/structure-table.tsx,68,
+react,REACT-017,Passed,src/components/pages/connection-page/use-chat-runtime.tsx,69,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,156,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,253,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,270,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,281,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,550,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,581,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,598,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,612,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,641,
+react,REACT-017,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,652,
+react,REACT-017,Passed,src/components/pages/connection-page/use-rows-columns.actions.ts,109,
+react,REACT-017,Passed,src/components/pages/connection-page/use-rows-columns.tsx,85,
+react,REACT-017,Passed,src/components/pages/connection-page/use-rows-columns.tsx,98,
+react,REACT-017,Passed,src/components/pages/connection-page/use-rows-columns.tsx,125,
+react,REACT-017,Passed,src/components/pages/connection-page/use-rows-columns.tsx,152,
+react,REACT-017,Passed,src/components/pages/connection-page/use-table-column-metadata.ts,39,
+react,REACT-017,Passed,src/components/pages/connection.page.tsx,519,
+react,REACT-017,Passed,src/components/pages/connection.page.tsx,597,
+react,REACT-017,Passed,src/components/pages/connection.page.tsx,2017,
+react,REACT-017,Passed,src/components/pages/connection.page.tsx,3252,
+react,REACT-017,Passed,src/components/pages/connection.page.tsx,3336,
+react,REACT-017,Passed,src/components/pages/connection.page.tsx,4564,
+react,REACT-017,Passed,src/components/pages/connection.page.tsx,4580,
+react,REACT-017,Passed,src/components/pages/home.page.tsx,295,
+react,REACT-017,Passed,src/components/query-builder/natural-language-search.tsx,51,
+react,REACT-017,Passed,src/components/query-builder/natural-language-search.tsx,61,
+react,REACT-017,Passed,src/components/query-builder/query-filter-builder.tsx,119,
+react,REACT-017,Passed,src/components/query-builder/query-filter-builder.tsx,270,
+react,REACT-017,Passed,src/components/query-builder/query-filter-builder.tsx,271,
+react,REACT-017,Passed,src/components/query-logger/query-logger-panel.tsx,68,
+react,REACT-017,Passed,src/components/query-logger/query-logger-panel.tsx,91,
+react,REACT-017,Passed,src/components/ui/editor-theme-picker.tsx,53,
+react,REACT-017,Passed,src/hooks/use-debounced-search-param.ts,101,
+react,REACT-017,Passed,src/hooks/use-js-eval-filter.ts,44,
+react,REACT-017,Passed,src/lib/chat/web/contributions.tsx,90,
+react,REACT-017,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,66,
+react,REACT-018,Passed,src/components/app/inline-json-button.tsx,42,
+react,REACT-018,Passed,src/components/app/inline-references.button.tsx,75,
+react,REACT-018,Passed,src/components/app/order-by-select.tsx,66,
+react,REACT-018,Passed,src/components/app/order-by-select.tsx,81,
+react,REACT-018,Passed,src/components/data-table/column-header-filter.tsx,25,
+react,REACT-018,Passed,src/components/data-table/column-visibility.tsx,27,
+react,REACT-018,Passed,src/components/data-table/column-visibility.tsx,66,
+react,REACT-018,Passed,src/components/data-table/data-table.row.tsx,69,
+react,REACT-018,Passed,src/components/data-table/data-table.tsx,165,
+react,REACT-018,Passed,src/components/data-table/data-table.tsx,170,
+react,REACT-018,Passed,src/components/data-table/data-table.tsx,403,
+react,REACT-018,Passed,src/components/data-table/data-table.tsx,423,
+react,REACT-018,Passed,src/components/data-table/data-table.tsx,440,
+react,REACT-018,Passed,src/components/data-table/scroll-to-column.button.tsx,26,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,75,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,83,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,93,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,104,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,145,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,174,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,196,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,213,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,235,
+react,REACT-018,Passed,src/components/data-table/use-data-table-cell-selection.ts,254,
+react,REACT-018,Passed,src/components/data-table/use-table-find.ts,51,
+react,REACT-018,Passed,src/components/data-table/use-table-find.ts,78,
+react,REACT-018,Passed,src/components/data-table/use-table-find.ts,83,
+react,REACT-018,Passed,src/components/data-table/use-table-find.ts,88,
+react,REACT-018,Passed,src/components/data-table/use-table-find.ts,96,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,196,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,275,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,279,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,306,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,319,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,329,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,352,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,404,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,492,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,500,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,531,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,535,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,956,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,966,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1267,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1373,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1571,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1574,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1589,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1598,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1602,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1629,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1633,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1669,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1680,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,1968,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2002,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2044,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2059,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2336,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2362,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2368,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2581,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2588,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2612,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2654,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2670,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2681,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2696,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2720,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2761,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2787,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2805,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2816,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2817,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,2877,
+react,REACT-018,Passed,src/components/pages/connection-page/ai-chat.page.tsx,3683,
+react,REACT-018,Passed,src/components/pages/connection-page/command-palette.tsx,30,
+react,REACT-018,Passed,src/components/pages/connection-page/command-palette.tsx,48,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-filters.tsx,150,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-filters.tsx,261,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,113,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,119,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,127,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,559,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,568,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,645,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,23,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,34,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,119,
+react,REACT-018,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,139,
+react,REACT-018,Passed,src/components/pages/connection-page/empty-tab-state.tsx,51,
+react,REACT-018,Passed,src/components/pages/connection-page/empty-tab-state.tsx,221,
+react,REACT-018,Passed,src/components/pages/connection-page/empty-tab-state.tsx,244,
+react,REACT-018,Passed,src/components/pages/connection-page/empty-tab-state.tsx,250,
+react,REACT-018,Passed,src/components/pages/connection-page/empty-tab-state.tsx,435,
+react,REACT-018,Passed,src/components/pages/connection-page/er-diagram-view.tsx,46,
+react,REACT-018,Passed,src/components/pages/connection-page/er-diagram-view.tsx,74,
+react,REACT-018,Passed,src/components/pages/connection-page/er-diagram-view.tsx,78,
+react,REACT-018,Passed,src/components/pages/connection-page/er-diagram-view.tsx,94,
+react,REACT-018,Passed,src/components/pages/connection-page/er-diagram-view.tsx,106,
+react,REACT-018,Passed,src/components/pages/connection-page/er-diagram-view.tsx,113,
+react,REACT-018,Passed,src/components/pages/connection-page/global-data-search-sheet.tsx,44,
+react,REACT-018,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,44,
+react,REACT-018,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,49,
+react,REACT-018,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,54,
+react,REACT-018,Passed,src/components/pages/connection-page/group-by-having-controls.tsx,59,
+react,REACT-018,Passed,src/components/pages/connection-page/import-data-sheet.tsx,70,
+react,REACT-018,Passed,src/components/pages/connection-page/index-fk-mutate-sheet.tsx,84,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,60,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,91,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,106,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-join-tables-state.ts,13,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-join-tables-state.ts,30,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-join-tables-state.ts,43,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-join-tables-state.ts,52,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-join-tables-state.ts,56,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-join-tables-state.ts,107,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-join-tables-state.ts,130,
+react,REACT-018,Passed,src/components/pages/connection-page/join-tables/use-joined-tables.ts,10,
+react,REACT-018,Passed,src/components/pages/connection-page/multi-table-structure-viewer.tsx,65,
+react,REACT-018,Passed,src/components/pages/connection-page/multi-table-structure-viewer.tsx,77,
+react,REACT-018,Passed,src/components/pages/connection-page/relationships/quick-references-panel.tsx,123,
+react,REACT-018,Passed,src/components/pages/connection-page/relationships/quick-references-panel.tsx,149,
+react,REACT-018,Passed,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,93,
+react,REACT-018,Passed,src/components/pages/connection-page/relationships/relationship-explorer.tsx,58,
+react,REACT-018,Passed,src/components/pages/connection-page/relationships/relationship-explorer.tsx,80,
+react,REACT-018,Passed,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,113,
+react,REACT-018,Passed,src/components/pages/connection-page/result-visualization.tsx,26,
+react,REACT-018,Passed,src/components/pages/connection-page/result-visualization.tsx,37,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,54,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,74,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/inline-cell-editor.tsx,69,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/json-monaco-editor.tsx,44,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/json-monaco-editor.tsx,56,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/json-monaco-editor.tsx,69,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-context.tsx,33,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-context.tsx,37,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-context.tsx,43,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-context.tsx,47,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,92,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,97,
+react,REACT-018,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,109,
+react,REACT-018,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,64,
+react,REACT-018,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,73,
+react,REACT-018,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,78,
+react,REACT-018,Passed,src/components/pages/connection-page/schema-mutate-sheet.tsx,110,
+react,REACT-018,Passed,src/components/pages/connection-page/schema-mutate-sheet.tsx,125,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,52,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,72,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,79,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,126,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,174,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,194,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,225,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,267,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,297,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.impl.tsx,310,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-monaco-editor.tsx,48,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-query-preview.tsx,197,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,44,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,48,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,52,
+react,REACT-018,Passed,src/components/pages/connection-page/sql-snippets-menu.tsx,58,
+react,REACT-018,Passed,src/components/pages/connection-page/structure-table-filters.tsx,62,
+react,REACT-018,Passed,src/components/pages/connection-page/structure-table.tsx,63,
+react,REACT-018,Passed,src/components/pages/connection-page/structure-table.tsx,68,
+react,REACT-018,Passed,src/components/pages/connection-page/use-chat-runtime.tsx,69,
+react,REACT-018,Passed,src/components/pages/connection-page/use-chat-runtime.tsx,191,
+react,REACT-018,Passed,src/components/pages/connection-page/use-chat-runtime.tsx,201,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,156,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,253,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,270,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,281,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,550,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,555,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,581,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,598,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,612,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,641,
+react,REACT-018,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,652,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.actions.ts,32,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.actions.ts,58,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.actions.ts,81,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.actions.ts,109,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.tsx,85,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.tsx,98,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.tsx,125,
+react,REACT-018,Passed,src/components/pages/connection-page/use-rows-columns.tsx,152,
+react,REACT-018,Passed,src/components/pages/connection-page/use-sticky-relationship-tracking.ts,13,
+react,REACT-018,Passed,src/components/pages/connection-page/use-structure-filter-state.ts,23,
+react,REACT-018,Passed,src/components/pages/connection-page/use-structure-filter-state.ts,38,
+react,REACT-018,Passed,src/components/pages/connection-page/use-table-column-metadata.ts,39,
+react,REACT-018,Passed,src/components/pages/connection-page/use-zen-mode.ts,50,
+react,REACT-018,Passed,src/components/pages/connection-page/use-zen-mode.ts,60,
+react,REACT-018,Passed,src/components/pages/connection-page/use-zen-mode.ts,66,
+react,REACT-018,Passed,src/components/pages/connection.form.tsx,388,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,334,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,352,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,360,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,369,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,375,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,417,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,452,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,497,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,519,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,545,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,570,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,597,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,619,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,724,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,1341,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,1345,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,2017,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,2127,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,2143,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,2149,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,2196,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,3252,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,3336,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,3907,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,4413,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,4505,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,4511,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,4560,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,4564,
+react,REACT-018,Passed,src/components/pages/connection.page.tsx,4580,
+react,REACT-018,Passed,src/components/pages/home.page.tsx,295,
+react,REACT-018,Passed,src/components/pages/home.page.tsx,518,
+react,REACT-018,Passed,src/components/query-builder/natural-language-search.tsx,51,
+react,REACT-018,Passed,src/components/query-builder/natural-language-search.tsx,61,
+react,REACT-018,Passed,src/components/query-builder/query-filter-builder.tsx,119,
+react,REACT-018,Passed,src/components/query-builder/query-filter-builder.tsx,270,
+react,REACT-018,Passed,src/components/query-builder/query-filter-builder.tsx,271,
+react,REACT-018,Passed,src/components/query-builder/query-filter-builder.tsx,283,
+react,REACT-018,Passed,src/components/query-builder/query-filter-builder.tsx,294,
+react,REACT-018,Passed,src/components/query-builder/query-filter-builder.tsx,302,
+react,REACT-018,Passed,src/components/query-builder/use-natural-language-search.ts,16,
+react,REACT-018,Passed,src/components/query-logger/query-logger-panel.tsx,68,
+react,REACT-018,Passed,src/components/query-logger/query-logger-panel.tsx,79,
+react,REACT-018,Passed,src/components/query-logger/query-logger-panel.tsx,91,
+react,REACT-018,Passed,src/components/ui/aria-live.tsx,18,
+react,REACT-018,Passed,src/components/ui/editor-theme-picker.tsx,40,
+react,REACT-018,Passed,src/components/ui/editor-theme-picker.tsx,53,
+react,REACT-018,Passed,src/hooks/use-debounced-search-param.ts,61,
+react,REACT-018,Passed,src/hooks/use-debounced-search-param.ts,81,
+react,REACT-018,Passed,src/hooks/use-debounced-search-param.ts,101,
+react,REACT-018,Passed,src/hooks/use-document-title.ts,9,
+react,REACT-018,Passed,src/hooks/use-js-eval-filter.ts,44,
+react,REACT-018,Passed,src/hooks/use-local-storage.ts,7,
+react,REACT-018,Passed,src/hooks/use-monaco-theme.ts,28,
+react,REACT-018,Passed,src/hooks/use-theme.ts,27,
+react,REACT-018,Passed,src/lib/chat/react-hooks.ts,24,
+react,REACT-018,Passed,src/lib/chat/web/contributions.tsx,90,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,66,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,71,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,84,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,102,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,106,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,133,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,155,
+react,REACT-018,Passed,src/lib/chat/web/thread/use-thread-viewport-scroll.ts,159,
+react,REACT-018,Passed,src/lib/csv-unsaved-changes.ts,56,
+react,REACT-018,Passed,src/lib/csv-unsaved-changes.ts,71,
+react,REACT-022,Passed,src/components/app/inline-json-button.tsx,21,
+react,REACT-022,Passed,src/components/app/inline-references.button.tsx,51,
+react,REACT-022,Passed,src/components/data-table/use-table-find.ts,44,
+react,REACT-022,Passed,src/components/data-table/use-table-find.ts,45,
+react,REACT-022,Passed,src/components/pages/connection-page/command-palette.tsx,27,
+react,REACT-022,Passed,src/components/pages/connection-page/command-palette.tsx,28,
+react,REACT-022,Passed,src/components/pages/connection-page/sql-query-preview.tsx,216,
+react,REACT-022,Passed,src/components/pages/connection-page/sql-query-preview.tsx,222,
+react,REACT-022,Passed,src/components/pages/connection-page/sql-query-preview.tsx,229,
+react,REACT-022,Passed,src/components/pages/connection-page/sql-query-preview.tsx,271,
+react,REACT-022,Passed,src/components/pages/connection-page/use-zen-mode.ts,19,
+react,REACT-022,Passed,src/components/pages/connection-page/use-zen-mode.ts,30,
+react,REACT-022,Passed,src/components/ui/editor-theme-picker.tsx,36,
+react,REACT-022,Passed,src/hooks/use-monaco-theme.ts,24,
+react-dom,REACT-DOM-003,Open,src/components/pages/connection-page/ai-chat.page.tsx,1725,Unresolved argument of react-dom#createPortal
+@testing-library/react,TLR-001,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,93,
+@testing-library/react,TLR-001,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,117,
+@testing-library/react,TLR-001,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,123,
+@testing-library/react,TLR-001,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,136,
+@testing-library/react,TLR-001,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,29,
+@testing-library/react,TLR-001,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,38,
+@testing-library/react,TLR-001,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,43,
+@testing-library/react,TLR-001,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,49,
+@testing-library/react,TLR-001,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,60,
+@testing-library/react,TLR-001,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,67,
+@testing-library/react,TLR-001,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,81,
+@testing-library/react,TLR-005,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,93,
+@testing-library/react,TLR-005,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,117,
+@testing-library/react,TLR-005,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,123,
+@testing-library/react,TLR-005,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,136,
+@testing-library/react,TLR-005,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,29,
+@testing-library/react,TLR-005,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,38,
+@testing-library/react,TLR-005,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,43,
+@testing-library/react,TLR-005,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,49,
+@testing-library/react,TLR-005,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,60,
+@testing-library/react,TLR-005,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,67,
+@testing-library/react,TLR-005,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,81,
+@testing-library/react,TLR-007,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,93,
+@testing-library/react,TLR-007,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,117,
+@testing-library/react,TLR-007,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,123,
+@testing-library/react,TLR-007,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,136,
+@testing-library/react,TLR-007,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,29,
+@testing-library/react,TLR-007,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,38,
+@testing-library/react,TLR-007,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,43,
+@testing-library/react,TLR-007,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,49,
+@testing-library/react,TLR-007,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,60,
+@testing-library/react,TLR-007,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,67,
+@testing-library/react,TLR-007,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,81,
+@testing-library/react,TLR-009,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,51,
+@testing-library/react,TLR-009,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,54,
+@testing-library/react,TLR-014,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,93,
+@testing-library/react,TLR-014,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,117,
+@testing-library/react,TLR-014,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,123,
+@testing-library/react,TLR-014,Passed,src/components/pages/connection-page/use-chat-runtime.test.tsx,136,
+@testing-library/react,TLR-014,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,29,
+@testing-library/react,TLR-014,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,38,
+@testing-library/react,TLR-014,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,43,
+@testing-library/react,TLR-014,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,49,
+@testing-library/react,TLR-014,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,60,
+@testing-library/react,TLR-014,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,67,
+@testing-library/react,TLR-014,Passed,src/lib/chat/web/thread/markdown-text.test.tsx,81,
+@tanstack/react-form,TQ-FORM-001,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,104,
+@tanstack/react-form,TQ-FORM-005,Passed,src/components/form/form.hook.ts,6,
+@tanstack/react-form,TQ-FORM-006,Open,src/components/form/form.hook.ts,6,"Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents"
+@tanstack/react-form,TQ-FORM-009,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,104,
+@tanstack/react-form,TQ-FORM-013,Passed,src/components/form/form.hook.ts,6,
+@tanstack/react-form,TQ-FORM-014,Failed,src/components/form/form.components.tsx,67,
+@tanstack/react-form,TQ-FORM-014,Failed,src/components/form/form.components.tsx,93,
+@tanstack/react-form,TQ-FORM-014,Failed,src/components/form/form.components.tsx,120,
+@tanstack/react-form,TQ-FORM-014,Failed,src/components/form/form.components.tsx,160,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/app/inline-references.popover.tsx,63,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/ai-chat.page.tsx,313,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,58,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,71,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,100,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,121,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/connection-page-tabs.tsx,58,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/connection-page-tabs.tsx,64,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/csv-save-bar.tsx,35,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/empty-tab-state.tsx,234,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/er-diagram-view.tsx,37,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/er-diagram-view.tsx,41,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/global-data-search-sheet.tsx,35,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/import-data-sheet.tsx,88,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/index-fk-mutate-sheet.tsx,155,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/row-editor/inline-cell-editor.tsx,74,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-bar.tsx,43,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,143,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,83,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/schema-mutate-sheet.tsx,195,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/tab-error-state.tsx,17,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/table-indexes-panel.tsx,18,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,197,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/use-explain-query.ts,32,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/use-table-column-metadata.ts,28,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/use-table-column-metadata.ts,67,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection-page/use-table-relationships.ts,30,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection.form.tsx,130,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/connection.form.tsx,131,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,580,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,588,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,1312,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,2009,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,2163,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,2188,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,3244,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,3273,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,3354,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,3926,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,3952,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,3980,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/pages/connection.page.tsx,4062,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/pages/home.page.tsx,206,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/query-logger/query-logger-panel.tsx,86,
+@tanstack/react-query,TQ-QUERY-001,Passed,src/components/query-logger/query-logger-panel.tsx,102,
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/query-logger/use-query-logger.ts,21,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,src/components/query-logger/use-query-logger.ts,23,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,src/routes/schema/$connectionName.tsx,46,
+@tanstack/react-query,TQ-QUERY-002,Passed,src/router.tsx,34,
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/pages/connection-page/ai-chat.page.tsx,188,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/pages/connection-page/connection-switcher.tsx,56,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/pages/connection.page.tsx,278,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/pages/connection.page.tsx,578,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/components/pages/home.page.tsx,293,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,src/routes/schema/$connectionName.tsx,27,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/custom-sql/start-fns/execute-custom-sql.start.ts,160,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/db-connection/start-fns/find-by-name-db-connection.start.ts,22,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/db-connection/start-fns/list-db-connection.start.ts,18,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/explain-query.start.ts,94,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/find-column-references.start.ts,67,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/find-column-references.start.ts,75,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-all-tables-columns.start.ts,29,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-all-tables-foreign-keys.start.ts,29,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-available-database-list.start.ts,18,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-available-schemas.start.ts,22,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-available-tables.start.ts,25,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-database-objects.start.ts,25,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-query-history.start.ts,49,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-relationship-cardinality.start.ts,35,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-relationships-counts.start.ts,48,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-table-columns.start.ts,31,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-table-indexes.start.ts,31,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-table-relationships.start.ts,31,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/get-tables-structures.start.ts,31,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/query-table-data.start.ts,144,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/introspection/start-fns/search-database-data.start.ts,28,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/query-logger/start-fns/clear-query-history.start.ts,32,
+@tanstack/react-query,TQ-QUERY-005,Passed,src/server/query-logger/start-fns/get-query-favorites.start.ts,24,
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/app/inline-references.popover.tsx,63,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/ai-chat.page.tsx,188,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/ai-chat.page.tsx,313,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,58,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,71,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,100,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,121,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-page-tabs.tsx,58,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-page-tabs.tsx,64,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/connection-switcher.tsx,56,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/empty-tab-state.tsx,234,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/er-diagram-view.tsx,37,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/er-diagram-view.tsx,41,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/global-data-search-sheet.tsx,35,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/tab-error-state.tsx,17,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/table-indexes-panel.tsx,18,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/use-connection-page-state.tsx,197,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/use-table-column-metadata.ts,28,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/use-table-column-metadata.ts,67,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/use-table-relationships.ts,30,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,278,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,578,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,580,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,588,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,2009,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,2188,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,3244,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,src/components/pages/connection.page.tsx,3273,
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/connection.page.tsx,4062,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/pages/home.page.tsx,293,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/query-logger/query-logger-panel.tsx,86,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/query-logger/use-query-logger.ts,21,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/components/query-logger/use-query-logger.ts,23,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/schema/$connectionName.tsx,27,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,src/routes/schema/$connectionName.tsx,46,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/custom-sql/start-fns/execute-custom-sql.start.ts,160,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/db-connection/start-fns/find-by-name-db-connection.start.ts,22,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/db-connection/start-fns/list-db-connection.start.ts,18,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/explain-query.start.ts,94,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/find-column-references.start.ts,67,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/find-column-references.start.ts,75,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-all-tables-columns.start.ts,29,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-all-tables-foreign-keys.start.ts,29,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-available-database-list.start.ts,18,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-available-schemas.start.ts,22,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-available-tables.start.ts,25,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-database-objects.start.ts,25,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-query-history.start.ts,49,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-relationship-cardinality.start.ts,35,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-relationships-counts.start.ts,48,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-table-columns.start.ts,31,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-table-indexes.start.ts,31,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-table-relationships.start.ts,31,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/get-tables-structures.start.ts,31,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/query-table-data.start.ts,144,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/introspection/start-fns/search-database-data.start.ts,28,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/query-logger/start-fns/clear-query-history.start.ts,32,
+@tanstack/react-query,TQ-QUERY-006,Passed,src/server/query-logger/start-fns/get-query-favorites.start.ts,24,
+@tanstack/react-query,TQ-QUERY-007,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,76,Cannot verify @tanstack/react-query#useQueries queries
+@tanstack/react-query,TQ-QUERY-007,Open,src/components/pages/connection-page/join-tables/use-joined-tables.ts,20,Cannot verify @tanstack/react-query#useQueries queries
+@tanstack/react-query,TQ-QUERY-011,Passed,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,76,
+@tanstack/react-query,TQ-QUERY-011,Passed,src/components/pages/connection-page/join-tables/use-joined-tables.ts,20,
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/app/inline-references.popover.tsx,63,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/ai-chat.page.tsx,313,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,58,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,71,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,100,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,121,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/connection-page-tabs.tsx,58,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/connection-page-tabs.tsx,64,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/empty-tab-state.tsx,234,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/er-diagram-view.tsx,37,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/er-diagram-view.tsx,41,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/global-data-search-sheet.tsx,35,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/tab-error-state.tsx,17,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/table-indexes-panel.tsx,18,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/use-connection-page-state.tsx,197,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/use-table-column-metadata.ts,28,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/use-table-column-metadata.ts,67,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/use-table-relationships.ts,30,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection.page.tsx,580,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection.page.tsx,588,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection.page.tsx,2009,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection.page.tsx,2188,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection.page.tsx,3244,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection.page.tsx,3273,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/pages/connection.page.tsx,4062,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/query-logger/query-logger-panel.tsx,86,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/query-logger/use-query-logger.ts,21,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/components/query-logger/use-query-logger.ts,23,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,src/routes/schema/$connectionName.tsx,46,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-013,Passed,src/query-client.ts,6,
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/app/inline-references.popover.tsx,63,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/ai-chat.page.tsx,188,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/ai-chat.page.tsx,313,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,58,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,71,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,100,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,121,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-page-tabs.tsx,58,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-page-tabs.tsx,64,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/connection-switcher.tsx,56,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/empty-tab-state.tsx,234,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/er-diagram-view.tsx,37,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/er-diagram-view.tsx,41,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/global-data-search-sheet.tsx,35,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/tab-error-state.tsx,17,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/table-indexes-panel.tsx,18,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/use-connection-page-state.tsx,197,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/use-table-column-metadata.ts,28,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/use-table-column-metadata.ts,67,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/use-table-relationships.ts,30,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,278,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,578,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,580,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,588,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,2009,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,2188,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,3244,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,src/components/pages/connection.page.tsx,3273,
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/connection.page.tsx,4062,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/pages/home.page.tsx,293,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/query-logger/query-logger-panel.tsx,86,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/query-logger/use-query-logger.ts,21,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/components/query-logger/use-query-logger.ts,23,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/schema/$connectionName.tsx,27,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,src/routes/schema/$connectionName.tsx,46,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/custom-sql/start-fns/execute-custom-sql.start.ts,160,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/db-connection/start-fns/find-by-name-db-connection.start.ts,22,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/db-connection/start-fns/list-db-connection.start.ts,18,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/explain-query.start.ts,94,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/find-column-references.start.ts,67,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/find-column-references.start.ts,75,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-all-tables-columns.start.ts,29,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-all-tables-foreign-keys.start.ts,29,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-available-database-list.start.ts,18,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-available-schemas.start.ts,22,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-available-tables.start.ts,25,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-database-objects.start.ts,25,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-query-history.start.ts,49,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-relationship-cardinality.start.ts,35,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-relationships-counts.start.ts,48,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-table-columns.start.ts,31,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-table-indexes.start.ts,31,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-table-relationships.start.ts,31,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/get-tables-structures.start.ts,31,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/query-table-data.start.ts,144,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/introspection/start-fns/search-database-data.start.ts,28,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/query-logger/start-fns/clear-query-history.start.ts,32,
+@tanstack/react-query,TQ-QUERY-014,Passed,src/server/query-logger/start-fns/get-query-favorites.start.ts,24,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/app/inline-references.popover.tsx,63,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/ai-chat.page.tsx,188,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/ai-chat.page.tsx,313,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,58,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,71,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,100,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,121,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-page-tabs.tsx,58,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-page-tabs.tsx,64,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/connection-switcher.tsx,56,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/csv-save-bar.tsx,35,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/empty-tab-state.tsx,234,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/er-diagram-view.tsx,37,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/er-diagram-view.tsx,41,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/global-data-search-sheet.tsx,35,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/import-data-sheet.tsx,88,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/index-fk-mutate-sheet.tsx,155,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/row-editor/inline-cell-editor.tsx,74,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/row-editor/pending-cell-edits-bar.tsx,43,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/row-editor/row-editor-sheet.tsx,143,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/schema-diff-sheet.tsx,83,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/schema-mutate-sheet.tsx,195,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/tab-error-state.tsx,17,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/table-indexes-panel.tsx,18,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/use-connection-page-state.tsx,197,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection-page/use-explain-query.ts,32,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/use-table-column-metadata.ts,28,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/use-table-column-metadata.ts,67,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/use-table-relationships.ts,30,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.form.tsx,130,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.form.tsx,131,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,278,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,578,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,580,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,588,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection.page.tsx,1312,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,2009,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection.page.tsx,2163,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,2188,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,3244,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection.page.tsx,3273,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection.page.tsx,3354,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection.page.tsx,3926,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection.page.tsx,3952,
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/pages/connection.page.tsx,3980,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/connection.page.tsx,4062,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/home.page.tsx,206,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/pages/home.page.tsx,293,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/query-logger/query-logger-panel.tsx,86,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,src/components/query-logger/query-logger-panel.tsx,102,
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/query-logger/use-query-logger.ts,21,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/components/query-logger/use-query-logger.ts,23,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/schema/$connectionName.tsx,27,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,src/routes/schema/$connectionName.tsx,46,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/app/inline-references.popover.tsx,63,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/ai-chat.page.tsx,188,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/ai-chat.page.tsx,313,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,58,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,71,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,100,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,121,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-page-tabs.tsx,58,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-page-tabs.tsx,64,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/connection-switcher.tsx,56,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/empty-tab-state.tsx,234,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/er-diagram-view.tsx,37,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/er-diagram-view.tsx,41,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/global-data-search-sheet.tsx,35,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/tab-error-state.tsx,17,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/table-indexes-panel.tsx,18,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/use-connection-page-state.tsx,197,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/use-table-column-metadata.ts,28,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/use-table-column-metadata.ts,67,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/use-table-relationships.ts,30,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,278,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,578,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,580,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,588,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,2009,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,2188,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,3244,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,src/components/pages/connection.page.tsx,3273,
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/connection.page.tsx,4062,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/pages/home.page.tsx,293,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/query-logger/query-logger-panel.tsx,86,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/query-logger/use-query-logger.ts,21,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/components/query-logger/use-query-logger.ts,23,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/schema/$connectionName.tsx,27,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,src/routes/schema/$connectionName.tsx,46,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/custom-sql/start-fns/execute-custom-sql.start.ts,160,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/db-connection/start-fns/find-by-name-db-connection.start.ts,22,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/db-connection/start-fns/list-db-connection.start.ts,18,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/explain-query.start.ts,94,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/find-column-references.start.ts,67,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/find-column-references.start.ts,75,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-all-tables-columns.start.ts,29,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-all-tables-foreign-keys.start.ts,29,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-available-database-list.start.ts,18,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-available-schemas.start.ts,22,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-available-tables.start.ts,25,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-database-objects.start.ts,25,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-query-history.start.ts,49,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-relationship-cardinality.start.ts,35,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-relationships-counts.start.ts,48,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-table-columns.start.ts,31,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-table-indexes.start.ts,31,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-table-relationships.start.ts,31,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/get-tables-structures.start.ts,31,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/query-table-data.start.ts,144,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/introspection/start-fns/search-database-data.start.ts,28,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/query-logger/start-fns/clear-query-history.start.ts,32,
+@tanstack/react-query,TQ-QUERY-016,Passed,src/server/query-logger/start-fns/get-query-favorites.start.ts,24,
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/app/inline-references.popover.tsx,63,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/ai-chat.page.tsx,188,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/ai-chat.page.tsx,313,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,58,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,71,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,100,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,121,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-page-tabs.tsx,58,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-page-tabs.tsx,64,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/connection-switcher.tsx,56,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/empty-tab-state.tsx,234,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/er-diagram-view.tsx,37,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/er-diagram-view.tsx,41,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/global-data-search-sheet.tsx,35,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/tab-error-state.tsx,17,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/table-indexes-panel.tsx,18,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/use-connection-page-state.tsx,197,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/use-table-column-metadata.ts,28,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/use-table-column-metadata.ts,67,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/use-table-relationships.ts,30,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,278,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,578,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,580,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,588,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,2009,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,2188,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,3244,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,src/components/pages/connection.page.tsx,3273,
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/connection.page.tsx,4062,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/pages/home.page.tsx,293,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/query-logger/query-logger-panel.tsx,86,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/query-logger/use-query-logger.ts,21,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/components/query-logger/use-query-logger.ts,23,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/schema/$connectionName.tsx,27,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,src/routes/schema/$connectionName.tsx,46,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/custom-sql/start-fns/execute-custom-sql.start.ts,160,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/db-connection/start-fns/find-by-name-db-connection.start.ts,22,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/db-connection/start-fns/list-db-connection.start.ts,18,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/explain-query.start.ts,94,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/find-column-references.start.ts,67,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/find-column-references.start.ts,75,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-all-tables-columns.start.ts,29,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-all-tables-foreign-keys.start.ts,29,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-available-database-list.start.ts,18,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-available-schemas.start.ts,22,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-available-tables.start.ts,25,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-database-objects.start.ts,25,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-query-history.start.ts,49,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-relationship-cardinality.start.ts,35,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-relationships-counts.start.ts,48,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-table-columns.start.ts,31,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-table-indexes.start.ts,31,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-table-relationships.start.ts,31,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/get-tables-structures.start.ts,31,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/query-table-data.start.ts,144,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/introspection/start-fns/search-database-data.start.ts,28,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/query-logger/start-fns/clear-query-history.start.ts,32,
+@tanstack/react-query,TQ-QUERY-017,Passed,src/server/query-logger/start-fns/get-query-favorites.start.ts,24,
+@tanstack/react-query,TQ-QUERY-018,Passed,src/router.tsx,34,
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/app/inline-references.popover.tsx,63,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/ai-chat.page.tsx,313,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,58,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,71,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,100,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/connection-page-sidebar.tsx,121,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/connection-page-tabs.tsx,58,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/connection-page-tabs.tsx,64,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/connection-row-json-viewer.drawer.tsx,96,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/empty-tab-state.tsx,234,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/er-diagram-view.tsx,37,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/er-diagram-view.tsx,41,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/global-data-search-sheet.tsx,35,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,68,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,182,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/join-tables/join-tables.dialog.tsx,188,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/multi-table-structure-viewer.tsx,51,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/quick-references-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/related-data-subrow-table.tsx,51,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/related-row-expand-preview.tsx,33,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,47,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,69,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/relationship-explorer.tsx,291,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,62,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/relationship-subrow-table.tsx,76,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,50,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/relationships/relationships-panel.tsx,70,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,src/components/pages/connection-page/row-editor/fk-column-select.tsx,30,
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/schema-explorer-drawer.tsx,30,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/tab-error-state.tsx,17,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/table-indexes-panel.tsx,18,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/use-connection-page-state.tsx,197,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/use-rows-columns.tsx,90,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/use-table-column-metadata.ts,28,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/use-table-column-metadata.ts,67,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/use-table-relationships.ts,30,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,18,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection-page/use-tables-columns-intellisense.ts,26,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection.page.tsx,580,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection.page.tsx,588,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection.page.tsx,2009,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection.page.tsx,2188,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection.page.tsx,3244,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,src/components/pages/connection.page.tsx,3273,
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/pages/connection.page.tsx,4062,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/query-logger/query-logger-panel.tsx,86,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/query-logger/use-query-logger.ts,21,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/components/query-logger/use-query-logger.ts,23,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,src/routes/schema/$connectionName.tsx,46,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/custom-sql/start-fns/execute-custom-sql.start.ts,160,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/db-connection/start-fns/find-by-name-db-connection.start.ts,22,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/db-connection/start-fns/list-db-connection.start.ts,18,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/explain-query.start.ts,94,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/find-column-references.start.ts,67,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/find-column-references.start.ts,75,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-all-tables-columns.start.ts,29,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-all-tables-foreign-keys.start.ts,29,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-available-database-list.start.ts,18,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-available-schemas.start.ts,22,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-available-tables.start.ts,25,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-database-objects.start.ts,25,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-query-history.start.ts,49,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-relationship-cardinality.start.ts,35,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-relationships-counts.start.ts,48,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-table-columns.start.ts,31,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-table-indexes.start.ts,31,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-table-relationships.start.ts,31,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/get-tables-structures.start.ts,31,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/query-table-data.start.ts,144,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/introspection/start-fns/search-database-data.start.ts,28,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/query-logger/start-fns/clear-query-history.start.ts,32,
+@tanstack/react-query,TQ-QUERY-019,Passed,src/server/query-logger/start-fns/get-query-favorites.start.ts,24,
+@tanstack/react-router,TQ-ROUTER-004,Open,src/router.tsx,20,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-010,Passed,src/router.tsx,20,
+@tanstack/react-router,TQ-ROUTER-016,Passed,src/router.tsx,20,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/pages/connection-page/ai-chat.page.tsx,209,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/pages/connection-page/schema-explorer-drawer.tsx,67,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/pages/connection.page.tsx,292,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/pages/home.page.tsx,184,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/pages/home.page.tsx,346,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/components/pages/home.page.tsx,580,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/connections/new.tsx,22,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/schema/$connectionName.tsx,38,
+@tanstack/react-router,TQ-ROUTER-017,Passed,src/routes/schema/$connectionName.tsx,62,
+@tanstack/react-router,TQ-ROUTER-018,Open,src/router.tsx,20,"Cannot verify @tanstack/react-router#createRouter parseSearch, stringifySearch"
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,66,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,79,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/connection-page-sidebar.tsx,107,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/connection-page-tabs.tsx,49,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/connection-page-tabs.tsx,53,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/create-tab-state.ts,164,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/empty-tab-state.tsx,201,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/schema-explorer-drawer.tsx,21,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/use-connection-page-state.tsx,53,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/use-structure-filter-state.ts,15,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/use-zen-mode.ts,7,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection-page/use-zen-mode.ts,43,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection.page.tsx,489,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection.page.tsx,493,
+@tanstack/react-router,TQ-ROUTER-020,Passed,src/components/pages/connection.page.tsx,541,
+@tanstack/react-router,TQ-ROUTER-021,Passed,src/components/pages/connection-page/connection-page-tabs.tsx,250,
+@tanstack/react-router,TQ-ROUTER-021,Passed,src/router.tsx,30,
+@tanstack/react-router,TQ-ROUTER-021,Passed,src/router.tsx,31,
+@tanstack/react-table,TQ-TABLE-001,Passed,src/components/data-table/use-data-table.ts,36,
+@tanstack/react-table,TQ-TABLE-002,Open,src/components/data-table/use-data-table.ts,36,Cannot verify @tanstack/react-table#useTable features
+@tanstack/react-table,TQ-TABLE-008,Passed,src/lib/tanstack-table.ts,48,
+@tanstack/react-table,TQ-TABLE-009,Open,src/components/data-table/use-data-table.ts,36,"Cannot verify @tanstack/react-table#useTable getCoreRowModel, getFilteredRowModel, getSortedRowModel, getPaginationRowModel, getExpandedRowModel, getGroupedRowModel, getFacetedRowModel, getFacetedMinMaxValues, getFacetedUniqueValues, onStateChange"
+@tanstack/react-table,TQ-TABLE-011,Open,src/components/data-table/use-data-table.ts,36,"Cannot verify @tanstack/react-table#useTable getRowId, getSubRows, getRowCanExpand, getIsRowExpanded"
+@tanstack/react-table,TQ-TABLE-013,Passed,src/components/data-table/use-data-table.ts,36,
+@vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,67,
+@vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,67,
+@vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,67,
+@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,67,
+@vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,67,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,67,
+vitest,VITEST-001,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,79,
+vitest,VITEST-001,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,82,
+vitest,VITEST-002,Not applicable,src/components/pages/connection-page/use-chat-runtime.test.tsx,59,
+vitest,VITEST-002,Not applicable,src/lib/ai-byok.test.ts,30,
+vitest,VITEST-002,Not applicable,src/lib/ai/chat-sidechat-preferences.test.ts,10,
+vitest,VITEST-002,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,15,
+vitest,VITEST-002,Not applicable,src/lib/chat/web/thread/markdown-text.test.tsx,22,
+vitest,VITEST-002,Not applicable,src/lib/custom-sql-run-handoff.test.ts,10,
+vitest,VITEST-002,Not applicable,src/lib/default-page-limit.test.ts,29,
+vitest,VITEST-002,Not applicable,src/lib/default-page-limit.test.ts,37,
+vitest,VITEST-002,Not applicable,src/lib/monaco-editor-themes.test.ts,32,
+vitest,VITEST-002,Not applicable,src/lib/monaco-editor-themes.test.ts,43,
+vitest,VITEST-002,Not applicable,src/lib/query-history-settings.test.ts,11,
+vitest,VITEST-002,Not applicable,src/lib/query-history-settings.test.ts,23,
+vitest,VITEST-002,Not applicable,src/lib/zen-mode.test.ts,29,
+vitest,VITEST-002,Not applicable,src/lib/zen-mode.test.ts,37,
+vitest,VITEST-002,Not applicable,src/server/db-connection/clickhouse/clickhouse-client.test.ts,49,
+vitest,VITEST-002,Not applicable,src/server/db-connection/duckdb/csv-client.test.ts,35,
+vitest,VITEST-003,Not applicable,src/server/db-connection/clickhouse/clickhouse-client.test.ts,28,
+vitest,VITEST-003,Not applicable,src/server/db-connection/clickhouse/clickhouse-client.test.ts,29,
+vitest,VITEST-003,Not applicable,src/server/db-connection/clickhouse/clickhouse-client.test.ts,30,
+vitest,VITEST-004,Not applicable,src/server/db-connection/clickhouse/clickhouse-client.test.ts,32,
+zod,ZOD-001,Passed,src/lib/ai/json-render-catalog.tsx,24,
+zod,ZOD-001,Passed,src/lib/chat/protocol/parts.ts,33,
+zod,ZOD-001,Passed,src/lib/chat/protocol/parts.ts,115,
+zod,ZOD-001,Passed,src/lib/chat/protocol/parts.ts,123,
+zod,ZOD-001,Passed,src/routes/api/chat.ts,157,
+zod,ZOD-001,Passed,src/routes/api/chat.ts,175,
+zod,ZOD-015,Passed,src/lib/ai/chat-tool-schemas.ts,29,
+zod,ZOD-015,Passed,src/lib/ai/json-render-catalog.tsx,23,
+zod,ZOD-015,Passed,src/lib/chat/chat/request.ts,56,
+zod,ZOD-015,Passed,src/lib/chat/protocol/model.ts,61,
+zod,ZOD-015,Passed,src/lib/chat/protocol/parts.ts,100,
+zod,ZOD-015,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,44,
+zod,ZOD-015,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,20,
+zod,ZOD-019,Passed,src/lib/chat/protocol/messages.ts,7,
+zod,ZOD-021,Passed,src/lib/chat/protocol/messages.ts,7,
+zod,ZOD-027,Passed,src/components/pages/connection.form.tsx,46,
+zod,ZOD-027,Passed,src/lib/ai/ai-stats.ts,7,
+zod,ZOD-027,Passed,src/lib/ai/ai-stats.ts,12,
+zod,ZOD-027,Passed,src/lib/ai/chat-request-config.ts,9,
+zod,ZOD-027,Passed,src/lib/ai/chat-tool-schemas.ts,25,
+zod,ZOD-027,Passed,src/lib/ai/chat-tool-schemas.ts,32,
+zod,ZOD-027,Passed,src/lib/ai/chat-tool-schemas.ts,38,
+zod,ZOD-027,Passed,src/lib/ai/chat-tool-schemas.ts,47,
+zod,ZOD-027,Passed,src/lib/ai/chat-tool-schemas.ts,54,
+zod,ZOD-027,Passed,src/lib/ai/chat-tool-schemas.ts,60,
+zod,ZOD-027,Passed,src/lib/ai/json-render-catalog.tsx,10,
+zod,ZOD-027,Passed,src/lib/ai/json-render-catalog.tsx,14,
+zod,ZOD-027,Passed,src/lib/ai/json-render-catalog.tsx,19,
+zod,ZOD-027,Passed,src/lib/ai/json-render-catalog.tsx,32,
+zod,ZOD-027,Passed,src/lib/ai/json-render-catalog.tsx,51,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,8,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,18,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,22,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,28,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,33,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,38,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,55,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,57,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,62,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,63,
+zod,ZOD-027,Passed,src/lib/chat/chat/request.ts,65,
+zod,ZOD-027,Passed,src/lib/chat/chat/settings.ts,7,
+zod,ZOD-027,Passed,src/lib/chat/chat/settings.ts,22,
+zod,ZOD-027,Passed,src/lib/chat/chat/ui-messages.ts,23,
+zod,ZOD-027,Passed,src/lib/chat/protocol/errors.ts,7,
+zod,ZOD-027,Passed,src/lib/chat/protocol/errors.ts,15,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,8,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,9,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,15,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,24,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,29,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,42,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,50,
+zod,ZOD-027,Passed,src/lib/chat/protocol/messages.ts,69,
+zod,ZOD-027,Open,src/lib/chat/protocol/messages.ts,72,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,15,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,27,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,34,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,40,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,48,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,55,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,62,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,63,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,64,
+zod,ZOD-027,Passed,src/lib/chat/protocol/model.ts,65,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,21,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,30,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,37,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,44,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,50,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,56,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,62,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,68,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,81,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,92,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,113,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,121,
+zod,ZOD-027,Passed,src/lib/chat/protocol/parts.ts,127,
+zod,ZOD-027,Passed,src/lib/chat/protocol/resources.ts,24,
+zod,ZOD-027,Open,src/lib/chat/protocol/resources.ts,27,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/lib/chat/protocol/resources.ts,41,
+zod,ZOD-027,Open,src/lib/chat/protocol/resources.ts,44,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/lib/chat/protocol/resources.ts,56,
+zod,ZOD-027,Open,src/lib/chat/protocol/resources.ts,59,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/lib/chat/protocol/resources.ts,68,
+zod,ZOD-027,Open,src/lib/chat/protocol/resources.ts,71,Unresolved argument of zod#z.object
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,16,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,22,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,30,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,37,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,21,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,22,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,23,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,24,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,25,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,13,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,23,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,24,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,33,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,37,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,47,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,48,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,52,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,61,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,62,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,65,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,66,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,67,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,68,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,211,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,357,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,367,
+zod,ZOD-027,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,416,
+zod,ZOD-027,Passed,src/routes/api/chat.ts,156,
+zod,ZOD-027,Passed,src/routes/api/chat.ts,167,
+zod,ZOD-027,Open,src/routes/api/chat.ts,728,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/routes/api/chat.ts,742,Unresolved argument of zod#z.object
+zod,ZOD-029,Passed,src/components/pages/connection.form.tsx,45,
+zod,ZOD-029,Passed,src/components/pages/connection.form.tsx,63,
+zod,ZOD-029,Passed,src/lib/ai/ai-stats.ts,13,
+zod,ZOD-029,Passed,src/lib/ai/chat-tool-schemas.ts,27,
+zod,ZOD-029,Passed,src/lib/ai/chat-tool-schemas.ts,34,
+zod,ZOD-029,Passed,src/lib/ai/json-render-catalog.tsx,34,
+zod,ZOD-029,Passed,src/lib/chat/chat/settings.ts,4,
+zod,ZOD-029,Passed,src/lib/chat/protocol/messages.ts,26,
+zod,ZOD-029,Passed,src/lib/chat/protocol/messages.ts,37,
+zod,ZOD-029,Passed,src/lib/chat/protocol/messages.ts,51,
+zod,ZOD-029,Passed,src/lib/chat/protocol/messages.ts,54,
+zod,ZOD-029,Passed,src/lib/chat/protocol/parts.ts,74,
+zod,ZOD-029,Passed,src/lib/chat/protocol/resources.ts,17,
+zod,ZOD-029,Passed,src/lib/chat/protocol/resources.ts,35,
+zod,ZOD-029,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,16,
+zod,ZOD-029,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,42,
+zod,ZOD-029,Passed,src/routes/api/chat.ts,181,
+zod,ZOD-029,Passed,src/routes/api/chat.ts,182,
+zod,ZOD-029,Passed,src/server/mcp/mcp-server.ts,108,
+zod,ZOD-029,Passed,src/server/mcp/mcp-server.ts,152,
+zod,ZOD-031,Passed,src/lib/ai/ai-stats.ts,15,
+zod,ZOD-031,Passed,src/lib/ai/chat-tool-schemas.ts,41,
+zod,ZOD-031,Passed,src/lib/ai/json-render-catalog.tsx,16,
+zod,ZOD-031,Passed,src/lib/ai/json-render-catalog.tsx,35,
+zod,ZOD-031,Passed,src/lib/ai/json-render-catalog.tsx,53,
+zod,ZOD-031,Passed,src/lib/ai/json-render-catalog.tsx,54,
+zod,ZOD-031,Passed,src/lib/chat/chat/request.ts,34,
+zod,ZOD-031,Passed,src/lib/chat/protocol/messages.ts,19,
+zod,ZOD-031,Passed,src/lib/chat/protocol/messages.ts,31,
+zod,ZOD-031,Passed,src/lib/chat/protocol/messages.ts,52,
+zod,ZOD-031,Passed,src/lib/chat/protocol/messages.ts,53,
+zod,ZOD-031,Passed,src/lib/chat/protocol/messages.ts,54,
+zod,ZOD-031,Passed,src/lib/chat/protocol/messages.ts,55,
+zod,ZOD-031,Passed,src/lib/chat/protocol/messages.ts,62,
+zod,ZOD-031,Passed,src/lib/chat/protocol/model.ts,56,
+zod,ZOD-031,Passed,src/lib/chat/protocol/parts.ts,116,
+zod,ZOD-031,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,19,
+zod,ZOD-031,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,27,
+zod,ZOD-031,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,23,
+zod,ZOD-031,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,32,
+zod,ZOD-031,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,47,
+zod,ZOD-031,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,61,
+zod,ZOD-031,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,65,
+zod,ZOD-031,Passed,src/routes/api/chat.ts,157,
+zod,ZOD-031,Passed,src/routes/api/chat.ts,165,
+zod,ZOD-031,Passed,src/routes/api/chat.ts,175,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,48,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,51,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,53,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,54,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,56,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,57,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,58,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,59,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,60,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,61,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,62,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,64,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,65,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,66,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,67,
+zod,ZOD-056,Passed,src/components/pages/connection.form.tsx,68,
+zod,ZOD-056,Passed,src/lib/ai/ai-stats.ts,8,
+zod,ZOD-056,Passed,src/lib/ai/ai-stats.ts,9,
+zod,ZOD-056,Passed,src/lib/ai/ai-stats.ts,14,
+zod,ZOD-056,Passed,src/lib/ai/chat-request-config.ts,11,
+zod,ZOD-056,Passed,src/lib/ai/chat-request-config.ts,13,
+zod,ZOD-056,Passed,src/lib/ai/chat-request-config.ts,14,
+zod,ZOD-056,Passed,src/lib/ai/chat-request-config.ts,15,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,26,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,29,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,29,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,29,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,33,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,39,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,40,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,43,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,48,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,49,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,50,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,55,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,56,
+zod,ZOD-056,Passed,src/lib/ai/chat-tool-schemas.ts,61,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,11,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,12,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,15,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,20,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,21,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,23,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,23,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,23,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,24,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,33,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,52,
+zod,ZOD-056,Passed,src/lib/ai/json-render-catalog.tsx,55,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,6,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,10,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,13,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,29,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,35,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,40,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,44,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,45,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,46,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,47,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,49,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,50,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,55,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,59,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,60,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,62,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,66,
+zod,ZOD-056,Passed,src/lib/chat/chat/request.ts,67,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,8,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,9,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,10,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,11,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,12,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,13,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,14,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,15,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,16,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,17,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,18,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,23,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,24,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,25,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,26,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,27,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,28,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,29,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,30,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,31,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,32,
+zod,ZOD-056,Passed,src/lib/chat/chat/settings.ts,33,
+zod,ZOD-056,Passed,src/lib/chat/chat/ui-messages.ts,24,
+zod,ZOD-056,Passed,src/lib/chat/chat/ui-messages.ts,25,
+zod,ZOD-056,Passed,src/lib/chat/chat/ui-messages.ts,26,
+zod,ZOD-056,Passed,src/lib/chat/protocol/errors.ts,4,
+zod,ZOD-056,Passed,src/lib/chat/protocol/errors.ts,5,
+zod,ZOD-056,Passed,src/lib/chat/protocol/errors.ts,10,
+zod,ZOD-056,Passed,src/lib/chat/protocol/ids.ts,4,
+zod,ZOD-056,Passed,src/lib/chat/protocol/ids.ts,27,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,8,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,8,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,11,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,12,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,13,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,17,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,18,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,19,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,20,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,21,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,22,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,27,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,31,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,32,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,33,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,40,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,52,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,53,
+zod,ZOD-056,Passed,src/lib/chat/protocol/messages.ts,64,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,11,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,12,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,13,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,16,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,17,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,18,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,19,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,20,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,21,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,22,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,23,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,30,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,49,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,50,
+zod,ZOD-056,Passed,src/lib/chat/protocol/model.ts,51,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,7,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,8,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,14,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,15,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,16,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,26,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,33,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,40,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,46,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,52,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,88,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,115,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,117,
+zod,ZOD-056,Passed,src/lib/chat/protocol/parts.ts,123,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,12,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,18,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,21,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,36,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,49,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,50,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,53,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,63,
+zod,ZOD-056,Passed,src/lib/chat/protocol/resources.ts,64,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,17,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,18,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,24,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,25,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,26,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,32,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,33,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,34,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,39,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,40,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/browser-queue-sync.ts,41,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,21,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,22,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,23,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,23,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/chat-transport-actor.ts,24,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,14,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,15,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,17,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,18,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,19,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,20,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,25,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,26,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,28,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,29,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,38,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,39,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,40,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,41,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,43,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,44,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,45,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,53,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,54,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,55,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,56,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,57,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,58,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,59,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,65,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,211,
+zod,ZOD-056,Passed,src/lib/chat/web/chat-runtime/conversation-client.ts,367,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,157,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,159,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,162,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,163,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,165,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,169,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,170,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,171,
+zod,ZOD-056,Passed,src/routes/api/chat.ts,175,
+zod,ZOD-056,Open,src/routes/api/chat.ts,729,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/routes/api/chat.ts,730,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/routes/api/chat.ts,743,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,106,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,107,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,109,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,149,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,150,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,151,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,153,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,185,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,186,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,209,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,210,
+zod,ZOD-056,Passed,src/server/mcp/mcp-server.ts,211,

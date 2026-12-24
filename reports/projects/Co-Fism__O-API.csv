@@ -1,0 +1,1567 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3MultipartService.ts,64,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3MultipartService.ts,120,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3MultipartService.ts,151,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3MultipartService.ts,170,Cannot verify @aws-sdk/client-s3#UploadPartCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3MultipartService.ts,183,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3Service.ts,28,Cannot verify @aws-sdk/client-s3#HeadBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3Service.ts,32,Cannot verify @aws-sdk/client-s3#GetBucketVersioningCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3Service.ts,55,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3Service.ts,81,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3Service.ts,128,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3Service.ts,139,Cannot verify @aws-sdk/client-s3#ListObjectVersionsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/Shared/Aws/AwsS3Service.ts,149,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,83,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,85,Cannot verify @aws-sdk/client-s3#PutBucketVersioningCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,148,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,165,Cannot verify @aws-sdk/client-s3#ListObjectVersionsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,168,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,172,Cannot verify @aws-sdk/client-s3#DeleteBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-composition.e2e.integration.test.mjs,70,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-composition.e2e.integration.test.mjs,73,Cannot verify @aws-sdk/client-s3#PutBucketVersioningCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-composition.e2e.integration.test.mjs,207,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-composition.e2e.integration.test.mjs,210,Cannot verify @aws-sdk/client-s3#PutBucketVersioningCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-matrix.integration.test.mjs,55,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-matrix.integration.test.mjs,56,Cannot verify @aws-sdk/client-s3#PutBucketVersioningCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3MultipartService.ts,64,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3MultipartService.ts,120,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3MultipartService.ts,151,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3MultipartService.ts,170,Cannot verify @aws-sdk/client-s3#UploadPartCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3MultipartService.ts,183,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3Service.ts,55,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3Service.ts,81,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3Service.ts,128,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3Service.ts,149,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Passed,tests/shared-aws-localstack.integration.test.mjs,148,
+@aws-sdk/client-s3,AWS-S3-005,Open,tests/shared-aws-localstack.integration.test.mjs,168,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-007,Open,src/Shared/Aws/AwsClientFactory.ts,27,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Passed,src/Shared/Aws/AwsTenantObjectStorageFactory.ts,80,
+@aws-sdk/client-s3,AWS-S3-008,Open,src/Shared/Aws/AwsClientFactory.ts,27,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,src/Shared/Aws/AwsTenantObjectStorageFactory.ts,80,
+express,EXPRESS-017,Passed,src/main.ts,84,
+express,EXPRESS-017,Passed,src/main.ts,85,
+express,EXPRESS-017,Passed,tests/seller-application-e2e.integration.test.mjs,570,
+express,EXPRESS-017,Passed,tests/seller-application-e2e.integration.test.mjs,571,
+express,EXPRESS-018,Passed,src/main.ts,85,
+express,EXPRESS-018,Passed,tests/seller-application-e2e.integration.test.mjs,571,
+helmet,HELMET-002,Not applicable,src/main.ts,61,
+helmet,HELMET-005,Not applicable,src/main.ts,61,
+helmet,HELMET-006,Not applicable,src/main.ts,61,
+helmet,HELMET-007,Not applicable,src/main.ts,61,
+helmet,HELMET-008,Not applicable,src/main.ts,61,
+helmet,HELMET-009,Not applicable,src/main.ts,61,
+helmet,HELMET-010,Not applicable,src/main.ts,61,
+helmet,HELMET-011,Not applicable,src/main.ts,61,
+helmet,HELMET-012,Not applicable,src/main.ts,61,
+helmet,HELMET-013,Not applicable,src/main.ts,61,
+helmet,HELMET-014,Not applicable,src/main.ts,61,
+helmet,HELMET-015,Not applicable,src/main.ts,61,
+helmet,HELMET-016,Not applicable,src/main.ts,61,
+helmet,HELMET-017,Not applicable,src/main.ts,61,
+ioredis,IOREDIS-002,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,203,Unresolved argument of ioredis#default
+ioredis,IOREDIS-002,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,300,Unresolved argument of ioredis#default
+ioredis,IOREDIS-002,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,356,Unresolved argument of ioredis#default
+ioredis,IOREDIS-002,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,397,Unresolved argument of ioredis#default
+ioredis,IOREDIS-002,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,412,Unresolved argument of ioredis#default
+ioredis,IOREDIS-002,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,432,Unresolved argument of ioredis#default
+ioredis,IOREDIS-002,Open,tests/shared-event-audit-consumer.integration.test.mjs,142,Unresolved argument of ioredis#default
+ioredis,IOREDIS-002,Passed,tests/shared-event-audit-consumer.integration.test.mjs,243,
+ioredis,IOREDIS-008,Not applicable,src/Modules/Auth/Application/Services/Auth.service.ts,137,
+ioredis,IOREDIS-008,Not applicable,src/Modules/Auth/Infrastructure/Repositories/RedisOtp.repository.impl.ts,68,
+ioredis,IOREDIS-008,Not applicable,src/Modules/User/Application/Services/User.service.ts,113,
+ioredis,IOREDIS-008,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,1058,
+ioredis,IOREDIS-009,Open,tests/monitoring-redis.integration.test.mjs,32,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/monitoring-redis.integration.test.mjs,268,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/monitoring-reliability.integration.test.mjs,13,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/monitoring-stream-worker.mjs,8,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/redis-capacity-limiter.test.mjs,154,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/redis-capacity-limiter.test.mjs,155,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/seller-application-activation-recovery.integration.test.mjs,21,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/seller-application-e2e.integration.test.mjs,1133,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/seller-application-e2e.integration.test.mjs,1908,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/seller-application-otp.integration.test.mjs,47,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,59,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/shared-event-audit-consumer.integration.test.mjs,88,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/shared-event-audit-redis-stream.integration.test.mjs,43,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/shared-traffic-control.test.mjs,502,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/shared-traffic-control.test.mjs,503,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,tests/token-revocation-redis.integration.test.mjs,12,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-010,Open,tests/monitoring-redis.integration.test.mjs,32,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/monitoring-redis.integration.test.mjs,268,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/monitoring-reliability.integration.test.mjs,13,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/monitoring-stream-worker.mjs,8,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/redis-capacity-limiter.test.mjs,154,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/redis-capacity-limiter.test.mjs,155,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/seller-application-activation-recovery.integration.test.mjs,21,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/seller-application-e2e.integration.test.mjs,1133,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/seller-application-e2e.integration.test.mjs,1908,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/seller-application-otp.integration.test.mjs,47,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,59,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/shared-event-audit-consumer.integration.test.mjs,88,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/shared-event-audit-redis-stream.integration.test.mjs,43,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/shared-traffic-control.test.mjs,502,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/shared-traffic-control.test.mjs,503,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,tests/token-revocation-redis.integration.test.mjs,12,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-011,Not applicable,tests/monitoring-redis.integration.test.mjs,32,
+ioredis,IOREDIS-011,Not applicable,tests/monitoring-redis.integration.test.mjs,268,
+ioredis,IOREDIS-011,Not applicable,tests/monitoring-reliability.integration.test.mjs,13,
+ioredis,IOREDIS-011,Open,tests/monitoring-stream-worker.mjs,8,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,tests/redis-capacity-limiter.test.mjs,154,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,tests/redis-capacity-limiter.test.mjs,155,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Not applicable,tests/seller-application-activation-recovery.integration.test.mjs,21,
+ioredis,IOREDIS-011,Not applicable,tests/seller-application-e2e.integration.test.mjs,1133,
+ioredis,IOREDIS-011,Not applicable,tests/seller-application-e2e.integration.test.mjs,1908,
+ioredis,IOREDIS-011,Not applicable,tests/seller-application-otp.integration.test.mjs,47,
+ioredis,IOREDIS-011,Not applicable,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,59,
+ioredis,IOREDIS-011,Not applicable,tests/shared-event-audit-consumer.integration.test.mjs,88,
+ioredis,IOREDIS-011,Not applicable,tests/shared-event-audit-redis-stream.integration.test.mjs,43,
+ioredis,IOREDIS-011,Not applicable,tests/shared-traffic-control.test.mjs,502,
+ioredis,IOREDIS-011,Not applicable,tests/shared-traffic-control.test.mjs,503,
+ioredis,IOREDIS-011,Not applicable,tests/token-revocation-redis.integration.test.mjs,12,
+ioredis,IOREDIS-012,Not applicable,src/Modules/Auth/Infrastructure/Repositories/RedisOtp.repository.impl.ts,98,
+ioredis,IOREDIS-012,Not applicable,src/Modules/Cart/Infrastructure/Repositories/RedisCart.repository.impl.ts,46,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/Application/Services/User.service.ts,104,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/Application/Services/User.service.ts,121,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,1072,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,1092,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,1103,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,1110,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,1280,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,2635,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,2745,
+ioredis,IOREDIS-012,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,3050,
+ioredis,IOREDIS-012,Not applicable,src/Shared/Security/Idempotency.service.ts,33,
+ioredis,IOREDIS-012,Not applicable,src/Shared/Security/Idempotency.service.ts,40,
+ioredis,IOREDIS-012,Not applicable,src/Shared/Security/TokenRevocation.service.ts,20,
+ioredis,IOREDIS-012,Passed,tests/seller-application-activation-recovery.integration.test.mjs,72,
+ioredis,IOREDIS-012,Passed,tests/seller-application-activation-recovery.integration.test.mjs,110,
+ioredis,IOREDIS-012,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,207,
+ioredis,IOREDIS-012,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,303,
+ioredis,IOREDIS-012,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,435,
+ioredis,IOREDIS-012,Passed,tests/shared-event-audit-consumer.integration.test.mjs,247,
+ioredis,IOREDIS-012,Passed,tests/shared-event-audit-redis-stream.integration.test.mjs,210,
+ioredis,IOREDIS-012,Passed,tests/shared-traffic-control.test.mjs,529,
+ioredis,IOREDIS-012,Passed,tests/shared-traffic-control.test.mjs,536,
+ioredis,IOREDIS-016,Open,tests/monitoring-redis.integration.test.mjs,32,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/monitoring-redis.integration.test.mjs,268,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/monitoring-reliability.integration.test.mjs,13,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/monitoring-stream-worker.mjs,8,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/redis-capacity-limiter.test.mjs,154,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/redis-capacity-limiter.test.mjs,155,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/seller-application-activation-recovery.integration.test.mjs,21,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/seller-application-e2e.integration.test.mjs,1133,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/seller-application-e2e.integration.test.mjs,1908,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/seller-application-otp.integration.test.mjs,47,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,59,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/shared-event-audit-consumer.integration.test.mjs,88,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/shared-event-audit-redis-stream.integration.test.mjs,43,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/shared-traffic-control.test.mjs,502,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/shared-traffic-control.test.mjs,503,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,tests/token-revocation-redis.integration.test.mjs,12,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-017,Open,tests/monitoring-redis.integration.test.mjs,32,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/monitoring-redis.integration.test.mjs,268,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/monitoring-reliability.integration.test.mjs,13,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/monitoring-stream-worker.mjs,8,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/redis-capacity-limiter.test.mjs,154,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/redis-capacity-limiter.test.mjs,155,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/seller-application-activation-recovery.integration.test.mjs,21,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/seller-application-e2e.integration.test.mjs,1133,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/seller-application-e2e.integration.test.mjs,1908,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/seller-application-otp.integration.test.mjs,47,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,59,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/shared-event-audit-consumer.integration.test.mjs,88,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/shared-event-audit-redis-stream.integration.test.mjs,43,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/shared-traffic-control.test.mjs,502,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/shared-traffic-control.test.mjs,503,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/token-revocation-redis.integration.test.mjs,12,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,tests/monitoring-redis.integration.test.mjs,32,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/monitoring-redis.integration.test.mjs,268,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/monitoring-reliability.integration.test.mjs,13,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/monitoring-stream-worker.mjs,8,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/redis-capacity-limiter.test.mjs,154,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/redis-capacity-limiter.test.mjs,155,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/seller-application-activation-recovery.integration.test.mjs,21,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/seller-application-e2e.integration.test.mjs,1133,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/seller-application-e2e.integration.test.mjs,1908,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/seller-application-otp.integration.test.mjs,47,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,59,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/shared-event-audit-consumer.integration.test.mjs,88,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/shared-event-audit-redis-stream.integration.test.mjs,43,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/shared-traffic-control.test.mjs,502,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/shared-traffic-control.test.mjs,503,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,tests/token-revocation-redis.integration.test.mjs,12,Cannot verify ioredis#default himportFieldsets
+mongoose,MONGOOSE-005,Passed,scripts/audit-shared-event-inbox-migration.mjs,11,
+mongoose,MONGOOSE-005,Passed,scripts/migrate-seller-application-unique-applicant.mjs,23,
+mongoose,MONGOOSE-005,Passed,scripts/migrate-shared-audit.mjs,45,
+mongoose,MONGOOSE-005,Passed,scripts/migrate-shared-event-inbox.mjs,51,
+mongoose,MONGOOSE-005,Passed,scripts/migrate-shared-event-outbox.mjs,24,
+mongoose,MONGOOSE-005,Passed,scripts/migrate-shared-reliability.mjs,64,
+mongoose,MONGOOSE-005,Passed,scripts/migrate-user-optional-unique-indexes.mjs,106,
+mongoose,MONGOOSE-005,Passed,scripts/seed-development-users.mjs,36,
+mongoose,MONGOOSE-005,Passed,tests/seller-application-activation-recovery.integration.test.mjs,20,
+mongoose,MONGOOSE-005,Passed,tests/seller-application-mongo.integration.test.mjs,19,
+mongoose,MONGOOSE-005,Passed,tests/shared-event-audit-engine.integration.test.mjs,21,
+mongoose,MONGOOSE-005,Passed,tests/shared-event-audit-inbox.integration.test.mjs,55,
+mongoose,MONGOOSE-005,Passed,tests/shared-event-audit-migration-assessment.integration.test.mjs,12,
+mongoose,MONGOOSE-005,Passed,tests/shared-event-audit-outbox.integration.test.mjs,20,
+mongoose,MONGOOSE-005,Passed,tests/shared-event-audit-reliability.integration.test.mjs,24,
+mongoose,MONGOOSE-005,Passed,tests/shared-event-inbox-cutover.integration.test.mjs,15,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,62,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,69,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,77,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,85,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,90,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,96,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,102,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,105,
+mongoose,MONGOOSE-007,Passed,tests/seller-application-activation-recovery.integration.test.mjs,111,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,62,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,69,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,77,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,85,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,90,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,96,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,102,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,105,
+mongoose,MONGOOSE-008,Passed,tests/seller-application-activation-recovery.integration.test.mjs,111,
+mongoose,MONGOOSE-012,Passed,scripts/audit-shared-event-inbox-migration.mjs,11,
+mongoose,MONGOOSE-012,Passed,scripts/migrate-seller-application-unique-applicant.mjs,23,
+mongoose,MONGOOSE-012,Passed,scripts/migrate-shared-audit.mjs,45,
+mongoose,MONGOOSE-012,Passed,scripts/migrate-shared-event-inbox.mjs,51,
+mongoose,MONGOOSE-012,Passed,scripts/migrate-shared-event-outbox.mjs,24,
+mongoose,MONGOOSE-012,Passed,scripts/migrate-shared-reliability.mjs,64,
+mongoose,MONGOOSE-012,Passed,scripts/migrate-user-optional-unique-indexes.mjs,106,
+mongoose,MONGOOSE-012,Passed,scripts/seed-development-users.mjs,36,
+mongoose,MONGOOSE-012,Passed,tests/seller-application-activation-recovery.integration.test.mjs,20,
+mongoose,MONGOOSE-012,Passed,tests/seller-application-mongo.integration.test.mjs,19,
+mongoose,MONGOOSE-012,Passed,tests/shared-event-audit-engine.integration.test.mjs,21,
+mongoose,MONGOOSE-012,Passed,tests/shared-event-audit-inbox.integration.test.mjs,55,
+mongoose,MONGOOSE-012,Passed,tests/shared-event-audit-migration-assessment.integration.test.mjs,12,
+mongoose,MONGOOSE-012,Passed,tests/shared-event-audit-outbox.integration.test.mjs,20,
+mongoose,MONGOOSE-012,Passed,tests/shared-event-audit-reliability.integration.test.mjs,24,
+mongoose,MONGOOSE-012,Passed,tests/shared-event-inbox-cutover.integration.test.mjs,15,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,src/Modules/User/SellerApplication/Infrastructure/Audit/SellerApplicationLifecycleContext.ts,6,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,src/Shared/Monitoring/RequestContext.service.ts,14,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,src/Shared/Monitoring/StructuredLog.service.ts,153,
+@nestjs/core,NEST-CIRC-002,Passed,src/Modules/Address/Address.module.ts,38,
+@nestjs/core,NEST-CIRC-002,Open,src/Modules/Notification/Notification.module.ts,14,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Passed,src/Modules/Address/Address.module.ts,38,
+@nestjs/core,NEST-CIRC-003,Open,src/Modules/Notification/Notification.module.ts,14,Unresolved factory cycle
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,48,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,48,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/app.module.ts,48,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Address/Application/Controllers/AddressAggregate.controller.ts,35,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Auth/Application/Controllers/Auth.controller.ts,9,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Bots/MI/Application/Controllers/MonitoringIntelligence.controller.ts,8,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Cart/Application/Controllers/Cart.controller.ts,8,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProduct.controller.ts,15,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProductTag.controller.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,25,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/SellerProducts.controller.ts,17,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Order/Application/Controllers/Order.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Payment/Application/Controllers/Payment.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Product/Application/Controllers/Category.controller.ts,9,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,17,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Support/Application/Controllers/Support.controller.ts,9,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/User/Application/Controllers/User.controller.ts,26,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/User/SellerApplication/Application/Controllers/SellerApplication.controller.ts,13,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/User/SellerApplication/Application/Controllers/SellerApplicationDocuments.controller.ts,47,
+@nestjs/core,NEST-CTRL-002,Passed,src/Modules/Wallet/Application/Controllers/Wallet.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,13,
+@nestjs/core,NEST-DI-001,Passed,src/Modules/Address/Address.module.ts,61,
+@nestjs/core,NEST-DI-001,Passed,src/Modules/Address/Address.module.ts,62,
+@nestjs/core,NEST-DI-001,Open,src/Modules/Notification/Notification.module.ts,16,unavailable value ConfigService at src/Modules/Notification/Notification.module.ts:16
+@nestjs/core,NEST-DI-002,Open,src/Shared/Monitoring/MongoPerformance.monitor.ts,72,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,src/Shared/Monitoring/MongoPerformance.monitor.ts,73,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,src/main.ts,37,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/Shared/Monitoring/MongoPerformance.monitor.ts,72,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/Shared/Monitoring/MongoPerformance.monitor.ts,73,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,37,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Address.module.ts,61,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Address.module.ts,62,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Application/Controllers/AddressAggregate.controller.ts,41,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,42,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,44,Unresolved registration path declaration:src/Modules/User/Application/Services/User.service.ts#UserService
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,46,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,48,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,50,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,50,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,52,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,54,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Address/Infrastructure/Repositories/AddressAggregateRepository.mongo.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/Address/Infrastructure/Transactions/MongoAddressUnitOfWork.ts,56,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Auth/Application/Controllers/Auth.controller.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,23,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Auth/Application/Services/Auth.service.ts,25,Unresolved registration path string:IUserRepository
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,27,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,29,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Auth/Application/Services/Auth.service.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Auth/Infrastructure/Repositories/RedisOtp.repository.impl.ts,60,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Bots/MI/Application/Controllers/MonitoringIntelligence.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Bots/MI/Application/Controllers/MonitoringIntelligence.controller.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Bots/MI/Application/Services/MonitoringAI.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Bots/MI/Application/Services/MonitoringAI.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Bots/MI/Application/Services/MonitoringIntelligence.service.ts,26,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Bots/MI/Infrastructure/AI/OpenAICompatibleAnalysisProvider.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/Bots/MI/Infrastructure/Security/MIAdminAccess.guard.ts,11,Unresolved registration path string:IUserRepository
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Bots/MI/MI.module.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Bots/MI/MI.module.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Cart/Application/Controllers/Cart.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Cart/Application/Services/Cart.service.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Cart/Application/Services/Cart.service.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Cart/Infrastructure/Repositories/RedisCart.repository.impl.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProduct.controller.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProductTag.controller.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,36,
+@nestjs/core,NEST-DI-006,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,41,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProductTag.application.service.ts,16,
+@nestjs/core,NEST-DI-006,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProduct.repository.impl.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProductTag.repository.impl.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/SellerProducts.controller.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Services/Seller.application.service.ts,44,
+@nestjs/core,NEST-DI-006,Open,src/Modules/EnterpriseProductSystem/Seller/Application/Services/Seller.application.service.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/EnterpriseProductSystem/Seller/Infrastructure/Repositories/Seller.repository.impl.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Notification/Application/Handlers/PaymentSucceeded.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Notification/Application/Handlers/UserRegistered.handler.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Notification/Application/Services/Notification.service.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Notification/Application/Services/Notification.service.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Notification/Notification.module.ts,16,unavailable value ConfigService at src/Modules/Notification/Notification.module.ts:16
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Controllers/Order.controller.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Services/Order.service.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Services/Order.service.ts,31,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Services/Order.service.ts,33,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Order/Application/Services/Order.service.ts,35,Unresolved registration path string:IUserRepository
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Services/Order.service.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Services/Order.service.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Services/Order.service.ts,41,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Order/Application/Services/Order.service.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Order/Application/Services/Order.service.ts,43,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Order/Infrastructure/Repositories/Order.repository.impl.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Payment/Application/Controllers/Payment.controller.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Payment/Application/Services/Payment.service.ts,15,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Payment/Application/Services/Payment.service.ts,17,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Payment/Application/Services/Payment.service.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Payment/Application/Services/Payment.service.ts,21,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Payment/Infrastructure/Repositories/Payment.repository.impl.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Product/Application/Controllers/Category.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Product/Application/Services/Category.service.ts,9,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Product/Application/Services/Product.service.ts,21,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Product/Application/Services/Product.service.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Product/Application/Services/Product.service.ts,24,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Product/Application/Services/Product.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/Product/Infrastructure/Repositories/Category.repository.impl.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/Product/Infrastructure/Repositories/Product.repository.impl.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Reviews/Application/Services/Review.service.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Reviews/Application/Services/Review.service.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Reviews/Application/Services/Review.service.ts,18,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Reviews/Infrastructure/Repositories/Review.repository.impl.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Support/Application/Controllers/Support.controller.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Support/Application/Services/Support.service.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,22,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Controllers/User.controller.ts,30,Unresolved registration path declaration:src/Modules/User/Application/Services/User.service.ts#UserService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,57,Unresolved registration path string:IUserRepository
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,59,Unresolved registration path string:REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,61,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,62,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,63,Unresolved registration path declaration:src/Shared/Security/Idempotency.service.ts#IdempotencyService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,64,Unresolved registration path declaration:src/Shared/Security/TokenRevocation.service.ts#TokenRevocationService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,65,Unresolved registration path declaration:src/Shared/Security/AccountSecurityLogger.service.ts#AccountSecurityLogger
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Application/Services/User.service.ts,66,Unresolved registration path declaration:src/Modules/Notification/Application/Services/Notification.service.ts#NotificationService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/Infrastructure/Repositories/User.repsitory.impl.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Controllers/SellerApplication.controller.ts,18,Unresolved registration path declaration:src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts#SellerApplicationService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Controllers/SellerApplicationDocuments.controller.ts,53,Unresolved registration path declaration:src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts#SellerApplicationService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,108,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,109,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,110,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,111,Unresolved registration path string:IUserRepository
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,112,Unresolved registration path string:REDIS_CLIENT
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,113,Unresolved registration path declaration:src/Shared/Redis/RedisCapacityLimiter.service.ts#RedisCapacityLimiter
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,114,Unresolved registration path declaration:src/Modules/User/Application/Services/User.service.ts#UserService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,115,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,116,Unresolved registration path declaration:src/Modules/Notification/Application/Services/Notification.service.ts#NotificationService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,117,Unresolved registration path declaration:src/Modules/User/SellerApplication/Infrastructure/Storage/PrivateSellerDocumentStorage.service.ts#PrivateSellerDocumentStorage
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,118,Unresolved registration path symbol:src/Modules/User/SellerApplication/Application/Ports/SellerDocumentMalwareScanner.port.ts#SELLER_DOCUMENT_MALWARE_SCANNER
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,119,Unresolved registration path declaration:src/Modules/User/SellerApplication/Infrastructure/Audit/SellerApplicationLifecycleAudit.service.ts#SellerApplicationLifecycleAuditService
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,120,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Infrastructure/Audit/SellerApplicationLifecycleAudit.service.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Modules/User/SellerApplication/Infrastructure/Security/SellerDocumentMalwareScanner.service.ts,48,Unresolved registration path declaration:src/Shared/Redis/RedisCapacityLimiter.service.ts#RedisCapacityLimiter
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Wallet/Application/Controllers/Wallet.controller.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/Modules/Wallet/Application/Services/Wallet.service.ts,8,
+@nestjs/core,NEST-DI-006,Open,src/Modules/Wallet/Infrastructure/Repositories/Wallet.repository.impl.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Shared/EventAudit/Inbox/SharedMongoDomainEventInbox.service.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Events/DomainEventInbox.module.ts,13,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Events/MongoDomainEventInbox.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Shared/Filters/InfrastructureUnavailable.filter.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Shared/Guards/JwtAuth.guard.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Guards/JwtAuth.guard.ts,9,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Guards/OptionalJwtAuth.guard.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Guards/OptionalJwtAuth.guard.ts,7,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Guards/Roles.guard.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Guards/UploadAdmission.guard.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Guards/WsJwt.guard.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Shared/Guards/WsJwt.guard.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Guards/WsJwt.guard.ts,29,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Guards/WsJwt.guard.ts,29,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Monitoring/InfrastructureMetricsAccess.guard.ts,14,Unresolved registration path string:IUserRepository
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,17,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Monitoring/InfrastructureStatus.controller.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,19,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,152,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,153,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/InfrastructureStatus.service.ts,154,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/InfrastructureStatus.service.ts,155,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/RequestContext.interceptor.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/RequestContext.interceptor.ts,8,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Monitoring/StructuredLog.service.ts,81,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/StructuredLog.service.ts,82,
+@nestjs/core,NEST-DI-006,Open,src/Shared/Monitoring/StructuredLog.service.ts,83,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Monitoring/StructuredLog.service.ts,84,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Redis/RedisCapacityLimiter.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Security/AccountSecurityLogger.service.ts,6,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Security/Idempotency.service.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/Security/TokenRevocation.service.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/TrafficControl/TrafficControlEngine.service.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/TrafficControl/TrafficControlEngine.service.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/TrafficControl/TrafficControlPolicyRegistry.service.ts,34,
+@nestjs/core,NEST-DI-006,Passed,src/Shared/TrafficControl/TrafficControlRedisCounterStore.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Address.module.ts,61,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Address.module.ts,62,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Application/Controllers/AddressAggregate.controller.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Application/Services/AddressAggregateApplication.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,50,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,52,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,54,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Address/Infrastructure/Repositories/AddressAggregateRepository.mongo.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/Modules/Address/Infrastructure/Transactions/MongoAddressUnitOfWork.ts,56,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Controllers/Auth.controller.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Application/Services/Auth.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Auth/Infrastructure/Repositories/RedisOtp.repository.impl.ts,60,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/Application/Controllers/MonitoringIntelligence.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/Application/Controllers/MonitoringIntelligence.controller.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/Application/Services/MonitoringAI.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/Application/Services/MonitoringAI.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/Application/Services/MonitoringIntelligence.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/Infrastructure/AI/OpenAICompatibleAnalysisProvider.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/Infrastructure/Security/MIAdminAccess.guard.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/MI.module.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Bots/MI/MI.module.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Cart/Application/Controllers/Cart.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Cart/Application/Services/Cart.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Cart/Application/Services/Cart.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Cart/Infrastructure/Repositories/RedisCart.repository.impl.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProduct.controller.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProductTag.controller.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,36,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProduct.application.service.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Services/MasterProductTag.application.service.ts,16,
+@nestjs/core,NEST-DI-009,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProduct.repository.impl.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProductTag.repository.impl.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/SellerProducts.controller.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Services/Seller.application.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Services/Seller.application.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,22,
+@nestjs/core,NEST-DI-009,Open,src/Modules/EnterpriseProductSystem/Seller/Infrastructure/Repositories/Seller.repository.impl.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Notification/Application/Handlers/PaymentSucceeded.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Notification/Application/Handlers/UserRegistered.handler.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Notification/Application/Services/Notification.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Notification/Application/Services/Notification.service.ts,13,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Notification/Notification.module.ts,16,unavailable value ConfigService at src/Modules/Notification/Notification.module.ts:16
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Controllers/Order.controller.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,31,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Order/Application/Services/Order.service.ts,43,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Order/Infrastructure/Repositories/Order.repository.impl.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Payment/Application/Controllers/Payment.controller.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Payment/Application/Services/Payment.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Payment/Application/Services/Payment.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Payment/Application/Services/Payment.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Payment/Application/Services/Payment.service.ts,21,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Payment/Infrastructure/Repositories/Payment.repository.impl.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Product/Application/Controllers/Category.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Product/Application/Services/Category.service.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Product/Application/Services/Product.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Product/Application/Services/Product.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Product/Application/Services/Product.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Product/Application/Services/Product.service.ts,25,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Product/Infrastructure/Repositories/Category.repository.impl.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/Modules/Product/Infrastructure/Repositories/Product.repository.impl.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Reviews/Application/Services/Review.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Reviews/Application/Services/Review.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Reviews/Application/Services/Review.service.ts,18,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Reviews/Infrastructure/Repositories/Review.repository.impl.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Support/Application/Controllers/Support.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Support/Application/Services/Support.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,22,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Controllers/User.controller.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,57,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,59,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,61,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,62,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,63,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,64,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,65,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/Application/Services/User.service.ts,66,
+@nestjs/core,NEST-DI-009,Open,src/Modules/User/Infrastructure/Repositories/User.repsitory.impl.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Controllers/SellerApplication.controller.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Controllers/SellerApplicationDocuments.controller.ts,53,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,108,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,109,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,110,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,111,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,112,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,113,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,114,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,115,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,116,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,117,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,118,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,119,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,120,
+@nestjs/core,NEST-DI-009,Open,src/Modules/User/SellerApplication/Infrastructure/Audit/SellerApplicationLifecycleAudit.service.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Modules/User/SellerApplication/Infrastructure/Security/SellerDocumentMalwareScanner.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Wallet/Application/Controllers/Wallet.controller.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/Modules/Wallet/Application/Services/Wallet.service.ts,8,
+@nestjs/core,NEST-DI-009,Open,src/Modules/Wallet/Infrastructure/Repositories/Wallet.repository.impl.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/Shared/EventAudit/Inbox/SharedMongoDomainEventInbox.service.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Events/DomainEventInbox.module.ts,13,
+@nestjs/core,NEST-DI-009,Open,src/Shared/Events/MongoDomainEventInbox.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/Shared/Filters/InfrastructureUnavailable.filter.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/JwtAuth.guard.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/JwtAuth.guard.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/OptionalJwtAuth.guard.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/OptionalJwtAuth.guard.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/Roles.guard.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/UploadAdmission.guard.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/WsJwt.guard.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/WsJwt.guard.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/WsJwt.guard.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Guards/WsJwt.guard.ts,29,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/InfrastructureMetricsAccess.guard.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/InfrastructureStatus.service.ts,152,
+@nestjs/core,NEST-DI-009,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,153,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/InfrastructureStatus.service.ts,154,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/InfrastructureStatus.service.ts,155,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/RequestContext.interceptor.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/RequestContext.interceptor.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/StructuredLog.service.ts,81,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/StructuredLog.service.ts,82,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/StructuredLog.service.ts,83,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Monitoring/StructuredLog.service.ts,84,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Redis/RedisCapacityLimiter.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Security/AccountSecurityLogger.service.ts,6,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Security/Idempotency.service.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/Security/TokenRevocation.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/TrafficControl/TrafficControlEngine.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/TrafficControl/TrafficControlEngine.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/TrafficControl/TrafficControlPolicyRegistry.service.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/Shared/TrafficControl/TrafficControlRedisCounterStore.service.ts,35,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/Modules/Notification/Application/Handlers/OrderStatusChanged.handler.ts,12,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/Modules/Notification/Application/Handlers/PaymentSucceeded.handler.ts,9,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/Modules/Notification/Application/Handlers/UserRegistered.handler.ts,10,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/Modules/Order/Application/Services/Order.service.ts,195,
+@nestjs/core,NEST-GLOBAL-001,Open,src/Modules/User/User.module.ts,40,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,src/Modules/User/User.module.ts,40,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,src/Modules/User/User.module.ts,40,Unresolved shared token
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Address/Application/Controllers/AddressAggregate.controller.ts,37,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Auth/Application/Controllers/Auth.controller.ts,16,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Auth/Application/Controllers/Auth.controller.ts,25,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Bots/MI/Application/Controllers/MonitoringIntelligence.controller.ts,11,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Cart/Application/Controllers/Cart.controller.ts,10,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProduct.controller.ts,17,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Application/Controllers/MasterProductTag.controller.ts,16,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,49,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,57,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,73,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,81,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,93,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,105,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,117,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/Seller.controller.ts,129,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Application/Controllers/SellerProducts.controller.ts,39,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Order/Application/Controllers/Order.controller.ts,13,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Order/Application/Controllers/Order.controller.ts,19,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Order/Application/Controllers/Order.controller.ts,29,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Order/Application/Controllers/Order.controller.ts,41,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Payment/Application/Controllers/Payment.controller.ts,13,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Payment/Application/Controllers/Payment.controller.ts,18,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Category.controller.ts,20,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,24,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,30,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,41,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,51,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,63,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,73,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,83,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,93,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Product/Application/Controllers/Product.controller.ts,104,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,19,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,35,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,44,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,52,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,61,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Reviews/Application/Controllers/Review.controller.ts,81,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Support/Application/Controllers/Support.controller.ts,11,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,27,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,70,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,35,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,51,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,94,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,109,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,122,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,136,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,150,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,164,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,174,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,188,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,202,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,216,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,232,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,248,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,262,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/Application/Controllers/User.controller.ts,278,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/SellerApplication/Application/Controllers/SellerApplication.controller.ts,15,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/SellerApplication/Application/Controllers/SellerApplicationDocuments.controller.ts,49,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/User/SellerApplication/Application/Controllers/SellerApplicationDocuments.controller.ts,95,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Wallet/Application/Controllers/Wallet.controller.ts,13,
+@nestjs/core,NEST-GUARD-001,Passed,src/Modules/Wallet/Application/Controllers/Wallet.controller.ts,33,
+@nestjs/core,NEST-GUARD-001,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,40,
+@nestjs/core,NEST-GUARD-001,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,97,
+@nestjs/core,NEST-GUARD-001,Passed,src/Shared/Monitoring/InfrastructureStatus.controller.ts,111,
+@nestjs/core,NEST-INT-001,Open,src/Modules/Product/Application/Controllers/Product.controller.ts,107,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/Modules/Reviews/Application/Controllers/Review.controller.ts,83,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,src/Modules/User/SellerApplication/Application/Controllers/SellerApplicationDocuments.controller.ts,96,Unresolved callable member intercept
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/Auth/Application/Services/Auth.service.ts,116,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/Auth/Application/Services/Auth.service.ts,155,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/User/Application/Services/User.service.ts,237,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/User/Application/Services/User.service.ts,313,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/User/Application/Services/User.service.ts,612,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/User/Application/Services/User.service.ts,651,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/User/Application/Services/User.service.ts,717,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/User/Application/Services/User.service.ts,795,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,2666,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-003,Passed,src/Shared/AuthShared.module.ts,14,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/Auth/Application/Services/Auth.service.ts,116,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/Auth/Application/Services/Auth.service.ts,155,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/User/Application/Services/User.service.ts,237,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/User/Application/Services/User.service.ts,313,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/User/Application/Services/User.service.ts,612,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/User/Application/Services/User.service.ts,651,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/User/Application/Services/User.service.ts,717,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/User/Application/Services/User.service.ts,795,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,2666,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Shared/Guards/JwtAuth.guard.ts,20,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Shared/Guards/OptionalJwtAuth.guard.ts,17,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/Shared/Guards/WsJwt.guard.ts,61,
+@nestjs/jwt,NEST-JWT-005,Passed,src/Shared/AuthShared.module.ts,14,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Address/Address.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Address/Address.module.ts,24,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Address/Address.module.ts,25,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Auth/Auth.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Auth/Auth.module.ts,12,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Auth/Auth.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Bots/MI/MI.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Cart/Cart.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Cart/Cart.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Cart/Cart.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Order/Order.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Order/Order.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Order/Order.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Order/Order.module.ts,21,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Order/Order.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Order/Order.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Order/Order.module.ts,24,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Order/Order.module.ts,25,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Payment/Payment.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Payment/Payment.module.ts,16,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Product/Category.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Product/Category.module.ts,15,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Product/Product.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Product/Product.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Product/Product.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Product/Product.module.ts,20,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Reviews/Review.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Reviews/Review.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Reviews/Review.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Reviews/Review.module.ts,17,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Support/Support.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Support/Support.module.ts,17,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/User/User.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/User/User.module.ts,30,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/User/User.module.ts,31,
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/User/User.module.ts,32,
+@nestjs/core,NEST-MOD-001,Open,src/Modules/Wallet/Wallet.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Modules/Wallet/Wallet.module.ts,12,
+@nestjs/core,NEST-MOD-001,Open,src/Shared/AuthShared.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Shared/Events/DomainEventInbox.module.ts,10,
+@nestjs/core,NEST-MOD-001,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,75,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,142,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,144,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,147,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,148,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,149,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,150,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,151,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,152,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,153,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,154,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,155,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,156,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,157,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,158,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,159,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,160,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,161,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,162,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Address/Address.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Address/Address.module.ts,24,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Address/Address.module.ts,25,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Auth/Auth.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Auth/Auth.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Auth/Auth.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Bots/MI/MI.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Cart/Cart.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Cart/Cart.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Cart/Cart.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Order/Order.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Order/Order.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Order/Order.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Order/Order.module.ts,21,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Order/Order.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Order/Order.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Order/Order.module.ts,24,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Order/Order.module.ts,25,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Payment/Payment.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Payment/Payment.module.ts,16,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Product/Category.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Product/Category.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Product/Product.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Product/Product.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Product/Product.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Product/Product.module.ts,20,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Reviews/Review.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Reviews/Review.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Reviews/Review.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Reviews/Review.module.ts,17,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Support/Support.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Support/Support.module.ts,17,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/User/User.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/User/User.module.ts,30,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/User/User.module.ts,31,
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/User/User.module.ts,32,
+@nestjs/core,NEST-MOD-002,Open,src/Modules/Wallet/Wallet.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Modules/Wallet/Wallet.module.ts,12,
+@nestjs/core,NEST-MOD-002,Open,src/Shared/AuthShared.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Shared/Events/DomainEventInbox.module.ts,10,
+@nestjs/core,NEST-MOD-002,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,75,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,142,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,144,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,147,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,148,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,149,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,150,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,151,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,152,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,153,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,154,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,155,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,156,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,157,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,158,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,159,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,160,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,161,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,162,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Address/Address.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Address/Address.module.ts,24,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Address/Address.module.ts,25,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Auth/Auth.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Auth/Auth.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Auth/Auth.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Bots/MI/MI.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Cart/Cart.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Cart/Cart.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Cart/Cart.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Order/Order.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Order/Order.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Order/Order.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Order/Order.module.ts,21,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Order/Order.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Order/Order.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Order/Order.module.ts,24,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Order/Order.module.ts,25,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Payment/Payment.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Payment/Payment.module.ts,16,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Product/Category.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Product/Category.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Product/Product.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Product/Product.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Product/Product.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Product/Product.module.ts,20,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Reviews/Review.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Reviews/Review.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Reviews/Review.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Reviews/Review.module.ts,17,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Support/Support.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Support/Support.module.ts,17,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/User/User.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/User/User.module.ts,30,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/User/User.module.ts,31,
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/User/User.module.ts,32,
+@nestjs/core,NEST-MOD-003,Open,src/Modules/Wallet/Wallet.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Modules/Wallet/Wallet.module.ts,12,
+@nestjs/core,NEST-MOD-003,Open,src/Shared/AuthShared.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Shared/Events/DomainEventInbox.module.ts,10,
+@nestjs/core,NEST-MOD-003,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,52,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,75,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,142,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,144,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,147,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,148,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,149,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,150,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,151,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,152,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,153,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,154,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,155,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,156,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,157,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,158,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,159,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,160,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,161,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,162,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Address/Address.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Address/Address.module.ts,24,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Address/Address.module.ts,25,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Auth/Auth.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Auth/Auth.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Auth/Auth.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Bots/MI/MI.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Cart/Cart.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Cart/Cart.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Cart/Cart.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Order/Order.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Order/Order.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Order/Order.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Order/Order.module.ts,21,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Order/Order.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Order/Order.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Order/Order.module.ts,24,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Order/Order.module.ts,25,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Payment/Payment.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Payment/Payment.module.ts,16,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Product/Category.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Product/Category.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Product/Product.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Product/Product.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Product/Product.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Product/Product.module.ts,20,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Reviews/Review.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Reviews/Review.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Reviews/Review.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Reviews/Review.module.ts,17,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Support/Support.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Support/Support.module.ts,17,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/User/User.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/User/User.module.ts,30,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/User/User.module.ts,31,
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/User/User.module.ts,32,
+@nestjs/core,NEST-MOD-004,Open,src/Modules/Wallet/Wallet.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Modules/Wallet/Wallet.module.ts,12,
+@nestjs/core,NEST-MOD-004,Open,src/Shared/AuthShared.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Shared/Events/DomainEventInbox.module.ts,10,
+@nestjs/core,NEST-MOD-004,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,52,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,59,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,75,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,142,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,144,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,147,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,148,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,149,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,150,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,151,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,152,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,153,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,154,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,155,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,156,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,157,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,158,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,159,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,160,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,161,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,162,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Address/Address.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Address/Address.module.ts,24,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Address/Address.module.ts,25,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Auth/Auth.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Auth/Auth.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Auth/Auth.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Bots/MI/MI.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Bots/MI/MI.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Cart/Cart.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Cart/Cart.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Cart/Cart.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,10,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Order/Order.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Order/Order.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Order/Order.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Order/Order.module.ts,21,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Order/Order.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Order/Order.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Order/Order.module.ts,24,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Order/Order.module.ts,25,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Payment/Payment.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Payment/Payment.module.ts,16,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Product/Category.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Product/Category.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Product/Product.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Product/Product.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Product/Product.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Product/Product.module.ts,20,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Reviews/Review.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Reviews/Review.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Reviews/Review.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Reviews/Review.module.ts,17,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Support/Support.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Support/Support.module.ts,17,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/User/User.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/User/User.module.ts,30,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/User/User.module.ts,31,
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/User/User.module.ts,32,
+@nestjs/core,NEST-MOD-005,Open,src/Modules/Wallet/Wallet.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Modules/Wallet/Wallet.module.ts,12,
+@nestjs/core,NEST-MOD-005,Open,src/Shared/AuthShared.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Shared/Events/DomainEventInbox.module.ts,10,
+@nestjs/core,NEST-MOD-005,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/Shared/Monitoring/Monitoring.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/Shared/Monitoring/Monitoring.module.ts,16,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,52,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,59,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,75,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,142,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,144,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,147,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,148,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,149,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,150,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,151,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,152,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,153,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,154,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,155,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,156,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,157,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,158,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,159,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,160,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,161,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,162,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Address/Address.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Address/Address.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Address/Address.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Address/Address.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Address/Address.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Address/Address.module.ts,37,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Address/Address.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Auth/Auth.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Auth/Auth.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Bots/MI/MI.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Bots/MI/MI.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Bots/MI/MI.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Bots/MI/MI.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Bots/MI/MI.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Bots/MI/MI.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Bots/MI/MI.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Cart/Cart.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Cart/Cart.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,39,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,40,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Notification/Notification.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Notification/Notification.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Notification/Notification.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Notification/Notification.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Order/Order.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Order/Order.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Payment/Payment.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Payment/Payment.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Payment/Payment.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Product/Category.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Product/Category.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Product/Product.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Product/Product.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Product/Product.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Reviews/Review.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Reviews/Review.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Reviews/Review.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Support/Support.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Support/Support.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Support/Support.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Support/Support.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/User/User.module.ts,36,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/User/User.module.ts,37,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/User/User.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/User/User.module.ts,39,
+@nestjs/core,NEST-MOD-006,Open,src/Modules/User/User.module.ts,40,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/User/User.module.ts,41,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/User/User.module.ts,42,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Wallet/Wallet.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/Modules/Wallet/Wallet.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/AuthShared.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/AuthShared.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/AuthShared.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/AuthShared.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/AuthShared.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/AuthShared.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/AuthShared.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/EventAudit/SharedEventInbox.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/EventAudit/SharedEventInbox.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Events/DomainEventInbox.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Events/DomainEventInbox.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Monitoring/Monitoring.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Monitoring/Monitoring.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Monitoring/Monitoring.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Monitoring/Monitoring.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Monitoring/Monitoring.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Redis/Redis.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Redis/Redis.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Redis/Redis.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/Redis/Redis.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,166,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,170,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Address/Address.module.ts,27,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Auth/Auth.module.ts,15,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Bots/MI/MI.module.ts,16,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Cart/Cart.module.ts,18,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,27,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,27,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,34,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,35,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Order/Order.module.ts,28,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Payment/Payment.module.ts,18,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Product/Category.module.ts,17,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Product/Product.module.ts,22,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Reviews/Review.module.ts,19,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Support/Support.module.ts,19,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/User/User.module.ts,34,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/User/User.module.ts,34,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/User/User.module.ts,34,
+@nestjs/core,NEST-MOD-007,Passed,src/Modules/Wallet/Wallet.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,src/Shared/Monitoring/Monitoring.module.ts,17,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Address/Address.module.ts,66,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Address/Address.module.ts,66,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Bots/MI/MI.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Bots/MI/MI.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Cart/Cart.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/EnterpriseProductSystem/EnterpriseProductSystem.module.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,41,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,42,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,43,
+@nestjs/core,NEST-MOD-008,Open,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,44,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,46,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,47,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Notification/Notification.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Order/Order.module.ts,33,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Payment/Payment.module.ts,30,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Product/Category.module.ts,25,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Product/Product.module.ts,34,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Product/Product.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/User/User.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/User/User.module.ts,44,
+@nestjs/core,NEST-MOD-008,Passed,src/Modules/Wallet/Wallet.module.ts,19,
+@nestjs/core,NEST-MOD-008,Open,src/Shared/AuthShared.module.ts,26,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/AuthShared.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/AuthShared.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/AuthShared.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/AuthShared.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/AuthShared.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/AuthShared.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/AuthShared.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/EventAudit/SharedEventInbox.module.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/EventAudit/SharedEventInbox.module.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Events/DomainEventInbox.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Events/DomainEventInbox.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Events/DomainEventInbox.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Monitoring/Monitoring.module.ts,19,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Monitoring/Monitoring.module.ts,19,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Monitoring/Monitoring.module.ts,19,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Monitoring/Monitoring.module.ts,19,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Redis/Redis.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Redis/Redis.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Redis/Redis.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/Redis/Redis.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,23,
+@nestjs/core,NEST-MOD-009,Passed,src/Modules/Cart/Cart.module.ts,26,
+@nestjs/core,NEST-MOD-009,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,43,
+@nestjs/core,NEST-MOD-009,Open,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,44,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,47,
+@nestjs/core,NEST-MOD-009,Passed,src/Modules/Product/Category.module.ts,25,
+@nestjs/core,NEST-MOD-009,Passed,src/Modules/Product/Product.module.ts,35,
+@nestjs/core,NEST-MOD-009,Passed,src/Modules/User/User.module.ts,44,
+@nestjs/core,NEST-MOD-009,Passed,src/Modules/Wallet/Wallet.module.ts,19,
+@nestjs/core,NEST-MOD-009,Open,src/Shared/AuthShared.module.ts,26,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Passed,src/Shared/Events/DomainEventInbox.module.ts,15,
+@nestjs/core,NEST-MOD-009,Passed,src/Shared/Redis/Redis.module.ts,29,
+@nestjs/core,NEST-MOD-009,Passed,src/Shared/Redis/Redis.module.ts,29,
+@nestjs/core,NEST-MOD-009,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,23,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Address/Address.module.ts,21,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Cart/Cart.module.ts,12,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,22,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,22,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Order/Order.module.ts,18,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Payment/Payment.module.ts,13,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Product/Category.module.ts,12,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Product/Product.module.ts,15,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Reviews/Review.module.ts,14,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Support/Support.module.ts,13,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/User/User.module.ts,24,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,src/Modules/Wallet/Wallet.module.ts,11,
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Address/Infrastructure/Repositories/AddressAggregateRepository.mongo.ts,26,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Not applicable,src/Modules/Cart/Infrastructure/Repositories/Cart.repository.impl.ts,13,
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProduct.repository.impl.ts,16,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProductTag.repository.impl.ts,13,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,20,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,22,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/EnterpriseProductSystem/Seller/Infrastructure/Repositories/Seller.repository.impl.ts,18,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Order/Infrastructure/Repositories/Order.repository.impl.ts,14,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Payment/Infrastructure/Repositories/Payment.repository.impl.ts,14,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Product/Infrastructure/Repositories/Category.repository.impl.ts,13,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Product/Infrastructure/Repositories/Product.repository.impl.ts,17,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Reviews/Infrastructure/Repositories/Review.repository.impl.ts,12,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,13,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,14,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/User/Infrastructure/Repositories/User.repsitory.impl.ts,19,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,108,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,109,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,110,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/User/SellerApplication/Infrastructure/Audit/SellerApplicationLifecycleAudit.service.ts,34,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,src/Modules/Wallet/Infrastructure/Repositories/Wallet.repository.impl.ts,12,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-004,Passed,src/app.module.ts,59,
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Address/Infrastructure/Repositories/AddressAggregateRepository.mongo.ts,26,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Cart/Infrastructure/Repositories/Cart.repository.impl.ts,13,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProduct.repository.impl.ts,16,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Repositories/MasterProductTag.repository.impl.ts,13,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,20,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/EnterpriseProductSystem/Seller/Application/Services/SellerProducts.application.service.ts,22,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/EnterpriseProductSystem/Seller/Infrastructure/Repositories/Seller.repository.impl.ts,18,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Order/Infrastructure/Repositories/Order.repository.impl.ts,14,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Payment/Infrastructure/Repositories/Payment.repository.impl.ts,14,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Product/Infrastructure/Repositories/Category.repository.impl.ts,13,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Product/Infrastructure/Repositories/Product.repository.impl.ts,17,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Reviews/Infrastructure/Repositories/Review.repository.impl.ts,12,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,13,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Support/Infrastructure/Repositories/Support.repository.impl.ts,14,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/User/Infrastructure/Repositories/User.repsitory.impl.ts,19,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,108,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,109,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/User/SellerApplication/Application/Services/SellerApplication.service.ts,110,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/User/SellerApplication/Infrastructure/Audit/SellerApplicationLifecycleAudit.service.ts,34,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,src/Modules/Wallet/Infrastructure/Repositories/Wallet.repository.impl.ts,12,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Address/Infrastructure/Schemas/AddressAggregatePersistence.schema.ts,59,
+@nestjs/mongoose,NEST-MONGOOSE-006,Open,src/Modules/Cart/Infrastructure/Schemas/Cart.schema.ts,20,Unresolved argument of @nestjs/mongoose#SchemaFactory.createForClass
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Cart/Infrastructure/Schemas/Cart.schema.ts,27,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Schemas/MasterProduct.schema.ts,18,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Schemas/MasterProduct.schema.ts,57,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/Infrastructure/Schemas/MasterProductTag.schema.ts,33,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Infrastructure/Schemas/Seller.schema.ts,133,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/EnterpriseProductSystem/Seller/Infrastructure/Schemas/SellerProductLink.schema.ts,29,
+@nestjs/mongoose,NEST-MONGOOSE-006,Open,src/Modules/Order/Infrastructure/Schemas/Order.schema.ts,32,Unresolved argument of @nestjs/mongoose#SchemaFactory.createForClass
+@nestjs/mongoose,NEST-MONGOOSE-006,Open,src/Modules/Order/Infrastructure/Schemas/Order.schema.ts,33,Unresolved argument of @nestjs/mongoose#SchemaFactory.createForClass
+@nestjs/mongoose,NEST-MONGOOSE-006,Open,src/Modules/Order/Infrastructure/Schemas/Order.schema.ts,49,Unresolved argument of @nestjs/mongoose#SchemaFactory.createForClass
+@nestjs/mongoose,NEST-MONGOOSE-006,Open,src/Modules/Order/Infrastructure/Schemas/Order.schema.ts,52,Unresolved argument of @nestjs/mongoose#SchemaFactory.createForClass
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Order/Infrastructure/Schemas/Order.schema.ts,58,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Payment/Infrastructure/Schemas/Payment.schema.ts,31,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Product/Infrastructure/Schemas/Category.schema.ts,20,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Product/Infrastructure/Schemas/Product.schema.ts,39,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Reviews/Infrastructure/Schemas/Review.schema.ts,36,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Support/Infrastructure/Schemas/Support.schema.ts,44,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Support/Infrastructure/Schemas/Support.schema.ts,45,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/User/Infrastructure/Schemas/User.schema.ts,62,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/User/SellerApplication/Infrastructure/Schemas/SellerApplication.schema.ts,61,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/User/SellerApplication/Infrastructure/Schemas/SellerApplication.schema.ts,85,
+@nestjs/mongoose,NEST-MONGOOSE-006,Open,src/Modules/User/SellerApplication/Infrastructure/Schemas/SellerApplication.schema.ts,135,Unresolved argument of @nestjs/mongoose#SchemaFactory.createForClass
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/User/SellerApplication/Infrastructure/Schemas/SellerApplication.schema.ts,158,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/User/SellerApplication/Infrastructure/Schemas/SellerApplicationLifecycleAudit.schema.ts,53,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/User/SellerApplication/Infrastructure/Schemas/SellerDocumentAccessAudit.schema.ts,30,
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,src/Modules/Wallet/Infrastructure/Schemas/Wallet.schema.ts,18,
+@nestjs/core,NEST-MW-001,Open,src/Modules/User/User.module.ts,49,Unresolved builder input
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,143,
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,88,Unproven argument context
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Address/Address.module.ts,31,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Address/Address.module.ts,35,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Address/Address.module.ts,36,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Address/Address.module.ts,37,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Address/Address.module.ts,38,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Auth/Auth.module.ts,18,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Bots/MI/MI.module.ts,23,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Bots/MI/MI.module.ts,24,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Cart/Cart.module.ts,21,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,31,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/EnterpriseProductSystem/MasterProduct/MasterProduct.module.ts,35,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/EnterpriseProductSystem/Seller/Seller.module.ts,40,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Notification/Notification.module.ts,14,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Order/Order.module.ts,31,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Payment/Payment.module.ts,21,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Payment/Payment.module.ts,25,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Product/Category.module.ts,20,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Product/Product.module.ts,25,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Product/Product.module.ts,29,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Reviews/Review.module.ts,22,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Reviews/Review.module.ts,23,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Support/Support.module.ts,24,
+@nestjs/core,NEST-PRV-001,Open,src/Modules/User/User.module.ts,40,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/User/User.module.ts,41,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/User/User.module.ts,42,
+@nestjs/core,NEST-PRV-001,Passed,src/Modules/Wallet/Wallet.module.ts,17,
+@nestjs/core,NEST-PRV-001,Passed,src/Shared/Events/DomainEventInbox.module.ts,13,
+@nestjs/core,NEST-PRV-001,Passed,src/Shared/Redis/Redis.module.ts,13,
+@nestjs/core,NEST-PRV-001,Passed,src/Shared/Redis/Redis.module.ts,19,
+@nestjs/core,NEST-PRV-001,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,15,
+@nestjs/core,NEST-PRV-001,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,17,
+@nestjs/core,NEST-PRV-001,Passed,src/Shared/TrafficControl/TrafficControl.module.ts,20,
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,166,
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,170,
+@nestjs/core,NEST-REFLECTOR-001,Open,src/Shared/Guards/Roles.guard.ts,9,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,88,
+@nestjs/core,NEST-VALIDATE-002,Passed,tests/seller-application-e2e.integration.test.mjs,579,
+@nestjs/websockets,NEST-WS-003,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,28,
+@nestjs/websockets,NEST-WS-003,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,71,
+@nestjs/websockets,NEST-WS-004,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,11,
+@nestjs/websockets,NEST-WS-005,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,11,
+@nestjs/websockets,NEST-WS-006,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,28,
+@nestjs/websockets,NEST-WS-006,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,71,
+nodemailer,NODEMAILER-002,Passed,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
+nodemailer,NODEMAILER-002,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Unresolved argument of nodemailer#default.createTransport
+nodemailer,NODEMAILER-003,Not applicable,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
+nodemailer,NODEMAILER-003,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport SES.ses
+nodemailer,NODEMAILER-004,Not applicable,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
+nodemailer,NODEMAILER-004,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-007,Passed,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
+nodemailer,NODEMAILER-007,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport pool
+nodemailer,NODEMAILER-008,Not applicable,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
+nodemailer,NODEMAILER-008,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-009,Open,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-009,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-010,Passed,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
+nodemailer,NODEMAILER-010,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport tls
+rxjs,RXJS-011,Failed,src/Shared/Interceptors/Transform.interceptor.ts,3,
+socket.io,SOCKETIO-001,Open,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,90,Unresolved argument of socket.io#Server
+zod,ZOD-001,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,26,
+zod,ZOD-001,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,23,
+zod,ZOD-001,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,18,
+zod,ZOD-001,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,27,
+zod,ZOD-013,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,12,
+zod,ZOD-015,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,12,
+zod,ZOD-019,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,6,
+zod,ZOD-019,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,6,
+zod,ZOD-021,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,6,
+zod,ZOD-021,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,6,
+zod,ZOD-023,Passed,src/Shared/Configs/env.validation.ts,4,
+zod,ZOD-023,Passed,src/Shared/Configs/env.validation.ts,50,
+zod,ZOD-025,Passed,src/Shared/Configs/env.validation.ts,4,
+zod,ZOD-025,Passed,src/Shared/Configs/env.validation.ts,50,
+zod,ZOD-027,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,12,
+zod,ZOD-027,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,23,
+zod,ZOD-027,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,15,
+zod,ZOD-027,Passed,src/Shared/Configs/env.validation.ts,9,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,7,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,13,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,7,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,15,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,3,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,7,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,8,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,10,
+zod,ZOD-027,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,7,
+zod,ZOD-027,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,50,
+zod,ZOD-027,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,245,
+zod,ZOD-027,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,333,
+zod,ZOD-027,Passed,tests/shared-event-audit-consumer-poll.test.mjs,31,
+zod,ZOD-027,Passed,tests/shared-event-audit-consumer.integration.test.mjs,104,
+zod,ZOD-027,Passed,tests/shared-event-audit-contracts.test.mjs,15,
+zod,ZOD-027,Passed,tests/shared-event-audit-outbox.integration.test.mjs,31,
+zod,ZOD-027,Passed,tests/shared-event-audit-outbox.integration.test.mjs,34,
+zod,ZOD-027,Passed,tests/shared-event-audit-outbox.integration.test.mjs,37,
+zod,ZOD-029,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,18,
+zod,ZOD-029,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,29,
+zod,ZOD-029,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,16,
+zod,ZOD-029,Passed,src/Shared/Configs/env.validation.ts,10,
+zod,ZOD-029,Passed,src/Shared/Configs/env.validation.ts,24,
+zod,ZOD-029,Passed,src/Shared/Configs/env.validation.ts,72,
+zod,ZOD-029,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,16,
+zod,ZOD-029,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,17,
+zod,ZOD-029,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,15,
+zod,ZOD-029,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,16,
+zod,ZOD-029,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,10,
+zod,ZOD-029,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,14,
+zod,ZOD-031,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,18,
+zod,ZOD-031,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,29,
+zod,ZOD-031,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,17,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,13,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,14,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,21,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,24,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,25,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressEventAudit.adapter.ts,32,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,17,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,18,
+zod,ZOD-056,Passed,src/Modules/Address/Infrastructure/EventAudit/AddressPolicyLifecycleAuditPublisher.ts,19,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,6,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,12,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,15,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,18,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,19,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,20,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,21,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,23,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,25,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,26,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,27,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,28,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,29,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,31,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,32,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,33,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,34,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,35,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,48,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,49,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,50,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,51,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,52,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,55,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,56,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,57,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,60,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,61,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,62,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,63,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,73,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,77,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,78,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,79,
+zod,ZOD-056,Passed,src/Shared/Configs/env.validation.ts,80,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,8,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,9,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,10,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,11,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,12,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,13,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,14,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,15,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,18,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,19,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,24,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,25,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,26,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,5,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,6,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,7,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,19,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,20,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,21,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/DomainEventEnvelope.ts,23,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,3,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,4,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,9,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,11,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,13,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,17,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/EventRetentionPolicy.ts,20,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,4,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,5,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,10,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,11,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,17,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,18,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,19,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,20,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,21,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,22,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/InboxConsumerPolicy.ts,23,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,13,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,14,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,15,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/JsonValue.ts,18,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,4,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,11,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,12,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,13,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,14,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,17,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/OperationAttempt.ts,20,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,8,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,9,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,15,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,16,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,17,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,18,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,19,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,20,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,21,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,22,
+zod,ZOD-056,Passed,src/Shared/EventAudit/Contracts/ReliabilitySignal.ts,27,
+zod,ZOD-056,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,50,
+zod,ZOD-056,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,245,
+zod,ZOD-056,Passed,tests/shared-event-audit-consumer-fault-injection.integration.test.mjs,333,
+zod,ZOD-056,Passed,tests/shared-event-audit-consumer-poll.test.mjs,31,
+zod,ZOD-056,Passed,tests/shared-event-audit-consumer.integration.test.mjs,104,
+zod,ZOD-056,Passed,tests/shared-event-audit-contracts.test.mjs,16,
+zod,ZOD-056,Passed,tests/shared-event-audit-contracts.test.mjs,17,
+zod,ZOD-056,Passed,tests/shared-event-audit-outbox.integration.test.mjs,31,
+zod,ZOD-056,Passed,tests/shared-event-audit-outbox.integration.test.mjs,34,
+zod,ZOD-056,Passed,tests/shared-event-audit-outbox.integration.test.mjs,37,

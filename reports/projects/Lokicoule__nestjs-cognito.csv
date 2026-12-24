@@ -1,0 +1,53 @@
+library,rule,outcome,file,line,reason
+@apollo/server,APOLLO-001,Not applicable,packages/graphql/package.json,1,
+jsonwebtoken,JWT-001,Passed,packages/testing/lib/cognito-mock.service.ts,75,
+jsonwebtoken,JWT-002,Open,packages/testing/lib/cognito-mock.service.ts,75,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-003,Open,packages/testing/lib/cognito-mock.service.ts,67,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,packages/testing/lib/cognito-mock.service.ts,67,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-005,Passed,packages/testing/package.json,1,
+jsonwebtoken,JWT-006,Passed,packages/testing/lib/cognito-mock.service.ts,75,
+jsonwebtoken,JWT-007,Passed,packages/testing/lib/cognito-mock.service.ts,75,
+jsonwebtoken,JWT-008,Passed,packages/testing/lib/cognito-mock.service.ts,75,
+jsonwebtoken,JWT-009,Passed,packages/testing/lib/cognito-mock.service.ts,67,
+jsonwebtoken,JWT-010,Not applicable,packages/testing/lib/cognito-mock.service.ts,67,
+jsonwebtoken,JWT-011,Passed,packages/testing/lib/cognito-mock.service.ts,75,
+jsonwebtoken,JWT-012,Passed,packages/testing/lib/cognito-mock.service.ts,75,
+jsonwebtoken,JWT-013,Not applicable,packages/testing/lib/cognito-mock.service.ts,67,
+jsonwebtoken,JWT-014,Not applicable,packages/testing/lib/cognito-mock.service.ts,67,
+jsonwebtoken,JWT-015,Passed,packages/testing/lib/cognito-mock.service.ts,75,
+jsonwebtoken,JWT-016,Not applicable,packages/testing/lib/cognito-mock.service.ts,67,
+jsonwebtoken,JWT-017,Not applicable,packages/testing/lib/cognito-mock.service.ts,67,
+@nestjs/core,NEST-FILTER-001,Open,packages/auth/tests/transports.e2e.spec.ts,60,Unproven argument context
+@nestjs/core,NEST-FILTER-001,Open,packages/auth/tests/transports.e2e.spec.ts,70,Unproven argument context
+@nestjs/graphql,NEST-GQL-005,Open,packages/graphql/tests/app.module.ts,11,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot
+@nestjs/graphql,NEST-GQL-005,Open,packages/graphql/tests/global-guard.e2e.spec.ts,53,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot
+@nestjs/graphql,NEST-GQL-005,Open,packages/graphql/tests/global-guard.e2e.spec.ts,115,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot
+@nestjs/graphql,NEST-GQL-005,Open,packages/graphql/tests/subscriptions.e2e.spec.ts,36,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot
+@nestjs/core,NEST-GUARD-001,Open,packages/auth/tests/dolphin/dolphin.controller.ts,7,Unresolved callable member canActivate
+@nestjs/core,NEST-GUARD-001,Open,packages/auth/tests/dolphin/dolphin.controller.ts,15,Unresolved callable member canActivate
+@nestjs/jwt,NEST-JWT-002,Passed,packages/auth/tests/app.module.ts,7,
+@nestjs/jwt,NEST-JWT-002,Passed,packages/graphql/tests/app.module.ts,18,
+@nestjs/jwt,NEST-JWT-006,Open,packages/auth/tests/app.module.ts,7,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@nestjs/jwt,NEST-JWT-006,Open,packages/graphql/tests/app.module.ts,18,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@nestjs/core,NEST-NODE-001,Passed,packages/auth/package.json,1,
+@nestjs/core,NEST-REFLECTOR-001,Open,packages/auth/lib/abstract.guard.ts,84,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,packages/auth/lib/abstract.guard.ts,153,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,packages/auth/lib/abstract.guard.ts,157,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/lib/authentication/authentication.guard.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/lib/cognito-auth.behavior.spec.ts,18,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/lib/cognito-auth.module.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/lib/cognito-auth.module.spec.ts,33,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/lib/cognito-auth.module.spec.ts,54,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/lib/token-use.spec.ts,37,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/tests/app.e2e.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/tests/app.mock.e2e.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/tests/mock-tokens.e2e.spec.ts,28,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/tests/scopes.e2e.spec.ts,29,
+@nestjs/testing,NEST-TEST-002,Passed,packages/auth/tests/transports.e2e.spec.ts,86,
+@nestjs/websockets,NEST-WS-003,Passed,packages/auth/tests/transports.e2e.spec.ts,62,
+@nestjs/websockets,NEST-WS-004,Passed,packages/auth/tests/transports.e2e.spec.ts,59,
+@nestjs/websockets,NEST-WS-005,Passed,packages/auth/tests/transports.e2e.spec.ts,59,
+@nestjs/websockets,NEST-WS-006,Passed,packages/auth/tests/transports.e2e.spec.ts,62,
+rxjs,RXJS-006,Passed,packages/auth/tests/transports.e2e.spec.ts,238,
+rxjs,RXJS-006,Passed,packages/auth/tests/transports.e2e.spec.ts,245,
+rxjs,RXJS-008,Passed,packages/auth/lib/filters/cognito-exception.filters.ts,24,

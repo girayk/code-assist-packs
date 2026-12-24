@@ -1,0 +1,90 @@
+library,rule,outcome,file,line,reason
+express,EXPRESS-001,Open,server.ts,32,Unresolved argument of express#default.static
+express,EXPRESS-005,Passed,server.ts,32,
+express,EXPRESS-010,Open,server.ts,30,Unresolved argument of express#default
+express,EXPRESS-011,Open,server.ts,30,Unresolved argument of express#default
+express,EXPRESS-019,Open,server.ts,32,Cannot verify express#default.static setHeaders
+express,EXPRESS-022,Open,server.ts,39,Unresolved argument of express#default
+@mikro-orm/core,MIKRO-004,Open,app/middleware/fork-em-middleware.server.ts,7,Unresolved argument of @mikro-orm/core#RequestContext.create
+@mikro-orm/core,MIKRO-006,Passed,app/entities/Server.ts,24,
+@mikro-orm/core,MIKRO-006,Passed,app/entities/Settings.ts,11,
+@mikro-orm/core,MIKRO-006,Passed,app/entities/Tag.ts,13,
+@mikro-orm/core,MIKRO-006,Passed,app/entities/User.ts,31,
+@mikro-orm/core,MIKRO-010,Open,app/db/db.server.ts,6,Cannot verify @mikro-orm/core#MikroORM driver
+@mikro-orm/core,MIKRO-011,Open,app/db/db.server.ts,6,"Cannot verify @mikro-orm/core#MikroORM dbName, clientUrl"
+react,REACT-005,Passed,app/auth/session-context.ts,21,
+react,REACT-016,Passed,app/common/ShlinkLogo.tsx,12,
+react,REACT-016,Passed,app/root.tsx,47,
+react,REACT-016,Passed,app/routes/profile/ProfileForm.tsx,23,
+react,REACT-016,Passed,app/routes/shlink-component-wrapper.tsx,48,
+react,REACT-016,Passed,app/utils/hooks.ts,9,
+react,REACT-017,Passed,app/routes/profile/ProfileForm.tsx,15,
+react,REACT-017,Passed,app/routes/users/UserServers.tsx,17,
+react,REACT-017,Passed,app/routes/users/UserServers.tsx,33,
+react,REACT-017,Passed,app/routes/users/edit-user-servers.tsx,67,
+react,REACT-018,Passed,app/common/ShlinkLogo.tsx,12,
+react,REACT-018,Passed,app/root.tsx,47,
+react,REACT-018,Passed,app/routes/profile/ProfileForm.tsx,15,
+react,REACT-018,Passed,app/routes/profile/ProfileForm.tsx,23,
+react,REACT-018,Passed,app/routes/servers/DeleteServerModal.tsx,23,
+react,REACT-018,Passed,app/routes/settings.tsx,39,
+react,REACT-018,Passed,app/routes/shlink-component-wrapper.tsx,48,
+react,REACT-018,Passed,app/routes/users/DeleteUserModal.tsx,22,
+react,REACT-018,Passed,app/routes/users/UserServers.tsx,17,
+react,REACT-018,Passed,app/routes/users/UserServers.tsx,18,
+react,REACT-018,Passed,app/routes/users/UserServers.tsx,22,
+react,REACT-018,Passed,app/routes/users/UserServers.tsx,33,
+react,REACT-018,Passed,app/routes/users/edit-user-servers.tsx,49,
+react,REACT-018,Passed,app/routes/users/edit-user-servers.tsx,67,
+react,REACT-018,Passed,app/routes/users/list-users.tsx,91,
+react,REACT-018,Passed,app/routes/users/list-users.tsx,111,
+react,REACT-018,Passed,app/routes/users/reset-user-password.tsx,38,
+react,REACT-018,Passed,app/utils/hooks.ts,9,
+react-router,REACT-ROUTER-008,Open,app/auth/auth-helper.server.ts,31,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Passed,app/auth/auth-helper.server.ts,38,
+react-router,REACT-ROUTER-008,Open,app/auth/auth-helper.server.ts,48,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Passed,app/auth/auth-helper.server.ts,53,
+react-router,REACT-ROUTER-008,Passed,app/routes/change-password.tsx,18,
+react-router,REACT-ROUTER-008,Passed,app/routes/login.tsx,16,
+react-router,REACT-ROUTER-008,Passed,app/routes/servers/create-server.tsx,17,
+react-router,REACT-ROUTER-008,Passed,app/routes/servers/edit-server.tsx,41,
+react-router,REACT-ROUTER-008,Passed,app/routes/users/edit-user-servers.tsx,41,
+react-router,REACT-ROUTER-008,Passed,app/routes/users/edit-user.tsx,38,
+react-router,REACT-ROUTER-009,Open,app/root.tsx,33,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/change-password.tsx,34,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-009,Open,app/routes/profile/profile.tsx,32,Unresolved argument of react-router#data
+@vitejs/plugin-react,VITE-REACT-002,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default babel
+@vitejs/plugin-react,VITE-REACT-003,Open,vite.config.ts,11,"Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure"
+@vitejs/plugin-react,VITE-REACT-004,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default disableOxcRecommendation
+@vitejs/plugin-react,VITE-REACT-005,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics
+@vitejs/plugin-react,VITE-REACT-006,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default compiler
+@vitejs/plugin-react,VITE-REACT-007,Open,vite.config.ts,11,Cannot verify @vitejs/plugin-react#default jsxImportSource
+zod,ZOD-027,Passed,app/auth/credentials-schema.server.ts,3,
+zod,ZOD-027,Passed,app/servers/server-schemas.ts,3,
+zod,ZOD-027,Passed,app/servers/server-schemas.ts,15,
+zod,ZOD-027,Passed,app/users/user-schemas.server.ts,4,
+zod,ZOD-027,Passed,app/users/user-schemas.server.ts,11,
+zod,ZOD-027,Passed,app/users/user-schemas.server.ts,31,
+zod,ZOD-027,Passed,app/utils/env.server.ts,7,
+zod,ZOD-029,Passed,app/users/user-schemas.server.ts,6,
+zod,ZOD-029,Passed,app/users/user-schemas.server.ts,18,
+zod,ZOD-029,Passed,app/utils/env.server.ts,8,
+zod,ZOD-029,Passed,app/utils/env.server.ts,11,
+zod,ZOD-031,Passed,app/servers/server-schemas.ts,16,
+zod,ZOD-056,Passed,app/auth/credentials-schema.server.ts,4,
+zod,ZOD-056,Passed,app/auth/credentials-schema.server.ts,5,
+zod,ZOD-056,Passed,app/servers/server-schemas.ts,4,
+zod,ZOD-056,Passed,app/servers/server-schemas.ts,5,
+zod,ZOD-056,Passed,app/servers/server-schemas.ts,6,
+zod,ZOD-056,Passed,app/servers/server-schemas.ts,16,
+zod,ZOD-056,Passed,app/users/user-schemas.server.ts,5,
+zod,ZOD-056,Passed,app/users/user-schemas.server.ts,12,
+zod,ZOD-056,Passed,app/users/user-schemas.server.ts,17,
+zod,ZOD-056,Passed,app/users/user-schemas.server.ts,25,
+zod,ZOD-056,Passed,app/users/user-schemas.server.ts,39,
+zod,ZOD-056,Passed,app/utils/env.server.ts,12,
+zod,ZOD-056,Passed,app/utils/env.server.ts,13,
+zod,ZOD-056,Passed,app/utils/env.server.ts,14,
+zod,ZOD-056,Passed,app/utils/env.server.ts,15,
+zod,ZOD-056,Passed,app/utils/env.server.ts,16,
+zod,ZOD-056,Passed,app/utils/env.server.ts,20,

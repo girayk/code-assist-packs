@@ -1,0 +1,862 @@
+library,rule,outcome,file,line,reason
+@anthropic-ai/sdk,ANTHROPIC-001,Not applicable,src/services/vision/vision.service.ts,24,
+@anthropic-ai/sdk,ANTHROPIC-002,Not applicable,src/services/vision/vision.service.ts,24,
+@anthropic-ai/sdk,ANTHROPIC-003,Not applicable,src/services/vision/vision.service.ts,141,
+@anthropic-ai/sdk,ANTHROPIC-004,Not applicable,src/services/vision/vision.service.ts,141,
+@anthropic-ai/sdk,ANTHROPIC-005,Not applicable,src/services/vision/vision.service.ts,141,
+@anthropic-ai/sdk,ANTHROPIC-006,Not applicable,src/services/vision/vision.service.ts,141,
+axios,AXIOS-003,Passed,src/services/accounting/sage-one-client.service.ts,43,
+axios,AXIOS-003,Passed,src/services/accounting/xero-client.service.ts,53,
+axios,AXIOS-003,Passed,src/services/ai/openai-bridge.service.ts,220,
+axios,AXIOS-003,Passed,src/services/ai/openai-bridge.service.ts,311,
+axios,AXIOS-003,Passed,src/services/delivery/distance-matrix.service.ts,30,
+axios,AXIOS-003,Passed,src/services/image/cloudinary.service.ts,144,
+axios,AXIOS-003,Passed,src/services/meta/meta-catalog.service.ts,78,
+axios,AXIOS-003,Passed,src/services/meta/meta-catalog.service.ts,150,
+axios,AXIOS-003,Passed,src/services/payment/payfast.service.ts,167,
+axios,AXIOS-003,Passed,src/services/revenue/saas-subscription-billing.service.ts,117,
+axios,AXIOS-003,Passed,src/services/vendor/vendor-product-ingestion.service.ts,56,
+axios,AXIOS-003,Passed,src/services/vendor/vendor-product-ingestion.service.ts,71,
+axios,AXIOS-003,Passed,src/services/vision/vision.service.ts,102,
+axios,AXIOS-003,Passed,src/services/whatsapp/whatsapp-client.service.ts,114,
+axios,AXIOS-003,Passed,src/services/whatsapp/whatsapp-client.service.ts,721,
+axios,AXIOS-003,Passed,src/services/whatsapp/whatsapp-client.service.ts,755,
+axios,AXIOS-003,Passed,tests/http-api.test.ts,31,
+axios,AXIOS-003,Passed,tests/http-api.test.ts,61,
+axios,AXIOS-003,Passed,tests/http-api.test.ts,79,
+axios,AXIOS-003,Passed,tests/http-api.test.ts,84,
+axios,AXIOS-003,Passed,tests/http-api.test.ts,96,
+axios,AXIOS-003,Passed,tests/railway-supabase-deployment.test.ts,105,
+axios,AXIOS-003,Passed,tests/railway-supabase-deployment.test.ts,111,
+axios,AXIOS-006,Open,src/services/delivery/distance-matrix.service.ts,30,"Cannot verify axios#default.get baseUrl, withXsrfToken"
+axios,AXIOS-006,Passed,src/services/image/cloudinary.service.ts,144,
+axios,AXIOS-006,Passed,src/services/vendor/vendor-product-ingestion.service.ts,56,
+axios,AXIOS-006,Passed,src/services/vendor/vendor-product-ingestion.service.ts,71,
+axios,AXIOS-006,Passed,tests/http-api.test.ts,31,
+axios,AXIOS-006,Passed,tests/http-api.test.ts,79,
+axios,AXIOS-006,Passed,tests/http-api.test.ts,84,
+axios,AXIOS-006,Passed,tests/railway-supabase-deployment.test.ts,105,
+axios,AXIOS-007,Passed,src/services/accounting/sage-one-client.service.ts,43,
+axios,AXIOS-007,Passed,src/services/accounting/xero-client.service.ts,53,
+axios,AXIOS-007,Open,src/services/ai/openai-bridge.service.ts,220,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,src/services/ai/openai-bridge.service.ts,311,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Passed,src/services/meta/meta-catalog.service.ts,78,
+axios,AXIOS-007,Passed,src/services/meta/meta-catalog.service.ts,150,
+axios,AXIOS-007,Passed,src/services/payment/payfast.service.ts,167,
+axios,AXIOS-007,Passed,src/services/revenue/saas-subscription-billing.service.ts,117,
+axios,AXIOS-007,Passed,src/services/vision/vision.service.ts,102,
+axios,AXIOS-007,Passed,src/services/whatsapp/whatsapp-client.service.ts,114,
+axios,AXIOS-007,Open,src/services/whatsapp/whatsapp-client.service.ts,721,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Passed,src/services/whatsapp/whatsapp-client.service.ts,755,
+axios,AXIOS-007,Passed,tests/http-api.test.ts,61,
+axios,AXIOS-007,Passed,tests/http-api.test.ts,96,
+axios,AXIOS-007,Passed,tests/railway-supabase-deployment.test.ts,111,
+axios,AXIOS-009,Open,src/services/delivery/distance-matrix.service.ts,30,"Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-009,Passed,src/services/image/cloudinary.service.ts,144,
+axios,AXIOS-009,Passed,src/services/vendor/vendor-product-ingestion.service.ts,56,
+axios,AXIOS-009,Passed,src/services/vendor/vendor-product-ingestion.service.ts,71,
+axios,AXIOS-009,Not applicable,tests/http-api.test.ts,31,
+axios,AXIOS-009,Not applicable,tests/http-api.test.ts,79,
+axios,AXIOS-009,Not applicable,tests/http-api.test.ts,84,
+axios,AXIOS-009,Not applicable,tests/railway-supabase-deployment.test.ts,105,
+axios,AXIOS-010,Passed,src/services/accounting/sage-one-client.service.ts,43,
+axios,AXIOS-010,Passed,src/services/accounting/xero-client.service.ts,53,
+axios,AXIOS-010,Open,src/services/ai/openai-bridge.service.ts,220,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,src/services/ai/openai-bridge.service.ts,311,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Passed,src/services/meta/meta-catalog.service.ts,78,
+axios,AXIOS-010,Passed,src/services/meta/meta-catalog.service.ts,150,
+axios,AXIOS-010,Passed,src/services/payment/payfast.service.ts,167,
+axios,AXIOS-010,Passed,src/services/revenue/saas-subscription-billing.service.ts,117,
+axios,AXIOS-010,Passed,src/services/vision/vision.service.ts,102,
+axios,AXIOS-010,Passed,src/services/whatsapp/whatsapp-client.service.ts,114,
+axios,AXIOS-010,Open,src/services/whatsapp/whatsapp-client.service.ts,721,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Passed,src/services/whatsapp/whatsapp-client.service.ts,755,
+axios,AXIOS-010,Passed,tests/http-api.test.ts,61,
+axios,AXIOS-010,Passed,tests/http-api.test.ts,96,
+axios,AXIOS-010,Not applicable,tests/railway-supabase-deployment.test.ts,111,
+axios,AXIOS-012,Open,src/services/delivery/distance-matrix.service.ts,30,Cannot verify axios#default.get validateStatus
+axios,AXIOS-012,Not applicable,src/services/image/cloudinary.service.ts,144,
+axios,AXIOS-012,Not applicable,src/services/vendor/vendor-product-ingestion.service.ts,56,
+axios,AXIOS-012,Not applicable,src/services/vendor/vendor-product-ingestion.service.ts,71,
+axios,AXIOS-012,Not applicable,tests/http-api.test.ts,31,
+axios,AXIOS-012,Not applicable,tests/http-api.test.ts,79,
+axios,AXIOS-012,Not applicable,tests/http-api.test.ts,84,
+axios,AXIOS-012,Not applicable,tests/railway-supabase-deployment.test.ts,105,
+axios,AXIOS-013,Not applicable,src/services/accounting/sage-one-client.service.ts,43,
+axios,AXIOS-013,Not applicable,src/services/accounting/xero-client.service.ts,53,
+axios,AXIOS-013,Open,src/services/ai/openai-bridge.service.ts,220,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,src/services/ai/openai-bridge.service.ts,311,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Not applicable,src/services/meta/meta-catalog.service.ts,78,
+axios,AXIOS-013,Not applicable,src/services/meta/meta-catalog.service.ts,150,
+axios,AXIOS-013,Not applicable,src/services/payment/payfast.service.ts,167,
+axios,AXIOS-013,Not applicable,src/services/revenue/saas-subscription-billing.service.ts,117,
+axios,AXIOS-013,Not applicable,src/services/vision/vision.service.ts,102,
+axios,AXIOS-013,Not applicable,src/services/whatsapp/whatsapp-client.service.ts,114,
+axios,AXIOS-013,Open,src/services/whatsapp/whatsapp-client.service.ts,721,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Not applicable,src/services/whatsapp/whatsapp-client.service.ts,755,
+axios,AXIOS-013,Not applicable,tests/http-api.test.ts,61,
+axios,AXIOS-013,Not applicable,tests/http-api.test.ts,96,
+axios,AXIOS-013,Not applicable,tests/railway-supabase-deployment.test.ts,111,
+bullmq,BULLMQ-002,Open,src/services/cron/eod-reconciliation.service.ts,32,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,src/services/queue/accounting-queue.worker.ts,32,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Passed,src/services/queue/order-queue.worker.ts,72,
+bullmq,BULLMQ-002,Open,src/services/queue/whatsapp-queue.worker.ts,35,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-003,Open,src/services/cron/eod-reconciliation.service.ts,33,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,src/services/queue/accounting-queue.worker.ts,33,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Passed,src/services/queue/order-queue.worker.ts,244,
+bullmq,BULLMQ-003,Open,src/services/queue/whatsapp-queue.worker.ts,36,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-005,Open,src/services/cron/eod-reconciliation.service.ts,206,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/services/queue/accounting-queue.worker.ts,142,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/services/queue/order-queue.worker.ts,205,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/services/queue/whatsapp-queue.worker.ts,80,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,src/services/cron/eod-reconciliation.service.ts,206,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/services/queue/accounting-queue.worker.ts,142,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/services/queue/order-queue.worker.ts,205,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/services/queue/whatsapp-queue.worker.ts,80,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,src/services/cron/eod-reconciliation.service.ts,206,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/services/queue/accounting-queue.worker.ts,142,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/services/queue/order-queue.worker.ts,205,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/services/queue/whatsapp-queue.worker.ts,80,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,src/services/cron/eod-reconciliation.service.ts,206,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/services/queue/accounting-queue.worker.ts,142,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/services/queue/order-queue.worker.ts,205,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/services/queue/whatsapp-queue.worker.ts,80,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Open,src/services/cron/eod-reconciliation.service.ts,206,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/services/queue/accounting-queue.worker.ts,142,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/services/queue/order-queue.worker.ts,205,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/services/queue/whatsapp-queue.worker.ts,80,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,src/services/cron/eod-reconciliation.service.ts,206,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/services/queue/accounting-queue.worker.ts,142,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/services/queue/order-queue.worker.ts,205,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/services/queue/whatsapp-queue.worker.ts,80,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+cors,CORS-002,Not applicable,src/app.ts,73,
+cors,CORS-003,Not applicable,src/app.ts,73,
+express,EXPRESS-001,Passed,src/app.ts,83,
+express,EXPRESS-005,Passed,src/app.ts,73,
+express,EXPRESS-005,Passed,src/app.ts,74,
+express,EXPRESS-005,Passed,src/app.ts,82,
+express,EXPRESS-005,Open,src/app.ts,83,Unresolved condition argument of express#default
+express,EXPRESS-005,Passed,src/app.ts,84,
+express,EXPRESS-005,Open,src/app.ts,171,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,src/app.ts,172,Unresolved condition argument of express#default
+express,EXPRESS-005,Passed,src/app.ts,173,
+express,EXPRESS-005,Passed,src/app.ts,578,
+express,EXPRESS-005,Passed,src/app.ts,587,
+express,EXPRESS-007,Open,src/app.ts,92,Unresolved argument of express#default
+express,EXPRESS-007,Passed,src/app.ts,468,
+express,EXPRESS-007,Passed,src/app.ts,528,
+express,EXPRESS-007,Passed,src/app.ts,579,
+express,EXPRESS-017,Passed,src/app.ts,75,
+express,EXPRESS-017,Passed,src/app.ts,82,
+express,EXPRESS-018,Passed,src/app.ts,82,
+express,EXPRESS-019,Not applicable,src/app.ts,83,
+express,EXPRESS-022,Passed,src/app.ts,97,
+express,EXPRESS-022,Passed,src/app.ts,133,
+express,EXPRESS-022,Passed,src/app.ts,146,
+express,EXPRESS-022,Passed,src/app.ts,162,
+express,EXPRESS-022,Passed,src/app.ts,176,
+express,EXPRESS-022,Passed,src/app.ts,180,
+express,EXPRESS-022,Passed,src/app.ts,184,
+express,EXPRESS-022,Passed,src/app.ts,188,
+express,EXPRESS-022,Passed,src/app.ts,194,
+express,EXPRESS-022,Passed,src/app.ts,198,
+express,EXPRESS-022,Passed,src/app.ts,204,
+express,EXPRESS-022,Passed,src/app.ts,208,
+express,EXPRESS-022,Passed,src/app.ts,212,
+express,EXPRESS-022,Passed,src/app.ts,218,
+express,EXPRESS-022,Passed,src/app.ts,264,
+express,EXPRESS-022,Passed,src/app.ts,265,
+express,EXPRESS-022,Passed,src/app.ts,268,
+express,EXPRESS-022,Passed,src/app.ts,274,
+express,EXPRESS-022,Passed,src/app.ts,278,
+express,EXPRESS-022,Passed,src/app.ts,282,
+express,EXPRESS-022,Passed,src/app.ts,286,
+express,EXPRESS-022,Passed,src/app.ts,292,
+express,EXPRESS-022,Passed,src/app.ts,296,
+express,EXPRESS-022,Passed,src/app.ts,300,
+express,EXPRESS-022,Passed,src/app.ts,304,
+express,EXPRESS-022,Passed,src/app.ts,308,
+express,EXPRESS-022,Passed,src/app.ts,314,
+express,EXPRESS-022,Passed,src/app.ts,318,
+express,EXPRESS-022,Passed,src/app.ts,322,
+express,EXPRESS-022,Passed,src/app.ts,326,
+express,EXPRESS-022,Passed,src/app.ts,330,
+express,EXPRESS-022,Passed,src/app.ts,334,
+express,EXPRESS-022,Passed,src/app.ts,340,
+express,EXPRESS-022,Passed,src/app.ts,344,
+express,EXPRESS-022,Passed,src/app.ts,348,
+express,EXPRESS-022,Passed,src/app.ts,352,
+express,EXPRESS-022,Passed,src/app.ts,356,
+express,EXPRESS-022,Passed,src/app.ts,360,
+express,EXPRESS-022,Passed,src/app.ts,366,
+express,EXPRESS-022,Passed,src/app.ts,370,
+express,EXPRESS-022,Passed,src/app.ts,374,
+express,EXPRESS-022,Passed,src/app.ts,378,
+express,EXPRESS-022,Passed,src/app.ts,382,
+express,EXPRESS-022,Passed,src/app.ts,386,
+express,EXPRESS-022,Passed,src/app.ts,392,
+express,EXPRESS-022,Passed,src/app.ts,396,
+express,EXPRESS-022,Passed,src/app.ts,400,
+express,EXPRESS-022,Passed,src/app.ts,406,
+express,EXPRESS-022,Passed,src/app.ts,410,
+express,EXPRESS-022,Passed,src/app.ts,414,
+express,EXPRESS-022,Passed,src/app.ts,418,
+express,EXPRESS-022,Passed,src/app.ts,424,
+express,EXPRESS-022,Passed,src/app.ts,435,
+express,EXPRESS-022,Passed,src/app.ts,456,
+express,EXPRESS-022,Passed,src/app.ts,465,
+express,EXPRESS-022,Passed,src/app.ts,492,
+express,EXPRESS-022,Passed,src/app.ts,493,
+express,EXPRESS-022,Passed,src/app.ts,495,
+express,EXPRESS-022,Passed,src/app.ts,507,
+express,EXPRESS-022,Passed,src/app.ts,565,
+express,EXPRESS-022,Passed,src/app.ts,566,
+express,EXPRESS-022,Passed,src/app.ts,567,
+express,EXPRESS-022,Passed,src/app.ts,569,
+express,EXPRESS-022,Passed,src/routes/catalog.routes.ts,6,
+express,EXPRESS-022,Passed,src/routes/catalog.routes.ts,10,
+express,EXPRESS-022,Passed,src/routes/catalog.routes.ts,14,
+express,EXPRESS-022,Open,src/routes/ingest.routes.ts,13,Unresolved argument of express#Router
+express,EXPRESS-022,Passed,src/routes/test-chat.routes.ts,13,
+express,EXPRESS-022,Passed,src/routes/test-chat.routes.ts,166,
+fastify,FASTIFY-005,Passed,src/fastify-app.ts,26,
+fastify,FASTIFY-006,Passed,src/fastify-app.ts,26,
+fastify,FASTIFY-008,Passed,src/fastify-app.ts,38,
+fastify,FASTIFY-011,Passed,src/fastify-app.ts,22,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,63,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,92,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,108,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,117,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,121,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,126,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,130,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,135,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,139,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,144,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,149,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,154,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,159,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,195,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,204,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,214,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,219,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,223,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,228,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,232,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,237,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,241,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,245,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,249,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,253,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,258,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,262,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,266,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,270,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,274,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,278,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,283,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,287,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,291,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,296,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,300,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,304,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,308,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,312,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,316,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,321,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,325,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,329,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,334,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,338,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,342,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,346,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,351,
+fastify,FASTIFY-013,Not applicable,src/fastify-app.ts,361,
+fastify,FASTIFY-014,Open,src/fastify-app.ts,63,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,92,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,108,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,117,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,121,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,126,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,130,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,135,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,139,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,144,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,149,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,154,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,159,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,195,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,204,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,214,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,219,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,223,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,228,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,232,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,237,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,241,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,245,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,249,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,253,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,258,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,262,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,266,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,270,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,274,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,278,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,283,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,287,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,291,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,296,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,300,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,304,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,308,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,312,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,316,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,321,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,325,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,329,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,334,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,338,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,342,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,346,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,351,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/fastify-app.ts,361,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,63,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,92,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,108,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,117,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,121,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,126,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,130,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,135,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,139,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,144,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,149,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,154,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,159,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,195,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,204,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,214,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,219,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,223,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,228,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,232,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,237,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,241,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,245,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,249,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,253,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,258,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,262,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,266,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,270,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,274,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,278,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,283,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,287,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,291,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,296,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,300,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,304,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,308,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,312,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,316,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,321,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,325,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,329,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,334,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,338,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,342,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,346,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,351,
+fastify,FASTIFY-015,Not applicable,src/fastify-app.ts,361,
+fastify,FASTIFY-016,Open,src/fastify-app.ts,63,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,92,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,108,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,117,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,121,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,126,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,130,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,135,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,139,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,144,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,149,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,154,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,159,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,195,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,204,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,214,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,219,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,223,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,228,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,232,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,237,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,241,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,245,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,249,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,253,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,258,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,262,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,266,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,270,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,274,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,278,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,283,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,287,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,291,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,296,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,300,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,304,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,308,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,312,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,316,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,321,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,325,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,329,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,334,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,338,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,342,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,346,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,351,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/fastify-app.ts,361,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-017,Passed,src/fastify-app.ts,38,
+fastify,FASTIFY-018,Not applicable,src/fastify-app.ts,38,
+fastify,FASTIFY-019,Passed,src/fastify-app.ts,38,
+fastify,FASTIFY-021,Open,src/fastify-app.ts,63,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,92,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,117,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,126,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,135,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,159,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,195,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,204,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,214,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,219,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,223,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,228,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,232,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,245,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,249,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,253,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,274,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,278,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,283,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,312,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,316,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,321,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,334,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,351,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/fastify-app.ts,361,Cannot verify fastify#default schema.body
+ioredis,IOREDIS-009,Open,src/services/queue/order-queue.worker.ts,56,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-010,Open,src/services/queue/order-queue.worker.ts,56,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-011,Not applicable,src/services/queue/order-queue.worker.ts,56,
+ioredis,IOREDIS-016,Open,src/services/queue/order-queue.worker.ts,56,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-017,Open,src/services/queue/order-queue.worker.ts,56,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,src/services/queue/order-queue.worker.ts,56,Cannot verify ioredis#default himportFieldsets
+multer,MULTER-002,Passed,src/middleware/upload.middleware.ts,15,
+multer,MULTER-003,Passed,src/middleware/upload.middleware.ts,15,
+multer,MULTER-004,Open,src/middleware/upload.middleware.ts,15,Cannot verify multer#default limits.fileSize
+multer,MULTER-005,Passed,src/middleware/upload.middleware.ts,15,
+multer,MULTER-006,Passed,src/middleware/upload.middleware.ts,15,
+multer,MULTER-007,Passed,src/middleware/upload.middleware.ts,15,
+multer,MULTER-008,Passed,src/middleware/upload.middleware.ts,15,
+multer,MULTER-009,Open,src/middleware/upload.middleware.ts,15,Cannot verify multer#default fileFilter
+next,NEXT-ACTION-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,44,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,81,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/auth/logout/route.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/products/[id]/route.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/vendor/orders/route.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,4,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/layout.tsx,23,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/layout.tsx,30,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/login/page.tsx,5,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/page.tsx,5,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/page.tsx,6,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/sell-sheet/page.tsx,17,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,9,
+next,NEXT-ACTION-001,Not applicable,dashboard/app/website/page.tsx,112,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/add-vendor-modal.tsx,23,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/dispatch-queue.tsx,25,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/edit-vendor-modal.tsx,33,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/gps-pindrop-map.tsx,21,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/live-whatsapp-demo-cockpit.tsx,27,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/loading-slip-document.tsx,23,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/metrics-strip.tsx,11,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/quick-catalog.tsx,23,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/tenant-banner.tsx,15,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/upload-product-modal.tsx,58,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/vendor-dashboard.tsx,135,
+next,NEXT-ACTION-001,Not applicable,dashboard/components/waybill-preview-modal.tsx,15,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/auth/access.ts,2,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/auth/access.ts,5,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/auth/access.ts,21,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/auth/browser.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/auth/config.ts,1,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/auth/server.ts,4,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/local-backend.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/mock-data.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/mock-data.ts,32,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/mock-data.ts,214,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/mock-data.ts,484,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/mock-data.ts,523,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/mock-data.ts,745,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/mock-data.ts,868,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/supabase/client.ts,3,
+next,NEXT-ACTION-001,Not applicable,dashboard/lib/supabase/server.ts,4,
+next,NEXT-ACTION-001,Not applicable,dashboard/middleware.ts,4,
+next,NEXT-ACTION-001,Not applicable,dashboard/middleware.ts,42,
+next,NEXT-ACTION-001,Not applicable,dashboard/tailwind.config.ts,48,
+next,NEXT-APP-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/auth/logout/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/products/[id]/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/vendor/orders/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-APP-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-BUILD-001,Not applicable,dashboard/package.json,1,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,44,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,81,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/auth/logout/route.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/products/[id]/route.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/vendor/orders/route.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,4,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/layout.tsx,23,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/layout.tsx,30,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/login/page.tsx,5,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/page.tsx,5,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/page.tsx,6,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/sell-sheet/page.tsx,17,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,9,
+next,NEXT-CACHE-001,Not applicable,dashboard/app/website/page.tsx,112,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/add-vendor-modal.tsx,23,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/dispatch-queue.tsx,25,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/edit-vendor-modal.tsx,33,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/gps-pindrop-map.tsx,21,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/live-whatsapp-demo-cockpit.tsx,27,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/loading-slip-document.tsx,23,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/metrics-strip.tsx,11,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/quick-catalog.tsx,23,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/tenant-banner.tsx,15,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/upload-product-modal.tsx,58,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/vendor-dashboard.tsx,135,
+next,NEXT-CACHE-001,Not applicable,dashboard/components/waybill-preview-modal.tsx,15,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/auth/access.ts,2,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/auth/access.ts,5,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/auth/access.ts,21,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/auth/browser.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/auth/config.ts,1,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/auth/server.ts,4,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/local-backend.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/mock-data.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/mock-data.ts,32,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/mock-data.ts,214,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/mock-data.ts,484,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/mock-data.ts,523,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/mock-data.ts,745,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/mock-data.ts,868,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/supabase/client.ts,3,
+next,NEXT-CACHE-001,Not applicable,dashboard/lib/supabase/server.ts,4,
+next,NEXT-CACHE-001,Not applicable,dashboard/middleware.ts,4,
+next,NEXT-CACHE-001,Not applicable,dashboard/middleware.ts,42,
+next,NEXT-CACHE-001,Not applicable,dashboard/tailwind.config.ts,48,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/layout.tsx,23,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-CONFIG-001,Not applicable,dashboard/next.config.js,1,
+next,NEXT-CONFIG-002,Not applicable,dashboard/next.config.js,1,
+next,NEXT-CONFIG-003,Not applicable,dashboard/next.config.js,1,
+next,NEXT-EXPORT-001,Not applicable,dashboard/next.config.js,1,
+next,NEXT-FETCH-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-FETCH-001,Not applicable,dashboard/app/layout.tsx,1,
+next,NEXT-FETCH-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-FETCH-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-FETCH-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-FETCH-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-FETCH-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-GROUP-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-GROUP-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-GROUP-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-GROUP-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-GROUP-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,44,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,81,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/auth/logout/route.ts,3,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,3,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/products/[id]/route.ts,3,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,3,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,3,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/vendor/orders/route.ts,3,
+next,NEXT-HANDLER-001,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,4,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,44,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,81,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/auth/logout/route.ts,3,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,3,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/products/[id]/route.ts,3,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,3,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,3,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/vendor/orders/route.ts,3,
+next,NEXT-ISR-001,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,4,
+next,NEXT-LAYOUT-001,Not applicable,dashboard/app/layout.tsx,1,
+next,NEXT-LOCALE-001,Not applicable,dashboard/next.config.js,1,
+next,NEXT-META-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-META-001,Not applicable,dashboard/app/layout.tsx,23,
+next,NEXT-META-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-META-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-META-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-META-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-META-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-MIG-001,Not applicable,dashboard/package.json,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/auth/logout/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/products/[id]/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/vendor/orders/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/layout.tsx,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-RSC-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-RSC-001,Not applicable,dashboard/lib/auth/access.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/lib/auth/config.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/lib/auth/server.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/lib/local-backend.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/lib/mock-data.ts,1,
+next,NEXT-RSC-001,Not applicable,dashboard/middleware.ts,1,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,44,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/ai/bridge/route.ts,81,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/auth/logout/route.ts,3,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,3,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/products/[id]/route.ts,3,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,3,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,3,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/vendor/orders/route.ts,3,
+next,NEXT-RUNTIME-001,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,4,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/ai/bridge/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/auth/logout/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/orders/[id]/status/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/products/[id]/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/v1/vendors/[id]/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/vendor/orders/[id]/status/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/vendor/orders/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/api/vendor/payouts/export/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/layout.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,dashboard/app/access-denied/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,dashboard/app/login/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,dashboard/app/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,dashboard/app/sell-sheet/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,dashboard/app/waybill/[orderRef]/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,dashboard/app/website/page.tsx,1,
+next,NEXT-TARGET-001,Not applicable,dashboard/next.config.js,1,
+next,NEXT-WORKSPACE-001,Not applicable,dashboard/next.config.js,1,
+pg,PG-002,Open,src/database/db.ts,145,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/database/db.ts,257,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/database/db.ts,145,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/database/db.ts,257,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/database/db.ts,145,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/database/db.ts,257,Unresolved argument of pg#Pool
+pg,PG-008,Open,src/database/db.ts,145,Cannot verify pg#Pool text
+pg,PG-008,Open,src/database/db.ts,257,Cannot verify pg#Pool text
+pg,PG-009,Not applicable,src/database/db.ts,145,
+pg,PG-009,Not applicable,src/database/db.ts,257,
+pg,PG-010,Open,src/database/db.ts,145,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/database/db.ts,257,Unresolved argument of pg#Pool
+pg,PG-018,Not applicable,src/database/db.ts,291,
+pg,PG-019,Open,src/database/db.ts,145,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/database/db.ts,257,Unresolved argument of pg#Pool
+pg,PG-021,Not applicable,src/database/db.ts,145,
+pg,PG-021,Not applicable,src/database/db.ts,257,
+pg,PG-022,Not applicable,src/database/db.ts,291,
+react,REACT-016,Not applicable,dashboard/components/edit-vendor-modal.tsx,66,
+react,REACT-016,Not applicable,dashboard/components/gps-pindrop-map.tsx,46,
+react,REACT-016,Not applicable,dashboard/components/gps-pindrop-map.tsx,99,
+react,REACT-016,Not applicable,dashboard/components/gps-pindrop-map.tsx,181,
+react,REACT-016,Not applicable,dashboard/components/quick-catalog.tsx,39,
+react,REACT-016,Not applicable,dashboard/components/vendor-dashboard.tsx,213,
+react,REACT-017,Not applicable,dashboard/components/vendor-dashboard.tsx,219,
+react,REACT-018,Not applicable,dashboard/components/edit-vendor-modal.tsx,66,
+react,REACT-018,Not applicable,dashboard/components/gps-pindrop-map.tsx,46,
+react,REACT-018,Not applicable,dashboard/components/gps-pindrop-map.tsx,99,
+react,REACT-018,Not applicable,dashboard/components/gps-pindrop-map.tsx,181,
+react,REACT-018,Not applicable,dashboard/components/quick-catalog.tsx,39,
+react,REACT-018,Not applicable,dashboard/components/vendor-dashboard.tsx,213,
+react,REACT-018,Not applicable,dashboard/components/vendor-dashboard.tsx,219,
+vitest,VITEST-001,Passed,tests/admin-access.test.ts,17,
+vitest,VITEST-001,Passed,tests/admin-access.test.ts,22,
+vitest,VITEST-001,Passed,tests/admin-access.test.ts,23,
+vitest,VITEST-001,Passed,tests/admin-access.test.ts,41,
+vitest,VITEST-001,Passed,tests/admin-api-guard.test.ts,16,
+vitest,VITEST-001,Passed,tests/admin-api-guard.test.ts,17,
+vitest,VITEST-001,Passed,tests/business-routing-audit.test.ts,14,
+vitest,VITEST-001,Passed,tests/business-routing-audit.test.ts,26,
+vitest,VITEST-001,Passed,tests/geofence-freight.test.ts,162,
+vitest,VITEST-001,Passed,tests/geofence-freight.test.ts,206,
+vitest,VITEST-001,Passed,tests/geofence-freight.test.ts,263,
+vitest,VITEST-001,Passed,tests/higiene-fungus-catalog.test.ts,50,
+vitest,VITEST-001,Passed,tests/higiene-fungus-catalog.test.ts,77,
+vitest,VITEST-001,Passed,tests/higiene-fungus-catalog.test.ts,99,
+vitest,VITEST-001,Passed,tests/higiene-fungus-catalog.test.ts,100,
+vitest,VITEST-001,Passed,tests/higiene-fungus-catalog.test.ts,101,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,46,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,75,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,95,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,116,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,136,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,156,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,176,
+vitest,VITEST-001,Passed,tests/lcsh-construction-routing.test.ts,202,
+vitest,VITEST-001,Passed,tests/meta-webhook.test.ts,204,
+vitest,VITEST-001,Passed,tests/meta-webhook.test.ts,280,
+vitest,VITEST-001,Passed,tests/meta-webhook.test.ts,360,
+vitest,VITEST-001,Passed,tests/multi-tenant-virtual-numbers-and-appointments.test.ts,228,
+vitest,VITEST-001,Passed,tests/order-queue.test.ts,19,
+vitest,VITEST-001,Passed,tests/order-queue.test.ts,67,
+vitest,VITEST-001,Passed,tests/order-queue.test.ts,88,
+vitest,VITEST-001,Passed,tests/order-queue.test.ts,110,
+vitest,VITEST-001,Passed,tests/order-queue.test.ts,140,
+vitest,VITEST-001,Passed,tests/payfast-itn-webhook.test.ts,201,
+vitest,VITEST-001,Passed,tests/supplier-delivery-accounting-sync.test.ts,61,
+vitest,VITEST-001,Passed,tests/supplier-delivery-accounting-sync.test.ts,95,
+vitest,VITEST-001,Passed,tests/supplier-delivery-accounting-sync.test.ts,128,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,79,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,112,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,113,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,160,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,161,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,215,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,256,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,295,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,344,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,345,
+vitest,VITEST-001,Passed,tests/vendor-product-ingestion.test.ts,413,
+vitest,VITEST-001,Passed,tests/whatsapp-transport-audit.test.ts,12,
+vitest,VITEST-001,Passed,tests/whatsapp-transport-audit.test.ts,13,
+vitest,VITEST-001,Passed,tests/whatsapp-transport-audit.test.ts,35,
+vitest,VITEST-001,Passed,tests/whatsapp-transport-audit.test.ts,36,
+vitest,VITEST-002,Passed,tests/admin-access.test.ts,8,
+vitest,VITEST-002,Passed,tests/admin-api-guard.test.ts,5,
+vitest,VITEST-002,Passed,tests/admin-api-guard.test.ts,6,
+vitest,VITEST-002,Passed,tests/business-routing-audit.test.ts,7,
+vitest,VITEST-002,Passed,tests/cape-aggregator.test.ts,12,
+vitest,VITEST-002,Passed,tests/express-admin-guard.test.ts,5,
+vitest,VITEST-002,Passed,tests/express-admin-guard.test.ts,8,
+vitest,VITEST-002,Passed,tests/fastify-webhook.test.ts,10,
+vitest,VITEST-002,Passed,tests/fastify-webhook.test.ts,15,
+vitest,VITEST-002,Passed,tests/geofence-freight.test.ts,15,
+vitest,VITEST-002,Passed,tests/higiene-fungus-catalog.test.ts,21,
+vitest,VITEST-002,Passed,tests/http-api.test.ts,12,
+vitest,VITEST-002,Passed,tests/http-api.test.ts,24,
+vitest,VITEST-002,Passed,tests/lcsh-construction-routing.test.ts,20,
+vitest,VITEST-002,Passed,tests/meta-webhook.test.ts,14,
+vitest,VITEST-002,Passed,tests/meta-webhook.test.ts,19,
+vitest,VITEST-002,Passed,tests/mor-revenue-engine.test.ts,15,
+vitest,VITEST-002,Passed,tests/mor-revenue-engine.test.ts,20,
+vitest,VITEST-002,Passed,tests/mor-revenue-engine.test.ts,24,
+vitest,VITEST-002,Passed,tests/order-queue.test.ts,13,
+vitest,VITEST-002,Passed,tests/payfast-itn-webhook.test.ts,15,
+vitest,VITEST-002,Passed,tests/payfast-itn-webhook.test.ts,20,
+vitest,VITEST-002,Passed,tests/payout-batching.test.ts,12,
+vitest,VITEST-002,Passed,tests/payout-batching.test.ts,17,
+vitest,VITEST-002,Passed,tests/state-machine.test.ts,10,
+vitest,VITEST-002,Passed,tests/supplier-delivery-accounting-sync.test.ts,23,
+vitest,VITEST-002,Passed,tests/supplier-delivery-accounting-sync.test.ts,28,
+vitest,VITEST-002,Passed,tests/supplier-delivery-accounting-sync.test.ts,33,
+vitest,VITEST-002,Passed,tests/vendor-product-ingestion.test.ts,15,
+vitest,VITEST-002,Passed,tests/whatsapp-transport-audit.test.ts,6,
+vitest,VITEST-002,Passed,tests/xero-engine.test.ts,55,
+vitest,VITEST-002,Passed,tests/xero-engine.test.ts,64,
+zod,ZOD-027,Passed,src/config/env.ts,7,
+zod,ZOD-027,Passed,src/controllers/ingest.controller.ts,6,
+zod,ZOD-029,Passed,src/config/env.ts,9,
+zod,ZOD-029,Passed,src/config/env.ts,18,
+zod,ZOD-029,Passed,src/config/env.ts,62,
+zod,ZOD-029,Passed,src/config/env.ts,71,
+zod,ZOD-029,Passed,src/controllers/ingest.controller.ts,15,
+zod,ZOD-029,Passed,src/controllers/ingest.controller.ts,16,
+zod,ZOD-056,Passed,src/config/env.ts,12,
+zod,ZOD-056,Passed,src/config/env.ts,13,
+zod,ZOD-056,Passed,src/config/env.ts,14,
+zod,ZOD-056,Passed,src/config/env.ts,15,
+zod,ZOD-056,Passed,src/config/env.ts,19,
+zod,ZOD-056,Passed,src/config/env.ts,20,
+zod,ZOD-056,Passed,src/config/env.ts,21,
+zod,ZOD-056,Passed,src/config/env.ts,22,
+zod,ZOD-056,Passed,src/config/env.ts,23,
+zod,ZOD-056,Passed,src/config/env.ts,24,
+zod,ZOD-056,Passed,src/config/env.ts,27,
+zod,ZOD-056,Passed,src/config/env.ts,28,
+zod,ZOD-056,Passed,src/config/env.ts,29,
+zod,ZOD-056,Passed,src/config/env.ts,30,
+zod,ZOD-056,Passed,src/config/env.ts,33,
+zod,ZOD-056,Passed,src/config/env.ts,34,
+zod,ZOD-056,Passed,src/config/env.ts,35,
+zod,ZOD-056,Passed,src/config/env.ts,38,
+zod,ZOD-056,Passed,src/config/env.ts,39,
+zod,ZOD-056,Passed,src/config/env.ts,40,
+zod,ZOD-056,Passed,src/config/env.ts,41,
+zod,ZOD-056,Passed,src/config/env.ts,42,
+zod,ZOD-056,Passed,src/config/env.ts,43,
+zod,ZOD-056,Passed,src/config/env.ts,44,
+zod,ZOD-056,Passed,src/config/env.ts,45,
+zod,ZOD-056,Passed,src/config/env.ts,46,
+zod,ZOD-056,Passed,src/config/env.ts,49,
+zod,ZOD-056,Passed,src/config/env.ts,50,
+zod,ZOD-056,Passed,src/config/env.ts,53,
+zod,ZOD-056,Passed,src/config/env.ts,56,
+zod,ZOD-056,Passed,src/config/env.ts,59,
+zod,ZOD-056,Passed,src/config/env.ts,60,
+zod,ZOD-056,Passed,src/config/env.ts,61,
+zod,ZOD-056,Passed,src/config/env.ts,63,
+zod,ZOD-056,Passed,src/config/env.ts,64,
+zod,ZOD-056,Passed,src/config/env.ts,65,
+zod,ZOD-056,Passed,src/config/env.ts,69,
+zod,ZOD-056,Passed,src/config/env.ts,70,
+zod,ZOD-056,Passed,src/config/env.ts,73,
+zod,ZOD-056,Passed,src/config/env.ts,79,
+zod,ZOD-056,Passed,src/config/env.ts,80,
+zod,ZOD-056,Passed,src/config/env.ts,81,
+zod,ZOD-056,Passed,src/config/env.ts,84,
+zod,ZOD-056,Passed,src/config/env.ts,87,
+zod,ZOD-056,Passed,src/controllers/ingest.controller.ts,7,
+zod,ZOD-056,Passed,src/controllers/ingest.controller.ts,9,
+zod,ZOD-056,Passed,src/controllers/ingest.controller.ts,10,
+zod,ZOD-056,Passed,src/controllers/ingest.controller.ts,11,
+zod,ZOD-056,Passed,src/controllers/ingest.controller.ts,12,
+zod,ZOD-056,Passed,src/controllers/ingest.controller.ts,13,
+zod,ZOD-056,Passed,src/controllers/ingest.controller.ts,14,

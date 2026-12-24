@@ -1,0 +1,15 @@
+library,rule,outcome,file,line,reason
+nodemailer,NODEMAILER-002,Passed,src/mail.ts,66,
+nodemailer,NODEMAILER-002,Passed,tests/mail.test.ts,45,
+nodemailer,NODEMAILER-003,Open,src/mail.ts,66,Cannot verify nodemailer#default.createTransport SES.ses
+nodemailer,NODEMAILER-003,Open,tests/mail.test.ts,45,Cannot verify nodemailer#default.createTransport SES.ses
+nodemailer,NODEMAILER-004,Open,src/mail.ts,66,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-004,Open,tests/mail.test.ts,45,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-007,Open,src/mail.ts,66,Cannot verify nodemailer#default.createTransport pool
+nodemailer,NODEMAILER-007,Open,tests/mail.test.ts,45,Cannot verify nodemailer#default.createTransport pool
+nodemailer,NODEMAILER-008,Open,src/mail.ts,66,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-008,Open,tests/mail.test.ts,45,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-009,Open,src/mail.ts,66,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-009,Open,tests/mail.test.ts,45,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-010,Open,src/mail.ts,66,Cannot verify nodemailer#default.createTransport tls
+nodemailer,NODEMAILER-010,Passed,tests/mail.test.ts,45,

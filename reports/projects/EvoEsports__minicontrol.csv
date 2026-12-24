@@ -1,0 +1,20 @@
+library,rule,outcome,file,line,reason
+mysql2,MYSQL2-001,Passed,package.json,1,
+pg,PG-001,Passed,trakman.ts,16,
+pg,PG-003,Passed,package.json,1,
+pg,PG-004,Open,trakman.ts,16,Unresolved condition argument of pg#default.Client
+pg,PG-006,Open,trakman.ts,16,Unresolved argument of pg#default.Client
+pg,PG-008,Open,trakman.ts,16,Cannot verify pg#default.Client text
+pg,PG-009,Passed,trakman.ts,16,
+pg,PG-010,Open,trakman.ts,16,Unresolved condition argument of pg#default.Client
+pg,PG-011,Open,trakman.ts,12,Cannot verify pg#default.Client sslnegotiation
+pg,PG-014,Not applicable,trakman.ts,12,
+pg,PG-015,Passed,trakman.ts,73,
+pg,PG-016,Passed,trakman.ts,186,
+pg,PG-020,Passed,trakman.ts,16,
+@sentry/node,SENTRY-NODE-001,Not applicable,package.json,1,
+@sentry/node,SENTRY-NODE-007,Not applicable,core/sentry.ts,8,
+sequelize,SEQUELIZE-001,Passed,package.json,1,
+sequelize,SEQUELIZE-005,Open,migrate.ts,5,Cannot verify sequelize#Sequelize operatorsAliases
+sequelize,SEQUELIZE-009,Open,migrate.ts,5,Cannot verify sequelize#Sequelize dialect
+sequelize,SEQUELIZE-010,Open,migrate.ts,5,Cannot verify sequelize#Sequelize timezone

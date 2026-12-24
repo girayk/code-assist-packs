@@ -1,0 +1,43 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,lib/providers/s3.service.ts,62,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,lib/providers/s3.service.ts,89,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,lib/providers/s3.service.ts,99,Cannot verify @aws-sdk/client-s3#ListObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,lib/providers/s3.service.ts,110,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,lib/providers/s3.service.ts,139,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,lib/providers/s3.service.ts,177,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Passed,lib/providers/s3.service.ts,62,
+@aws-sdk/client-s3,AWS-S3-005,Passed,lib/providers/s3.service.ts,89,
+@aws-sdk/client-s3,AWS-S3-005,Open,lib/providers/s3.service.ts,177,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,lib/providers/s3.service.ts,61,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,lib/providers/s3.service.ts,88,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,lib/providers/s3.service.ts,98,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,lib/providers/s3.service.ts,109,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,lib/providers/s3.service.ts,138,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,lib/providers/s3.service.ts,176,
+@aws-sdk/client-s3,AWS-S3-007,Passed,lib/providers/s3.service.ts,39,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,lib/providers/s3.service.ts,39,
+nodemailer,NODEMAILER-002,Passed,lib/providers/mailer.service.ts,16,
+nodemailer,NODEMAILER-003,Open,lib/providers/mailer.service.ts,16,Cannot verify nodemailer#createTransport SES.ses
+nodemailer,NODEMAILER-004,Open,lib/providers/mailer.service.ts,16,Cannot verify nodemailer#createTransport SES.sesClient
+nodemailer,NODEMAILER-007,Open,lib/providers/mailer.service.ts,16,Cannot verify nodemailer#createTransport pool
+nodemailer,NODEMAILER-008,Open,lib/providers/mailer.service.ts,16,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-009,Open,lib/providers/mailer.service.ts,16,Cannot verify nodemailer#createTransport secure
+nodemailer,NODEMAILER-010,Open,lib/providers/mailer.service.ts,16,Cannot verify nodemailer#createTransport tls
+zod,ZOD-027,Passed,lib/dto/schema/paginated.schema.ts,3,
+zod,ZOD-027,Passed,lib/dto/schema/paginated.schema.ts,8,
+zod,ZOD-027,Passed,lib/dto/schema/paginated.schema.ts,18,
+zod,ZOD-027,Passed,lib/dto/schema/query.schema.ts,5,
+zod,ZOD-029,Passed,lib/dto/schema/query.schema.ts,6,
+zod,ZOD-029,Passed,lib/dto/schema/query.schema.ts,7,
+zod,ZOD-029,Passed,lib/dto/schema/query.schema.ts,8,
+zod,ZOD-031,Passed,lib/dto/schema/paginated.schema.ts,19,
+zod,ZOD-031,Passed,lib/dto/schema/query.schema.ts,12,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,4,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,5,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,9,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,10,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,11,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,12,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,13,
+zod,ZOD-056,Passed,lib/dto/schema/paginated.schema.ts,14,
+zod,ZOD-056,Passed,lib/dto/schema/query.schema.ts,12,

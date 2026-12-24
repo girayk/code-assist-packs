@@ -1,0 +1,41 @@
+library,rule,outcome,file,line,reason
+svelte,SVELTE-001,Passed,package.json,1,
+@sveltejs/kit,SVELTEKIT-001,Passed,package.json,1,
+@sveltejs/kit,SVELTEKIT-002,Open,src/routes/callback/discord/+server.ts,22,Unresolved argument of @sveltejs/kit#error
+@sveltejs/kit,SVELTEKIT-003,Passed,src/routes/callback/discord/+server.ts,52,
+@sveltejs/kit,SVELTEKIT-003,Passed,src/routes/callback/discord/+server.ts,57,
+valibot,VALIBOT-006,Open,src/routes/callback/discord/+server.ts,20,Cannot verify valibot#safeParse ~run
+valibot,VALIBOT-007,Open,src/env.ts,6,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/env.ts,12,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/routes/callback/discord/+server.ts,12,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/routes/subscription.remote.ts,6,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/routes/subscription.remote.ts,11,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-007,Open,src/routes/subscription.remote.ts,12,Cannot verify valibot#pipe ~run
+valibot,VALIBOT-008,Open,src/env.ts,6,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/env.ts,12,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/routes/callback/discord/+server.ts,12,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/routes/subscription.remote.ts,6,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/routes/subscription.remote.ts,11,Unresolved argument of valibot#pipe
+valibot,VALIBOT-008,Open,src/routes/subscription.remote.ts,12,Unresolved argument of valibot#pipe
+valibot,VALIBOT-010,Passed,src/routes/subscription.remote.ts,6,
+valibot,VALIBOT-010,Passed,src/routes/subscription.remote.ts,11,
+valibot,VALIBOT-010,Passed,src/routes/subscription.remote.ts,12,
+valibot,VALIBOT-013,Passed,src/env.ts,8,
+valibot,VALIBOT-013,Passed,src/env.ts,9,
+valibot,VALIBOT-013,Passed,src/env.ts,14,
+valibot,VALIBOT-013,Passed,src/env.ts,15,
+valibot,VALIBOT-013,Passed,src/routes/callback/discord/+server.ts,14,
+valibot,VALIBOT-015,Open,src/env.ts,20,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/env.ts,23,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/env.ts,28,Cannot verify valibot#optional ~run
+valibot,VALIBOT-015,Open,src/env.ts,31,Cannot verify valibot#optional ~run
+valibot,VALIBOT-016,Passed,src/routes/callback/discord/+server.ts,10,
+valibot,VALIBOT-016,Passed,src/routes/subscription.remote.ts,8,
+valibot,VALIBOT-016,Passed,src/routes/subscription.remote.ts,10,
+vite,VITE-005,Passed,package.json,1,
+vitest,VITEST-002,Passed,src/lib/server/patches.test.ts,42,
+vitest,VITEST-002,Passed,src/lib/server/patches.test.ts,47,
+vitest,VITEST-004,Passed,src/lib/server/patches.test.ts,11,
+vitest,VITEST-004,Passed,src/lib/server/patches.test.ts,14,
+vitest,VITEST-004,Passed,src/lib/server/patches.test.ts,23,
+vitest,VITEST-007,Passed,package.json,1,

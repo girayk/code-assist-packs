@@ -1,0 +1,40 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-001,Passed,package.json,1,
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,59,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,86,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,103,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,122,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,137,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,173,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,181,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,190,Cannot verify @aws-sdk/client-s3#ListObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,211,Cannot verify @aws-sdk/client-s3#ListObjectVersionsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/s3.ts,232,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,59,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,86,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,103,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,122,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,137,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,173,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,181,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/s3.ts,232,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,59,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,122,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,138,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,173,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,182,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,191,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,217,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/s3.ts,232,
+@aws-sdk/client-s3,AWS-S3-007,Passed,src/s3.ts,23,
+@aws-sdk/client-s3,AWS-S3-008,Passed,src/s3.ts,23,
+nodemailer,NODEMAILER-001,Passed,package.json,1,
+nodemailer,NODEMAILER-002,Passed,src/ses.ts,164,
+nodemailer,NODEMAILER-003,Not applicable,src/ses.ts,164,
+nodemailer,NODEMAILER-004,Open,src/ses.ts,164,Cannot verify nodemailer#createTransport SES.sesClient
+nodemailer,NODEMAILER-005,Passed,src/ses.ts,164,
+nodemailer,NODEMAILER-007,Passed,src/ses.ts,164,
+nodemailer,NODEMAILER-008,Not applicable,src/ses.ts,164,
+nodemailer,NODEMAILER-009,Passed,src/ses.ts,164,
+nodemailer,NODEMAILER-010,Passed,src/ses.ts,164,
+nodemailer,NODEMAILER-011,Open,src/ses.ts,164,"Cannot verify nodemailer#createTransport otp.code, otp.origin"

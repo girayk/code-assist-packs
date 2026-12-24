@@ -1,0 +1,742 @@
+library,rule,outcome,file,line,reason
+express,EXPRESS-002,Passed,package.json,1,
+express,EXPRESS-017,Passed,src/main.ts,25,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/config/config.module.ts,13,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/config.module.ts,9,
+@nestjs/config,NEST-CONFIG-003,Passed,src/config/config.module.ts,10,
+@nestjs/config,NEST-CONFIG-004,Passed,src/config/config.module.ts,13,
+@nestjs/config,NEST-CONFIG-005,Passed,src/config/config.module.ts,13,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/auth/auth.controller.ts,21,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/health/health.controller.ts,9,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/hiveid/hiveid.controller.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/identity/identity.controller.ts,12,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/jwks/jwks.controller.ts,10,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/mint/mint.controller.ts,16,
+@nestjs/core,NEST-DI-006,Open,src/common/auth/guards/auth.guard.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/common/auth/guards/auth.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/common/auth/guards/role.guard.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.controller.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.middleware.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.middleware.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.middleware.ts,39,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.middleware.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.middleware.ts,41,
+@nestjs/core,NEST-DI-006,Open,src/modules/auth/auth.service.ts,117,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,118,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,119,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,120,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,121,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,122,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,124,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,125,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,126,
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,127,
+@nestjs/core,NEST-DI-006,Open,src/modules/auth/auth.service.ts,128,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/auth/auth.service.ts,129,
+@nestjs/core,NEST-DI-006,Open,src/modules/email/adapters/resend.adapter.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/email/email.service.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/modules/health/health.controller.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/modules/hiveid/hiveid.controller.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/modules/hiveid/hiveid.service.ts,42,
+@nestjs/core,NEST-DI-006,Passed,src/modules/hiveid/hiveid.service.ts,43,
+@nestjs/core,NEST-DI-006,Passed,src/modules/hiveid/hiveid.service.ts,44,
+@nestjs/core,NEST-DI-006,Open,src/modules/hiveid/hiveid.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/hiveid/hiveid.service.ts,46,
+@nestjs/core,NEST-DI-006,Passed,src/modules/hiveid/hiveid.service.ts,47,
+@nestjs/core,NEST-DI-006,Passed,src/modules/hiveid/hiveid.service.ts,48,
+@nestjs/core,NEST-DI-006,Passed,src/modules/identity/identity.controller.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/modules/identity/identity.service.ts,49,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/identity/identity.service.ts,50,
+@nestjs/core,NEST-DI-006,Open,src/modules/identity/identity.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/identity/identity.service.ts,52,
+@nestjs/core,NEST-DI-006,Passed,src/modules/identity/identity.service.ts,53,
+@nestjs/core,NEST-DI-006,Passed,src/modules/mint/mint.controller.ts,18,
+@nestjs/core,NEST-DI-006,Open,src/modules/mint/mint.service.ts,47,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/services/refresh-token.service.ts,35,
+@nestjs/core,NEST-DI-006,Passed,src/storage/postgres-auth-code.storage.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/storage/postgres-provider.storage.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/storage/postgres-provisioner-provider.storage.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/storage/postgres-refresh-token.storage.ts,9,
+@nestjs/core,NEST-DI-006,Passed,src/storage/postgres-user-provider.storage.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/storage/postgres-user-provisioner.storage.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/storage/postgres-user.storage.ts,60,
+@nestjs/core,NEST-DI-006,Passed,src/storage/storage.module.ts,53,
+@nestjs/core,NEST-DI-009,Open,src/common/auth/guards/auth.guard.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/common/auth/guards/auth.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/common/auth/guards/role.guard.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.controller.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.middleware.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.middleware.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.middleware.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.middleware.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.middleware.ts,41,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,117,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,118,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,119,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,120,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,121,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,122,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,124,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,125,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,126,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,127,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,128,
+@nestjs/core,NEST-DI-009,Passed,src/modules/auth/auth.service.ts,129,
+@nestjs/core,NEST-DI-009,Open,src/modules/email/adapters/resend.adapter.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/modules/email/email.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/modules/health/health.controller.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.controller.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.service.ts,42,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.service.ts,47,
+@nestjs/core,NEST-DI-009,Passed,src/modules/hiveid/hiveid.service.ts,48,
+@nestjs/core,NEST-DI-009,Passed,src/modules/identity/identity.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/modules/identity/identity.service.ts,49,
+@nestjs/core,NEST-DI-009,Passed,src/modules/identity/identity.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,src/modules/identity/identity.service.ts,51,
+@nestjs/core,NEST-DI-009,Passed,src/modules/identity/identity.service.ts,52,
+@nestjs/core,NEST-DI-009,Passed,src/modules/identity/identity.service.ts,53,
+@nestjs/core,NEST-DI-009,Passed,src/modules/mint/mint.controller.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/modules/mint/mint.service.ts,47,
+@nestjs/core,NEST-DI-009,Passed,src/services/refresh-token.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/storage/postgres-auth-code.storage.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/storage/postgres-provider.storage.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/storage/postgres-provisioner-provider.storage.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/storage/postgres-refresh-token.storage.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/storage/postgres-user-provider.storage.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/storage/postgres-user-provisioner.storage.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/storage/postgres-user.storage.ts,60,
+@nestjs/core,NEST-DI-009,Passed,src/storage/storage.module.ts,53,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,src/modules/auth/auth.module.ts,26,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,src/modules/auth/auth.module.ts,27,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,src/modules/auth/auth.module.ts,26,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,src/modules/auth/auth.module.ts,27,
+@nestjs/core,NEST-GLOBAL-003,Passed,src/modules/auth/auth.module.ts,26,
+@nestjs/core,NEST-GLOBAL-003,Passed,src/modules/auth/auth.module.ts,27,
+@nestjs/core,NEST-GUARD-001,Passed,src/modules/mint/mint.controller.ts,22,
+@nestjs/jwt,NEST-JWT-001,Open,src/common/auth/signJwt.ts,60,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-001,Open,src/common/auth/signJwt.ts,67,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-002,Passed,src/app.module.ts,26,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/common/auth/signJwt.ts,60,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/common/auth/signJwt.ts,67,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/common/auth/verifyJwt.ts,61,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/common/auth/verifyJwt.ts,80,
+@nestjs/jwt,NEST-JWT-006,Open,src/app.module.ts,26,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@nestjs/core,NEST-LIFE-001,Passed,src/main.ts,26,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,26,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,29,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,30,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-MOD-001,Open,src/config/config.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,26,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,29,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,30,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-MOD-002,Open,src/config/config.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,26,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,29,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,30,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-MOD-003,Open,src/config/config.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,26,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,29,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,30,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-MOD-004,Open,src/config/config.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,26,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,28,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,29,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,30,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,31,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,32,
+@nestjs/core,NEST-MOD-005,Open,src/config/config.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/auth/auth.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/hiveid/hiveid.module.ts,14,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/identity/identity.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/audit/audit.module.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/auth/auth.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/auth/auth.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/auth/auth.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/auth/auth.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/auth/auth.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/email/email.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/email/email.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/hiveid/hiveid.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/identity/identity.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/mint/mint.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/persons/persons-client.module.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,32,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,33,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,34,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/storage/storage.module.ts,41,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/auth/auth.module.ts,21,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/health/health.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/hiveid/hiveid.module.ts,15,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/identity/identity.module.ts,13,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/jwks/jwks.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/mint/mint.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/modules/audit/audit.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,src/modules/auth/auth.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/modules/email/email.module.ts,19,
+@nestjs/core,NEST-MOD-008,Passed,src/modules/identity/identity.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/modules/persons/persons-client.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,29,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,30,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,31,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,32,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,33,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,34,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,src/storage/storage.module.ts,50,
+@nestjs/core,NEST-MW-001,Passed,src/modules/auth/auth.module.ts,33,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/core,NEST-PRV-001,Passed,src/modules/auth/auth.module.ts,26,
+@nestjs/core,NEST-PRV-001,Passed,src/modules/auth/auth.module.ts,27,
+@nestjs/core,NEST-PRV-001,Passed,src/modules/email/email.module.ts,13,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,29,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,30,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,31,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,32,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,33,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,34,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,35,
+@nestjs/core,NEST-PRV-001,Passed,src/storage/storage.module.ts,41,
+@nestjs/core,NEST-REFLECTOR-001,Open,src/common/auth/guards/auth.guard.ts,18,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/common/auth/guards/auth.guard.ts,53,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-002,Open,src/common/auth/guards/role.guard.ts,14,Unresolved argument of @nestjs/core#Reflector
+pg,PG-002,Open,src/modules/health/health.controller.ts,32,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-auth-code.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-auth-code.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-auth-code.storage.ts,29,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-auth-code.storage.ts,34,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-auth-code.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,30,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,57,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,68,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,74,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provisioner-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provisioner-provider.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provisioner-provider.storage.ts,35,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provisioner-provider.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provisioner-provider.storage.ts,65,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-provisioner-provider.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,59,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,66,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,79,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,89,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-refresh-token.storage.ts,95,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provider.storage.ts,17,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provider.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provider.storage.ts,64,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provider.storage.ts,76,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provider.storage.ts,111,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provisioner.storage.ts,16,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provisioner.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provisioner.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user-provisioner.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,63,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,72,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,114,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,130,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,147,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,159,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,170,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,191,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,220,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,232,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,240,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,288,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,295,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,312,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,338,Unresolved argument of pg#Pool
+pg,PG-002,Open,src/storage/postgres-user.storage.ts,374,Unresolved argument of pg#Pool
+pg,PG-003,Passed,package.json,1,
+pg,PG-005,Open,src/modules/health/health.controller.ts,32,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-auth-code.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-auth-code.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-auth-code.storage.ts,29,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-auth-code.storage.ts,34,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-auth-code.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,30,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,57,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,68,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,74,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provisioner-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provisioner-provider.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provisioner-provider.storage.ts,35,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provisioner-provider.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provisioner-provider.storage.ts,65,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-provisioner-provider.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,59,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,66,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,79,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,89,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-refresh-token.storage.ts,95,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provider.storage.ts,17,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provider.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provider.storage.ts,64,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provider.storage.ts,76,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provider.storage.ts,111,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provisioner.storage.ts,16,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provisioner.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provisioner.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user-provisioner.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,63,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,72,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,114,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,130,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,147,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,159,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,170,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,191,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,220,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,232,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,240,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,288,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,295,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,312,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,338,Unresolved argument of pg#Pool
+pg,PG-005,Open,src/storage/postgres-user.storage.ts,374,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/modules/health/health.controller.ts,32,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-auth-code.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-auth-code.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-auth-code.storage.ts,29,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-auth-code.storage.ts,34,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-auth-code.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,30,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,57,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,68,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,74,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provisioner-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provisioner-provider.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provisioner-provider.storage.ts,35,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provisioner-provider.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provisioner-provider.storage.ts,65,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-provisioner-provider.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,59,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,66,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,79,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,89,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-refresh-token.storage.ts,95,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provider.storage.ts,17,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provider.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provider.storage.ts,64,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provider.storage.ts,76,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provider.storage.ts,111,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provisioner.storage.ts,16,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provisioner.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provisioner.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user-provisioner.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,63,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,72,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,114,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,130,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,147,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,159,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,170,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,191,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,220,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,232,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,240,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,288,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,295,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,312,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,338,Unresolved argument of pg#Pool
+pg,PG-006,Open,src/storage/postgres-user.storage.ts,374,Unresolved argument of pg#Pool
+pg,PG-008,Open,src/modules/health/health.controller.ts,32,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-auth-code.storage.ts,13,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-auth-code.storage.ts,20,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-auth-code.storage.ts,29,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-auth-code.storage.ts,34,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-auth-code.storage.ts,46,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,13,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,30,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,50,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,57,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,68,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,74,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,88,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provider.storage.ts,99,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provisioner-provider.storage.ts,13,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provisioner-provider.storage.ts,24,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provisioner-provider.storage.ts,35,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provisioner-provider.storage.ts,49,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provisioner-provider.storage.ts,65,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-provisioner-provider.storage.ts,73,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,20,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,39,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,50,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,59,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,66,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,73,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,79,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,89,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-refresh-token.storage.ts,95,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provider.storage.ts,17,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provider.storage.ts,46,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provider.storage.ts,64,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provider.storage.ts,76,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provider.storage.ts,88,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provider.storage.ts,99,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provider.storage.ts,111,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provisioner.storage.ts,16,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provisioner.storage.ts,24,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provisioner.storage.ts,39,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user-provisioner.storage.ts,49,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,63,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,72,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,88,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,114,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,130,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,147,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,159,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,170,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,191,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,220,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,232,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,240,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,288,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,295,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,312,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,338,Cannot verify pg#Pool text
+pg,PG-008,Open,src/storage/postgres-user.storage.ts,374,Cannot verify pg#Pool text
+pg,PG-009,Not applicable,src/modules/health/health.controller.ts,32,
+pg,PG-009,Not applicable,src/storage/postgres-auth-code.storage.ts,13,
+pg,PG-009,Not applicable,src/storage/postgres-auth-code.storage.ts,20,
+pg,PG-009,Not applicable,src/storage/postgres-auth-code.storage.ts,29,
+pg,PG-009,Not applicable,src/storage/postgres-auth-code.storage.ts,34,
+pg,PG-009,Not applicable,src/storage/postgres-auth-code.storage.ts,46,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,13,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,30,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,50,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,57,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,68,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,74,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,88,
+pg,PG-009,Not applicable,src/storage/postgres-provider.storage.ts,99,
+pg,PG-009,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,13,
+pg,PG-009,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,24,
+pg,PG-009,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,35,
+pg,PG-009,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,49,
+pg,PG-009,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,65,
+pg,PG-009,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,73,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,20,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,39,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,50,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,59,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,66,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,73,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,79,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,89,
+pg,PG-009,Not applicable,src/storage/postgres-refresh-token.storage.ts,95,
+pg,PG-009,Not applicable,src/storage/postgres-user-provider.storage.ts,17,
+pg,PG-009,Not applicable,src/storage/postgres-user-provider.storage.ts,46,
+pg,PG-009,Not applicable,src/storage/postgres-user-provider.storage.ts,64,
+pg,PG-009,Not applicable,src/storage/postgres-user-provider.storage.ts,76,
+pg,PG-009,Not applicable,src/storage/postgres-user-provider.storage.ts,88,
+pg,PG-009,Not applicable,src/storage/postgres-user-provider.storage.ts,99,
+pg,PG-009,Not applicable,src/storage/postgres-user-provider.storage.ts,111,
+pg,PG-009,Not applicable,src/storage/postgres-user-provisioner.storage.ts,16,
+pg,PG-009,Not applicable,src/storage/postgres-user-provisioner.storage.ts,24,
+pg,PG-009,Not applicable,src/storage/postgres-user-provisioner.storage.ts,39,
+pg,PG-009,Not applicable,src/storage/postgres-user-provisioner.storage.ts,49,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,63,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,72,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,88,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,114,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,130,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,147,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,159,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,170,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,191,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,220,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,232,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,240,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,288,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,295,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,312,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,338,
+pg,PG-009,Not applicable,src/storage/postgres-user.storage.ts,374,
+pg,PG-010,Open,src/modules/health/health.controller.ts,32,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-auth-code.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-auth-code.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-auth-code.storage.ts,29,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-auth-code.storage.ts,34,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-auth-code.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,30,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,57,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,68,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,74,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provisioner-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provisioner-provider.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provisioner-provider.storage.ts,35,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provisioner-provider.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provisioner-provider.storage.ts,65,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-provisioner-provider.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,59,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,66,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,79,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,89,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-refresh-token.storage.ts,95,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provider.storage.ts,17,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provider.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provider.storage.ts,64,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provider.storage.ts,76,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provider.storage.ts,111,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provisioner.storage.ts,16,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provisioner.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provisioner.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user-provisioner.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,63,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,72,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,114,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,130,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,147,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,159,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,170,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,191,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,220,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,232,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,240,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,288,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,295,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,312,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,338,Unresolved argument of pg#Pool
+pg,PG-010,Open,src/storage/postgres-user.storage.ts,374,Unresolved argument of pg#Pool
+pg,PG-012,Passed,scripts/hash-plaintext-passwords.mjs,34,
+pg,PG-017,Passed,scripts/hash-plaintext-passwords.mjs,34,
+pg,PG-018,Passed,scripts/hash-plaintext-passwords.mjs,67,
+pg,PG-018,Not applicable,src/storage/storage.module.ts,56,
+pg,PG-019,Open,src/modules/health/health.controller.ts,32,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-auth-code.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-auth-code.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-auth-code.storage.ts,29,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-auth-code.storage.ts,34,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-auth-code.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,30,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,57,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,68,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,74,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provisioner-provider.storage.ts,13,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provisioner-provider.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provisioner-provider.storage.ts,35,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provisioner-provider.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provisioner-provider.storage.ts,65,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-provisioner-provider.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,20,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,50,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,59,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,66,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,73,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,79,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,89,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-refresh-token.storage.ts,95,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provider.storage.ts,17,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provider.storage.ts,46,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provider.storage.ts,64,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provider.storage.ts,76,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provider.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provider.storage.ts,99,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provider.storage.ts,111,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provisioner.storage.ts,16,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provisioner.storage.ts,24,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provisioner.storage.ts,39,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user-provisioner.storage.ts,49,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,63,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,72,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,88,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,114,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,130,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,147,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,159,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,170,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,191,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,220,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,232,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,240,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,288,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,295,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,312,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,338,Unresolved argument of pg#Pool
+pg,PG-019,Open,src/storage/postgres-user.storage.ts,374,Unresolved argument of pg#Pool
+pg,PG-021,Passed,scripts/hash-plaintext-passwords.mjs,34,
+pg,PG-021,Not applicable,src/modules/health/health.controller.ts,32,
+pg,PG-021,Not applicable,src/storage/postgres-auth-code.storage.ts,13,
+pg,PG-021,Not applicable,src/storage/postgres-auth-code.storage.ts,20,
+pg,PG-021,Not applicable,src/storage/postgres-auth-code.storage.ts,29,
+pg,PG-021,Not applicable,src/storage/postgres-auth-code.storage.ts,34,
+pg,PG-021,Not applicable,src/storage/postgres-auth-code.storage.ts,46,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,13,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,30,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,50,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,57,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,68,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,74,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,88,
+pg,PG-021,Not applicable,src/storage/postgres-provider.storage.ts,99,
+pg,PG-021,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,13,
+pg,PG-021,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,24,
+pg,PG-021,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,35,
+pg,PG-021,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,49,
+pg,PG-021,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,65,
+pg,PG-021,Not applicable,src/storage/postgres-provisioner-provider.storage.ts,73,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,20,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,39,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,50,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,59,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,66,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,73,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,79,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,89,
+pg,PG-021,Not applicable,src/storage/postgres-refresh-token.storage.ts,95,
+pg,PG-021,Not applicable,src/storage/postgres-user-provider.storage.ts,17,
+pg,PG-021,Not applicable,src/storage/postgres-user-provider.storage.ts,46,
+pg,PG-021,Not applicable,src/storage/postgres-user-provider.storage.ts,64,
+pg,PG-021,Not applicable,src/storage/postgres-user-provider.storage.ts,76,
+pg,PG-021,Not applicable,src/storage/postgres-user-provider.storage.ts,88,
+pg,PG-021,Not applicable,src/storage/postgres-user-provider.storage.ts,99,
+pg,PG-021,Not applicable,src/storage/postgres-user-provider.storage.ts,111,
+pg,PG-021,Not applicable,src/storage/postgres-user-provisioner.storage.ts,16,
+pg,PG-021,Not applicable,src/storage/postgres-user-provisioner.storage.ts,24,
+pg,PG-021,Not applicable,src/storage/postgres-user-provisioner.storage.ts,39,
+pg,PG-021,Not applicable,src/storage/postgres-user-provisioner.storage.ts,49,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,63,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,72,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,88,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,114,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,130,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,147,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,159,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,170,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,191,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,220,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,232,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,240,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,288,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,295,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,312,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,338,
+pg,PG-021,Not applicable,src/storage/postgres-user.storage.ts,374,
+pg,PG-022,Passed,scripts/hash-plaintext-passwords.mjs,67,
+pg,PG-022,Not applicable,src/storage/storage.module.ts,56,
+pg,PG-023,Passed,scripts/hash-plaintext-passwords.mjs,66,
+resend,RESEND-001,Passed,package.json,1,
+supertest,SUPERTEST-003,Passed,package.json,1,
+vitest,VITEST-007,Passed,package.json,1,

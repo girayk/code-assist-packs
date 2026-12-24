@@ -1,0 +1,41 @@
+library,rule,outcome,file,line,reason
+@mikro-orm/core,MIKRO-001,Passed,bin/entities.ts,36,
+@mikro-orm/core,MIKRO-001,Passed,bin/synchronize.ts,30,
+@mikro-orm/core,MIKRO-002,Passed,package.json,1,
+@mikro-orm/core,MIKRO-008,Open,bin/entities.ts,36,Cannot verify @mikro-orm/core#MikroORM.init driver
+@mikro-orm/core,MIKRO-008,Open,bin/synchronize.ts,30,Cannot verify @mikro-orm/core#MikroORM.init driver
+@mikro-orm/core,MIKRO-009,Open,bin/entities.ts,36,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
+@mikro-orm/core,MIKRO-009,Open,bin/synchronize.ts,30,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,22,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,22,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/auth.controller.ts,12,
+@nestjs/core,NEST-GUARD-001,Passed,src/auth/auth.controller.ts,18,
+@nestjs/core,NEST-INT-002,Open,src/app.ts,28,Unproven argument context
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth.service.ts,29,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-003,Passed,src/auth/auth.module.ts,13,
+@nestjs/jwt,NEST-JWT-005,Passed,src/auth/auth.module.ts,13,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,src/sample/sample.service.ts,11,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,src/sample/sample.service.ts,12,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/swagger.ts,24,
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/jwt.strategy.ts,8,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/local.strategy.ts,9,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/serve-static,NEST-STATIC-002,Open,src/app.module.ts,27,Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot
+@nestjs/testing,NEST-TEST-002,Passed,src/sample/sample.controller.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/auth.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/sample.spec.ts,13,
+@nestjs/core,NEST-VALIDATE-002,Open,src/app.module.ts,56,Unresolved argument of @nestjs/common#ValidationPipe
+passport,PASSPORT-001,Passed,package.json,1,
+supertest,SUPERTEST-002,Passed,test/e2e/auth.spec.ts,21,
+supertest,SUPERTEST-002,Passed,test/e2e/sample.spec.ts,21,
+supertest,SUPERTEST-003,Passed,package.json,1,
+vitest,VITEST-002,Passed,src/sample/sample.controller.spec.ts,16,
+vitest,VITEST-002,Passed,src/sample/sample.controller.spec.ts,78,
+vitest,VITEST-002,Passed,test/e2e/auth.spec.ts,12,
+vitest,VITEST-002,Passed,test/e2e/auth.spec.ts,38,
+vitest,VITEST-002,Passed,test/e2e/sample.spec.ts,12,
+vitest,VITEST-002,Passed,test/e2e/sample.spec.ts,60,
+vitest,VITEST-007,Passed,package.json,1,

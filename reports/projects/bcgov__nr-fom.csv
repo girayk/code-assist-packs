@@ -1,0 +1,238 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-001,Passed,api/package.json,1,
+@aws-sdk/client-s3,AWS-S3-004,Open,api/src/app/modules/attachment/attachment.service.ts,72,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,api/src/app/modules/attachment/attachment.service.ts,209,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,api/src/app/modules/attachment/attachment.service.ts,222,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,api/src/app/modules/attachment/attachment.service.ts,72,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,api/src/app/modules/attachment/attachment.service.ts,209,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,api/src/app/modules/attachment/attachment.service.ts,222,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,api/src/app/modules/attachment/attachment.service.ts,72,
+@aws-sdk/client-s3,AWS-S3-006,Passed,api/src/app/modules/attachment/attachment.service.ts,209,
+@aws-sdk/client-s3,AWS-S3-006,Passed,api/src/app/modules/attachment/attachment.service.ts,222,
+@aws-sdk/client-s3,AWS-S3-006,Passed,api/src/minio.ts,20,
+@aws-sdk/client-s3,AWS-S3-007,Passed,api/src/minio.ts,5,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,api/src/minio.ts,5,
+helmet,HELMET-001,Passed,api/package.json,1,
+helmet,HELMET-002,Passed,api/src/main.ts,71,
+helmet,HELMET-005,Passed,api/src/main.ts,71,
+helmet,HELMET-006,Passed,api/src/main.ts,71,
+helmet,HELMET-007,Passed,api/src/main.ts,71,
+helmet,HELMET-008,Passed,api/src/main.ts,71,
+helmet,HELMET-009,Passed,api/src/main.ts,71,
+helmet,HELMET-010,Passed,api/src/main.ts,71,
+helmet,HELMET-011,Passed,api/src/main.ts,71,
+helmet,HELMET-012,Passed,api/src/main.ts,71,
+helmet,HELMET-013,Passed,api/src/main.ts,71,
+helmet,HELMET-014,Passed,api/src/main.ts,71,
+helmet,HELMET-015,Passed,api/src/main.ts,71,
+helmet,HELMET-016,Passed,api/src/main.ts,71,
+helmet,HELMET-017,Passed,api/src/main.ts,71,
+jsonwebtoken,JWT-001,Open,api/src/core/security/auth.service.spec.ts,75,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-001,Open,api/src/core/security/auth.service.spec.ts,108,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-001,Open,api/src/core/security/auth.service.spec.ts,139,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-002,Open,api/src/core/security/auth.service.spec.ts,75,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-002,Open,api/src/core/security/auth.service.spec.ts,108,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-002,Open,api/src/core/security/auth.service.spec.ts,139,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-003,Open,api/src/core/security/auth.service.ts,80,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Not applicable,api/src/core/security/auth.service.ts,80,
+jsonwebtoken,JWT-005,Passed,api/package.json,1,
+jsonwebtoken,JWT-006,Open,api/src/core/security/auth.service.spec.ts,75,Cannot verify jsonwebtoken#sign expiresInSeconds
+jsonwebtoken,JWT-006,Open,api/src/core/security/auth.service.spec.ts,108,Cannot verify jsonwebtoken#sign expiresInSeconds
+jsonwebtoken,JWT-006,Open,api/src/core/security/auth.service.spec.ts,139,Cannot verify jsonwebtoken#sign expiresInSeconds
+jsonwebtoken,JWT-007,Open,api/src/core/security/auth.service.spec.ts,75,"Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-007,Open,api/src/core/security/auth.service.spec.ts,108,"Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-007,Open,api/src/core/security/auth.service.spec.ts,139,"Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-008,Open,api/src/core/security/auth.service.spec.ts,75,Cannot verify jsonwebtoken#sign algorithm
+jsonwebtoken,JWT-008,Open,api/src/core/security/auth.service.spec.ts,108,Cannot verify jsonwebtoken#sign algorithm
+jsonwebtoken,JWT-008,Open,api/src/core/security/auth.service.spec.ts,139,Cannot verify jsonwebtoken#sign algorithm
+jsonwebtoken,JWT-009,Passed,api/src/core/security/auth.service.ts,80,
+jsonwebtoken,JWT-010,Not applicable,api/src/core/security/auth.service.ts,80,
+jsonwebtoken,JWT-011,Open,api/src/core/security/auth.service.spec.ts,75,Cannot verify jsonwebtoken#sign noTimestamp
+jsonwebtoken,JWT-011,Open,api/src/core/security/auth.service.spec.ts,108,Cannot verify jsonwebtoken#sign noTimestamp
+jsonwebtoken,JWT-011,Open,api/src/core/security/auth.service.spec.ts,139,Cannot verify jsonwebtoken#sign noTimestamp
+jsonwebtoken,JWT-012,Open,api/src/core/security/auth.service.spec.ts,75,"Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-012,Open,api/src/core/security/auth.service.spec.ts,108,"Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-012,Open,api/src/core/security/auth.service.spec.ts,139,"Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-013,Passed,api/src/core/security/auth.service.ts,80,
+jsonwebtoken,JWT-014,Passed,api/src/core/security/auth.service.ts,80,
+jsonwebtoken,JWT-015,Open,api/src/core/security/auth.service.spec.ts,75,Cannot verify jsonwebtoken#sign header
+jsonwebtoken,JWT-015,Open,api/src/core/security/auth.service.spec.ts,108,Cannot verify jsonwebtoken#sign header
+jsonwebtoken,JWT-015,Open,api/src/core/security/auth.service.spec.ts,139,Cannot verify jsonwebtoken#sign header
+jsonwebtoken,JWT-016,Passed,api/src/core/security/auth.service.ts,80,
+jsonwebtoken,JWT-017,Passed,api/src/core/security/auth.service.ts,80,
+@nestjs/axios,NEST-AXIOS-002,Passed,api/src/core/client-app-integration/client-app-integration.module.ts,9,
+@nestjs/axios,NEST-AXIOS-003,Open,api/src/core/client-app-integration/client-app-integration.service.ts,45,Unresolved argument of @nestjs/axios#HttpService
+@nestjs/cli,NEST-CLI-001,Passed,api/nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,api/src/app/modules/app-config/app-config.module.ts,13,
+@nestjs/config,NEST-CONFIG-003,Passed,api/src/app/modules/app-config/configuration.ts,32,
+@nestjs/config,NEST-CONFIG-003,Passed,api/src/app/modules/app-config/database.configuration.ts,4,
+@nestjs/config,NEST-CONFIG-004,Passed,api/src/app/modules/app-config/app-config.module.ts,13,
+@nestjs/config,NEST-CONFIG-005,Open,api/src/app/modules/app-config/app-config.module.ts,13,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/analytics-dashboard/analytics-dashboard.controller.ts,34,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/attachment/attachment.controller.ts,42,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/forest-client/forest-client.controller.ts,10,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/interaction/interaction.controller.ts,91,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/project/project.controller.ts,27,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/project/public-notice.controller.ts,12,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/public-comment/public-comment.controller.ts,11,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/spatial-feature/spatial-feature.controller.ts,13,
+@nestjs/core,NEST-GUARD-001,Passed,api/src/app/modules/submission/submission.controller.ts,9,
+@nestjs/core,NEST-INT-001,Open,api/src/app/modules/attachment/attachment.controller.ts,53,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,api/src/app/modules/interaction/interaction.controller.ts,107,Unresolved callable member intercept
+@nestjs/core,NEST-INT-001,Open,api/src/app/modules/interaction/interaction.controller.ts,151,Unresolved callable member intercept
+@nestjs/core,NEST-NODE-001,Passed,api/package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,api/package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,api/src/main.ts,100,
+@nestjs/core,NEST-PIPE-001,Open,api/src/app/modules/public-comment/public-comment.controller.ts,24,Unresolved callable member transform
+@nestjs/core,NEST-PIPE-002,Open,api/src/main.ts,50,Unproven argument context
+@nestjs/core,NEST-REFLECTOR-001,Open,api/src/core/security/auth.guard.ts,92,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/analytics-dashboard/analytics-dashboard.controller.e2e-spec.ts,28,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/analytics-dashboard/analytics-dashboard.controller.spec.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/district/district.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/external/projects-by-fsp/projects-by-fsp.service.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/forest-client/forest-client.service.spec.ts,18,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/project/public-notice.service.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/public-fom-access.matrix.spec.ts,62,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/spatial-feature/spatial-feature.controller.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/app/modules/spatial-feature/spatial-feature.service.spec.ts,46,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/core/client-app-integration/client-app-integration.service.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/core/mail/mail.config.spec.ts,77,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/core/mail/mail.service.spec.ts,44,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/core/mail/mail.service.spec.ts,118,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/e2e/app.e2e.spec.ts,29,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/e2e/batch.e2e.spec.ts,260,
+@nestjs/testing,NEST-TEST-002,Passed,api/src/perftest/bcgw-extract-memory.spec.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/district/district.service.spec.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/external/projects-by-fsp/projects-by-fsp.service.spec.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/external/projects-by-fsp/projects-by-fsp.service.spec.ts,86,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/forest-client/forest-client.service.spec.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/forest-client/forest-client.service.spec.ts,176,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/project/public-notice.service.spec.ts,27,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/project/public-notice.service.spec.ts,284,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/public-fom-access.matrix.spec.ts,65,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/app/modules/spatial-feature/spatial-feature.service.spec.ts,49,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,api/src/perftest/bcgw-extract-memory.spec.ts,81,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/attachment/attachment-type-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/attachment/attachment.service.ts,19,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/district/district.service.ts,12,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/external/projects-by-fsp/projects-by-fsp.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/forest-client/forest-client.service.ts,19,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/interaction/interaction.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/project/project-auth.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/project/project.service.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/project/public-notice.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/project/workflow-state-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/public-comment/comment-scope-code.service.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/public-comment/public-comment.service.ts,33,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/public-comment/response-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/spatial-feature/spatial-feature.service.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/submission/submission-type-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,api/src/app/modules/submission/submission.service.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/attachment/attachment-type-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/attachment/attachment.service.ts,19,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/district/district.service.ts,12,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/external/projects-by-fsp/projects-by-fsp.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/forest-client/forest-client.service.ts,19,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/interaction/interaction.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/project/project-auth.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/project/project.service.ts,78,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/project/public-notice.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/project/workflow-state-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/public-comment/comment-scope-code.service.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/public-comment/public-comment.service.ts,33,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/public-comment/response-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/spatial-feature/spatial-feature.service.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/submission/submission-type-code.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,api/src/app/modules/submission/submission.service.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,api/package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,api/src/app/app.module.ts,44,
+@nestjs/core,NEST-VALIDATE-002,Open,api/src/app/modules/public-comment/public-comment.controller.ts,24,Unresolved argument of @nestjs/common#ValidationPipe
+@nestjs/core,NEST-VALIDATE-002,Passed,api/src/e2e/app.e2e.spec.ts,37,
+@nestjs/core,NEST-VALIDATE-002,Passed,api/src/main.ts,50,
+nodemailer,NODEMAILER-001,Passed,api/package.json,1,
+nodemailer,NODEMAILER-002,Passed,api/src/core/mail/mail.config.ts,15,
+nodemailer,NODEMAILER-002,Passed,api/src/core/mail/mail.service.spec.ts,112,
+nodemailer,NODEMAILER-003,Open,api/src/core/mail/mail.config.ts,15,Cannot verify nodemailer#default.createTransport SES.ses
+nodemailer,NODEMAILER-003,Not applicable,api/src/core/mail/mail.service.spec.ts,112,
+nodemailer,NODEMAILER-004,Open,api/src/core/mail/mail.config.ts,15,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-004,Not applicable,api/src/core/mail/mail.service.spec.ts,112,
+nodemailer,NODEMAILER-005,Passed,api/src/core/mail/mail.config.spec.ts,69,
+nodemailer,NODEMAILER-007,Open,api/src/core/mail/mail.config.ts,15,Cannot verify nodemailer#default.createTransport pool
+nodemailer,NODEMAILER-007,Passed,api/src/core/mail/mail.service.spec.ts,112,
+nodemailer,NODEMAILER-008,Open,api/src/core/mail/mail.config.ts,15,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-008,Not applicable,api/src/core/mail/mail.service.spec.ts,112,
+nodemailer,NODEMAILER-009,Open,api/src/core/mail/mail.config.ts,15,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-009,Passed,api/src/core/mail/mail.service.spec.ts,112,
+nodemailer,NODEMAILER-010,Open,api/src/core/mail/mail.config.ts,15,Cannot verify nodemailer#default.createTransport tls
+nodemailer,NODEMAILER-010,Passed,api/src/core/mail/mail.service.spec.ts,112,
+nodemailer,NODEMAILER-011,Not applicable,api/src/core/mail/mail.config.spec.ts,69,
+pg,PG-003,Passed,api/package.json,1,
+rxjs,RXJS-002,Passed,admin/src/app/app.component.ts,33,
+rxjs,RXJS-006,Passed,admin/src/app/foms/fom-detail/fom-detail.component.ts,350,
+rxjs,RXJS-006,Passed,admin/src/app/foms/review-comments/review-comments.component.ts,166,
+rxjs,RXJS-006,Passed,admin/src/core/services/keycloak.service.ts,104,
+rxjs,RXJS-006,Passed,admin/src/core/services/keycloak.service.ts,302,
+rxjs,RXJS-006,Passed,admin/src/core/services/keycloak.service.ts,383,
+rxjs,RXJS-006,Passed,admin/src/core/services/keycloak.service.ts,391,
+rxjs,RXJS-006,Passed,public/src/app/app.component.ts,36,
+rxjs,RXJS-006,Passed,public/src/app/comment-modal/comment-modal.component.ts,101,
+rxjs,RXJS-007,Passed,admin/src/app/app.component.ts,32,
+rxjs,RXJS-007,Passed,admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts,215,
+rxjs,RXJS-007,Passed,admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts,273,
+rxjs,RXJS-007,Passed,admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts,309,
+rxjs,RXJS-007,Open,admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts,313,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Open,admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts,321,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Passed,admin/src/app/foms/public-notice/public-notice-edit.component.ts,197,
+rxjs,RXJS-007,Passed,admin/src/app/foms/public-notice/public-notice-edit.component.ts,211,
+rxjs,RXJS-007,Passed,admin/src/core/services/keycloak.service.ts,320,
+rxjs,RXJS-007,Passed,api/src/core/client-app-integration/client-app-integration.service.ts,44,
+rxjs,RXJS-008,Passed,admin/src/app/foms/summary/summary.component.spec.ts,221,
+rxjs,RXJS-008,Passed,admin/src/app/foms/summary/summary.component.spec.ts,229,
+rxjs,RXJS-008,Passed,admin/src/app/foms/summary/summary.component.spec.ts,237,
+rxjs,RXJS-008,Passed,admin/src/app/foms/summary/summary.component.spec.ts,244,
+rxjs,RXJS-008,Passed,admin/src/app/search/search.component.spec.ts,127,
+rxjs,RXJS-008,Passed,admin/src/core/interceptors/http-error.interceptor.ts,31,
+rxjs,RXJS-008,Passed,admin/src/core/services/keycloak.service.spec.ts,150,
+rxjs,RXJS-008,Passed,admin/src/core/services/keycloak.service.spec.ts,228,
+rxjs,RXJS-008,Passed,admin/src/core/services/keycloak.service.spec.ts,279,
+rxjs,RXJS-008,Passed,admin/src/core/services/keycloak.service.spec.ts,457,
+rxjs,RXJS-008,Passed,admin/src/core/services/keycloak.service.spec.ts,493,
+rxjs,RXJS-008,Passed,admin/src/core/services/keycloak.service.ts,42,
+rxjs,RXJS-008,Passed,admin/src/core/utils/auth-token-interceptor.spec.ts,148,
+rxjs,RXJS-008,Passed,admin/src/core/utils/auth-token-interceptor.spec.ts,190,
+rxjs,RXJS-008,Passed,admin/src/core/utils/auth-token-interceptor.ts,44,
+rxjs,RXJS-008,Open,admin/src/core/utils/auth-token-interceptor.ts,94,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Passed,admin/src/core/utils/auth-token-interceptor.ts,103,
+rxjs,RXJS-008,Passed,admin/src/core/utils/auth-token-interceptor.ts,109,
+rxjs,RXJS-008,Passed,public/src/app/app.component.spec.ts,68,
+rxjs,RXJS-008,Passed,public/src/app/applications/details-panel/details-panel.component.spec.ts,183,
+rxjs,RXJS-008,Passed,public/src/app/comment-modal/comment-modal.component.spec.ts,198,
+rxjs,RXJS-008,Passed,public/src/core/interceptors/http-error.interceptor.ts,43,
+rxjs,RXJS-011,Failed,admin/src/app/analytics-dashboard/analytics-dashboard-data.service.ts,5,
+rxjs,RXJS-011,Failed,admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts,8,
+rxjs,RXJS-011,Failed,admin/src/app/foms/fom-submission/fom-submission.component.ts,14,
+rxjs,RXJS-011,Failed,admin/src/core/interceptors/http-error.interceptor.ts,4,
+rxjs,RXJS-011,Failed,admin/src/core/utils/auth-token-interceptor.ts,6,
+rxjs,RXJS-011,Failed,public/src/app/applications/details-panel/details-panel.component.ts,20,
+rxjs,RXJS-011,Failed,public/src/app/footer/footer.component.ts,4,
+rxjs,RXJS-011,Failed,public/src/core/interceptors/http-error.interceptor.ts,4,
+rxjs,RXJS-011,Failed,public/src/core/services/url.service.ts,6,
+supertest,SUPERTEST-002,Passed,api/src/e2e/batch.e2e.spec.ts,312,
+supertest,SUPERTEST-003,Passed,api/package.json,1,
+supertest,SUPERTEST-006,Passed,api/src/e2e/batch.e2e.spec.ts,312,
+supertest,SUPERTEST-007,Passed,api/src/e2e/batch.e2e.spec.ts,312,
+supertest,SUPERTEST-009,Passed,api/src/e2e/batch.e2e.spec.ts,312,
+typeorm,TYPEORM-001,Passed,api/package.json,1,
+typeorm,TYPEORM-007,Open,api/src/app/modules/project/project-auth.service.ts,88,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-011,Open,api/src/e2e/batch.e2e.spec.ts,271,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,api/src/e2e/batch.e2e.spec.ts,279,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,api/src/e2e/batch.e2e.spec.ts,280,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,api/src/e2e/batch.e2e.spec.ts,283,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,api/src/e2e/batch.e2e.spec.ts,287,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,api/src/e2e/batch.e2e.spec.ts,307,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-012,Open,api/src/app/modules/spatial-feature/spatial-feature.service.ts,112,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-012,Open,api/src/app/modules/spatial-feature/spatial-feature.service.ts,113,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-012,Open,api/src/app/modules/spatial-feature/spatial-feature.service.ts,117,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-012,Open,api/src/app/modules/spatial-feature/spatial-feature.service.ts,134,Unresolved argument of typeorm#DataSource.createQueryRunner
+typeorm,TYPEORM-013,Open,api/src/e2e/batch.e2e.spec.ts,172,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,api/src/main.ts,19,Unresolved argument of typeorm#DataSource

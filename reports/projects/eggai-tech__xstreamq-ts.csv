@@ -1,0 +1,82 @@
+library,rule,outcome,file,line,reason
+ioredis,IOREDIS-003,Open,src/connection.ts,167,Unresolved argument of ioredis#Redis
+ioredis,IOREDIS-003,Open,src/connection.ts,168,Unresolved argument of ioredis#Redis
+ioredis,IOREDIS-004,Passed,package.json,1,
+ioredis,IOREDIS-007,Open,src/connection.ts,167,Cannot verify ioredis#Redis lua
+ioredis,IOREDIS-007,Open,src/connection.ts,168,Cannot verify ioredis#Redis lua
+ioredis,IOREDIS-009,Open,loadtest/harness/supervisor.ts,104,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,loadtest/harness/worker.ts,78,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,src/connection.ts,91,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,tests/helpers/redis.ts,9,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-010,Open,loadtest/harness/supervisor.ts,104,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,loadtest/harness/worker.ts,78,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,src/connection.ts,91,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,tests/helpers/redis.ts,9,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-011,Not applicable,loadtest/harness/supervisor.ts,104,
+ioredis,IOREDIS-011,Not applicable,loadtest/harness/worker.ts,78,
+ioredis,IOREDIS-011,Not applicable,src/connection.ts,91,
+ioredis,IOREDIS-011,Not applicable,tests/helpers/redis.ts,9,
+ioredis,IOREDIS-012,Passed,loadtest/harness/supervisor.ts,160,
+ioredis,IOREDIS-012,Not applicable,tests/helpers/redis.ts,66,
+ioredis,IOREDIS-012,Passed,tests/integration/client.test.ts,241,
+ioredis,IOREDIS-012,Passed,tests/integration/consumer.test.ts,425,
+ioredis,IOREDIS-016,Open,loadtest/harness/supervisor.ts,104,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,loadtest/harness/worker.ts,78,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,src/connection.ts,91,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,tests/helpers/redis.ts,9,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-017,Open,loadtest/harness/supervisor.ts,104,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,loadtest/harness/worker.ts,78,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/connection.ts,91,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,tests/helpers/redis.ts,9,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,loadtest/harness/supervisor.ts,104,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,loadtest/harness/worker.ts,78,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,src/connection.ts,91,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,tests/helpers/redis.ts,9,Cannot verify ioredis#default himportFieldsets
+vitest,VITEST-001,Not applicable,tests/unit/connection.test.ts,33,
+vitest,VITEST-001,Not applicable,tests/unit/connection.test.ts,42,
+vitest,VITEST-002,Not applicable,tests/integration/cli.test.ts,67,
+vitest,VITEST-002,Not applicable,tests/integration/cli.test.ts,72,
+vitest,VITEST-002,Not applicable,tests/integration/cli.test.ts,76,
+vitest,VITEST-002,Not applicable,tests/integration/client.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/integration/client.test.ts,31,
+vitest,VITEST-002,Not applicable,tests/integration/client.test.ts,35,
+vitest,VITEST-002,Not applicable,tests/integration/client.test.ts,252,
+vitest,VITEST-002,Not applicable,tests/integration/client.test.ts,257,
+vitest,VITEST-002,Not applicable,tests/integration/consumer.test.ts,41,
+vitest,VITEST-002,Not applicable,tests/integration/consumer.test.ts,315,
+vitest,VITEST-002,Not applicable,tests/integration/dedupe.test.ts,32,
+vitest,VITEST-002,Not applicable,tests/integration/dedupe.test.ts,37,
+vitest,VITEST-002,Not applicable,tests/integration/dedupe.test.ts,45,
+vitest,VITEST-002,Not applicable,tests/integration/harness.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/integration/harness.test.ts,20,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,37,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,44,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,48,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,396,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,401,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,476,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,481,
+vitest,VITEST-002,Not applicable,tests/integration/ops.test.ts,485,
+vitest,VITEST-002,Not applicable,tests/integration/reclaimer.test.ts,81,
+vitest,VITEST-002,Not applicable,tests/integration/reclaimer.test.ts,465,
+vitest,VITEST-007,Not applicable,package.json,1,
+zod,ZOD-027,Passed,tests/integration/client.test.ts,105,
+zod,ZOD-027,Passed,tests/integration/consumer.test.ts,240,
+zod,ZOD-027,Passed,tests/integration/consumer.test.ts,260,
+zod,ZOD-027,Passed,tests/types/readme-examples.ts,15,
+zod,ZOD-027,Passed,tests/types/typed-bodies.ts,27,
+zod,ZOD-027,Passed,tests/unit/schema.test.ts,13,
+zod,ZOD-027,Passed,tests/unit/schema.test.ts,70,
+zod,ZOD-027,Passed,tests/unit/schema.test.ts,70,
+zod,ZOD-056,Passed,tests/integration/client.test.ts,105,
+zod,ZOD-056,Passed,tests/integration/client.test.ts,105,
+zod,ZOD-056,Passed,tests/integration/consumer.test.ts,240,
+zod,ZOD-056,Passed,tests/integration/consumer.test.ts,260,
+zod,ZOD-056,Passed,tests/types/readme-examples.ts,15,
+zod,ZOD-056,Passed,tests/types/readme-examples.ts,15,
+zod,ZOD-056,Passed,tests/types/typed-bodies.ts,27,
+zod,ZOD-056,Passed,tests/types/typed-bodies.ts,27,
+zod,ZOD-056,Passed,tests/unit/schema.test.ts,13,
+zod,ZOD-056,Passed,tests/unit/schema.test.ts,13,
+zod,ZOD-056,Passed,tests/unit/schema.test.ts,70,
+zod,ZOD-056,Passed,tests/unit/schema.test.ts,86,

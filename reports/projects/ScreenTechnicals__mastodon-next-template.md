@@ -1,0 +1,169 @@
+# ScreenTechnicals/mastodon-next-template
+
+The scan reported no problems. 29 of the 356 checks stayed open.
+
+| | |
+|---|---|
+| Project | [ScreenTechnicals/mastodon-next-template](https://github.com/ScreenTechnicals/mastodon-next-template), "mastodon-next-template is an open-source, interactive playground built with Next.js + Tailwind CSS, designed to explore, test, and visualize Mastodon API React hooks in real time. It provides a modern" |
+| Commit | [`69df022`](https://github.com/ScreenTechnicals/mastodon-next-template/tree/69df0229d4fd56c98f1762704db676362ab871e9) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 44 JavaScript and TypeScript files, not counting type declarations |
+
+## Results
+
+Code Assist made 356 checks. A check is one rule applied to one place in the code.
+
+| Outcome | Checks | Meaning |
+|---|---:|---|
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 189 | The code follows the rule |
+| Open | 29 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 138 | The rule does not concern this place or the installed version |
+| **Total** | **356** | |
+
+An open check is not a pass. There may or may not be a problem at that place.
+
+Every check is listed in [ScreenTechnicals__mastodon-next-template.csv](ScreenTechnicals__mastodon-next-template.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
+
+## Open checks
+
+The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
+
+| Cause | Checks | Explanation |
+|---|---:|---|
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 6 | Another function builds it. |
+| The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| **Total** | **29** | |
+
+<details>
+<summary>All 29 open checks</summary>
+
+| # | Rule | Location | Recorded reason |
+|---:|---|---|---|
+| 1 | `DATEFNS-008` | [app/profile/page.tsx:33](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/profile/page.tsx#L33) | Unresolved argument of date-fns#format |
+| 2 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:90](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/auth/%5B...nextauth%5D/route.ts#L90) | Unresolved entry GET |
+| 3 | `NEXT-HANDLER-001` | [app/api/auth/\[...nextauth\]/route.ts:90](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/auth/%5B...nextauth%5D/route.ts#L90) | Unresolved entry POST |
+| 4 | `NEXT-HANDLER-001` | [app/api/masto/callback/route.ts:5](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/masto/callback/route.ts#L5) | Unresolved result flow for GET |
+| 5 | `NEXT-HANDLER-001` | [app/api/masto/login/route.ts:3](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/masto/login/route.ts#L3) | Unresolved result flow for GET |
+| 6 | `NEXT-IMAGE-001` | [app/profile/page.tsx:45](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/profile/page.tsx#L45) | Cannot verify next/image#default width, height |
+| 7 | `NEXT-ISR-001` | [app/api/auth/\[...nextauth\]/route.ts:90](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/auth/%5B...nextauth%5D/route.ts#L90) | Unresolved entry GET |
+| 8 | `NEXT-ISR-001` | [app/api/auth/\[...nextauth\]/route.ts:90](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/auth/%5B...nextauth%5D/route.ts#L90) | Unresolved entry POST |
+| 9 | `NEXT-ISR-001` | [app/api/masto/callback/route.ts:5](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/masto/callback/route.ts#L5) | Unsupported invocation path |
+| 10 | `NEXT-ISR-001` | [app/api/masto/login/route.ts:3](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/app/api/masto/login/route.ts#L3) | Unresolved invocation target |
+| 11 | `NEXTAUTH-003` | [proxy.ts:6](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/proxy.ts#L6) | Cannot verify next-auth/jwt#getToken req |
+| 12 | `TQ-QUERY-012` | [hooks/mutations/use-hashtag-timeline.hook.ts:8](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/mutations/use-hashtag-timeline.hook.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 13 | `TQ-QUERY-012` | [hooks/use-home-timeline.hook.ts:7](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-home-timeline.hook.ts#L7) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 14 | `TQ-QUERY-012` | [hooks/use-muted-conversations.hook.ts:13](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-muted-conversations.hook.ts#L13) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 15 | `TQ-QUERY-012` | [hooks/use-muted-domains.hook.ts:7](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-muted-domains.hook.ts#L7) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 16 | `TQ-QUERY-012` | [hooks/use-muted-users.hook.ts:8](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-muted-users.hook.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 17 | `TQ-QUERY-012` | [hooks/use-muted-words.hook.ts:7](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-muted-words.hook.ts#L7) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 18 | `TQ-QUERY-012` | [hooks/use-notifications.hook.ts:7](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-notifications.hook.ts#L7) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 19 | `TQ-QUERY-012` | [hooks/use-private-mentions.hook.ts:8](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-private-mentions.hook.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 20 | `TQ-QUERY-012` | [hooks/use-public-timeline.hook.ts:7](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-public-timeline.hook.ts#L7) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 21 | `TQ-QUERY-012` | [hooks/use-search-or-url.hook.ts:14](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-search-or-url.hook.ts#L14) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 22 | `TQ-QUERY-012` | [hooks/use-trending-links.hook.ts:7](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-trending-links.hook.ts#L7) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 23 | `TQ-QUERY-012` | [hooks/use-trending-posts.hook.ts:11](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-trending-posts.hook.ts#L11) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 24 | `TQ-QUERY-012` | [hooks/use-trending-tags.hook.ts:7](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-trending-tags.hook.ts#L7) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 25 | `TQ-QUERY-012` | [hooks/use-user-followers.hook.ts:9](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-user-followers.hook.ts#L9) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 26 | `TQ-QUERY-012` | [hooks/use-user-following.hook.ts:10](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-user-following.hook.ts#L10) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 27 | `TQ-QUERY-012` | [hooks/use-user-posts.hook.ts:9](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-user-posts.hook.ts#L9) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 28 | `TQ-QUERY-012` | [hooks/use-user-profile-info.hook.ts:8](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-user-profile-info.hook.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 29 | `TQ-QUERY-012` | [hooks/use-who-to-follow.hook.ts:10](https://github.com/ScreenTechnicals/mastodon-next-template/blob/69df0229d4fd56c98f1762704db676362ab871e9/hooks/use-who-to-follow.hook.ts#L10) | Cannot verify @tanstack/react-query#useQuery enabled |
+
+</details>
+
+## Results by library
+
+The following table lists the libraries in this project that have a rule pack.
+
+| Library | Installed | Failed | Passed | Open | Not applicable |
+|---|---|---:|---:|---:|---:|
+| `next` | 16.0.1 | 0 | 36 | 9 | 138 |
+| `@tanstack/react-query` | 5.90.7 | 0 | 149 | 18 | 0 |
+| `next-auth` | 4.24.13 | 0 | 2 | 1 | 0 |
+| `react` | 19.2.0 | 0 | 2 | 0 | 0 |
+| `date-fns` | 4.1.0 | 0 | 0 | 1 | 0 |
+| `react-dom` | 19.2.0 | 0 | 0 | 0 | 0 |
+| `tailwindcss` | 4.1.17 | 0 | 0 | 0 | 0 |
+| **Total** | | **0** | **189** | **29** | **138** |
+
+<details>
+<summary>Results by rule (43 rules)</summary>
+
+| Rule | Failed | Passed | Open | Not applicable |
+|---|---:|---:|---:|---:|
+| [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 0 | 1 | 0 |
+| [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 52 |
+| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 7 | 0 | 0 |
+| [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
+| [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 0 | 52 |
+| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 8 | 0 | 2 |
+| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 0 | 1 |
+| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 1 | 0 | 4 |
+| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 4 | 0 | 0 |
+| [`NEXT-HANDLER-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/route-modules/app-route/module.ts#L504-L520) | 0 | 0 | 4 | 0 |
+| [`NEXT-IMAGE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/image.mdx#L104-L118) | 0 | 0 | 1 | 0 |
+| [`NEXT-ISR-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/09-revalidating.mdx#L119-L165) | 0 | 0 | 4 | 0 |
+| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 1 | 0 | 0 |
+| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 5 | 0 | 0 |
+| [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 1 | 0 | 0 |
+| [`NEXT-PROXY-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68) | 0 | 1 | 0 | 0 |
+| [`NEXT-PROXY-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260) | 0 | 1 | 0 | 0 |
+| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 7 | 0 | 4 |
+| [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 4 |
+| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 8 |
+| [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 0 | 0 | 4 |
+| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 0 | 1 |
+| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 0 | 1 |
+| [`NEXTAUTH-002`](https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/assert.ts#L93-L101) | 0 | 1 | 0 | 0 |
+| [`NEXTAUTH-003`](https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120) | 0 | 0 | 1 | 0 |
+| [`NEXTAUTH-004`](https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120) | 0 | 1 | 0 | 0 |
+| [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 1 | 0 | 0 |
+| [`REACT-018`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349) | 0 | 1 | 0 | 0 |
+| [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 28 | 0 | 0 |
+| [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 1 | 0 | 0 |
+| [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 18 | 0 | 0 |
+| [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 0 | 18 | 0 |
+| [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 1 | 0 | 0 |
+| [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 18 | 0 | 0 |
+| [`TQ-QUERY-015`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 28 | 0 | 0 |
+| [`TQ-QUERY-016`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 18 | 0 | 0 |
+| [`TQ-QUERY-017`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 18 | 0 | 0 |
+| [`TQ-QUERY-018`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryClientProvider.tsx#L37-L48) | 0 | 1 | 0 | 0 |
+| [`TQ-QUERY-019`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 18 | 0 | 0 |
+
+</details>
+
+## Not covered
+
+- **No matching code.** The rules for `react-dom`, `tailwindcss` found no place to check. This does not mean that their use is correct.
+- **No rule pack.** 10 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@tailwindcss/postcss`, `@types/node`, `@types/react`, `@types/react-dom`, `eslint`, `eslint-config-next`, `lucide-react`, `masto`, `sonner`, `typescript`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/ScreenTechnicals/mastodon-next-template.git
+cd mastodon-next-template
+git checkout 69df0229d4fd56c98f1762704db676362ab871e9
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

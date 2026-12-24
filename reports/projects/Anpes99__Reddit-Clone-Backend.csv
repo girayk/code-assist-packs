@@ -1,0 +1,532 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-007,Passed,utils/s3.ts,8,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,utils/s3.ts,8,
+axios,AXIOS-003,Passed,controllers/news.ts,20,
+axios,AXIOS-003,Passed,workers/moderation.worker.ts,46,
+axios,AXIOS-006,Passed,controllers/news.ts,20,
+axios,AXIOS-006,Passed,workers/moderation.worker.ts,46,
+axios,AXIOS-009,Not applicable,controllers/news.ts,20,
+axios,AXIOS-009,Passed,workers/moderation.worker.ts,46,
+axios,AXIOS-012,Not applicable,controllers/news.ts,20,
+axios,AXIOS-012,Not applicable,workers/moderation.worker.ts,46,
+bullmq,BULLMQ-002,Passed,queues/moderation.queue.ts,14,
+bullmq,BULLMQ-003,Passed,workers/moderation.worker.ts,35,
+bullmq,BULLMQ-005,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,controllers/posts.ts,96,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Open,controllers/posts.ts,96,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,controllers/posts.ts,96,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+cors,CORS-002,Open,app.ts,63,Cannot verify cors#default origin
+cors,CORS-003,Passed,app.ts,63,
+express,EXPRESS-001,Not applicable,app.ts,70,
+express,EXPRESS-005,Not applicable,app.ts,31,
+express,EXPRESS-005,Not applicable,app.ts,33,
+express,EXPRESS-005,Not applicable,app.ts,62,
+express,EXPRESS-005,Not applicable,app.ts,68,
+express,EXPRESS-005,Not applicable,app.ts,70,
+express,EXPRESS-005,Not applicable,app.ts,71,
+express,EXPRESS-005,Not applicable,app.ts,72,
+express,EXPRESS-005,Not applicable,app.ts,76,
+express,EXPRESS-005,Not applicable,app.ts,77,
+express,EXPRESS-005,Not applicable,app.ts,80,
+express,EXPRESS-005,Not applicable,app.ts,83,
+express,EXPRESS-005,Not applicable,app.ts,84,
+express,EXPRESS-005,Not applicable,app.ts,85,
+express,EXPRESS-005,Not applicable,app.ts,86,
+express,EXPRESS-005,Not applicable,app.ts,87,
+express,EXPRESS-005,Not applicable,app.ts,88,
+express,EXPRESS-005,Not applicable,app.ts,89,
+express,EXPRESS-005,Not applicable,app.ts,90,
+express,EXPRESS-005,Not applicable,app.ts,91,
+express,EXPRESS-005,Not applicable,app.ts,92,
+express,EXPRESS-005,Not applicable,app.ts,93,
+express,EXPRESS-005,Not applicable,app.ts,101,
+express,EXPRESS-005,Not applicable,app.ts,102,
+express,EXPRESS-005,Not applicable,tests/auth.test.ts,57,
+express,EXPRESS-005,Not applicable,tests/auth.test.ts,58,
+express,EXPRESS-005,Not applicable,tests/auth.test.ts,59,
+express,EXPRESS-005,Not applicable,tests/auth.test.ts,60,
+express,EXPRESS-005,Not applicable,tests/comments.test.ts,58,
+express,EXPRESS-005,Not applicable,tests/comments.test.ts,59,
+express,EXPRESS-005,Not applicable,tests/comments.test.ts,60,
+express,EXPRESS-005,Not applicable,tests/email-verification.test.ts,36,
+express,EXPRESS-005,Not applicable,tests/email-verification.test.ts,37,
+express,EXPRESS-005,Not applicable,tests/email-verification.test.ts,38,
+express,EXPRESS-005,Not applicable,tests/logged-in-user.test.ts,30,
+express,EXPRESS-005,Not applicable,tests/logged-in-user.test.ts,31,
+express,EXPRESS-005,Not applicable,tests/logged-in-user.test.ts,32,
+express,EXPRESS-005,Not applicable,tests/logged-in-user.test.ts,33,
+express,EXPRESS-005,Not applicable,tests/logged-in-user.test.ts,34,
+express,EXPRESS-005,Not applicable,tests/password-reset.test.ts,72,
+express,EXPRESS-005,Not applicable,tests/password-reset.test.ts,73,
+express,EXPRESS-005,Not applicable,tests/password-reset.test.ts,74,
+express,EXPRESS-005,Not applicable,tests/posts.test.ts,85,
+express,EXPRESS-005,Not applicable,tests/posts.test.ts,86,
+express,EXPRESS-005,Not applicable,tests/posts.test.ts,87,
+express,EXPRESS-005,Not applicable,tests/search.integration.test.ts,47,
+express,EXPRESS-005,Not applicable,tests/search.integration.test.ts,48,
+express,EXPRESS-005,Not applicable,tests/search.test.ts,81,
+express,EXPRESS-005,Not applicable,tests/search.test.ts,82,
+express,EXPRESS-005,Not applicable,tests/search.test.ts,83,
+express,EXPRESS-005,Not applicable,tests/signup.test.ts,69,
+express,EXPRESS-005,Not applicable,tests/signup.test.ts,70,
+express,EXPRESS-005,Not applicable,tests/signup.test.ts,71,
+express,EXPRESS-005,Not applicable,tests/subreddit-search.integration.test.ts,33,
+express,EXPRESS-005,Not applicable,tests/subreddit-search.integration.test.ts,34,
+express,EXPRESS-005,Not applicable,tests/subreddits.test.ts,77,
+express,EXPRESS-005,Not applicable,tests/subreddits.test.ts,78,
+express,EXPRESS-005,Not applicable,tests/subreddits.test.ts,79,
+express,EXPRESS-005,Not applicable,tests/user-profile.test.ts,89,
+express,EXPRESS-005,Not applicable,tests/user-profile.test.ts,90,
+express,EXPRESS-005,Not applicable,tests/user-profile.test.ts,91,
+express,EXPRESS-007,Not applicable,app.ts,28,
+express,EXPRESS-007,Not applicable,controllers/auth.ts,150,
+express,EXPRESS-007,Not applicable,controllers/comments.ts,282,
+express,EXPRESS-007,Not applicable,controllers/loggedInUser.ts,59,
+express,EXPRESS-007,Not applicable,controllers/loggedInUser.ts,105,
+express,EXPRESS-007,Not applicable,controllers/notifications.ts,38,
+express,EXPRESS-007,Not applicable,controllers/posts.ts,102,
+express,EXPRESS-007,Not applicable,controllers/posts.ts,185,
+express,EXPRESS-007,Not applicable,controllers/subreddits.ts,74,
+express,EXPRESS-007,Not applicable,controllers/subreddits.ts,215,
+express,EXPRESS-007,Not applicable,controllers/users.ts,105,
+express,EXPRESS-007,Not applicable,controllers/users.ts,151,
+express,EXPRESS-007,Not applicable,controllers/users.ts,394,
+express,EXPRESS-007,Not applicable,controllers/users.ts,449,
+express,EXPRESS-007,Not applicable,controllers/verifyEmail.ts,44,
+express,EXPRESS-007,Not applicable,controllers/verifyEmail.ts,74,
+express,EXPRESS-007,Not applicable,controllers/verifyEmail.ts,97,
+express,EXPRESS-007,Not applicable,controllers/verifyEmail.ts,107,
+express,EXPRESS-010,Not applicable,app.ts,61,
+express,EXPRESS-011,Not applicable,app.ts,61,
+express,EXPRESS-014,Not applicable,app.ts,98,
+express,EXPRESS-017,Not applicable,app.ts,71,
+express,EXPRESS-017,Not applicable,tests/auth.test.ts,57,
+express,EXPRESS-017,Not applicable,tests/comments.test.ts,58,
+express,EXPRESS-017,Not applicable,tests/email-verification.test.ts,36,
+express,EXPRESS-017,Not applicable,tests/logged-in-user.test.ts,30,
+express,EXPRESS-017,Not applicable,tests/password-reset.test.ts,72,
+express,EXPRESS-017,Not applicable,tests/posts.test.ts,85,
+express,EXPRESS-017,Not applicable,tests/search.integration.test.ts,47,
+express,EXPRESS-017,Not applicable,tests/search.test.ts,81,
+express,EXPRESS-017,Not applicable,tests/signup.test.ts,69,
+express,EXPRESS-017,Not applicable,tests/subreddit-search.integration.test.ts,33,
+express,EXPRESS-017,Not applicable,tests/subreddits.test.ts,77,
+express,EXPRESS-017,Not applicable,tests/user-profile.test.ts,89,
+express,EXPRESS-019,Not applicable,app.ts,70,
+express,EXPRESS-021,Not applicable,app.ts,98,
+express,EXPRESS-022,Not applicable,app.ts,27,
+express,EXPRESS-022,Not applicable,app.ts,96,
+express,EXPRESS-022,Not applicable,controllers/auth.ts,30,
+express,EXPRESS-022,Not applicable,controllers/auth.ts,170,
+express,EXPRESS-022,Not applicable,controllers/auth.ts,291,
+express,EXPRESS-022,Not applicable,controllers/comments.ts,26,
+express,EXPRESS-022,Not applicable,controllers/comments.ts,87,
+express,EXPRESS-022,Not applicable,controllers/comments.ts,177,
+express,EXPRESS-022,Not applicable,controllers/comments.ts,199,
+express,EXPRESS-022,Not applicable,controllers/comments.ts,240,
+express,EXPRESS-022,Not applicable,controllers/loggedInUser.ts,12,
+express,EXPRESS-022,Not applicable,controllers/loggedInUser.ts,77,
+express,EXPRESS-022,Not applicable,controllers/news.ts,13,
+express,EXPRESS-022,Not applicable,controllers/notifications.ts,8,
+express,EXPRESS-022,Not applicable,controllers/posts.ts,20,
+express,EXPRESS-022,Not applicable,controllers/posts.ts,44,
+express,EXPRESS-022,Not applicable,controllers/posts.ts,106,
+express,EXPRESS-022,Not applicable,controllers/posts.ts,145,
+express,EXPRESS-022,Not applicable,controllers/search.ts,89,
+express,EXPRESS-022,Not applicable,controllers/search.ts,110,
+express,EXPRESS-022,Not applicable,controllers/search.ts,373,
+express,EXPRESS-022,Not applicable,controllers/subreddits.ts,41,
+express,EXPRESS-022,Not applicable,controllers/subreddits.ts,66,
+express,EXPRESS-022,Not applicable,controllers/subreddits.ts,77,
+express,EXPRESS-022,Not applicable,controllers/subreddits.ts,108,
+express,EXPRESS-022,Not applicable,controllers/subreddits.ts,159,
+express,EXPRESS-022,Not applicable,controllers/subreddits.ts,219,
+express,EXPRESS-022,Not applicable,controllers/subreddits.ts,251,
+express,EXPRESS-022,Not applicable,controllers/users.ts,56,
+express,EXPRESS-022,Not applicable,controllers/users.ts,109,
+express,EXPRESS-022,Not applicable,controllers/users.ts,168,
+express,EXPRESS-022,Not applicable,controllers/users.ts,373,
+express,EXPRESS-022,Not applicable,controllers/users.ts,400,
+express,EXPRESS-022,Not applicable,controllers/utils.ts,7,
+express,EXPRESS-022,Not applicable,controllers/verifyEmail.ts,18,
+express,EXPRESS-022,Not applicable,controllers/verifyEmail.ts,78,
+helmet,HELMET-002,Not applicable,app.ts,34,
+helmet,HELMET-005,Not applicable,app.ts,34,
+helmet,HELMET-006,Not applicable,app.ts,34,
+helmet,HELMET-007,Not applicable,app.ts,34,
+helmet,HELMET-008,Not applicable,app.ts,34,
+helmet,HELMET-009,Not applicable,app.ts,34,
+helmet,HELMET-010,Not applicable,app.ts,34,
+helmet,HELMET-011,Not applicable,app.ts,34,
+helmet,HELMET-012,Not applicable,app.ts,34,
+helmet,HELMET-013,Not applicable,app.ts,34,
+helmet,HELMET-014,Not applicable,app.ts,34,
+helmet,HELMET-015,Not applicable,app.ts,34,
+helmet,HELMET-016,Not applicable,app.ts,34,
+helmet,HELMET-017,Not applicable,app.ts,34,
+ioredis,IOREDIS-009,Open,utils/bullmq.ts,3,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,utils/socketRedisAdapter.ts,6,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,utils/bullmq.ts,3,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,utils/socketRedisAdapter.ts,6,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Not applicable,utils/bullmq.ts,3,
+ioredis,IOREDIS-011,Open,utils/socketRedisAdapter.ts,6,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-016,Open,utils/bullmq.ts,3,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,utils/socketRedisAdapter.ts,6,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,utils/bullmq.ts,3,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,utils/socketRedisAdapter.ts,6,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,utils/bullmq.ts,3,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,utils/socketRedisAdapter.ts,6,Cannot verify ioredis#Redis himportFieldsets
+jsonwebtoken,JWT-001,Passed,controllers/auth.ts,121,
+jsonwebtoken,JWT-001,Passed,controllers/auth.ts,135,
+jsonwebtoken,JWT-001,Passed,controllers/auth.ts,238,
+jsonwebtoken,JWT-001,Passed,controllers/auth.ts,253,
+jsonwebtoken,JWT-001,Passed,tests/auth.test.ts,131,
+jsonwebtoken,JWT-001,Open,tests/logged-in-user.test.ts,90,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-001,Passed,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-001,Passed,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-001,Passed,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-001,Passed,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-001,Passed,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-002,Open,controllers/auth.ts,121,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,controllers/auth.ts,135,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,controllers/auth.ts,238,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,controllers/auth.ts,253,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,tests/auth.test.ts,131,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,tests/logged-in-user.test.ts,90,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Passed,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-002,Passed,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-002,Passed,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-002,Passed,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-002,Passed,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-003,Open,controllers/auth.ts,183,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,controllers/auth.ts,297,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,index.ts,27,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,tests/auth.test.ts,303,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,utils/middleware/middleware.ts,39,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Not applicable,controllers/auth.ts,183,
+jsonwebtoken,JWT-004,Open,controllers/auth.ts,297,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,index.ts,27,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,tests/auth.test.ts,303,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,utils/middleware/middleware.ts,39,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-006,Passed,controllers/auth.ts,121,
+jsonwebtoken,JWT-006,Passed,controllers/auth.ts,135,
+jsonwebtoken,JWT-006,Passed,controllers/auth.ts,238,
+jsonwebtoken,JWT-006,Passed,controllers/auth.ts,253,
+jsonwebtoken,JWT-006,Passed,tests/auth.test.ts,131,
+jsonwebtoken,JWT-006,Open,tests/logged-in-user.test.ts,90,Cannot verify jsonwebtoken#default.sign expiresInSeconds
+jsonwebtoken,JWT-006,Passed,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-006,Passed,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-006,Passed,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-006,Passed,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-006,Passed,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-007,Passed,controllers/auth.ts,121,
+jsonwebtoken,JWT-007,Passed,controllers/auth.ts,135,
+jsonwebtoken,JWT-007,Passed,controllers/auth.ts,238,
+jsonwebtoken,JWT-007,Passed,controllers/auth.ts,253,
+jsonwebtoken,JWT-007,Passed,tests/auth.test.ts,131,
+jsonwebtoken,JWT-007,Open,tests/logged-in-user.test.ts,90,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-007,Passed,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-007,Passed,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-007,Passed,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-007,Passed,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-007,Passed,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-008,Passed,controllers/auth.ts,121,
+jsonwebtoken,JWT-008,Passed,controllers/auth.ts,135,
+jsonwebtoken,JWT-008,Passed,controllers/auth.ts,238,
+jsonwebtoken,JWT-008,Passed,controllers/auth.ts,253,
+jsonwebtoken,JWT-008,Passed,tests/auth.test.ts,131,
+jsonwebtoken,JWT-008,Open,tests/logged-in-user.test.ts,90,Cannot verify jsonwebtoken#default.sign algorithm
+jsonwebtoken,JWT-008,Not applicable,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-008,Not applicable,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-008,Not applicable,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-008,Not applicable,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-008,Not applicable,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-009,Passed,controllers/auth.ts,183,
+jsonwebtoken,JWT-009,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-009,Passed,index.ts,27,
+jsonwebtoken,JWT-009,Passed,tests/auth.test.ts,303,
+jsonwebtoken,JWT-009,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-010,Not applicable,controllers/auth.ts,183,
+jsonwebtoken,JWT-010,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-010,Not applicable,index.ts,27,
+jsonwebtoken,JWT-010,Not applicable,tests/auth.test.ts,303,
+jsonwebtoken,JWT-010,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-011,Passed,controllers/auth.ts,121,
+jsonwebtoken,JWT-011,Passed,controllers/auth.ts,135,
+jsonwebtoken,JWT-011,Passed,controllers/auth.ts,238,
+jsonwebtoken,JWT-011,Passed,controllers/auth.ts,253,
+jsonwebtoken,JWT-011,Passed,tests/auth.test.ts,131,
+jsonwebtoken,JWT-011,Open,tests/logged-in-user.test.ts,90,Cannot verify jsonwebtoken#default.sign noTimestamp
+jsonwebtoken,JWT-011,Not applicable,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-011,Not applicable,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-011,Not applicable,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-011,Not applicable,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-011,Not applicable,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-012,Passed,controllers/auth.ts,121,
+jsonwebtoken,JWT-012,Passed,controllers/auth.ts,135,
+jsonwebtoken,JWT-012,Passed,controllers/auth.ts,238,
+jsonwebtoken,JWT-012,Passed,controllers/auth.ts,253,
+jsonwebtoken,JWT-012,Passed,tests/auth.test.ts,131,
+jsonwebtoken,JWT-012,Open,tests/logged-in-user.test.ts,90,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-012,Not applicable,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-012,Not applicable,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-012,Not applicable,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-012,Not applicable,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-012,Not applicable,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-013,Passed,controllers/auth.ts,183,
+jsonwebtoken,JWT-013,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-013,Not applicable,index.ts,27,
+jsonwebtoken,JWT-013,Not applicable,tests/auth.test.ts,303,
+jsonwebtoken,JWT-013,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-014,Passed,controllers/auth.ts,183,
+jsonwebtoken,JWT-014,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Not applicable,index.ts,27,
+jsonwebtoken,JWT-014,Not applicable,tests/auth.test.ts,303,
+jsonwebtoken,JWT-014,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-015,Passed,controllers/auth.ts,121,
+jsonwebtoken,JWT-015,Passed,controllers/auth.ts,135,
+jsonwebtoken,JWT-015,Passed,controllers/auth.ts,238,
+jsonwebtoken,JWT-015,Passed,controllers/auth.ts,253,
+jsonwebtoken,JWT-015,Passed,tests/auth.test.ts,131,
+jsonwebtoken,JWT-015,Open,tests/logged-in-user.test.ts,90,Cannot verify jsonwebtoken#default.sign header
+jsonwebtoken,JWT-015,Not applicable,tests/logged-in-user.test.ts,189,
+jsonwebtoken,JWT-015,Not applicable,tests/middleware.test.ts,150,
+jsonwebtoken,JWT-015,Not applicable,tests/middleware.test.ts,183,
+jsonwebtoken,JWT-015,Not applicable,tests/middleware.test.ts,188,
+jsonwebtoken,JWT-015,Not applicable,tests/middleware.test.ts,212,
+jsonwebtoken,JWT-016,Passed,controllers/auth.ts,183,
+jsonwebtoken,JWT-016,Open,controllers/auth.ts,297,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-016,Not applicable,index.ts,27,
+jsonwebtoken,JWT-016,Not applicable,tests/auth.test.ts,303,
+jsonwebtoken,JWT-016,Open,utils/middleware/middleware.ts,39,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-017,Passed,controllers/auth.ts,183,
+jsonwebtoken,JWT-017,Open,controllers/auth.ts,297,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Not applicable,index.ts,27,
+jsonwebtoken,JWT-017,Not applicable,tests/auth.test.ts,303,
+jsonwebtoken,JWT-017,Open,utils/middleware/middleware.ts,39,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+nodemailer,NODEMAILER-002,Passed,utils/email.ts,19,
+nodemailer,NODEMAILER-003,Not applicable,utils/email.ts,19,
+nodemailer,NODEMAILER-004,Not applicable,utils/email.ts,19,
+nodemailer,NODEMAILER-005,Passed,utils/email.ts,30,
+nodemailer,NODEMAILER-007,Passed,utils/email.ts,19,
+nodemailer,NODEMAILER-008,Not applicable,utils/email.ts,19,
+nodemailer,NODEMAILER-009,Passed,utils/email.ts,19,
+nodemailer,NODEMAILER-010,Passed,utils/email.ts,19,
+nodemailer,NODEMAILER-011,Not applicable,utils/email.ts,30,
+openai,OPENAI-002,Passed,utils/imageContentModerationOpenAI.ts,6,
+openai,OPENAI-003,Passed,utils/imageContentModerationOpenAI.ts,6,
+openai,OPENAI-006,Not applicable,utils/imageContentModerationOpenAI.ts,40,
+pino,PINO-001,Passed,utils/logger.ts,3,
+pino,PINO-002,Not applicable,utils/logger.ts,3,
+pino,PINO-003,Not applicable,utils/logger.ts,3,
+pino,PINO-007,Open,utils/logger.ts,3,Cannot verify pino#default transport.targets
+pino,PINO-009,Not applicable,utils/logger.ts,3,
+pino,PINO-010,Passed,utils/logger.ts,3,
+pino,PINO-011,Passed,utils/logger.ts,3,
+redis,REDIS-002,Passed,utils/redis.ts,4,
+redis,REDIS-003,Not applicable,utils/redis.ts,4,
+redis,REDIS-006,Not applicable,utils/redis.ts,4,
+redis,REDIS-007,Not applicable,utils/redis.ts,4,
+redis,REDIS-008,Not applicable,utils/redis.ts,4,
+redis,REDIS-009,Passed,websockets/onlineCount.ts,20,
+redis,REDIS-009,Passed,websockets/onlineCount.ts,39,
+redis,REDIS-010,Passed,controllers/auth.ts,43,
+redis,REDIS-010,Passed,controllers/auth.ts,90,
+redis,REDIS-010,Passed,controllers/auth.ts,100,
+redis,REDIS-010,Passed,controllers/auth.ts,126,
+redis,REDIS-010,Passed,controllers/auth.ts,203,
+redis,REDIS-010,Passed,controllers/auth.ts,223,
+redis,REDIS-010,Passed,controllers/auth.ts,243,
+redis,REDIS-010,Passed,controllers/auth.ts,244,
+redis,REDIS-010,Passed,controllers/auth.ts,307,
+redis,REDIS-010,Passed,controllers/news.ts,15,
+redis,REDIS-010,Passed,controllers/news.ts,51,
+redis,REDIS-010,Passed,controllers/search.ts,47,
+redis,REDIS-010,Passed,controllers/search.ts,52,
+redis,REDIS-010,Passed,controllers/search.ts,59,
+redis,REDIS-010,Passed,controllers/search.ts,81,
+redis,REDIS-010,Passed,utils/imageContentModerationOpenAI.ts,13,
+redis,REDIS-010,Passed,utils/imageContentModerationOpenAI.ts,46,
+redis,REDIS-010,Passed,utils/imageContentModerationOpenAI.ts,66,
+redis,REDIS-010,Passed,utils/middleware/requestRateLimiters.ts,11,
+redis,REDIS-010,Passed,utils/redis.ts,15,
+redis,REDIS-010,Passed,websockets/likes.ts,45,
+redis,REDIS-010,Passed,websockets/likes.ts,72,
+sequelize,SEQUELIZE-002,Open,controllers/search.ts,64,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/search.ts,67,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/search.ts,122,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/search.ts,181,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/search.ts,386,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/subreddits.ts,96,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/subreddits.ts,253,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/users.ts,137,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,controllers/users.ts,331,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,jobs/update-top-communities-task.ts,24,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,16,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,51,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,56,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,64,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,72,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,80,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,87,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,116,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,146,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,151,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,155,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/counters.integration.test.ts,160,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/search.integration.test.ts,107,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/search.integration.test.ts,139,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/search.integration.test.ts,155,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/search.integration.test.ts,196,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/search.integration.test.ts,204,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/search.integration.test.ts,210,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/subreddit-search.integration.test.ts,89,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/subreddit-search.integration.test.ts,115,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/subreddit-search.integration.test.ts,145,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/subreddit-search.integration.test.ts,151,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,68,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,90,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,129,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,145,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,157,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,175,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,206,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,211,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-002,Open,tests/voting.integration.test.ts,216,Unresolved argument of sequelize#Sequelize
+sequelize,SEQUELIZE-003,Passed,controllers/search.ts,64,
+sequelize,SEQUELIZE-003,Passed,controllers/search.ts,67,
+sequelize,SEQUELIZE-003,Passed,controllers/search.ts,122,
+sequelize,SEQUELIZE-003,Passed,controllers/search.ts,181,
+sequelize,SEQUELIZE-003,Passed,controllers/search.ts,386,
+sequelize,SEQUELIZE-003,Passed,controllers/subreddits.ts,96,
+sequelize,SEQUELIZE-003,Passed,controllers/subreddits.ts,253,
+sequelize,SEQUELIZE-003,Passed,controllers/users.ts,137,
+sequelize,SEQUELIZE-003,Passed,controllers/users.ts,331,
+sequelize,SEQUELIZE-003,Passed,jobs/update-top-communities-task.ts,24,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,16,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,51,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,56,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,64,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,72,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,80,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,87,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,116,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,146,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,151,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,155,
+sequelize,SEQUELIZE-003,Passed,tests/counters.integration.test.ts,160,
+sequelize,SEQUELIZE-003,Passed,tests/search.integration.test.ts,107,
+sequelize,SEQUELIZE-003,Passed,tests/search.integration.test.ts,139,
+sequelize,SEQUELIZE-003,Passed,tests/search.integration.test.ts,155,
+sequelize,SEQUELIZE-003,Passed,tests/search.integration.test.ts,196,
+sequelize,SEQUELIZE-003,Passed,tests/search.integration.test.ts,204,
+sequelize,SEQUELIZE-003,Passed,tests/search.integration.test.ts,210,
+sequelize,SEQUELIZE-003,Passed,tests/subreddit-search.integration.test.ts,89,
+sequelize,SEQUELIZE-003,Passed,tests/subreddit-search.integration.test.ts,115,
+sequelize,SEQUELIZE-003,Passed,tests/subreddit-search.integration.test.ts,145,
+sequelize,SEQUELIZE-003,Passed,tests/subreddit-search.integration.test.ts,151,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,68,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,90,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,129,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,145,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,157,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,175,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,206,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,211,
+sequelize,SEQUELIZE-003,Passed,tests/voting.integration.test.ts,216,
+sequelize,SEQUELIZE-004,Passed,controllers/search.ts,63,
+sequelize,SEQUELIZE-004,Passed,controllers/search.ts,121,
+sequelize,SEQUELIZE-004,Passed,controllers/search.ts,385,
+sequelize,SEQUELIZE-004,Passed,controllers/subreddits.ts,183,
+sequelize,SEQUELIZE-004,Passed,jobs/update-top-communities-task.ts,9,
+sequelize,SEQUELIZE-004,Passed,scripts/seed.ts,259,
+sequelize,SEQUELIZE-004,Passed,websockets/utils.ts,38,
+sequelize,SEQUELIZE-005,Open,utils/db.ts,5,Cannot verify sequelize#Sequelize operatorsAliases
+sequelize,SEQUELIZE-007,Open,controllers/search.ts,64,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/search.ts,67,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/search.ts,122,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/search.ts,181,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/search.ts,386,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/subreddits.ts,96,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/subreddits.ts,253,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/users.ts,137,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,controllers/users.ts,331,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,jobs/update-top-communities-task.ts,24,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,16,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,51,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,56,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,64,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,72,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,80,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,87,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,116,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,146,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,151,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,155,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/counters.integration.test.ts,160,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/search.integration.test.ts,107,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/search.integration.test.ts,139,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/search.integration.test.ts,155,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/search.integration.test.ts,196,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/search.integration.test.ts,204,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/search.integration.test.ts,210,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/subreddit-search.integration.test.ts,89,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/subreddit-search.integration.test.ts,115,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/subreddit-search.integration.test.ts,145,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/subreddit-search.integration.test.ts,151,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,68,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,90,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,129,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,145,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,157,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,175,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,206,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,211,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-007,Open,tests/voting.integration.test.ts,216,Cannot verify sequelize#Sequelize bind
+sequelize,SEQUELIZE-008,Open,controllers/search.ts,64,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/search.ts,67,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/search.ts,122,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/search.ts,181,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/search.ts,386,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/subreddits.ts,96,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/subreddits.ts,253,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/users.ts,137,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,controllers/users.ts,331,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,jobs/update-top-communities-task.ts,24,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,16,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,51,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,56,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,64,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,72,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,80,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,87,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,116,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,146,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,151,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,155,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/counters.integration.test.ts,160,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/search.integration.test.ts,107,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/search.integration.test.ts,139,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/search.integration.test.ts,155,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/search.integration.test.ts,196,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/search.integration.test.ts,204,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/search.integration.test.ts,210,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/subreddit-search.integration.test.ts,89,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/subreddit-search.integration.test.ts,115,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/subreddit-search.integration.test.ts,145,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/subreddit-search.integration.test.ts,151,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,68,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,90,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,129,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,145,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,157,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,175,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,206,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,211,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-008,Open,tests/voting.integration.test.ts,216,Cannot verify sequelize#Sequelize replacements
+sequelize,SEQUELIZE-009,Open,utils/db.ts,5,Cannot verify sequelize#Sequelize dialect
+sequelize,SEQUELIZE-010,Open,utils/db.ts,5,Cannot verify sequelize#Sequelize timezone
+socket.io,SOCKETIO-004,Open,index.ts,19,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-009,Passed,index.ts,23,

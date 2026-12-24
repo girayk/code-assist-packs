@@ -1,0 +1,20 @@
+library,rule,outcome,file,line,reason
+astro,ASTRO-001,Passed,website/package.json,1,
+astro,ASTRO-002,Passed,website/src/content.config.ts,5,
+astro,ASTRO-007,Passed,website/astro.config.mjs,6,
+astro,ASTRO-010,Passed,website/src/content.config.ts,5,
+hono,HONO-001,Passed,package.json,1,
+hono,HONO-016,Open,src/lib/auth.ts,41,Cannot verify hono/cookie#setCookie partitioned
+hono,HONO-016,Open,src/lib/auth.ts,191,Cannot verify hono/cookie#setCookie partitioned
+hono,HONO-016,Open,src/lib/auth.ts,201,Cannot verify hono/cookie#setCookie partitioned
+hono,HONO-016,Open,src/lib/auth.ts,223,Cannot verify hono/cookie#setCookie partitioned
+hono,HONO-016,Open,src/lib/storefrontLock.ts,62,Cannot verify hono/cookie#setCookie partitioned
+hono,HONO-016,Open,src/routes/account.tsx,260,Cannot verify hono/cookie#setCookie partitioned
+hono,HONO-016,Open,src/routes/admin/index.tsx,269,Cannot verify hono/cookie#setCookie partitioned
+jose,JOSE-007,Open,src/lib/access.ts,46,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-009,Open,src/lib/access.ts,46,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-011,Open,test/access.test.ts,23,Unresolved argument of jose#SignJWT
+jose,JOSE-012,Passed,src/lib/access.ts,47,
+jose,JOSE-012,Passed,test/access.test.ts,13,
+jose,JOSE-012,Passed,test/access.test.ts,14,
+jose,JOSE-013,Passed,test/access.test.ts,23,

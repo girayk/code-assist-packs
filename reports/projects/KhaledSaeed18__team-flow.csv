@@ -1,0 +1,985 @@
+library,rule,outcome,file,line,reason
+astro,ASTRO-002,Passed,apps/site/src/content.config.ts,6,
+astro,ASTRO-002,Passed,apps/site/src/content.config.ts,8,
+astro,ASTRO-007,Passed,apps/site/astro.config.ts,10,
+astro,ASTRO-010,Passed,apps/site/src/content.config.ts,6,
+astro,ASTRO-010,Passed,apps/site/src/content.config.ts,8,
+better-auth,BETTER-AUTH-003,Passed,packages/auth/src/server.ts,67,
+better-auth,BETTER-AUTH-004,Open,packages/auth/src/server.ts,67,Cannot verify better-auth#betterAuth secret
+better-auth,BETTER-AUTH-005,Not applicable,packages/auth/src/server.ts,67,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/attachments.ts,7,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,31,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,41,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,60,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,82,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,95,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,103,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,112,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,132,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,152,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/auth.ts,167,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/collaboration.ts,7,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/collaboration.ts,32,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/collaboration.ts,58,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/digests.ts,9,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/documents.ts,16,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/projects.ts,19,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/projects.ts,46,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/projects.ts,73,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/sprints.ts,19,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/tasks.ts,25,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/tasks.ts,89,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/tasks.ts,106,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/tasks.ts,137,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/tasks.ts,163,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/tokens.ts,10,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/schema/views.ts,19,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/tenancy.test.ts,25,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/tenancy.test.ts,32,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/tenancy.test.ts,37,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/tenancy.test.ts,48,
+drizzle-orm,DRIZZLE-001,Passed,packages/db/src/tenancy.test.ts,56,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,183,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,191,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,195,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,199,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,205,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,213,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,221,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/auth.ts,229,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/collaboration.ts,85,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/projects.ts,93,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/projects.ts,99,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/projects.ts,103,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/sprints.ts,51,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/tasks.ts,175,
+drizzle-orm,DRIZZLE-004,Passed,packages/db/src/schema/tasks.ts,188,
+drizzle-orm,DRIZZLE-005,Open,packages/db/src/repositories/outbox.ts,68,Unresolved argument of drizzle-orm#sql.join
+nodemailer,NODEMAILER-002,Passed,apps/worker/src/main.ts,68,
+nodemailer,NODEMAILER-003,Open,apps/worker/src/main.ts,68,Cannot verify nodemailer#createTransport SES.ses
+nodemailer,NODEMAILER-004,Open,apps/worker/src/main.ts,68,Cannot verify nodemailer#createTransport SES.sesClient
+nodemailer,NODEMAILER-007,Open,apps/worker/src/main.ts,68,Cannot verify nodemailer#createTransport pool
+nodemailer,NODEMAILER-008,Open,apps/worker/src/main.ts,68,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-009,Open,apps/worker/src/main.ts,68,Cannot verify nodemailer#createTransport secure
+nodemailer,NODEMAILER-010,Open,apps/worker/src/main.ts,68,Cannot verify nodemailer#createTransport tls
+pg-boss,PGBOSS-001,Passed,apps/api/src/server.ts,25,
+pg-boss,PGBOSS-001,Passed,apps/worker/src/main.ts,61,
+pg-boss,PGBOSS-002,Passed,apps/api/src/server.ts,46,
+pg-boss,PGBOSS-002,Passed,apps/worker/src/main.ts,87,
+pg-boss,PGBOSS-003,Passed,apps/worker/src/main.ts,70,
+pg-boss,PGBOSS-003,Passed,apps/worker/src/main.ts,82,
+pg-boss,PGBOSS-003,Passed,apps/worker/src/main.ts,94,
+pg-boss,PGBOSS-004,Passed,apps/worker/src/main.ts,81,
+pg-boss,PGBOSS-004,Passed,apps/worker/src/main.ts,93,
+pg-boss,PGBOSS-007,Open,apps/api/src/server.ts,46,Unresolved argument of pg-boss#PgBoss
+pg-boss,PGBOSS-007,Open,apps/worker/src/main.ts,87,Unresolved argument of pg-boss#PgBoss
+pg-boss,PGBOSS-008,Passed,apps/api/src/server.ts,46,
+pg-boss,PGBOSS-008,Passed,apps/worker/src/main.ts,87,
+pino,PINO-001,Passed,apps/api/src/logger.ts,6,
+pino,PINO-001,Passed,apps/worker/src/main.ts,24,
+pino,PINO-002,Not applicable,apps/api/src/logger.ts,6,
+pino,PINO-002,Not applicable,apps/worker/src/main.ts,24,
+pino,PINO-003,Not applicable,apps/api/src/logger.ts,6,
+pino,PINO-003,Not applicable,apps/worker/src/main.ts,24,
+pino,PINO-007,Open,apps/api/src/logger.ts,6,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,apps/worker/src/main.ts,24,
+pino,PINO-009,Not applicable,apps/api/src/logger.ts,6,
+pino,PINO-009,Not applicable,apps/worker/src/main.ts,24,
+pino,PINO-010,Passed,apps/api/src/logger.ts,6,
+pino,PINO-010,Passed,apps/worker/src/main.ts,24,
+pino,PINO-011,Passed,apps/api/src/logger.ts,6,
+pino,PINO-011,Passed,apps/worker/src/main.ts,24,
+react,REACT-001,Passed,packages/email/src/index.ts,48,
+react,REACT-001,Passed,packages/email/src/index.ts,57,
+react,REACT-001,Passed,packages/email/src/index.ts,66,
+react,REACT-001,Passed,packages/email/src/index.ts,75,
+react,REACT-001,Passed,packages/email/src/index.ts,86,
+react,REACT-005,Passed,apps/web/src/features/project-context.tsx,15,
+react,REACT-013,Passed,apps/web/src/lib/realtime.ts,194,
+react,REACT-013,Passed,apps/web/src/lib/realtime.ts,201,
+react,REACT-013,Passed,apps/web/src/lib/theme.ts,17,
+react,REACT-014,Passed,apps/web/src/lib/realtime.ts,194,
+react,REACT-014,Open,apps/web/src/lib/realtime.ts,201,Unresolved argument of react#useSyncExternalStore
+react,REACT-014,Passed,apps/web/src/lib/theme.ts,17,
+react,REACT-016,Passed,apps/web/src/components/shell/mobile-bar.tsx,19,
+react,REACT-016,Passed,apps/web/src/features/board/board.tsx,226,
+react,REACT-016,Passed,apps/web/src/features/list/saved-views.tsx,78,
+react,REACT-016,Passed,apps/web/src/features/live.ts,111,
+react,REACT-016,Passed,apps/web/src/features/settings/workflow-editor.tsx,317,
+react,REACT-016,Passed,apps/web/src/features/sprints/charts.tsx,15,
+react,REACT-016,Passed,apps/web/src/features/task-panel/description-editor.tsx,47,
+react,REACT-016,Passed,apps/web/src/features/task-panel/task-panel.tsx,50,
+react,REACT-016,Passed,apps/web/src/features/task-panel/task-panel.tsx,256,
+react,REACT-016,Passed,apps/web/src/features/task-panel/task-panel.tsx,314,
+react,REACT-016,Passed,apps/web/src/lib/realtime.ts,182,
+react,REACT-016,Passed,apps/web/src/lib/realtime.ts,191,
+react,REACT-016,Passed,apps/web/src/lib/shortcuts.ts,51,
+react,REACT-017,Passed,apps/web/src/features/board/board.tsx,43,
+react,REACT-017,Passed,apps/web/src/features/board/board.tsx,65,
+react,REACT-017,Passed,apps/web/src/features/command/command-palette.tsx,91,
+react,REACT-017,Passed,apps/web/src/features/list/task-table.tsx,57,
+react,REACT-017,Passed,apps/web/src/features/list/task-table.tsx,61,
+react,REACT-017,Passed,apps/web/src/features/list/task-table.tsx,65,
+react,REACT-017,Passed,apps/web/src/features/list/task-table.tsx,70,
+react,REACT-017,Passed,apps/web/src/features/sprints/backlog.tsx,49,
+react,REACT-017,Passed,apps/web/src/features/sprints/backlog.tsx,58,
+react,REACT-017,Passed,apps/web/src/features/task-panel/comments.tsx,95,
+react,REACT-017,Passed,apps/web/src/routes/_app/p/$key/route.tsx,76,
+react,REACT-018,Passed,apps/web/src/components/shell/mobile-bar.tsx,19,
+react,REACT-018,Passed,apps/web/src/features/board/board.tsx,43,
+react,REACT-018,Passed,apps/web/src/features/board/board.tsx,65,
+react,REACT-018,Passed,apps/web/src/features/board/board.tsx,226,
+react,REACT-018,Passed,apps/web/src/features/command/command-palette.tsx,91,
+react,REACT-018,Passed,apps/web/src/features/list/saved-views.tsx,78,
+react,REACT-018,Passed,apps/web/src/features/list/task-table.tsx,57,
+react,REACT-018,Passed,apps/web/src/features/list/task-table.tsx,61,
+react,REACT-018,Passed,apps/web/src/features/list/task-table.tsx,65,
+react,REACT-018,Passed,apps/web/src/features/list/task-table.tsx,70,
+react,REACT-018,Passed,apps/web/src/features/live.ts,111,
+react,REACT-018,Passed,apps/web/src/features/settings/workflow-editor.tsx,317,
+react,REACT-018,Passed,apps/web/src/features/sprints/backlog.tsx,49,
+react,REACT-018,Passed,apps/web/src/features/sprints/backlog.tsx,58,
+react,REACT-018,Passed,apps/web/src/features/sprints/charts.tsx,15,
+react,REACT-018,Passed,apps/web/src/features/task-panel/comments.tsx,95,
+react,REACT-018,Passed,apps/web/src/features/task-panel/description-editor.tsx,47,
+react,REACT-018,Passed,apps/web/src/features/task-panel/task-panel.tsx,50,
+react,REACT-018,Passed,apps/web/src/features/task-panel/task-panel.tsx,256,
+react,REACT-018,Passed,apps/web/src/features/task-panel/task-panel.tsx,314,
+react,REACT-018,Passed,apps/web/src/lib/realtime.ts,182,
+react,REACT-018,Passed,apps/web/src/lib/realtime.ts,191,
+react,REACT-018,Passed,apps/web/src/lib/shortcuts.ts,51,
+react,REACT-018,Passed,apps/web/src/routes/_app/p/$key/route.tsx,76,
+react-dom,REACT-DOM-001,Passed,apps/web/src/main.tsx,29,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/components/create-project-dialog.tsx,34,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/components/shell/sidebar.tsx,20,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/components/shell/sidebar.tsx,102,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/board/board.tsx,38,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/board/board.tsx,39,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/board/board.tsx,40,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/calendar/calendar.tsx,54,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/command/command-palette.tsx,79,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/features/command/command-palette.tsx,80,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/inbox/inbox.ts,29,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/filter-bar.tsx,35,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/filter-bar.tsx,36,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/saved-views.tsx,58,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/saved-views.tsx,63,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/saved-views.tsx,66,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/saved-views.tsx,230,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/task-table.tsx,53,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/task-table.tsx,54,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/list/task-table.tsx,55,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/api-tokens.tsx,19,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/api-tokens.tsx,21,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/api-tokens.tsx,99,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/labels-editor.tsx,21,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/labels-editor.tsx,25,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/labels-editor.tsx,31,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/labels-editor.tsx,37,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/workflow-editor.tsx,39,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/workflow-editor.tsx,45,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/settings/workflow-editor.tsx,200,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/sprints/backlog.tsx,40,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/sprints/backlog.tsx,41,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/sprints/backlog.tsx,42,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/sprints/queries.ts,26,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/sprints/queries.ts,32,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/sprints/queries.ts,38,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/sprints/report.tsx,29,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/attachments.tsx,43,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/attachments.tsx,53,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/comments.tsx,41,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/comments.tsx,42,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/comments.tsx,43,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/comments.tsx,103,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/history.tsx,77,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/history.tsx,78,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/reactions.tsx,45,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/related-work.tsx,43,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/related-work.tsx,132,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/related-work.tsx,141,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/related-work.tsx,144,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/features/task-panel/related-work.tsx,240,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/task-panel.tsx,47,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/task-panel.tsx,92,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/task-panel.tsx,93,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/features/task-panel/task-panel.tsx,94,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/features/tasks.ts,108,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/features/tasks.ts,151,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/features/tasks.ts,232,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/lib/access.ts,9,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/inbox.tsx,19,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/inbox.tsx,20,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/settings.tsx,48,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/settings.tsx,57,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/p/$key/settings.tsx,66,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/settings/account.tsx,64,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/settings/account.tsx,65,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/settings/account.tsx,212,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/routes/_app/settings/audit.tsx,17,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/routes/_app/settings/members.tsx,31,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-query,TQ-QUERY-002,Passed,apps/web/src/main.tsx,31,
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/components/shell/sidebar.tsx,20,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/components/shell/sidebar.tsx,102,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/board/board.tsx,38,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/board/board.tsx,39,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/board/board.tsx,40,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/calendar/calendar.tsx,54,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/command/command-palette.tsx,79,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/command/command-palette.tsx,80,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/inbox/inbox.ts,29,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/list/filter-bar.tsx,35,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/list/filter-bar.tsx,36,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/list/saved-views.tsx,58,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/list/task-table.tsx,53,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/list/task-table.tsx,54,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/list/task-table.tsx,55,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/settings/api-tokens.tsx,19,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/settings/labels-editor.tsx,21,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/sprints/backlog.tsx,40,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/sprints/backlog.tsx,41,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/sprints/backlog.tsx,42,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/sprints/report.tsx,29,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/attachments.tsx,43,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/comments.tsx,41,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/comments.tsx,42,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/comments.tsx,43,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/history.tsx,77,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/history.tsx,78,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/related-work.tsx,43,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/related-work.tsx,132,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/related-work.tsx,240,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/task-panel.tsx,47,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/task-panel.tsx,92,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/task-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/features/task-panel/task-panel.tsx,94,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/lib/access.ts,9,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/inbox.tsx,19,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/settings/account.tsx,64,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/settings/account.tsx,212,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/settings/audit.tsx,17,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/_app/settings/members.tsx,31,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-query,TQ-QUERY-008,Open,apps/web/src/routes/_app/settings/audit.tsx,17,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/components/shell/sidebar.tsx,20,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/components/shell/sidebar.tsx,102,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/board/board.tsx,38,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/board/board.tsx,39,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/board/board.tsx,40,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/calendar/calendar.tsx,54,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/command/command-palette.tsx,79,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/command/command-palette.tsx,80,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/inbox/inbox.ts,29,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/list/filter-bar.tsx,35,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/list/filter-bar.tsx,36,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/list/saved-views.tsx,58,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/list/task-table.tsx,53,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/list/task-table.tsx,54,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/list/task-table.tsx,55,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/settings/api-tokens.tsx,19,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/settings/labels-editor.tsx,21,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/sprints/backlog.tsx,40,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/sprints/backlog.tsx,41,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/sprints/backlog.tsx,42,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/sprints/report.tsx,29,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/attachments.tsx,43,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/comments.tsx,41,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/comments.tsx,42,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/comments.tsx,43,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/history.tsx,77,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/history.tsx,78,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/related-work.tsx,43,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/related-work.tsx,132,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/related-work.tsx,240,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/task-panel.tsx,47,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/task-panel.tsx,92,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/task-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/features/task-panel/task-panel.tsx,94,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/lib/access.ts,9,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/inbox.tsx,19,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/settings/account.tsx,64,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/settings/account.tsx,212,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/settings/audit.tsx,17,Cannot verify @tanstack/react-query#useInfiniteQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/routes/_app/settings/members.tsx,31,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-012,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-query,TQ-QUERY-013,Passed,apps/web/src/lib/api.ts,49,
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/components/shell/sidebar.tsx,20,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/components/shell/sidebar.tsx,102,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/board/board.tsx,38,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/board/board.tsx,39,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/board/board.tsx,40,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/calendar/calendar.tsx,54,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/command/command-palette.tsx,79,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/command/command-palette.tsx,80,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/inbox/inbox.ts,29,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/list/filter-bar.tsx,35,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/list/filter-bar.tsx,36,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/list/saved-views.tsx,58,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/list/task-table.tsx,53,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/list/task-table.tsx,54,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/list/task-table.tsx,55,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/settings/api-tokens.tsx,19,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/settings/labels-editor.tsx,21,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/sprints/backlog.tsx,40,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/sprints/backlog.tsx,41,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/sprints/backlog.tsx,42,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/sprints/report.tsx,29,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/attachments.tsx,43,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/comments.tsx,41,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/comments.tsx,42,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/comments.tsx,43,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/history.tsx,77,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/history.tsx,78,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/related-work.tsx,43,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/related-work.tsx,132,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/related-work.tsx,240,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/task-panel.tsx,47,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/task-panel.tsx,92,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/task-panel.tsx,93,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/features/task-panel/task-panel.tsx,94,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/lib/access.ts,9,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/inbox.tsx,19,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/settings/account.tsx,64,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/settings/account.tsx,212,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/settings/audit.tsx,17,"Cannot verify @tanstack/react-query#useInfiniteQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/_app/settings/members.tsx,31,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/components/create-project-dialog.tsx,34,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/components/shell/sidebar.tsx,20,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/components/shell/sidebar.tsx,102,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/board/board.tsx,38,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/board/board.tsx,39,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/board/board.tsx,40,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/calendar/calendar.tsx,54,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/command/command-palette.tsx,79,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/command/command-palette.tsx,80,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/inbox/inbox.ts,29,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/filter-bar.tsx,35,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/filter-bar.tsx,36,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/saved-views.tsx,58,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/saved-views.tsx,63,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/saved-views.tsx,66,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/saved-views.tsx,230,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/task-table.tsx,53,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/task-table.tsx,54,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/list/task-table.tsx,55,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/api-tokens.tsx,19,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/api-tokens.tsx,21,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/api-tokens.tsx,99,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/labels-editor.tsx,21,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/labels-editor.tsx,25,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/labels-editor.tsx,31,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/labels-editor.tsx,37,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/workflow-editor.tsx,39,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/workflow-editor.tsx,45,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/settings/workflow-editor.tsx,200,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/sprints/backlog.tsx,40,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/sprints/backlog.tsx,41,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/sprints/backlog.tsx,42,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/sprints/queries.ts,26,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/sprints/queries.ts,32,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/sprints/queries.ts,38,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/sprints/report.tsx,29,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/attachments.tsx,43,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/attachments.tsx,53,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/comments.tsx,41,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/comments.tsx,42,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/comments.tsx,43,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/comments.tsx,103,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/history.tsx,77,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/history.tsx,78,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/reactions.tsx,45,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/related-work.tsx,43,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/related-work.tsx,132,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/related-work.tsx,141,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/related-work.tsx,144,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/related-work.tsx,240,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/task-panel.tsx,47,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/task-panel.tsx,92,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/task-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/features/task-panel/task-panel.tsx,94,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/web/src/features/tasks.ts,108,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/web/src/features/tasks.ts,151,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/web/src/features/tasks.ts,232,
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/lib/access.ts,9,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/inbox.tsx,19,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/inbox.tsx,20,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/settings.tsx,48,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/settings.tsx,57,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/p/$key/settings.tsx,66,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/settings/account.tsx,64,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/settings/account.tsx,65,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/settings/account.tsx,212,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/settings/audit.tsx,17,Cannot verify @tanstack/react-query#useInfiniteQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/_app/settings/members.tsx,31,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-015,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/components/shell/sidebar.tsx,20,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/components/shell/sidebar.tsx,102,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/board/board.tsx,38,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/board/board.tsx,39,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/board/board.tsx,40,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/calendar/calendar.tsx,54,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/command/command-palette.tsx,79,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/command/command-palette.tsx,80,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/inbox/inbox.ts,29,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/list/filter-bar.tsx,35,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/list/filter-bar.tsx,36,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/list/saved-views.tsx,58,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/list/task-table.tsx,53,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/list/task-table.tsx,54,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/list/task-table.tsx,55,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/settings/api-tokens.tsx,19,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/settings/labels-editor.tsx,21,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/sprints/backlog.tsx,40,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/sprints/backlog.tsx,41,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/sprints/backlog.tsx,42,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/sprints/report.tsx,29,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/attachments.tsx,43,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/comments.tsx,41,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/comments.tsx,42,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/comments.tsx,43,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/history.tsx,77,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/history.tsx,78,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/related-work.tsx,43,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/related-work.tsx,132,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/related-work.tsx,240,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/task-panel.tsx,47,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/task-panel.tsx,92,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/task-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/features/task-panel/task-panel.tsx,94,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/lib/access.ts,9,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/inbox.tsx,19,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/settings/account.tsx,64,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/settings/account.tsx,212,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/settings/audit.tsx,17,Cannot verify @tanstack/react-query#useInfiniteQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/_app/settings/members.tsx,31,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/components/shell/sidebar.tsx,20,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/components/shell/sidebar.tsx,102,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/board/board.tsx,38,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/board/board.tsx,39,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/board/board.tsx,40,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/calendar/calendar.tsx,54,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/command/command-palette.tsx,79,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/command/command-palette.tsx,80,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/inbox/inbox.ts,29,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/list/filter-bar.tsx,35,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/list/filter-bar.tsx,36,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/list/saved-views.tsx,58,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/list/task-table.tsx,53,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/list/task-table.tsx,54,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/list/task-table.tsx,55,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/settings/api-tokens.tsx,19,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/settings/labels-editor.tsx,21,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/sprints/backlog.tsx,40,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/sprints/backlog.tsx,41,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/sprints/backlog.tsx,42,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/sprints/report.tsx,29,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/attachments.tsx,43,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/comments.tsx,41,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/comments.tsx,42,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/comments.tsx,43,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/history.tsx,77,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/history.tsx,78,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/related-work.tsx,43,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/related-work.tsx,132,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/related-work.tsx,240,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/task-panel.tsx,47,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/task-panel.tsx,92,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/task-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/features/task-panel/task-panel.tsx,94,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/lib/access.ts,9,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/inbox.tsx,19,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/settings/account.tsx,64,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/settings/account.tsx,212,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/settings/audit.tsx,17,Cannot verify @tanstack/react-query#useInfiniteQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/_app/settings/members.tsx,31,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-query,TQ-QUERY-018,Passed,apps/web/src/main.tsx,31,
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/components/shell/sidebar.tsx,20,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/components/shell/sidebar.tsx,102,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/board/board.tsx,38,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/board/board.tsx,39,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/board/board.tsx,40,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/calendar/calendar.tsx,54,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/command/command-palette.tsx,79,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/command/command-palette.tsx,80,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/inbox/inbox.ts,29,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/list/filter-bar.tsx,35,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/list/filter-bar.tsx,36,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/list/saved-views.tsx,58,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/list/task-table.tsx,53,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/list/task-table.tsx,54,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/list/task-table.tsx,55,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/settings/api-tokens.tsx,19,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/settings/labels-editor.tsx,21,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/sprints/backlog.tsx,40,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/sprints/backlog.tsx,41,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/sprints/backlog.tsx,42,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/sprints/report.tsx,29,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/attachments.tsx,43,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/comments.tsx,41,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/comments.tsx,42,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/comments.tsx,43,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/history.tsx,77,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/history.tsx,78,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/related-work.tsx,43,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/related-work.tsx,132,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/related-work.tsx,240,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/task-panel.tsx,47,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/task-panel.tsx,92,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/task-panel.tsx,93,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/features/task-panel/task-panel.tsx,94,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/lib/access.ts,9,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/inbox.tsx,19,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/p/$key/index.tsx,31,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/p/$key/list.tsx,42,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/p/$key/list.tsx,43,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/p/$key/route.tsx,62,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/p/$key/route.tsx,66,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/p/$key/route.tsx,67,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/settings/account.tsx,64,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/settings/account.tsx,212,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/routes/_app/settings/account.tsx,213,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/routes/_app/settings/account.tsx,217,
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/settings/audit.tsx,17,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/routes/_app/settings/members.tsx,31,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/routes/_app/settings/members.tsx,32,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/routes/invitations/$invitationId.tsx,22,
+@tanstack/react-router,TQ-ROUTER-004,Open,apps/web/src/main.tsx,10,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-005,Open,apps/web/src/main.tsx,32,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/_app.tsx,24,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/_app.tsx,28,
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/_app/index.tsx,11,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/_auth.tsx,7,
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/invitations/$invitationId.tsx,13,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/onboarding.tsx,12,
+@tanstack/react-router,TQ-ROUTER-009,Open,apps/web/src/routes/_app/p/$key/route.tsx,46,Unresolved argument of @tanstack/react-router#notFound
+@tanstack/react-router,TQ-ROUTER-009,Passed,apps/web/src/routes/_app/p/$key/sprints/$sprintId.tsx,8,
+@tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/src/main.tsx,10,
+@tanstack/react-router,TQ-ROUTER-016,Passed,apps/web/src/main.tsx,10,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/shell/mobile-bar.tsx,31,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/shell/mobile-bar.tsx,38,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/shell/sidebar.tsx,31,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/shell/sidebar.tsx,43,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/shell/sidebar.tsx,50,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/shell/sidebar.tsx,76,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/shell/sidebar.tsx,112,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/features/sprints/backlog.tsx,105,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/features/sprints/backlog.tsx,157,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/routes/_app/inbox.tsx,59,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/routes/_app/p/$key/route.tsx,112,
+@tanstack/react-router,TQ-ROUTER-018,Passed,apps/web/src/main.tsx,10,
+@tanstack/react-router,TQ-ROUTER-020,Passed,apps/web/src/routes/_app.tsx,41,
+@vitejs/plugin-react,VITE-REACT-002,Passed,apps/web/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-003,Passed,apps/web/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-004,Passed,apps/web/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-005,Passed,apps/web/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-006,Passed,apps/web/vite.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,apps/web/vite.config.ts,9,
+zod,ZOD-001,Passed,packages/contract/src/routers/collaboration.ts,38,
+zod,ZOD-001,Passed,packages/realtime/src/index.ts,40,
+zod,ZOD-015,Passed,packages/contract/src/routers/tokens.ts,45,
+zod,ZOD-015,Passed,packages/contract/src/schemas.ts,10,
+zod,ZOD-015,Passed,packages/realtime/src/index.ts,13,
+zod,ZOD-019,Passed,packages/email/src/messages.ts,4,
+zod,ZOD-019,Passed,packages/realtime/src/index.ts,28,
+zod,ZOD-019,Passed,packages/realtime/src/index.ts,54,
+zod,ZOD-021,Passed,packages/email/src/messages.ts,4,
+zod,ZOD-021,Passed,packages/realtime/src/index.ts,28,
+zod,ZOD-021,Passed,packages/realtime/src/index.ts,54,
+zod,ZOD-027,Passed,apps/api/src/env.ts,3,
+zod,ZOD-027,Passed,apps/web/src/lib/search.test.ts,8,
+zod,ZOD-027,Passed,apps/web/src/routes/_app/p/$key/calendar.tsx,10,
+zod,ZOD-027,Passed,apps/web/src/routes/_app/p/$key/index.tsx,15,
+zod,ZOD-027,Passed,apps/web/src/routes/_app/p/$key/route.tsx,19,
+zod,ZOD-027,Passed,apps/web/src/routes/_auth/reset-password.tsx,10,
+zod,ZOD-027,Passed,apps/web/src/routes/_auth/sign-in.tsx,10,
+zod,ZOD-027,Passed,apps/web/src/routes/_auth/sign-up.tsx,10,
+zod,ZOD-027,Passed,apps/web/src/routes/_auth/verify.tsx,11,
+zod,ZOD-027,Passed,apps/worker/src/main.ts,13,
+zod,ZOD-027,Passed,packages/contract/src/base.ts,15,
+zod,ZOD-027,Passed,packages/contract/src/routers/attachments.ts,8,
+zod,ZOD-027,Passed,packages/contract/src/routers/attachments.ts,32,
+zod,ZOD-027,Passed,packages/contract/src/routers/attachments.ts,37,
+zod,ZOD-027,Passed,packages/contract/src/routers/attachments.ts,38,
+zod,ZOD-027,Passed,packages/contract/src/routers/audit.ts,5,
+zod,ZOD-027,Passed,packages/contract/src/routers/audit.ts,9,
+zod,ZOD-027,Passed,packages/contract/src/routers/audit.ts,12,
+zod,ZOD-027,Passed,packages/contract/src/routers/audit.ts,28,
+zod,ZOD-027,Passed,packages/contract/src/routers/audit.ts,35,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,10,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,19,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,33,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,60,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,72,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,83,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,93,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,94,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,103,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,115,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,116,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,125,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,126,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,135,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,144,
+zod,ZOD-027,Passed,packages/contract/src/routers/collaboration.ts,145,
+zod,ZOD-027,Passed,packages/contract/src/routers/labels.ts,5,
+zod,ZOD-027,Passed,packages/contract/src/routers/labels.ts,28,
+zod,ZOD-027,Passed,packages/contract/src/routers/labels.ts,34,
+zod,ZOD-027,Passed,packages/contract/src/routers/labels.ts,40,
+zod,ZOD-027,Passed,packages/contract/src/routers/labels.ts,45,
+zod,ZOD-027,Passed,packages/contract/src/routers/labels.ts,46,
+zod,ZOD-027,Passed,packages/contract/src/routers/me.ts,15,
+zod,ZOD-027,Passed,packages/contract/src/routers/me.ts,30,
+zod,ZOD-027,Passed,packages/contract/src/routers/me.ts,31,
+zod,ZOD-027,Passed,packages/contract/src/routers/me.ts,31,
+zod,ZOD-027,Passed,packages/contract/src/routers/members.ts,5,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,6,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,15,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,39,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,49,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,62,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,75,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,88,
+zod,ZOD-027,Passed,packages/contract/src/routers/projects.ts,98,
+zod,ZOD-027,Passed,packages/contract/src/routers/relations.ts,6,
+zod,ZOD-027,Passed,packages/contract/src/routers/relations.ts,11,
+zod,ZOD-027,Passed,packages/contract/src/routers/relations.ts,37,
+zod,ZOD-027,Passed,packages/contract/src/routers/relations.ts,49,
+zod,ZOD-027,Passed,packages/contract/src/routers/relations.ts,50,
+zod,ZOD-027,Passed,packages/contract/src/routers/relations.ts,54,
+zod,ZOD-027,Passed,packages/contract/src/routers/relations.ts,55,
+zod,ZOD-027,Passed,packages/contract/src/routers/search.ts,6,
+zod,ZOD-027,Passed,packages/contract/src/routers/search.ts,30,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,7,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,23,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,30,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,38,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,43,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,71,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,84,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,108,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,122,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,134,
+zod,ZOD-027,Passed,packages/contract/src/routers/sprints.ts,150,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,6,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,33,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,37,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,67,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,81,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,91,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,98,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,120,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,141,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,155,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,156,
+zod,ZOD-027,Passed,packages/contract/src/routers/tasks.ts,165,
+zod,ZOD-027,Passed,packages/contract/src/routers/tokens.ts,8,
+zod,ZOD-027,Passed,packages/contract/src/routers/tokens.ts,41,
+zod,ZOD-027,Passed,packages/contract/src/routers/tokens.ts,51,
+zod,ZOD-027,Passed,packages/contract/src/routers/tokens.ts,55,
+zod,ZOD-027,Passed,packages/contract/src/routers/tokens.ts,56,
+zod,ZOD-027,Passed,packages/contract/src/routers/views.ts,20,
+zod,ZOD-027,Passed,packages/contract/src/routers/views.ts,51,
+zod,ZOD-027,Passed,packages/contract/src/routers/views.ts,58,
+zod,ZOD-027,Passed,packages/contract/src/routers/views.ts,78,
+zod,ZOD-027,Passed,packages/contract/src/routers/views.ts,92,
+zod,ZOD-027,Passed,packages/contract/src/routers/views.ts,93,
+zod,ZOD-027,Passed,packages/contract/src/routers/workflow.ts,26,
+zod,ZOD-027,Passed,packages/contract/src/routers/workflow.ts,46,
+zod,ZOD-027,Passed,packages/contract/src/routers/workflow.ts,64,
+zod,ZOD-027,Passed,packages/contract/src/routers/workflow.ts,65,
+zod,ZOD-027,Passed,packages/contract/src/schemas.ts,15,
+zod,ZOD-027,Passed,packages/contract/src/schemas.ts,23,
+zod,ZOD-027,Passed,packages/domain/src/filter.ts,15,
+zod,ZOD-027,Passed,packages/email/src/messages.ts,5,
+zod,ZOD-027,Passed,packages/email/src/messages.ts,6,
+zod,ZOD-027,Passed,packages/email/src/messages.ts,7,
+zod,ZOD-027,Passed,packages/email/src/messages.ts,8,
+zod,ZOD-027,Passed,packages/email/src/messages.ts,16,
+zod,ZOD-027,Passed,packages/email/src/messages.ts,24,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,22,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,29,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,30,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,31,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,32,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,37,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,45,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,55,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,56,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,57,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,58,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,59,
+zod,ZOD-027,Passed,packages/realtime/src/index.ts,64,
+zod,ZOD-029,Passed,apps/api/src/env.ts,4,
+zod,ZOD-029,Passed,apps/api/src/env.ts,5,
+zod,ZOD-029,Passed,apps/api/src/env.ts,13,
+zod,ZOD-029,Passed,packages/contract/src/routers/collaboration.ts,7,
+zod,ZOD-029,Passed,packages/contract/src/routers/collaboration.ts,35,
+zod,ZOD-029,Passed,packages/contract/src/routers/relations.ts,10,
+zod,ZOD-029,Passed,packages/contract/src/routers/relations.ts,21,
+zod,ZOD-029,Passed,packages/contract/src/routers/sprints.ts,5,
+zod,ZOD-029,Passed,packages/contract/src/routers/tokens.ts,5,
+zod,ZOD-029,Passed,packages/contract/src/routers/views.ts,17,
+zod,ZOD-029,Passed,packages/contract/src/routers/views.ts,18,
+zod,ZOD-029,Passed,packages/contract/src/schemas.ts,12,
+zod,ZOD-029,Passed,packages/domain/src/digest.ts,4,
+zod,ZOD-029,Passed,packages/domain/src/task.ts,5,
+zod,ZOD-029,Passed,packages/domain/src/task.ts,16,
+zod,ZOD-029,Passed,packages/domain/src/workflow.ts,14,
+zod,ZOD-029,Passed,packages/email/src/messages.ts,21,
+zod,ZOD-029,Passed,packages/email/src/messages.ts,25,
+zod,ZOD-029,Passed,packages/realtime/src/index.ts,61,
+zod,ZOD-031,Passed,apps/web/src/lib/search.test.ts,10,
+zod,ZOD-031,Passed,packages/contract/src/routers/attachments.ts,33,
+zod,ZOD-031,Passed,packages/contract/src/routers/audit.ts,9,
+zod,ZOD-031,Passed,packages/contract/src/routers/audit.ts,35,
+zod,ZOD-031,Passed,packages/contract/src/routers/collaboration.ts,16,
+zod,ZOD-031,Passed,packages/contract/src/routers/collaboration.ts,23,
+zod,ZOD-031,Passed,packages/contract/src/routers/collaboration.ts,29,
+zod,ZOD-031,Passed,packages/contract/src/routers/collaboration.ts,47,
+zod,ZOD-031,Passed,packages/contract/src/routers/collaboration.ts,61,
+zod,ZOD-031,Passed,packages/contract/src/routers/collaboration.ts,116,
+zod,ZOD-031,Passed,packages/contract/src/routers/collaboration.ts,125,
+zod,ZOD-031,Passed,packages/contract/src/routers/labels.ts,29,
+zod,ZOD-031,Passed,packages/contract/src/routers/me.ts,18,
+zod,ZOD-031,Passed,packages/contract/src/routers/me.ts,31,
+zod,ZOD-031,Passed,packages/contract/src/routers/members.ts,24,
+zod,ZOD-031,Passed,packages/contract/src/routers/projects.ts,29,
+zod,ZOD-031,Passed,packages/contract/src/routers/projects.ts,40,
+zod,ZOD-031,Passed,packages/contract/src/routers/relations.ts,38,
+zod,ZOD-031,Passed,packages/contract/src/routers/search.ts,35,
+zod,ZOD-031,Passed,packages/contract/src/routers/sprints.ts,33,
+zod,ZOD-031,Passed,packages/contract/src/routers/sprints.ts,37,
+zod,ZOD-031,Passed,packages/contract/src/routers/sprints.ts,42,
+zod,ZOD-031,Passed,packages/contract/src/routers/sprints.ts,72,
+zod,ZOD-031,Passed,packages/contract/src/routers/tasks.ts,22,
+zod,ZOD-031,Passed,packages/contract/src/routers/tasks.ts,37,
+zod,ZOD-031,Passed,packages/contract/src/routers/tasks.ts,69,
+zod,ZOD-031,Passed,packages/contract/src/routers/tasks.ts,77,
+zod,ZOD-031,Passed,packages/contract/src/routers/tasks.ts,111,
+zod,ZOD-031,Passed,packages/contract/src/routers/tasks.ts,132,
+zod,ZOD-031,Passed,packages/contract/src/routers/tasks.ts,166,
+zod,ZOD-031,Passed,packages/contract/src/routers/tokens.ts,29,
+zod,ZOD-031,Passed,packages/contract/src/routers/views.ts,52,
+zod,ZOD-031,Passed,packages/domain/src/filter.ts,9,
+zod,ZOD-031,Passed,packages/domain/src/filter.ts,19,
+zod,ZOD-031,Passed,packages/email/src/messages.ts,22,
+zod,ZOD-031,Passed,packages/realtime/src/index.ts,58,
+zod,ZOD-056,Passed,apps/api/src/env.ts,11,
+zod,ZOD-056,Passed,apps/api/src/env.ts,15,
+zod,ZOD-056,Passed,apps/api/src/env.ts,16,
+zod,ZOD-056,Passed,apps/api/src/env.ts,17,
+zod,ZOD-056,Passed,apps/api/src/env.ts,18,
+zod,ZOD-056,Passed,apps/api/src/env.ts,19,
+zod,ZOD-056,Passed,apps/api/src/env.ts,20,
+zod,ZOD-056,Passed,apps/web/src/lib/search.test.ts,9,
+zod,ZOD-056,Passed,apps/web/src/lib/search.test.ts,10,
+zod,ZOD-056,Passed,apps/web/src/lib/search.test.ts,11,
+zod,ZOD-056,Passed,apps/web/src/routes/_app/p/$key/calendar.tsx,10,
+zod,ZOD-056,Passed,apps/web/src/routes/_app/p/$key/index.tsx,15,
+zod,ZOD-056,Passed,apps/web/src/routes/_app/p/$key/list.tsx,24,
+zod,ZOD-056,Passed,apps/web/src/routes/_app/p/$key/route.tsx,19,
+zod,ZOD-056,Passed,apps/web/src/routes/_auth/sign-in.tsx,10,
+zod,ZOD-056,Passed,apps/web/src/routes/_auth/sign-up.tsx,10,
+zod,ZOD-056,Passed,apps/web/src/routes/_auth/verify.tsx,11,
+zod,ZOD-056,Passed,apps/worker/src/main.ts,16,
+zod,ZOD-056,Passed,apps/worker/src/main.ts,19,
+zod,ZOD-056,Passed,apps/worker/src/main.ts,20,
+zod,ZOD-056,Passed,packages/contract/src/base.ts,15,
+zod,ZOD-056,Passed,packages/contract/src/routers/attachments.ts,10,
+zod,ZOD-056,Passed,packages/contract/src/routers/attachments.ts,11,
+zod,ZOD-056,Passed,packages/contract/src/routers/attachments.ts,12,
+zod,ZOD-056,Passed,packages/contract/src/routers/attachments.ts,14,
+zod,ZOD-056,Passed,packages/contract/src/routers/attachments.ts,16,
+zod,ZOD-056,Passed,packages/contract/src/routers/attachments.ts,18,
+zod,ZOD-056,Passed,packages/contract/src/routers/audit.ts,8,
+zod,ZOD-056,Passed,packages/contract/src/routers/audit.ts,9,
+zod,ZOD-056,Passed,packages/contract/src/routers/audit.ts,11,
+zod,ZOD-056,Passed,packages/contract/src/routers/audit.ts,12,
+zod,ZOD-056,Passed,packages/contract/src/routers/audit.ts,12,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,12,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,14,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,16,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,22,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,25,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,26,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,38,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,38,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,41,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,42,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,46,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,103,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,116,
+zod,ZOD-056,Passed,packages/contract/src/routers/collaboration.ts,126,
+zod,ZOD-056,Passed,packages/contract/src/routers/labels.ts,8,
+zod,ZOD-056,Passed,packages/contract/src/routers/labels.ts,9,
+zod,ZOD-056,Passed,packages/contract/src/routers/labels.ts,14,
+zod,ZOD-056,Passed,packages/contract/src/routers/me.ts,31,
+zod,ZOD-056,Passed,packages/contract/src/routers/members.ts,8,
+zod,ZOD-056,Passed,packages/contract/src/routers/members.ts,10,
+zod,ZOD-056,Passed,packages/contract/src/routers/members.ts,11,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,8,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,10,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,11,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,17,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,18,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,19,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,20,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,31,
+zod,ZOD-056,Passed,packages/contract/src/routers/projects.ts,32,
+zod,ZOD-056,Passed,packages/contract/src/routers/relations.ts,13,
+zod,ZOD-056,Passed,packages/contract/src/routers/relations.ts,14,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,8,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,9,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,11,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,12,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,13,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,14,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,17,
+zod,ZOD-056,Passed,packages/contract/src/routers/search.ts,31,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,10,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,11,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,17,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,18,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,24,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,25,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,26,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,27,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,33,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,34,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,35,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,38,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,38,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,38,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,41,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,45,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,46,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,47,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,51,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,55,
+zod,ZOD-056,Passed,packages/contract/src/routers/sprints.ts,56,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,9,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,11,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,12,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,13,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,16,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,21,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,35,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,37,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,42,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,43,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,44,
+zod,ZOD-056,Passed,packages/contract/src/routers/tasks.ts,91,
+zod,ZOD-056,Passed,packages/contract/src/routers/tokens.ts,10,
+zod,ZOD-056,Passed,packages/contract/src/routers/tokens.ts,12,
+zod,ZOD-056,Passed,packages/contract/src/routers/tokens.ts,42,
+zod,ZOD-056,Passed,packages/contract/src/routers/tokens.ts,51,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,23,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,24,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,29,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,31,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,32,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,37,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,61,
+zod,ZOD-056,Passed,packages/contract/src/routers/views.ts,82,
+zod,ZOD-056,Passed,packages/contract/src/routers/workflow.ts,7,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,10,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,17,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,19,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,25,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,26,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,27,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,28,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,32,
+zod,ZOD-056,Passed,packages/contract/src/schemas.ts,33,
+zod,ZOD-056,Passed,packages/domain/src/filter.ts,9,
+zod,ZOD-056,Passed,packages/domain/src/filter.ts,16,
+zod,ZOD-056,Passed,packages/domain/src/filter.ts,17,
+zod,ZOD-056,Passed,packages/domain/src/task.ts,20,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,5,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,6,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,7,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,11,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,12,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,13,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,14,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,19,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,20,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,26,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,27,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,28,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,29,
+zod,ZOD-056,Passed,packages/email/src/messages.ts,34,
+zod,ZOD-056,Passed,packages/realtime/src/index.ts,39,
+zod,ZOD-056,Passed,packages/realtime/src/index.ts,40,
+zod,ZOD-056,Passed,packages/realtime/src/index.ts,41,
+zod,ZOD-056,Passed,packages/realtime/src/index.ts,46,
+zod,ZOD-056,Passed,packages/realtime/src/index.ts,48,
+zod,ZOD-056,Passed,packages/realtime/src/index.ts,49,
+zod,ZOD-056,Passed,packages/realtime/src/index.ts,55,

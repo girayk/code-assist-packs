@@ -1,0 +1,34 @@
+library,rule,outcome,file,line,reason
+axios,AXIOS-003,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,96,
+axios,AXIOS-003,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,133,
+axios,AXIOS-003,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,155,
+axios,AXIOS-003,Passed,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,78,
+axios,AXIOS-003,Passed,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,113,
+axios,AXIOS-005,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,96,
+axios,AXIOS-005,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,133,
+axios,AXIOS-005,Passed,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,78,
+axios,AXIOS-005,Passed,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,113,
+axios,AXIOS-006,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,155,
+axios,AXIOS-008,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,96,
+axios,AXIOS-008,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,133,
+axios,AXIOS-008,Passed,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,78,
+axios,AXIOS-008,Passed,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,113,
+axios,AXIOS-009,Passed,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,155,
+axios,AXIOS-011,Not applicable,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,96,
+axios,AXIOS-011,Not applicable,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,133,
+axios,AXIOS-011,Not applicable,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,78,
+axios,AXIOS-011,Not applicable,common/lib/plugins/federated_auth/okta_credentials_provider_factory.ts,113,
+axios,AXIOS-012,Not applicable,common/lib/plugins/federated_auth/adfs_credentials_provider_factory.ts,155,
+mysql2,MYSQL2-001,Passed,package.json,1,
+mysql2,MYSQL2-002,Open,mysql/lib/dialect/mysql2_driver_dialect.ts,49,Cannot verify mysql2/promise#createConnection ssl
+mysql2,MYSQL2-002,Open,mysql/lib/icp/mysql_internal_pool_client.ts,26,Cannot verify mysql2/promise#createPool ssl
+mysql2,MYSQL2-002,Passed,tests/integration/container/tests/utils/test_environment.ts,144,
+mysql2,MYSQL2-003,Open,mysql/lib/dialect/mysql2_driver_dialect.ts,49,Cannot verify mysql2/promise#createConnection maxPreparedStatements
+mysql2,MYSQL2-003,Open,mysql/lib/icp/mysql_internal_pool_client.ts,26,Cannot verify mysql2/promise#createPool maxPreparedStatements
+mysql2,MYSQL2-003,Passed,tests/integration/container/tests/utils/test_environment.ts,144,
+pg,PG-003,Passed,package.json,1,
+pg,PG-011,Open,pg/lib/dialect/node_postgres_driver_dialect.ts,44,Cannot verify pg#default.Client sslnegotiation
+pg,PG-011,Passed,tests/integration/container/tests/utils/test_environment.ts,117,
+pg,PG-014,Open,pg/lib/dialect/node_postgres_driver_dialect.ts,44,Cannot verify pg#default.Client ssl
+pg,PG-014,Not applicable,tests/integration/container/tests/utils/test_environment.ts,117,
+pg,PG-015,Passed,pg/lib/dialect/node_postgres_driver_dialect.ts,45,

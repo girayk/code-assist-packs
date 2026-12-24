@@ -1,0 +1,669 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-001,Passed,apps/server/package.json,1,
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/server/upload.mjs,49,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/server/upload.mjs,49,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,apps/server/upload.mjs,49,
+@aws-sdk/client-s3,AWS-S3-007,Passed,apps/server/upload.mjs,18,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,apps/server/upload.mjs,18,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/collections.ts,5,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/details.ts,17,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/providers.ts,7,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/resources.ts,22,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/subjects.ts,12,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/tags.ts,3,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/telegram.ts,23,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/users.ts,12,
+drizzle-orm,DRIZZLE-001,Passed,apps/server/src/schema/users.ts,25,
+drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,7,
+drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,22,
+drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,26,
+drizzle-orm,DRIZZLE-004,Passed,apps/server/src/schema/relations.ts,30,
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,269,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,270,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,271,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,272,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/server/src/subjects/index.ts,273,Unresolved argument of drizzle-orm#sql.raw
+hono,HONO-001,Passed,apps/server/package.json,1,
+hono,HONO-003,Passed,apps/server/src/server/routes/admin/index.ts,53,
+hono,HONO-011,Passed,apps/server/src/server/routes/admin/index.ts,43,
+hono,HONO-017,Open,apps/server/src/server/routes/admin/index.ts,43,"Cannot verify hono/bearer-auth#bearerAuth token, verifyToken"
+ioredis,IOREDIS-004,Passed,apps/server/package.json,1,
+ioredis,IOREDIS-009,Open,apps/server/src/connect/redis.ts,9,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,apps/server/src/connect/redis.ts,9,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Not applicable,apps/server/src/connect/redis.ts,9,
+ioredis,IOREDIS-016,Open,apps/server/src/connect/redis.ts,9,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,apps/server/src/connect/redis.ts,9,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,apps/server/src/connect/redis.ts,9,Cannot verify ioredis#Redis himportFieldsets
+react,REACT-003,Passed,apps/web/src/components/Dropdown/Dropdown.tsx,12,
+react,REACT-003,Passed,apps/web/src/components/Dropdown/Dropdown.tsx,23,
+react,REACT-003,Passed,apps/web/src/components/Dropdown/Dropdown.tsx,33,
+react,REACT-003,Passed,apps/web/src/components/Dropdown/Dropdown.tsx,39,
+react,REACT-003,Passed,apps/web/src/components/Dropdown/Dropdown.tsx,48,
+react,REACT-003,Passed,apps/web/src/components/Resources/table.tsx,131,
+react,REACT-003,Passed,apps/web/src/components/Resources/tag.tsx,3,
+react,REACT-003,Passed,apps/web/src/layouts/Footer.tsx,19,
+react,REACT-003,Passed,apps/web/src/layouts/Header.tsx,22,
+react,REACT-003,Passed,apps/web/src/layouts/Header.tsx,61,
+react,REACT-003,Passed,apps/web/src/layouts/Header.tsx,137,
+react,REACT-003,Passed,apps/web/src/layouts/Header.tsx,190,
+react,REACT-003,Passed,apps/web/src/layouts/Layout.tsx,62,
+react,REACT-003,Passed,apps/web/src/layouts/Search/Search.tsx,56,
+react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,28,
+react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,236,
+react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,18,
+react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,34,
+react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,51,
+react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,80,
+react,REACT-003,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,127,
+react,REACT-003,Passed,apps/web/src/layouts/ThemeToggle.tsx,10,
+react,REACT-003,Passed,apps/web/src/pages/collection.$hash/route.tsx,60,
+react,REACT-007,Open,apps/web/src/routes/__root.tsx,52,Unresolved argument of react#lazy
+react,REACT-008,Passed,apps/web/src/components/ui/button.tsx,38,
+react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,5,
+react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,16,
+react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,23,
+react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,34,
+react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,42,
+react,REACT-008,Passed,apps/web/src/components/ui/card.tsx,49,
+react,REACT-008,Passed,apps/web/src/components/ui/dialog.tsx,15,
+react,REACT-008,Passed,apps/web/src/components/ui/dialog.tsx,30,
+react,REACT-008,Passed,apps/web/src/components/ui/dialog.tsx,67,
+react,REACT-008,Passed,apps/web/src/components/ui/dialog.tsx,79,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,19,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,40,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,55,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,73,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,91,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,114,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,136,
+react,REACT-008,Passed,apps/web/src/components/ui/dropdown-menu.tsx,150,
+react,REACT-008,Passed,apps/web/src/components/ui/popover.tsx,10,
+react,REACT-008,Passed,apps/web/src/components/ui/scroll-area.tsx,6,
+react,REACT-008,Passed,apps/web/src/components/ui/scroll-area.tsx,24,
+react,REACT-008,Passed,apps/web/src/components/ui/tooltip.tsx,12,
+react,REACT-009,Passed,apps/web/src/client.tsx,7,
+react,REACT-016,Open,apps/web/src/hooks/event.ts,12,Unresolved argument of react#useEffect
+react,REACT-016,Open,apps/web/src/hooks/event.ts,16,Unresolved argument of react#useEffect
+react,REACT-016,Open,apps/web/src/hooks/focus.ts,11,Unresolved argument of react#useEffect
+react,REACT-016,Open,apps/web/src/hooks/scroll.ts,11,Unresolved argument of react#useLayoutEffect
+react,REACT-016,Passed,apps/web/src/layouts/Header.tsx,143,
+react,REACT-016,Passed,apps/web/src/layouts/Layout.tsx,43,
+react,REACT-016,Passed,apps/web/src/layouts/Onboarding/SkillsOnboarding.tsx,15,
+react,REACT-016,Passed,apps/web/src/layouts/Search/Search.tsx,93,
+react,REACT-016,Passed,apps/web/src/pages/_index/route.tsx,32,
+react,REACT-016,Passed,apps/web/src/pages/anime/route.tsx,67,
+react,REACT-016,Passed,apps/web/src/pages/iframe/route.tsx,34,
+react,REACT-016,Passed,apps/web/src/pages/resources.($page)/Error.tsx,25,
+react,REACT-016,Passed,apps/web/src/pages/resources.($page)/route.tsx,39,
+react,REACT-016,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,56,
+react,REACT-016,Passed,apps/web/src/routes/__root.tsx,119,
+react,REACT-016,Passed,apps/web/src/routes/__root.tsx,201,
+react,REACT-016,Passed,apps/web/src/stores/fansubs.ts,40,
+react,REACT-017,Passed,apps/web/src/layouts/Header.tsx,63,
+react,REACT-017,Passed,apps/web/src/layouts/Search/Search.tsx,311,
+react,REACT-017,Passed,apps/web/src/layouts/Search/Search.tsx,468,
+react,REACT-017,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,347,
+react,REACT-017,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,84,
+react,REACT-017,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,135,
+react,REACT-017,Passed,apps/web/src/pages/detail.$provider.$providerId/FileTree.tsx,15,
+react,REACT-017,Passed,apps/web/src/pages/iframe/route.tsx,28,
+react,REACT-017,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,43,
+react,REACT-017,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,49,
+react,REACT-018,Open,apps/web/src/hooks/event.ts,12,Unresolved argument of react#useEffect
+react,REACT-018,Open,apps/web/src/hooks/event.ts,16,Unresolved argument of react#useEffect
+react,REACT-018,Open,apps/web/src/hooks/focus.ts,11,Unresolved argument of react#useEffect
+react,REACT-018,Open,apps/web/src/hooks/scroll.ts,11,Unresolved argument of react#useLayoutEffect
+react,REACT-018,Passed,apps/web/src/layouts/Header.tsx,63,
+react,REACT-018,Passed,apps/web/src/layouts/Header.tsx,143,
+react,REACT-018,Passed,apps/web/src/layouts/Layout.tsx,43,
+react,REACT-018,Passed,apps/web/src/layouts/Onboarding/SkillsOnboarding.tsx,15,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,93,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,138,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,146,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,149,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,153,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,158,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,172,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,180,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,185,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,212,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,311,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,322,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,452,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,468,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,555,
+react,REACT-018,Passed,apps/web/src/layouts/Search/Search.tsx,568,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,46,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,66,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,80,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,87,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,96,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,107,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,347,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,84,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,135,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,137,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,152,
+react,REACT-018,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,163,
+react,REACT-018,Passed,apps/web/src/pages/_index/route.tsx,32,
+react,REACT-018,Passed,apps/web/src/pages/anime/route.tsx,67,
+react,REACT-018,Passed,apps/web/src/pages/detail.$provider.$providerId/FileTree.tsx,15,
+react,REACT-018,Passed,apps/web/src/pages/iframe/route.tsx,28,
+react,REACT-018,Passed,apps/web/src/pages/iframe/route.tsx,34,
+react,REACT-018,Passed,apps/web/src/pages/resources.($page)/Error.tsx,25,
+react,REACT-018,Open,apps/web/src/pages/resources.($page)/Filter.tsx,262,Unresolved argument of react#useCallback
+react,REACT-018,Passed,apps/web/src/pages/resources.($page)/Filter.tsx,444,
+react,REACT-018,Passed,apps/web/src/pages/resources.($page)/route.tsx,39,
+react,REACT-018,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,43,
+react,REACT-018,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,49,
+react,REACT-018,Passed,apps/web/src/pages/subject.$subject.($page)/route.tsx,56,
+react,REACT-018,Passed,apps/web/src/pages/subject.$subject.($page)/subject.tsx,12,
+react,REACT-018,Passed,apps/web/src/routes/__root.tsx,119,
+react,REACT-018,Passed,apps/web/src/routes/__root.tsx,201,
+react,REACT-018,Passed,apps/web/src/stores/fansubs.ts,40,
+react-dom,REACT-DOM-001,Passed,apps/web/test/header-navigation.test.tsx,50,
+react-dom,REACT-DOM-001,Passed,apps/web/test/resource-copy.test.tsx,117,
+react-dom,REACT-DOM-001,Passed,apps/web/test/skills-copy.test.tsx,31,
+react-dom,REACT-DOM-002,Passed,apps/web/src/client.tsx,8,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/layouts/Footer.tsx,25,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/layouts/Header.tsx,62,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/layouts/Search/Search.tsx,316,
+@tanstack/react-query,TQ-QUERY-001,Passed,apps/web/src/layouts/Search/Search.tsx,486,
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,133,Unresolved argument of @tanstack/react-query#useMutation
+@tanstack/react-query,TQ-QUERY-001,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,41,
+@tanstack/react-query,TQ-QUERY-001,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,49,
+@tanstack/react-query,TQ-QUERY-001,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-002,Open,plugins/dsh/src/client/components/AnimeGardenPanel.tsx,70,Cannot verify @tanstack/react-query#QueryClientProvider client
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/about.tsx,30,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/calendar/$season.tsx,66,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/calendar/$season.tsx,67,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/calendar/$season.tsx,68,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/collection/$hash/route.tsx,52,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/docs/api/route.tsx,30,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/iframe.tsx,79,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/index.tsx,77,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/index.tsx,78,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/resources/$page.tsx,114,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/subject/$subject/route.tsx,97,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-003,Open,apps/web/src/routes/subject/$subject/route.tsx,98,Unresolved argument of @tanstack/react-query#useSuspenseQuery
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/animegarden.ts,46,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/animegarden.ts,57,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/animegarden.ts,66,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/animegarden.ts,75,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/subject.ts,97,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/subject.ts,105,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/subject.ts,143,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/subject.ts,168,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/subject.ts,183,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/subject.ts,228,
+@tanstack/react-query,TQ-QUERY-005,Passed,apps/web/src/query/subject.ts,243,
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/layouts/Footer.tsx,25,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/layouts/Header.tsx,62,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/layouts/Search/Search.tsx,316,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/layouts/Search/Search.tsx,486,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/animegarden.ts,46,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/animegarden.ts,57,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/animegarden.ts,66,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/animegarden.ts,75,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/subject.ts,97,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/subject.ts,105,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/subject.ts,143,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/subject.ts,168,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/subject.ts,183,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/subject.ts,228,
+@tanstack/react-query,TQ-QUERY-006,Passed,apps/web/src/query/subject.ts,243,
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/about.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/calendar/$season.tsx,66,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/calendar/$season.tsx,67,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/calendar/$season.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/collection/$hash/route.tsx,52,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/docs/api/route.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/iframe.tsx,79,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/index.tsx,77,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/index.tsx,78,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/resources/$page.tsx,114,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/subject/$subject/route.tsx,97,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Open,apps/web/src/routes/subject/$subject/route.tsx,98,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,41,
+@tanstack/react-query,TQ-QUERY-006,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,49,
+@tanstack/react-query,TQ-QUERY-006,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-007,Open,apps/web/src/layouts/Sidebar/Collection.tsx,239,Cannot verify @tanstack/react-query#useQueries queries
+@tanstack/react-query,TQ-QUERY-007,Open,apps/web/src/layouts/Sidebar/Collection.tsx,351,Cannot verify @tanstack/react-query#useQueries queries
+@tanstack/react-query,TQ-QUERY-007,Open,apps/web/src/pages/resources.($page)/Filter.tsx,96,Cannot verify @tanstack/react-query#useQueries queries
+@tanstack/react-query,TQ-QUERY-008,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-011,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,239,
+@tanstack/react-query,TQ-QUERY-011,Passed,apps/web/src/layouts/Sidebar/Collection.tsx,351,
+@tanstack/react-query,TQ-QUERY-011,Passed,apps/web/src/pages/resources.($page)/Filter.tsx,96,
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/layouts/Footer.tsx,25,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/layouts/Header.tsx,62,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/layouts/Search/Search.tsx,316,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/layouts/Search/Search.tsx,486,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,plugins/dsh/src/client/hooks/useCalendarData.ts,41,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Open,plugins/dsh/src/client/hooks/useCalendarData.ts,49,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-013,Passed,apps/web/src/router.tsx,36,
+@tanstack/react-query,TQ-QUERY-013,Passed,apps/web/test/detail-unpublished.test.tsx,26,
+@tanstack/react-query,TQ-QUERY-013,Passed,plugins/dsh/src/client/index.ts,60,
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/layouts/Footer.tsx,25,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/layouts/Header.tsx,62,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/layouts/Search/Search.tsx,316,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/layouts/Search/Search.tsx,486,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/animegarden.ts,46,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/animegarden.ts,57,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/animegarden.ts,66,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/animegarden.ts,75,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/subject.ts,97,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/subject.ts,105,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/subject.ts,143,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/subject.ts,168,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/subject.ts,183,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/subject.ts,228,
+@tanstack/react-query,TQ-QUERY-014,Passed,apps/web/src/query/subject.ts,243,
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/about.tsx,30,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/calendar/$season.tsx,66,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/calendar/$season.tsx,67,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/calendar/$season.tsx,68,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/collection/$hash/route.tsx,52,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/docs/api/route.tsx,30,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/iframe.tsx,79,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/index.tsx,77,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/index.tsx,78,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/resources/$page.tsx,114,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/subject/$subject/route.tsx,97,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Open,apps/web/src/routes/subject/$subject/route.tsx,98,"Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,41,
+@tanstack/react-query,TQ-QUERY-014,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,49,
+@tanstack/react-query,TQ-QUERY-014,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/layouts/Footer.tsx,25,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/layouts/Header.tsx,62,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/layouts/Search/Search.tsx,316,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/layouts/Search/Search.tsx,486,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,133,Cannot verify @tanstack/react-query#useMutation useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/about.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/calendar/$season.tsx,66,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/calendar/$season.tsx,67,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/calendar/$season.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/collection/$hash/route.tsx,52,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/docs/api/route.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/iframe.tsx,79,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/index.tsx,77,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/index.tsx,78,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/resources/$page.tsx,114,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/subject/$subject/route.tsx,97,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Open,apps/web/src/routes/subject/$subject/route.tsx,98,Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,41,
+@tanstack/react-query,TQ-QUERY-015,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,49,
+@tanstack/react-query,TQ-QUERY-015,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/layouts/Footer.tsx,25,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/layouts/Header.tsx,62,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/layouts/Search/Search.tsx,316,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/layouts/Search/Search.tsx,486,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/animegarden.ts,46,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/animegarden.ts,57,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/animegarden.ts,66,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/animegarden.ts,75,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/subject.ts,97,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/subject.ts,105,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/subject.ts,143,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/subject.ts,168,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/subject.ts,183,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/subject.ts,228,
+@tanstack/react-query,TQ-QUERY-016,Passed,apps/web/src/query/subject.ts,243,
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/about.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/calendar/$season.tsx,66,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/calendar/$season.tsx,67,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/calendar/$season.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/collection/$hash/route.tsx,52,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/docs/api/route.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/iframe.tsx,79,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/index.tsx,77,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/index.tsx,78,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/resources/$page.tsx,114,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/subject/$subject/route.tsx,97,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Open,apps/web/src/routes/subject/$subject/route.tsx,98,Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,41,
+@tanstack/react-query,TQ-QUERY-016,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,49,
+@tanstack/react-query,TQ-QUERY-016,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/layouts/Footer.tsx,25,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/layouts/Header.tsx,62,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/layouts/Search/Search.tsx,316,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/layouts/Search/Search.tsx,486,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/animegarden.ts,46,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/animegarden.ts,57,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/animegarden.ts,66,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/animegarden.ts,75,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/subject.ts,97,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/subject.ts,105,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/subject.ts,143,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/subject.ts,168,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/subject.ts,183,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/subject.ts,228,
+@tanstack/react-query,TQ-QUERY-017,Passed,apps/web/src/query/subject.ts,243,
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/about.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/calendar/$season.tsx,66,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/calendar/$season.tsx,67,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/calendar/$season.tsx,68,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/collection/$hash/route.tsx,52,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/docs/api/route.tsx,30,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/iframe.tsx,79,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/index.tsx,77,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/index.tsx,78,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/resources/$page.tsx,114,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/subject/$subject/route.tsx,97,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Open,apps/web/src/routes/subject/$subject/route.tsx,98,Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,41,
+@tanstack/react-query,TQ-QUERY-017,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,49,
+@tanstack/react-query,TQ-QUERY-017,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-query,TQ-QUERY-018,Passed,plugins/dsh/src/client/components/AnimeGardenPanel.tsx,70,
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/layouts/Footer.tsx,25,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/layouts/Header.tsx,62,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/layouts/Search/Search.tsx,316,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/layouts/Search/Search.tsx,486,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,83,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/animegarden.ts,46,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/animegarden.ts,57,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/animegarden.ts,66,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/animegarden.ts,75,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/subject.ts,97,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/subject.ts,105,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/subject.ts,143,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/subject.ts,168,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/subject.ts,183,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/subject.ts,228,
+@tanstack/react-query,TQ-QUERY-019,Passed,apps/web/src/query/subject.ts,243,
+@tanstack/react-query,TQ-QUERY-019,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,41,
+@tanstack/react-query,TQ-QUERY-019,Passed,plugins/dsh/src/client/hooks/useCalendarData.ts,49,
+@tanstack/react-query,TQ-QUERY-019,Passed,plugins/dsh/src/client/hooks/useResourceSearch.ts,41,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/collection-page.test.tsx,59,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/collection-page.test.tsx,64,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/header-navigation.test.tsx,72,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/header-navigation.test.tsx,73,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/header-navigation.test.tsx,74,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/header-navigation.test.tsx,75,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/header-navigation.test.tsx,76,
+@tanstack/react-router,TQ-ROUTER-001,Passed,apps/web/test/resources-navigation.test.ts,43,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/collection-page.test.tsx,59,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/collection-page.test.tsx,64,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/header-navigation.test.tsx,72,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/header-navigation.test.tsx,73,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/header-navigation.test.tsx,74,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/header-navigation.test.tsx,75,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/header-navigation.test.tsx,76,
+@tanstack/react-router,TQ-ROUTER-002,Passed,apps/web/test/resources-navigation.test.ts,43,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/collection-page.test.tsx,59,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/collection-page.test.tsx,64,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/header-navigation.test.tsx,72,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/header-navigation.test.tsx,73,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/header-navigation.test.tsx,74,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/header-navigation.test.tsx,75,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/header-navigation.test.tsx,76,
+@tanstack/react-router,TQ-ROUTER-003,Passed,apps/web/test/resources-navigation.test.ts,43,
+@tanstack/react-router,TQ-ROUTER-004,Open,apps/web/src/router.tsx,17,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-004,Open,apps/web/test/collection-page.test.tsx,68,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-004,Open,apps/web/test/header-navigation.test.tsx,77,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-004,Open,apps/web/test/resources-navigation.test.ts,49,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-005,Open,apps/web/test/collection-page.test.tsx,74,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-005,Open,apps/web/test/header-navigation.test.tsx,83,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/anime/route.tsx,16,
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/index.tsx,52,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/resources/index.tsx,5,
+@tanstack/react-router,TQ-ROUTER-008,Passed,apps/web/src/routes/subject/$subject/$page.tsx,5,
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/web/src/routes/subject/$subject/route.tsx,33,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-009,Passed,apps/web/src/pages/not-found/route.tsx,27,
+@tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/src/router.tsx,17,
+@tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/test/collection-page.test.tsx,68,
+@tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/test/header-navigation.test.tsx,77,
+@tanstack/react-router,TQ-ROUTER-010,Passed,apps/web/test/resources-navigation.test.ts,49,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/collection-page.test.tsx,59,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/collection-page.test.tsx,64,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/header-navigation.test.tsx,72,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/header-navigation.test.tsx,73,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/header-navigation.test.tsx,74,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/header-navigation.test.tsx,75,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/header-navigation.test.tsx,76,
+@tanstack/react-router,TQ-ROUTER-011,Passed,apps/web/test/resources-navigation.test.ts,43,
+@tanstack/react-router,TQ-ROUTER-016,Passed,apps/web/src/router.tsx,17,
+@tanstack/react-router,TQ-ROUTER-016,Passed,apps/web/test/collection-page.test.tsx,68,
+@tanstack/react-router,TQ-ROUTER-016,Passed,apps/web/test/header-navigation.test.tsx,77,
+@tanstack/react-router,TQ-ROUTER-016,Passed,apps/web/test/resources-navigation.test.ts,49,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/components/Resources/ResourceDetailLink.tsx,19,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/components/Resources/pagination.tsx,93,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/components/Resources/table.tsx,106,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/Resources/table.tsx,112,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/Resources/table.tsx,148,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/Resources/table.tsx,232,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/components/Resources/table.tsx,248,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Footer.tsx,108,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Footer.tsx,111,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Header.tsx,32,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/layouts/Header.tsx,73,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/layouts/Header.tsx,83,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/layouts/Header.tsx,110,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Header.tsx,165,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Header.tsx,176,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Header.tsx,196,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/layouts/Header.tsx,207,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Layout.tsx,85,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Layout.tsx,95,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Onboarding/SkillsOnboarding.tsx,70,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Onboarding/SkillsOnboarding.tsx,79,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/layouts/Sidebar/Collection.tsx,136,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/layouts/Sidebar/Collection.tsx,189,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/layouts/Sidebar/Sidebar.tsx,93,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,107,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,195,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/layouts/Sidebar/Sidebar.tsx,233,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/_index/route.tsx,47,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/_index/route.tsx,63,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/pages/_index/route.tsx,67,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/anime/route.tsx,226,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/collection.$hash/route.tsx,36,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/pages/detail.$provider.$providerId/route.tsx,125,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/pages/detail.$provider.$providerId/route.tsx,145,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/pages/not-found/route.tsx,47,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/resources.($page)/Filter.tsx,131,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/pages/resources.($page)/Filter.tsx,153,
+@tanstack/react-router,TQ-ROUTER-017,Passed,apps/web/src/pages/resources.($page)/Filter.tsx,167,
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/subject.$subject.($page)/route.tsx,92,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/subject.$subject.($page)/route.tsx,148,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/subject.$subject.($page)/route.tsx,173,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-017,Open,apps/web/src/pages/subject.$subject.($page)/subject.tsx,44,Cannot verify @tanstack/react-router#Link preload
+@tanstack/react-router,TQ-ROUTER-018,Passed,apps/web/src/router.tsx,17,
+@tanstack/react-router,TQ-ROUTER-018,Passed,apps/web/test/collection-page.test.tsx,68,
+@tanstack/react-router,TQ-ROUTER-018,Passed,apps/web/test/header-navigation.test.tsx,77,
+@tanstack/react-router,TQ-ROUTER-018,Passed,apps/web/test/resources-navigation.test.ts,49,
+vite,VITE-005,Passed,package.json,1,
+@vitejs/plugin-react,VITE-REACT-002,Passed,apps/web/vite.config.ts,124,
+@vitejs/plugin-react,VITE-REACT-003,Passed,apps/web/vite.config.ts,124,
+@vitejs/plugin-react,VITE-REACT-004,Passed,apps/web/vite.config.ts,124,
+@vitejs/plugin-react,VITE-REACT-005,Passed,apps/web/vite.config.ts,124,
+@vitejs/plugin-react,VITE-REACT-006,Passed,apps/web/vite.config.ts,124,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,apps/web/vite.config.ts,124,
+vitest,VITEST-007,Passed,package.json,1,
+zod,ZOD-001,Not applicable,apps/server/src/feed/rss/index.ts,68,
+zod,ZOD-001,Not applicable,apps/server/src/feed/rss/index.ts,87,
+zod,ZOD-001,Not applicable,apps/server/src/feed/rss/schema.ts,13,
+zod,ZOD-015,Not applicable,apps/server/src/feed/rss/index.ts,88,
+zod,ZOD-015,Not applicable,apps/server/src/feed/rss/schema.ts,6,
+zod,ZOD-015,Not applicable,apps/server/src/feed/rss/schema.ts,16,
+zod,ZOD-015,Not applicable,apps/worker/src/index.ts,22,
+zod,ZOD-015,Not applicable,apps/worker/src/legacy.ts,5,
+zod,ZOD-015,Not applicable,apps/worker/src/legacy.ts,9,
+zod,ZOD-015,Not applicable,apps/worker/src/legacy.ts,27,
+zod,ZOD-015,Not applicable,apps/worker/src/legacy.ts,32,
+zod,ZOD-015,Not applicable,apps/worker/src/legacy.ts,36,
+zod,ZOD-015,Not applicable,apps/worker/src/legacy.ts,64,
+zod,ZOD-015,Not applicable,packages/client/src/resolver.ts,14,
+zod,ZOD-015,Not applicable,packages/client/src/resolver.ts,21,
+zod,ZOD-015,Not applicable,packages/client/src/resolver.ts,29,
+zod,ZOD-015,Not applicable,packages/client/src/resolver.ts,30,
+zod,ZOD-023,Not applicable,apps/server/src/feed/rss/index.ts,73,
+zod,ZOD-025,Not applicable,apps/server/src/feed/rss/index.ts,73,
+zod,ZOD-027,Not applicable,apps/server/src/feed/rss/index.ts,70,
+zod,ZOD-027,Not applicable,apps/server/src/feed/rss/schema.ts,3,
+zod,ZOD-027,Not applicable,apps/server/src/feed/rss/schema.ts,22,
+zod,ZOD-027,Not applicable,apps/server/src/feed/rss/schema.ts,23,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,7,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,8,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,16,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,17,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,18,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,20,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,23,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,24,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,28,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,29,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,34,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,35,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,36,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,37,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,41,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,46,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,49,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,50,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,51,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,55,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,57,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,58,
+zod,ZOD-027,Not applicable,apps/web/src/utils/umami.ts,63,
+zod,ZOD-027,Not applicable,apps/worker/src/legacy.ts,53,
+zod,ZOD-027,Not applicable,packages/client/src/collections.ts,8,
+zod,ZOD-027,Not applicable,packages/client/src/collections.ts,14,
+zod,ZOD-029,Not applicable,apps/web/src/utils/umami.ts,23,
+zod,ZOD-029,Not applicable,apps/web/src/utils/umami.ts,26,
+zod,ZOD-029,Not applicable,apps/web/src/utils/umami.ts,30,
+zod,ZOD-029,Not applicable,apps/web/src/utils/umami.ts,38,
+zod,ZOD-029,Not applicable,apps/web/src/utils/umami.ts,55,
+zod,ZOD-029,Not applicable,apps/web/src/utils/umami.ts,60,
+zod,ZOD-029,Not applicable,apps/web/src/utils/umami.ts,64,
+zod,ZOD-029,Not applicable,apps/worker/src/legacy.ts,35,
+zod,ZOD-029,Not applicable,packages/client/src/collections.ts,19,
+zod,ZOD-029,Not applicable,packages/client/src/collections.ts,20,
+zod,ZOD-029,Not applicable,packages/client/src/resolver.ts,23,
+zod,ZOD-029,Not applicable,packages/client/src/resolver.ts,25,
+zod,ZOD-031,Not applicable,apps/server/src/feed/rss/index.ts,74,
+zod,ZOD-031,Not applicable,apps/server/src/feed/rss/schema.ts,19,
+zod,ZOD-031,Not applicable,apps/worker/src/index.ts,22,
+zod,ZOD-031,Not applicable,apps/worker/src/legacy.ts,9,
+zod,ZOD-031,Not applicable,apps/worker/src/legacy.ts,27,
+zod,ZOD-031,Not applicable,apps/worker/src/legacy.ts,48,
+zod,ZOD-031,Not applicable,apps/worker/src/legacy.ts,49,
+zod,ZOD-031,Not applicable,apps/worker/src/legacy.ts,64,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,12,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,21,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,24,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,25,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,26,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,27,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,28,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,29,
+zod,ZOD-031,Not applicable,packages/client/src/collections.ts,30,
+zod,ZOD-031,Not applicable,packages/client/src/resolver.ts,21,
+zod,ZOD-033,Not applicable,apps/server/src/feed/rss/index.ts,68,
+zod,ZOD-049,Not applicable,apps/server/src/feed/rss/index.ts,68,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,71,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,72,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,73,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,87,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,88,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,88,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,89,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/index.ts,90,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,4,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,5,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,7,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,7,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,7,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,11,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,15,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,16,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,16,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,16,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,19,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,20,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,21,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,22,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,22,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,25,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,26,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,27,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,30,
+zod,ZOD-056,Not applicable,apps/server/src/feed/rss/schema.ts,31,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,3,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,7,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,7,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,8,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,16,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,16,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,17,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,17,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,18,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,20,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,20,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,25,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,28,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,34,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,34,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,35,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,35,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,36,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,36,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,39,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,42,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,43,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,44,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,46,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,49,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,50,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,51,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,57,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,57,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,57,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,59,
+zod,ZOD-056,Not applicable,apps/web/src/utils/umami.ts,65,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,9,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,9,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,56,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,60,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,64,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,65,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,66,
+zod,ZOD-056,Not applicable,apps/worker/src/legacy.ts,67,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,9,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,11,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,17,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,21,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,24,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,25,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,26,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,27,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,28,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,29,
+zod,ZOD-056,Not applicable,packages/client/src/collections.ts,30,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,21,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,21,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,31,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,32,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,33,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,37,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,38,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,39,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,40,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,48,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,49,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,50,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,51,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,52,
+zod,ZOD-056,Not applicable,packages/client/src/resolver.ts,53,
+drizzle-orm,DRIZZLE-008,Failed,,,location withheld
+drizzle-orm,DRIZZLE-008,Failed,,,location withheld
+drizzle-orm,DRIZZLE-008,Failed,,,location withheld
+drizzle-orm,DRIZZLE-008,Failed,,,location withheld
+drizzle-orm,DRIZZLE-008,Failed,,,location withheld

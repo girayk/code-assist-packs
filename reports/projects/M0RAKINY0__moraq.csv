@@ -1,0 +1,26 @@
+library,rule,outcome,file,line,reason
+ioredis,IOREDIS-004,Passed,package.json,1,
+ioredis,IOREDIS-009,Open,test/redis/connection.test.ts,4,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,test/redis/store.test.ts,8,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,test/redis/connection.test.ts,4,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,test/redis/store.test.ts,8,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Open,test/redis/connection.test.ts,4,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,test/redis/store.test.ts,8,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-016,Open,test/redis/connection.test.ts,4,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,test/redis/store.test.ts,8,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,test/redis/connection.test.ts,4,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,test/redis/store.test.ts,8,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,test/redis/connection.test.ts,4,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,test/redis/store.test.ts,8,Cannot verify ioredis#Redis himportFieldsets
+redis,REDIS-001,Passed,package.json,1,
+redis,REDIS-002,Passed,test/redis/store.test.ts,9,
+redis,REDIS-003,Not applicable,test/redis/store.test.ts,9,
+redis,REDIS-006,Not applicable,test/redis/store.test.ts,9,
+redis,REDIS-007,Not applicable,test/redis/store.test.ts,9,
+redis,REDIS-008,Not applicable,test/redis/store.test.ts,9,
+redis,REDIS-010,Passed,test/redis/store.test.ts,12,
+redis,REDIS-010,Passed,test/redis/store.test.ts,17,
+vitest,VITEST-002,Passed,test/redis/connection.test.ts,6,
+vitest,VITEST-002,Passed,test/redis/store.test.ts,11,
+vitest,VITEST-002,Passed,test/redis/store.test.ts,15,
+vitest,VITEST-007,Passed,package.json,1,

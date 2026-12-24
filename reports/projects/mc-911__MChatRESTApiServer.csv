@@ -1,0 +1,96 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,controllers/user.controllers.ts,154,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,controllers/user.controllers.ts,154,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-007,Passed,controllers/user.controllers.ts,144,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,controllers/user.controllers.ts,144,
+cors,CORS-002,Open,dist/index.js,76,Cannot verify cors#default origin
+cors,CORS-002,Not applicable,dist/server.js,20,
+cors,CORS-002,Open,index.ts,95,Cannot verify cors#default origin
+cors,CORS-003,Passed,dist/index.js,76,
+cors,CORS-003,Not applicable,dist/server.js,20,
+cors,CORS-003,Passed,index.ts,95,
+express,EXPRESS-005,Not applicable,index.ts,94,
+express,EXPRESS-005,Not applicable,index.ts,100,
+express,EXPRESS-005,Not applicable,index.ts,101,
+express,EXPRESS-005,Not applicable,index.ts,102,
+express,EXPRESS-017,Not applicable,index.ts,101,
+express,EXPRESS-017,Not applicable,index.ts,102,
+express,EXPRESS-018,Not applicable,index.ts,102,
+express,EXPRESS-022,Not applicable,index.ts,111,
+jsonwebtoken,JWT-001,Open,controllers/user.controllers.ts,35,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-001,Open,controllers/user.controllers.ts,94,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-002,Open,controllers/user.controllers.ts,35,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-002,Open,controllers/user.controllers.ts,94,Unresolved argument of jsonwebtoken#sign
+jsonwebtoken,JWT-003,Open,controllers/user.controllers.ts,115,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,index.ts,25,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,index.ts,43,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,index.ts,61,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,index.ts,74,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,middleware/auth.middleware.ts,10,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,controllers/user.controllers.ts,115,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,index.ts,25,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,index.ts,43,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,index.ts,61,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,index.ts,74,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,middleware/auth.middleware.ts,10,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-006,Open,controllers/user.controllers.ts,35,Cannot verify jsonwebtoken#sign expiresInSeconds
+jsonwebtoken,JWT-006,Open,controllers/user.controllers.ts,94,Cannot verify jsonwebtoken#sign expiresInSeconds
+jsonwebtoken,JWT-007,Open,controllers/user.controllers.ts,35,"Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-007,Open,controllers/user.controllers.ts,94,"Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-008,Open,controllers/user.controllers.ts,35,Cannot verify jsonwebtoken#sign algorithm
+jsonwebtoken,JWT-008,Open,controllers/user.controllers.ts,94,Cannot verify jsonwebtoken#sign algorithm
+jsonwebtoken,JWT-009,Passed,controllers/user.controllers.ts,115,
+jsonwebtoken,JWT-009,Passed,index.ts,25,
+jsonwebtoken,JWT-009,Passed,index.ts,43,
+jsonwebtoken,JWT-009,Passed,index.ts,61,
+jsonwebtoken,JWT-009,Passed,index.ts,74,
+jsonwebtoken,JWT-009,Open,middleware/auth.middleware.ts,10,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-010,Not applicable,controllers/user.controllers.ts,115,
+jsonwebtoken,JWT-010,Not applicable,index.ts,25,
+jsonwebtoken,JWT-010,Not applicable,index.ts,43,
+jsonwebtoken,JWT-010,Not applicable,index.ts,61,
+jsonwebtoken,JWT-010,Not applicable,index.ts,74,
+jsonwebtoken,JWT-010,Open,middleware/auth.middleware.ts,10,Cannot verify jsonwebtoken#verify nonce
+jsonwebtoken,JWT-011,Open,controllers/user.controllers.ts,35,Cannot verify jsonwebtoken#sign noTimestamp
+jsonwebtoken,JWT-011,Open,controllers/user.controllers.ts,94,Cannot verify jsonwebtoken#sign noTimestamp
+jsonwebtoken,JWT-012,Open,controllers/user.controllers.ts,35,"Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-012,Open,controllers/user.controllers.ts,94,"Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-013,Not applicable,controllers/user.controllers.ts,115,
+jsonwebtoken,JWT-013,Not applicable,index.ts,25,
+jsonwebtoken,JWT-013,Not applicable,index.ts,43,
+jsonwebtoken,JWT-013,Not applicable,index.ts,61,
+jsonwebtoken,JWT-013,Not applicable,index.ts,74,
+jsonwebtoken,JWT-013,Open,middleware/auth.middleware.ts,10,Cannot verify jsonwebtoken#verify clockTimestamp
+jsonwebtoken,JWT-014,Not applicable,controllers/user.controllers.ts,115,
+jsonwebtoken,JWT-014,Not applicable,index.ts,25,
+jsonwebtoken,JWT-014,Not applicable,index.ts,43,
+jsonwebtoken,JWT-014,Not applicable,index.ts,61,
+jsonwebtoken,JWT-014,Not applicable,index.ts,74,
+jsonwebtoken,JWT-014,Open,middleware/auth.middleware.ts,10,Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-015,Open,controllers/user.controllers.ts,35,Cannot verify jsonwebtoken#sign header
+jsonwebtoken,JWT-015,Open,controllers/user.controllers.ts,94,Cannot verify jsonwebtoken#sign header
+jsonwebtoken,JWT-016,Not applicable,controllers/user.controllers.ts,115,
+jsonwebtoken,JWT-016,Not applicable,index.ts,25,
+jsonwebtoken,JWT-016,Not applicable,index.ts,43,
+jsonwebtoken,JWT-016,Not applicable,index.ts,61,
+jsonwebtoken,JWT-016,Not applicable,index.ts,74,
+jsonwebtoken,JWT-016,Open,middleware/auth.middleware.ts,10,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-017,Not applicable,controllers/user.controllers.ts,115,
+jsonwebtoken,JWT-017,Not applicable,index.ts,25,
+jsonwebtoken,JWT-017,Not applicable,index.ts,43,
+jsonwebtoken,JWT-017,Not applicable,index.ts,61,
+jsonwebtoken,JWT-017,Not applicable,index.ts,74,
+jsonwebtoken,JWT-017,Open,middleware/auth.middleware.ts,10,"Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore"
+multer,MULTER-002,Not applicable,middleware/user.middleware.ts,16,
+multer,MULTER-003,Not applicable,middleware/user.middleware.ts,16,
+multer,MULTER-004,Not applicable,middleware/user.middleware.ts,16,
+multer,MULTER-005,Not applicable,middleware/user.middleware.ts,16,
+multer,MULTER-006,Not applicable,middleware/user.middleware.ts,16,
+multer,MULTER-007,Not applicable,middleware/user.middleware.ts,16,
+multer,MULTER-008,Not applicable,middleware/user.middleware.ts,16,
+multer,MULTER-009,Not applicable,middleware/user.middleware.ts,16,
+socket.io,SOCKETIO-001,Open,index.ts,51,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Passed,index.ts,80,
+socket.io,SOCKETIO-001,Passed,index.ts,86,
+socket.io,SOCKETIO-001,Passed,index.ts,89,
+socket.io,SOCKETIO-004,Open,index.ts,12,Unresolved argument of socket.io#Server

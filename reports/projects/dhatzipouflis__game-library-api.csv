@@ -1,0 +1,419 @@
+library,rule,outcome,file,line,reason
+@nestjs/axios,NEST-AXIOS-001,Passed,src/integrations/rawg/rawg.module.ts,13,
+@nestjs/axios,NEST-AXIOS-002,Passed,src/integrations/cheapshark/cheapshark.module.ts,19,
+@nestjs/axios,NEST-AXIOS-003,Open,src/integrations/cheapshark/cheapshark.service.ts,39,Unresolved argument of @nestjs/axios#HttpService
+@nestjs/axios,NEST-AXIOS-003,Open,src/integrations/cheapshark/cheapshark.service.ts,84,Unresolved argument of @nestjs/axios#HttpService
+@nestjs/axios,NEST-AXIOS-003,Open,src/integrations/cheapshark/cheapshark.service.ts,114,Unresolved argument of @nestjs/axios#HttpService
+@nestjs/axios,NEST-AXIOS-003,Open,src/integrations/rawg/rawg.service.ts,44,Unresolved argument of @nestjs/axios#HttpService
+@nestjs/axios,NEST-AXIOS-003,Open,src/integrations/rawg/rawg.service.ts,84,Unresolved argument of @nestjs/axios#HttpService
+@nestjs/cache-manager,NEST-CACHE-002,Passed,src/cache/app-cache.module.ts,14,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,18,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,18,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,18,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/auth.controller.ts,16,
+@nestjs/core,NEST-CTRL-002,Passed,src/games/games.controller.ts,40,
+@nestjs/core,NEST-CTRL-002,Passed,src/health/health.controller.ts,18,
+@nestjs/core,NEST-CTRL-002,Passed,src/integrations/cheapshark/cheapshark.controller.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/integrations/cheapshark/game-deals.controller.ts,15,
+@nestjs/core,NEST-CTRL-002,Passed,src/integrations/rawg/rawg.controller.ts,28,
+@nestjs/core,NEST-CTRL-002,Passed,src/price-alerts/price-alerts.controller.ts,29,
+@nestjs/core,NEST-CTRL-002,Passed,src/user-games/user-games.controller.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,17,
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/roles.guard.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/strategies/jwt.strategy.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/cache/app-cache.service.ts,13,unavailable value CACHE_MANAGER at src/cache/app-cache.service.ts:13
+@nestjs/core,NEST-DI-006,Open,src/common/filters/all-exceptions.filter.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/email/email.service.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/games/games.controller.ts,45,
+@nestjs/core,NEST-DI-006,Passed,src/games/games.service.ts,20,
+@nestjs/core,NEST-DI-006,Open,src/games/repositories/games.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/health/health.controller.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/health/health.controller.ts,26,
+@nestjs/core,NEST-DI-006,Open,src/health/redis-health.indicator.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/health/redis-health.indicator.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/cheapshark/cheapshark.controller.ts,19,
+@nestjs/core,NEST-DI-006,Open,src/integrations/cheapshark/cheapshark.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/integrations/cheapshark/cheapshark.service.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/cheapshark/game-deals.controller.ts,20,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/cheapshark/game-deals.service.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/cheapshark/game-deals.service.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/rawg/rawg-import.service.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/rawg/rawg-import.service.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/rawg/rawg.controller.ts,35,
+@nestjs/core,NEST-DI-006,Passed,src/integrations/rawg/rawg.controller.ts,37,
+@nestjs/core,NEST-DI-006,Open,src/integrations/rawg/rawg.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/integrations/rawg/rawg.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/integrations/rawg/rawg.service.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/price-alerts/price-alert-monitor.service.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/price-alerts/price-alert-monitor.service.ts,22,
+@nestjs/core,NEST-DI-006,Passed,src/price-alerts/price-alert-monitor.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/price-alerts/price-alerts.controller.ts,35,
+@nestjs/core,NEST-DI-006,Passed,src/price-alerts/price-alerts.controller.ts,36,
+@nestjs/core,NEST-DI-006,Passed,src/price-alerts/price-alerts.service.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/price-alerts/price-alerts.service.ts,16,
+@nestjs/core,NEST-DI-006,Open,src/price-alerts/repositories/price-alerts.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/user-games/repositories/user-games.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/user-games/user-games.controller.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/user-games/user-games.service.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/user-games/user-games.service.ts,21,
+@nestjs/core,NEST-DI-006,Open,src/users/repositories/users.repository.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/users/users.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/auth/guards/roles.guard.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/auth/strategies/jwt.strategy.ts,11,
+@nestjs/core,NEST-DI-009,Open,src/cache/app-cache.service.ts,13,unavailable value CACHE_MANAGER at src/cache/app-cache.service.ts:13
+@nestjs/core,NEST-DI-009,Open,src/common/filters/all-exceptions.filter.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/email/email.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/games/games.controller.ts,45,
+@nestjs/core,NEST-DI-009,Passed,src/games/games.service.ts,20,
+@nestjs/core,NEST-DI-009,Open,src/games/repositories/games.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/health/health.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/health/redis-health.indicator.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/health/redis-health.indicator.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/cheapshark/cheapshark.controller.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/cheapshark/cheapshark.service.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/cheapshark/cheapshark.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/cheapshark/game-deals.controller.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/cheapshark/game-deals.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/cheapshark/game-deals.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/rawg/rawg-import.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/rawg/rawg-import.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/rawg/rawg.controller.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/rawg/rawg.controller.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/rawg/rawg.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/rawg/rawg.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/integrations/rawg/rawg.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/price-alerts/price-alert-monitor.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/price-alerts/price-alert-monitor.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/price-alerts/price-alert-monitor.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/price-alerts/price-alerts.controller.ts,35,
+@nestjs/core,NEST-DI-009,Passed,src/price-alerts/price-alerts.controller.ts,36,
+@nestjs/core,NEST-DI-009,Passed,src/price-alerts/price-alerts.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/price-alerts/price-alerts.service.ts,16,
+@nestjs/core,NEST-DI-009,Open,src/price-alerts/repositories/price-alerts.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/user-games/repositories/user-games.repository.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/user-games/user-games.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/user-games/user-games.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/user-games/user-games.service.ts,21,
+@nestjs/core,NEST-DI-009,Open,src/users/repositories/users.repository.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,11,
+@nestjs/core,NEST-GUARD-001,Passed,src/games/games.controller.ts,42,
+@nestjs/core,NEST-GUARD-001,Passed,src/games/games.controller.ts,82,
+@nestjs/core,NEST-GUARD-001,Passed,src/games/games.controller.ts,107,
+@nestjs/core,NEST-GUARD-001,Passed,src/games/games.controller.ts,132,
+@nestjs/core,NEST-GUARD-001,Passed,src/integrations/cheapshark/cheapshark.controller.ts,16,
+@nestjs/core,NEST-GUARD-001,Passed,src/integrations/cheapshark/game-deals.controller.ts,17,
+@nestjs/core,NEST-GUARD-001,Passed,src/integrations/rawg/rawg.controller.ts,30,
+@nestjs/core,NEST-GUARD-001,Passed,src/price-alerts/price-alerts.controller.ts,31,
+@nestjs/core,NEST-GUARD-001,Passed,src/price-alerts/price-alerts.controller.ts,82,
+@nestjs/core,NEST-GUARD-001,Passed,src/user-games/user-games.controller.ts,30,
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth.service.ts,70,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-003,Passed,src/auth/auth.module.ts,16,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/auth/auth.service.ts,70,
+@nestjs/jwt,NEST-JWT-005,Passed,src/auth/auth.module.ts,16,
+@nestjs/core,NEST-LIFE-001,Passed,src/main.ts,11,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,42,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,48,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,49,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/cache/app-cache.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/games/games.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/games/games.module.ts,12,
+@nestjs/core,NEST-MOD-001,Open,src/health/health.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/integrations/cheapshark/cheapshark.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/integrations/cheapshark/cheapshark.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/integrations/cheapshark/cheapshark.module.ts,35,
+@nestjs/core,NEST-MOD-001,Passed,src/integrations/cheapshark/cheapshark.module.ts,36,
+@nestjs/core,NEST-MOD-001,Open,src/integrations/rawg/rawg.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/integrations/rawg/rawg.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/integrations/rawg/rawg.module.ts,18,
+@nestjs/core,NEST-MOD-001,Open,src/price-alerts/price-alerts.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/price-alerts/price-alerts.module.ts,28,
+@nestjs/core,NEST-MOD-001,Passed,src/price-alerts/price-alerts.module.ts,29,
+@nestjs/core,NEST-MOD-001,Passed,src/price-alerts/price-alerts.module.ts,30,
+@nestjs/core,NEST-MOD-001,Passed,src/price-alerts/price-alerts.module.ts,31,
+@nestjs/core,NEST-MOD-001,Open,src/user-games/user-games.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-001,Open,src/users/users.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,42,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,48,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,49,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/cache/app-cache.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/games/games.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/games/games.module.ts,12,
+@nestjs/core,NEST-MOD-002,Open,src/health/health.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/integrations/cheapshark/cheapshark.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/integrations/cheapshark/cheapshark.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/integrations/cheapshark/cheapshark.module.ts,35,
+@nestjs/core,NEST-MOD-002,Passed,src/integrations/cheapshark/cheapshark.module.ts,36,
+@nestjs/core,NEST-MOD-002,Open,src/integrations/rawg/rawg.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/integrations/rawg/rawg.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/integrations/rawg/rawg.module.ts,18,
+@nestjs/core,NEST-MOD-002,Open,src/price-alerts/price-alerts.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/price-alerts/price-alerts.module.ts,28,
+@nestjs/core,NEST-MOD-002,Passed,src/price-alerts/price-alerts.module.ts,29,
+@nestjs/core,NEST-MOD-002,Passed,src/price-alerts/price-alerts.module.ts,30,
+@nestjs/core,NEST-MOD-002,Passed,src/price-alerts/price-alerts.module.ts,31,
+@nestjs/core,NEST-MOD-002,Open,src/user-games/user-games.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-002,Open,src/users/users.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,40,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,42,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,48,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,49,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/cache/app-cache.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/games/games.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/games/games.module.ts,12,
+@nestjs/core,NEST-MOD-003,Open,src/health/health.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/integrations/cheapshark/cheapshark.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/integrations/cheapshark/cheapshark.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/integrations/cheapshark/cheapshark.module.ts,35,
+@nestjs/core,NEST-MOD-003,Passed,src/integrations/cheapshark/cheapshark.module.ts,36,
+@nestjs/core,NEST-MOD-003,Open,src/integrations/rawg/rawg.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/integrations/rawg/rawg.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/integrations/rawg/rawg.module.ts,18,
+@nestjs/core,NEST-MOD-003,Open,src/price-alerts/price-alerts.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/price-alerts/price-alerts.module.ts,28,
+@nestjs/core,NEST-MOD-003,Passed,src/price-alerts/price-alerts.module.ts,29,
+@nestjs/core,NEST-MOD-003,Passed,src/price-alerts/price-alerts.module.ts,30,
+@nestjs/core,NEST-MOD-003,Passed,src/price-alerts/price-alerts.module.ts,31,
+@nestjs/core,NEST-MOD-003,Open,src/user-games/user-games.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-003,Open,src/users/users.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,40,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,42,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,48,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,49,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/cache/app-cache.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/games/games.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/games/games.module.ts,12,
+@nestjs/core,NEST-MOD-004,Open,src/health/health.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/integrations/cheapshark/cheapshark.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/integrations/cheapshark/cheapshark.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/integrations/cheapshark/cheapshark.module.ts,35,
+@nestjs/core,NEST-MOD-004,Passed,src/integrations/cheapshark/cheapshark.module.ts,36,
+@nestjs/core,NEST-MOD-004,Open,src/integrations/rawg/rawg.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/integrations/rawg/rawg.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/integrations/rawg/rawg.module.ts,18,
+@nestjs/core,NEST-MOD-004,Open,src/price-alerts/price-alerts.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/price-alerts/price-alerts.module.ts,28,
+@nestjs/core,NEST-MOD-004,Passed,src/price-alerts/price-alerts.module.ts,29,
+@nestjs/core,NEST-MOD-004,Passed,src/price-alerts/price-alerts.module.ts,30,
+@nestjs/core,NEST-MOD-004,Passed,src/price-alerts/price-alerts.module.ts,31,
+@nestjs/core,NEST-MOD-004,Open,src/user-games/user-games.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-004,Open,src/users/users.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,40,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,42,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,43,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,44,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,45,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,46,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,47,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,48,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,49,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/cache/app-cache.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/games/games.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/games/games.module.ts,12,
+@nestjs/core,NEST-MOD-005,Open,src/health/health.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/integrations/cheapshark/cheapshark.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/integrations/cheapshark/cheapshark.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/integrations/cheapshark/cheapshark.module.ts,35,
+@nestjs/core,NEST-MOD-005,Passed,src/integrations/cheapshark/cheapshark.module.ts,36,
+@nestjs/core,NEST-MOD-005,Open,src/integrations/rawg/rawg.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/integrations/rawg/rawg.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/integrations/rawg/rawg.module.ts,18,
+@nestjs/core,NEST-MOD-005,Open,src/price-alerts/price-alerts.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/price-alerts/price-alerts.module.ts,28,
+@nestjs/core,NEST-MOD-005,Passed,src/price-alerts/price-alerts.module.ts,29,
+@nestjs/core,NEST-MOD-005,Passed,src/price-alerts/price-alerts.module.ts,30,
+@nestjs/core,NEST-MOD-005,Passed,src/price-alerts/price-alerts.module.ts,31,
+@nestjs/core,NEST-MOD-005,Open,src/user-games/user-games.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/user-games/user-games.module.ts,19,
+@nestjs/core,NEST-MOD-005,Open,src/users/users.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/cache/app-cache.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/email/email.module.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,src/games/games.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/games/games.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/health/health.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,src/integrations/cheapshark/cheapshark.module.ts,41,
+@nestjs/core,NEST-MOD-006,Passed,src/integrations/cheapshark/cheapshark.module.ts,41,
+@nestjs/core,NEST-MOD-006,Passed,src/integrations/rawg/rawg.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/integrations/rawg/rawg.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/price-alerts/price-alerts.module.ts,37,
+@nestjs/core,NEST-MOD-006,Passed,src/price-alerts/price-alerts.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,src/price-alerts/price-alerts.module.ts,39,
+@nestjs/core,NEST-MOD-006,Passed,src/user-games/user-games.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/user-games/user-games.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,33,
+@nestjs/core,NEST-MOD-007,Passed,src/games/games.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,src/health/health.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,src/integrations/cheapshark/cheapshark.module.ts,39,
+@nestjs/core,NEST-MOD-007,Passed,src/integrations/cheapshark/cheapshark.module.ts,39,
+@nestjs/core,NEST-MOD-007,Passed,src/integrations/rawg/rawg.module.ts,21,
+@nestjs/core,NEST-MOD-007,Passed,src/price-alerts/price-alerts.module.ts,34,
+@nestjs/core,NEST-MOD-007,Passed,src/user-games/user-games.module.ts,21,
+@nestjs/core,NEST-MOD-008,Open,src/auth/auth.module.ts,37,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,src/auth/auth.module.ts,37,
+@nestjs/core,NEST-MOD-008,Passed,src/cache/app-cache.module.ts,27,
+@nestjs/core,NEST-MOD-008,Passed,src/email/email.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/games/games.module.ts,24,
+@nestjs/core,NEST-MOD-008,Passed,src/integrations/cheapshark/cheapshark.module.ts,42,
+@nestjs/core,NEST-MOD-008,Passed,src/user-games/user-games.module.ts,32,
+@nestjs/core,NEST-MOD-008,Passed,src/users/users.module.ts,20,
+@nestjs/core,NEST-MOD-009,Open,src/auth/auth.module.ts,37,Unresolved local export token
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,32,
+@nestjs/passport,NEST-PASSPORT-001,Open,src/auth/strategies/jwt.strategy.ts,10,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,13,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-PRV-001,Passed,src/games/games.module.ts,18,
+@nestjs/core,NEST-PRV-001,Passed,src/price-alerts/price-alerts.module.ts,39,
+@nestjs/core,NEST-PRV-001,Passed,src/user-games/user-games.module.ts,26,
+@nestjs/core,NEST-PRV-001,Passed,src/users/users.module.ts,14,
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/roles.guard.ts,15,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,test/app-cache.service.spec.ts,27,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,test/auth.service.spec.ts,32,
+@nestjs/testing,NEST-TEST-002,Passed,test/cheapshark.service.spec.ts,39,
+@nestjs/testing,NEST-TEST-002,Passed,test/game-deals.service.spec.ts,29,
+@nestjs/testing,NEST-TEST-002,Passed,test/games.service.spec.ts,36,
+@nestjs/testing,NEST-TEST-002,Passed,test/price-alert-monitor.service.spec.ts,80,
+@nestjs/testing,NEST-TEST-002,Passed,test/price-alerts.service.spec.ts,43,
+@nestjs/testing,NEST-TEST-002,Passed,test/rawg-import.service.spec.ts,24,
+@nestjs/testing,NEST-TEST-002,Passed,test/rawg.service.spec.ts,57,
+@nestjs/testing,NEST-TEST-002,Passed,test/redis-health.indicator.spec.ts,49,
+@nestjs/testing,NEST-TEST-002,Passed,test/user-games.service.spec.ts,37,
+@nestjs/testing,NEST-TEST-002,Passed,test/users.service.spec.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/games/repositories/games.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/price-alerts/repositories/price-alerts.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/user-games/repositories/user-games.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/users/repositories/users.repository.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/games/repositories/games.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/price-alerts/repositories/price-alerts.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/user-games/repositories/user-games.repository.ts,14,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/users/repositories/users.repository.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,14,
+nodemailer,NODEMAILER-001,Passed,package.json,1,
+nodemailer,NODEMAILER-002,Passed,src/email/email.service.ts,26,
+nodemailer,NODEMAILER-003,Not applicable,src/email/email.service.ts,26,
+nodemailer,NODEMAILER-004,Not applicable,src/email/email.service.ts,26,
+nodemailer,NODEMAILER-007,Passed,src/email/email.service.ts,26,
+nodemailer,NODEMAILER-008,Not applicable,src/email/email.service.ts,26,
+nodemailer,NODEMAILER-009,Open,src/email/email.service.ts,26,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-010,Passed,src/email/email.service.ts,26,
+passport,PASSPORT-001,Passed,package.json,1,
+pg,PG-003,Passed,package.json,1,
+rxjs,RXJS-006,Open,src/integrations/cheapshark/cheapshark.service.ts,38,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Passed,src/integrations/cheapshark/cheapshark.service.ts,83,
+rxjs,RXJS-006,Passed,src/integrations/cheapshark/cheapshark.service.ts,113,
+rxjs,RXJS-006,Open,src/integrations/rawg/rawg.service.ts,43,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Passed,src/integrations/rawg/rawg.service.ts,83,
+rxjs,RXJS-008,Passed,test/cheapshark.service.spec.ts,201,
+rxjs,RXJS-008,Passed,test/cheapshark.service.spec.ts,285,
+rxjs,RXJS-008,Passed,test/cheapshark.service.spec.ts,369,
+rxjs,RXJS-008,Passed,test/rawg.service.spec.ts,294,
+rxjs,RXJS-008,Passed,test/rawg.service.spec.ts,387,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,19,
+supertest,SUPERTEST-003,Passed,package.json,1,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,19,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,19,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,19,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,19,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,19,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,19,
+typeorm,TYPEORM-001,Passed,package.json,1,
+typeorm,TYPEORM-007,Passed,src/database/seeds/seed-admin.ts,52,
+typeorm,TYPEORM-007,Passed,src/database/seeds/seed-admin.ts,58,
+typeorm,TYPEORM-007,Open,src/games/repositories/games.repository.ts,32,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/games/repositories/games.repository.ts,54,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/price-alerts/repositories/price-alerts.repository.ts,19,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/user-games/repositories/user-games.repository.ts,35,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/users/repositories/users.repository.ts,16,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/users/repositories/users.repository.ts,22,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-013,Passed,src/database/data-source.ts,9,
+typeorm,TYPEORM-013,Passed,src/database/seeds/seed-admin.ts,31,
+vitest,VITEST-001,Not applicable,test/all-exceptions.filter.spec.ts,45,
+vitest,VITEST-002,Not applicable,test/all-exceptions.filter.spec.ts,31,
+vitest,VITEST-002,Not applicable,test/app-cache.service.spec.ts,18,
+vitest,VITEST-002,Not applicable,test/auth.service.spec.ts,29,
+vitest,VITEST-002,Not applicable,test/cheapshark.service.spec.ts,30,
+vitest,VITEST-002,Not applicable,test/email.service.spec.ts,22,
+vitest,VITEST-002,Not applicable,test/game-deals.service.spec.ts,26,
+vitest,VITEST-002,Not applicable,test/games.service.spec.ts,33,
+vitest,VITEST-002,Not applicable,test/price-alert-monitor.service.spec.ts,75,
+vitest,VITEST-002,Not applicable,test/price-alerts.service.spec.ts,40,
+vitest,VITEST-002,Not applicable,test/rawg-import.service.spec.ts,21,
+vitest,VITEST-002,Not applicable,test/rawg.service.spec.ts,36,
+vitest,VITEST-002,Not applicable,test/redis-health.indicator.spec.ts,26,
+vitest,VITEST-002,Not applicable,test/roles.guard.spec.ts,18,
+vitest,VITEST-002,Not applicable,test/user-games.service.spec.ts,34,
+vitest,VITEST-002,Not applicable,test/users.service.spec.ts,25,
+vitest,VITEST-003,Not applicable,test/email.service.spec.ts,9,
+vitest,VITEST-004,Not applicable,test/email.service.spec.ts,15,
+vitest,VITEST-007,Not applicable,package.json,1,

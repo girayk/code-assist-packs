@@ -1,0 +1,32 @@
+library,rule,outcome,file,line,reason
+cors,CORS-002,Open,src/app.ts,20,Cannot verify cors#default origin
+cors,CORS-002,Open,src/app.ts,21,Cannot verify cors#default origin
+cors,CORS-003,Open,src/app.ts,20,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
+cors,CORS-003,Open,src/app.ts,21,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
+express,EXPRESS-017,Not applicable,src/app.ts,23,
+express,EXPRESS-017,Passed,src/app.ts,24,
+express,EXPRESS-018,Passed,src/app.ts,24,
+jsonwebtoken,JWT-001,Passed,src/controllers/users.ts,20,
+jsonwebtoken,JWT-001,Passed,src/controllers/users.ts,43,
+jsonwebtoken,JWT-002,Open,src/controllers/users.ts,20,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,src/controllers/users.ts,43,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-003,Open,auth.ts,16,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,auth.ts,16,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-006,Passed,src/controllers/users.ts,20,
+jsonwebtoken,JWT-006,Passed,src/controllers/users.ts,43,
+jsonwebtoken,JWT-007,Passed,src/controllers/users.ts,20,
+jsonwebtoken,JWT-007,Passed,src/controllers/users.ts,43,
+jsonwebtoken,JWT-008,Passed,src/controllers/users.ts,20,
+jsonwebtoken,JWT-008,Passed,src/controllers/users.ts,43,
+jsonwebtoken,JWT-009,Passed,auth.ts,16,
+jsonwebtoken,JWT-010,Not applicable,auth.ts,16,
+jsonwebtoken,JWT-011,Passed,src/controllers/users.ts,20,
+jsonwebtoken,JWT-011,Passed,src/controllers/users.ts,43,
+jsonwebtoken,JWT-012,Passed,src/controllers/users.ts,20,
+jsonwebtoken,JWT-012,Passed,src/controllers/users.ts,43,
+jsonwebtoken,JWT-013,Not applicable,auth.ts,16,
+jsonwebtoken,JWT-014,Not applicable,auth.ts,16,
+jsonwebtoken,JWT-015,Passed,src/controllers/users.ts,20,
+jsonwebtoken,JWT-015,Passed,src/controllers/users.ts,43,
+jsonwebtoken,JWT-016,Not applicable,auth.ts,16,
+jsonwebtoken,JWT-017,Not applicable,auth.ts,16,

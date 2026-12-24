@@ -30,6 +30,12 @@ npm/
 
 The engine repository documents [every pack key](https://github.com/girayk/code-assist/blob/main/docs/pack-reference.md) and the [best practices schema](https://github.com/girayk/code-assist/blob/main/docs/best-practices-schema.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each release.
 
+## Test reports
+
+[reports/report.md](reports/report.md) shows how the packs behave on public GitHub projects, with one page per project. [reports/FORMAT.md](reports/FORMAT.md) defines the format.
+
+`code-assist` 0.1.0-pre.20 and older cannot load a clone that contains `reports/`. For local development with these versions, clone a release tag, as shown below. Normal use is not affected.
+
 ## Validation and release index
 
 Requires Node 22+:
@@ -50,7 +56,7 @@ Normally you do nothing: `code-assist` takes the newest signed release that is m
 For local development inside a `code-assist` checkout:
 
 ```sh
-git clone https://github.com/girayk/code-assist-packs.git packs
+git clone --branch v2026.12.24 https://github.com/girayk/code-assist-packs.git packs
 ```
 
 Or pin a [release](https://github.com/girayk/code-assist-packs/releases) in `.code-assist/config.json`:

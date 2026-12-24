@@ -1,0 +1,164 @@
+library,rule,outcome,file,line,reason
+bullmq,BULLMQ-001,Passed,package.json,1,
+bullmq,BULLMQ-005,Open,src/context/infrastructure/queues/cleanup/queue.ts,31,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,src/context/infrastructure/queues/cleanup/queue.ts,44,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,src/context/infrastructure/queues/cleanup/queue.ts,31,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,src/context/infrastructure/queues/cleanup/queue.ts,44,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,src/context/infrastructure/queues/cleanup/queue.ts,31,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,src/context/infrastructure/queues/cleanup/queue.ts,44,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,src/context/infrastructure/queues/cleanup/queue.ts,31,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,src/context/infrastructure/queues/cleanup/queue.ts,44,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-016,Open,src/context/infrastructure/queues/cleanup/queue.ts,31,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,src/context/infrastructure/queues/cleanup/queue.ts,44,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,src/context/infrastructure/queues/cleanup/queue.ts,31,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,src/context/infrastructure/queues/cleanup/queue.ts,44,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+ioredis,IOREDIS-004,Passed,package.json,1,
+ioredis,IOREDIS-009,Open,src/context/infrastructure/scripts/access-cache-invalidate.integration.spec.ts,13,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,src/context/infrastructure/scripts/access-cache-read.integration.spec.ts,16,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,src/context/infrastructure/scripts/access-cache-write.integration.spec.ts,16,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,src/infrastructure/redis/redis.module.ts,17,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,src/infrastructure/redis/redis.module.ts,26,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Open,src/infrastructure/redis/redis.module.ts,35,Cannot verify ioredis#default protocol
+ioredis,IOREDIS-009,Not applicable,src/testing/integration/containers/redis.resource.ts,20,
+ioredis,IOREDIS-010,Open,src/context/infrastructure/scripts/access-cache-invalidate.integration.spec.ts,13,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,src/context/infrastructure/scripts/access-cache-read.integration.spec.ts,16,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,src/context/infrastructure/scripts/access-cache-write.integration.spec.ts,16,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,src/infrastructure/redis/redis.module.ts,17,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,src/infrastructure/redis/redis.module.ts,26,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Open,src/infrastructure/redis/redis.module.ts,35,Cannot verify ioredis#default sentinels
+ioredis,IOREDIS-010,Not applicable,src/testing/integration/containers/redis.resource.ts,20,
+ioredis,IOREDIS-011,Open,src/context/infrastructure/scripts/access-cache-invalidate.integration.spec.ts,13,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,src/context/infrastructure/scripts/access-cache-read.integration.spec.ts,16,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,src/context/infrastructure/scripts/access-cache-write.integration.spec.ts,16,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,src/infrastructure/redis/redis.module.ts,17,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,src/infrastructure/redis/redis.module.ts,26,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Open,src/infrastructure/redis/redis.module.ts,35,Cannot verify ioredis#default name
+ioredis,IOREDIS-011,Not applicable,src/testing/integration/containers/redis.resource.ts,20,
+ioredis,IOREDIS-012,Not applicable,src/context/infrastructure/scripts/access-cache-read.integration.spec.ts,41,
+ioredis,IOREDIS-012,Not applicable,src/context/infrastructure/scripts/access-cache-write.integration.spec.ts,124,
+ioredis,IOREDIS-012,Not applicable,src/context/infrastructure/services/blacklist-cache.service.ts,16,
+ioredis,IOREDIS-012,Not applicable,src/context/infrastructure/services/reauthentication-cache.service.ts,17,
+ioredis,IOREDIS-012,Not applicable,src/context/infrastructure/services/reauthentication-cache.service.ts,20,
+ioredis,IOREDIS-016,Open,src/context/infrastructure/scripts/access-cache-invalidate.integration.spec.ts,13,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,src/context/infrastructure/scripts/access-cache-read.integration.spec.ts,16,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,src/context/infrastructure/scripts/access-cache-write.integration.spec.ts,16,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,src/infrastructure/redis/redis.module.ts,17,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,src/infrastructure/redis/redis.module.ts,26,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Open,src/infrastructure/redis/redis.module.ts,35,Cannot verify ioredis#default retryStrategy
+ioredis,IOREDIS-016,Passed,src/testing/integration/containers/redis.resource.ts,20,
+ioredis,IOREDIS-017,Open,src/context/infrastructure/scripts/access-cache-invalidate.integration.spec.ts,13,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/context/infrastructure/scripts/access-cache-read.integration.spec.ts,16,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/context/infrastructure/scripts/access-cache-write.integration.spec.ts,16,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/infrastructure/redis/redis.module.ts,17,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/infrastructure/redis/redis.module.ts,26,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/infrastructure/redis/redis.module.ts,35,Cannot verify ioredis#default maxRetriesPerRequest
+ioredis,IOREDIS-017,Passed,src/testing/integration/containers/redis.resource.ts,20,
+ioredis,IOREDIS-019,Open,src/context/infrastructure/scripts/access-cache-invalidate.integration.spec.ts,13,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,src/context/infrastructure/scripts/access-cache-read.integration.spec.ts,16,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,src/context/infrastructure/scripts/access-cache-write.integration.spec.ts,16,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,src/infrastructure/redis/redis.module.ts,17,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,src/infrastructure/redis/redis.module.ts,26,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Open,src/infrastructure/redis/redis.module.ts,35,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-019,Passed,src/testing/integration/containers/redis.resource.ts,20,
+jose,JOSE-007,Open,src/common/services/jwt.service.ts,27,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-007,Open,src/common/services/jwt.service.unit.spec.ts,34,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-007,Open,src/common/services/jwt.service.unit.spec.ts,207,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-009,Open,src/common/services/jwt.service.ts,27,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-009,Open,src/common/services/jwt.service.unit.spec.ts,34,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-009,Open,src/common/services/jwt.service.unit.spec.ts,207,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-011,Open,src/common/services/jwt.service.unit.spec.ts,53,Unresolved argument of jose#SignJWT
+jose,JOSE-011,Open,src/common/services/jwt.service.unit.spec.ts,128,Unresolved argument of jose#SignJWT
+jose,JOSE-011,Open,src/common/services/jwt.service.unit.spec.ts,146,Unresolved argument of jose#SignJWT
+jose,JOSE-012,Passed,src/common/services/jwt.service.ts,52,
+jose,JOSE-012,Passed,src/common/services/jwt.service.unit.spec.ts,30,
+jose,JOSE-012,Passed,src/common/services/jwt.service.unit.spec.ts,31,
+jose,JOSE-012,Passed,src/common/services/jwt.service.unit.spec.ts,127,
+jose,JOSE-013,Passed,src/common/services/jwt.service.unit.spec.ts,53,
+jose,JOSE-013,Passed,src/common/services/jwt.service.unit.spec.ts,128,
+jose,JOSE-013,Passed,src/common/services/jwt.service.unit.spec.ts,146,
+kysely,KYSELY-001,Passed,package.json,1,
+kysely,KYSELY-002,Passed,src/infrastructure/database/utils/kysely-builder.ts,19,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,17,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,17,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,42,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,42,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,42,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,50,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,50,
+kysely,KYSELY-004,Passed,src/common/transaction-manager/services/inbox.service.ts,50,
+@mikro-orm/core,MIKRO-002,Passed,package.json,1,
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,src/infrastructure/database/database.integration.spec.ts,21,
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,src/infrastructure/database/database.integration.spec.ts,22,
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,src/infrastructure/database/database.integration.spec.ts,77,
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,src/testing/integration/containers/postgres.resource.ts,35,
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,src/testing/integration/containers/postgres.resource.ts,48,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Not applicable,src/common/transaction-manager/utilities/operation-context.ts,9,
+@nestjs/cli,NEST-CLI-001,Not applicable,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Not applicable,src/common/system.module.ts,12,
+@nestjs/config,NEST-CONFIG-004,Not applicable,src/common/system.module.ts,12,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/common/system.module.ts,12,
+@nestjs/core,NEST-CONTEXT-001,Not applicable,src/common/interceptors/format-response.interceptor.unit.spec.ts,66,
+@nestjs/core,NEST-CONTEXT-001,Not applicable,src/testing/unit/guards/guard.helpers.ts,77,
+@nestjs/terminus,NEST-HEALTH-006,Not applicable,src/infrastructure/database/database.health.ts,23,
+@nestjs/terminus,NEST-HEALTH-006,Not applicable,src/infrastructure/kafka/kafka.health.ts,20,
+@nestjs/terminus,NEST-HEALTH-006,Not applicable,src/infrastructure/kafka/kafka.health.ts,25,
+@nestjs/terminus,NEST-HEALTH-006,Not applicable,src/infrastructure/redis/redis.health.ts,31,
+@nestjs/terminus,NEST-HEALTH-006,Not applicable,src/infrastructure/redis/redis.health.ts,38,
+@nestjs/core,NEST-NODE-001,Not applicable,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Not applicable,package.json,1,
+@nestjs/swagger,NEST-OAS-005,Not applicable,src/bootstrap/reference.bootstrap.ts,32,
+@nestjs/bullmq,NEST-QUEUE-004,Not applicable,src/context/infrastructure/queues/cleanup/queue.ts,16,
+@nestjs/bullmq,NEST-QUEUE-005,Not applicable,src/context/template.module.ts,21,
+@nestjs/bullmq,NEST-QUEUE-006,Not applicable,src/common/modules/bullmq.module.ts,11,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,45,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,147,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,148,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,149,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/common/interceptors/format-response.interceptor.ts,18,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/context/infrastructure/guards/authn.guard.ts,26,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/context/infrastructure/guards/permission.guard.ts,24,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/context/infrastructure/guards/permission.guard.ts,30,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/context/infrastructure/guards/permission.guard.ts,37,
+@nestjs/core,NEST-REFLECTOR-001,Not applicable,src/context/infrastructure/guards/reauthentication.guard.ts,24,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,46,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,62,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,63,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,64,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,87,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,88,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,105,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,106,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,122,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,123,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,166,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,167,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,186,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/decorators/metadata.decorators.unit.spec.ts,187,
+@nestjs/core,NEST-REFLECTOR-002,Not applicable,src/common/interceptors/format-response.interceptor.ts,27,
+@nestjs/throttler,NEST-THROTTLE-002,Passed,src/common/modules/rate-limiter.module.ts,13,
+@nestjs/throttler,NEST-THROTTLE-003,Passed,package.json,1,
+@nestjs/throttler,NEST-THROTTLE-004,Passed,src/common/modules/rate-limiter.module.ts,13,
+@nestjs/core,NEST-VALIDATE-002,Not applicable,src/bootstrap/pipes.bootstrap.ts,8,
+pg,PG-003,Passed,package.json,1,
+rxjs,RXJS-002,Passed,src/infrastructure/grpc/access-control.client.ts,21,
+rxjs,RXJS-002,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,45,
+rxjs,RXJS-002,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,80,
+rxjs,RXJS-002,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,201,
+rxjs,RXJS-005,Passed,src/infrastructure/kafka/client.ts,41,
+rxjs,RXJS-005,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,74,
+rxjs,RXJS-005,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,176,
+rxjs,RXJS-005,Passed,src/testing/integration/containers/kafka.resource.ts,58,
+rxjs,RXJS-006,Passed,src/infrastructure/grpc/access-control.client.ts,22,
+rxjs,RXJS-007,Passed,src/common/interceptors/format-response.interceptor.unit.spec.ts,72,
+rxjs,RXJS-007,Passed,src/common/interceptors/format-response.interceptor.unit.spec.ts,257,
+rxjs,RXJS-007,Passed,src/context/interface/consumers/access-cache.consumer.ts,88,
+rxjs,RXJS-007,Passed,src/context/interface/consumers/blacklist.consumer.ts,80,
+rxjs,RXJS-007,Passed,src/context/interface/consumers/reauthentication.consumer.ts,78,
+rxjs,RXJS-007,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,45,
+rxjs,RXJS-007,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,73,
+rxjs,RXJS-007,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,199,
+rxjs,RXJS-007,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,200,
+rxjs,RXJS-007,Passed,src/infrastructure/kafka/kafka.integration.spec.ts,201,
+rxjs,RXJS-007,Open,src/infrastructure/kafka/server.ts,84,Unresolved argument of rxjs#lastValueFrom
+rxjs,RXJS-007,Passed,src/testing/integration/containers/kafka.resource.ts,58,
+rxjs,RXJS-008,Passed,src/common/interceptors/format-response.interceptor.unit.spec.ts,257,

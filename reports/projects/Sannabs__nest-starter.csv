@@ -1,0 +1,181 @@
+library,rule,outcome,file,line,reason
+helmet,HELMET-002,Passed,src/configure-app.ts,34,
+helmet,HELMET-005,Passed,src/configure-app.ts,34,
+helmet,HELMET-006,Passed,src/configure-app.ts,34,
+helmet,HELMET-007,Passed,src/configure-app.ts,34,
+helmet,HELMET-008,Passed,src/configure-app.ts,34,
+helmet,HELMET-009,Passed,src/configure-app.ts,34,
+helmet,HELMET-010,Passed,src/configure-app.ts,34,
+helmet,HELMET-011,Passed,src/configure-app.ts,34,
+helmet,HELMET-012,Passed,src/configure-app.ts,34,
+helmet,HELMET-013,Not applicable,src/configure-app.ts,34,
+helmet,HELMET-014,Not applicable,src/configure-app.ts,34,
+helmet,HELMET-015,Not applicable,src/configure-app.ts,34,
+helmet,HELMET-016,Not applicable,src/configure-app.ts,34,
+helmet,HELMET-017,Not applicable,src/configure-app.ts,34,
+ioredis,IOREDIS-009,Open,src/infra/redis/redis.module.ts,24,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,src/infra/redis/redis.module.ts,24,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Open,src/infra/redis/redis.module.ts,24,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-016,Open,src/infra/redis/redis.module.ts,24,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,src/infra/redis/redis.module.ts,24,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,src/infra/redis/redis.module.ts,24,Cannot verify ioredis#Redis himportFieldsets
+@nestjs/core,NEST-CIRC-002,Open,src/infra/redis/redis.module.ts,18,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Open,src/infra/redis/redis.module.ts,18,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,src/infra/redis/redis.module.ts,18,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,src/infra/redis/redis.module.ts,18,Unresolved factory cycle
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,16,
+@nestjs/config,NEST-CONFIG-001,Passed,src/worker.module.ts,14,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,16,
+@nestjs/config,NEST-CONFIG-004,Passed,src/worker.module.ts,14,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/app.module.ts,16,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/worker.module.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/health/health.controller.ts,6,
+@nestjs/core,NEST-DI-001,Open,src/infra/redis/redis.module.ts,20,unavailable value ConfigService at src/infra/redis/redis.module.ts:20
+@nestjs/core,NEST-DI-001,Open,src/infra/redis/redis.module.ts,20,unavailable value ConfigService at src/infra/redis/redis.module.ts:20
+@nestjs/core,NEST-DI-002,Open,src/configure-app.ts,16,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,src/main.ts,12,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/configure-app.ts,16,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,src/main.ts,12,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Open,src/common/filters/app-exception.filter.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/infra/prisma/prisma.service.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/infra/prisma/prisma.service.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/infra/redis/redis.module.ts,20,unavailable value ConfigService at src/infra/redis/redis.module.ts:20
+@nestjs/core,NEST-DI-006,Open,src/infra/redis/redis.module.ts,20,unavailable value ConfigService at src/infra/redis/redis.module.ts:20
+@nestjs/core,NEST-DI-006,Passed,src/infra/redis/redis.module.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/infra/redis/redis.module.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/modules/health/health.controller.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/modules/health/health.service.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/modules/health/health.service.ts,11,
+@nestjs/core,NEST-DI-009,Open,src/common/filters/app-exception.filter.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/infra/prisma/prisma.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/infra/prisma/prisma.service.ts,13,
+@nestjs/core,NEST-DI-009,Open,src/infra/redis/redis.module.ts,20,unavailable value ConfigService at src/infra/redis/redis.module.ts:20
+@nestjs/core,NEST-DI-009,Open,src/infra/redis/redis.module.ts,20,unavailable value ConfigService at src/infra/redis/redis.module.ts:20
+@nestjs/core,NEST-DI-009,Passed,src/infra/redis/redis.module.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/infra/redis/redis.module.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/modules/health/health.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/modules/health/health.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/modules/health/health.service.ts,11,
+@nestjs/core,NEST-LIFE-001,Passed,src/configure-app.ts,42,
+@nestjs/core,NEST-LIFE-001,Passed,src/worker.ts,8,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-001,Not applicable,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-001,Open,src/infra/queue/queue.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/infra/queue/queue.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/worker.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/worker.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/worker.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/worker.module.ts,17,
+@nestjs/core,NEST-MOD-001,Not applicable,src/worker.module.ts,18,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-002,Not applicable,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-002,Open,src/infra/queue/queue.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/infra/queue/queue.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/worker.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/worker.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/worker.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/worker.module.ts,17,
+@nestjs/core,NEST-MOD-002,Not applicable,src/worker.module.ts,18,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-003,Not applicable,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-003,Open,src/infra/queue/queue.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/infra/queue/queue.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/worker.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/worker.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/worker.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/worker.module.ts,17,
+@nestjs/core,NEST-MOD-003,Not applicable,src/worker.module.ts,18,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-004,Open,src/infra/queue/queue.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/infra/queue/queue.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/worker.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/worker.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,18,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-005,Open,src/infra/queue/queue.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/infra/queue/queue.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/worker.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/worker.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/infra/prisma/prisma.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/infra/prisma/prisma.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/infra/redis/redis.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/infra/redis/redis.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,src/infra/prisma/prisma.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/infra/prisma/prisma.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/infra/redis/redis.module.ts,34,
+@nestjs/core,NEST-MOD-008,Passed,src/infra/redis/redis.module.ts,34,
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-PRV-001,Passed,src/app.module.ts,26,
+@nestjs/core,NEST-PRV-001,Passed,src/infra/redis/redis.module.ts,18,
+@nestjs/core,NEST-PRV-001,Passed,src/infra/redis/redis.module.ts,18,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,src/infra/queue/queue.module.ts,15,
+@nestjs/core,NEST-RESP-001,Open,src/modules/health/health.controller.ts,10,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/modules/health/health.controller.ts,10,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/modules/health/health.controller.ts,10,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/modules/health/health.controller.ts,10,Unresolved application route settings
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/app.e2e-spec.ts,13,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/common/pipes/validation.pipe.ts,19,
+supertest,SUPERTEST-001,Passed,test/e2e/app.e2e-spec.ts,28,
+supertest,SUPERTEST-001,Passed,test/e2e/app.e2e-spec.ts,35,
+supertest,SUPERTEST-001,Passed,test/e2e/app.e2e-spec.ts,45,
+supertest,SUPERTEST-001,Passed,test/e2e/app.e2e-spec.ts,54,
+supertest,SUPERTEST-001,Passed,test/e2e/app.e2e-spec.ts,62,
+supertest,SUPERTEST-001,Passed,test/e2e/app.e2e-spec.ts,66,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,28,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,28,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,35,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,35,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,35,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,45,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,45,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,45,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,54,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,54,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,62,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,62,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,66,
+supertest,SUPERTEST-004,Passed,test/e2e/app.e2e-spec.ts,66,
+supertest,SUPERTEST-007,Passed,test/e2e/app.e2e-spec.ts,28,
+supertest,SUPERTEST-007,Passed,test/e2e/app.e2e-spec.ts,35,
+supertest,SUPERTEST-007,Passed,test/e2e/app.e2e-spec.ts,45,
+supertest,SUPERTEST-007,Passed,test/e2e/app.e2e-spec.ts,54,
+supertest,SUPERTEST-007,Passed,test/e2e/app.e2e-spec.ts,62,
+supertest,SUPERTEST-007,Passed,test/e2e/app.e2e-spec.ts,66,
+supertest,SUPERTEST-009,Passed,test/e2e/app.e2e-spec.ts,28,
+supertest,SUPERTEST-009,Passed,test/e2e/app.e2e-spec.ts,35,
+supertest,SUPERTEST-009,Passed,test/e2e/app.e2e-spec.ts,45,
+supertest,SUPERTEST-009,Passed,test/e2e/app.e2e-spec.ts,54,
+supertest,SUPERTEST-009,Passed,test/e2e/app.e2e-spec.ts,62,
+supertest,SUPERTEST-009,Passed,test/e2e/app.e2e-spec.ts,66,

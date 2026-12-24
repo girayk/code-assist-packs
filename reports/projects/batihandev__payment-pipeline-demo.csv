@@ -1,0 +1,642 @@
+library,rule,outcome,file,line,reason
+bullmq,BULLMQ-001,Passed,package.json,1,
+bullmq,BULLMQ-002,Passed,apps/api/src/health/health.controller.spec.ts,46,
+bullmq,BULLMQ-002,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,92,
+bullmq,BULLMQ-002,Open,apps/buyer/src/app.module.spec.ts,77,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/buyer/src/jobs/holds.spec.ts,35,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/buyer/src/jobs/holds.spec.ts,168,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/buyer/src/jobs/holds.spec.ts,222,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/buyer/src/jobs/pace.service.spec.ts,27,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/tracker/src/app.module.spec.ts,146,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/tracker/src/delivery/delivery.service.spec.ts,29,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,apps/tracker/src/notices/notice-sender.service.spec.ts,128,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,libs/orders/src/order-queue.service.spec.ts,25,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-003,Open,apps/buyer/src/jobs/holds.spec.ts,92,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,apps/buyer/src/jobs/holds.spec.ts,137,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,apps/buyer/src/jobs/holds.spec.ts,173,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,apps/buyer/src/jobs/holds.spec.ts,191,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,apps/buyer/src/jobs/holds.spec.ts,237,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,apps/buyer/src/jobs/holds.spec.ts,255,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,apps/tracker/src/notices/notice-sender.service.spec.ts,134,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-003,Open,libs/orders/src/order-queue.service.spec.ts,57,Unresolved argument of bullmq#Worker
+bullmq,BULLMQ-005,Passed,apps/api/src/health/health.controller.spec.ts,50,
+bullmq,BULLMQ-005,Open,apps/buyer/src/jobs/holds.spec.ts,89,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,apps/buyer/src/jobs/holds.spec.ts,133,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Open,apps/buyer/src/jobs/holds.spec.ts,200,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Passed,apps/buyer/src/jobs/holds.spec.ts,205,
+bullmq,BULLMQ-005,Open,apps/buyer/src/jobs/holds.spec.ts,264,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-005,Passed,apps/buyer/src/jobs/holds.spec.ts,269,
+bullmq,BULLMQ-006,Not applicable,apps/api/src/health/health.controller.spec.ts,50,
+bullmq,BULLMQ-006,Open,apps/buyer/src/jobs/holds.spec.ts,89,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,apps/buyer/src/jobs/holds.spec.ts,133,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,apps/buyer/src/jobs/holds.spec.ts,200,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Not applicable,apps/buyer/src/jobs/holds.spec.ts,205,
+bullmq,BULLMQ-006,Open,apps/buyer/src/jobs/holds.spec.ts,264,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Not applicable,apps/buyer/src/jobs/holds.spec.ts,269,
+bullmq,BULLMQ-007,Passed,apps/api/src/health/health.controller.spec.ts,50,
+bullmq,BULLMQ-007,Open,apps/buyer/src/jobs/holds.spec.ts,89,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,apps/buyer/src/jobs/holds.spec.ts,133,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,apps/buyer/src/jobs/holds.spec.ts,200,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Passed,apps/buyer/src/jobs/holds.spec.ts,205,
+bullmq,BULLMQ-007,Open,apps/buyer/src/jobs/holds.spec.ts,264,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Passed,apps/buyer/src/jobs/holds.spec.ts,269,
+bullmq,BULLMQ-008,Passed,apps/api/src/health/health.controller.spec.ts,50,
+bullmq,BULLMQ-008,Open,apps/buyer/src/jobs/holds.spec.ts,89,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,apps/buyer/src/jobs/holds.spec.ts,133,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,apps/buyer/src/jobs/holds.spec.ts,200,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Passed,apps/buyer/src/jobs/holds.spec.ts,205,
+bullmq,BULLMQ-008,Open,apps/buyer/src/jobs/holds.spec.ts,264,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Passed,apps/buyer/src/jobs/holds.spec.ts,269,
+bullmq,BULLMQ-016,Not applicable,apps/api/src/health/health.controller.spec.ts,50,
+bullmq,BULLMQ-016,Open,apps/buyer/src/jobs/holds.spec.ts,89,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,apps/buyer/src/jobs/holds.spec.ts,133,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,apps/buyer/src/jobs/holds.spec.ts,200,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Not applicable,apps/buyer/src/jobs/holds.spec.ts,205,
+bullmq,BULLMQ-016,Open,apps/buyer/src/jobs/holds.spec.ts,264,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Not applicable,apps/buyer/src/jobs/holds.spec.ts,269,
+bullmq,BULLMQ-017,Not applicable,apps/api/src/health/health.controller.spec.ts,50,
+bullmq,BULLMQ-017,Open,apps/buyer/src/jobs/holds.spec.ts,89,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,apps/buyer/src/jobs/holds.spec.ts,133,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,apps/buyer/src/jobs/holds.spec.ts,200,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Not applicable,apps/buyer/src/jobs/holds.spec.ts,205,
+bullmq,BULLMQ-017,Open,apps/buyer/src/jobs/holds.spec.ts,264,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Not applicable,apps/buyer/src/jobs/holds.spec.ts,269,
+ioredis,IOREDIS-004,Passed,package.json,1,
+ioredis,IOREDIS-009,Open,apps/api/src/events/events.service.spec.ts,30,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/api/src/test-purchases/test-purchases.controller.spec.ts,91,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/api/src/test-purchases/visitor-limits.spec.ts,10,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/api/testing/read-api.ts,71,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/buyer/src/cards/card-reconciler.service.spec.ts,25,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/buyer/src/cards/card-sender.service.spec.ts,27,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/buyer/src/refill/refill.service.spec.ts,23,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/buyer/src/sending/nonce-pool.spec.ts,38,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/buyer/src/sending/order-sender.service.spec.ts,22,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/buyer/src/sweep/sweep.service.spec.ts,21,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/tracker/src/buyer-link.spec.ts,26,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/tracker/src/delivery/delivery.service.spec.ts,28,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/tracker/src/delivery/delivery.service.spec.ts,83,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/tracker/src/delivery/delivery.service.spec.ts,167,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,libs/events/src/publish-payment.spec.ts,9,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,libs/events/src/publish-payment.spec.ts,10,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,libs/redis/src/redis.module.ts,23,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,apps/api/src/events/events.service.spec.ts,30,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/api/src/test-purchases/test-purchases.controller.spec.ts,91,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/api/src/test-purchases/visitor-limits.spec.ts,10,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/api/testing/read-api.ts,71,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/buyer/src/cards/card-reconciler.service.spec.ts,25,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/buyer/src/cards/card-sender.service.spec.ts,27,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/buyer/src/refill/refill.service.spec.ts,23,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/buyer/src/sending/nonce-pool.spec.ts,38,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/buyer/src/sending/order-sender.service.spec.ts,22,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/buyer/src/sweep/sweep.service.spec.ts,21,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/tracker/src/buyer-link.spec.ts,26,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/tracker/src/delivery/delivery.service.spec.ts,28,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/tracker/src/delivery/delivery.service.spec.ts,83,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/tracker/src/delivery/delivery.service.spec.ts,167,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,libs/events/src/publish-payment.spec.ts,9,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,libs/events/src/publish-payment.spec.ts,10,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,libs/redis/src/redis.module.ts,23,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Open,apps/api/src/events/events.service.spec.ts,30,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/api/src/test-purchases/test-purchases.controller.spec.ts,91,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/api/src/test-purchases/visitor-limits.spec.ts,10,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/api/testing/read-api.ts,71,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Not applicable,apps/buyer/src/cards/card-reconciler.service.spec.ts,25,
+ioredis,IOREDIS-011,Not applicable,apps/buyer/src/cards/card-sender.service.spec.ts,27,
+ioredis,IOREDIS-011,Open,apps/buyer/src/refill/refill.service.spec.ts,23,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Not applicable,apps/buyer/src/sending/nonce-pool.spec.ts,38,
+ioredis,IOREDIS-011,Not applicable,apps/buyer/src/sending/order-sender.service.spec.ts,22,
+ioredis,IOREDIS-011,Open,apps/buyer/src/sweep/sweep.service.spec.ts,21,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/tracker/src/buyer-link.spec.ts,26,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/tracker/src/delivery/delivery.service.spec.ts,28,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/tracker/src/delivery/delivery.service.spec.ts,83,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/tracker/src/delivery/delivery.service.spec.ts,167,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,libs/events/src/publish-payment.spec.ts,9,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,libs/events/src/publish-payment.spec.ts,10,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Not applicable,libs/redis/src/redis.module.ts,23,
+ioredis,IOREDIS-012,Not applicable,apps/api/src/test-purchases/test-purchases.controller.spec.ts,135,
+ioredis,IOREDIS-012,Not applicable,apps/api/src/test-purchases/test-purchases.controller.spec.ts,137,
+ioredis,IOREDIS-012,Not applicable,apps/api/src/test-purchases/visitor-limits.spec.ts,16,
+ioredis,IOREDIS-012,Not applicable,apps/buyer/src/cards/card-reconciler.service.spec.ts,35,
+ioredis,IOREDIS-012,Not applicable,apps/buyer/src/cards/card-reconciler.service.spec.ts,178,
+ioredis,IOREDIS-012,Not applicable,apps/buyer/src/cards/card-reconciler.service.spec.ts,181,
+ioredis,IOREDIS-016,Open,apps/api/src/events/events.service.spec.ts,30,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/api/src/test-purchases/test-purchases.controller.spec.ts,91,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/api/src/test-purchases/visitor-limits.spec.ts,10,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/api/testing/read-api.ts,71,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/buyer/src/cards/card-reconciler.service.spec.ts,25,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/buyer/src/cards/card-sender.service.spec.ts,27,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/buyer/src/refill/refill.service.spec.ts,23,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/buyer/src/sending/nonce-pool.spec.ts,38,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/buyer/src/sending/order-sender.service.spec.ts,22,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/buyer/src/sweep/sweep.service.spec.ts,21,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/tracker/src/buyer-link.spec.ts,26,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/tracker/src/delivery/delivery.service.spec.ts,28,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/tracker/src/delivery/delivery.service.spec.ts,83,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/tracker/src/delivery/delivery.service.spec.ts,167,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,libs/events/src/publish-payment.spec.ts,9,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,libs/events/src/publish-payment.spec.ts,10,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,libs/redis/src/redis.module.ts,23,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,apps/api/src/events/events.service.spec.ts,30,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/api/src/test-purchases/test-purchases.controller.spec.ts,91,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/api/src/test-purchases/visitor-limits.spec.ts,10,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/api/testing/read-api.ts,71,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/buyer/src/cards/card-reconciler.service.spec.ts,25,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/buyer/src/cards/card-sender.service.spec.ts,27,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/buyer/src/refill/refill.service.spec.ts,23,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/buyer/src/sending/nonce-pool.spec.ts,38,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/buyer/src/sending/order-sender.service.spec.ts,22,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/buyer/src/sweep/sweep.service.spec.ts,21,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/tracker/src/buyer-link.spec.ts,26,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/tracker/src/delivery/delivery.service.spec.ts,28,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/tracker/src/delivery/delivery.service.spec.ts,83,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/tracker/src/delivery/delivery.service.spec.ts,167,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,libs/events/src/publish-payment.spec.ts,9,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,libs/events/src/publish-payment.spec.ts,10,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,libs/redis/src/redis.module.ts,23,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,apps/api/src/events/events.service.spec.ts,30,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/api/src/test-purchases/test-purchases.controller.spec.ts,91,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/api/src/test-purchases/visitor-limits.spec.ts,10,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/api/testing/read-api.ts,71,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/buyer/src/cards/card-reconciler.service.spec.ts,25,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/buyer/src/cards/card-sender.service.spec.ts,27,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/buyer/src/refill/refill.service.spec.ts,23,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/buyer/src/sending/nonce-pool.spec.ts,38,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/buyer/src/sending/order-sender.service.spec.ts,22,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/buyer/src/sweep/sweep.service.spec.ts,21,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/tracker/src/buyer-link.spec.ts,26,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/tracker/src/delivery/delivery.service.spec.ts,28,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/tracker/src/delivery/delivery.service.spec.ts,83,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/tracker/src/delivery/delivery.service.spec.ts,167,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,libs/events/src/publish-payment.spec.ts,9,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,libs/events/src/publish-payment.spec.ts,10,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,libs/redis/src/redis.module.ts,23,Cannot verify ioredis#Redis himportFieldsets
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,libs/chain/src/chain.module.spec.ts,37,
+@nestjs/config,NEST-CONFIG-001,Passed,libs/config/src/config.module.ts,8,
+@nestjs/config,NEST-CONFIG-001,Passed,libs/db/src/database.module.spec.ts,9,
+@nestjs/config,NEST-CONFIG-001,Passed,libs/redis/src/redis.module.spec.ts,12,
+@nestjs/config,NEST-CONFIG-001,Passed,libs/stripe/src/stripe.module.spec.ts,20,
+@nestjs/config,NEST-CONFIG-004,Passed,libs/chain/src/chain.module.spec.ts,37,
+@nestjs/config,NEST-CONFIG-004,Passed,libs/config/src/config.module.ts,8,
+@nestjs/config,NEST-CONFIG-004,Passed,libs/db/src/database.module.spec.ts,9,
+@nestjs/config,NEST-CONFIG-004,Passed,libs/redis/src/redis.module.spec.ts,12,
+@nestjs/config,NEST-CONFIG-004,Passed,libs/stripe/src/stripe.module.spec.ts,20,
+@nestjs/config,NEST-CONFIG-005,Passed,libs/chain/src/chain.module.spec.ts,37,
+@nestjs/config,NEST-CONFIG-005,Passed,libs/config/src/config.module.ts,8,
+@nestjs/config,NEST-CONFIG-005,Passed,libs/db/src/database.module.spec.ts,9,
+@nestjs/config,NEST-CONFIG-005,Passed,libs/redis/src/redis.module.spec.ts,12,
+@nestjs/config,NEST-CONFIG-005,Passed,libs/stripe/src/stripe.module.spec.ts,20,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/notices/notices.controller.ts,14,
+@nestjs/core,NEST-GUARD-001,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.ts,16,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/bullmq,NEST-QUEUE-004,Open,apps/buyer/src/jobs/schedules.service.ts,28,Unresolved token in InjectQueue
+@nestjs/bullmq,NEST-QUEUE-004,Open,apps/buyer/src/jobs/schedules.service.ts,29,Unresolved token in InjectQueue
+@nestjs/bullmq,NEST-QUEUE-004,Open,apps/tracker/src/delivery/delivery.service.ts,16,Unresolved token in InjectQueue
+@nestjs/bullmq,NEST-QUEUE-004,Not applicable,apps/tracker/src/schedules.service.ts,9,
+@nestjs/bullmq,NEST-QUEUE-004,Open,libs/orders/src/order-queue.service.ts,11,Unresolved token in InjectQueue
+@nestjs/bullmq,NEST-QUEUE-005,Open,apps/api/src/health/health.module.ts,23,Unresolved argument of @nestjs/bullmq#BullModule.registerQueue
+@nestjs/bullmq,NEST-QUEUE-005,Passed,apps/buyer/src/jobs/jobs.module.ts,22,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,apps/tracker/src/app.module.ts,35,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,apps/tracker/src/delivery/delivery.module.ts,12,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,libs/orders/src/orders.module.ts,14,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,apps/api/src/app.module.ts,35,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,apps/buyer/src/app.module.ts,23,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,apps/tracker/src/app.module.ts,34,
+@nestjs/testing,NEST-TEST-002,Passed,apps/api/testing/app.ts,45,
+@nestjs/testing,NEST-TEST-002,Passed,apps/buyer/src/app.module.spec.ts,59,
+@nestjs/testing,NEST-TEST-002,Passed,apps/tracker/src/app.module.spec.ts,55,
+@nestjs/testing,NEST-TEST-002,Passed,libs/chain/src/chain.module.spec.ts,35,
+@nestjs/testing,NEST-TEST-002,Passed,libs/config/src/config.module.spec.ts,30,
+@nestjs/testing,NEST-TEST-002,Passed,libs/db/src/database.module.spec.ts,7,
+@nestjs/testing,NEST-TEST-002,Passed,libs/redis/src/redis.module.spec.ts,10,
+@nestjs/testing,NEST-TEST-002,Passed,libs/stripe/src/stripe.module.spec.ts,18,
+@nestjs/throttler,NEST-THROTTLE-003,Passed,package.json,1,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/api/src/common/validation.ts,34,
+@nestjs/core,NEST-VALIDATE-002,Open,apps/api/src/common/validation.ts,35,Unresolved argument of @nestjs/common#ValidationPipe
+@prisma/client,PRISMA-005,Passed,libs/db/testing/database.ts,25,
+@prisma/client,PRISMA-005,Passed,libs/db/testing/database.ts,53,
+@prisma/client,PRISMA-006,Passed,package.json,1,
+@prisma/client,PRISMA-011,Passed,apps/buyer/src/app.module.spec.ts,143,
+@prisma/client,PRISMA-011,Passed,libs/db/testing/database.ts,22,
+@prisma/client,PRISMA-011,Passed,libs/db/testing/database.ts,28,
+@prisma/client,PRISMA-011,Passed,scripts/stripe-setup.ts,18,
+@prisma/client,PRISMA-012,Passed,apps/buyer/src/app.module.spec.ts,143,
+@prisma/client,PRISMA-012,Passed,libs/db/testing/database.ts,22,
+@prisma/client,PRISMA-012,Passed,libs/db/testing/database.ts,28,
+@prisma/client,PRISMA-012,Passed,scripts/stripe-setup.ts,18,
+@prisma/client,PRISMA-014,Passed,libs/db/testing/database.ts,25,
+@prisma/client,PRISMA-014,Passed,libs/db/testing/database.ts,53,
+@prisma/client,PRISMA-015,Passed,apps/buyer/src/app.module.spec.ts,143,
+@prisma/client,PRISMA-015,Passed,libs/db/testing/database.ts,22,
+@prisma/client,PRISMA-015,Passed,libs/db/testing/database.ts,28,
+@prisma/client,PRISMA-015,Passed,scripts/stripe-setup.ts,18,
+@prisma/client,PRISMA-016,Passed,apps/buyer/src/app.module.spec.ts,143,
+@prisma/client,PRISMA-016,Passed,libs/db/testing/database.ts,22,
+@prisma/client,PRISMA-016,Passed,libs/db/testing/database.ts,28,
+@prisma/client,PRISMA-016,Passed,scripts/stripe-setup.ts,18,
+@prisma/client,PRISMA-017,Passed,apps/buyer/src/app.module.spec.ts,143,
+@prisma/client,PRISMA-017,Passed,libs/db/testing/database.ts,22,
+@prisma/client,PRISMA-017,Passed,libs/db/testing/database.ts,28,
+@prisma/client,PRISMA-017,Passed,scripts/stripe-setup.ts,18,
+@prisma/client,PRISMA-018,Passed,apps/buyer/src/app.module.spec.ts,143,
+@prisma/client,PRISMA-018,Passed,libs/db/testing/database.ts,22,
+@prisma/client,PRISMA-018,Passed,libs/db/testing/database.ts,28,
+@prisma/client,PRISMA-018,Passed,scripts/stripe-setup.ts,18,
+@prisma/client,PRISMA-019,Passed,apps/buyer/src/app.module.spec.ts,143,
+@prisma/client,PRISMA-019,Passed,libs/db/testing/database.ts,22,
+@prisma/client,PRISMA-019,Passed,libs/db/testing/database.ts,28,
+@prisma/client,PRISMA-019,Passed,scripts/stripe-setup.ts,18,
+react,REACT-013,Open,web/src/payments/use-payments.ts,16,Unresolved argument of react#useSyncExternalStore
+react,REACT-014,Open,web/src/payments/use-payments.ts,16,Unresolved argument of react#useSyncExternalStore
+react,REACT-016,Passed,web/src/payments/chart.tsx,34,
+react,REACT-016,Passed,web/src/payments/checkout.tsx,18,
+react,REACT-016,Passed,web/src/payments/checkout.tsx,45,
+react,REACT-016,Passed,web/src/payments/terminal.tsx,18,
+react,REACT-016,Passed,web/src/payments/use-order-status.ts,73,
+react,REACT-016,Passed,web/src/payments/use-stage-sequence.ts,95,
+react,REACT-016,Passed,web/src/payments/use-stage-sequence.ts,110,
+react,REACT-018,Passed,web/src/payments/chart.tsx,34,
+react,REACT-018,Passed,web/src/payments/checkout.tsx,18,
+react,REACT-018,Passed,web/src/payments/checkout.tsx,45,
+react,REACT-018,Passed,web/src/payments/terminal.tsx,18,
+react,REACT-018,Passed,web/src/payments/use-order-status.ts,73,
+react,REACT-018,Passed,web/src/payments/use-stage-sequence.ts,95,
+react,REACT-018,Passed,web/src/payments/use-stage-sequence.ts,110,
+react-dom,REACT-DOM-001,Open,web/src/main.tsx,9,Unresolved argument of react-dom/client#createRoot
+stripe,STRIPE-001,Passed,package.json,1,
+stripe,STRIPE-002,Open,libs/stripe/src/stripe.module.ts,28,Unresolved argument of stripe#default
+stripe,STRIPE-002,Open,scripts/stripe-setup.ts,24,Unresolved argument of stripe#default
+stripe,STRIPE-003,Open,libs/stripe/src/stripe.module.ts,28,Unresolved argument of stripe#default
+stripe,STRIPE-003,Passed,scripts/stripe-setup.ts,24,
+stripe,STRIPE-005,Open,libs/stripe/src/stripe-event-verifier.ts,13,Unresolved argument of stripe#default.webhooks.constructEvent
+stripe,STRIPE-006,Open,libs/stripe/src/stripe-event-verifier.ts,13,Unresolved argument of stripe#default.webhooks.constructEvent
+stripe,STRIPE-007,Open,libs/stripe/src/stripe-event-verifier.ts,13,Unresolved argument of stripe#default.webhooks.constructEvent
+stripe,STRIPE-008,Open,libs/stripe/src/stripe.module.ts,28,Unresolved argument of stripe#default
+stripe,STRIPE-008,Not applicable,scripts/stripe-setup.ts,24,
+stripe,STRIPE-009,Open,libs/stripe/src/stripe.module.ts,28,"Cannot verify stripe#default authenticator, apiVersion, typescript, maxNetworkRetries, httpAgent, httpClient, timeout, host, port, protocol, telemetry, emitEventBodies, appInfo, stripeAccount, stripeContext"
+stripe,STRIPE-009,Passed,scripts/stripe-setup.ts,24,
+stripe,STRIPE-010,Open,libs/stripe/src/stripe.module.ts,28,Cannot verify stripe#default appInfo
+stripe,STRIPE-010,Not applicable,scripts/stripe-setup.ts,24,
+supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,17,
+supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,28,
+supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,39,
+supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,43,
+supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,64,
+supertest,SUPERTEST-001,Passed,apps/api/src/bootstrap.spec.ts,69,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/client-ip.spec.ts,31,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,74,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,81,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,91,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,106,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,112,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,119,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,149,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/rate-limit.spec.ts,35,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/rate-limit.spec.ts,36,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/rate-limit.spec.ts,47,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/rate-limit.spec.ts,53,
+supertest,SUPERTEST-001,Passed,apps/api/src/common/rate-limit.spec.ts,63,
+supertest,SUPERTEST-001,Passed,apps/api/src/health/health.controller.spec.ts,13,
+supertest,SUPERTEST-001,Passed,apps/api/src/incidents/incidents.controller.spec.ts,6,
+supertest,SUPERTEST-001,Passed,apps/api/src/notices/notices.controller.spec.ts,53,
+supertest,SUPERTEST-001,Passed,apps/api/src/payments/payments.controller.spec.ts,14,
+supertest,SUPERTEST-001,Passed,apps/api/src/stats/stats.controller.spec.ts,11,
+supertest,SUPERTEST-001,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,106,
+supertest,SUPERTEST-001,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,294,
+supertest,SUPERTEST-001,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,140,
+supertest,SUPERTEST-001,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,147,
+supertest,SUPERTEST-003,Passed,package.json,1,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,17,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,17,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,28,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,28,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,28,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,28,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,39,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,39,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,43,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,43,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,43,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,64,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,64,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,69,
+supertest,SUPERTEST-004,Passed,apps/api/src/bootstrap.spec.ts,69,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/client-ip.spec.ts,31,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/client-ip.spec.ts,31,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/generic-error.filter.spec.ts,74,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/generic-error.filter.spec.ts,81,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/generic-error.filter.spec.ts,91,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/generic-error.filter.spec.ts,106,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/generic-error.filter.spec.ts,112,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/generic-error.filter.spec.ts,119,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/generic-error.filter.spec.ts,149,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,35,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,36,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,47,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,47,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,47,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,53,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,63,
+supertest,SUPERTEST-004,Passed,apps/api/src/common/rate-limit.spec.ts,63,
+supertest,SUPERTEST-004,Passed,apps/api/src/health/health.controller.spec.ts,13,
+supertest,SUPERTEST-004,Passed,apps/api/src/incidents/incidents.controller.spec.ts,6,
+supertest,SUPERTEST-004,Passed,apps/api/src/notices/notices.controller.spec.ts,53,
+supertest,SUPERTEST-004,Passed,apps/api/src/notices/notices.controller.spec.ts,53,
+supertest,SUPERTEST-004,Passed,apps/api/src/notices/notices.controller.spec.ts,53,
+supertest,SUPERTEST-004,Passed,apps/api/src/notices/notices.controller.spec.ts,53,
+supertest,SUPERTEST-004,Passed,apps/api/src/notices/notices.controller.spec.ts,53,
+supertest,SUPERTEST-004,Passed,apps/api/src/payments/payments.controller.spec.ts,14,
+supertest,SUPERTEST-004,Passed,apps/api/src/stats/stats.controller.spec.ts,11,
+supertest,SUPERTEST-004,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,106,
+supertest,SUPERTEST-004,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,106,
+supertest,SUPERTEST-004,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,106,
+supertest,SUPERTEST-004,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,106,
+supertest,SUPERTEST-004,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,294,
+supertest,SUPERTEST-004,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,294,
+supertest,SUPERTEST-004,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,294,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,140,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,140,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,147,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,179,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,179,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,188,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,188,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,457,
+supertest,SUPERTEST-004,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,504,
+supertest,SUPERTEST-007,Passed,apps/api/src/bootstrap.spec.ts,17,
+supertest,SUPERTEST-007,Passed,apps/api/src/bootstrap.spec.ts,28,
+supertest,SUPERTEST-007,Passed,apps/api/src/bootstrap.spec.ts,39,
+supertest,SUPERTEST-007,Passed,apps/api/src/bootstrap.spec.ts,43,
+supertest,SUPERTEST-007,Passed,apps/api/src/bootstrap.spec.ts,64,
+supertest,SUPERTEST-007,Passed,apps/api/src/bootstrap.spec.ts,69,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/client-ip.spec.ts,31,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/generic-error.filter.spec.ts,74,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/generic-error.filter.spec.ts,81,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/generic-error.filter.spec.ts,91,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/generic-error.filter.spec.ts,106,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/generic-error.filter.spec.ts,112,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/generic-error.filter.spec.ts,119,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/generic-error.filter.spec.ts,149,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/rate-limit.spec.ts,35,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/rate-limit.spec.ts,36,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/rate-limit.spec.ts,47,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/rate-limit.spec.ts,53,
+supertest,SUPERTEST-007,Passed,apps/api/src/common/rate-limit.spec.ts,63,
+supertest,SUPERTEST-007,Passed,apps/api/src/health/health.controller.spec.ts,13,
+supertest,SUPERTEST-007,Passed,apps/api/src/incidents/incidents.controller.spec.ts,6,
+supertest,SUPERTEST-007,Passed,apps/api/src/notices/notices.controller.spec.ts,53,
+supertest,SUPERTEST-007,Passed,apps/api/src/payments/payments.controller.spec.ts,14,
+supertest,SUPERTEST-007,Passed,apps/api/src/stats/stats.controller.spec.ts,11,
+supertest,SUPERTEST-007,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,106,
+supertest,SUPERTEST-007,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,294,
+supertest,SUPERTEST-007,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,140,
+supertest,SUPERTEST-007,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,147,
+@testing-library/react,TLR-001,Passed,web/src/payments/checkout-a11y.test.tsx,49,
+@testing-library/react,TLR-001,Passed,web/src/payments/checkout-a11y.test.tsx,57,
+@testing-library/react,TLR-001,Passed,web/src/payments/checkout-a11y.test.tsx,80,
+@testing-library/react,TLR-001,Passed,web/src/payments/checkout-a11y.test.tsx,94,
+@testing-library/react,TLR-005,Passed,web/src/payments/checkout-a11y.test.tsx,49,
+@testing-library/react,TLR-005,Passed,web/src/payments/checkout-a11y.test.tsx,57,
+@testing-library/react,TLR-005,Passed,web/src/payments/checkout-a11y.test.tsx,80,
+@testing-library/react,TLR-005,Passed,web/src/payments/checkout-a11y.test.tsx,94,
+@testing-library/react,TLR-007,Not applicable,web/src/payments/checkout-a11y.test.tsx,49,
+@testing-library/react,TLR-007,Not applicable,web/src/payments/checkout-a11y.test.tsx,57,
+@testing-library/react,TLR-007,Not applicable,web/src/payments/checkout-a11y.test.tsx,80,
+@testing-library/react,TLR-007,Not applicable,web/src/payments/checkout-a11y.test.tsx,94,
+@testing-library/react,TLR-014,Passed,web/src/payments/checkout-a11y.test.tsx,49,
+@testing-library/react,TLR-014,Passed,web/src/payments/checkout-a11y.test.tsx,57,
+@testing-library/react,TLR-014,Passed,web/src/payments/checkout-a11y.test.tsx,80,
+@testing-library/react,TLR-014,Passed,web/src/payments/checkout-a11y.test.tsx,94,
+vite,VITE-005,Passed,package.json,1,
+@vitejs/plugin-react,VITE-REACT-002,Passed,web/vite.config.ts,7,
+@vitejs/plugin-react,VITE-REACT-003,Passed,web/vite.config.ts,7,
+@vitejs/plugin-react,VITE-REACT-004,Passed,web/vite.config.ts,7,
+@vitejs/plugin-react,VITE-REACT-005,Passed,web/vite.config.ts,7,
+@vitejs/plugin-react,VITE-REACT-006,Passed,web/vite.config.ts,7,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,web/vite.config.ts,7,
+vitest,VITEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,127,
+vitest,VITEST-001,Passed,apps/api/src/common/generic-error.filter.spec.ts,145,
+vitest,VITEST-001,Passed,apps/api/src/events/events.controller.spec.ts,34,
+vitest,VITEST-001,Passed,apps/api/src/health/health.controller.spec.ts,297,
+vitest,VITEST-001,Passed,apps/api/src/health/health.controller.spec.ts,298,
+vitest,VITEST-001,Passed,apps/api/src/health/queue-errors.spec.ts,22,
+vitest,VITEST-001,Passed,apps/api/src/health/queue-errors.spec.ts,39,
+vitest,VITEST-001,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,432,
+vitest,VITEST-001,Passed,apps/buyer/src/app.module.spec.ts,104,
+vitest,VITEST-001,Passed,apps/buyer/src/cards/card-sender.service.spec.ts,256,
+vitest,VITEST-001,Passed,apps/buyer/src/jobs/job-routing.spec.ts,68,
+vitest,VITEST-001,Passed,apps/tracker/src/app.module.spec.ts,88,
+vitest,VITEST-001,Passed,apps/tracker/src/app.module.spec.ts,101,
+vitest,VITEST-001,Passed,apps/tracker/src/polling/poller.service.spec.ts,152,
+vitest,VITEST-001,Passed,apps/tracker/src/polling/poller.service.spec.ts,162,
+vitest,VITEST-001,Passed,apps/tracker/src/polling/poller.service.spec.ts,179,
+vitest,VITEST-001,Passed,apps/tracker/src/polling/poller.service.spec.ts,182,
+vitest,VITEST-001,Passed,libs/logging/src/logging.spec.ts,21,
+vitest,VITEST-001,Passed,libs/logging/src/logging.spec.ts,51,
+vitest,VITEST-001,Passed,libs/logging/src/logging.spec.ts,54,
+vitest,VITEST-001,Passed,libs/orders/src/purchases.service.spec.ts,235,
+vitest,VITEST-001,Passed,libs/redis/src/redis.module.spec.ts,20,
+vitest,VITEST-001,Passed,web/src/payments/chart.test.tsx,41,
+vitest,VITEST-002,Passed,apps/api/src/bootstrap.spec.ts,8,
+vitest,VITEST-002,Passed,apps/api/src/bootstrap.spec.ts,13,
+vitest,VITEST-002,Passed,apps/api/src/common/client-ip.spec.ts,18,
+vitest,VITEST-002,Passed,apps/api/src/common/generic-error.filter.spec.ts,63,
+vitest,VITEST-002,Passed,apps/api/src/common/generic-error.filter.spec.ts,69,
+vitest,VITEST-002,Passed,apps/api/src/common/generic-error.filter.spec.ts,126,
+vitest,VITEST-002,Passed,apps/api/src/common/generic-error.filter.spec.ts,140,
+vitest,VITEST-002,Passed,apps/api/src/common/rate-limit.spec.ts,21,
+vitest,VITEST-002,Passed,apps/api/src/events/events.controller.spec.ts,17,
+vitest,VITEST-002,Passed,apps/api/src/events/events.controller.spec.ts,20,
+vitest,VITEST-002,Passed,apps/api/src/events/events.service.spec.ts,28,
+vitest,VITEST-002,Passed,apps/api/src/events/events.service.spec.ts,32,
+vitest,VITEST-002,Passed,apps/api/src/events/events.service.spec.ts,36,
+vitest,VITEST-002,Passed,apps/api/src/events/events.service.spec.ts,39,
+vitest,VITEST-002,Passed,apps/api/src/health/queue-errors.spec.ts,13,
+vitest,VITEST-002,Passed,apps/api/src/health/queue-errors.spec.ts,16,
+vitest,VITEST-002,Passed,apps/api/src/notices/notices.controller.spec.ts,16,
+vitest,VITEST-002,Passed,apps/api/src/notices/notices.controller.spec.ts,19,
+vitest,VITEST-002,Passed,apps/api/src/notices/notices.controller.spec.ts,22,
+vitest,VITEST-002,Passed,apps/api/src/notices/notices.controller.spec.ts,35,
+vitest,VITEST-002,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,28,
+vitest,VITEST-002,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,31,
+vitest,VITEST-002,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,34,
+vitest,VITEST-002,Passed,apps/api/src/stripe-webhooks/stripe-webhooks.controller.spec.ts,46,
+vitest,VITEST-002,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,89,
+vitest,VITEST-002,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,97,
+vitest,VITEST-002,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,103,
+vitest,VITEST-002,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,133,
+vitest,VITEST-002,Passed,apps/api/src/test-purchases/visitor-limits.spec.ts,9,
+vitest,VITEST-002,Passed,apps/api/src/test-purchases/visitor-limits.spec.ts,12,
+vitest,VITEST-002,Passed,apps/api/src/test-purchases/visitor-limits.spec.ts,15,
+vitest,VITEST-002,Passed,apps/api/testing/read-api.ts,69,
+vitest,VITEST-002,Passed,apps/api/testing/read-api.ts,73,
+vitest,VITEST-002,Passed,apps/api/testing/read-api.ts,77,
+vitest,VITEST-002,Passed,apps/api/testing/read-api.ts,87,
+vitest,VITEST-002,Passed,apps/buyer/src/cards/card-reconciler.service.spec.ts,23,
+vitest,VITEST-002,Passed,apps/buyer/src/cards/card-reconciler.service.spec.ts,27,
+vitest,VITEST-002,Passed,apps/buyer/src/cards/card-reconciler.service.spec.ts,31,
+vitest,VITEST-002,Passed,apps/buyer/src/cards/card-sender.service.spec.ts,25,
+vitest,VITEST-002,Passed,apps/buyer/src/cards/card-sender.service.spec.ts,29,
+vitest,VITEST-002,Passed,apps/buyer/src/cards/card-sender.service.spec.ts,33,
+vitest,VITEST-002,Passed,apps/buyer/src/expiry/expiry.service.spec.ts,5,
+vitest,VITEST-002,Passed,apps/buyer/src/expiry/expiry.service.spec.ts,8,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/holds.spec.ts,26,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/holds.spec.ts,29,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/holds.spec.ts,32,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/holds.spec.ts,52,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/job-routing.spec.ts,67,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/job-routing.spec.ts,70,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/pace.service.spec.ts,18,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/pace.service.spec.ts,21,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/pace.service.spec.ts,24,
+vitest,VITEST-002,Passed,apps/buyer/src/jobs/pace.service.spec.ts,48,
+vitest,VITEST-002,Passed,apps/buyer/src/refill/refill.service.spec.ts,21,
+vitest,VITEST-002,Passed,apps/buyer/src/refill/refill.service.spec.ts,25,
+vitest,VITEST-002,Passed,apps/buyer/src/refill/refill.service.spec.ts,29,
+vitest,VITEST-002,Passed,apps/buyer/src/retention/retention.service.spec.ts,10,
+vitest,VITEST-002,Passed,apps/buyer/src/retention/retention.service.spec.ts,13,
+vitest,VITEST-002,Passed,apps/buyer/src/retention/retention.service.spec.ts,16,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/funds.service.spec.ts,10,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/funds.service.spec.ts,13,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/funds.service.spec.ts,16,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/nonce-pool.spec.ts,35,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/nonce-pool.spec.ts,40,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/order-sender.service.spec.ts,20,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/order-sender.service.spec.ts,24,
+vitest,VITEST-002,Passed,apps/buyer/src/sending/order-sender.service.spec.ts,28,
+vitest,VITEST-002,Passed,apps/buyer/src/sweep/sweep.service.spec.ts,19,
+vitest,VITEST-002,Passed,apps/buyer/src/sweep/sweep.service.spec.ts,23,
+vitest,VITEST-002,Passed,apps/buyer/src/sweep/sweep.service.spec.ts,27,
+vitest,VITEST-002,Passed,apps/tracker/src/buyer-link.spec.ts,24,
+vitest,VITEST-002,Passed,apps/tracker/src/buyer-link.spec.ts,28,
+vitest,VITEST-002,Passed,apps/tracker/src/buyer-link.spec.ts,32,
+vitest,VITEST-002,Passed,apps/tracker/src/delivery/delivery.service.spec.ts,26,
+vitest,VITEST-002,Passed,apps/tracker/src/delivery/delivery.service.spec.ts,33,
+vitest,VITEST-002,Passed,apps/tracker/src/delivery/delivery.service.spec.ts,39,
+vitest,VITEST-002,Passed,apps/tracker/src/gaps/gap-recovery.service.spec.ts,16,
+vitest,VITEST-002,Passed,apps/tracker/src/gaps/gap-recovery.service.spec.ts,19,
+vitest,VITEST-002,Passed,apps/tracker/src/gaps/gap-recovery.service.spec.ts,22,
+vitest,VITEST-002,Passed,apps/tracker/src/notices/notice-sender.service.spec.ts,31,
+vitest,VITEST-002,Passed,apps/tracker/src/notices/notice-sender.service.spec.ts,70,
+vitest,VITEST-002,Passed,apps/tracker/src/notices/notice-sender.service.spec.ts,79,
+vitest,VITEST-002,Passed,apps/tracker/src/polling/poller.service.spec.ts,25,
+vitest,VITEST-002,Passed,apps/tracker/src/polling/poller.service.spec.ts,28,
+vitest,VITEST-002,Passed,apps/tracker/src/polling/poller.service.spec.ts,31,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/matching.spec.ts,16,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/matching.spec.ts,19,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/matching.spec.ts,22,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/payment-reorg.spec.ts,19,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/payment-reorg.spec.ts,22,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/payment-reorg.spec.ts,25,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/progress.service.spec.ts,15,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/progress.service.spec.ts,18,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/progress.service.spec.ts,21,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/scanner.service.spec.ts,14,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/scanner.service.spec.ts,17,
+vitest,VITEST-002,Passed,apps/tracker/src/scanning/scanner.service.spec.ts,20,
+vitest,VITEST-002,Passed,libs/chain/src/wallets.spec.ts,9,
+vitest,VITEST-002,Passed,libs/chain/src/wallets.spec.ts,12,
+vitest,VITEST-002,Passed,libs/config/testing/environment.ts,5,
+vitest,VITEST-002,Passed,libs/db/src/budget-reservation.spec.ts,9,
+vitest,VITEST-002,Passed,libs/db/src/budget-reservation.spec.ts,15,
+vitest,VITEST-002,Passed,libs/db/src/budget-reservation.spec.ts,20,
+vitest,VITEST-002,Passed,libs/db/src/send-state.spec.ts,5,
+vitest,VITEST-002,Passed,libs/db/src/send-state.spec.ts,8,
+vitest,VITEST-002,Passed,libs/events/src/save-payment-event.spec.ts,7,
+vitest,VITEST-002,Passed,libs/events/src/save-payment-event.spec.ts,10,
+vitest,VITEST-002,Passed,libs/orders/src/order-queue.service.spec.ts,16,
+vitest,VITEST-002,Passed,libs/orders/src/order-queue.service.spec.ts,19,
+vitest,VITEST-002,Passed,libs/orders/src/order-queue.service.spec.ts,22,
+vitest,VITEST-002,Passed,libs/orders/src/order-queue.service.spec.ts,43,
+vitest,VITEST-002,Passed,libs/orders/src/purchases.service.spec.ts,21,
+vitest,VITEST-002,Passed,libs/orders/src/purchases.service.spec.ts,24,
+vitest,VITEST-002,Passed,libs/orders/src/purchases.service.spec.ts,27,
+vitest,VITEST-002,Passed,libs/stripe/src/setup-demo-customer.spec.ts,34,
+vitest,VITEST-002,Passed,libs/stripe/src/setup-demo-customer.spec.ts,37,
+vitest,VITEST-002,Passed,libs/stripe/src/setup-demo-customer.spec.ts,40,
+vitest,VITEST-002,Passed,web/src/payments/checkout-a11y.test.tsx,42,
+vitest,VITEST-002,Passed,web/src/payments/client.test.ts,157,
+vitest,VITEST-002,Passed,web/src/payments/use-order-status.test.ts,23,
+vitest,VITEST-002,Passed,web/src/payments/use-order-status.test.ts,26,
+vitest,VITEST-002,Passed,web/src/payments/use-stage-sequence.test.ts,17,
+vitest,VITEST-002,Passed,web/src/payments/use-stage-sequence.test.ts,20,
+vitest,VITEST-004,Passed,web/src/panel.test.tsx,29,
+vitest,VITEST-004,Passed,web/src/payments/checkout-a11y.test.tsx,32,
+vitest,VITEST-004,Passed,web/src/payments/widget.test.tsx,33,
+vitest,VITEST-007,Passed,package.json,1,
+vitest,VITEST-008,Passed,apps/api/src/events/events.service.spec.ts,145,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,266,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,303,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,371,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,392,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,413,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,428,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,606,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,640,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,657,
+vitest,VITEST-008,Passed,web/src/payments/client.test.ts,684,
+vitest,VITEST-008,Passed,web/src/payments/use-order-status.test.ts,24,
+vitest,VITEST-008,Passed,web/src/payments/use-stage-sequence.test.ts,18,
+zod,ZOD-001,Passed,apps/api/src/health/health.controller.spec.ts,18,
+zod,ZOD-015,Passed,libs/config/src/index.ts,83,
+zod,ZOD-023,Passed,libs/config/src/config.module.spec.ts,15,
+zod,ZOD-023,Passed,libs/config/src/index.ts,53,
+zod,ZOD-023,Passed,libs/config/src/index.ts,65,
+zod,ZOD-023,Passed,libs/config/src/index.ts,111,
+zod,ZOD-023,Passed,libs/config/src/index.ts,116,
+zod,ZOD-025,Passed,libs/config/src/config.module.spec.ts,15,
+zod,ZOD-025,Passed,libs/config/src/index.ts,53,
+zod,ZOD-025,Passed,libs/config/src/index.ts,65,
+zod,ZOD-025,Passed,libs/config/src/index.ts,111,
+zod,ZOD-025,Passed,libs/config/src/index.ts,116,
+zod,ZOD-027,Passed,apps/api/src/common/client-ip.spec.ts,28,
+zod,ZOD-027,Passed,apps/api/src/common/generic-error.filter.spec.ts,62,
+zod,ZOD-027,Passed,apps/api/src/health/health.controller.spec.ts,16,
+zod,ZOD-027,Passed,apps/api/src/payments/payments.controller.spec.ts,17,
+zod,ZOD-027,Passed,apps/api/src/payments/payments.controller.spec.ts,168,
+zod,ZOD-027,Passed,apps/api/src/stats/stats.controller.spec.ts,13,
+zod,ZOD-027,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,143,
+zod,ZOD-027,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,144,
+zod,ZOD-027,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,145,
+zod,ZOD-027,Passed,libs/config/src/config.module.spec.ts,11,
+zod,ZOD-027,Passed,libs/config/src/index.ts,42,
+zod,ZOD-027,Passed,libs/config/src/index.ts,57,
+zod,ZOD-027,Passed,libs/config/src/index.ts,77,
+zod,ZOD-027,Passed,libs/config/src/index.ts,122,
+zod,ZOD-029,Passed,libs/config/src/index.ts,113,
+zod,ZOD-031,Passed,apps/api/src/payments/payments.controller.spec.ts,16,
+zod,ZOD-031,Passed,apps/api/src/payments/payments.controller.spec.ts,167,
+zod,ZOD-031,Passed,apps/api/src/stats/stats.controller.spec.ts,12,
+zod,ZOD-031,Passed,libs/config/src/index.ts,96,
+zod,ZOD-056,Passed,apps/api/src/common/client-ip.spec.ts,29,
+zod,ZOD-056,Passed,apps/api/src/common/generic-error.filter.spec.ts,62,
+zod,ZOD-056,Passed,apps/api/src/health/health.controller.spec.ts,14,
+zod,ZOD-056,Passed,apps/api/src/health/health.controller.spec.ts,17,
+zod,ZOD-056,Passed,apps/api/src/health/health.controller.spec.ts,18,
+zod,ZOD-056,Passed,apps/api/src/health/health.controller.spec.ts,18,
+zod,ZOD-056,Passed,apps/api/src/payments/payments.controller.spec.ts,18,
+zod,ZOD-056,Passed,apps/api/src/payments/payments.controller.spec.ts,19,
+zod,ZOD-056,Passed,apps/api/src/payments/payments.controller.spec.ts,20,
+zod,ZOD-056,Passed,apps/api/src/payments/payments.controller.spec.ts,168,
+zod,ZOD-056,Passed,apps/api/src/payments/payments.controller.spec.ts,168,
+zod,ZOD-056,Passed,apps/api/src/stats/stats.controller.spec.ts,14,
+zod,ZOD-056,Passed,apps/api/src/stats/stats.controller.spec.ts,15,
+zod,ZOD-056,Passed,apps/api/src/stats/stats.controller.spec.ts,16,
+zod,ZOD-056,Passed,apps/api/src/stats/stats.controller.spec.ts,17,
+zod,ZOD-056,Passed,apps/api/src/stats/stats.controller.spec.ts,18,
+zod,ZOD-056,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,143,
+zod,ZOD-056,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,143,
+zod,ZOD-056,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,144,
+zod,ZOD-056,Passed,apps/api/src/test-purchases/test-purchases.controller.spec.ts,145,
+zod,ZOD-056,Passed,libs/config/src/config.module.spec.ts,14,
+zod,ZOD-056,Passed,libs/config/src/config.module.spec.ts,17,
+zod,ZOD-056,Passed,libs/config/src/index.ts,4,
+zod,ZOD-056,Passed,libs/config/src/index.ts,7,
+zod,ZOD-056,Passed,libs/config/src/index.ts,10,
+zod,ZOD-056,Passed,libs/config/src/index.ts,62,
+zod,ZOD-056,Passed,libs/config/src/index.ts,87,
+zod,ZOD-056,Passed,libs/config/src/index.ts,88,
+zod,ZOD-056,Passed,libs/config/src/index.ts,118,
+zod,ZOD-056,Passed,libs/config/src/index.ts,124,
+@prisma/client,PRISMA-010,Failed,,,location withheld
+@prisma/client,PRISMA-010,Failed,,,location withheld

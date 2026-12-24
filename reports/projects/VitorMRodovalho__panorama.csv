@@ -1,0 +1,1868 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,194,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,250,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,277,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/core-api/test/_s3-ready.ts,30,Cannot verify @aws-sdk/client-s3#HeadBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,194,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,250,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,277,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,apps/core-api/src/modules/object-storage/object-storage.service.ts,193,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,apps/core-api/src/modules/object-storage/object-storage.service.ts,276,
+@aws-sdk/client-s3,AWS-S3-006,Passed,apps/core-api/test/_s3-ready.ts,30,
+@aws-sdk/client-s3,AWS-S3-007,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,70,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Passed,apps/core-api/test/_s3-ready.ts,19,
+@aws-sdk/client-s3,AWS-S3-008,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,70,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,apps/core-api/test/_s3-ready.ts,19,
+bullmq,BULLMQ-002,Passed,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,106,
+bullmq,BULLMQ-002,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,102,
+bullmq,BULLMQ-002,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,103,
+bullmq,BULLMQ-002,Passed,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,126,
+bullmq,BULLMQ-002,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,60,
+bullmq,BULLMQ-002,Passed,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,76,
+bullmq,BULLMQ-002,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,44,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-003,Passed,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,109,
+bullmq,BULLMQ-003,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,108,
+bullmq,BULLMQ-003,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,145,
+bullmq,BULLMQ-003,Passed,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,129,
+bullmq,BULLMQ-003,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,61,
+bullmq,BULLMQ-003,Passed,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,79,
+bullmq,BULLMQ-004,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,104,
+bullmq,BULLMQ-005,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,86,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-006,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,86,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-007,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,86,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-008,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,86,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-012,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,109,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-013,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,109,"Cannot verify bullmq#Queue pattern, every"
+bullmq,BULLMQ-014,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,109,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-016,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,86,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-017,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,86,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+helmet,HELMET-002,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-005,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-006,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-007,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-008,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-009,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-010,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-011,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-012,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-013,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-014,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-015,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-016,Not applicable,apps/core-api/src/main.ts,51,
+helmet,HELMET-017,Not applicable,apps/core-api/src/main.ts,51,
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,169,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,322,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,501,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/redis/redis.service.ts,30,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,56,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,57,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,72,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,73,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,82,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,260,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,43,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/test/email-verification.e2e.test.ts,75,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/test/maintenance-sweep.e2e.test.ts,106,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,apps/core-api/test/tenant-export.e2e.test.ts,75,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,169,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,322,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,501,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/redis/redis.service.ts,30,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,56,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,57,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,72,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,73,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,82,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,260,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,43,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/test/email-verification.e2e.test.ts,75,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/test/maintenance-sweep.e2e.test.ts,106,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,apps/core-api/test/tenant-export.e2e.test.ts,75,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,169,
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/invitation/invitation-email.queue.ts,322,
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,501,
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/redis/redis.service.ts,30,
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,56,
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,57,
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,72,
+ioredis,IOREDIS-011,Not applicable,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,73,
+ioredis,IOREDIS-011,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,82,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,260,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Not applicable,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,43,
+ioredis,IOREDIS-011,Open,apps/core-api/test/email-verification.e2e.test.ts,75,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Not applicable,apps/core-api/test/maintenance-sweep.e2e.test.ts,106,
+ioredis,IOREDIS-011,Open,apps/core-api/test/tenant-export.e2e.test.ts,75,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-012,Not applicable,apps/core-api/test/abuse/signup-flood.e2e.test.ts,395,
+ioredis,IOREDIS-012,Not applicable,apps/core-api/test/email-verification.e2e.test.ts,380,
+ioredis,IOREDIS-012,Not applicable,apps/core-api/test/maintenance-sweep.e2e.test.ts,64,
+ioredis,IOREDIS-012,Not applicable,apps/core-api/test/tenant-export.e2e.test.ts,435,
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,169,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,322,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,501,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/redis/redis.service.ts,30,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,56,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,57,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,72,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,73,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,82,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,260,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,43,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/test/email-verification.e2e.test.ts,75,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/test/maintenance-sweep.e2e.test.ts,106,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,apps/core-api/test/tenant-export.e2e.test.ts,75,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,169,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,322,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,501,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/redis/redis.service.ts,30,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,56,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,57,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,72,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,73,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,82,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,260,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,43,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/test/email-verification.e2e.test.ts,75,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/test/maintenance-sweep.e2e.test.ts,106,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,apps/core-api/test/tenant-export.e2e.test.ts,75,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/inspection/inspection-maintenance.service.ts,169,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/invitation/invitation-email.queue.ts,322,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/maintenance/maintenance-sweep.service.ts,501,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/redis/redis.service.ts,30,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,56,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,57,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,72,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,73,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,82,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/test/abuse/signup-flood.e2e.test.ts,260,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,43,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/test/email-verification.e2e.test.ts,75,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/test/maintenance-sweep.e2e.test.ts,106,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,apps/core-api/test/tenant-export.e2e.test.ts,75,Cannot verify ioredis#Redis himportFieldsets
+jose,JOSE-011,Open,apps/core-api/test/auth-oidc.e2e.test.ts,193,Unresolved argument of jose#SignJWT
+jose,JOSE-012,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,104,
+jose,JOSE-012,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,108,
+jose,JOSE-013,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,193,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,apps/core-api/src/modules/tenant/tenant.context.ts,43,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/config,NEST-CONFIG-001,Passed,apps/core-api/src/app.module.ts,114,
+@nestjs/config,NEST-CONFIG-004,Passed,apps/core-api/src/app.module.ts,114,
+@nestjs/config,NEST-CONFIG-005,Passed,apps/core-api/src/app.module.ts,114,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/asset/asset.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/auth/auth.controller.ts,48,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,59,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/health/health.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,41,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/reservation/reservation.controller.ts,40,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/reservation/reservation.controller.ts,372,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.controller.ts,54,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,40,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,41,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,110,
+@nestjs/core,NEST-CTRL-002,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,149,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/asset/asset.controller.ts,7,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/asset/asset.service.ts,17,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/audit/audit.service.ts,78,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,53,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,54,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,55,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,56,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,57,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,58,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.service.ts,43,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.service.ts,44,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.service.ts,45,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/auth.service.ts,46,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/csrf-origin.middleware.ts,61,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/discovery.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/discovery.service.ts,34,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/oidc.service.ts,145,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/pat-membership-cache.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/personal-access-token.service.ts,87,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/personal-access-token.service.ts,88,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/personal-access-token.service.ts,89,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/session.middleware.ts,41,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/auth/session.service.ts,20,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/boot-audit/boot-audit.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/boot-audit/boot-audit.service.ts,34,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/boot-audit/boot-audit.service.ts,35,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,64,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,65,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,66,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,67,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,81,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,82,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,83,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,84,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,85,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/email/email.service.ts,37,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/health/health.controller.ts,8,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/import/import.service.ts,47,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,73,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,74,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,75,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,76,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,19,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,44,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,45,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,46,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,25,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,151,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,152,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,153,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,154,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,155,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/email-channel.ts,31,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/email-channel.ts,32,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/inspection-outcome-email-channel.ts,42,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/inspection-outcome-email-channel.ts,43,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/notification.dispatcher.ts,57,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/notification.dispatcher.ts,58,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/notification.dispatcher.ts,59,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,39,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,40,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,41,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/notification/notification.service.ts,53,
+@nestjs/core,NEST-DI-006,Open,apps/core-api/src/modules/object-storage/object-storage.service.ts,51,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/object-storage/object-storage.service.ts,52,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,156,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/redis/rate-limiter.ts,28,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/blackout.service.ts,52,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/blackout.service.ts,53,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation-sweep.service.ts,54,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation-sweep.service.ts,55,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation-sweep.service.ts,56,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation.controller.ts,42,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation.controller.ts,374,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,158,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,159,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,160,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,161,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/signup/signup-rate-limits.service.ts,62,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,37,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.controller.ts,58,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,91,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,92,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,93,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,94,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,45,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,46,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,41,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,49,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,50,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,51,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,52,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,53,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,54,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,43,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,112,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,151,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant/tenant-admin.service.ts,114,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant/tenant-admin.service.ts,115,
+@nestjs/core,NEST-DI-006,Passed,apps/core-api/src/modules/tenant/tenant-admin.service.ts,116,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/asset/asset.controller.ts,7,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/asset/asset.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/audit/audit.service.ts,78,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.controller.ts,53,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.controller.ts,54,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.controller.ts,55,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.controller.ts,56,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.controller.ts,57,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.controller.ts,58,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.service.ts,43,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.service.ts,45,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/auth.service.ts,46,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/csrf-origin.middleware.ts,61,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/discovery.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/discovery.service.ts,34,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/oidc.service.ts,145,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/pat-membership-cache.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/personal-access-token.service.ts,87,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/personal-access-token.service.ts,88,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/personal-access-token.service.ts,89,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/session.middleware.ts,41,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/auth/session.service.ts,20,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/boot-audit/boot-audit.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/boot-audit/boot-audit.service.ts,34,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/boot-audit/boot-audit.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,64,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,65,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,66,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,67,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,81,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,82,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,83,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,84,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email-verification/email-verification.service.ts,85,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/email/email.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/health/health.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/import/import.service.ts,47,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,73,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,74,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,75,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation-email.queue.ts,76,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,19,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,44,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,45,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,46,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,25,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,151,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,152,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,153,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,154,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/invitation/invitation.service.ts,155,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/email-channel.ts,31,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/email-channel.ts,32,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/inspection-outcome-email-channel.ts,42,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/inspection-outcome-email-channel.ts,43,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/notification.dispatcher.ts,57,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/notification.dispatcher.ts,58,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/notification.dispatcher.ts,59,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/notification.module.ts,39,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/notification.module.ts,40,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/notification.module.ts,41,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/notification/notification.service.ts,53,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/object-storage/object-storage.service.ts,51,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/object-storage/object-storage.service.ts,52,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,156,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/redis/rate-limiter.ts,28,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/blackout.service.ts,52,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/blackout.service.ts,53,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation-sweep.service.ts,54,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation-sweep.service.ts,55,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation-sweep.service.ts,56,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation.controller.ts,42,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation.controller.ts,374,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,158,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,159,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,160,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/reservation/reservation.service.ts,161,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/signup/signup-rate-limits.service.ts,62,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion-sweep.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.controller.ts,58,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,91,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,92,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,93,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.service.ts,94,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,45,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,46,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.queue.ts,41,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,49,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,50,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,51,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,52,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,53,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant-export/tenant-export.service.ts,54,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,43,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,112,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,151,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant/tenant-admin.service.ts,114,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant/tenant-admin.service.ts,115,
+@nestjs/core,NEST-DI-009,Passed,apps/core-api/src/modules/tenant/tenant-admin.service.ts,116,
+@nestjs/core,NEST-GLOBAL-001,Open,apps/core-api/src/app.module.ts,181,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-002,Open,apps/core-api/src/app.module.ts,181,Unresolved shared registration
+@nestjs/core,NEST-GLOBAL-003,Open,apps/core-api/src/app.module.ts,181,Unresolved shared registration
+@nestjs/core,NEST-GUARD-001,Passed,apps/core-api/src/modules/snipeit-compat/snipeit-compat.controller.ts,48,
+@nestjs/core,NEST-INT-001,Open,apps/core-api/src/modules/inspection/inspection-photo.controller.ts,54,Unresolved callable member intercept
+@nestjs/core,NEST-LIFE-001,Open,apps/core-api/src/bootstrap/shutdown-hooks.ts,20,Unresolved call to enableShutdownHooks
+@nestjs/core,NEST-LOG-001,Open,apps/core-api/test/pino-logger.service.test.ts,35,Unresolved argument of @nestjs/common#Logger.overrideLogger
+@nestjs/core,NEST-MOD-001,Open,apps/core-api/src/app.module.ts,114,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/core-api/src/app.module.ts,118,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,147,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,148,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,149,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,150,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,151,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,152,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,153,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,154,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,155,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,156,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,157,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,158,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,159,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,160,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,161,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,162,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,163,
+@nestjs/core,NEST-MOD-001,Open,apps/core-api/src/app.module.ts,164,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/core-api/src/app.module.ts,165,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/core-api/src/app.module.ts,166,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,apps/core-api/src/app.module.ts,167,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/app.module.ts,170,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/boot-audit/boot-audit.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,24,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-001,Open,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,22,
+@nestjs/core,NEST-MOD-002,Open,apps/core-api/src/app.module.ts,114,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/core-api/src/app.module.ts,118,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,147,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,148,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,149,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,150,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,151,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,152,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,153,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,154,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,155,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,156,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,157,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,158,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,159,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,160,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,161,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,162,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,163,
+@nestjs/core,NEST-MOD-002,Open,apps/core-api/src/app.module.ts,164,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/core-api/src/app.module.ts,165,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/core-api/src/app.module.ts,166,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,apps/core-api/src/app.module.ts,167,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/app.module.ts,170,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/boot-audit/boot-audit.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,24,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-002,Open,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,22,
+@nestjs/core,NEST-MOD-003,Open,apps/core-api/src/app.module.ts,114,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/core-api/src/app.module.ts,118,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,147,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,148,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,149,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,150,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,151,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,152,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,153,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,154,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,155,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,156,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,157,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,158,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,159,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,160,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,161,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,162,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,163,
+@nestjs/core,NEST-MOD-003,Open,apps/core-api/src/app.module.ts,164,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/core-api/src/app.module.ts,165,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/core-api/src/app.module.ts,166,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,apps/core-api/src/app.module.ts,167,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/app.module.ts,170,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/boot-audit/boot-audit.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,24,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-003,Open,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,22,
+@nestjs/core,NEST-MOD-004,Open,apps/core-api/src/app.module.ts,114,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/core-api/src/app.module.ts,118,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,147,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,148,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,149,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,150,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,151,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,152,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,153,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,154,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,155,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,156,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,157,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,158,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,159,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,160,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,161,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,162,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,163,
+@nestjs/core,NEST-MOD-004,Open,apps/core-api/src/app.module.ts,164,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/core-api/src/app.module.ts,165,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/core-api/src/app.module.ts,166,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,apps/core-api/src/app.module.ts,167,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/app.module.ts,170,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/boot-audit/boot-audit.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,24,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-004,Open,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,22,
+@nestjs/core,NEST-MOD-005,Open,apps/core-api/src/app.module.ts,114,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/core-api/src/app.module.ts,118,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,147,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,148,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,149,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,150,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,151,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,152,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,153,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,154,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,155,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,156,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,157,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,158,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,159,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,160,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,161,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,162,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,163,
+@nestjs/core,NEST-MOD-005,Open,apps/core-api/src/app.module.ts,164,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/core-api/src/app.module.ts,165,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/core-api/src/app.module.ts,166,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,apps/core-api/src/app.module.ts,167,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/app.module.ts,170,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/auth/auth.module.ts,35,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/boot-audit/boot-audit.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,24,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/notification/notification.module.ts,27,
+@nestjs/core,NEST-MOD-005,Open,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/object-storage/object-storage.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/app.module.ts,181,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/app.module.ts,182,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/asset/asset.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/audit/audit.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,38,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,39,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,40,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,41,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,42,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,43,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,44,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,45,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,46,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/auth/auth.module.ts,47,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/boot-audit/boot-audit.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,33,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/email/email.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/email/email.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/import/import.module.ts,5,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,18,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,32,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/notification/notification.module.ts,33,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/object-storage/object-storage.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/prisma/prisma.module.ts,6,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/redis/redis.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/redis/redis.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,24,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/asset/asset.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/auth/auth.module.ts,36,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/health/health.module.ts,5,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,20,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,24,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,24,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,20,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/asset/asset.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/audit/audit.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/auth/auth.module.ts,50,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/auth/auth.module.ts,51,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/auth/auth.module.ts,52,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/auth/auth.module.ts,53,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/auth/auth.module.ts,54,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/auth/auth.module.ts,55,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/auth/auth.module.ts,56,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/email-verification/email-verification.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/email/email.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/email/email.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/import/import.module.ts,6,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,21,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,21,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,27,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,27,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,27,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/notification/notification.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/notification/notification.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/object-storage/object-storage.module.ts,18,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/prisma/prisma.module.ts,7,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/redis/redis.module.ts,16,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/redis/redis.module.ts,16,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,32,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,33,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,34,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/reservation/reservation.module.ts,35,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/tenant-export/tenant-export.module.ts,25,
+@nestjs/core,NEST-MOD-008,Passed,apps/core-api/src/modules/tenant/tenant.module.ts,25,
+@nestjs/core,NEST-MW-001,Passed,apps/core-api/src/app.module.ts,204,
+@nestjs/core,NEST-MW-001,Passed,apps/core-api/src/modules/auth/auth.module.ts,66,
+@nestjs/core,NEST-MW-001,Passed,apps/core-api/src/modules/auth/auth.module.ts,74,
+@nestjs/core,NEST-PIPE-002,Open,apps/core-api/src/main.ts,68,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Passed,apps/core-api/src/app.module.ts,181,
+@nestjs/core,NEST-PRV-001,Passed,apps/core-api/src/modules/invitation/invitation-worker.module.ts,19,
+@nestjs/core,NEST-PRV-001,Passed,apps/core-api/src/modules/invitation/invitation.module.ts,25,
+@nestjs/core,NEST-REFLECTOR-002,Open,apps/core-api/src/modules/snipeit-compat/scope.guard.ts,30,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/asset/asset.controller.ts,9,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,61,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,110,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,141,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,222,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/health/health.controller.ts,20,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,85,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,397,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,109,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,114,Unresolved application route settings
+@nestjs/core,NEST-RESP-001,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,153,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/asset/asset.controller.ts,9,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,61,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,110,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,141,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,222,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/health/health.controller.ts,20,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,85,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,397,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,109,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,114,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,153,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/asset/asset.controller.ts,9,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,61,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,110,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,141,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/auth/auth.controller.ts,222,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/health/health.controller.ts,20,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,85,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,397,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,109,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,114,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,153,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/asset/asset.controller.ts,9,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,61,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,68,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,110,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,141,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/auth/auth.controller.ts,222,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/health/health.controller.ts,20,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,75,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/invitation/invitation.controller.ts,126,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,85,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/reservation/reservation.controller.ts,397,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/tenant-export/tenant-export.controller.ts,109,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,114,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,153,Unresolved application route settings
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/abuse/signup-flood.e2e.test.ts,294,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/assets.e2e.test.ts,127,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/audit-chain-integrity.e2e.test.ts,75,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,250,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/auth.e2e.test.ts,81,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/build-session-pending-tenant.test.ts,47,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/community-smoke.e2e.test.ts,182,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/email-verification.e2e.test.ts,81,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/http-error-mapping.test.ts,48,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/inspection-integration.e2e.test.ts,204,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/inspection-maintenance.e2e.test.ts,124,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/inspection-photos.e2e.test.ts,186,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/inspection-templates.e2e.test.ts,123,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/inspections-lifecycle.e2e.test.ts,159,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/invitations.e2e.test.ts,144,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/login-flood.e2e.test.ts,50,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/maintenance-sweep.e2e.test.ts,113,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/maintenance-tether.e2e.test.ts,150,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/maintenance.e2e.test.ts,79,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/notification-bus.integration.test.ts,98,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/observability-smoke.e2e.test.ts,43,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/owner-enforcement.e2e.test.ts,67,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/personal-access-token.e2e.test.ts,82,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/reservation-basket-batch-exhaustion.e2e.test.ts,88,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/reservation-basket-batch.e2e.test.ts,112,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/reservation-basket.e2e.test.ts,80,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/reservation-checkout.e2e.test.ts,83,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/reservation-inspection-tether.e2e.test.ts,169,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/reservation-sweep.e2e.test.ts,80,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/reservations.e2e.test.ts,93,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/shutdown-hooks.test.ts,43,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/snipeit-compat-auth.e2e.test.ts,94,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/snipeit-compat-read.e2e.test.ts,65,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/tenant-deletion.e2e.test.ts,61,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/tenant-export.e2e.test.ts,82,
+@nestjs/testing,NEST-TEST-002,Passed,apps/core-api/test/tenant-settings.e2e.test.ts,66,
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-001,Open,apps/core-api/src/app.module.ts,118,Unresolved numeric registration
+@nestjs/throttler,NEST-THROTTLE-005,Passed,apps/core-api/src/modules/auth/auth.controller.ts,80,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,apps/core-api/src/modules/auth/auth.controller.ts,243,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,apps/core-api/src/modules/inspection/inspection-photo.controller.ts,53,
+@nestjs/throttler,NEST-THROTTLE-005,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,144,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,80,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,apps/core-api/src/modules/auth/auth.controller.ts,243,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,apps/core-api/src/modules/inspection/inspection-photo.controller.ts,53,
+@nestjs/throttler,NEST-THROTTLE-006,Passed,apps/core-api/src/modules/invitation/invitation.controller.ts,144,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/core-api/src/main.ts,69,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/core-api/test/abuse/signup-flood.e2e.test.ts,318,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/core-api/test/email-verification.e2e.test.ts,113,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/core-api/test/http-error-mapping.test.ts,55,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/core-api/test/login-flood.e2e.test.ts,58,
+@nestjs/core,NEST-VALIDATE-002,Passed,apps/core-api/test/observability-smoke.e2e.test.ts,52,
+next,NEXT-ACTION-001,Not applicable,apps/web/eslint.config.mjs,27,
+next,NEXT-ACTION-001,Not applicable,apps/web/next.config.mjs,40,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/blackouts/actions.ts,36,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/blackouts/actions.ts,87,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,56,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/actions.ts,89,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/actions.ts,139,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,48,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,38,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/invitations/actions.ts,43,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/invitations/actions.ts,94,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/invitations/actions.ts,118,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,60,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/admin/settings/actions.ts,40,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/admin/settings/page.tsx,30,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/assets/page.tsx,32,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,78,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/photo-uploader.tsx,82,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/inspections/actions.ts,67,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/inspections/actions.ts,99,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/inspections/actions.ts,143,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/inspections/actions.ts,172,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/inspections/actions.ts,205,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/inspections/new/page.tsx,42,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/inspections/page.tsx,56,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/layout.tsx,18,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,65,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/maintenance/actions.ts,53,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/maintenance/actions.ts,128,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/maintenance/actions.ts,134,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/maintenance/actions.ts,157,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/page.tsx,68,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,61,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,89,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,126,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,144,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,162,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,236,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,240,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,244,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,248,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,274,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,62,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/(authenticated)/reservations/page.tsx,91,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/api/inspections/[id]/photos/route.ts,19,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/invitations/accept/actions.ts,13,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/invitations/accept/page.tsx,50,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/layout.tsx,6,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/layout.tsx,27,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/layout.tsx,14,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/privacy/content.ts,18,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/privacy/content.ts,20,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/privacy/page.tsx,7,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/privacy/page.tsx,27,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/terms/content.ts,11,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/terms/content.ts,13,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/terms/page.tsx,7,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/legal/terms/page.tsx,33,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/login/actions.ts,13,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/login/actions.ts,30,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/login/actions.ts,75,
+next,NEXT-ACTION-001,Passed,apps/web/src/app/login/actions.ts,92,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/login/page.tsx,22,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/app/page.tsx,9,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/components/app-nav.tsx,54,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/components/app-shell.tsx,26,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/components/page-header.tsx,31,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/lib/api.ts,35,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/lib/api.ts,42,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/lib/i18n.ts,36,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/lib/i18n.ts,67,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/lib/i18n.ts,99,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/lib/session.ts,23,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/proxy.ts,15,
+next,NEXT-ACTION-001,Not applicable,apps/web/src/proxy.ts,33,
+next,NEXT-ACTION-001,Not applicable,apps/web/vitest.config.ts,20,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/assets/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/inspections/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/(authenticated)/reservations/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/api/inspections/[id]/photos/route.ts,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/invitations/accept/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/legal/privacy/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/legal/terms/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/login/page.tsx,1,
+next,NEXT-APP-001,Passed,apps/web/src/app/page.tsx,1,
+next,NEXT-BUILD-001,Not applicable,apps/web/next.config.mjs,2,
+next,NEXT-CACHE-001,Not applicable,apps/web/eslint.config.mjs,27,
+next,NEXT-CACHE-001,Not applicable,apps/web/next.config.mjs,40,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/actions.ts,36,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/actions.ts,87,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,56,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/actions.ts,89,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/actions.ts,139,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,48,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,38,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/actions.ts,43,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/actions.ts,94,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/actions.ts,118,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,60,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/settings/actions.ts,40,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/admin/settings/page.tsx,30,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/assets/page.tsx,32,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,78,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/photo-uploader.tsx,82,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/actions.ts,67,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/actions.ts,99,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/actions.ts,143,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/actions.ts,172,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/actions.ts,205,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/new/page.tsx,42,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/inspections/page.tsx,56,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/layout.tsx,18,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,65,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/actions.ts,53,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/actions.ts,128,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/actions.ts,134,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/actions.ts,157,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/page.tsx,68,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,61,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,89,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,126,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,144,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,162,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,236,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,240,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,244,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,248,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/actions.ts,274,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,62,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/(authenticated)/reservations/page.tsx,91,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/api/inspections/[id]/photos/route.ts,19,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/invitations/accept/actions.ts,13,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/invitations/accept/page.tsx,50,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/layout.tsx,6,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/layout.tsx,27,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/layout.tsx,14,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/privacy/content.ts,18,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/privacy/content.ts,20,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/privacy/page.tsx,7,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/privacy/page.tsx,27,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/terms/content.ts,11,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/terms/content.ts,13,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/terms/page.tsx,7,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/legal/terms/page.tsx,33,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/login/actions.ts,13,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/login/actions.ts,30,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/login/actions.ts,75,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/login/actions.ts,92,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/login/page.tsx,22,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/app/page.tsx,9,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/components/app-nav.tsx,54,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/components/app-shell.tsx,26,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/components/page-header.tsx,31,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/lib/api.ts,35,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/lib/api.ts,42,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/lib/i18n.ts,36,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/lib/i18n.ts,67,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/lib/i18n.ts,99,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/lib/session.ts,23,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/proxy.ts,15,
+next,NEXT-CACHE-001,Not applicable,apps/web/src/proxy.ts,33,
+next,NEXT-CACHE-001,Not applicable,apps/web/vitest.config.ts,20,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/assets/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/assets/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/reservations/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/(authenticated)/reservations/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/invitations/accept/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/invitations/accept/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/layout.tsx,6,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/legal/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/legal/layout.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/legal/privacy/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/legal/privacy/page.tsx,7,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/legal/terms/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/legal/terms/page.tsx,7,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/login/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/login/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/page.tsx,1,
+next,NEXT-CLIENT-001,Not applicable,apps/web/src/app/page.tsx,1,
+next,NEXT-CONFIG-001,Not applicable,apps/web/next.config.mjs,1,
+next,NEXT-CONFIG-002,Not applicable,apps/web/next.config.mjs,1,
+next,NEXT-CONFIG-003,Not applicable,apps/web/next.config.mjs,1,
+next,NEXT-EXPORT-001,Not applicable,apps/web/next.config.mjs,1,
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/assets/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/inspections/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Passed,apps/web/src/app/(authenticated)/layout.tsx,1,
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/(authenticated)/reservations/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/invitations/accept/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Passed,apps/web/src/app/layout.tsx,1,
+next,NEXT-FETCH-001,Passed,apps/web/src/app/legal/layout.tsx,1,
+next,NEXT-FETCH-001,Open,apps/web/src/app/legal/privacy/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/legal/terms/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Open,apps/web/src/app/login/page.tsx,1,Unresolved nested view calls
+next,NEXT-FETCH-001,Passed,apps/web/src/app/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/assets/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/inspections/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/(authenticated)/reservations/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/invitations/accept/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/legal/privacy/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/legal/terms/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/login/page.tsx,1,
+next,NEXT-GROUP-001,Passed,apps/web/src/app/page.tsx,1,
+next,NEXT-HANDLER-001,Open,apps/web/src/app/api/inspections/[id]/photos/route.ts,19,Unresolved result flow for POST
+next,NEXT-ISR-001,Open,apps/web/src/app/api/inspections/[id]/photos/route.ts,19,Unresolved invocation target
+next,NEXT-LAYOUT-001,Passed,apps/web/src/app/layout.tsx,1,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,114,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,73,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,205,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,64,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,67,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/assets/page.tsx,106,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,131,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,163,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/inspections/new/page.tsx,62,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/inspections/new/page.tsx,77,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/inspections/new/page.tsx,108,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/inspections/page.tsx,97,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/inspections/page.tsx,199,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,105,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,216,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,229,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/maintenance/page.tsx,296,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,124,
+next,NEXT-LINK-001,Passed,apps/web/src/app/(authenticated)/reservations/page.tsx,540,
+next,NEXT-LINK-001,Passed,apps/web/src/app/legal/privacy/page.tsx,44,
+next,NEXT-LINK-001,Passed,apps/web/src/app/legal/privacy/page.tsx,46,
+next,NEXT-LINK-001,Passed,apps/web/src/app/legal/terms/page.tsx,50,
+next,NEXT-LINK-001,Passed,apps/web/src/app/legal/terms/page.tsx,52,
+next,NEXT-LINK-001,Open,apps/web/src/components/app-nav.tsx,67,"Cannot verify next/link#default href, as"
+next,NEXT-LINK-001,Open,apps/web/src/components/app-nav.tsx,87,"Cannot verify next/link#default href, as"
+next,NEXT-LOCALE-001,Not applicable,apps/web/next.config.mjs,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/assets/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/inspections/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/layout.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/(authenticated)/reservations/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/invitations/accept/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/layout.tsx,6,
+next,NEXT-META-001,Passed,apps/web/src/app/legal/layout.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/legal/privacy/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/legal/terms/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/login/page.tsx,1,
+next,NEXT-META-001,Passed,apps/web/src/app/page.tsx,1,
+next,NEXT-MIG-001,Passed,apps/web/package.json,1,
+next,NEXT-PROXY-001,Passed,apps/web/src/proxy.ts,15,
+next,NEXT-PROXY-002,Passed,apps/web/src/proxy.ts,1,
+next,NEXT-REWRITE-001,Open,apps/web/next.config.mjs,15,Unresolved collection rewrites
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/admin/blackouts/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/admin/inspection-templates/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/admin/invitations/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/admin/settings/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/assets/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/inspections/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/inspections/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/layout.tsx,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/maintenance/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/(authenticated)/reservations/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Open,apps/web/src/app/(authenticated)/reservations/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/api/inspections/[id]/photos/route.ts,1,
+next,NEXT-RSC-001,Passed,apps/web/src/app/invitations/accept/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/invitations/accept/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/layout.tsx,1,
+next,NEXT-RSC-001,Passed,apps/web/src/app/legal/layout.tsx,1,
+next,NEXT-RSC-001,Passed,apps/web/src/app/legal/privacy/content.ts,18,
+next,NEXT-RSC-001,Open,apps/web/src/app/legal/privacy/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/legal/terms/content.ts,11,
+next,NEXT-RSC-001,Open,apps/web/src/app/legal/terms/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/login/actions.ts,1,
+next,NEXT-RSC-001,Open,apps/web/src/app/login/page.tsx,1,Unresolved nested view calls
+next,NEXT-RSC-001,Passed,apps/web/src/app/page.tsx,1,
+next,NEXT-RSC-001,Passed,apps/web/src/components/app-shell.tsx,1,
+next,NEXT-RSC-001,Passed,apps/web/src/components/page-header.tsx,1,
+next,NEXT-RSC-001,Passed,apps/web/src/lib/api.ts,1,
+next,NEXT-RSC-001,Passed,apps/web/src/lib/i18n.ts,1,
+next,NEXT-RSC-001,Passed,apps/web/src/lib/session.ts,1,
+next,NEXT-RSC-001,Passed,apps/web/src/proxy.ts,1,
+next,NEXT-RUNTIME-001,Not applicable,apps/web/src/app/api/inspections/[id]/photos/route.ts,19,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/assets/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/inspections/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/layout.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/(authenticated)/reservations/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/api/inspections/[id]/photos/route.ts,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/invitations/accept/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/layout.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/legal/layout.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/legal/privacy/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/legal/terms/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/login/page.tsx,1,
+next,NEXT-RUNTIME-002,Not applicable,apps/web/src/app/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/admin/blackouts/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/new/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/admin/inspection-templates/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/admin/invitations/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/admin/settings/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/assets/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/[id]/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/new/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/inspections/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/layout.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/[id]/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(authenticated)/maintenance/page.tsx,1,
+next,NEXT-SCRIPT-001,Open,apps/web/src/app/(authenticated)/reservations/calendar/page.tsx,1,Unsupported view flow
+next,NEXT-SCRIPT-001,Open,apps/web/src/app/(authenticated)/reservations/page.tsx,1,Unsupported view flow
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/invitations/accept/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/legal/layout.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/legal/privacy/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/legal/terms/page.tsx,1,
+next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/login/page.tsx,1,
+next,NEXT-SCRIPT-001,Passed,apps/web/src/app/page.tsx,1,
+next,NEXT-TARGET-001,Not applicable,apps/web/next.config.mjs,1,
+next,NEXT-WORKSPACE-001,Passed,apps/web/next.config.mjs,22,
+nodemailer,NODEMAILER-002,Passed,apps/core-api/src/modules/email/email.service.ts,64,
+nodemailer,NODEMAILER-003,Not applicable,apps/core-api/src/modules/email/email.service.ts,64,
+nodemailer,NODEMAILER-004,Not applicable,apps/core-api/src/modules/email/email.service.ts,64,
+nodemailer,NODEMAILER-007,Passed,apps/core-api/src/modules/email/email.service.ts,64,
+nodemailer,NODEMAILER-008,Not applicable,apps/core-api/src/modules/email/email.service.ts,64,
+nodemailer,NODEMAILER-009,Open,apps/core-api/src/modules/email/email.service.ts,64,Cannot verify nodemailer#createTransport secure
+nodemailer,NODEMAILER-010,Passed,apps/core-api/src/modules/email/email.service.ts,64,
+pino,PINO-001,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default prettyPrint
+pino,PINO-001,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
+pino,PINO-001,Passed,packages/migrator/src/commands/inventory.ts,32,
+pino,PINO-001,Passed,packages/migrator/src/commands/migrate.ts,46,
+pino,PINO-001,Passed,packages/migrator/src/snipeit-client.ts,60,
+pino,PINO-002,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default customLevels
+pino,PINO-002,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default customLevels
+pino,PINO-002,Not applicable,apps/core-api/test/pino-logger.service.test.ts,26,
+pino,PINO-002,Not applicable,packages/migrator/src/commands/inventory.ts,32,
+pino,PINO-002,Not applicable,packages/migrator/src/commands/migrate.ts,46,
+pino,PINO-002,Not applicable,packages/migrator/src/snipeit-client.ts,60,
+pino,PINO-003,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default transport
+pino,PINO-003,Not applicable,apps/core-api/src/shared/observability/pino-logger.service.ts,113,
+pino,PINO-003,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
+pino,PINO-003,Not applicable,packages/migrator/src/commands/inventory.ts,32,
+pino,PINO-003,Not applicable,packages/migrator/src/commands/migrate.ts,46,
+pino,PINO-003,Not applicable,packages/migrator/src/snipeit-client.ts,60,
+pino,PINO-007,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default transport.targets
+pino,PINO-007,Not applicable,apps/core-api/test/pino-logger.service.test.ts,26,
+pino,PINO-007,Not applicable,packages/migrator/src/commands/inventory.ts,32,
+pino,PINO-007,Not applicable,packages/migrator/src/commands/migrate.ts,46,
+pino,PINO-007,Not applicable,packages/migrator/src/snipeit-client.ts,60,
+pino,PINO-008,Passed,packages/migrator/src/commands/inventory.ts,37,
+pino,PINO-008,Passed,packages/migrator/src/commands/migrate.ts,51,
+pino,PINO-009,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default mixin
+pino,PINO-009,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default mixin
+pino,PINO-009,Not applicable,apps/core-api/test/pino-logger.service.test.ts,26,
+pino,PINO-009,Not applicable,packages/migrator/src/commands/inventory.ts,32,
+pino,PINO-009,Not applicable,packages/migrator/src/commands/migrate.ts,46,
+pino,PINO-009,Not applicable,packages/migrator/src/snipeit-client.ts,60,
+pino,PINO-010,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default levelComparison
+pino,PINO-010,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
+pino,PINO-010,Passed,packages/migrator/src/commands/inventory.ts,32,
+pino,PINO-010,Passed,packages/migrator/src/commands/migrate.ts,46,
+pino,PINO-010,Passed,packages/migrator/src/snipeit-client.ts,60,
+pino,PINO-011,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default redact.paths
+pino,PINO-011,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
+pino,PINO-011,Passed,packages/migrator/src/commands/inventory.ts,32,
+pino,PINO-011,Passed,packages/migrator/src/commands/migrate.ts,46,
+pino,PINO-011,Passed,packages/migrator/src/snipeit-client.ts,60,
+@prisma/client,PRISMA-001,Passed,apps/core-api/prisma/seed.ts,76,
+@prisma/client,PRISMA-001,Open,apps/core-api/scripts/smoke-staging-seed.ts,74,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,apps/core-api/scripts/smoke-staging-seed.ts,117,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,apps/core-api/src/modules/prisma/prisma.service.ts,354,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Passed,apps/core-api/src/scripts/verify-audit-chain.ts,118,
+@prisma/client,PRISMA-001,Open,apps/core-api/test/inspection-integration.e2e.test.ts,232,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,apps/core-api/test/inspection-integration.e2e.test.ts,240,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,apps/core-api/test/personal-access-token.migration.test.ts,181,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Passed,apps/core-api/test/tenancy.integration.test.ts,86,
+@prisma/client,PRISMA-001,Passed,apps/core-api/test/tenancy.integration.test.ts,96,
+@prisma/client,PRISMA-001,Passed,apps/core-api/test/tenancy.integration.test.ts,106,
+@prisma/client,PRISMA-001,Passed,apps/core-api/test/tenancy.integration.test.ts,122,
+@prisma/client,PRISMA-001,Passed,apps/core-api/test/tenancy.integration.test.ts,137,
+@prisma/client,PRISMA-004,Passed,apps/core-api/test/migration-0015-corrections.test.ts,67,
+@prisma/client,PRISMA-004,Passed,apps/core-api/test/migration-0015-corrections.test.ts,168,
+@prisma/client,PRISMA-005,Open,apps/core-api/test/reservation-exclusion-constraint.test.ts,213,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Passed,apps/core-api/test/migration-0015-corrections.test.ts,67,
+@prisma/client,PRISMA-009,Passed,apps/core-api/test/migration-0015-corrections.test.ts,168,
+@prisma/client,PRISMA-010,Open,apps/core-api/test/reservation-exclusion-constraint.test.ts,213,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,apps/core-api/src/modules/prisma/prisma-client.factory.ts,99,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,apps/core-api/src/modules/prisma/prisma.service.ts,256,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-012,Passed,apps/core-api/src/modules/prisma/prisma-client.factory.ts,99,
+@prisma/client,PRISMA-012,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,256,
+@prisma/client,PRISMA-014,Passed,apps/core-api/test/migration-0015-corrections.test.ts,67,
+@prisma/client,PRISMA-014,Passed,apps/core-api/test/migration-0015-corrections.test.ts,168,
+@prisma/client,PRISMA-014,Not applicable,apps/core-api/test/reservation-exclusion-constraint.test.ts,213,
+@prisma/client,PRISMA-015,Passed,apps/core-api/src/modules/prisma/prisma-client.factory.ts,99,
+@prisma/client,PRISMA-015,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,256,
+@prisma/client,PRISMA-016,Passed,apps/core-api/src/modules/prisma/prisma-client.factory.ts,99,
+@prisma/client,PRISMA-016,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,256,
+@prisma/client,PRISMA-017,Passed,apps/core-api/src/modules/prisma/prisma-client.factory.ts,99,
+@prisma/client,PRISMA-017,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,256,
+@prisma/client,PRISMA-018,Passed,apps/core-api/src/modules/prisma/prisma-client.factory.ts,99,
+@prisma/client,PRISMA-018,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,256,
+@prisma/client,PRISMA-019,Passed,apps/core-api/src/modules/prisma/prisma-client.factory.ts,99,
+@prisma/client,PRISMA-019,Passed,apps/core-api/src/modules/prisma/prisma.service.ts,256,
+@sentry/node,SENTRY-NODE-007,Open,apps/core-api/src/shared/observability/sentry.bootstrap.ts,74,"Cannot verify @sentry/node#init sendDefaultPii, skipOpenTelemetrySetup, enableLogs, enableMetrics"
+@sentry/node,SENTRY-NODE-008,Passed,apps/core-api/test/sentry-bootstrap.test.ts,51,
+@sentry/node,SENTRY-NODE-008,Passed,apps/core-api/test/sentry-bootstrap.test.ts,130,
+@testing-library/react,TLR-001,Passed,apps/web/src/app/login/page.test.tsx,42,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/app-nav.test.tsx,30,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/app-nav.test.tsx,43,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/app-nav.test.tsx,58,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/app-nav.test.tsx,67,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/app-nav.test.tsx,77,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/app-nav.test.tsx,86,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/app-nav.test.tsx,98,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/page-header.test.tsx,8,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/page-header.test.tsx,15,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/page-header.test.tsx,29,
+@testing-library/react,TLR-001,Passed,apps/web/src/components/page-header.test.tsx,44,
+@testing-library/react,TLR-005,Passed,apps/web/src/app/login/page.test.tsx,42,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/app-nav.test.tsx,30,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/app-nav.test.tsx,43,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/app-nav.test.tsx,58,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/app-nav.test.tsx,67,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/app-nav.test.tsx,77,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/app-nav.test.tsx,86,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/app-nav.test.tsx,98,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/page-header.test.tsx,8,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/page-header.test.tsx,15,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/page-header.test.tsx,29,
+@testing-library/react,TLR-005,Passed,apps/web/src/components/page-header.test.tsx,44,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/app/login/page.test.tsx,42,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/app-nav.test.tsx,30,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/app-nav.test.tsx,43,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/app-nav.test.tsx,58,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/app-nav.test.tsx,67,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/app-nav.test.tsx,77,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/app-nav.test.tsx,86,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/app-nav.test.tsx,98,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/page-header.test.tsx,8,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/page-header.test.tsx,15,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/page-header.test.tsx,29,
+@testing-library/react,TLR-007,Not applicable,apps/web/src/components/page-header.test.tsx,44,
+@testing-library/react,TLR-014,Passed,apps/web/src/app/login/page.test.tsx,42,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/app-nav.test.tsx,30,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/app-nav.test.tsx,43,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/app-nav.test.tsx,58,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/app-nav.test.tsx,67,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/app-nav.test.tsx,77,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/app-nav.test.tsx,86,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/app-nav.test.tsx,98,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/page-header.test.tsx,8,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/page-header.test.tsx,15,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/page-header.test.tsx,29,
+@testing-library/react,TLR-014,Passed,apps/web/src/components/page-header.test.tsx,44,
+@vitejs/plugin-react,VITE-REACT-002,Passed,apps/web/vitest.config.ts,21,
+@vitejs/plugin-react,VITE-REACT-003,Passed,apps/web/vitest.config.ts,21,
+@vitejs/plugin-react,VITE-REACT-004,Passed,apps/web/vitest.config.ts,21,
+@vitejs/plugin-react,VITE-REACT-005,Passed,apps/web/vitest.config.ts,21,
+@vitejs/plugin-react,VITE-REACT-006,Passed,apps/web/vitest.config.ts,21,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,apps/web/vitest.config.ts,21,
+vitest,VITEST-001,Passed,apps/core-api/test/all-exceptions-filter.test.ts,141,
+vitest,VITEST-001,Passed,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,58,
+vitest,VITEST-001,Passed,apps/core-api/test/bullmq-recurring-job.test.ts,64,
+vitest,VITEST-001,Passed,apps/core-api/test/bullmq-recurring-job.test.ts,91,
+vitest,VITEST-001,Passed,apps/core-api/test/session.service.test.ts,75,
+vitest,VITEST-001,Passed,apps/core-api/test/session.service.test.ts,89,
+vitest,VITEST-001,Passed,apps/core-api/test/shutdown-hooks.test.ts,73,
+vitest,VITEST-001,Passed,apps/core-api/test/tenant-export.e2e.test.ts,354,
+vitest,VITEST-002,Passed,apps/core-api/test/abuse/signup-flood.e2e.test.ts,66,
+vitest,VITEST-002,Passed,apps/core-api/test/abuse/signup-flood.e2e.test.ts,88,
+vitest,VITEST-002,Passed,apps/core-api/test/abuse/signup-flood.e2e.test.ts,94,
+vitest,VITEST-002,Passed,apps/core-api/test/abuse/signup-flood.e2e.test.ts,246,
+vitest,VITEST-002,Passed,apps/core-api/test/abuse/signup-flood.e2e.test.ts,270,
+vitest,VITEST-002,Passed,apps/core-api/test/assets.e2e.test.ts,42,
+vitest,VITEST-002,Passed,apps/core-api/test/assets.e2e.test.ts,136,
+vitest,VITEST-002,Passed,apps/core-api/test/audit-chain-integrity.e2e.test.ts,68,
+vitest,VITEST-002,Passed,apps/core-api/test/audit-chain-integrity.e2e.test.ts,82,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-config-session-secret.test.ts,20,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-config-session-secret.test.ts,23,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-config-session-secret.test.ts,87,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-config-session-secret.test.ts,90,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,72,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,75,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,329,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,332,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,408,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,411,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,569,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc-email-verification.test.ts,575,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,102,
+vitest,VITEST-002,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,257,
+vitest,VITEST-002,Passed,apps/core-api/test/auth.e2e.test.ts,42,
+vitest,VITEST-002,Passed,apps/core-api/test/auth.e2e.test.ts,88,
+vitest,VITEST-002,Passed,apps/core-api/test/build-session-pending-tenant.test.ts,40,
+vitest,VITEST-002,Passed,apps/core-api/test/build-session-pending-tenant.test.ts,56,
+vitest,VITEST-002,Passed,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,42,
+vitest,VITEST-002,Passed,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,47,
+vitest,VITEST-002,Passed,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,52,
+vitest,VITEST-002,Passed,apps/core-api/test/bullmq-recurring-job.test.ts,59,
+vitest,VITEST-002,Passed,apps/core-api/test/community-smoke.e2e.test.ts,169,
+vitest,VITEST-002,Passed,apps/core-api/test/community-smoke.e2e.test.ts,280,
+vitest,VITEST-002,Passed,apps/core-api/test/csrf-origin.middleware.test.ts,73,
+vitest,VITEST-002,Passed,apps/core-api/test/email-verification.e2e.test.ts,62,
+vitest,VITEST-002,Passed,apps/core-api/test/email-verification.e2e.test.ts,124,
+vitest,VITEST-002,Passed,apps/core-api/test/email-verification.e2e.test.ts,131,
+vitest,VITEST-002,Passed,apps/core-api/test/http-error-mapping.test.ts,47,
+vitest,VITEST-002,Passed,apps/core-api/test/http-error-mapping.test.ts,63,
+vitest,VITEST-002,Passed,apps/core-api/test/import-roundtrip.e2e.test.ts,173,
+vitest,VITEST-002,Passed,apps/core-api/test/import-roundtrip.e2e.test.ts,201,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-integration.e2e.test.ts,80,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-integration.e2e.test.ts,213,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-maintenance.e2e.test.ts,49,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-maintenance.e2e.test.ts,132,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-outcome-email-channel.test.ts,142,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-photos.e2e.test.ts,55,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-photos.e2e.test.ts,193,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-templates.e2e.test.ts,46,
+vitest,VITEST-002,Passed,apps/core-api/test/inspection-templates.e2e.test.ts,132,
+vitest,VITEST-002,Passed,apps/core-api/test/inspections-lifecycle.e2e.test.ts,52,
+vitest,VITEST-002,Passed,apps/core-api/test/inspections-lifecycle.e2e.test.ts,166,
+vitest,VITEST-002,Passed,apps/core-api/test/invitations.e2e.test.ts,55,
+vitest,VITEST-002,Passed,apps/core-api/test/invitations.e2e.test.ts,151,
+vitest,VITEST-002,Passed,apps/core-api/test/login-flood.e2e.test.ts,35,
+vitest,VITEST-002,Passed,apps/core-api/test/login-flood.e2e.test.ts,69,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance-sweep.e2e.test.ts,98,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance-sweep.e2e.test.ts,169,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance-sweep.e2e.test.ts,177,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance-tether.e2e.test.ts,143,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance-tether.e2e.test.ts,237,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance-ticket-subscriber.test.ts,154,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance-ticket-subscriber.test.ts,165,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance.e2e.test.ts,70,
+vitest,VITEST-002,Passed,apps/core-api/test/maintenance.e2e.test.ts,150,
+vitest,VITEST-002,Passed,apps/core-api/test/migration-0015-corrections.test.ts,39,
+vitest,VITEST-002,Passed,apps/core-api/test/migration-0015-corrections.test.ts,56,
+vitest,VITEST-002,Passed,apps/core-api/test/migration-0021-audit-chain.test.ts,40,
+vitest,VITEST-002,Passed,apps/core-api/test/migration-0021-audit-chain.test.ts,64,
+vitest,VITEST-002,Passed,apps/core-api/test/notification-bus.integration.test.ts,90,
+vitest,VITEST-002,Passed,apps/core-api/test/notification-bus.integration.test.ts,133,
+vitest,VITEST-002,Passed,apps/core-api/test/notification-bus.integration.test.ts,138,
+vitest,VITEST-002,Passed,apps/core-api/test/observability-smoke.e2e.test.ts,40,
+vitest,VITEST-002,Passed,apps/core-api/test/observability-smoke.e2e.test.ts,60,
+vitest,VITEST-002,Passed,apps/core-api/test/owner-enforcement.e2e.test.ts,58,
+vitest,VITEST-002,Passed,apps/core-api/test/owner-enforcement.e2e.test.ts,112,
+vitest,VITEST-002,Passed,apps/core-api/test/personal-access-token.e2e.test.ts,75,
+vitest,VITEST-002,Passed,apps/core-api/test/personal-access-token.e2e.test.ts,130,
+vitest,VITEST-002,Passed,apps/core-api/test/personal-access-token.e2e.test.ts,135,
+vitest,VITEST-002,Passed,apps/core-api/test/personal-access-token.migration.test.ts,35,
+vitest,VITEST-002,Passed,apps/core-api/test/personal-access-token.migration.test.ts,54,
+vitest,VITEST-002,Passed,apps/core-api/test/photo-pipeline.test.ts,44,
+vitest,VITEST-002,Passed,apps/core-api/test/photo-pipeline.test.ts,152,
+vitest,VITEST-002,Passed,apps/core-api/test/prisma-unique-violation.integration.test.ts,30,
+vitest,VITEST-002,Passed,apps/core-api/test/prisma-unique-violation.integration.test.ts,45,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-basket-batch-exhaustion.e2e.test.ts,81,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-basket-batch-exhaustion.e2e.test.ts,150,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-basket-batch.e2e.test.ts,105,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-basket-batch.e2e.test.ts,187,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-basket.e2e.test.ts,73,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-basket.e2e.test.ts,141,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-checkout.e2e.test.ts,76,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-checkout.e2e.test.ts,160,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-exclusion-constraint.test.ts,74,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-exclusion-constraint.test.ts,113,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-inspection-tether.e2e.test.ts,53,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-inspection-tether.e2e.test.ts,176,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-sweep.e2e.test.ts,73,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-sweep.e2e.test.ts,136,
+vitest,VITEST-002,Passed,apps/core-api/test/reservation-sweep.e2e.test.ts,142,
+vitest,VITEST-002,Passed,apps/core-api/test/reservations.e2e.test.ts,84,
+vitest,VITEST-002,Passed,apps/core-api/test/reservations.e2e.test.ts,174,
+vitest,VITEST-002,Passed,apps/core-api/test/sentry-bootstrap.test.ts,50,
+vitest,VITEST-002,Passed,apps/core-api/test/session.service.test.ts,60,
+vitest,VITEST-002,Passed,apps/core-api/test/shutdown-hooks.test.ts,60,
+vitest,VITEST-002,Passed,apps/core-api/test/snipeit-compat-auth.e2e.test.ts,87,
+vitest,VITEST-002,Passed,apps/core-api/test/snipeit-compat-auth.e2e.test.ts,138,
+vitest,VITEST-002,Passed,apps/core-api/test/snipeit-compat-read.e2e.test.ts,58,
+vitest,VITEST-002,Passed,apps/core-api/test/snipeit-compat-read.e2e.test.ts,175,
+vitest,VITEST-002,Passed,apps/core-api/test/tenancy.integration.test.ts,39,
+vitest,VITEST-002,Passed,apps/core-api/test/tenancy.integration.test.ts,80,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-deletion.e2e.test.ts,52,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-deletion.e2e.test.ts,78,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-deletion.e2e.test.ts,83,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-export.e2e.test.ts,68,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-export.e2e.test.ts,129,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-export.e2e.test.ts,135,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-settings.e2e.test.ts,59,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-settings.e2e.test.ts,73,
+vitest,VITEST-002,Passed,apps/core-api/test/tenant-settings.e2e.test.ts,78,
+vitest,VITEST-002,Passed,apps/web/src/app/login/page.test.tsx,32,
+vitest,VITEST-002,Passed,apps/web/src/components/app-nav.test.tsx,23,
+vitest,VITEST-002,Passed,apps/web/test/_setup.ts,26,
+vitest,VITEST-002,Passed,packages/migrator/test/snipeit-client.test.ts,8,
+vitest,VITEST-002,Passed,packages/migrator/test/snipeit-client.test.ts,13,
+vitest,VITEST-004,Passed,apps/web/src/app/login/page.test.tsx,8,
+vitest,VITEST-004,Passed,apps/web/src/app/login/page.test.tsx,14,
+vitest,VITEST-004,Passed,apps/web/src/app/login/page.test.tsx,24,
+vitest,VITEST-004,Passed,apps/web/src/components/app-nav.test.tsx,5,
+zod,ZOD-001,Passed,packages/migrator/src/types.ts,56,
+zod,ZOD-001,Passed,packages/migrator/src/types.ts,68,
+zod,ZOD-001,Passed,packages/shared/src/migration-fixtures.ts,29,
+zod,ZOD-001,Passed,packages/shared/src/migration-fixtures.ts,114,
+zod,ZOD-027,Passed,apps/core-api/src/modules/auth/auth.controller.ts,33,
+zod,ZOD-027,Passed,apps/core-api/src/modules/auth/auth.controller.ts,38,
+zod,ZOD-027,Passed,apps/core-api/src/modules/auth/auth.controller.ts,42,
+zod,ZOD-027,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,3,
+zod,ZOD-027,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,11,
+zod,ZOD-027,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,16,
+zod,ZOD-027,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,55,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,18,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,33,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,23,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,59,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,80,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,116,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.config.ts,14,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,10,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,21,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,33,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,38,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,46,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,54,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,61,
+zod,ZOD-027,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,68,
+zod,ZOD-027,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,10,
+zod,ZOD-027,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,22,
+zod,ZOD-027,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,29,
+zod,ZOD-027,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,22,
+zod,ZOD-027,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,39,
+zod,ZOD-027,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,59,
+zod,ZOD-027,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,22,
+zod,ZOD-027,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,34,
+zod,ZOD-027,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,50,
+zod,ZOD-027,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,69,
+zod,ZOD-027,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,31,
+zod,ZOD-027,Passed,apps/core-api/src/modules/photo-pipeline/photo-pipeline.config.ts,24,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,3,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,17,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,35,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,46,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,50,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,61,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,69,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,77,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,90,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,102,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,113,
+zod,ZOD-027,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,127,
+zod,ZOD-027,Passed,apps/core-api/src/modules/signup/signup.controller.ts,71,
+zod,ZOD-027,Passed,apps/core-api/src/modules/snipeit-compat/snipeit-compat.controller.ts,19,
+zod,ZOD-027,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.controller.ts,50,
+zod,ZOD-027,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,32,
+zod,ZOD-027,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,139,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,9,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,17,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,21,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,23,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,35,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,44,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,60,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,65,
+zod,ZOD-027,Passed,packages/migrator/src/types.ts,69,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,24,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,37,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,48,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,58,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,71,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,81,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,92,
+zod,ZOD-027,Passed,packages/shared/src/migration-fixtures.ts,104,
+zod,ZOD-029,Passed,apps/core-api/src/modules/auth/auth.controller.ts,46,
+zod,ZOD-029,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,17,
+zod,ZOD-029,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,16,
+zod,ZOD-029,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,12,
+zod,ZOD-029,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,13,
+zod,ZOD-029,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,40,
+zod,ZOD-029,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,70,
+zod,ZOD-029,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,71,
+zod,ZOD-029,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,72,
+zod,ZOD-029,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,24,
+zod,ZOD-029,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,24,
+zod,ZOD-029,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,40,
+zod,ZOD-029,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,61,
+zod,ZOD-029,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,56,
+zod,ZOD-029,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,36,
+zod,ZOD-029,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,37,
+zod,ZOD-029,Passed,apps/core-api/src/modules/signup/signup.controller.ts,73,
+zod,ZOD-029,Passed,apps/core-api/src/modules/signup/signup.controller.ts,84,
+zod,ZOD-029,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,34,
+zod,ZOD-029,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,35,
+zod,ZOD-029,Passed,packages/shared/src/index.ts,18,
+zod,ZOD-029,Passed,packages/shared/src/migration-fixtures.ts,21,
+zod,ZOD-029,Passed,packages/shared/src/migration-fixtures.ts,62,
+zod,ZOD-029,Passed,packages/shared/src/migration-fixtures.ts,76,
+zod,ZOD-029,Passed,packages/shared/src/migration-fixtures.ts,112,
+zod,ZOD-031,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,5,
+zod,ZOD-031,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,39,
+zod,ZOD-031,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,66,
+zod,ZOD-031,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,93,
+zod,ZOD-031,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,34,
+zod,ZOD-031,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,19,
+zod,ZOD-031,Passed,packages/migrator/src/types.ts,23,
+zod,ZOD-031,Passed,packages/migrator/src/types.ts,62,
+zod,ZOD-031,Passed,packages/migrator/src/types.ts,70,
+zod,ZOD-031,Passed,packages/migrator/src/types.ts,71,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/auth.controller.ts,34,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/auth.controller.ts,35,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/auth.controller.ts,39,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,4,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,5,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,7,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,12,
+zod,ZOD-056,Passed,apps/core-api/src/modules/auth/personal-access-token.dto.ts,18,
+zod,ZOD-056,Passed,apps/core-api/src/modules/email-verification/email-verification.controller.ts,56,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,21,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,22,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,24,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,25,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,26,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,27,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,28,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,35,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,36,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-snapshot.schema.ts,38,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,25,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,27,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,28,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,29,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,30,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,31,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,61,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,62,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,65,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,82,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,83,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection-template.dto.ts,86,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.config.ts,17,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.config.ts,19,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.config.ts,26,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.config.ts,28,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.config.ts,30,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,25,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,26,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,27,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,28,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,41,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,49,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,56,
+zod,ZOD-056,Passed,apps/core-api/src/modules/inspection/inspection.dto.ts,63,
+zod,ZOD-056,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,12,
+zod,ZOD-056,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,17,
+zod,ZOD-056,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,18,
+zod,ZOD-056,Passed,apps/core-api/src/modules/invitation/invitation.dto.ts,30,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,25,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,26,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,30,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,31,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,32,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,33,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,34,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,35,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,62,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,63,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,64,
+zod,ZOD-056,Passed,apps/core-api/src/modules/maintenance/maintenance.dto.ts,65,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,28,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,29,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,30,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,40,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,41,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,42,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,57,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,58,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,59,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,75,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,76,
+zod,ZOD-056,Passed,apps/core-api/src/modules/notification/notification-events.schema.ts,80,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,32,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,33,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,34,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,35,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,36,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,37,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,38,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,39,
+zod,ZOD-056,Passed,apps/core-api/src/modules/object-storage/object-storage.config.ts,40,
+zod,ZOD-056,Passed,apps/core-api/src/modules/photo-pipeline/photo-pipeline.config.ts,25,
+zod,ZOD-056,Passed,apps/core-api/src/modules/photo-pipeline/photo-pipeline.config.ts,26,
+zod,ZOD-056,Passed,apps/core-api/src/modules/photo-pipeline/photo-pipeline.config.ts,27,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,7,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,8,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,9,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,21,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,22,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,23,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,40,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,41,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,47,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,51,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,62,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,70,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,71,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,78,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,91,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,95,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,103,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,107,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,108,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,109,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,116,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,117,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,118,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,119,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,128,
+zod,ZOD-056,Passed,apps/core-api/src/modules/reservation/reservation.dto.ts,129,
+zod,ZOD-056,Passed,apps/core-api/src/modules/signup/signup.controller.ts,72,
+zod,ZOD-056,Passed,apps/core-api/src/modules/snipeit-compat/snipeit-compat.controller.ts,22,
+zod,ZOD-056,Passed,apps/core-api/src/modules/snipeit-compat/snipeit-compat.controller.ts,26,
+zod,ZOD-056,Passed,apps/core-api/src/modules/tenant-deletion/tenant-deletion.controller.ts,51,
+zod,ZOD-056,Passed,apps/core-api/src/modules/tenant/tenant-admin.controller.ts,141,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,10,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,11,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,12,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,13,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,14,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,15,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,16,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,18,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,18,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,23,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,23,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,37,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,38,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,45,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,46,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,47,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,48,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,56,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,61,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,66,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,67,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,68,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,68,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,70,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,71,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,72,
+zod,ZOD-056,Passed,packages/migrator/src/types.ts,73,
+zod,ZOD-056,Passed,packages/shared/src/index.ts,6,
+zod,ZOD-056,Passed,packages/shared/src/index.ts,15,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,27,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,28,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,29,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,29,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,39,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,40,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,41,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,42,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,43,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,44,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,50,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,51,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,52,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,53,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,54,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,60,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,61,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,63,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,73,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,74,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,75,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,83,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,84,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,85,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,86,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,87,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,88,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,94,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,95,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,96,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,97,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,98,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,99,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,100,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,106,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,107,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,108,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,109,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,110,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,111,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,113,
+zod,ZOD-056,Passed,packages/shared/src/migration-fixtures.ts,114,

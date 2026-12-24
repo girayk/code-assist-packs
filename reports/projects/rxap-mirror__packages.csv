@@ -1,0 +1,26 @@
+library,rule,outcome,file,line,reason
+cookie-parser,COOKIE-PARSER-003,Passed,package.json,1,
+helmet,HELMET-001,Not applicable,package.json,1,
+ioredis,IOREDIS-004,Passed,package.json,1,
+@nestjs/cache-manager,NEST-CACHE-002,Passed,demos/nest/src/app/app.module.ts,31,
+@nestjs/config,NEST-CONFIG-001,Passed,demos/nest/src/app/app.module.ts,27,
+@nestjs/config,NEST-CONFIG-004,Passed,demos/nest/src/app/app.module.ts,27,
+@nestjs/config,NEST-CONFIG-005,Open,demos/nest/src/app/app.module.ts,27,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/throttler,NEST-THROTTLE-002,Passed,demos/nest/src/app/app.module.ts,24,
+@nestjs/throttler,NEST-THROTTLE-003,Passed,package.json,1,
+@nestjs/throttler,NEST-THROTTLE-004,Passed,demos/nest/src/app/app.module.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+openai,OPENAI-001,Passed,package.json,1,
+openai,OPENAI-002,Open,packages/plugin/gpt/src/generators/documentation/open-ai-instance.ts,11,Unresolved argument of openai#OpenAI
+openai,OPENAI-003,Open,packages/plugin/gpt/src/generators/documentation/open-ai-instance.ts,11,Cannot verify openai#OpenAI httpAgent
+openai,OPENAI-006,Open,packages/plugin/gpt/src/generators/documentation/simple-prompt.ts,100,Cannot verify openai#OpenAI timeout
+playwright,PLAYWRIGHT-001,Passed,package.json,1,
+rxjs,RXJS-011,Failed,demos/angular/src/feature/accordion/complex-accordion/table-demo-panel/table-demo-panel.component.ts,4,
+rxjs,RXJS-011,Failed,demos/angular/src/feature/accordion/complex-accordion/tree-table-demo-panel/tree-table-demo-panel.component.ts,4,
+@sentry/node,SENTRY-NODE-001,Passed,package.json,1,
+@supabase/supabase-js,SUPABASE-001,Passed,package.json,1,
+supertest,SUPERTEST-003,Passed,package.json,1,
+typeorm,TYPEORM-001,Passed,package.json,1,
+vitest,VITEST-007,Passed,package.json,1,

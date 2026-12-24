@@ -1,0 +1,94 @@
+# VastBlast/custom-auto-refresh
+
+The scan reported no problems. 1 of the 1 checks stayed open.
+
+| | |
+|---|---|
+| Project | [VastBlast/custom-auto-refresh](https://github.com/VastBlast/custom-auto-refresh) |
+| Commit | [`c49c593`](https://github.com/VastBlast/custom-auto-refresh/tree/c49c59336637255afe4f4836eff85786c6727139) |
+| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Test date | 2026-12-24 |
+| Source files | 18 JavaScript and TypeScript files, not counting type declarations |
+
+## Results
+
+Code Assist made 1 checks. A check is one rule applied to one place in the code.
+
+| Outcome | Checks | Meaning |
+|---|---:|---|
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 0 | The code follows the rule |
+| Open | 1 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 0 | The rule does not concern this place or the installed version |
+| **Total** | **1** | |
+
+An open check is not a pass. There may or may not be a problem at that place.
+
+Every check is listed in [VastBlast__custom-auto-refresh.csv](VastBlast__custom-auto-refresh.csv).
+
+## Open checks
+
+The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
+
+| Cause | Checks | Explanation |
+|---|---:|---|
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **1** | |
+
+<details>
+<summary>All 1 open checks</summary>
+
+| # | Rule | Location | Recorded reason |
+|---:|---|---|---|
+| 1 | `SVELTE-006` | [src/main.ts:10](https://github.com/VastBlast/custom-auto-refresh/blob/c49c59336637255afe4f4836eff85786c6727139/src/main.ts#L10) | Cannot verify svelte#mount target, anchor, renderer |
+
+</details>
+
+## Results by library
+
+The following table lists the libraries in this project that have a rule pack.
+
+| Library | Installed | Failed | Passed | Open | Not applicable |
+|---|---|---:|---:|---:|---:|
+| `svelte` | 5.57.2 | 0 | 0 | 1 | 0 |
+| `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
+| `vite` | 8.3.3 | 0 | 0 | 0 | 0 |
+| `vitest` | 5.0.3 | 0 | 0 | 0 | 0 |
+| **Total** | | **0** | **0** | **1** | **0** |
+
+<details>
+<summary>Results by rule (1 rule)</summary>
+
+| Rule | Failed | Passed | Open | Not applicable |
+|---|---:|---:|---:|---:|
+| [`SVELTE-006`](https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/internal/client/render.js#L201-L202) | 0 | 0 | 1 | 0 |
+
+</details>
+
+## Not covered
+
+- **No matching code.** The rules for `tailwindcss`, `vite`, `vitest` found no place to check. This does not mean that their use is correct.
+- **No rule pack.** 11 dependencies have no rules yet.
+
+<details>
+<summary>Dependencies without rules</summary>
+
+`@lucide/svelte`, `@sveltejs/vite-plugin-svelte`, `@tailwindcss/vite`, `@tsconfig/svelte`, `@types/chrome`, `@types/node`, `daisyui`, `fflate`, `sharp`, `svelte-check`, `typescript`
+
+</details>
+
+## Reproduce
+
+To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+
+```bash
+git clone https://github.com/VastBlast/custom-auto-refresh.git
+cd custom-auto-refresh
+git checkout c49c59336637255afe4f4836eff85786c6727139
+node "$CODE_ASSIST/dist/cli.cjs" init
+node "$CODE_ASSIST/dist/cli.cjs" check --summary
+```
+
+`check` without `--summary` prints every check as JSON.
+
+[All projects](../report.md) · [Report a mistake](https://github.com/girayk/code-assist-packs/issues)

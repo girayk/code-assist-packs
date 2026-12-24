@@ -1,0 +1,11 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-001,Passed,src/package.json,1,
+@aws-sdk/client-s3,AWS-S3-004,Open,src/server/api/__sitemap__/mixes.get.ts,37,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/server/api/player/get-object.get.ts,40,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/server/api/player/playlists.get.ts,125,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/server/api/player/signed-url.get.ts,39,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,src/server/api/player/get-object.get.ts,40,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/server/api/player/signed-url.get.ts,39,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-007,Passed,src/server/plugins/aws.ts,43,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,src/server/plugins/aws.ts,43,
+graphql,GRAPHQL-001,Passed,src/package.json,1,

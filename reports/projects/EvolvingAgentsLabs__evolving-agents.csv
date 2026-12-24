@@ -1,0 +1,173 @@
+library,rule,outcome,file,line,reason
+ai,AI-SDK-001,Passed,packages/ai-sdk/package.json,1,
+ai,AI-SDK-006,Passed,packages/ai-sdk/src/bench.ts,172,
+ai,AI-SDK-006,Passed,packages/ai-sdk/test/middleware.test.ts,31,
+ai,AI-SDK-006,Passed,packages/ai-sdk/test/middleware.test.ts,43,
+ai,AI-SDK-008,Passed,packages/ai-sdk/src/bench.ts,84,
+ai,AI-SDK-008,Passed,packages/ai-sdk/src/bench.ts,92,
+ai,AI-SDK-008,Passed,packages/ai-sdk/src/bench.ts,100,
+ai,AI-SDK-008,Passed,packages/ai-sdk/src/bench.ts,112,
+ai,AI-SDK-009,Passed,packages/ai-sdk/src/bench.ts,172,
+ai,AI-SDK-009,Passed,packages/ai-sdk/test/middleware.test.ts,31,
+ai,AI-SDK-009,Passed,packages/ai-sdk/test/middleware.test.ts,43,
+@aws-sdk/client-s3,AWS-S3-001,Passed,ai-os/ai-base/package.json,1,
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,48,Cannot verify @aws-sdk/client-s3#HeadBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,51,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,58,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/scripts/aws-litestream-smoke.ts,103,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/scripts/aws-litestream-smoke.ts,107,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,279,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,287,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/files/durable-byte-store.ts,142,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/files/durable-byte-store.ts,150,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/files/durable-byte-store.ts,164,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,214,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,218,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,226,Cannot verify @aws-sdk/client-s3#UploadPartCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,245,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,256,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,269,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,280,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,294,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,303,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,312,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,184,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,190,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,460,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,58,
+@aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,279,
+@aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,287,
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/files/durable-byte-store.ts,142,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/files/durable-byte-store.ts,150,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/files/durable-byte-store.ts,164,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,214,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,218,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,226,Cannot verify @aws-sdk/client-s3#UploadPartCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,245,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,256,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,269,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,280,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,294,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/persistence/blob-transfer.ts,312,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/sandbox/aws-sandbox.ts,184,
+@aws-sdk/client-s3,AWS-S3-005,Passed,ai-os/ai-base/src/sandbox/aws-sandbox.ts,190,
+@aws-sdk/client-s3,AWS-S3-005,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,460,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,48,
+@aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,50,
+@aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,58,
+@aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-litestream-smoke.ts,102,
+@aws-sdk/client-s3,AWS-S3-006,Passed,ai-os/ai-base/scripts/aws-litestream-smoke.ts,107,
+@aws-sdk/client-s3,AWS-S3-007,Passed,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,37,
+@aws-sdk/client-s3,AWS-S3-007,Passed,ai-os/ai-base/scripts/aws-litestream-smoke.ts,28,
+@aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,134,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/persistence/s3.ts,9,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,110,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,ai-os/ai-base/scripts/aws-build-sandbox-image.ts,37,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,ai-os/ai-base/scripts/aws-litestream-smoke.ts,28,
+@aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/deploy/aws-deploy-provider.ts,134,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/persistence/s3.ts,9,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,ai-os/ai-base/src/sandbox/aws-sandbox.ts,110,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+date-fns,DATEFNS-010,Open,ai-os/ai-base/plugins/web-ui/src/cron-format.ts,82,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-010,Open,ai-os/ai-base/plugins/web-ui/src/cron-format.ts,92,Unresolved argument of date-fns#addDays
+fastify,FASTIFY-003,Passed,ai-os/ai-base/src/api/server.ts,360,
+fastify,FASTIFY-004,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default handler
+fastify,FASTIFY-008,Open,ai-os/ai-base/src/api/server.ts,355,Cannot verify fastify#default parseAs
+fastify,FASTIFY-009,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default errorHandler
+fastify,FASTIFY-011,Passed,ai-os/ai-base/src/api/server.ts,341,
+fastify,FASTIFY-013,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-015,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-017,Passed,ai-os/ai-base/src/api/server.ts,355,
+fastify,FASTIFY-018,Passed,ai-os/ai-base/src/api/server.ts,355,
+fastify,FASTIFY-019,Not applicable,ai-os/ai-base/src/api/server.ts,355,
+fastify,FASTIFY-020,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default method
+fastify,FASTIFY-023,Open,ai-os/ai-base/src/api/server.ts,404,Cannot verify fastify#default version
+jose,JOSE-002,Passed,ai-os/ai-base/plugins/auth/src/keys.ts,16,
+jose,JOSE-003,Open,ai-os/ai-base/src/auth/signed-token.ts,13,Unresolved argument of jose#CompactSign
+jose,JOSE-005,Open,ai-os/ai-base/src/connectors/oauth.ts,162,Unresolved argument of jose#decodeJwt
+jose,JOSE-006,Open,ai-os/ai-base/plugins/auth/test/flow.test.ts,88,Cannot verify jose#createLocalJWKSet keys
+jose,JOSE-007,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,99,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-007,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,103,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-008,Passed,ai-os/ai-base/plugins/auth/src/keys.ts,15,
+jose,JOSE-009,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,99,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-009,Open,ai-os/ai-base/plugins/portal/src/oidc.ts,103,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-010,Not applicable,ai-os/ai-base/plugins/auth/src/keys.ts,16,
+jose,JOSE-011,Open,ai-os/ai-base/plugins/auth/src/tokens.ts,83,Unresolved argument of jose#SignJWT
+jose,JOSE-011,Passed,ai-os/ai-base/plugins/auth/src/tokens.ts,204,
+jose,JOSE-011,Passed,ai-os/ai-base/plugins/portal/test/oidc.test.ts,100,
+jose,JOSE-011,Passed,ai-os/ai-base/plugins/portal/test/oidc.test.ts,123,
+jose,JOSE-011,Passed,ai-os/ai-base/plugins/portal/test/oidc.test.ts,137,
+jose,JOSE-012,Passed,ai-os/ai-base/plugins/auth/src/keys.ts,15,
+jose,JOSE-012,Passed,ai-os/ai-base/plugins/auth/src/keys.ts,16,
+jose,JOSE-012,Passed,ai-os/ai-base/plugins/auth/src/tokens.ts,96,
+jose,JOSE-012,Passed,ai-os/ai-base/plugins/auth/test/flow.test.ts,88,
+jose,JOSE-012,Passed,ai-os/ai-base/plugins/portal/src/oidc.ts,104,
+jose,JOSE-012,Passed,ai-os/ai-base/plugins/portal/test/oidc.test.ts,99,
+jose,JOSE-012,Passed,ai-os/ai-base/src/auth/signed-token.ts,50,
+jose,JOSE-013,Passed,ai-os/ai-base/plugins/auth/src/tokens.ts,83,
+jose,JOSE-013,Passed,ai-os/ai-base/plugins/auth/src/tokens.ts,204,
+jose,JOSE-013,Passed,ai-os/ai-base/plugins/portal/test/oidc.test.ts,100,
+jose,JOSE-013,Passed,ai-os/ai-base/plugins/portal/test/oidc.test.ts,123,
+jose,JOSE-013,Passed,ai-os/ai-base/plugins/portal/test/oidc.test.ts,137,
+pg,PG-003,Passed,ai-os/ai-base/package.json,1,
+pg,PG-003,Passed,ai-os/ai-flows/package.json,1,
+pg,PG-003,Passed,ai-os/ai-ui/package.json,1,
+pg-boss,PGBOSS-001,Passed,ai-os/ai-base/src/cron/job-queue.ts,33,
+pg-boss,PGBOSS-002,Passed,ai-os/ai-base/src/cron/job-queue.ts,61,
+pg-boss,PGBOSS-002,Passed,ai-os/ai-base/src/cron/job-queue.ts,73,
+pg-boss,PGBOSS-003,Passed,ai-os/ai-base/src/cron/job-queue.ts,45,
+pg-boss,PGBOSS-003,Passed,ai-os/ai-base/src/cron/job-queue.ts,52,
+pg-boss,PGBOSS-006,Passed,ai-os/ai-base/package.json,1,
+pg-boss,PGBOSS-007,Passed,ai-os/ai-base/src/cron/job-queue.ts,61,
+pg-boss,PGBOSS-007,Open,ai-os/ai-base/src/cron/job-queue.ts,73,Unresolved argument of pg-boss#PgBoss
+pg-boss,PGBOSS-008,Passed,ai-os/ai-base/src/cron/job-queue.ts,61,
+pg-boss,PGBOSS-008,Passed,ai-os/ai-base/src/cron/job-queue.ts,73,
+vite,VITE-005,Not applicable,ai-os/ai-base/plugins/web-ui/package.json,1,
+zod,ZOD-027,Passed,ai-os/ai-memory/agent/subagents/coverage-auditor/tools/wiki_candidates.ts,17,
+zod,ZOD-027,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_step.ts,20,
+zod,ZOD-027,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,18,
+zod,ZOD-027,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,26,
+zod,ZOD-027,Passed,ai-os/ai-memory/agent/subagents/librarian/tools/wiki_candidates.ts,17,
+zod,ZOD-027,Passed,ai-os/ai-memory/agent/tools/wiki_lint.ts,17,
+zod,ZOD-027,Passed,packages/ai-sdk/src/bench.ts,86,
+zod,ZOD-027,Passed,packages/ai-sdk/src/bench.ts,94,
+zod,ZOD-027,Passed,packages/ai-sdk/src/bench.ts,102,
+zod,ZOD-027,Passed,packages/ai-sdk/src/bench.ts,114,
+zod,ZOD-029,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,24,
+zod,ZOD-031,Passed,ai-os/ai-memory/agent/subagents/coverage-auditor/tools/wiki_candidates.ts,19,
+zod,ZOD-031,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,22,
+zod,ZOD-031,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,23,
+zod,ZOD-031,Passed,ai-os/ai-memory/agent/subagents/librarian/tools/wiki_candidates.ts,19,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/coverage-auditor/tools/wiki_candidates.ts,18,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/coverage-auditor/tools/wiki_candidates.ts,19,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/coverage-auditor/tools/wiki_candidates.ts,20,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_step.ts,21,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_step.ts,22,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_step.ts,23,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_step.ts,29,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_step.ts,30,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,19,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,20,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,21,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,22,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,23,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,25,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,26,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,26,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,26,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,27,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,28,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,29,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/indexer/tools/wiki_write_note.ts,35,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/librarian/tools/wiki_candidates.ts,18,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/librarian/tools/wiki_candidates.ts,19,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/subagents/librarian/tools/wiki_candidates.ts,20,
+zod,ZOD-056,Passed,ai-os/ai-memory/agent/tools/wiki_lint.ts,17,
+zod,ZOD-056,Passed,packages/ai-sdk/src/bench.ts,86,
+zod,ZOD-056,Passed,packages/ai-sdk/src/bench.ts,94,
+zod,ZOD-056,Passed,packages/ai-sdk/src/bench.ts,102,
+zod,ZOD-056,Passed,packages/ai-sdk/src/bench.ts,102,
+zod,ZOD-056,Passed,packages/ai-sdk/src/bench.ts,102,
+zod,ZOD-056,Passed,packages/ai-sdk/src/bench.ts,114,
+zod,ZOD-056,Passed,packages/ai-sdk/src/bench.ts,114,

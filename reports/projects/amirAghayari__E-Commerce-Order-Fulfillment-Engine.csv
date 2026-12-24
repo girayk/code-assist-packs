@@ -1,0 +1,537 @@
+library,rule,outcome,file,line,reason
+ioredis,IOREDIS-009,Open,src/shared/redis/redis.provider.ts,10,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-010,Open,src/shared/redis/redis.provider.ts,10,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-011,Not applicable,src/shared/redis/redis.provider.ts,10,
+ioredis,IOREDIS-016,Open,src/shared/redis/redis.provider.ts,10,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-017,Open,src/shared/redis/redis.provider.ts,10,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-019,Open,src/shared/redis/redis.provider.ts,10,Cannot verify ioredis#Redis himportFieldsets
+@nestjs/core,NEST-CIRC-002,Open,src/shared/redis/redis.module.ts,5,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,src/shared/redis/redis.module.ts,5,Unresolved factory cycle
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,33,
+@nestjs/config,NEST-CONFIG-001,Passed,src/modules/expirations/expiration.integration.spec.ts,91,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,33,
+@nestjs/config,NEST-CONFIG-004,Passed,src/modules/expirations/expiration.integration.spec.ts,91,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,33,
+@nestjs/config,NEST-CONFIG-005,Passed,src/modules/expirations/expiration.integration.spec.ts,91,
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/catalog-inventory/presentation/catalog-inventory.controller.ts,30,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/health/health.controller.ts,13,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/orders/presentation/orders.controller.ts,26,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/payments-wallet/presentation/payments.controller.ts,22,
+@nestjs/core,NEST-CTRL-002,Passed,src/modules/payments-wallet/presentation/wallets.controller.ts,23,
+@nestjs/core,NEST-DI-001,Open,src/shared/redis/redis.provider.ts,8,unavailable value ConfigService at src/shared/redis/redis.provider.ts:8
+@nestjs/core,NEST-DI-006,Passed,src/app.controller.ts,8,
+@nestjs/core,NEST-DI-006,Passed,src/modules/catalog-inventory/application/catalog-inventory.service.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/modules/catalog-inventory/application/catalog-inventory.service.ts,24,
+@nestjs/core,NEST-DI-006,Open,src/modules/catalog-inventory/infrastructure/product.repository.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/modules/catalog-inventory/infrastructure/stock-reservation.repository.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/catalog-inventory/infrastructure/stock-reservation.repository.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/modules/catalog-inventory/listeners/catalog-inventory.listener.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/modules/catalog-inventory/listeners/catalog-inventory.listener.ts,19,
+@nestjs/core,NEST-DI-006,Passed,src/modules/catalog-inventory/listeners/catalog-pricing.listener.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/modules/catalog-inventory/presentation/catalog-inventory.controller.ts,40,
+@nestjs/core,NEST-DI-006,Passed,src/modules/engagement/application/engagement.service.ts,12,
+@nestjs/core,NEST-DI-006,Open,src/modules/engagement/infrastructure/engagement.repository.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/engagement/infrastructure/engagement.repository.ts,18,
+@nestjs/core,NEST-DI-006,Passed,src/modules/engagement/listeners/engagement.listener.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/modules/expirations/application/expirations.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/modules/expirations/application/expirations.service.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/expirations/listeners/expirations.listener.ts,14,
+@nestjs/core,NEST-DI-006,Passed,src/modules/expirations/processors/order-expiration.processor.ts,16,
+@nestjs/core,NEST-DI-006,Open,src/modules/health/health.controller.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/health/health.controller.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/application/orders.service.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/application/orders.service.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/application/orders.service.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/infrastructure/catalog-pricing.adapter.ts,11,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/infrastructure/order-payment-claim.adapter.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/modules/orders/infrastructure/orders.repository.ts,52,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/infrastructure/orders.repository.ts,53,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/listeners/orders-inventory.listener.ts,12,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/listeners/orders-payment.listener.ts,23,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/orders.module.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/orders.module.ts,37,
+@nestjs/core,NEST-DI-006,Passed,src/modules/orders/presentation/orders.controller.ts,36,
+@nestjs/core,NEST-DI-006,Passed,src/modules/payments-wallet/application/payments-wallet.service.ts,38,
+@nestjs/core,NEST-DI-006,Passed,src/modules/payments-wallet/application/payments-wallet.service.ts,39,
+@nestjs/core,NEST-DI-006,Open,src/modules/payments-wallet/infrastructure/wallet-payments.repository.ts,33,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/payments-wallet/infrastructure/wallet-payments.repository.ts,34,
+@nestjs/core,NEST-DI-006,Passed,src/modules/payments-wallet/listeners/payments-compensation.listener.ts,13,
+@nestjs/core,NEST-DI-006,Passed,src/modules/payments-wallet/presentation/payments.controller.ts,32,
+@nestjs/core,NEST-DI-006,Passed,src/modules/payments-wallet/presentation/wallets.controller.ts,33,
+@nestjs/core,NEST-DI-006,Passed,src/modules/shipping/application/shipping.service.ts,10,
+@nestjs/core,NEST-DI-006,Passed,src/modules/shipping/application/shipping.service.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/modules/shipping/infrastructure/shipments.repository.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/modules/shipping/listeners/shipping.listener.ts,9,
+@nestjs/core,NEST-DI-006,Open,src/shared/events/event-bus.service.ts,142,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shared/events/event-bus.service.ts,143,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/shared/events/event-bus.service.ts,145,
+@nestjs/core,NEST-DI-006,Open,src/shared/idempotency/idempotency.service.ts,6,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shared/redis/redis.provider.ts,8,unavailable value ConfigService at src/shared/redis/redis.provider.ts:8
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/application/catalog-inventory.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/application/catalog-inventory.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/infrastructure/product.repository.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/infrastructure/stock-reservation.repository.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/infrastructure/stock-reservation.repository.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/listeners/catalog-inventory.listener.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/listeners/catalog-inventory.listener.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/listeners/catalog-pricing.listener.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/modules/catalog-inventory/presentation/catalog-inventory.controller.ts,40,
+@nestjs/core,NEST-DI-009,Passed,src/modules/engagement/application/engagement.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/modules/engagement/infrastructure/engagement.repository.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/modules/engagement/infrastructure/engagement.repository.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/modules/engagement/listeners/engagement.listener.ts,14,
+@nestjs/core,NEST-DI-009,Open,src/modules/expirations/application/expirations.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/modules/expirations/application/expirations.service.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/modules/expirations/listeners/expirations.listener.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/modules/expirations/processors/order-expiration.processor.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/modules/health/health.controller.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/modules/health/health.controller.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/application/orders.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/application/orders.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/application/orders.service.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/infrastructure/catalog-pricing.adapter.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/infrastructure/order-payment-claim.adapter.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/infrastructure/orders.repository.ts,52,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/infrastructure/orders.repository.ts,53,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/listeners/orders-inventory.listener.ts,12,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/listeners/orders-payment.listener.ts,23,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/orders.module.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/orders.module.ts,37,
+@nestjs/core,NEST-DI-009,Passed,src/modules/orders/presentation/orders.controller.ts,36,
+@nestjs/core,NEST-DI-009,Passed,src/modules/payments-wallet/application/payments-wallet.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,src/modules/payments-wallet/application/payments-wallet.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,src/modules/payments-wallet/infrastructure/wallet-payments.repository.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/modules/payments-wallet/infrastructure/wallet-payments.repository.ts,34,
+@nestjs/core,NEST-DI-009,Passed,src/modules/payments-wallet/listeners/payments-compensation.listener.ts,13,
+@nestjs/core,NEST-DI-009,Passed,src/modules/payments-wallet/presentation/payments.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,src/modules/payments-wallet/presentation/wallets.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,src/modules/shipping/application/shipping.service.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/modules/shipping/application/shipping.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/modules/shipping/infrastructure/shipments.repository.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/modules/shipping/listeners/shipping.listener.ts,9,
+@nestjs/core,NEST-DI-009,Passed,src/shared/events/event-bus.service.ts,142,
+@nestjs/core,NEST-DI-009,Passed,src/shared/events/event-bus.service.ts,143,
+@nestjs/core,NEST-DI-009,Passed,src/shared/events/event-bus.service.ts,145,
+@nestjs/core,NEST-DI-009,Passed,src/shared/idempotency/idempotency.service.ts,6,
+@nestjs/core,NEST-DI-009,Open,src/shared/redis/redis.provider.ts,8,unavailable value ConfigService at src/shared/redis/redis.provider.ts:8
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/catalog-inventory/listeners/catalog-inventory.listener.ts,22,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/catalog-inventory/listeners/catalog-inventory.listener.ts,55,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/catalog-inventory/listeners/catalog-inventory.listener.ts,60,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/catalog-inventory/listeners/catalog-pricing.listener.ts,14,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/engagement/listeners/engagement.listener.ts,16,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/engagement/listeners/engagement.listener.ts,21,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/engagement/listeners/engagement.listener.ts,26,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/engagement/listeners/engagement.listener.ts,31,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/expirations/listeners/expirations.listener.ts,16,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/expirations/listeners/expirations.listener.ts,21,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/expirations/listeners/expirations.listener.ts,31,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/expirations/listeners/expirations.listener.ts,36,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-inventory.listener.ts,14,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-inventory.listener.ts,21,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-inventory.listener.ts,28,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,25,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,37,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,47,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,62,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,74,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,79,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,89,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/orders/listeners/orders-payment.listener.ts,96,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/payments-wallet/listeners/payments-compensation.listener.ts,15,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/payments-wallet/listeners/payments-compensation.listener.ts,20,
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/modules/shipping/listeners/shipping.listener.ts,11,
+@nestjs/core,NEST-GUARD-001,Passed,src/modules/payments-wallet/presentation/payments.controller.ts,35,
+@nestjs/core,NEST-GUARD-001,Passed,src/modules/payments-wallet/presentation/wallets.controller.ts,36,
+@nestjs/core,NEST-LIFE-001,Passed,src/main.ts,15,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,53,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,54,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,55,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,58,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,59,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,60,
+@nestjs/core,NEST-MOD-001,Open,src/modules/catalog-inventory/catalog-inventory.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,17,
+@nestjs/core,NEST-MOD-001,Open,src/modules/engagement/engagement.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/modules/engagement/engagement.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/engagement/engagement.module.ts,18,
+@nestjs/core,NEST-MOD-001,Open,src/modules/expirations/expirations.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/modules/expirations/expirations.module.ts,12,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-001,Open,src/modules/orders/orders.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/modules/orders/orders.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/orders/orders.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,src/modules/payments-wallet/payments-wallet.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/modules/payments-wallet/payments-wallet.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,src/modules/payments-wallet/payments-wallet.module.ts,23,
+@nestjs/core,NEST-MOD-001,Open,src/modules/shipping/shipping.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/modules/shipping/shipping.module.ts,10,
+@nestjs/core,NEST-MOD-001,Open,src/shared/database/database.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/events/events.module.ts,6,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,53,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,54,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,55,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,58,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,59,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,60,
+@nestjs/core,NEST-MOD-002,Open,src/modules/catalog-inventory/catalog-inventory.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,17,
+@nestjs/core,NEST-MOD-002,Open,src/modules/engagement/engagement.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/modules/engagement/engagement.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/engagement/engagement.module.ts,18,
+@nestjs/core,NEST-MOD-002,Open,src/modules/expirations/expirations.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/modules/expirations/expirations.module.ts,12,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-002,Open,src/modules/orders/orders.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/modules/orders/orders.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/orders/orders.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,src/modules/payments-wallet/payments-wallet.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/modules/payments-wallet/payments-wallet.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,src/modules/payments-wallet/payments-wallet.module.ts,23,
+@nestjs/core,NEST-MOD-002,Open,src/modules/shipping/shipping.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/modules/shipping/shipping.module.ts,10,
+@nestjs/core,NEST-MOD-002,Open,src/shared/database/database.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/events/events.module.ts,6,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,39,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,53,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,54,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,55,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,58,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,59,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,60,
+@nestjs/core,NEST-MOD-003,Open,src/modules/catalog-inventory/catalog-inventory.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,17,
+@nestjs/core,NEST-MOD-003,Open,src/modules/engagement/engagement.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/modules/engagement/engagement.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/engagement/engagement.module.ts,18,
+@nestjs/core,NEST-MOD-003,Open,src/modules/expirations/expirations.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/modules/expirations/expirations.module.ts,12,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-003,Open,src/modules/orders/orders.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/modules/orders/orders.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/orders/orders.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,src/modules/payments-wallet/payments-wallet.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/modules/payments-wallet/payments-wallet.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,src/modules/payments-wallet/payments-wallet.module.ts,23,
+@nestjs/core,NEST-MOD-003,Open,src/modules/shipping/shipping.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/modules/shipping/shipping.module.ts,10,
+@nestjs/core,NEST-MOD-003,Open,src/shared/database/database.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/events/events.module.ts,6,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,53,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,54,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,55,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,58,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,59,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,60,
+@nestjs/core,NEST-MOD-004,Open,src/modules/catalog-inventory/catalog-inventory.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,17,
+@nestjs/core,NEST-MOD-004,Open,src/modules/engagement/engagement.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/modules/engagement/engagement.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/engagement/engagement.module.ts,18,
+@nestjs/core,NEST-MOD-004,Open,src/modules/expirations/expirations.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/modules/expirations/expirations.module.ts,12,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-004,Open,src/modules/orders/orders.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/modules/orders/orders.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/orders/orders.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,src/modules/payments-wallet/payments-wallet.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/modules/payments-wallet/payments-wallet.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,src/modules/payments-wallet/payments-wallet.module.ts,23,
+@nestjs/core,NEST-MOD-004,Open,src/modules/shipping/shipping.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/modules/shipping/shipping.module.ts,10,
+@nestjs/core,NEST-MOD-004,Open,src/shared/database/database.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/events/events.module.ts,6,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,37,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,38,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,39,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,52,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,53,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,54,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,55,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,56,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,57,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,58,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,59,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,60,
+@nestjs/core,NEST-MOD-005,Open,src/modules/catalog-inventory/catalog-inventory.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,17,
+@nestjs/core,NEST-MOD-005,Open,src/modules/engagement/engagement.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/modules/engagement/engagement.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/engagement/engagement.module.ts,18,
+@nestjs/core,NEST-MOD-005,Open,src/modules/expirations/expirations.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/modules/expirations/expirations.module.ts,12,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/health/health.module.ts,7,
+@nestjs/core,NEST-MOD-005,Open,src/modules/orders/orders.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/modules/orders/orders.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/orders/orders.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,src/modules/payments-wallet/payments-wallet.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/modules/payments-wallet/payments-wallet.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,src/modules/payments-wallet/payments-wallet.module.ts,23,
+@nestjs/core,NEST-MOD-005,Open,src/modules/shipping/shipping.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/modules/shipping/shipping.module.ts,10,
+@nestjs/core,NEST-MOD-005,Open,src/shared/database/database.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/events/events.module.ts,6,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,63,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/engagement/engagement.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/engagement/engagement.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/engagement/engagement.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/expirations/expirations.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/expirations/expirations.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/expirations/expirations.module.ts,17,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,31,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/orders/orders.module.ts,35,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/payments-wallet/payments-wallet.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/payments-wallet/payments-wallet.module.ts,28,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/payments-wallet/payments-wallet.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/payments-wallet/payments-wallet.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/shipping/shipping.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/shipping/shipping.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/modules/shipping/shipping.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/shared/events/events.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/shared/idempotency/idempotency.module.ts,5,
+@nestjs/core,NEST-MOD-006,Passed,src/shared/redis/redis.module.ts,5,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,62,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/catalog-inventory/catalog-inventory.module.ts,19,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/health/health.module.ts,8,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/orders/orders.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/payments-wallet/payments-wallet.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,src/modules/payments-wallet/payments-wallet.module.ts,25,
+@nestjs/core,NEST-MOD-008,Passed,src/modules/orders/orders.module.ts,40,
+@nestjs/core,NEST-MOD-008,Passed,src/shared/events/events.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,src/shared/idempotency/idempotency.module.ts,6,
+@nestjs/core,NEST-MOD-008,Passed,src/shared/redis/redis.module.ts,6,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/main.ts,25,
+@nestjs/core,NEST-PIPE-001,Open,src/modules/catalog-inventory/presentation/catalog-inventory.controller.ts,32,Unproven argument context
+@nestjs/core,NEST-PIPE-001,Open,src/modules/orders/presentation/orders.controller.ts,28,Unproven argument context
+@nestjs/core,NEST-PIPE-001,Open,src/modules/payments-wallet/presentation/payments.controller.ts,24,Unproven argument context
+@nestjs/core,NEST-PIPE-001,Open,src/modules/payments-wallet/presentation/wallets.controller.ts,25,Unproven argument context
+@nestjs/core,NEST-PRV-001,Passed,src/modules/orders/orders.module.ts,31,
+@nestjs/core,NEST-PRV-001,Passed,src/modules/orders/orders.module.ts,35,
+@nestjs/core,NEST-PRV-001,Passed,src/shared/redis/redis.module.ts,5,
+@nestjs/bullmq,NEST-QUEUE-001,Open,src/modules/expirations/processors/order-expiration.processor.ts,13,Unresolved participant shape
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/modules/expirations/application/expirations.service.ts,21,
+@nestjs/bullmq,NEST-QUEUE-005,Passed,src/modules/expirations/expirations.module.ts,11,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,src/app.module.ts,39,
+@nestjs/bullmq,NEST-QUEUE-006,Passed,src/modules/expirations/expiration.integration.spec.ts,110,
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,src/app.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/engagement/listeners/engagement.listener.spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/expirations/application/expirations.service.spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/expirations/expiration.integration.spec.ts,89,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/expirations/processors/order-expiration.processor.spec.ts,15,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/health/health.controller.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/health/health.controller.spec.ts,29,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/orders/application/orders-inventory.integration.spec.ts,76,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/orders/application/orders.service.spec.ts,54,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/orders/application/orders.service.spec.ts,124,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/orders/infrastructure/catalog-pricing.adapter.spec.ts,17,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/orders/infrastructure/catalog-pricing.adapter.spec.ts,42,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/orders/presentation/orders.controller.spec.ts,30,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,84,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,33,
+@nestjs/testing,NEST-TEST-002,Passed,src/modules/shipping/application/shipping.integration.spec.ts,83,
+@nestjs/testing,NEST-TEST-002,Passed,src/shared/events/event-bus.service.spec.ts,30,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/modules/catalog-inventory/infrastructure/product.repository.ts,9,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/modules/catalog-inventory/infrastructure/product.repository.ts,9,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/shared/database/database.module.ts,7,
+@nestjs/core,NEST-VALIDATE-002,Open,src/modules/catalog-inventory/presentation/catalog-inventory.controller.ts,33,Unresolved argument of @nestjs/common#ValidationPipe
+@nestjs/core,NEST-VALIDATE-002,Open,src/modules/orders/presentation/orders.controller.ts,29,Unresolved argument of @nestjs/common#ValidationPipe
+@nestjs/core,NEST-VALIDATE-002,Open,src/modules/payments-wallet/presentation/payments.controller.ts,25,Unresolved argument of @nestjs/common#ValidationPipe
+@nestjs/core,NEST-VALIDATE-002,Open,src/modules/payments-wallet/presentation/wallets.controller.ts,26,Unresolved argument of @nestjs/common#ValidationPipe
+supertest,SUPERTEST-001,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-001,Passed,src/modules/orders/presentation/orders.controller.spec.ts,70,
+supertest,SUPERTEST-001,Passed,src/modules/orders/presentation/orders.controller.spec.ts,79,
+supertest,SUPERTEST-001,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,57,
+supertest,SUPERTEST-001,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,73,
+supertest,SUPERTEST-001,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,89,
+supertest,SUPERTEST-001,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,96,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,70,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,70,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,70,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,79,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,79,
+supertest,SUPERTEST-004,Passed,src/modules/orders/presentation/orders.controller.spec.ts,79,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,57,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,57,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,57,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,73,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,73,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,73,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,89,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,89,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,89,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,96,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,96,
+supertest,SUPERTEST-004,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,96,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-007,Passed,src/modules/orders/presentation/orders.controller.spec.ts,70,
+supertest,SUPERTEST-007,Passed,src/modules/orders/presentation/orders.controller.spec.ts,79,
+supertest,SUPERTEST-007,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,57,
+supertest,SUPERTEST-007,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,73,
+supertest,SUPERTEST-007,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,89,
+supertest,SUPERTEST-007,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,96,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-009,Passed,src/modules/orders/presentation/orders.controller.spec.ts,49,
+supertest,SUPERTEST-009,Passed,src/modules/orders/presentation/orders.controller.spec.ts,70,
+supertest,SUPERTEST-009,Passed,src/modules/orders/presentation/orders.controller.spec.ts,79,
+supertest,SUPERTEST-009,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,57,
+supertest,SUPERTEST-009,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,73,
+supertest,SUPERTEST-009,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,89,
+supertest,SUPERTEST-009,Passed,src/modules/payments-wallet/presentation/payments-wallet.controller.spec.ts,96,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+typeorm,TYPEORM-007,Open,src/modules/orders/infrastructure/orders.repository.ts,179,Cannot verify typeorm#DataSource.getRepository where
+typeorm,TYPEORM-008,Open,src/modules/orders/infrastructure/orders.repository.ts,359,Cannot verify typeorm#EntityManager where
+typeorm,TYPEORM-009,Open,src/modules/catalog-inventory/infrastructure/product.repository.ts,41,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/modules/catalog-inventory/infrastructure/product.repository.ts,48,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,src/modules/orders/infrastructure/orders.repository.spec.ts,172,Unresolved argument of typeorm#DataSource.getRepository
+typeorm,TYPEORM-009,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,210,Unresolved argument of typeorm#DataSource.getRepository
+typeorm,TYPEORM-009,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,224,Unresolved argument of typeorm#DataSource.getRepository
+typeorm,TYPEORM-010,Open,src/modules/orders/infrastructure/orders.repository.ts,383,Unresolved argument of typeorm#EntityManager
+typeorm,TYPEORM-011,Open,src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts,33,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts,75,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts,117,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts,185,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/expirations/expiration.integration.spec.ts,130,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/health/health.controller.ts,26,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/orders/application/orders-inventory.integration.spec.ts,97,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/orders/application/orders-inventory.integration.spec.ts,154,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/orders/application/orders-inventory.integration.spec.ts,184,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/orders/infrastructure/orders.repository.spec.ts,112,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/orders/infrastructure/orders.repository.ts,135,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,111,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,158,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,189,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,235,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,241,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,278,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,319,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,408,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,431,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/shipping/application/shipping.integration.spec.ts,109,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/shipping/application/shipping.integration.spec.ts,115,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/shipping/application/shipping.integration.spec.ts,183,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/shipping/application/shipping.integration.spec.ts,196,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/shipping/application/shipping.integration.spec.ts,201,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/shipping/application/shipping.integration.spec.ts,268,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/modules/shipping/application/shipping.integration.spec.ts,299,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-bus.service.ts,389,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,51,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,67,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,76,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,95,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,96,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,163,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,215,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,247,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,254,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,318,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,338,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,347,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,361,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,394,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,406,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,413,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/shared/events/event-delivery.integration.spec.ts,418,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts,28,
+typeorm,TYPEORM-013,Passed,src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts,36,
+typeorm,TYPEORM-013,Passed,src/modules/catalog-inventory/application/catalog-inventory.service.spec.ts,83,
+typeorm,TYPEORM-013,Passed,src/modules/expirations/expiration.integration.spec.ts,53,
+typeorm,TYPEORM-013,Passed,src/modules/expirations/expiration.integration.spec.ts,65,
+typeorm,TYPEORM-013,Passed,src/modules/expirations/expiration.integration.spec.ts,147,
+typeorm,TYPEORM-013,Passed,src/modules/orders/application/orders-inventory.integration.spec.ts,41,
+typeorm,TYPEORM-013,Passed,src/modules/orders/application/orders-inventory.integration.spec.ts,52,
+typeorm,TYPEORM-013,Passed,src/modules/orders/application/orders-inventory.integration.spec.ts,124,
+typeorm,TYPEORM-013,Passed,src/modules/orders/infrastructure/orders.repository.spec.ts,26,
+typeorm,TYPEORM-013,Passed,src/modules/orders/infrastructure/orders.repository.spec.ts,37,
+typeorm,TYPEORM-013,Passed,src/modules/orders/infrastructure/orders.repository.spec.ts,66,
+typeorm,TYPEORM-013,Passed,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,43,
+typeorm,TYPEORM-013,Passed,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,61,
+typeorm,TYPEORM-013,Passed,src/modules/payments-wallet/application/payments-wallet.integration.spec.ts,122,
+typeorm,TYPEORM-013,Passed,src/modules/shipping/application/shipping.integration.spec.ts,40,
+typeorm,TYPEORM-013,Passed,src/modules/shipping/application/shipping.integration.spec.ts,58,
+typeorm,TYPEORM-013,Passed,src/modules/shipping/application/shipping.integration.spec.ts,136,
+typeorm,TYPEORM-013,Passed,src/shared/database/data-source.ts,5,
+typeorm,TYPEORM-013,Passed,src/shared/events/event-delivery.integration.spec.ts,34,
+typeorm,TYPEORM-013,Passed,src/shared/events/event-delivery.integration.spec.ts,42,
+typeorm,TYPEORM-013,Passed,src/shared/events/event-delivery.integration.spec.ts,113,
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld
+typeorm,TYPEORM-011,Failed,,,location withheld

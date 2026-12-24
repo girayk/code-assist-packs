@@ -1,0 +1,794 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/upload-persona-assets.ts,129,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/multi/storage/s3.ts,40,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/multi/storage/s3.ts,52,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/multi/storage/s3.ts,67,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/multi/storage/s3.ts,77,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,scripts/upload-persona-assets.ts,129,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/multi/storage/s3.ts,40,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/multi/storage/s3.ts,52,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/multi/storage/s3.ts,67,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/multi/storage/s3.ts,77,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,scripts/upload-persona-assets.ts,128,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/multi/storage/s3.ts,39,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/multi/storage/s3.ts,51,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,src/multi/storage/s3.ts,66,
+@aws-sdk/client-s3,AWS-S3-007,Passed,scripts/upload-persona-assets.ts,119,
+@aws-sdk/client-s3,AWS-S3-007,Passed,src/multi/storage/s3.ts,26,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,scripts/upload-persona-assets.ts,119,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,src/multi/storage/s3.ts,26,
+openai,OPENAI-002,Not applicable,src/core/llm/providers/openrouter.ts,115,
+openai,OPENAI-003,Not applicable,src/core/llm/providers/openrouter.ts,115,
+openai,OPENAI-006,Not applicable,src/core/llm/providers/openrouter.ts,126,
+openai,OPENAI-006,Not applicable,src/core/llm/providers/openrouter.ts,150,
+pg,PG-002,Passed,scripts/embed-conversation-history.mjs,51,
+pg,PG-002,Passed,scripts/embed-conversation-history.mjs,68,
+pg,PG-002,Open,tests/multi/auth/tg-link-repo.test.ts,15,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/auth/tg-link-repo.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/auth/tg-link-repo.test.ts,58,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/auth/tg-link-repo.test.ts,74,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/auth/tg-link-repo.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/db/migrate.test.ts,13,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/db/migrate.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/db/migrate.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/db/rls.test.ts,16,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/db/rls.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/e2e/tg-link-flow.test.ts,94,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/e2e/tg-link-flow.test.ts,112,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/e2e/tg-link-flow.test.ts,113,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/e2e/tg-link-flow.test.ts,165,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/e2e/tg-link-flow.test.ts,206,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/feedback/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/feedback/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/linking/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/linking/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/memory/conversation-repo-embedding.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/memory/conversation-repo-embedding.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/memory/conversation-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/memory/conversation-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/memory/facts-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/memory/facts-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/oauth/repo.test.ts,22,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/oauth/repo.test.ts,35,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/personas/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/personas/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/reminders/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/reminders/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/workspaces/repo.test.ts,17,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/workspaces/repo.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/workspaces/repo.test.ts,90,Unresolved argument of pg#Pool
+pg,PG-002,Open,tests/multi/workspaces/repo.test.ts,99,Unresolved argument of pg#Pool
+pg,PG-005,Passed,scripts/embed-conversation-history.mjs,51,
+pg,PG-005,Passed,scripts/embed-conversation-history.mjs,68,
+pg,PG-005,Open,tests/multi/auth/tg-link-repo.test.ts,15,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/auth/tg-link-repo.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/auth/tg-link-repo.test.ts,58,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/auth/tg-link-repo.test.ts,74,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/auth/tg-link-repo.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/db/migrate.test.ts,13,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/db/migrate.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/db/migrate.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/db/rls.test.ts,16,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/db/rls.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/e2e/tg-link-flow.test.ts,94,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/e2e/tg-link-flow.test.ts,112,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/e2e/tg-link-flow.test.ts,113,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/e2e/tg-link-flow.test.ts,165,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/e2e/tg-link-flow.test.ts,206,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/feedback/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/feedback/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/linking/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/linking/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/memory/conversation-repo-embedding.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/memory/conversation-repo-embedding.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/memory/conversation-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/memory/conversation-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/memory/facts-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/memory/facts-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/oauth/repo.test.ts,22,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/oauth/repo.test.ts,35,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/personas/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/personas/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/reminders/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/reminders/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/workspaces/repo.test.ts,17,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/workspaces/repo.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/workspaces/repo.test.ts,90,Unresolved argument of pg#Pool
+pg,PG-005,Open,tests/multi/workspaces/repo.test.ts,99,Unresolved argument of pg#Pool
+pg,PG-006,Passed,scripts/embed-conversation-history.mjs,51,
+pg,PG-006,Passed,scripts/embed-conversation-history.mjs,68,
+pg,PG-006,Open,tests/multi/auth/tg-link-repo.test.ts,15,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/auth/tg-link-repo.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/auth/tg-link-repo.test.ts,58,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/auth/tg-link-repo.test.ts,74,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/auth/tg-link-repo.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/db/migrate.test.ts,13,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/db/migrate.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/db/migrate.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/db/rls.test.ts,16,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/db/rls.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/e2e/tg-link-flow.test.ts,94,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/e2e/tg-link-flow.test.ts,112,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/e2e/tg-link-flow.test.ts,113,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/e2e/tg-link-flow.test.ts,165,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/e2e/tg-link-flow.test.ts,206,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/feedback/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/feedback/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/linking/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/linking/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/memory/conversation-repo-embedding.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/memory/conversation-repo-embedding.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/memory/conversation-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/memory/conversation-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/memory/facts-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/memory/facts-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/oauth/repo.test.ts,22,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/oauth/repo.test.ts,35,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/personas/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/personas/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/reminders/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/reminders/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/workspaces/repo.test.ts,17,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/workspaces/repo.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/workspaces/repo.test.ts,90,Unresolved argument of pg#Pool
+pg,PG-006,Open,tests/multi/workspaces/repo.test.ts,99,Unresolved argument of pg#Pool
+pg,PG-008,Not applicable,scripts/embed-conversation-history.mjs,51,
+pg,PG-008,Not applicable,scripts/embed-conversation-history.mjs,68,
+pg,PG-008,Open,tests/multi/auth/tg-link-repo.test.ts,15,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/auth/tg-link-repo.test.ts,25,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/auth/tg-link-repo.test.ts,58,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/auth/tg-link-repo.test.ts,74,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/auth/tg-link-repo.test.ts,87,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/db/migrate.test.ts,13,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/db/migrate.test.ts,27,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/db/migrate.test.ts,30,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/db/rls.test.ts,16,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/db/rls.test.ts,25,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/e2e/tg-link-flow.test.ts,94,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/e2e/tg-link-flow.test.ts,112,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/e2e/tg-link-flow.test.ts,113,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/e2e/tg-link-flow.test.ts,165,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/e2e/tg-link-flow.test.ts,206,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/feedback/repo.test.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/feedback/repo.test.ts,29,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/linking/repo.test.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/linking/repo.test.ts,29,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/memory/conversation-repo-embedding.test.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/memory/conversation-repo-embedding.test.ts,30,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/memory/conversation-repo.test.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/memory/conversation-repo.test.ts,29,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/memory/facts-repo.test.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/memory/facts-repo.test.ts,29,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/oauth/repo.test.ts,22,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/oauth/repo.test.ts,35,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/personas/repo.test.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/personas/repo.test.ts,29,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/reminders/repo.test.ts,18,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/reminders/repo.test.ts,29,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/workspaces/repo.test.ts,17,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/workspaces/repo.test.ts,27,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/workspaces/repo.test.ts,90,Cannot verify pg#Pool text
+pg,PG-008,Open,tests/multi/workspaces/repo.test.ts,99,Cannot verify pg#Pool text
+pg,PG-009,Passed,scripts/embed-conversation-history.mjs,51,
+pg,PG-009,Passed,scripts/embed-conversation-history.mjs,68,
+pg,PG-009,Not applicable,tests/multi/auth/tg-link-repo.test.ts,15,
+pg,PG-009,Not applicable,tests/multi/auth/tg-link-repo.test.ts,25,
+pg,PG-009,Not applicable,tests/multi/auth/tg-link-repo.test.ts,58,
+pg,PG-009,Not applicable,tests/multi/auth/tg-link-repo.test.ts,74,
+pg,PG-009,Not applicable,tests/multi/auth/tg-link-repo.test.ts,87,
+pg,PG-009,Not applicable,tests/multi/db/migrate.test.ts,13,
+pg,PG-009,Not applicable,tests/multi/db/migrate.test.ts,27,
+pg,PG-009,Not applicable,tests/multi/db/migrate.test.ts,30,
+pg,PG-009,Not applicable,tests/multi/db/rls.test.ts,16,
+pg,PG-009,Not applicable,tests/multi/db/rls.test.ts,25,
+pg,PG-009,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,94,
+pg,PG-009,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,112,
+pg,PG-009,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,113,
+pg,PG-009,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,165,
+pg,PG-009,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,206,
+pg,PG-009,Not applicable,tests/multi/feedback/repo.test.ts,18,
+pg,PG-009,Not applicable,tests/multi/feedback/repo.test.ts,29,
+pg,PG-009,Not applicable,tests/multi/linking/repo.test.ts,18,
+pg,PG-009,Not applicable,tests/multi/linking/repo.test.ts,29,
+pg,PG-009,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,18,
+pg,PG-009,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,30,
+pg,PG-009,Not applicable,tests/multi/memory/conversation-repo.test.ts,18,
+pg,PG-009,Not applicable,tests/multi/memory/conversation-repo.test.ts,29,
+pg,PG-009,Not applicable,tests/multi/memory/facts-repo.test.ts,18,
+pg,PG-009,Not applicable,tests/multi/memory/facts-repo.test.ts,29,
+pg,PG-009,Not applicable,tests/multi/oauth/repo.test.ts,22,
+pg,PG-009,Not applicable,tests/multi/oauth/repo.test.ts,35,
+pg,PG-009,Not applicable,tests/multi/personas/repo.test.ts,18,
+pg,PG-009,Not applicable,tests/multi/personas/repo.test.ts,29,
+pg,PG-009,Not applicable,tests/multi/reminders/repo.test.ts,18,
+pg,PG-009,Not applicable,tests/multi/reminders/repo.test.ts,29,
+pg,PG-009,Not applicable,tests/multi/workspaces/repo.test.ts,17,
+pg,PG-009,Not applicable,tests/multi/workspaces/repo.test.ts,27,
+pg,PG-009,Not applicable,tests/multi/workspaces/repo.test.ts,90,
+pg,PG-009,Not applicable,tests/multi/workspaces/repo.test.ts,99,
+pg,PG-010,Passed,scripts/embed-conversation-history.mjs,51,
+pg,PG-010,Passed,scripts/embed-conversation-history.mjs,68,
+pg,PG-010,Open,tests/multi/auth/tg-link-repo.test.ts,15,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/auth/tg-link-repo.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/auth/tg-link-repo.test.ts,58,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/auth/tg-link-repo.test.ts,74,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/auth/tg-link-repo.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/db/migrate.test.ts,13,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/db/migrate.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/db/migrate.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/db/rls.test.ts,16,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/db/rls.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/e2e/tg-link-flow.test.ts,94,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/e2e/tg-link-flow.test.ts,112,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/e2e/tg-link-flow.test.ts,113,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/e2e/tg-link-flow.test.ts,165,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/e2e/tg-link-flow.test.ts,206,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/feedback/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/feedback/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/linking/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/linking/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/memory/conversation-repo-embedding.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/memory/conversation-repo-embedding.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/memory/conversation-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/memory/conversation-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/memory/facts-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/memory/facts-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/oauth/repo.test.ts,22,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/oauth/repo.test.ts,35,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/personas/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/personas/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/reminders/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/reminders/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/workspaces/repo.test.ts,17,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/workspaces/repo.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/workspaces/repo.test.ts,90,Unresolved argument of pg#Pool
+pg,PG-010,Open,tests/multi/workspaces/repo.test.ts,99,Unresolved argument of pg#Pool
+pg,PG-018,Passed,scripts/embed-conversation-history.mjs,84,
+pg,PG-018,Passed,scripts/migrate-single-to-multi.ts,74,
+pg,PG-018,Passed,scripts/smoke-agent.ts,119,
+pg,PG-018,Passed,src/multi/sim/dialogue-sim.ts,379,
+pg,PG-018,Not applicable,tests/multi/auth/tg-link-repo.test.ts,21,
+pg,PG-018,Not applicable,tests/multi/db/migrate.test.ts,17,
+pg,PG-018,Not applicable,tests/multi/db/rls.test.ts,21,
+pg,PG-018,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,108,
+pg,PG-018,Not applicable,tests/multi/feedback/repo.test.ts,25,
+pg,PG-018,Not applicable,tests/multi/linking/repo.test.ts,25,
+pg,PG-018,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,26,
+pg,PG-018,Not applicable,tests/multi/memory/conversation-repo.test.ts,25,
+pg,PG-018,Not applicable,tests/multi/memory/facts-repo.test.ts,25,
+pg,PG-018,Not applicable,tests/multi/oauth/repo.test.ts,29,
+pg,PG-018,Not applicable,tests/multi/personas/repo.test.ts,25,
+pg,PG-018,Not applicable,tests/multi/reminders/repo.test.ts,25,
+pg,PG-018,Not applicable,tests/multi/workspaces/repo.test.ts,23,
+pg,PG-018,Not applicable,tests/multi/workspaces/repo.test.ts,96,
+pg,PG-019,Passed,scripts/embed-conversation-history.mjs,51,
+pg,PG-019,Passed,scripts/embed-conversation-history.mjs,68,
+pg,PG-019,Open,tests/multi/auth/tg-link-repo.test.ts,15,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/auth/tg-link-repo.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/auth/tg-link-repo.test.ts,58,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/auth/tg-link-repo.test.ts,74,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/auth/tg-link-repo.test.ts,87,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/db/migrate.test.ts,13,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/db/migrate.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/db/migrate.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/db/rls.test.ts,16,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/db/rls.test.ts,25,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/e2e/tg-link-flow.test.ts,94,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/e2e/tg-link-flow.test.ts,112,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/e2e/tg-link-flow.test.ts,113,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/e2e/tg-link-flow.test.ts,165,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/e2e/tg-link-flow.test.ts,206,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/feedback/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/feedback/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/linking/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/linking/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/memory/conversation-repo-embedding.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/memory/conversation-repo-embedding.test.ts,30,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/memory/conversation-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/memory/conversation-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/memory/facts-repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/memory/facts-repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/oauth/repo.test.ts,22,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/oauth/repo.test.ts,35,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/personas/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/personas/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/reminders/repo.test.ts,18,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/reminders/repo.test.ts,29,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/workspaces/repo.test.ts,17,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/workspaces/repo.test.ts,27,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/workspaces/repo.test.ts,90,Unresolved argument of pg#Pool
+pg,PG-019,Open,tests/multi/workspaces/repo.test.ts,99,Unresolved argument of pg#Pool
+pg,PG-021,Passed,scripts/embed-conversation-history.mjs,51,
+pg,PG-021,Passed,scripts/embed-conversation-history.mjs,68,
+pg,PG-021,Not applicable,tests/multi/auth/tg-link-repo.test.ts,15,
+pg,PG-021,Not applicable,tests/multi/auth/tg-link-repo.test.ts,25,
+pg,PG-021,Not applicable,tests/multi/auth/tg-link-repo.test.ts,58,
+pg,PG-021,Not applicable,tests/multi/auth/tg-link-repo.test.ts,74,
+pg,PG-021,Not applicable,tests/multi/auth/tg-link-repo.test.ts,87,
+pg,PG-021,Not applicable,tests/multi/db/migrate.test.ts,13,
+pg,PG-021,Not applicable,tests/multi/db/migrate.test.ts,27,
+pg,PG-021,Not applicable,tests/multi/db/migrate.test.ts,30,
+pg,PG-021,Not applicable,tests/multi/db/rls.test.ts,16,
+pg,PG-021,Not applicable,tests/multi/db/rls.test.ts,25,
+pg,PG-021,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,94,
+pg,PG-021,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,112,
+pg,PG-021,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,113,
+pg,PG-021,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,165,
+pg,PG-021,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,206,
+pg,PG-021,Not applicable,tests/multi/feedback/repo.test.ts,18,
+pg,PG-021,Not applicable,tests/multi/feedback/repo.test.ts,29,
+pg,PG-021,Not applicable,tests/multi/linking/repo.test.ts,18,
+pg,PG-021,Not applicable,tests/multi/linking/repo.test.ts,29,
+pg,PG-021,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,18,
+pg,PG-021,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,30,
+pg,PG-021,Not applicable,tests/multi/memory/conversation-repo.test.ts,18,
+pg,PG-021,Not applicable,tests/multi/memory/conversation-repo.test.ts,29,
+pg,PG-021,Not applicable,tests/multi/memory/facts-repo.test.ts,18,
+pg,PG-021,Not applicable,tests/multi/memory/facts-repo.test.ts,29,
+pg,PG-021,Not applicable,tests/multi/oauth/repo.test.ts,22,
+pg,PG-021,Not applicable,tests/multi/oauth/repo.test.ts,35,
+pg,PG-021,Not applicable,tests/multi/personas/repo.test.ts,18,
+pg,PG-021,Not applicable,tests/multi/personas/repo.test.ts,29,
+pg,PG-021,Not applicable,tests/multi/reminders/repo.test.ts,18,
+pg,PG-021,Not applicable,tests/multi/reminders/repo.test.ts,29,
+pg,PG-021,Not applicable,tests/multi/workspaces/repo.test.ts,17,
+pg,PG-021,Not applicable,tests/multi/workspaces/repo.test.ts,27,
+pg,PG-021,Not applicable,tests/multi/workspaces/repo.test.ts,90,
+pg,PG-021,Not applicable,tests/multi/workspaces/repo.test.ts,99,
+pg,PG-022,Passed,scripts/embed-conversation-history.mjs,84,
+pg,PG-022,Passed,scripts/migrate-single-to-multi.ts,74,
+pg,PG-022,Passed,scripts/smoke-agent.ts,119,
+pg,PG-022,Passed,src/multi/sim/dialogue-sim.ts,379,
+pg,PG-022,Not applicable,tests/multi/auth/tg-link-repo.test.ts,21,
+pg,PG-022,Not applicable,tests/multi/db/migrate.test.ts,17,
+pg,PG-022,Not applicable,tests/multi/db/rls.test.ts,21,
+pg,PG-022,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,108,
+pg,PG-022,Not applicable,tests/multi/feedback/repo.test.ts,25,
+pg,PG-022,Not applicable,tests/multi/linking/repo.test.ts,25,
+pg,PG-022,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,26,
+pg,PG-022,Not applicable,tests/multi/memory/conversation-repo.test.ts,25,
+pg,PG-022,Not applicable,tests/multi/memory/facts-repo.test.ts,25,
+pg,PG-022,Not applicable,tests/multi/oauth/repo.test.ts,29,
+pg,PG-022,Not applicable,tests/multi/personas/repo.test.ts,25,
+pg,PG-022,Not applicable,tests/multi/reminders/repo.test.ts,25,
+pg,PG-022,Not applicable,tests/multi/workspaces/repo.test.ts,23,
+pg,PG-022,Not applicable,tests/multi/workspaces/repo.test.ts,96,
+pino,PINO-001,Passed,src/multi/observability/logger.ts,48,
+pino,PINO-001,Passed,tests/multi/observability/instrumentation.test.ts,259,
+pino,PINO-002,Not applicable,src/multi/observability/logger.ts,48,
+pino,PINO-002,Not applicable,tests/multi/observability/instrumentation.test.ts,259,
+pino,PINO-003,Not applicable,src/multi/observability/logger.ts,48,
+pino,PINO-003,Passed,tests/multi/observability/instrumentation.test.ts,259,
+pino,PINO-007,Not applicable,src/multi/observability/logger.ts,48,
+pino,PINO-007,Not applicable,tests/multi/observability/instrumentation.test.ts,259,
+pino,PINO-009,Passed,src/multi/observability/logger.ts,48,
+pino,PINO-009,Passed,tests/multi/observability/instrumentation.test.ts,259,
+pino,PINO-010,Passed,src/multi/observability/logger.ts,48,
+pino,PINO-010,Passed,tests/multi/observability/instrumentation.test.ts,259,
+pino,PINO-011,Passed,src/multi/observability/logger.ts,48,
+pino,PINO-011,Passed,tests/multi/observability/instrumentation.test.ts,259,
+react,REACT-011,Not applicable,betsy-app/src/renderer/chat/useChat.ts,18,
+react,REACT-016,Not applicable,betsy-app/src/renderer/App.tsx,62,
+react,REACT-016,Not applicable,betsy-app/src/renderer/App.tsx,75,
+react,REACT-016,Not applicable,betsy-app/src/renderer/UpdateBanner.tsx,37,
+react,REACT-016,Not applicable,betsy-app/src/renderer/chat/MessageList.tsx,24,
+react,REACT-016,Not applicable,betsy-app/src/renderer/chat/useChat.ts,22,
+react,REACT-016,Not applicable,betsy-app/src/renderer/control-panel/EngineUpdateTab.tsx,8,
+react,REACT-016,Not applicable,betsy-app/src/renderer/control-panel/PersonaTab.tsx,10,
+react,REACT-016,Not applicable,betsy-app/src/renderer/control-panel/StatusTab.tsx,8,
+react,REACT-016,Not applicable,betsy-app/src/renderer/wizard/selfhost/InstallProgress.tsx,23,
+react,REACT-016,Passed,src/ui/App.tsx,26,
+react,REACT-016,Passed,src/ui/App.tsx,43,
+react,REACT-016,Passed,src/ui/App.tsx,173,
+react,REACT-016,Passed,src/ui/pages/BrowserChat.tsx,22,
+react,REACT-016,Passed,src/ui/pages/BrowserChat.tsx,56,
+react,REACT-016,Passed,src/ui/pages/BrowserChat.tsx,62,
+react,REACT-016,Passed,src/ui/pages/BrowserChat.tsx,66,
+react,REACT-016,Passed,src/ui/pages/Dashboard.tsx,16,
+react,REACT-016,Passed,src/ui/pages/Settings.tsx,170,
+react,REACT-016,Passed,src/ui/pages/Settings.tsx,1038,
+react,REACT-016,Passed,src/ui/pages/Skills.tsx,21,
+react,REACT-016,Passed,src/ui/pages/Status.tsx,31,
+react,REACT-016,Passed,src/ui/pages/wizard/DoneStep.tsx,22,
+react,REACT-017,Passed,src/ui/lib/markdown.tsx,8,
+react,REACT-018,Not applicable,betsy-app/src/renderer/App.tsx,57,
+react,REACT-018,Not applicable,betsy-app/src/renderer/App.tsx,62,
+react,REACT-018,Not applicable,betsy-app/src/renderer/App.tsx,75,
+react,REACT-018,Not applicable,betsy-app/src/renderer/UpdateBanner.tsx,37,
+react,REACT-018,Not applicable,betsy-app/src/renderer/chat/MessageList.tsx,24,
+react,REACT-018,Not applicable,betsy-app/src/renderer/chat/useChat.ts,22,
+react,REACT-018,Not applicable,betsy-app/src/renderer/control-panel/EngineUpdateTab.tsx,8,
+react,REACT-018,Not applicable,betsy-app/src/renderer/control-panel/PersonaTab.tsx,10,
+react,REACT-018,Not applicable,betsy-app/src/renderer/control-panel/StatusTab.tsx,8,
+react,REACT-018,Not applicable,betsy-app/src/renderer/wizard/selfhost/InstallProgress.tsx,23,
+react,REACT-018,Passed,src/ui/App.tsx,26,
+react,REACT-018,Passed,src/ui/App.tsx,43,
+react,REACT-018,Passed,src/ui/App.tsx,173,
+react,REACT-018,Passed,src/ui/lib/markdown.tsx,8,
+react,REACT-018,Passed,src/ui/pages/BrowserChat.tsx,22,
+react,REACT-018,Passed,src/ui/pages/BrowserChat.tsx,56,
+react,REACT-018,Passed,src/ui/pages/BrowserChat.tsx,62,
+react,REACT-018,Passed,src/ui/pages/BrowserChat.tsx,66,
+react,REACT-018,Passed,src/ui/pages/Dashboard.tsx,16,
+react,REACT-018,Passed,src/ui/pages/Settings.tsx,170,
+react,REACT-018,Passed,src/ui/pages/Settings.tsx,1038,
+react,REACT-018,Passed,src/ui/pages/Skills.tsx,21,
+react,REACT-018,Passed,src/ui/pages/Status.tsx,31,
+react,REACT-018,Passed,src/ui/pages/wizard/DoneStep.tsx,22,
+react-dom,REACT-DOM-001,Not applicable,betsy-app/src/renderer/main.tsx,7,
+react-dom,REACT-DOM-001,Passed,src/ui/main.tsx,5,
+@vitejs/plugin-react,VITE-REACT-002,Not applicable,betsy-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-002,Not applicable,vite.config.ts,6,
+@vitejs/plugin-react,VITE-REACT-003,Not applicable,betsy-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-003,Not applicable,vite.config.ts,6,
+@vitejs/plugin-react,VITE-REACT-004,Not applicable,betsy-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-004,Not applicable,vite.config.ts,6,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,betsy-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,6,
+@vitejs/plugin-react,VITE-REACT-006,Not applicable,betsy-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-006,Not applicable,vite.config.ts,6,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,betsy-app/vite.config.ts,11,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,6,
+vitest,VITEST-002,Not applicable,betsy-app/tests/unit/persona-cache.test.ts,25,
+vitest,VITEST-002,Not applicable,betsy-app/tests/unit/persona-cache.test.ts,28,
+vitest,VITEST-002,Not applicable,betsy-app/tests/unit/secure-storage.test.ts,36,
+vitest,VITEST-002,Not applicable,betsy-app/tests/unit/ssh-bootstrap.test.ts,9,
+vitest,VITEST-002,Not applicable,betsy-app/tests/unit/ssh-bootstrap.test.ts,14,
+vitest,VITEST-002,Not applicable,betsy-app/tests/unit/ssh-bootstrap.test.ts,97,
+vitest,VITEST-002,Not applicable,test/core/compaction.test.ts,24,
+vitest,VITEST-002,Not applicable,test/core/compaction.test.ts,29,
+vitest,VITEST-002,Not applicable,test/core/config.test.ts,11,
+vitest,VITEST-002,Not applicable,test/core/config.test.ts,12,
+vitest,VITEST-002,Not applicable,test/core/conversations.test.ts,18,
+vitest,VITEST-002,Not applicable,test/core/conversations.test.ts,23,
+vitest,VITEST-002,Not applicable,test/core/engine-persistence.test.ts,29,
+vitest,VITEST-002,Not applicable,test/core/engine-persistence.test.ts,34,
+vitest,VITEST-002,Not applicable,test/core/memory.test.ts,16,
+vitest,VITEST-002,Not applicable,test/core/memory.test.ts,21,
+vitest,VITEST-002,Not applicable,test/core/services/db-migration.test.ts,10,
+vitest,VITEST-002,Not applicable,test/core/services/db-migration.test.ts,14,
+vitest,VITEST-002,Not applicable,test/core/services/skills-store.test.ts,12,
+vitest,VITEST-002,Not applicable,test/core/services/skills-store.test.ts,18,
+vitest,VITEST-002,Not applicable,test/core/services/tokens.test.ts,13,
+vitest,VITEST-002,Not applicable,test/core/services/tokens.test.ts,19,
+vitest,VITEST-002,Not applicable,test/core/skills/manager.test.ts,10,
+vitest,VITEST-002,Not applicable,test/core/skills/manager.test.ts,14,
+vitest,VITEST-002,Not applicable,test/core/tools/connect-service.test.ts,14,
+vitest,VITEST-002,Not applicable,test/core/tools/connect-service.test.ts,20,
+vitest,VITEST-002,Not applicable,test/core/tools/scheduler-store.test.ts,8,
+vitest,VITEST-002,Not applicable,test/core/tools/scheduler-store.test.ts,14,
+vitest,VITEST-002,Not applicable,test/core/tools/scheduler.test.ts,10,
+vitest,VITEST-002,Not applicable,test/core/tools/scheduler.test.ts,17,
+vitest,VITEST-002,Not applicable,test/core/updates.test.ts,7,
+vitest,VITEST-002,Not applicable,test/server.test.ts,7,
+vitest,VITEST-002,Not applicable,test/server.test.ts,12,
+vitest,VITEST-002,Not applicable,test/server.test.ts,17,
+vitest,VITEST-002,Not applicable,test/tools/http.test.ts,24,
+vitest,VITEST-002,Not applicable,test/tools/http.test.ts,25,
+vitest,VITEST-002,Not applicable,tests/multi/agents/runner-critic.test.ts,64,
+vitest,VITEST-002,Not applicable,tests/multi/agents/runner-critic.test.ts,67,
+vitest,VITEST-002,Not applicable,tests/multi/agents/runner-stream-critic.test.ts,103,
+vitest,VITEST-002,Not applicable,tests/multi/agents/runner-stream-critic.test.ts,109,
+vitest,VITEST-002,Not applicable,tests/multi/agents/tools/fetch-url-tool.test.ts,80,
+vitest,VITEST-002,Not applicable,tests/multi/auth/tg-link-repo.test.ts,13,
+vitest,VITEST-002,Not applicable,tests/multi/auth/tg-link-repo.test.ts,20,
+vitest,VITEST-002,Not applicable,tests/multi/auth/tg-link-repo.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,26,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,32,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,94,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,102,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,176,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,180,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,253,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,257,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,340,
+vitest,VITEST-002,Not applicable,tests/multi/channels/desktop.test.ts,344,
+vitest,VITEST-002,Not applicable,tests/multi/channels/telegram-feedback.test.ts,32,
+vitest,VITEST-002,Not applicable,tests/multi/channels/telegram-feedback.test.ts,36,
+vitest,VITEST-002,Not applicable,tests/multi/channels/telegram-inbound-media.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/channels/telegram-inbound-media.test.ts,35,
+vitest,VITEST-002,Not applicable,tests/multi/coach/proposals-repo.test.ts,14,
+vitest,VITEST-002,Not applicable,tests/multi/db/migrate.test.ts,11,
+vitest,VITEST-002,Not applicable,tests/multi/db/migrate.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/db/pool.test.ts,5,
+vitest,VITEST-002,Not applicable,tests/multi/db/rls.test.ts,14,
+vitest,VITEST-002,Not applicable,tests/multi/db/rls.test.ts,20,
+vitest,VITEST-002,Not applicable,tests/multi/db/rls.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,92,
+vitest,VITEST-002,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,107,
+vitest,VITEST-002,Not applicable,tests/multi/e2e/tg-link-flow.test.ts,111,
+vitest,VITEST-002,Not applicable,tests/multi/feedback/repo.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/feedback/repo.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/feedback/repo.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/feedback/router-wiring.test.ts,25,
+vitest,VITEST-002,Not applicable,tests/multi/feedback/router-wiring.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/gemini/client.test.ts,5,
+vitest,VITEST-002,Not applicable,tests/multi/learner/candidates-repo.test.ts,22,
+vitest,VITEST-002,Not applicable,tests/multi/linking/repo.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/linking/repo.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/linking/repo.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,25,
+vitest,VITEST-002,Not applicable,tests/multi/memory/conversation-repo-embedding.test.ts,29,
+vitest,VITEST-002,Not applicable,tests/multi/memory/conversation-repo.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/memory/conversation-repo.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/memory/conversation-repo.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/memory/facts-repo.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/memory/facts-repo.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/memory/facts-repo.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/migration/sqlite-to-pg.test.ts,26,
+vitest,VITEST-002,Not applicable,tests/multi/migration/sqlite-to-pg.test.ts,57,
+vitest,VITEST-002,Not applicable,tests/multi/oauth/crypto.test.ts,13,
+vitest,VITEST-002,Not applicable,tests/multi/oauth/crypto.test.ts,17,
+vitest,VITEST-002,Not applicable,tests/multi/oauth/google-refresh.test.ts,25,
+vitest,VITEST-002,Not applicable,tests/multi/oauth/google-refresh.test.ts,29,
+vitest,VITEST-002,Not applicable,tests/multi/oauth/repo.test.ts,18,
+vitest,VITEST-002,Not applicable,tests/multi/oauth/repo.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/oauth/repo.test.ts,34,
+vitest,VITEST-002,Not applicable,tests/multi/observability/instrumentation.test.ts,61,
+vitest,VITEST-002,Not applicable,tests/multi/observability/instrumentation.test.ts,62,
+vitest,VITEST-002,Not applicable,tests/multi/observability/tracing.test.ts,53,
+vitest,VITEST-002,Not applicable,tests/multi/observability/tracing.test.ts,54,
+vitest,VITEST-002,Not applicable,tests/multi/personas/repo.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/personas/repo.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/personas/repo.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/reminders/repo.test.ts,16,
+vitest,VITEST-002,Not applicable,tests/multi/reminders/repo.test.ts,24,
+vitest,VITEST-002,Not applicable,tests/multi/reminders/repo.test.ts,28,
+vitest,VITEST-002,Not applicable,tests/multi/skills/repo.test.ts,15,
+vitest,VITEST-002,Not applicable,tests/multi/workspaces/repo.test.ts,15,
+vitest,VITEST-002,Not applicable,tests/multi/workspaces/repo.test.ts,22,
+vitest,VITEST-002,Not applicable,tests/multi/workspaces/repo.test.ts,26,
+vitest,VITEST-002,Not applicable,tests/multi/workspaces/repo.test.ts,88,
+vitest,VITEST-002,Not applicable,tests/multi/workspaces/repo.test.ts,95,
+vitest,VITEST-002,Not applicable,tests/multi/workspaces/repo.test.ts,98,
+vitest,VITEST-004,Not applicable,betsy-app/tests/unit/secure-storage.test.ts,16,
+vitest,VITEST-004,Not applicable,betsy-app/tests/unit/ssh-bootstrap.test.ts,22,
+vitest,VITEST-004,Not applicable,tests/multi/agents/runner-stream-critic.test.ts,17,
+vitest,VITEST-008,Not applicable,tests/multi/channels/telegram-final-override.test.ts,68,
+zod,ZOD-001,Not applicable,src/core/config.ts,86,
+zod,ZOD-001,Not applicable,src/core/config.ts,97,
+zod,ZOD-001,Not applicable,src/core/config.ts,98,
+zod,ZOD-001,Not applicable,src/core/config.ts,99,
+zod,ZOD-001,Not applicable,src/core/config.ts,100,
+zod,ZOD-001,Not applicable,src/multi/oauth/relay-callback.ts,34,
+zod,ZOD-001,Not applicable,src/multi/skills/parser.ts,11,
+zod,ZOD-001,Not applicable,src/multi/skills/skill-tool.ts,25,
+zod,ZOD-013,Not applicable,src/multi/skills/parser.ts,6,
+zod,ZOD-015,Not applicable,src/core/config.ts,8,
+zod,ZOD-015,Not applicable,src/core/config.ts,38,
+zod,ZOD-015,Not applicable,src/multi/agents/mcp/tool-bridge.ts,35,
+zod,ZOD-015,Not applicable,src/multi/agents/mcp/tool-bridge.ts,40,
+zod,ZOD-015,Not applicable,src/multi/agents/mcp/tool-bridge.ts,44,
+zod,ZOD-015,Not applicable,src/multi/skills/parser.ts,7,
+zod,ZOD-027,Not applicable,src/core/config.ts,10,
+zod,ZOD-027,Not applicable,src/core/config.ts,32,
+zod,ZOD-027,Not applicable,src/core/config.ts,40,
+zod,ZOD-027,Not applicable,src/core/config.ts,48,
+zod,ZOD-027,Not applicable,src/core/config.ts,55,
+zod,ZOD-027,Not applicable,src/core/config.ts,56,
+zod,ZOD-027,Not applicable,src/core/config.ts,62,
+zod,ZOD-027,Not applicable,src/core/config.ts,68,
+zod,ZOD-027,Not applicable,src/core/config.ts,70,
+zod,ZOD-027,Not applicable,src/core/config.ts,80,
+zod,ZOD-027,Not applicable,src/core/config.ts,88,
+zod,ZOD-027,Not applicable,src/core/config.ts,101,
+zod,ZOD-027,Not applicable,src/multi/agents/mcp/tool-bridge.ts,84,
+zod,ZOD-027,Not applicable,src/multi/agents/subagents/bridge.ts,51,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/fetch-url-tool.ts,10,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/memory-tools.ts,115,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/memory-tools.ts,134,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/memory-tools.ts,151,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/memory-tools.ts,260,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/memory-tools.ts,280,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/recall-tools.ts,25,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/recall-tools.ts,101,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/reminder-tools.ts,104,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/reminder-tools.ts,154,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/reminder-tools.ts,172,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/selfie-tool.ts,54,
+zod,ZOD-027,Not applicable,src/multi/agents/tools/web-search-tool.ts,45,
+zod,ZOD-027,Not applicable,src/multi/coach/coach-tools.ts,21,
+zod,ZOD-027,Not applicable,src/multi/coach/coach-tools.ts,39,
+zod,ZOD-027,Not applicable,src/multi/coach/coach-tools.ts,64,
+zod,ZOD-027,Not applicable,src/multi/coach/coach-tools.ts,106,
+zod,ZOD-027,Not applicable,src/multi/env.ts,3,
+zod,ZOD-027,Not applicable,src/multi/learner/learner-tools.ts,17,
+zod,ZOD-027,Not applicable,src/multi/learner/learner-tools.ts,36,
+zod,ZOD-027,Not applicable,src/multi/learner/learner-tools.ts,58,
+zod,ZOD-027,Not applicable,src/multi/oauth/oauth-tools.ts,103,
+zod,ZOD-027,Not applicable,src/multi/oauth/oauth-tools.ts,126,
+zod,ZOD-027,Not applicable,src/multi/oauth/oauth-tools.ts,176,
+zod,ZOD-027,Not applicable,src/multi/oauth/oauth-tools.ts,217,
+zod,ZOD-027,Not applicable,src/multi/oauth/relay-callback.ts,26,
+zod,ZOD-027,Not applicable,src/multi/personas/presets-schema.ts,3,
+zod,ZOD-027,Not applicable,src/multi/personas/presets-schema.ts,9,
+zod,ZOD-027,Not applicable,src/multi/personas/presets-schema.ts,14,
+zod,ZOD-027,Not applicable,src/multi/personas/presets-schema.ts,34,
+zod,ZOD-027,Not applicable,src/multi/skills/parser.ts,8,
+zod,ZOD-027,Not applicable,src/multi/skills/parser.ts,14,
+zod,ZOD-027,Not applicable,src/multi/skills/parser.ts,19,
+zod,ZOD-027,Not applicable,src/multi/skills/parser.ts,25,
+zod,ZOD-027,Not applicable,src/multi/skills/parser.ts,34,
+zod,ZOD-027,Not applicable,src/multi/skills/parser.ts,41,
+zod,ZOD-027,Not applicable,src/multi/skills/skill-tool.ts,23,
+zod,ZOD-027,Not applicable,src/multi/skills/skill-tool.ts,43,
+zod,ZOD-027,Not applicable,tests/multi/agents/subagents/bridge.test.ts,19,
+zod,ZOD-027,Not applicable,tests/multi/agents/subagents/factories.test.ts,16,
+zod,ZOD-027,Not applicable,tests/multi/agents/subagents/registry.test.ts,15,
+zod,ZOD-027,Not applicable,tests/multi/observability/instrumentation.test.ts,101,
+zod,ZOD-029,Not applicable,src/core/config.ts,58,
+zod,ZOD-029,Not applicable,src/multi/agents/tools/memory-tools.ts,116,
+zod,ZOD-029,Not applicable,src/multi/agents/tools/recall-tools.ts,27,
+zod,ZOD-029,Not applicable,src/multi/agents/tools/selfie-tool.ts,59,
+zod,ZOD-029,Not applicable,src/multi/env.ts,11,
+zod,ZOD-029,Not applicable,src/multi/env.ts,28,
+zod,ZOD-029,Not applicable,src/multi/env.ts,41,
+zod,ZOD-029,Not applicable,src/multi/env.ts,44,
+zod,ZOD-029,Not applicable,src/multi/oauth/relay-callback.ts,28,
+zod,ZOD-029,Not applicable,src/multi/personas/presets-schema.ts,4,
+zod,ZOD-029,Not applicable,src/multi/personas/presets-schema.ts,5,
+zod,ZOD-029,Not applicable,src/multi/personas/presets-schema.ts,6,
+zod,ZOD-029,Not applicable,src/multi/skills/parser.ts,35,
+zod,ZOD-031,Not applicable,src/core/config.ts,45,
+zod,ZOD-031,Not applicable,src/core/config.ts,51,
+zod,ZOD-031,Not applicable,src/core/config.ts,65,
+zod,ZOD-031,Not applicable,src/core/config.ts,95,
+zod,ZOD-031,Not applicable,src/multi/agents/mcp/tool-bridge.ts,68,
+zod,ZOD-031,Not applicable,src/multi/oauth/relay-callback.ts,33,
+zod,ZOD-031,Not applicable,src/multi/personas/presets-schema.ts,17,
+zod,ZOD-031,Not applicable,src/multi/personas/presets-schema.ts,46,
+zod,ZOD-031,Not applicable,src/multi/skills/parser.ts,22,
+zod,ZOD-031,Not applicable,src/multi/skills/parser.ts,23,
+zod,ZOD-031,Not applicable,src/multi/skills/parser.ts,29,
+zod,ZOD-031,Not applicable,src/multi/skills/parser.ts,37,
+zod,ZOD-031,Not applicable,src/multi/skills/parser.ts,45,
+zod,ZOD-056,Not applicable,src/core/config.ts,9,
+zod,ZOD-056,Not applicable,src/core/config.ts,12,
+zod,ZOD-056,Not applicable,src/core/config.ts,13,
+zod,ZOD-056,Not applicable,src/core/config.ts,14,
+zod,ZOD-056,Not applicable,src/core/config.ts,16,
+zod,ZOD-056,Not applicable,src/core/config.ts,17,
+zod,ZOD-056,Not applicable,src/core/config.ts,18,
+zod,ZOD-056,Not applicable,src/core/config.ts,19,
+zod,ZOD-056,Not applicable,src/core/config.ts,20,
+zod,ZOD-056,Not applicable,src/core/config.ts,21,
+zod,ZOD-056,Not applicable,src/core/config.ts,22,
+zod,ZOD-056,Not applicable,src/core/config.ts,23,
+zod,ZOD-056,Not applicable,src/core/config.ts,24,
+zod,ZOD-056,Not applicable,src/core/config.ts,25,
+zod,ZOD-056,Not applicable,src/core/config.ts,26,
+zod,ZOD-056,Not applicable,src/core/config.ts,27,
+zod,ZOD-056,Not applicable,src/core/config.ts,28,
+zod,ZOD-056,Not applicable,src/core/config.ts,33,
+zod,ZOD-056,Not applicable,src/core/config.ts,34,
+zod,ZOD-056,Not applicable,src/core/config.ts,35,
+zod,ZOD-056,Not applicable,src/core/config.ts,41,
+zod,ZOD-056,Not applicable,src/core/config.ts,42,
+zod,ZOD-056,Not applicable,src/core/config.ts,43,
+zod,ZOD-056,Not applicable,src/core/config.ts,44,
+zod,ZOD-056,Not applicable,src/core/config.ts,45,
+zod,ZOD-056,Not applicable,src/core/config.ts,51,
+zod,ZOD-056,Not applicable,src/core/config.ts,57,
+zod,ZOD-056,Not applicable,src/core/config.ts,63,
+zod,ZOD-056,Not applicable,src/core/config.ts,64,
+zod,ZOD-056,Not applicable,src/core/config.ts,65,
+zod,ZOD-056,Not applicable,src/core/config.ts,69,
+zod,ZOD-056,Not applicable,src/core/config.ts,71,
+zod,ZOD-056,Not applicable,src/core/config.ts,72,
+zod,ZOD-056,Not applicable,src/core/config.ts,73,
+zod,ZOD-056,Not applicable,src/core/config.ts,74,
+zod,ZOD-056,Not applicable,src/core/config.ts,81,
+zod,ZOD-056,Not applicable,src/core/config.ts,82,
+zod,ZOD-056,Not applicable,src/core/config.ts,83,
+zod,ZOD-056,Not applicable,src/core/config.ts,86,
+zod,ZOD-056,Not applicable,src/core/config.ts,89,
+zod,ZOD-056,Not applicable,src/core/config.ts,90,
+zod,ZOD-056,Not applicable,src/core/config.ts,91,
+zod,ZOD-056,Not applicable,src/core/config.ts,92,
+zod,ZOD-056,Not applicable,src/core/config.ts,95,
+zod,ZOD-056,Not applicable,src/core/config.ts,97,
+zod,ZOD-056,Not applicable,src/core/config.ts,98,
+zod,ZOD-056,Not applicable,src/core/config.ts,99,
+zod,ZOD-056,Not applicable,src/core/config.ts,100,
+zod,ZOD-056,Not applicable,src/core/config.ts,102,
+zod,ZOD-056,Not applicable,src/core/config.ts,103,
+zod,ZOD-056,Not applicable,src/multi/agents/mcp/tool-bridge.ts,52,
+zod,ZOD-056,Not applicable,src/multi/agents/mcp/tool-bridge.ts,55,
+zod,ZOD-056,Not applicable,src/multi/agents/mcp/tool-bridge.ts,58,
+zod,ZOD-056,Not applicable,src/multi/agents/mcp/tool-bridge.ts,61,
+zod,ZOD-056,Not applicable,src/multi/agents/subagents/bridge.ts,52,
+zod,ZOD-056,Not applicable,src/multi/agents/subagents/bridge.ts,56,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/fetch-url-tool.ts,11,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/fetch-url-tool.ts,12,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/memory-tools.ts,117,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/memory-tools.ts,135,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/memory-tools.ts,152,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/memory-tools.ts,261,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/memory-tools.ts,281,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/recall-tools.ts,26,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/recall-tools.ts,33,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/recall-tools.ts,34,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/recall-tools.ts,38,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/recall-tools.ts,102,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/reminder-tools.ts,105,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/reminder-tools.ts,111,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/reminder-tools.ts,173,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/selfie-tool.ts,58,
+zod,ZOD-056,Not applicable,src/multi/agents/tools/web-search-tool.ts,46,
+zod,ZOD-056,Not applicable,src/multi/coach/coach-tools.ts,40,
+zod,ZOD-056,Not applicable,src/multi/coach/coach-tools.ts,65,
+zod,ZOD-056,Not applicable,src/multi/coach/coach-tools.ts,107,
+zod,ZOD-056,Not applicable,src/multi/coach/coach-tools.ts,108,
+zod,ZOD-056,Not applicable,src/multi/env.ts,5,
+zod,ZOD-056,Not applicable,src/multi/env.ts,6,
+zod,ZOD-056,Not applicable,src/multi/env.ts,7,
+zod,ZOD-056,Not applicable,src/multi/env.ts,10,
+zod,ZOD-056,Not applicable,src/multi/env.ts,12,
+zod,ZOD-056,Not applicable,src/multi/env.ts,13,
+zod,ZOD-056,Not applicable,src/multi/env.ts,14,
+zod,ZOD-056,Not applicable,src/multi/env.ts,17,
+zod,ZOD-056,Not applicable,src/multi/env.ts,18,
+zod,ZOD-056,Not applicable,src/multi/env.ts,21,
+zod,ZOD-056,Not applicable,src/multi/env.ts,22,
+zod,ZOD-056,Not applicable,src/multi/env.ts,23,
+zod,ZOD-056,Not applicable,src/multi/env.ts,24,
+zod,ZOD-056,Not applicable,src/multi/env.ts,25,
+zod,ZOD-056,Not applicable,src/multi/env.ts,29,
+zod,ZOD-056,Not applicable,src/multi/env.ts,30,
+zod,ZOD-056,Not applicable,src/multi/env.ts,31,
+zod,ZOD-056,Not applicable,src/multi/env.ts,32,
+zod,ZOD-056,Not applicable,src/multi/env.ts,35,
+zod,ZOD-056,Not applicable,src/multi/env.ts,40,
+zod,ZOD-056,Not applicable,src/multi/env.ts,59,
+zod,ZOD-056,Not applicable,src/multi/env.ts,60,
+zod,ZOD-056,Not applicable,src/multi/learner/learner-tools.ts,37,
+zod,ZOD-056,Not applicable,src/multi/learner/learner-tools.ts,59,
+zod,ZOD-056,Not applicable,src/multi/learner/learner-tools.ts,60,
+zod,ZOD-056,Not applicable,src/multi/oauth/oauth-tools.ts,127,
+zod,ZOD-056,Not applicable,src/multi/oauth/oauth-tools.ts,128,
+zod,ZOD-056,Not applicable,src/multi/oauth/oauth-tools.ts,176,
+zod,ZOD-056,Not applicable,src/multi/oauth/oauth-tools.ts,217,
+zod,ZOD-056,Not applicable,src/multi/oauth/relay-callback.ts,27,
+zod,ZOD-056,Not applicable,src/multi/oauth/relay-callback.ts,29,
+zod,ZOD-056,Not applicable,src/multi/oauth/relay-callback.ts,30,
+zod,ZOD-056,Not applicable,src/multi/oauth/relay-callback.ts,31,
+zod,ZOD-056,Not applicable,src/multi/oauth/relay-callback.ts,32,
+zod,ZOD-056,Not applicable,src/multi/oauth/relay-callback.ts,33,
+zod,ZOD-056,Not applicable,src/multi/oauth/relay-callback.ts,36,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,10,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,11,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,15,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,16,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,17,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,18,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,20,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,21,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,22,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,24,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,25,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,26,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,27,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,28,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,29,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,31,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,35,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,36,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,37,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,38,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,40,
+zod,ZOD-056,Not applicable,src/multi/personas/presets-schema.ts,41,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,10,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,12,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,16,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,17,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,21,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,27,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,28,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,36,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,37,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,38,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,42,
+zod,ZOD-056,Not applicable,src/multi/skills/parser.ts,43,
+zod,ZOD-056,Not applicable,src/multi/skills/skill-tool.ts,24,
+zod,ZOD-056,Not applicable,tests/multi/observability/instrumentation.test.ts,101,
