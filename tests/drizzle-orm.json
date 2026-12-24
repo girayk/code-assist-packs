@@ -614,5 +614,28 @@
         "export const close = (id: number) => db.update(parcels).set({ open: false }).where(eq(parcels.id, id)).run();"
       ]
     }
+  },
+  {
+    "rule": "DRIZZLE-008",
+    "warns": false,
+    "name": "a schema name and a column",
+    "files": {
+      "src/db.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "export const path = (schema: string) => sql.raw(`SET search_path TO \"${schema}\"`);",
+        "export const order = (column: string) => sql.raw(`SELECT id FROM users ORDER BY ${column}`);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-008",
+    "warns": true,
+    "name": "a value after a comparison",
+    "files": {
+      "src/db.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "export const find = (id: string) => sql.raw(`SELECT * FROM users WHERE id = '${id}'`);"
+      ]
+    }
   }
 ]

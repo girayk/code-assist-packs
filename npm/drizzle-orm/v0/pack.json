@@ -907,65 +907,6 @@
       }
     },
     {
-      "feature": "mutationWhereGuard",
-      "kind": "instance",
-      "from": [
-        "drizzle-orm/node-postgres",
-        "drizzle-orm/postgres-js",
-        "drizzle-orm/mysql2",
-        "drizzle-orm/better-sqlite3",
-        "drizzle-orm/bun-sql",
-        "drizzle-orm/bun-sqlite",
-        "drizzle-orm/d1",
-        "drizzle-orm/durable-sqlite",
-        "drizzle-orm/expo-sqlite",
-        "drizzle-orm/gel",
-        "drizzle-orm/libsql",
-        "drizzle-orm/mysql-proxy",
-        "drizzle-orm/neon-http",
-        "drizzle-orm/neon-serverless",
-        "drizzle-orm/netlify-db",
-        "drizzle-orm/op-sqlite",
-        "drizzle-orm/pg-proxy",
-        "drizzle-orm/pglite",
-        "drizzle-orm/planetscale-serverless",
-        "drizzle-orm/singlestore",
-        "drizzle-orm/singlestore-proxy",
-        "drizzle-orm/sql-js",
-        "drizzle-orm/sqlite-proxy",
-        "drizzle-orm/tidb-serverless",
-        "drizzle-orm/vercel-postgres",
-        "drizzle-orm/xata-http",
-        "drizzle-orm/aws-data-api/pg",
-        "drizzle-orm/prisma/pg",
-        "drizzle-orm/prisma/mysql",
-        "drizzle-orm/prisma/sqlite"
-      ],
-      "names": [
-        "drizzle"
-      ],
-      "members": [
-        "update",
-        "delete"
-      ],
-      "requireChain": {
-        "after": [
-          "update",
-          "delete"
-        ],
-        "mustCall": [
-          "where"
-        ],
-        "rule": {
-          "id": "DRIZZLE-019",
-          "advisory": true,
-          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149",
-          "requirement": "update() and delete() without a .where() clause mutate every row in the table.",
-          "fix": "Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id))."
-        }
-      }
-    },
-    {
       "feature": "mysqlUpsertSetValues",
       "kind": "instance",
       "from": [
