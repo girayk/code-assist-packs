@@ -99,6 +99,7 @@
         "init"
       ],
       "requireAwaitUnlessCallback": true,
+      "requireAwaitUnlessFields": ["resources"],
       "requireAwait": {
         "id": "I18NEXT-007",
         "advisory": true,
@@ -282,6 +283,7 @@
       ],
       "allowDeferred": true,
       "requireAwaitUnlessCallback": true,
+      "requireAwaitUnlessFields": ["resources"],
       "requireAwait": {
         "id": "I18NEXT-015",
         "advisory": true,
