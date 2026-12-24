@@ -33,7 +33,7 @@ inventory (50 rows).
 | CLERK-NEXT-008 | call `clerkClient` (un-awaited) | no | `clerkClient` is an async factory; `.users` on the promise is `undefined`. |
 | CLERK-NEXT-009 | call `currentUser` (un-awaited) | no | `currentUser()` is async and hits the Backend API. |
 | CLERK-NEXT-010 | call `verifyWebhook` (un-awaited) | no | `verifyWebhook()` rejects on a bad Svix signature; the promise must be awaited. |
-| CLERK-NEXT-011 | import `*` from `@clerk/clerk-react` | no | The browser-only SDK is the wrong package in a Next.js app. |
+| CLERK-NEXT-011 | import `*` from `@clerk/clerk-react` | no | The browser-only SDK is the wrong package in a Next.js app. Applies only when the project declares `next`. |
 
 CLERK-NEXT-001 is a manifest rule that only compares declared ranges, so it is
 advisory. CLERK-NEXT-002/003/004 were reproduced: a named import of a missing export stops

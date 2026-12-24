@@ -141,5 +141,35 @@
         "}"
       ]
     }
+  },
+  {
+    "rule": "CLERK-NEXT-011",
+    "warns": true,
+    "name": "browser SDK in a Next.js app",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"type\":\"module\",\"dependencies\":{\"@clerk/nextjs\":\"7.15.3\",\"react\":\"19.2.0\",\"next\":\"16.5.2\"}}"
+      ],
+      "src/user.ts": [
+        "import { useAuth } from '@clerk/clerk-react';",
+        "",
+        "export const useUserId = () => useAuth().userId;"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-011",
+    "warns": false,
+    "name": "browser SDK in a Vite app that also lists @clerk/nextjs",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"type\":\"module\",\"dependencies\":{\"@clerk/nextjs\":\"7.15.3\",\"react\":\"19.2.0\",\"vite\":\"8.0.0\"}}"
+      ],
+      "src/user.ts": [
+        "import { useAuth } from '@clerk/clerk-react';",
+        "",
+        "export const useUserId = () => useAuth().userId;"
+      ]
+    }
   }
 ]
