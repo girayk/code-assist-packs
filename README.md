@@ -41,11 +41,11 @@ node scripts/index.mjs --out index.json --release vYYYY.MM.DD --commit "$(git re
 
 Every tagged release (`v*`) publishes `index.json` containing SHA-256 digests for every `pack.json` and `releases/*.json` file. The release workflow signs the index (`index.json.sig`, Ed25519). Clients download only the packs matching a workspace's dependencies and verify the signature and digests.
 
-A pack that uses a new schema key needs an engine that knows it. Older engines reject the whole pack, so the engine is always released first.
+A pack that uses a new schema key needs an engine that knows it. Older engines reject the whole pack. Such a release is not marked as latest on GitHub, and the engine version that knows the key brings it to its users.
 
 ## Using with `code-assist`
 
-Normally you do nothing: `code-assist` finds the newest signed release when a project is initialized, and the project keeps that release in `.code-assist/packs-lock.json`.
+Normally you do nothing: `code-assist` takes the newest signed release that is marked as latest, or the one it was built with if that is newer, when a project is initialized, and the project keeps that release in `.code-assist/packs-lock.json`.
 
 For local development inside a `code-assist` checkout:
 

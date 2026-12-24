@@ -4,7 +4,9 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
-Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`, `zod` one that knows `fluentIncludes`, `playwright` one that knows `fixtures`, and `@clerk/nextjs` one that knows `plainPromise`. `@mikro-orm/core`, `@mikro-orm/postgresql`, `drizzle-orm` and `typeorm` need an engine that knows `entityTypes`, and `drizzle-orm` and `supertest` one that knows `mutable`.
+## v2026.12.24 - 2026-12-24
+
+Needs `code-assist` 0.1.0-pre.20 or later. Older versions reject 20 of these packs: `@anthropic-ai/sdk`, `@mikro-orm/core`, `@mikro-orm/postgresql`, `@nestjs/core`, `@nestjs/cqrs`, `@nestjs/platform-fastify`, `ai`, `date-fns`, `drizzle-orm`, `elysia`, `helmet`, `jose`, `mongoose`, `mysql2`, `next`, `openai`, `rxjs`, `supertest`, `typeorm` and `zod`. This release is therefore not marked as latest on GitHub, and older versions keep getting `v2026.12.19.6`. Update the plugin first.
 
 ### Changed: no longer blocking
 
