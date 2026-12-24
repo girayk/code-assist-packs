@@ -20,13 +20,13 @@ inventory.
 | STRIPE-002 | `new Stripe(key)` arg 0 | yes | A key that is not empty is required when `config.authenticator` is absent (`whenArg.absent`). Not checked in projects that list `@stripe/extensibility-sdk`. |
 | STRIPE-003 | `new Stripe(key, config)` arg 1 | yes | Config must be an object or an apiVersion string; non-zero numbers, `true` and arrays throw. |
 | STRIPE-004 | removed static call | yes | `Stripe.constructEventWithoutVerification()` was removed in 23.0.0; calling it throws a TypeError. |
-| STRIPE-005 | static `webhooks.constructEvent[Async]` arg 0 | yes | Raw payload must be a non-empty string/Uint8Array; empty payloads and parsed JSON objects throw. |
+| STRIPE-005 | static `webhooks.constructEvent[Async]` arg 0 | yes | Raw payload must be a non-empty string/Uint8Array; empty payloads, parsed JSON objects, numbers and booleans throw. |
 | STRIPE-006 | static `webhooks.constructEvent[Async]` arg 1 | yes | `stripe-signature` header must be a non-empty string/Uint8Array; arrays and null/empty headers reject. |
 | STRIPE-007 | static `webhooks.constructEvent[Async]` arg 2 | yes | Signing secret must not be empty or missing. |
 | STRIPE-008 | `new Stripe(key, config)` arg 0 | advisory | Cannot specify both `apiKey` and `config.authenticator`. Advisory: an authenticator that is undefined at run time still works. |
 | STRIPE-009 | `new Stripe(key, config)` arg 1 | yes | Unknown keys in the config object are rejected at runtime (`allowedKeys`). |
 | STRIPE-010 | `new Stripe(key, config)` arg 1 | yes | `config.appInfo` must be an object when provided. |
-| STRIPE-011 | instance `webhooks.constructEvent[Async]` arg 0 | yes | Instance webhook raw payload must be a non-empty string/Buffer; parsed JSON objects throw (covers aliases & destructuring). |
+| STRIPE-011 | instance `webhooks.constructEvent[Async]` arg 0 | yes | Instance webhook raw payload must be a non-empty string/Buffer; parsed JSON objects, numbers and booleans throw (covers aliases & destructuring). |
 | STRIPE-012 | instance `webhooks.constructEvent[Async]` arg 1 | yes | Instance `stripe-signature` header must be non-empty string/Buffer. |
 | STRIPE-013 | instance `webhooks.constructEvent[Async]` arg 2 | yes | Instance webhook signing secret must not be empty or missing. |
 | STRIPE-014 | `*.list().autoPagingToArray(opts)` arg 0 | advisory | `limit` must be a number between 1 and 10000. |

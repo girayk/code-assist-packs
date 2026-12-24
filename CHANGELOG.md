@@ -12,9 +12,10 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 All 5,644 warnings of the reports now have a verdict: 3,860 right, 1,699 wrong, 85 unclear. These rules gave wrong warnings and are corrected. They need the first engine after 0.1.0-pre.20.
 - A rule no longer warns before the release that introduced the change (`since`): `BETTER-AUTH-001`, `BETTER-AUTH-002`, `BETTER-AUTH-006`, `CLERK-NEXT-005`, `ELYSIA-006`, `GRAPHQL-016`, `RXJS-011`, `TQ-FORM-014`, `VITE-REACT-005`. `NEXT-REVALIDATE-001` does not apply to Next.js 15.
 - `ELYSIA-006` named the wrong release: `as('plugin')` works up to 1.2.25.
-- The rules for SQL texts only report values (`sqlValues`), not the names of tables, columns or databases, not statements without parameters and not texts that the program fixes: `DRIZZLE-008`, `KYSELY-003`, `MYSQL2-004`, `MYSQL2-005`, `PG-006`, `PRISMA-009`, `PRISMA-010`, `SEQUELIZE-002`, `SEQUELIZE-006`, `TYPEORM-011`, `TYPEORM-012`. `DRIZZLE-008` leaves the argument of `check()` alone, because a table definition takes no parameters.
+- The rules for SQL texts only report values (`sqlValues`), not the names of tables, columns or databases (an open name leaves the check open), not statements without parameters and not texts that the program fixes: `DRIZZLE-008`, `KYSELY-003`, `MYSQL2-004`, `MYSQL2-005`, `PG-006`, `PRISMA-009`, `PRISMA-010`, `SEQUELIZE-002`, `SEQUELIZE-006`, `TYPEORM-011`, `TYPEORM-012`. `DRIZZLE-008` leaves the argument of `check()` alone, because a table definition takes no parameters.
 - `ZOD-001` and `ZOD-004` do not apply to JavaScript from zod 4.4.0 on: `z.record()` with one argument runs again, and only the types reject it.
 - `MYSQL2-002` also reports an SSL profile name that does not exist. Only `'Amazon RDS'` exists; every other text throws `Unknown SSL profile`.
+- `STRIPE-005` and `STRIPE-011` also report a number or a boolean as payload, `FASTIFY-017` a content type that is a number, a boolean or missing, and `DRIZZLE-023` a missing name, a number or a boolean. All of these throw with the pinned releases.
 - `NEST-QUEUE-004` reads every queue of `registerQueue(a, b)`.
 - `CLERK-NEXT-011` only applies when the project declares `next`. A Vite app that also lists `@clerk/nextjs` got 13 wrong warnings.
 - `I18NEXT-007` and `I18NEXT-015` accept `init({ resources })` without `await`.

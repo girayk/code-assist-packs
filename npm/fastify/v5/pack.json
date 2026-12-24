@@ -573,8 +573,7 @@
               "pattern": "/|^\\s*\\*\\s*$"
             },
             {
-              "kind": "notString",
-              "allowMissing": true
+              "kind": "array"
             }
           ]
         },
@@ -582,7 +581,7 @@
           "id": "FASTIFY-017",
           "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L44-L82",
           "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/custom-parser.0.test.js#L296-L304",
-          "requirement": "addContentTypeParser() needs a media type with a slash, such as 'text/csv', or '*'. An empty string throws FST_ERR_CTP_EMPTY_TYPE; a string without a slash, such as 'json', throws FST_ERR_CTP_INVALID_TYPE.",
+          "requirement": "addContentTypeParser() needs a media type with a slash, such as 'text/csv', or '*'. An empty string throws FST_ERR_CTP_EMPTY_TYPE; a string without a slash, such as 'json', and any other value that is not a RegExp throw FST_ERR_CTP_INVALID_TYPE.",
           "fix": "Pass a media type such as 'application/json', '*' for all other types, a RegExp, or an array of those."
         }
       },

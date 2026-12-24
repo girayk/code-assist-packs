@@ -186,6 +186,19 @@
     }
   },
   {
+    "rule": "STRIPE-005",
+    "blocks": true,
+    "name": "boolean body",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(sig: string) {",
+        "  return Stripe.webhooks.constructEvent(true as any, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
     "rule": "STRIPE-006",
     "blocks": true,
     "name": "missing signature",
@@ -394,6 +407,20 @@
         "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
         "export function handle(raw: string, sig: string) {",
         "  return stripe.webhooks.constructEvent([raw] as any, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-011",
+    "blocks": true,
+    "name": "number body",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export function handle(sig: string) {",
+        "  return stripe.webhooks.constructEventAsync(7 as any, sig, 'whsec_test');",
         "}"
       ]
     }

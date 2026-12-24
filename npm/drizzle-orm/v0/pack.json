@@ -1020,8 +1020,7 @@
           "kind": "anyOf",
           "tests": [
             {
-              "kind": "string",
-              "allowMissing": true
+              "kind": "string"
             },
             {
               "kind": "array",
@@ -1030,23 +1029,13 @@
             {
               "kind": "plainObject",
               "nonEmpty": true
-            },
-            {
-              "kind": "number"
-            },
-            {
-              "kind": "oneOf",
-              "values": [
-                true,
-                false
-              ]
             }
           ]
         },
         "rule": {
           "id": "DRIZZLE-023",
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135",
-          "requirement": "mysqlEnum() accepts a name string or a non-empty values array/enum object; an empty array or empty enum object throws.",
+          "requirement": "mysqlEnum() accepts a name string or a non-empty values array/enum object; an empty array, an empty enum object or any other value throws, at the latest when the table is defined.",
           "fix": "Pass a name followed by non-empty values, or a non-empty values array/enum object, for example mysqlEnum('status', ['active', 'inactive'])."
         }
       }

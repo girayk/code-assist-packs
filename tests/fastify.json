@@ -650,6 +650,45 @@
     }
   },
   {
+    "rule": "FASTIFY-017",
+    "blocks": true,
+    "name": "number as content type",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addContentTypeParser(7 as any, async (request, body) => body);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-017",
+    "blocks": false,
+    "name": "pattern as content type",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addContentTypeParser(/^image\\//, async (request, body) => body);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-017",
+    "blocks": false,
+    "name": "pattern in a constant",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "const image = /^image\\//;",
+        "export const app = Fastify();",
+        "app.addContentTypeParser(image, async (request, body) => body);"
+      ]
+    }
+  },
+  {
     "rule": "FASTIFY-018",
     "blocks": true,
     "name": "options without a parser",

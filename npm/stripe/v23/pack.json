@@ -163,16 +163,7 @@
               "kind": "nonEmptyString"
             },
             {
-              "kind": "number"
-            },
-            {
               "kind": "array"
-            },
-            {
-              "kind": "oneOf",
-              "values": [
-                true
-              ]
             },
             {
               "kind": "atLeastOnePresent",
@@ -187,7 +178,7 @@
           "id": "STRIPE-005",
           "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/Webhooks.ts#L387-L395",
           "test": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/test/Webhook.spec.ts#L190-L203",
-          "requirement": "webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Uint8Array; null, undefined and empty payloads throw 'No webhook payload was provided.', and a parsed JSON object throws 'Webhook payload must be provided as a string or a Buffer'.",
+          "requirement": "webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Uint8Array; null, undefined and empty payloads throw 'No webhook payload was provided.', and a parsed JSON object, a number or a boolean throws 'Webhook payload must be provided as a string or a Buffer'.",
           "fix": "Pass the exact raw request body (string or Buffer) as the first argument, never a parsed JSON object."
         }
       }
@@ -365,16 +356,7 @@
               "kind": "nonEmptyString"
             },
             {
-              "kind": "number"
-            },
-            {
               "kind": "array"
-            },
-            {
-              "kind": "oneOf",
-              "values": [
-                true
-              ]
             },
             {
               "kind": "atLeastOnePresent",
@@ -389,7 +371,7 @@
           "id": "STRIPE-011",
           "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/Webhooks.ts#L387-L395",
           "test": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/test/Webhook.spec.ts#L190-L203",
-          "requirement": "stripe.webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Buffer; empty and nullish payloads throw 'No webhook payload was provided.', and a parsed JSON object throws 'Webhook payload must be provided as a string or a Buffer'.",
+          "requirement": "stripe.webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Buffer; empty and nullish payloads throw 'No webhook payload was provided.', and a parsed JSON object, a number or a boolean throws 'Webhook payload must be provided as a string or a Buffer'.",
           "fix": "Pass the exact raw request body (string or Buffer) as the first argument."
         }
       }

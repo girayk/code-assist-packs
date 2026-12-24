@@ -562,6 +562,17 @@
     }
   },
   {
+    "rule": "DRIZZLE-023",
+    "blocks": true,
+    "name": "number as name",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlEnum, mysqlTable } from 'drizzle-orm/mysql-core';",
+        "export const users = mysqlTable('users', { role: mysqlEnum(7 as never, ['admin']) });"
+      ]
+    }
+  },
+  {
     "rule": "POLICY-RAW-SQL-001",
     "name": "text for the database",
     "blocks": true,
