@@ -135,5 +135,17 @@
         "export function Me({ id }: { id?: string }) { const a = useQuery({ queryKey: ['a'], queryFn: () => 1, enabled: !!id }); const b = useQuery({ queryKey: ['b'], queryFn: () => 1, enabled: () => false }); const c = useQuery({ queryKey: ['c'], queryFn: () => 1, enabled: undefined }); return <p>{a.status}{b.status}{c.status}</p>; }"
       ]
     }
+  },
+  {
+    "rule": "TQ-QUERY-008",
+    "warns": false,
+    "name": "generated options that a hook completes",
+    "files": {
+      "src/options.ts": [
+        "import { infiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query';",
+        "const options = () => infiniteQueryOptions({ queryKey: ['a'], queryFn: async () => [] } as any);",
+        "export const useAll = () => useInfiniteQuery({ ...options(), initialPageParam: 0, getNextPageParam: () => null } as any);"
+      ]
+    }
   }
 ]
