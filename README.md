@@ -56,7 +56,7 @@ Normally you do nothing: `code-assist` takes the newest signed release that is m
 For local development inside a `code-assist` checkout:
 
 ```sh
-git clone --branch v2026.12.24 https://github.com/girayk/code-assist-packs.git packs
+git clone --branch v2026.12.25 https://github.com/girayk/code-assist-packs.git packs
 ```
 
 Or pin a [release](https://github.com/girayk/code-assist-packs/releases) in `.code-assist/config.json`:
