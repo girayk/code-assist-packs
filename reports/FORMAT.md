@@ -9,8 +9,14 @@ Every test report in this repository follows this format. It covers the reports 
 | `report.md` | The overview: totals, errors, warnings, performance, limits, results by library, all projects |
 | `projects/<owner>__<repository>.md` | One page per project |
 | `projects/<owner>__<repository>.csv` | Every check of that project. Lists over 250 KB are compressed (`.csv.gz`) |
+| `rules.md`, `rules.csv` | The verdict for every rule, with the totals per library |
+| `rules/<library>.md` | The evidence for each rule of one library |
+| `rules/<library>.csv` | Every finding of these rules in the repositories of the overview, with its verdict |
+| `known-mistakes.csv` | The known mistakes that we put into real projects, and how many each rule caught |
+| `new-projects.md`, `new-projects.csv` | The first scan of repositories that the work on the rules did not use, with every finding and its verdict |
+| `steps.md` | Every correction of the rules, with the figures before and after it, also the rejected ones |
 
-The CSV columns are `library`, `rule`, `outcome`, `file`, `line` and `reason`. One row is one check. `reason` is the text that Code Assist recorded for an open check. Rows are sorted by rule, file and line, except that rows with a withheld location come last.
+The columns of a project list are `library`, `rule`, `outcome`, `file`, `line` and `reason`. One row is one check. `reason` is the text that Code Assist recorded for an open check. Rows are sorted by rule, file and line, except that rows with a withheld location come last.
 
 ## Outcomes
 
@@ -35,8 +41,25 @@ The report says whether a person or an AI assistant did the reviews.
 |---|---|
 | Confirmed by running the code | We ran the project and saw the problem |
 | Confirmed by reading the code | A reviewer read the code and the installed version of the library |
+| Confirmed by a script | A script tested the condition that the rule states on that line, for example the installed version and the imported names |
 | Wrong finding | A reviewer found that the code is fine. The finding stays in the report |
+| Unclear | A reviewer could not say for certain whether the finding is right |
 | Not reviewed | Nobody has checked it yet |
+
+In the lists, the column `verdict` is `right`, `wrong` or `unclear`, and `how` says whether a reviewer read the code or a script tested it.
+
+## Verdicts on rules
+
+Every rule has one verdict. It says what we saw, not that the rule is free of mistakes.
+
+| Verdict | Meaning |
+|---|---|
+| Confirmed in real code | The rule reported at least one place in a real project, and the review found it right |
+| Catches known mistakes, decides in real code | The rule caught a known mistake that we put into a real project, and it passed at least one place in real code |
+| Catches known mistakes, no decision in real code | The rule caught a known mistake that we put into a real project, but never passed or failed in real code |
+| Not shown | There is no evidence from a real project |
+
+A known mistake counts as caught only if the rule reports it in the copy of a real project. Mistakes that stayed open are listed as missed.
 
 ## Sections
 
@@ -50,7 +73,7 @@ A project page has these sections, in this order. Leave out a section that has n
 6. **Not covered:** other major versions, libraries without matching code, dependencies without rules, files left out.
 7. **Reproduce:** the commands.
 
-`report.md` has these sections: summary, results, errors, warnings, performance, limits, results by library, projects, how the review works, about this format.
+`report.md` has these sections: summary, results, errors, warnings, performance, limits, results by library, projects, how the review works, about this format. `rules.md` has: verdicts, how we tested, wrong findings, missed known mistakes, rules without a decision, limits, libraries.
 
 ## Rules
 
@@ -59,7 +82,8 @@ A project page has these sections, in this order. Leave out a section that has n
 - Figures from an unfinished scan are marked as partial, with the number of projects.
 - State the limits next to the results: how the projects were chosen, what was not measured and what outsiders cannot repeat.
 - Leave out repositories that are no longer public on the day of publication, and say how many.
-- Do not call a finding correct unless someone ran or read the code.
+- Do not call a finding correct unless someone ran or read the code, or a script tested the stated condition on that line. Say which.
+- Set repositories aside before the rules are corrected, and scan them once at the end. Give this result next to the main one. When a rule is corrected because of it, keep the first result.
 - If a warning can point to a security weakness, give the rule and the number of places, but not the file and line. The order of the rows must not reveal them either.
 - Do not include secrets, local paths or anything from a private repository.
 

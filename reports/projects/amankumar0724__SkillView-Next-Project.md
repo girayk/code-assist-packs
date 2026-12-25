@@ -6,8 +6,8 @@ The scan reported no problems. 25 of the 541 checks stayed open.
 |---|---|
 | Project | [amankumar0724/SkillView-Next-Project](https://github.com/amankumar0724/SkillView-Next-Project) |
 | Commit | [`e573add`](https://github.com/amankumar0724/SkillView-Next-Project/tree/e573add1a1e95ea821bfa4556fcb9082b71a3498) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 79 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,7 +33,8 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | An export or result cannot be read | 13 | Another function builds it. |
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 1 | It comes from other components or from a condition. |
 | **Total** | **25** | |
 
@@ -45,7 +46,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `DATEFNS-008` | [src/app/(admin)/dashboard/page.tsx:121](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/app/%28admin%29/dashboard/page.tsx#L121) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [src/app/(admin)/dashboard/page.tsx:125](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/app/%28admin%29/dashboard/page.tsx#L125) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [src/components/CommentDialog.tsx:173](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/components/CommentDialog.tsx#L173) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/components/RecordingCard.tsx:21](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/components/RecordingCard.tsx#L21) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [src/components/RecordingCard.tsx:21](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/components/RecordingCard.tsx#L21) | A condition decides whether date-fns#format runs |
 | 5 | `DATEFNS-013` | [src/lib/utils.ts:79](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/lib/utils.ts#L79) | Cannot verify date-fns#intervalToDuration start, end |
 | 6 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:5](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/app/api/auth/%5B...nextauth%5D/route.ts#L5) | Unresolved entry GET |
 | 7 | `NEXT-HANDLER-001` | [src/app/api/auth/\[...nextauth\]/route.ts:5](https://github.com/amankumar0724/SkillView-Next-Project/blob/e573add1a1e95ea821bfa4556fcb9082b71a3498/src/app/api/auth/%5B...nextauth%5D/route.ts#L5) | Unresolved entry POST |
@@ -145,7 +146,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/amankumar0724/SkillView-Next-Project.git

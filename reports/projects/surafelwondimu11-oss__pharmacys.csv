@@ -40,20 +40,20 @@ express,EXPRESS-022,Open,server/routes/userRoutes.js,11,Unresolved argument of e
 express,EXPRESS-022,Open,server/routes/userRoutes.js,13,Unresolved argument of express#default.Router
 jsonwebtoken,JWT-001,Passed,server/utils/createToken.js,12,
 jsonwebtoken,JWT-002,Open,server/utils/createToken.js,12,Unresolved argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-003,Open,server/middlewares/authMiddleware.js,13,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,server/middlewares/authMiddleware.js,13,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-004,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-006,Passed,server/utils/createToken.js,12,
 jsonwebtoken,JWT-007,Passed,server/utils/createToken.js,12,
 jsonwebtoken,JWT-008,Passed,server/utils/createToken.js,12,
-jsonwebtoken,JWT-009,Open,server/middlewares/authMiddleware.js,13,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-010,Open,server/middlewares/authMiddleware.js,13,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-009,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-010,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-011,Passed,server/utils/createToken.js,12,
 jsonwebtoken,JWT-012,Passed,server/utils/createToken.js,12,
-jsonwebtoken,JWT-013,Open,server/middlewares/authMiddleware.js,13,Cannot verify jsonwebtoken#default.verify clockTimestamp
-jsonwebtoken,JWT-014,Open,server/middlewares/authMiddleware.js,13,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-013,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-014,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-015,Passed,server/utils/createToken.js,12,
-jsonwebtoken,JWT-016,Open,server/middlewares/authMiddleware.js,13,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-017,Open,server/middlewares/authMiddleware.js,13,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-016,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-017,Open,server/middlewares/authMiddleware.js,13,A condition decides whether jsonwebtoken#default.verify runs
 mongoose,MONGOOSE-005,Passed,server/config/db.js,5,
 mongoose,MONGOOSE-012,Passed,server/config/db.js,5,
 multer,MULTER-002,Passed,server/routes/uploadRoutes.js,31,
@@ -125,8 +125,8 @@ mysql2,MYSQL2-005,Passed,server/controllers/userController.js,130,
 mysql2,MYSQL2-005,Passed,server/controllers/userController.js,149,
 mysql2,MYSQL2-005,Open,server/controllers/userController.js,194,Unresolved argument of mysql2#default.createConnection
 mysql2,MYSQL2-005,Passed,server/controllers/userController.js,218,
-mysql2,MYSQL2-005,Open,server/middlewares/authMiddleware.js,18,Unresolved argument of mysql2#default.createConnection
-mysql2,MYSQL2-005,Open,server/routes/uploadRoutes.js,51,Unresolved argument of mysql2#default.createConnection
+mysql2,MYSQL2-005,Open,server/middlewares/authMiddleware.js,18,A condition decides whether mysql2#default.createConnection runs
+mysql2,MYSQL2-005,Open,server/routes/uploadRoutes.js,51,A condition decides whether mysql2#default.createConnection runs
 react,REACT-005,Passed,client/pharmacys/src/context/useAppSettings.js,5,
 react,REACT-016,Passed,client/pharmacys/src/componants/CatagoriesForm.jsx,12,
 react,REACT-016,Passed,client/pharmacys/src/componants/Modal.jsx,5,

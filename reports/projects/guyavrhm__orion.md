@@ -6,8 +6,8 @@ The scan reported no problems. 89 of the 721 checks stayed open.
 |---|---|
 | Project | [guyavrhm/orion](https://github.com/guyavrhm/orion), "Orion Media Streamer (PWA & Home Server)" |
 | Commit | [`3acf236`](https://github.com/guyavrhm/orion/tree/3acf236e7220e8a07775d5613011a4b70fb59bd9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 88 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 721 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 342 | The code follows the rule |
+| Passed | 341 | The code follows the rule |
 | Open | 89 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 290 | The rule does not concern this place or the installed version |
+| Not applicable | 291 | The rule does not concern this place or the installed version |
 | **Total** | **721** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 89 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 88 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **89** | |
 
 <details>
@@ -92,7 +93,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 50 | `IOREDIS-016` | [src/main/config/redis.ts:44](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/src/main/config/redis.ts#L44) | Cannot verify ioredis#Redis retryStrategy |
 | 51 | `IOREDIS-017` | [src/main/config/redis.ts:44](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/src/main/config/redis.ts#L44) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 52 | `IOREDIS-019` | [src/main/config/redis.ts:44](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/src/main/config/redis.ts#L44) | Cannot verify ioredis#Redis himportFieldsets |
-| 53 | `REACT-DOM-001` | [src/client/main.tsx:24](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/src/client/main.tsx#L24) | Unresolved argument of react-dom/client#default.createRoot |
+| 53 | `REACT-DOM-001` | [src/client/main.tsx:24](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/src/client/main.tsx#L24) | A condition decides whether react-dom/client#default.createRoot runs |
 | 54 | `SUPERTEST-007` | [tests/integration/routes-api.test.ts:134](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/tests/integration/routes-api.test.ts#L134) | Unresolved argument of supertest#default |
 | 55 | `SUPERTEST-007` | [tests/integration/routes-api.test.ts:155](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/tests/integration/routes-api.test.ts#L155) | Unresolved argument of supertest#default |
 | 56 | `SUPERTEST-007` | [tests/integration/routes-api.test.ts:178](https://github.com/guyavrhm/orion/blob/3acf236e7220e8a07775d5613011a4b70fb59bd9/tests/integration/routes-api.test.ts#L178) | Unresolved argument of supertest#default |
@@ -144,11 +145,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `express` | 5.2.1 | 0 | 19 | 19 | 6 |
 | `bullmq` | 6.1.2 | 0 | 1 | 27 | 0 |
 | `ioredis` | 6.0.0 | 0 | 3 | 6 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `react-dom` | 19.2.8 | 0 | 0 | 1 | 0 |
 | `vite` | 8.1.5 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **342** | **89** | **290** |
+| **Total** | | **0** | **341** | **89** | **291** |
 
 <details>
 <summary>Results by rule (49 rules)</summary>
@@ -196,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 222 |
@@ -222,7 +223,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/guyavrhm/orion.git

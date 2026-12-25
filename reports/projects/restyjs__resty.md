@@ -6,8 +6,8 @@ The scan reported no problems. 42 of the 302 checks stayed open.
 |---|---|
 | Project | [restyjs/resty](https://github.com/restyjs/resty), "Fast, opinionated, minimalist and testable web framework built on Express.js with TypeScript decorators" |
 | Commit | [`2cadc2c`](https://github.com/restyjs/resty/tree/2cadc2c43f4c0add491ff7c28fd36012636af8e5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 176 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **42** | |
 
 <details>
@@ -40,23 +41,23 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `CORS-002` | [packages/core/src/resty.ts:302](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/core/src/resty.ts#L302) | Cannot verify cors#default origin |
-| 2 | `CORS-003` | [packages/core/src/resty.ts:302](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/core/src/resty.ts#L302) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
+| 1 | `CORS-002` | [packages/core/src/resty.ts:302](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/core/src/resty.ts#L302) | A condition decides whether cors#default runs |
+| 2 | `CORS-003` | [packages/core/src/resty.ts:302](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/core/src/resty.ts#L302) | A condition decides whether cors#default runs |
 | 3 | `FASTIFY-014` | [benchmarks/servers/fastify.ts:5](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/benchmarks/servers/fastify.ts#L5) | Cannot verify fastify#default handlerTimeout |
 | 4 | `FASTIFY-014` | [benchmarks/servers/fastify.ts:6](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/benchmarks/servers/fastify.ts#L6) | Cannot verify fastify#default handlerTimeout |
 | 5 | `FASTIFY-016` | [benchmarks/servers/fastify.ts:5](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/benchmarks/servers/fastify.ts#L5) | Cannot verify fastify#default bodyLimit |
 | 6 | `FASTIFY-016` | [benchmarks/servers/fastify.ts:6](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/benchmarks/servers/fastify.ts#L6) | Cannot verify fastify#default bodyLimit |
 | 7 | `FASTIFY-021` | [benchmarks/servers/fastify.ts:5](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/benchmarks/servers/fastify.ts#L5) | Cannot verify fastify#default schema.body |
-| 8 | `HONO-002` | [packages/v3/src/jwt.ts:106](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L106) | Unresolved argument of hono/jwt#verify |
-| 9 | `HONO-002` | [packages/v3/src/jwt.ts:111](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L111) | Unresolved argument of hono/jwt#verify |
+| 8 | `HONO-002` | [packages/v3/src/jwt.ts:106](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L106) | A condition decides whether hono/jwt#verify runs |
+| 9 | `HONO-002` | [packages/v3/src/jwt.ts:111](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L111) | A condition decides whether hono/jwt#verify runs |
 | 10 | `HONO-005` | [packages/v3/src/jwt.ts:127](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L127) | Unresolved argument of hono/jwt#sign |
 | 11 | `HONO-011` | [packages/v3/src/app.spec.ts:321](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/app.spec.ts#L321) | Cannot verify hono/bearer-auth#bearerAuth noAuthenticationHeaderMessage, invalidAuthenticationHeaderMessage, invalidTokenMessage |
 | 12 | `HONO-011` | [packages/v3/src/mcp.spec.ts:28](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/mcp.spec.ts#L28) | Cannot verify hono/bearer-auth#bearerAuth noAuthenticationHeaderMessage, invalidAuthenticationHeaderMessage, invalidTokenMessage |
-| 13 | `HONO-014` | [packages/v3/src/jwt.ts:106](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L106) | Cannot verify hono/jwt#verify alg |
-| 14 | `HONO-014` | [packages/v3/src/jwt.ts:111](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L111) | Cannot verify hono/jwt#verify alg |
+| 13 | `HONO-014` | [packages/v3/src/jwt.ts:106](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L106) | A condition decides whether hono/jwt#verify runs |
+| 14 | `HONO-014` | [packages/v3/src/jwt.ts:111](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L111) | A condition decides whether hono/jwt#verify runs |
 | 15 | `HONO-017` | [packages/v3/src/app.spec.ts:321](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/app.spec.ts#L321) | Cannot verify hono/bearer-auth#bearerAuth token, verifyToken |
 | 16 | `HONO-017` | [packages/v3/src/mcp.spec.ts:28](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/mcp.spec.ts#L28) | Cannot verify hono/bearer-auth#bearerAuth token, verifyToken |
-| 17 | `HONO-019` | [packages/v3/src/jwt.ts:96](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L96) | Cannot verify hono/jwt#verifyWithJwks keys, jwks_uri |
+| 17 | `HONO-019` | [packages/v3/src/jwt.ts:96](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/v3/src/jwt.ts#L96) | A condition decides whether hono/jwt#verifyWithJwks runs |
 | 18 | `JWT-002` | [packages/jwt/src/index.ts:96](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/jwt/src/index.ts#L96) | Unresolved condition argument of jsonwebtoken#default.sign |
 | 19 | `JWT-003` | [packages/jwt/src/index.ts:74](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/jwt/src/index.ts#L74) | Unresolved argument of jsonwebtoken#default.verify |
 | 20 | `JWT-004` | [packages/jwt/src/index.ts:74](https://github.com/restyjs/resty/blob/2cadc2c43f4c0add491ff7c28fd36012636af8e5/packages/jwt/src/index.ts#L74) | Unresolved condition argument of jsonwebtoken#default.verify |
@@ -229,7 +230,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/restyjs/resty.git

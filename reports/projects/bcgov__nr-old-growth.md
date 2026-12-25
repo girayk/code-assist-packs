@@ -6,8 +6,8 @@ The scan reported no problems. 36 of the 112 checks stayed open.
 |---|---|
 | Project | [bcgov/nr-old-growth](https://github.com/bcgov/nr-old-growth) |
 | Commit | [`2931cd7`](https://github.com/bcgov/nr-old-growth/tree/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 28 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 10 | Another function builds it. |
-| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **36** | |
 
@@ -72,7 +72,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 27 | `NEST-MOD-005` | [backend/src/app.module.ts:24](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/app.module.ts#L24) | Unresolved collection entry |
 | 28 | `NEST-MOD-005` | [backend/src/form/form.module.ts:9](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/form/form.module.ts#L9) | Unresolved collection entry |
 | 29 | `NEST-MOD-005` | [backend/src/health/health.module.ts:6](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/health/health.module.ts#L6) | Unresolved collection entry |
-| 30 | `NEST-OAS-006` | [backend/src/main.ts:123](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/main.ts#L123) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 30 | `NEST-OAS-006` | [backend/src/main.ts:123](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/main.ts#L123) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 31 | `NEST-PIPE-002` | [backend/src/main.ts:108](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/main.ts#L108) | Unresolved callable member transform |
 | 32 | `NEST-TEST-001` | [backend/src/app.controller.spec.ts:15](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/app.controller.spec.ts#L15) | Unresolved lookup lifetime |
 | 33 | `NEST-TEST-001` | [backend/src/app.controller.spec.ts:15](https://github.com/bcgov/nr-old-growth/blob/2931cd7638f51a7bae9c90a5a1d9b571c15d2cb0/backend/src/app.controller.spec.ts#L15) | Unresolved lookup lifetime |
@@ -167,7 +167,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bcgov/nr-old-growth.git

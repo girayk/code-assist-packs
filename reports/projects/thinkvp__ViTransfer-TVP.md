@@ -1,13 +1,13 @@
 # thinkvp/ViTransfer-TVP
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review found that it is wrong: the code is fine.
 
 | | |
 |---|---|
 | Project | [thinkvp/ViTransfer-TVP](https://github.com/thinkvp/ViTransfer-TVP) |
 | Commit | [`4756cba`](https://github.com/thinkvp/ViTransfer-TVP/tree/4756cbaa4f34b64bc1049e0c2f33b9d457b278b1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 801 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 11,600 checks. A check is one rule applied to one place in the 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 3,300 | The code follows the rule |
-| Open | 2,917 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 5,382 | The rule does not concern this place or the installed version |
+| Passed | 4,341 | The code follows the rule |
+| Open | 1,052 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 6,206 | The rule does not concern this place or the installed version |
 | **Total** | **11,600** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -35,7 +35,7 @@ Every check is listed in [thinkvp__ViTransfer-TVP.csv.gz](thinkvp__ViTransfer-TV
 | Rule | `JWT-017` ([source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189)) |
 | Severity | Warning |
 | Library | `jsonwebtoken` 9.0.3 |
-| Review | Not reviewed |
+| Review | Wrong finding |
 
 **Problem.** jsonwebtoken#default.verify requires ignoreExpiration and ignoreNotBefore.
 
@@ -49,21 +49,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| An export or result cannot be read | 1,268 | Another function builds it. |
-| No separate reason recorded | 1,040 | Usually a project-wide gap, listed below, keeps these checks open. |
+| An export or result cannot be read | 451 | Another function builds it. |
 | The call cannot be followed | 451 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 133 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 103 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 11 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The code may not run | 6 | It depends on a condition that the source does not settle. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **2,917** | |
+| **Total** | **1,052** | |
 
-The scan also recorded these project-wide gaps:
-
-- Cannot resolve configuration ([next.config.js:2](https://github.com/thinkvp/ViTransfer-TVP/blob/4756cbaa4f34b64bc1049e0c2f33b9d457b278b1/next.config.js#L2))
-
-To see all 2,917 open checks, filter [thinkvp__ViTransfer-TVP.csv.gz](thinkvp__ViTransfer-TVP.csv.gz) by the outcome `Open`.
+To see all 1,052 open checks, filter [thinkvp__ViTransfer-TVP.csv.gz](thinkvp__ViTransfer-TVP.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -71,7 +65,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 16.4.6 | 0 | 91 | 2,794 | 5,187 |
+| `next` | 16.4.6 | 0 | 1,132 | 929 | 6,011 |
 | `react` | 19.3.1 | 0 | 2,224 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 860 | 0 | 0 |
 | `bullmq` | 5.81.6 | 0 | 0 | 0 | 139 |
@@ -86,7 +80,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@anthropic-ai/sdk` | 1.14.0 | 0 | 2 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **3,300** | **2,917** | **5,382** |
+| **Total** | | **1** | **4,341** | **1,052** | **6,206** |
 
 <details>
 <summary>Results by rule (122 rules)</summary>
@@ -136,33 +130,33 @@ The following table lists the libraries in this project that have a rule pack.
 | [`JWT-016`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L144-L146) | 0 | 5 | 0 | 0 |
 | [`JWT-017`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189) | 1 | 4 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 3 | 2,508 |
-| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 369 | 0 |
+| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 369 | 0 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 3 | 2,508 |
-| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 0 | 98 | 14 |
-| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 1 | 0 |
-| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
-| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 0 | 7 | 49 |
-| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 0 | 34 | 0 |
+| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 98 | 0 | 14 |
+| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 0 | 1 |
+| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 4 | 3 | 49 |
+| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 34 | 0 | 0 |
 | [`NEXT-HANDLER-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/route-modules/app-route/module.ts#L504-L520) | 0 | 0 | 451 | 0 |
 | [`NEXT-IMAGE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/image.mdx#L104-L118) | 0 | 0 | 2 | 6 |
-| [`NEXT-INSTRUMENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/lib/router-utils/instrumentation-globals.external.ts#L156-L167) | 0 | 0 | 1 | 0 |
+| [`NEXT-INSTRUMENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/lib/router-utils/instrumentation-globals.external.ts#L156-L167) | 0 | 1 | 0 | 0 |
 | [`NEXT-ISR-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/09-revalidating.mdx#L119-L165) | 0 | 0 | 451 | 0 |
-| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 0 | 1 | 0 |
+| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 1 | 0 | 0 |
 | [`NEXT-LINK-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/link.mdx#L58-L81) | 0 | 90 | 8 | 0 |
-| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
-| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 0 | 56 | 0 |
+| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 56 | 0 | 0 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 1 | 0 | 0 |
-| [`NEXT-PROXY-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68) | 0 | 0 | 1 | 0 |
-| [`NEXT-PROXY-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260) | 0 | 0 | 1 | 0 |
-| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 0 | 474 | 49 |
-| [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 444 | 7 |
-| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 373 | 0 |
-| [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 0 | 10 | 45 |
-| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 1 | 0 |
-| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 1 | 0 |
+| [`NEXT-PROXY-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68) | 0 | 1 | 0 | 0 |
+| [`NEXT-PROXY-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260) | 0 | 1 | 0 | 0 |
+| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 471 | 3 | 49 |
+| [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 451 |
+| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 373 |
+| [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 5 | 5 | 45 |
+| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 0 | 1 |
+| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 0 | 1 |
 | [`NODEMAILER-001`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L176-L178) | 0 | 1 | 0 | 0 |
 | [`NODEMAILER-002`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111) | 0 | 1 | 1 | 0 |
 | [`NODEMAILER-003`](https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L140-L149) | 0 | 0 | 1 | 1 |
@@ -233,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/thinkvp/ViTransfer-TVP.git

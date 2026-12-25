@@ -1,26 +1,26 @@
 # getsentry/sentry
 
-The scan reported no problems. 6,898 of the 24,538 checks stayed open.
+The scan reported no problems. 6,895 of the 24,534 checks stayed open.
 
 | | |
 |---|---|
 | Project | [getsentry/sentry](https://github.com/getsentry/sentry) |
 | Commit | [`ddccb6d`](https://github.com/getsentry/sentry/tree/ddccb6d063456cee76bd6909ff618e9c31a99bd2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 11,225 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 24,538 checks. A check is one rule applied to one place in the code.
+Code Assist made 24,534 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 16,872 | The code follows the rule |
-| Open | 6,898 | The source does not show enough to decide, so nothing is reported |
+| Passed | 16,871 | The code follows the rule |
+| Open | 6,895 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 768 | The rule does not concern this place or the installed version |
-| **Total** | **24,538** | |
+| **Total** | **24,534** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6,898 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **6,898** | |
+| A value cannot be read with certainty | 6,831 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 64 | It is added in a way that the source does not show completely. |
+| **Total** | **6,895** | |
 
-To see all 6,898 open checks, filter [getsentry__sentry.csv.gz](getsentry__sentry.csv.gz) by the outcome `Open`.
+To see all 6,895 open checks, filter [getsentry__sentry.csv.gz](getsentry__sentry.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -44,7 +45,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `react` | 19.3.0 | 0 | 8,762 | 72 | 0 |
-| `@tanstack/react-query` | 5.101.4 | 0 | 1,650 | 6,720 | 0 |
+| `@tanstack/react-query` | 5.101.4 | 0 | 1,649 | 6,717 | 0 |
 | `@testing-library/react` | 16.3.2 | 0 | 2,707 | 7 | 767 |
 | `@testing-library/user-event` | 14.6.7 | 0 | 1,818 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 1,714 | 36 | 1 |
@@ -56,7 +57,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.0 | 0 | 7 | 0 | 0 |
 | `@sentry/node` | 11.29.0 | 0 | 2 | 1 | 0 |
 | `playwright` | 1.64.1 | 0 | 2 | 0 | 0 |
-| **Total** | | **0** | **16,872** | **6,898** | **768** |
+| **Total** | | **0** | **16,871** | **6,895** | **768** |
 
 <details>
 <summary>Results by rule (106 rules)</summary>
@@ -135,7 +136,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 52 | 4 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 32 | 890 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 6 | 30 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 1 | 42 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 39 | 0 |
 | [`TQ-QUERY-010`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L23-L26) | 0 | 4 | 9 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 36 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 12 | 854 | 0 |
@@ -186,7 +187,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/getsentry/sentry.git

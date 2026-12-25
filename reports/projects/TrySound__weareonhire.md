@@ -6,8 +6,8 @@ The scan reported no problems. 150 of the 242 checks stayed open.
 |---|---|
 | Project | [TrySound/weareonhire](https://github.com/TrySound/weareonhire) |
 | Commit | [`c21ba4c`](https://github.com/TrySound/weareonhire/tree/c21ba4c9332dee9b039746f6cb4063b051a060cd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 104 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 150 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 147 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **150** | |
 
 <details>
@@ -40,9 +41,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `KYSELY-002` | [scripts/migrate.ts:27](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/scripts/migrate.ts#L27) | Cannot verify kysely#Kysely dialect |
-| 2 | `KYSELY-002` | [scripts/migrate.ts:32](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/scripts/migrate.ts#L32) | Cannot verify kysely#Kysely dialect |
-| 3 | `KYSELY-002` | [src/lib/dbkit.ts:16](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/src/lib/dbkit.ts#L16) | Cannot verify kysely#Kysely dialect |
+| 1 | `KYSELY-002` | [scripts/migrate.ts:27](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/scripts/migrate.ts#L27) | A condition decides whether kysely#Kysely runs |
+| 2 | `KYSELY-002` | [scripts/migrate.ts:32](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/scripts/migrate.ts#L32) | A condition decides whether kysely#Kysely runs |
+| 3 | `KYSELY-002` | [src/lib/dbkit.ts:16](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/src/lib/dbkit.ts#L16) | A condition decides whether kysely#Kysely runs |
 | 4 | `VALIBOT-006` | [netlify/functions/parse-pdf-background.mts:263](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/netlify/functions/parse-pdf-background.mts#L263) | Cannot verify valibot#safeParse ~run |
 | 5 | `VALIBOT-007` | [src/lib/jsonresume.ts:6](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/src/lib/jsonresume.ts#L6) | Cannot verify valibot#pipe ~run |
 | 6 | `VALIBOT-007` | [src/lib/recommendation.remote.ts:58](https://github.com/TrySound/weareonhire/blob/c21ba4c9332dee9b039746f6cb4063b051a060cd/src/lib/recommendation.remote.ts#L58) | Cannot verify valibot#pipe ~run |
@@ -248,7 +249,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TrySound/weareonhire.git

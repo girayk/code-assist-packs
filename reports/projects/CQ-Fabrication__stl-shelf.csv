@@ -84,6 +84,7 @@ drizzle-orm,DRIZZLE-004,Passed,src/lib/db/schema/models.ts,299,
 drizzle-orm,DRIZZLE-004,Passed,src/lib/db/schema/models.ts,310,
 drizzle-orm,DRIZZLE-004,Passed,src/lib/db/schema/models.ts,314,
 drizzle-orm,DRIZZLE-008,Open,src/lib/billing/order-ledger.test.ts,82,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,src/server/services/metering/delivery-metering.ts,68,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,src/server/services/tags/tag.service.test.ts,207,Unresolved argument of drizzle-orm#sql.raw
 react,REACT-003,Passed,src/components/marketing/magicui/aurora-text.tsx,14,
 react,REACT-003,Passed,src/components/models/model-card.tsx,67,
@@ -283,8 +284,8 @@ resend,RESEND-004,Open,src/lib/auth.ts,58,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,src/lib/billing/webhook-handlers.ts,308,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,src/server/services/account-deletion-email.service.ts,12,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,src/server/services/billing/egress.service.ts,31,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,src/server/services/marketing/resend-segments.ts,124,Unresolved argument of resend#Resend
-resend,RESEND-004,Open,src/server/services/marketing/resend-segments.ts,166,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,src/server/services/marketing/resend-segments.ts,124,A condition decides whether resend#Resend runs
+resend,RESEND-004,Open,src/server/services/marketing/resend-segments.ts,166,A condition decides whether resend#Resend runs
 resend,RESEND-007,Open,src/server/services/marketing/resend-segments.ts,53,"Cannot verify resend#Resend id, email"
 resend,RESEND-008,Open,src/server/services/marketing/resend-segments.ts,80,"Cannot verify resend#Resend id, email"
 resend,RESEND-010,Open,src/server/services/marketing/resend-segments.ts,36,"Cannot verify resend#Resend segments, topics"
@@ -340,9 +341,9 @@ resend,RESEND-010,Open,src/server/services/marketing/resend-segments.ts,36,"Cann
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/auth/credentials-form.tsx,174,
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/auth/credentials-form.tsx,175,
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/models/model-upload.tsx,140,
-@tanstack/react-form,TQ-FORM-016,Open,src/components/models/model-upload.tsx,147,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/models/model-upload.tsx,147,A condition decides whether @tanstack/react-form#useForm runs
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/models/model-upload.tsx,169,
-@tanstack/react-form,TQ-FORM-016,Open,src/components/models/model-upload.tsx,202,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,src/components/models/model-upload.tsx,202,A condition decides whether @tanstack/react-form#useForm runs
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/models/model-upload.tsx,209,
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/models/upload-modal/upload-modal.tsx,144,
 @tanstack/react-form,TQ-FORM-016,Passed,src/components/models/upload-modal/upload-modal.tsx,145,
@@ -484,8 +485,6 @@ resend,RESEND-010,Open,src/server/services/marketing/resend-segments.ts,36,"Cann
 @tanstack/react-query,TQ-QUERY-008,Passed,src/hooks/use-announcements.ts,220,
 @tanstack/react-query,TQ-QUERY-008,Passed,src/hooks/use-infinite-models.ts,24,
 @tanstack/react-query,TQ-QUERY-008,Passed,src/hooks/use-org-activity.ts,17,
-@tanstack/react-query,TQ-QUERY-008,Passed,src/routes/announcements.tsx,22,
-@tanstack/react-query,TQ-QUERY-008,Passed,src/routes/library.tsx,38,
 @tanstack/react-query,TQ-QUERY-012,Passed,src/components/auth/magic-link-form.tsx,34,
 @tanstack/react-query,TQ-QUERY-012,Passed,src/components/billing/storage-addons-card.tsx,18,
 @tanstack/react-query,TQ-QUERY-012,Passed,src/components/model-detail/changelog-sheet.tsx,23,
@@ -817,12 +816,12 @@ resend,RESEND-010,Open,src/server/services/marketing/resend-segments.ts,36,"Cann
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/__root.tsx,214,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/__root.tsx,237,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/__root.tsx,242,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/__root.tsx,266,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/__root.tsx,271,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/__root.tsx,275,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/__root.tsx,266,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/__root.tsx,271,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/__root.tsx,275,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/organize-obj-files.tsx,5,
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/organization/members.tsx,16,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/organization/settings.tsx,26,Unresolved argument of @tanstack/react-router#notFound
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/organization/members.tsx,16,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/organization/settings.tsx,26,A condition decides whether @tanstack/react-router#notFound runs
 @tanstack/react-router,TQ-ROUTER-010,Passed,src/router.tsx,16,
 @tanstack/react-router,TQ-ROUTER-016,Passed,src/router.tsx,16,
 @tanstack/react-router,TQ-ROUTER-017,Passed,src/components/announcements/announcement-dropdown.tsx,291,
@@ -1230,4 +1229,3 @@ zod,ZOD-056,Passed,src/server/functions/tags.ts,32,
 zod,ZOD-056,Passed,src/server/functions/tags.ts,36,
 zod,ZOD-056,Passed,src/server/functions/tags.ts,40,
 zod,ZOD-056,Passed,src/server/functions/tags.ts,41,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

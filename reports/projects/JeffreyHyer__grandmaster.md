@@ -6,8 +6,8 @@ The scan reported no problems. 5 of the 27 checks stayed open.
 |---|---|
 | Project | [JeffreyHyer/grandmaster](https://github.com/JeffreyHyer/grandmaster) |
 | Commit | [`a7bcf3e`](https://github.com/JeffreyHyer/grandmaster/tree/a7bcf3e2acd650e779705c876cefdbe9a93ee730) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 27 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **5** | |
 
 <details>
@@ -40,10 +41,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [stream\_bars\_polygon.ts:218](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L218) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [stream\_bars\_polygon.ts:219](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L219) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [stream\_bars\_polygon.ts:220](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L220) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [stream\_bars\_polygon.ts:221](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L221) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [stream\_bars\_polygon.ts:218](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L218) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [stream\_bars\_polygon.ts:219](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L219) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [stream\_bars\_polygon.ts:220](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L220) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [stream\_bars\_polygon.ts:221](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/stream_bars_polygon.ts#L221) | A condition decides whether date-fns#format runs |
 | 5 | `NODEMAILER-009` | [signals.ts:40](https://github.com/JeffreyHyer/grandmaster/blob/a7bcf3e2acd650e779705c876cefdbe9a93ee730/signals.ts#L40) | Cannot verify nodemailer#default.createTransport secure |
 
 </details>
@@ -96,7 +97,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/JeffreyHyer/grandmaster.git

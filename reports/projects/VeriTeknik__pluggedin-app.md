@@ -1,82 +1,30 @@
 # VeriTeknik/pluggedin-app
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 1,557 of the 12,715 checks stayed open.
 
 | | |
 |---|---|
 | Project | [VeriTeknik/pluggedin-app](https://github.com/VeriTeknik/pluggedin-app) |
 | Commit | [`bd9915c`](https://github.com/VeriTeknik/pluggedin-app/tree/bd9915cdf4aec200578810ef35653a226238c55b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,131 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 12,935 checks. A check is one rule applied to one place in the code.
+Code Assist made 12,715 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 3,663 | The code follows the rule |
-| Open | 1,555 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 7,714 | The rule does not concern this place or the installed version |
-| **Total** | **12,935** | |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 3,447 | The code follows the rule |
+| Open | 1,557 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 7,711 | The rule does not concern this place or the installed version |
+| **Total** | **12,715** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [VeriTeknik__pluggedin-app.csv.gz](VeriTeknik__pluggedin-app.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `NEXT-REVALIDATE-001`, 1 place
-
-| | |
-|---|---|
-| Rule | `NEXT-REVALIDATE-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45)) |
-| Severity | Warning |
-| Library | `next` 15.5.24 |
-| Review | Not reviewed |
-
-**Problem.** revalidateTag requires a cacheLife profile as its second argument in Next.js 16; the single-argument form is deprecated and produces a TypeScript error.
-
-**Fix.** Pass a profile, for example revalidateTag('posts', 'max'), or call updateTag(tag) inside a Server Action when the write must be visible immediately.
-
-<details>
-<summary>The place</summary>
-
-- [app/actions/revalidate-metrics.ts:14](https://github.com/VeriTeknik/pluggedin-app/blob/bd9915cdf4aec200578810ef35653a226238c55b/app/actions/revalidate-metrics.ts#L14)
-
-</details>
-
-### 3. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.19.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -85,19 +33,19 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 989 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 208 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 203 | Another function builds it. |
+| A module or registration cannot be read | 148 | It is added in a way that the source does not show completely. |
 | The code may not run | 127 | It depends on a condition that the source does not settle. |
+| A value cannot be read with certainty | 62 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 21 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 6 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **1,555** | |
+| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| **Total** | **1,557** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([next.config.ts:1](https://github.com/VeriTeknik/pluggedin-app/blob/bd9915cdf4aec200578810ef35653a226238c55b/next.config.ts#L1))
 
-To see all 1,555 open checks, filter [VeriTeknik__pluggedin-app.csv.gz](VeriTeknik__pluggedin-app.csv.gz) by the outcome `Open`.
+To see all 1,557 open checks, filter [VeriTeknik__pluggedin-app.csv.gz](VeriTeknik__pluggedin-app.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -105,14 +53,14 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 15.5.24 | 1 | 118 | 1,360 | 5,349 |
-| `drizzle-orm` | 0.45.2 | 1 | 2,221 | 126 | 0 |
+| `next` | 15.5.24 | 0 | 118 | 1,360 | 5,350 |
+| `drizzle-orm` | 0.45.2 | 0 | 2,005 | 127 | 0 |
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 1,194 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 750 |
 | `react` | 19.2.4 | 0 | 660 | 0 | 0 |
 | `@testing-library/react` | 16.3.2 | 0 | 501 | 0 | 158 |
 | `react-i18next` | 15.7.4 | 0 | 0 | 0 | 181 |
-| `pg` | 8.19.0 | 1 | 57 | 31 | 7 |
+| `pg` | 8.19.0 | 0 | 57 | 32 | 7 |
 | `react-hook-form` | 7.71.2 | 0 | 66 | 2 | 0 |
 | `next-auth` | 4.24.15 | 0 | 31 | 4 | 0 |
 | `date-fns` | 4.1.0 | 0 | 0 | 31 | 0 |
@@ -122,15 +70,15 @@ The following table lists the libraries in this project that have a rule pack.
 | `nodemailer` | 9.1.1 | 0 | 0 | 0 | 10 |
 | `jose` | 6.1.3 | 0 | 9 | 0 | 0 |
 | `@vitejs/plugin-react` | 4.7.0 | 0 | 0 | 0 | 7 |
-| `i18next` | 25.8.13 | 0 | 0 | 0 | 6 |
+| `i18next` | 25.8.13 | 0 | 0 | 0 | 2 |
 | `hono` | 4.13.5 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.4 | 0 | 0 | 1 | 0 |
 | `vite` | 7.3.6 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 3.4.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **3,663** | **1,555** | **7,714** |
+| **Total** | | **0** | **3,447** | **1,557** | **7,711** |
 
 <details>
-<summary>Results by rule (154 rules)</summary>
+<summary>Results by rule (152 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -142,19 +90,17 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 4 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 84 | 50 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 26 | 3 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 0 | 3 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 4 | 0 |
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 2 | 7 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 1,437 | 0 | 0 |
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 87 | 54 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 216 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 5 | 4 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 215 | 0 | 0 |
 | [`HONO-001`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 4 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 0 | 0 | 1 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 0 | 2 |
 | [`IOREDIS-010`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97) | 0 | 0 | 0 | 2 |
@@ -187,7 +133,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
 | [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 0 | 63 | 0 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 0 | 0 | 1 |
-| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 1 | 0 | 0 | 0 |
+| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 0 | 0 | 0 | 1 |
 | [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 0 | 382 | 46 |
 | [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 2 | 199 |
 | [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 223 |
@@ -213,7 +159,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 5 | 5 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 6 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 4 | 5 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 6 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 6 | 4 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 4 | 6 | 0 |
@@ -306,7 +252,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/VeriTeknik/pluggedin-app.git

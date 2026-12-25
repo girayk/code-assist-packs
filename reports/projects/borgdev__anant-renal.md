@@ -1,47 +1,30 @@
 # borgdev/anant-renal
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 253 of the 1,800 checks stayed open.
 
 | | |
 |---|---|
 | Project | [borgdev/anant-renal](https://github.com/borgdev/anant-renal), "Model-agnostic, hypergraph-native healthcare agent harness with production-grade access, policy, audit, temporal, and pack contracts." |
 | Commit | [`e240736`](https://github.com/borgdev/anant-renal/tree/e24073636bac5a9b3ef773aa318b8cf411cf123e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 787 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,826 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,800 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 983 | The code follows the rule |
-| Open | 251 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 957 | The code follows the rule |
+| Open | 253 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 590 | The rule does not concern this place or the installed version |
-| **Total** | **1,826** | |
+| **Total** | **1,800** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [borgdev__anant-renal.csv](borgdev__anant-renal.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,19 +32,20 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 183 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 141 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 44 | It is added in a way that the source does not show completely. |
 | The code may not run | 22 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
 | An export or result cannot be read | 15 | Another function builds it. |
 | The call cannot be followed | 15 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **251** | |
+| **Total** | **253** | |
 
 <details>
-<summary>All 251 open checks</summary>
+<summary>All 253 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `BULLMQ-002` | [src/server/bullmq-event-broker.ts:90](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L90) | Unresolved argument of bullmq#Queue |
+| 1 | `BULLMQ-002` | [src/server/bullmq-event-broker.ts:90](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L90) | A condition decides whether bullmq#Queue runs |
 | 2 | `BULLMQ-002` | [src/server/bullmq-job-bus.ts:67](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-job-bus.ts#L67) | Unresolved argument of bullmq#Queue |
 | 3 | `BULLMQ-002` | [src/server/bullmq-job-bus.ts:68](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-job-bus.ts#L68) | Unresolved argument of bullmq#Queue |
 | 4 | `BULLMQ-003` | [src/server/bullmq-event-broker.ts:112](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L112) | Unresolved argument of bullmq#Worker |
@@ -79,86 +63,86 @@ The following table groups the open checks by the reason that Code Assist record
 | 16 | `BULLMQ-016` | [src/server/bullmq-job-bus.ts:116](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-job-bus.ts#L116) | Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure |
 | 17 | `BULLMQ-017` | [src/server/bullmq-job-bus.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-job-bus.ts#L83) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
 | 18 | `BULLMQ-017` | [src/server/bullmq-job-bus.ts:116](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-job-bus.ts#L116) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
-| 19 | `DRIZZLE-006` | [renal-swarm-intelligence/app/api/configuration/route.ts:60](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L60) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 20 | `DRIZZLE-006` | [renal-swarm-intelligence/app/api/configuration/route.ts:68](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L68) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 21 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/runtime/engine.ts:240](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/runtime/engine.ts#L240) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 22 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/runtime/engine.ts:270](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/runtime/engine.ts#L270) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 23 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/runtime/engine.ts:285](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/runtime/engine.ts#L285) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 24 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/server/onboarding.ts:531](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L531) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 25 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/server/onboarding.ts:571](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L571) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 26 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/server/onboarding.ts:682](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L682) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 27 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/configuration/route.ts:47](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L47) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 28 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/configuration/route.ts:61](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L61) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 29 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/harness/route.ts:58](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/harness/route.ts#L58) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 30 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/harness/route.ts:78](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/harness/route.ts#L78) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 31 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/harness/route.ts:95](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/harness/route.ts#L95) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 32 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/runtime/outbox/route.ts:60](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/runtime/outbox/route.ts#L60) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 33 | `DRIZZLE-018` | [renal-swarm-intelligence/lib/server/onboarding.ts:487](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L487) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 34 | `DRIZZLE-018` | [renal-swarm-intelligence/lib/server/onboarding.ts:532](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L532) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 35 | `DRIZZLE-018` | [renal-swarm-intelligence/lib/server/onboarding.ts:572](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L572) | Unresolved argument of drizzle-orm/d1#drizzle |
+| 19 | `DRIZZLE-006` | [renal-swarm-intelligence/app/api/configuration/route.ts:60](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L60) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 20 | `DRIZZLE-006` | [renal-swarm-intelligence/app/api/configuration/route.ts:68](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L68) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 21 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/runtime/engine.ts:240](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/runtime/engine.ts#L240) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 22 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/runtime/engine.ts:270](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/runtime/engine.ts#L270) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 23 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/runtime/engine.ts:285](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/runtime/engine.ts#L285) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 24 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/server/onboarding.ts:531](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L531) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 25 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/server/onboarding.ts:571](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L571) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 26 | `DRIZZLE-006` | [renal-swarm-intelligence/lib/server/onboarding.ts:682](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L682) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 27 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/configuration/route.ts:47](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L47) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 28 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/configuration/route.ts:61](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/configuration/route.ts#L61) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 29 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/harness/route.ts:58](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/harness/route.ts#L58) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 30 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/harness/route.ts:78](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/harness/route.ts#L78) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 31 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/harness/route.ts:95](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/harness/route.ts#L95) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 32 | `DRIZZLE-018` | [renal-swarm-intelligence/app/api/runtime/outbox/route.ts:60](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/api/runtime/outbox/route.ts#L60) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 33 | `DRIZZLE-018` | [renal-swarm-intelligence/lib/server/onboarding.ts:487](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L487) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 34 | `DRIZZLE-018` | [renal-swarm-intelligence/lib/server/onboarding.ts:532](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L532) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 35 | `DRIZZLE-018` | [renal-swarm-intelligence/lib/server/onboarding.ts:572](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L572) | A condition decides whether drizzle-orm/d1#drizzle runs |
 | 36 | `DRIZZLE-022` | [renal-swarm-intelligence/lib/runtime/engine.ts:236](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/runtime/engine.ts#L236) | Cannot verify drizzle-orm/d1#drizzle set |
 | 37 | `DRIZZLE-022` | [renal-swarm-intelligence/lib/server/onboarding.ts:304](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/lib/server/onboarding.ts#L304) | Cannot verify drizzle-orm/d1#drizzle set |
-| 38 | `FASTIFY-013` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | Cannot verify fastify#default handlerTimeout |
-| 39 | `FASTIFY-013` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | Cannot verify fastify#default handlerTimeout |
-| 40 | `FASTIFY-013` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | Cannot verify fastify#default handlerTimeout |
-| 41 | `FASTIFY-013` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | Cannot verify fastify#default handlerTimeout |
+| 38 | `FASTIFY-013` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | A condition decides whether fastify#default runs |
+| 39 | `FASTIFY-013` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | A condition decides whether fastify#default runs |
+| 40 | `FASTIFY-013` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | A condition decides whether fastify#default runs |
+| 41 | `FASTIFY-013` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | A condition decides whether fastify#default runs |
 | 42 | `FASTIFY-014` | [src/server/app.ts:218](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L218) | Cannot verify fastify#default handlerTimeout |
 | 43 | `FASTIFY-014` | [src/server/app.ts:232](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L232) | Cannot verify fastify#default handlerTimeout |
 | 44 | `FASTIFY-014` | [src/server/app.ts:242](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L242) | Cannot verify fastify#default handlerTimeout |
 | 45 | `FASTIFY-014` | [src/server/app.ts:245](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L245) | Cannot verify fastify#default handlerTimeout |
 | 46 | `FASTIFY-014` | [src/server/app.ts:256](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L256) | Cannot verify fastify#default handlerTimeout |
-| 47 | `FASTIFY-014` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | Cannot verify fastify#default handlerTimeout |
+| 47 | `FASTIFY-014` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | A condition decides whether fastify#default runs |
 | 48 | `FASTIFY-014` | [src/server/app.ts:280](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L280) | Cannot verify fastify#default handlerTimeout |
 | 49 | `FASTIFY-014` | [src/server/app.ts:290](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L290) | Cannot verify fastify#default handlerTimeout |
 | 50 | `FASTIFY-014` | [src/server/app.ts:305](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L305) | Cannot verify fastify#default handlerTimeout |
-| 51 | `FASTIFY-014` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | Cannot verify fastify#default handlerTimeout |
-| 52 | `FASTIFY-014` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | Cannot verify fastify#default handlerTimeout |
-| 53 | `FASTIFY-014` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | Cannot verify fastify#default handlerTimeout |
-| 54 | `FASTIFY-015` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | Cannot verify fastify#default bodyLimit |
-| 55 | `FASTIFY-015` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | Cannot verify fastify#default bodyLimit |
-| 56 | `FASTIFY-015` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | Cannot verify fastify#default bodyLimit |
-| 57 | `FASTIFY-015` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | Cannot verify fastify#default bodyLimit |
+| 51 | `FASTIFY-014` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | A condition decides whether fastify#default runs |
+| 52 | `FASTIFY-014` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | A condition decides whether fastify#default runs |
+| 53 | `FASTIFY-014` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | A condition decides whether fastify#default runs |
+| 54 | `FASTIFY-015` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | A condition decides whether fastify#default runs |
+| 55 | `FASTIFY-015` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | A condition decides whether fastify#default runs |
+| 56 | `FASTIFY-015` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | A condition decides whether fastify#default runs |
+| 57 | `FASTIFY-015` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | A condition decides whether fastify#default runs |
 | 58 | `FASTIFY-016` | [src/server/app.ts:218](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L218) | Cannot verify fastify#default bodyLimit |
 | 59 | `FASTIFY-016` | [src/server/app.ts:232](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L232) | Cannot verify fastify#default bodyLimit |
 | 60 | `FASTIFY-016` | [src/server/app.ts:242](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L242) | Cannot verify fastify#default bodyLimit |
 | 61 | `FASTIFY-016` | [src/server/app.ts:245](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L245) | Cannot verify fastify#default bodyLimit |
 | 62 | `FASTIFY-016` | [src/server/app.ts:256](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L256) | Cannot verify fastify#default bodyLimit |
-| 63 | `FASTIFY-016` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | Cannot verify fastify#default bodyLimit |
+| 63 | `FASTIFY-016` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | A condition decides whether fastify#default runs |
 | 64 | `FASTIFY-016` | [src/server/app.ts:280](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L280) | Cannot verify fastify#default bodyLimit |
 | 65 | `FASTIFY-016` | [src/server/app.ts:290](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L290) | Cannot verify fastify#default bodyLimit |
 | 66 | `FASTIFY-016` | [src/server/app.ts:305](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L305) | Cannot verify fastify#default bodyLimit |
-| 67 | `FASTIFY-016` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | Cannot verify fastify#default bodyLimit |
-| 68 | `FASTIFY-016` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | Cannot verify fastify#default bodyLimit |
-| 69 | `FASTIFY-016` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | Cannot verify fastify#default bodyLimit |
+| 67 | `FASTIFY-016` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | A condition decides whether fastify#default runs |
+| 68 | `FASTIFY-016` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | A condition decides whether fastify#default runs |
+| 69 | `FASTIFY-016` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | A condition decides whether fastify#default runs |
 | 70 | `FASTIFY-021` | [src/server/app.ts:218](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L218) | Cannot verify fastify#default schema.body |
 | 71 | `FASTIFY-021` | [src/server/app.ts:232](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L232) | Cannot verify fastify#default schema.body |
 | 72 | `FASTIFY-021` | [src/server/app.ts:242](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L242) | Cannot verify fastify#default schema.body |
 | 73 | `FASTIFY-021` | [src/server/app.ts:256](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L256) | Cannot verify fastify#default schema.body |
-| 74 | `FASTIFY-021` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | Cannot verify fastify#default schema.body |
+| 74 | `FASTIFY-021` | [src/server/app.ts:273](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L273) | A condition decides whether fastify#default runs |
 | 75 | `FASTIFY-021` | [src/server/app.ts:290](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L290) | Cannot verify fastify#default schema.body |
-| 76 | `FASTIFY-021` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | Cannot verify fastify#default schema.body |
-| 77 | `FASTIFY-021` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | Cannot verify fastify#default schema.body |
-| 78 | `FASTIFY-021` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | Cannot verify fastify#default schema.body |
+| 76 | `FASTIFY-021` | [src/server/app.ts:613](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L613) | A condition decides whether fastify#default runs |
+| 77 | `FASTIFY-021` | [src/server/app.ts:614](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L614) | A condition decides whether fastify#default runs |
+| 78 | `FASTIFY-021` | [src/server/app.ts:627](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/app.ts#L627) | A condition decides whether fastify#default runs |
 | 79 | `IOREDIS-009` | [src/server/bootstrap.ts:93](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bootstrap.ts#L93) | Cannot verify ioredis#Redis protocol |
-| 80 | `IOREDIS-009` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | Cannot verify ioredis#Redis protocol |
+| 80 | `IOREDIS-009` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | A condition decides whether ioredis#Redis runs |
 | 81 | `IOREDIS-009` | [src/server/dev.ts:153](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/dev.ts#L153) | Cannot verify ioredis#Redis protocol |
 | 82 | `IOREDIS-009` | [src/server/redis-streams-event-broker.ts:76](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/redis-streams-event-broker.ts#L76) | Cannot verify ioredis#Redis protocol |
 | 83 | `IOREDIS-010` | [src/server/bootstrap.ts:93](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bootstrap.ts#L93) | Cannot verify ioredis#Redis sentinels |
-| 84 | `IOREDIS-010` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | Cannot verify ioredis#Redis sentinels |
+| 84 | `IOREDIS-010` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | A condition decides whether ioredis#Redis runs |
 | 85 | `IOREDIS-010` | [src/server/dev.ts:153](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/dev.ts#L153) | Cannot verify ioredis#Redis sentinels |
 | 86 | `IOREDIS-010` | [src/server/redis-streams-event-broker.ts:76](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/redis-streams-event-broker.ts#L76) | Cannot verify ioredis#Redis sentinels |
-| 87 | `IOREDIS-011` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | Cannot verify ioredis#Redis name |
+| 87 | `IOREDIS-011` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | A condition decides whether ioredis#Redis runs |
 | 88 | `IOREDIS-011` | [src/server/redis-streams-event-broker.ts:76](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/redis-streams-event-broker.ts#L76) | Cannot verify ioredis#Redis name |
 | 89 | `IOREDIS-016` | [src/server/bootstrap.ts:93](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bootstrap.ts#L93) | Cannot verify ioredis#Redis retryStrategy |
-| 90 | `IOREDIS-016` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | Cannot verify ioredis#Redis retryStrategy |
+| 90 | `IOREDIS-016` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | A condition decides whether ioredis#Redis runs |
 | 91 | `IOREDIS-016` | [src/server/dev.ts:153](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/dev.ts#L153) | Cannot verify ioredis#Redis retryStrategy |
 | 92 | `IOREDIS-016` | [src/server/redis-streams-event-broker.ts:76](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/redis-streams-event-broker.ts#L76) | Cannot verify ioredis#Redis retryStrategy |
 | 93 | `IOREDIS-017` | [src/server/bootstrap.ts:93](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bootstrap.ts#L93) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 94 | `IOREDIS-017` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | Cannot verify ioredis#Redis maxRetriesPerRequest |
+| 94 | `IOREDIS-017` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | A condition decides whether ioredis#Redis runs |
 | 95 | `IOREDIS-017` | [src/server/dev.ts:153](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/dev.ts#L153) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 96 | `IOREDIS-017` | [src/server/redis-streams-event-broker.ts:76](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/redis-streams-event-broker.ts#L76) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 97 | `IOREDIS-019` | [src/server/bootstrap.ts:93](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bootstrap.ts#L93) | Cannot verify ioredis#Redis himportFieldsets |
-| 98 | `IOREDIS-019` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | Cannot verify ioredis#Redis himportFieldsets |
+| 98 | `IOREDIS-019` | [src/server/bullmq-event-broker.ts:83](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/bullmq-event-broker.ts#L83) | A condition decides whether ioredis#Redis runs |
 | 99 | `IOREDIS-019` | [src/server/dev.ts:153](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/dev.ts#L153) | Cannot verify ioredis#Redis himportFieldsets |
 | 100 | `IOREDIS-019` | [src/server/redis-streams-event-broker.ts:76](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/redis-streams-event-broker.ts#L76) | Cannot verify ioredis#Redis himportFieldsets |
 | 101 | `NEXT-ACTION-001` | [renal-swarm-intelligence/app/components/admin-console.tsx:87](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/renal-swarm-intelligence/app/components/admin-console.tsx#L87) | Conditional module reachability |
@@ -257,61 +241,63 @@ The following table groups the open checks by the reason that Code Assist record
 | 194 | `PG-005` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Unresolved argument of pg#Pool |
 | 195 | `PG-005` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Unresolved argument of pg#Pool |
 | 196 | `PG-006` | [scripts/compare-sqlite-postgres.mjs:21](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/compare-sqlite-postgres.mjs#L21) | Unresolved argument of pg#default.Pool |
-| 197 | `PG-006` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Unresolved argument of pg#Pool |
-| 198 | `PG-006` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Unresolved argument of pg#Pool |
-| 199 | `PG-006` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Unresolved argument of pg#Pool |
-| 200 | `PG-006` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Unresolved argument of pg#Pool |
-| 201 | `PG-006` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Unresolved argument of pg#Pool |
-| 202 | `PG-006` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Unresolved argument of pg#Pool |
-| 203 | `PG-006` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Unresolved argument of pg#Pool |
-| 204 | `PG-006` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Unresolved argument of pg#Pool |
-| 205 | `PG-006` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Unresolved argument of pg#Pool |
-| 206 | `PG-006` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Unresolved argument of pg#Pool |
-| 207 | `PG-006` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Unresolved argument of pg#Pool |
-| 208 | `PG-006` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Unresolved argument of pg#Pool |
-| 209 | `PG-008` | [scripts/compare-sqlite-postgres.mjs:21](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/compare-sqlite-postgres.mjs#L21) | Cannot verify pg#default.Pool text |
-| 210 | `PG-008` | [scripts/migrate-sqlite-to-postgres.mjs:105](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/migrate-sqlite-to-postgres.mjs#L105) | Cannot verify pg#default.Pool text |
-| 211 | `PG-008` | [src/server/postgres-bootstrap.ts:98](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L98) | Cannot verify pg#Pool text |
-| 212 | `PG-008` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Cannot verify pg#Pool text |
-| 213 | `PG-008` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Cannot verify pg#Pool text |
-| 214 | `PG-008` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Cannot verify pg#Pool text |
-| 215 | `PG-008` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Cannot verify pg#Pool text |
-| 216 | `PG-008` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Cannot verify pg#Pool text |
-| 217 | `PG-008` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Cannot verify pg#Pool text |
-| 218 | `PG-008` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Cannot verify pg#Pool text |
-| 219 | `PG-008` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Cannot verify pg#Pool text |
-| 220 | `PG-008` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Cannot verify pg#Pool text |
-| 221 | `PG-008` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Cannot verify pg#Pool text |
-| 222 | `PG-008` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Cannot verify pg#Pool text |
-| 223 | `PG-008` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Cannot verify pg#Pool text |
-| 224 | `PG-010` | [scripts/compare-sqlite-postgres.mjs:21](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/compare-sqlite-postgres.mjs#L21) | Unresolved argument of pg#default.Pool |
-| 225 | `PG-010` | [scripts/migrate-sqlite-to-postgres.mjs:105](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/migrate-sqlite-to-postgres.mjs#L105) | Unresolved condition argument of pg#default.Pool |
-| 226 | `PG-010` | [src/server/postgres-bootstrap.ts:98](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L98) | Unresolved condition argument of pg#Pool |
-| 227 | `PG-010` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Unresolved argument of pg#Pool |
-| 228 | `PG-010` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Unresolved argument of pg#Pool |
-| 229 | `PG-010` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Unresolved argument of pg#Pool |
-| 230 | `PG-010` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Unresolved argument of pg#Pool |
-| 231 | `PG-010` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Unresolved argument of pg#Pool |
-| 232 | `PG-010` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Unresolved argument of pg#Pool |
-| 233 | `PG-010` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Unresolved argument of pg#Pool |
-| 234 | `PG-010` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Unresolved argument of pg#Pool |
-| 235 | `PG-010` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Unresolved argument of pg#Pool |
-| 236 | `PG-010` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Unresolved argument of pg#Pool |
-| 237 | `PG-010` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Unresolved argument of pg#Pool |
-| 238 | `PG-010` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Unresolved argument of pg#Pool |
-| 239 | `PG-019` | [scripts/compare-sqlite-postgres.mjs:21](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/compare-sqlite-postgres.mjs#L21) | Unresolved argument of pg#default.Pool |
-| 240 | `PG-019` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Unresolved argument of pg#Pool |
-| 241 | `PG-019` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Unresolved argument of pg#Pool |
-| 242 | `PG-019` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Unresolved argument of pg#Pool |
-| 243 | `PG-019` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Unresolved argument of pg#Pool |
-| 244 | `PG-019` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Unresolved argument of pg#Pool |
-| 245 | `PG-019` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Unresolved argument of pg#Pool |
-| 246 | `PG-019` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Unresolved argument of pg#Pool |
-| 247 | `PG-019` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Unresolved argument of pg#Pool |
-| 248 | `PG-019` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Unresolved argument of pg#Pool |
-| 249 | `PG-019` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Unresolved argument of pg#Pool |
-| 250 | `PG-019` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Unresolved argument of pg#Pool |
-| 251 | `PG-019` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Unresolved argument of pg#Pool |
+| 197 | `PG-006` | [scripts/migrate-sqlite-to-postgres.mjs:105](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/migrate-sqlite-to-postgres.mjs#L105) | Unresolved argument of pg#default.Pool |
+| 198 | `PG-006` | [src/server/postgres-bootstrap.ts:98](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L98) | Unresolved argument of pg#Pool |
+| 199 | `PG-006` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Unresolved argument of pg#Pool |
+| 200 | `PG-006` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Unresolved argument of pg#Pool |
+| 201 | `PG-006` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Unresolved argument of pg#Pool |
+| 202 | `PG-006` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Unresolved argument of pg#Pool |
+| 203 | `PG-006` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Unresolved argument of pg#Pool |
+| 204 | `PG-006` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Unresolved argument of pg#Pool |
+| 205 | `PG-006` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Unresolved argument of pg#Pool |
+| 206 | `PG-006` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Unresolved argument of pg#Pool |
+| 207 | `PG-006` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Unresolved argument of pg#Pool |
+| 208 | `PG-006` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Unresolved argument of pg#Pool |
+| 209 | `PG-006` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Unresolved argument of pg#Pool |
+| 210 | `PG-006` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Unresolved argument of pg#Pool |
+| 211 | `PG-008` | [scripts/compare-sqlite-postgres.mjs:21](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/compare-sqlite-postgres.mjs#L21) | Cannot verify pg#default.Pool text |
+| 212 | `PG-008` | [scripts/migrate-sqlite-to-postgres.mjs:105](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/migrate-sqlite-to-postgres.mjs#L105) | Cannot verify pg#default.Pool text |
+| 213 | `PG-008` | [src/server/postgres-bootstrap.ts:98](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L98) | Cannot verify pg#Pool text |
+| 214 | `PG-008` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Cannot verify pg#Pool text |
+| 215 | `PG-008` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Cannot verify pg#Pool text |
+| 216 | `PG-008` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Cannot verify pg#Pool text |
+| 217 | `PG-008` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Cannot verify pg#Pool text |
+| 218 | `PG-008` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Cannot verify pg#Pool text |
+| 219 | `PG-008` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Cannot verify pg#Pool text |
+| 220 | `PG-008` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Cannot verify pg#Pool text |
+| 221 | `PG-008` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Cannot verify pg#Pool text |
+| 222 | `PG-008` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Cannot verify pg#Pool text |
+| 223 | `PG-008` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Cannot verify pg#Pool text |
+| 224 | `PG-008` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Cannot verify pg#Pool text |
+| 225 | `PG-008` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Cannot verify pg#Pool text |
+| 226 | `PG-010` | [scripts/compare-sqlite-postgres.mjs:21](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/compare-sqlite-postgres.mjs#L21) | Unresolved argument of pg#default.Pool |
+| 227 | `PG-010` | [scripts/migrate-sqlite-to-postgres.mjs:105](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/migrate-sqlite-to-postgres.mjs#L105) | Unresolved condition argument of pg#default.Pool |
+| 228 | `PG-010` | [src/server/postgres-bootstrap.ts:98](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L98) | Unresolved condition argument of pg#Pool |
+| 229 | `PG-010` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Unresolved argument of pg#Pool |
+| 230 | `PG-010` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Unresolved argument of pg#Pool |
+| 231 | `PG-010` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Unresolved argument of pg#Pool |
+| 232 | `PG-010` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Unresolved argument of pg#Pool |
+| 233 | `PG-010` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Unresolved argument of pg#Pool |
+| 234 | `PG-010` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Unresolved argument of pg#Pool |
+| 235 | `PG-010` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Unresolved argument of pg#Pool |
+| 236 | `PG-010` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Unresolved argument of pg#Pool |
+| 237 | `PG-010` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Unresolved argument of pg#Pool |
+| 238 | `PG-010` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Unresolved argument of pg#Pool |
+| 239 | `PG-010` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Unresolved argument of pg#Pool |
+| 240 | `PG-010` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Unresolved argument of pg#Pool |
+| 241 | `PG-019` | [scripts/compare-sqlite-postgres.mjs:21](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/scripts/compare-sqlite-postgres.mjs#L21) | Unresolved argument of pg#default.Pool |
+| 242 | `PG-019` | [src/server/postgres-bootstrap.ts:122](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L122) | Unresolved argument of pg#Pool |
+| 243 | `PG-019` | [src/server/postgres-bootstrap.ts:137](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-bootstrap.ts#L137) | Unresolved argument of pg#Pool |
+| 244 | `PG-019` | [src/server/postgres-event-store.ts:248](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L248) | Unresolved argument of pg#Pool |
+| 245 | `PG-019` | [src/server/postgres-event-store.ts:271](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L271) | Unresolved argument of pg#Pool |
+| 246 | `PG-019` | [src/server/postgres-event-store.ts:277](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L277) | Unresolved argument of pg#Pool |
+| 247 | `PG-019` | [src/server/postgres-event-store.ts:299](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L299) | Unresolved argument of pg#Pool |
+| 248 | `PG-019` | [src/server/postgres-event-store.ts:307](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L307) | Unresolved argument of pg#Pool |
+| 249 | `PG-019` | [src/server/postgres-event-store.ts:317](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L317) | Unresolved argument of pg#Pool |
+| 250 | `PG-019` | [src/server/postgres-event-store.ts:321](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/postgres-event-store.ts#L321) | Unresolved argument of pg#Pool |
+| 251 | `PG-019` | [src/server/sql/sql-db.ts:170](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L170) | Unresolved argument of pg#Pool |
+| 252 | `PG-019` | [src/server/sql/sql-db.ts:175](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L175) | Unresolved argument of pg#Pool |
+| 253 | `PG-019` | [src/server/sql/sql-db.ts:182](https://github.com/borgdev/anant-renal/blob/e24073636bac5a9b3ef773aa318b8cf411cf123e/src/server/sql/sql-db.ts#L182) | Unresolved argument of pg#Pool |
 
 </details>
 
@@ -322,9 +308,9 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 15.5.23, 16.2.6 | 0 | 75 | 69 | 427 |
-| `drizzle-orm` | 0.45.2 | 0 | 475 | 19 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 449 | 19 | 0 |
 | `react` | 19.2.6, 19.2.8 | 0 | 275 | 0 | 0 |
-| `pg` | 8.23.0 | 2 | 53 | 82 | 38 |
+| `pg` | 8.23.0 | 0 | 53 | 84 | 38 |
 | `vitest` | 2.1.9 | 0 | 0 | 0 | 96 |
 | `zod` | 4.4.3 | 0 | 85 | 0 | 0 |
 | `fastify` | 5.11.3 | 0 | 15 | 41 | 21 |
@@ -334,10 +320,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.6, 19.2.8 | 0 | 1 | 0 | 0 |
 | `vite` | 5.4.21, 8.0.13 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.2.1, 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **983** | **251** | **590** |
+| **Total** | | **0** | **957** | **253** | **590** |
 
 <details>
-<summary>Results by rule (96 rules)</summary>
+<summary>Results by rule (95 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -355,7 +341,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 15 | 8 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 359 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 37 | 9 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 26 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 2 | 2 | 0 |
 | [`FASTIFY-005`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L64-L70) | 0 | 2 | 0 | 0 |
 | [`FASTIFY-006`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L619-L621) | 0 | 2 | 0 | 0 |
@@ -403,7 +388,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 6 | 13 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 6 | 13 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 4 | 13 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 15 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 15 | 4 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 8 | 0 | 11 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 4 | 15 | 0 |
@@ -455,7 +440,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/borgdev/anant-renal.git

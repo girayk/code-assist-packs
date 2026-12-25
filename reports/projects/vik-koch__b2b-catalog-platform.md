@@ -1,26 +1,26 @@
 # vik-koch/b2b-catalog-platform
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review found that it is wrong: the code is fine.
 
 | | |
 |---|---|
 | Project | [vik-koch/b2b-catalog-platform](https://github.com/vik-koch/b2b-catalog-platform) |
 | Commit | [`c761ac7`](https://github.com/vik-koch/b2b-catalog-platform/tree/c761ac744838e5cb1588dec572db39b3302e959e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 1,816 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 7,365 checks. A check is one rule applied to one place in the code.
+Code Assist made 7,361 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 3,576 | The code follows the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 3,572 | The code follows the rule |
 | Open | 2,508 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,279 | The rule does not concern this place or the installed version |
-| **Total** | **7,365** | |
+| Not applicable | 1,280 | The rule does not concern this place or the installed version |
+| **Total** | **7,361** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,14 +28,14 @@ Every check is listed in [vik-koch__b2b-catalog-platform.csv.gz](vik-koch__b2b-c
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 2 places
+### 1. Warning: `DRIZZLE-008`, 1 place
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Wrong finding |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -49,8 +49,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,498 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2,491 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 10 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **2,508** | |
 
 To see all 2,508 open checks, filter [vik-koch__b2b-catalog-platform.csv.gz](vik-koch__b2b-catalog-platform.csv.gz) by the outcome `Open`.
@@ -64,7 +65,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.1 | 0 | 168 | 2,371 | 1,099 |
 | `zod` | 4.6.7 | 0 | 2,064 | 64 | 0 |
 | `axios` | 1.22.0 | 0 | 1,198 | 24 | 156 |
-| `drizzle-orm` | 0.45.4 | 2 | 77 | 19 | 0 |
+| `drizzle-orm` | 0.45.4 | 1 | 73 | 19 | 1 |
 | `@nestjs/core` | 12.6.3 | 0 | 5 | 20 | 0 |
 | `@nestjs/testing` | 12.6.3 | 0 | 22 | 0 | 0 |
 | `express` | 5.3.0 | 0 | 14 | 3 | 3 |
@@ -75,10 +76,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/throttler` | 6.8.0 | 0 | 0 | 0 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **3,576** | **2,508** | **1,279** |
+| **Total** | | **1** | **3,572** | **2,508** | **1,280** |
 
 <details>
-<summary>Results by rule (71 rules)</summary>
+<summary>Results by rule (70 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -96,11 +97,10 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 30 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 10 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 2 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 2 | 2 | 5 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 2 | 5 | 1 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 17 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 24 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 4 | 0 | 0 |
 | [`EXPRESS-001`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L38-L44) | 0 | 2 | 0 | 0 |
 | [`EXPRESS-005`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L210-L214) | 0 | 3 | 0 | 0 |
 | [`EXPRESS-007`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77) | 0 | 0 | 2 | 0 |
@@ -172,7 +172,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vik-koch/b2b-catalog-platform.git

@@ -1,0 +1,68 @@
+library,rule,outcome,file,line,reason
+date-fns,DATEFNS-008,Open,frontend/src/components/form/DatePicker.tsx,40,A condition decides whether date-fns#format runs
+react,REACT-007,Open,frontend/src/routes/__root.tsx,16,A condition decides whether react#default.lazy runs
+react-dom,REACT-DOM-001,Passed,frontend/src/main.tsx,6,
+@testing-library/react,TLR-001,Passed,frontend/src/__tests__/App.test.tsx,7,
+@testing-library/react,TLR-005,Passed,frontend/src/__tests__/App.test.tsx,7,
+@testing-library/react,TLR-007,Not applicable,frontend/src/__tests__/App.test.tsx,7,
+@testing-library/react,TLR-009,Passed,frontend/src/__tests__/App.test.tsx,14,
+@testing-library/react,TLR-014,Passed,frontend/src/__tests__/App.test.tsx,7,
+@tanstack/react-query,TQ-QUERY-001,Passed,frontend/src/hooks/useCreateGoal.ts,9,
+@tanstack/react-query,TQ-QUERY-001,Passed,frontend/src/hooks/useCreateGoalTask.ts,18,
+@tanstack/react-query,TQ-QUERY-001,Open,frontend/src/hooks/useCurrentUser.ts,11,Unresolved argument of @tanstack/react-query#useQuery
+@tanstack/react-query,TQ-QUERY-001,Passed,frontend/src/hooks/useDeleteGoal.ts,9,
+@tanstack/react-query,TQ-QUERY-001,Passed,frontend/src/hooks/useDeleteTask.ts,9,
+@tanstack/react-query,TQ-QUERY-001,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-001,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-query,TQ-QUERY-001,Passed,frontend/src/hooks/useUpdateGoal.ts,9,
+@tanstack/react-query,TQ-QUERY-002,Open,frontend/src/App.tsx,18,Cannot verify @tanstack/react-query#QueryClientProvider client
+@tanstack/react-query,TQ-QUERY-005,Passed,frontend/src/hooks/useCurrentUser.ts,4,
+@tanstack/react-query,TQ-QUERY-006,Passed,frontend/src/hooks/useCurrentUser.ts,4,
+@tanstack/react-query,TQ-QUERY-006,Open,frontend/src/hooks/useCurrentUser.ts,11,Cannot verify @tanstack/react-query#useQuery queryKey
+@tanstack/react-query,TQ-QUERY-006,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-006,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-query,TQ-QUERY-012,Open,frontend/src/hooks/useCurrentUser.ts,11,Cannot verify @tanstack/react-query#useQuery enabled
+@tanstack/react-query,TQ-QUERY-012,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-012,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-query,TQ-QUERY-013,Passed,frontend/src/App.tsx,6,
+@tanstack/react-query,TQ-QUERY-014,Passed,frontend/src/hooks/useCurrentUser.ts,4,
+@tanstack/react-query,TQ-QUERY-014,Open,frontend/src/hooks/useCurrentUser.ts,11,"Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled"
+@tanstack/react-query,TQ-QUERY-014,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-014,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-query,TQ-QUERY-015,Passed,frontend/src/hooks/useCreateGoal.ts,9,
+@tanstack/react-query,TQ-QUERY-015,Passed,frontend/src/hooks/useCreateGoalTask.ts,18,
+@tanstack/react-query,TQ-QUERY-015,Open,frontend/src/hooks/useCurrentUser.ts,11,Cannot verify @tanstack/react-query#useQuery useErrorBoundary
+@tanstack/react-query,TQ-QUERY-015,Passed,frontend/src/hooks/useDeleteGoal.ts,9,
+@tanstack/react-query,TQ-QUERY-015,Passed,frontend/src/hooks/useDeleteTask.ts,9,
+@tanstack/react-query,TQ-QUERY-015,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-015,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-query,TQ-QUERY-015,Passed,frontend/src/hooks/useUpdateGoal.ts,9,
+@tanstack/react-query,TQ-QUERY-016,Passed,frontend/src/hooks/useCurrentUser.ts,4,
+@tanstack/react-query,TQ-QUERY-016,Open,frontend/src/hooks/useCurrentUser.ts,11,Cannot verify @tanstack/react-query#useQuery cacheTime
+@tanstack/react-query,TQ-QUERY-016,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-016,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-query,TQ-QUERY-017,Passed,frontend/src/hooks/useCurrentUser.ts,4,
+@tanstack/react-query,TQ-QUERY-017,Open,frontend/src/hooks/useCurrentUser.ts,11,Cannot verify @tanstack/react-query#useQuery keepPreviousData
+@tanstack/react-query,TQ-QUERY-017,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-017,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-query,TQ-QUERY-018,Passed,frontend/src/App.tsx,18,
+@tanstack/react-query,TQ-QUERY-019,Passed,frontend/src/hooks/useCurrentUser.ts,4,
+@tanstack/react-query,TQ-QUERY-019,Open,frontend/src/hooks/useCurrentUser.ts,11,Cannot verify @tanstack/react-query#useQuery isDataEqual
+@tanstack/react-query,TQ-QUERY-019,Passed,frontend/src/hooks/useGoalTasks.ts,12,
+@tanstack/react-query,TQ-QUERY-019,Passed,frontend/src/hooks/useGoals.ts,9,
+@tanstack/react-router,TQ-ROUTER-004,Open,frontend/src/App.tsx,8,Cannot verify @tanstack/react-router#createRouter routeTree
+@tanstack/react-router,TQ-ROUTER-005,Open,frontend/src/App.tsx,19,Cannot verify @tanstack/react-router#RouterProvider router
+@tanstack/react-router,TQ-ROUTER-010,Passed,frontend/src/App.tsx,8,
+@tanstack/react-router,TQ-ROUTER-016,Passed,frontend/src/App.tsx,8,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/src/components/home/HomePage.tsx,51,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/src/routes/__root.tsx,33,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/src/routes/__root.tsx,36,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/src/routes/__root.tsx,39,
+@tanstack/react-router,TQ-ROUTER-017,Passed,frontend/src/routes/__root.tsx,42,
+@tanstack/react-router,TQ-ROUTER-018,Passed,frontend/src/App.tsx,8,
+@vitejs/plugin-react,VITE-REACT-002,Not applicable,frontend/vite.config.ts,10,
+@vitejs/plugin-react,VITE-REACT-003,Not applicable,frontend/vite.config.ts,10,
+@vitejs/plugin-react,VITE-REACT-004,Not applicable,frontend/vite.config.ts,10,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,frontend/vite.config.ts,10,
+@vitejs/plugin-react,VITE-REACT-006,Not applicable,frontend/vite.config.ts,10,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,frontend/vite.config.ts,10,

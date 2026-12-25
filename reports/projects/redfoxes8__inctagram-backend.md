@@ -1,13 +1,13 @@
 # redfoxes8/inctagram-backend
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 67 of the 1,830 checks stayed open.
 
 | | |
 |---|---|
 | Project | [redfoxes8/inctagram-backend](https://github.com/redfoxes8/inctagram-backend) |
 | Commit | [`4bcaf8e`](https://github.com/redfoxes8/inctagram-backend/tree/4bcaf8e66ef61402e549a3a1086ecd33d776cff8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 846 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 1,830 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,231 | The code follows the rule |
-| Open | 66 | The source does not show enough to decide, so nothing is reported |
+| Open | 67 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 532 | The rule does not concern this place or the installed version |
 | **Total** | **1,830** | |
 
@@ -26,103 +26,88 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [redfoxes8__inctagram-backend.csv](redfoxes8__inctagram-backend.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.20.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **66** | |
+| A module or registration cannot be read | 52 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **67** | |
 
 <details>
-<summary>All 66 open checks</summary>
+<summary>All 67 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts:150](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts#L150) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 2 | `AWS-S3-004` | [apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts:168](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts#L168) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
 | 3 | `AWS-S3-005` | [apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts:150](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts#L150) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
-| 4 | `DATEFNS-008` | [apps/main-gateway-service/src/modules/users/infrastructure/mappers/profile.prisma.mapper.ts:51](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/src/modules/users/infrastructure/mappers/profile.prisma.mapper.ts#L51) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-011` | [apps/main-gateway-service/src/modules/users/application/use-cases/update-profile.use-case.ts:50](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/src/modules/users/application/use-cases/update-profile.use-case.ts#L50) | Unresolved argument of date-fns#parse |
-| 6 | `PG-001` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | Unresolved argument of pg#Client |
-| 7 | `PG-001` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | Unresolved argument of pg#Client |
+| 4 | `DATEFNS-008` | [apps/main-gateway-service/src/modules/users/infrastructure/mappers/profile.prisma.mapper.ts:51](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/src/modules/users/infrastructure/mappers/profile.prisma.mapper.ts#L51) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-011` | [apps/main-gateway-service/src/modules/users/application/use-cases/update-profile.use-case.ts:50](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/src/modules/users/application/use-cases/update-profile.use-case.ts#L50) | A condition decides whether date-fns#parse runs |
+| 6 | `PG-001` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | A condition decides whether pg#Client runs |
+| 7 | `PG-001` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | A condition decides whether pg#Client runs |
 | 8 | `PG-004` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:115](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L115) | Unresolved condition argument of pg#Client |
-| 9 | `PG-004` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | Unresolved argument of pg#Client |
-| 10 | `PG-004` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | Unresolved argument of pg#Client |
-| 11 | `PG-006` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | Unresolved argument of pg#Client |
-| 12 | `PG-006` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | Unresolved argument of pg#Client |
-| 13 | `PG-008` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:115](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L115) | Cannot verify pg#Client text |
-| 14 | `PG-008` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | Cannot verify pg#Client text |
-| 15 | `PG-008` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | Cannot verify pg#Client text |
-| 16 | `PG-010` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:115](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L115) | Unresolved condition argument of pg#Client |
-| 17 | `PG-010` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | Unresolved argument of pg#Client |
-| 18 | `PG-010` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | Unresolved argument of pg#Client |
-| 19 | `PG-011` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:79](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L79) | Cannot verify pg#Client sslnegotiation |
-| 20 | `PG-011` | [apps/micro-post-service/test/integration/smoke.integration-spec.ts:52](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/integration/smoke.integration-spec.ts#L52) | Cannot verify pg#Client sslnegotiation |
-| 21 | `PG-011` | [apps/micro-post-service/test/reset-db.ts:43](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L43) | Cannot verify pg#Client sslnegotiation |
-| 22 | `PG-011` | [apps/micro-post-service/test/reset-db.ts:92](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L92) | Cannot verify pg#Client sslnegotiation |
-| 23 | `PRISMA-001` | [apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts:219](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts#L219) | Unresolved argument of @prisma/client#PrismaClient |
-| 24 | `PRISMA-001` | [apps/micro-payment-service/test/integration/process-due-subscription-reminders.integration-spec.ts:149](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/integration/process-due-subscription-reminders.integration-spec.ts#L149) | Unresolved argument of @prisma/client#PrismaClient |
-| 25 | `PRISMA-011` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | Unresolved argument of @prisma/client#PrismaClient |
-| 26 | `PRISMA-011` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | Unresolved argument of @prisma/client#PrismaClient |
-| 27 | `PRISMA-012` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 28 | `PRISMA-012` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 29 | `PRISMA-015` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 30 | `PRISMA-015` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 31 | `PRISMA-016` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | Cannot verify @prisma/client#PrismaClient comments |
-| 32 | `PRISMA-016` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | Cannot verify @prisma/client#PrismaClient comments |
-| 33 | `PRISMA-017` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 34 | `PRISMA-017` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 35 | `PRISMA-018` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 36 | `PRISMA-018` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 37 | `PRISMA-019` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | Cannot verify @prisma/client#PrismaClient omit |
-| 38 | `PRISMA-019` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | Cannot verify @prisma/client#PrismaClient omit |
-| 39 | `RXJS-002` | [apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts:59](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts#L59) | Unresolved argument of rxjs#timeout |
-| 40 | `RXJS-006` | [apps/micro-post-service/src/modules/posts/application/queries/get-post-by-id.handler.ts:51](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/src/modules/posts/application/queries/get-post-by-id.handler.ts#L51) | Unresolved argument of rxjs#firstValueFrom |
-| 41 | `RXJS-006` | [apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts:57](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts#L57) | Unresolved argument of rxjs#firstValueFrom |
-| 42 | `SOCKETIO-004` | [apps/main-gateway-service/test/unit/notifications-websocket.gateway.spec.ts:82](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/unit/notifications-websocket.gateway.spec.ts#L82) | Unresolved argument of socket.io#Server |
-| 43 | `SUPERTEST-001` | [apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts:213](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts#L213) | Unresolved argument of supertest#default |
-| 44 | `SUPERTEST-004` | [apps/main-gateway-service/test/superadmin/superadmin-payments.integration-spec.ts:1046](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/superadmin/superadmin-payments.integration-spec.ts#L1046) | Unresolved callback argument of supertest#default.set |
-| 45 | `SUPERTEST-007` | [apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts:213](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts#L213) | Unresolved argument of supertest#default |
-| 46 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:532](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L532) | Unresolved argument of supertest#default |
-| 47 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:542](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L542) | Unresolved argument of supertest#default |
-| 48 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:547](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L547) | Unresolved argument of supertest#default |
-| 49 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:560](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L560) | Unresolved argument of supertest#default |
-| 50 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:569](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L569) | Unresolved argument of supertest#default |
-| 51 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:571](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L571) | Unresolved argument of supertest#default |
-| 52 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:661](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L661) | Unresolved argument of supertest#default |
-| 53 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:667](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L667) | Unresolved argument of supertest#default |
-| 54 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:672](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L672) | Unresolved argument of supertest#default |
-| 55 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:677](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L677) | Unresolved argument of supertest#default |
-| 56 | `SUPERTEST-009` | [apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts:213](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts#L213) | Unresolved argument of supertest#default |
-| 57 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:532](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L532) | Unresolved argument of supertest#default |
-| 58 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:542](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L542) | Unresolved argument of supertest#default |
-| 59 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:547](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L547) | Unresolved argument of supertest#default |
-| 60 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:560](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L560) | Unresolved argument of supertest#default |
-| 61 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:569](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L569) | Unresolved argument of supertest#default |
-| 62 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:571](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L571) | Unresolved argument of supertest#default |
-| 63 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:661](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L661) | Unresolved argument of supertest#default |
-| 64 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:667](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L667) | Unresolved argument of supertest#default |
-| 65 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:672](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L672) | Unresolved argument of supertest#default |
-| 66 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:677](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L677) | Unresolved argument of supertest#default |
+| 9 | `PG-004` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | A condition decides whether pg#Client runs |
+| 10 | `PG-004` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | A condition decides whether pg#Client runs |
+| 11 | `PG-006` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:115](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L115) | Unresolved argument of pg#Client |
+| 12 | `PG-006` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | A condition decides whether pg#Client runs |
+| 13 | `PG-006` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | A condition decides whether pg#Client runs |
+| 14 | `PG-008` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:115](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L115) | Cannot verify pg#Client text |
+| 15 | `PG-008` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | A condition decides whether pg#Client runs |
+| 16 | `PG-008` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | A condition decides whether pg#Client runs |
+| 17 | `PG-010` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:115](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L115) | Unresolved condition argument of pg#Client |
+| 18 | `PG-010` | [apps/micro-post-service/test/reset-db.ts:78](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L78) | A condition decides whether pg#Client runs |
+| 19 | `PG-010` | [apps/micro-post-service/test/reset-db.ts:103](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L103) | A condition decides whether pg#Client runs |
+| 20 | `PG-011` | [apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts:79](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts#L79) | Cannot verify pg#Client sslnegotiation |
+| 21 | `PG-011` | [apps/micro-post-service/test/integration/smoke.integration-spec.ts:52](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/integration/smoke.integration-spec.ts#L52) | Cannot verify pg#Client sslnegotiation |
+| 22 | `PG-011` | [apps/micro-post-service/test/reset-db.ts:43](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L43) | Cannot verify pg#Client sslnegotiation |
+| 23 | `PG-011` | [apps/micro-post-service/test/reset-db.ts:92](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/test/reset-db.ts#L92) | Cannot verify pg#Client sslnegotiation |
+| 24 | `PRISMA-001` | [apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts:219](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts#L219) | Unresolved argument of @prisma/client#PrismaClient |
+| 25 | `PRISMA-001` | [apps/micro-payment-service/test/integration/process-due-subscription-reminders.integration-spec.ts:149](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/integration/process-due-subscription-reminders.integration-spec.ts#L149) | Unresolved argument of @prisma/client#PrismaClient |
+| 26 | `PRISMA-011` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | A condition decides whether @prisma/client#PrismaClient runs |
+| 27 | `PRISMA-011` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | A condition decides whether @prisma/client#PrismaClient runs |
+| 28 | `PRISMA-012` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | A condition decides whether @prisma/client#PrismaClient runs |
+| 29 | `PRISMA-012` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | A condition decides whether @prisma/client#PrismaClient runs |
+| 30 | `PRISMA-015` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | A condition decides whether @prisma/client#PrismaClient runs |
+| 31 | `PRISMA-015` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | A condition decides whether @prisma/client#PrismaClient runs |
+| 32 | `PRISMA-016` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | A condition decides whether @prisma/client#PrismaClient runs |
+| 33 | `PRISMA-016` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | A condition decides whether @prisma/client#PrismaClient runs |
+| 34 | `PRISMA-017` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | A condition decides whether @prisma/client#PrismaClient runs |
+| 35 | `PRISMA-017` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | A condition decides whether @prisma/client#PrismaClient runs |
+| 36 | `PRISMA-018` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | A condition decides whether @prisma/client#PrismaClient runs |
+| 37 | `PRISMA-018` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | A condition decides whether @prisma/client#PrismaClient runs |
+| 38 | `PRISMA-019` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:85](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L85) | A condition decides whether @prisma/client#PrismaClient runs |
+| 39 | `PRISMA-019` | [apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts:88](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts#L88) | A condition decides whether @prisma/client#PrismaClient runs |
+| 40 | `RXJS-002` | [apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts:59](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts#L59) | A condition decides whether rxjs#timeout runs |
+| 41 | `RXJS-006` | [apps/micro-post-service/src/modules/posts/application/queries/get-post-by-id.handler.ts:51](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/src/modules/posts/application/queries/get-post-by-id.handler.ts#L51) | A condition decides whether rxjs#firstValueFrom runs |
+| 42 | `RXJS-006` | [apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts:57](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts#L57) | A condition decides whether rxjs#firstValueFrom runs |
+| 43 | `SOCKETIO-004` | [apps/main-gateway-service/test/unit/notifications-websocket.gateway.spec.ts:82](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/unit/notifications-websocket.gateway.spec.ts#L82) | Unresolved argument of socket.io#Server |
+| 44 | `SUPERTEST-001` | [apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts:213](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts#L213) | A condition decides whether supertest#default runs |
+| 45 | `SUPERTEST-004` | [apps/main-gateway-service/test/superadmin/superadmin-payments.integration-spec.ts:1046](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/superadmin/superadmin-payments.integration-spec.ts#L1046) | Unresolved callback argument of supertest#default.set |
+| 46 | `SUPERTEST-007` | [apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts:213](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts#L213) | A condition decides whether supertest#default runs |
+| 47 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:532](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L532) | A condition decides whether supertest#default runs |
+| 48 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:542](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L542) | A condition decides whether supertest#default runs |
+| 49 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:547](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L547) | A condition decides whether supertest#default runs |
+| 50 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:560](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L560) | A condition decides whether supertest#default runs |
+| 51 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:569](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L569) | A condition decides whether supertest#default runs |
+| 52 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:571](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L571) | A condition decides whether supertest#default runs |
+| 53 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:661](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L661) | A condition decides whether supertest#default runs |
+| 54 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:667](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L667) | A condition decides whether supertest#default runs |
+| 55 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:672](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L672) | A condition decides whether supertest#default runs |
+| 56 | `SUPERTEST-007` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:677](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L677) | A condition decides whether supertest#default runs |
+| 57 | `SUPERTEST-009` | [apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts:213](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts#L213) | A condition decides whether supertest#default runs |
+| 58 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:532](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L532) | A condition decides whether supertest#default runs |
+| 59 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:542](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L542) | A condition decides whether supertest#default runs |
+| 60 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:547](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L547) | A condition decides whether supertest#default runs |
+| 61 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:560](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L560) | A condition decides whether supertest#default runs |
+| 62 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:569](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L569) | A condition decides whether supertest#default runs |
+| 63 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:571](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L571) | A condition decides whether supertest#default runs |
+| 64 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:661](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L661) | A condition decides whether supertest#default runs |
+| 65 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:667](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L667) | A condition decides whether supertest#default runs |
+| 66 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:672](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L672) | A condition decides whether supertest#default runs |
+| 67 | `SUPERTEST-009` | [apps/main-gateway-service/test/users/post-comments.integration-spec.ts:677](https://github.com/redfoxes8/inctagram-backend/blob/4bcaf8e66ef61402e549a3a1086ecd33d776cff8/apps/main-gateway-service/test/users/post-comments.integration-spec.ts#L677) | A condition decides whether supertest#default runs |
 
 </details>
 
@@ -135,7 +120,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.2.2 | 0 | 1,017 | 24 | 0 |
 | `@nestjs/cqrs` | 11.0.3 | 0 | 0 | 0 | 153 |
 | `@nestjs/core` | 11.1.19 | 0 | 0 | 0 | 134 |
-| `pg` | 8.20.0 | 1 | 75 | 17 | 14 |
+| `pg` | 8.20.0 | 0 | 75 | 18 | 14 |
 | `@prisma/client` | 7.9.0 | 0 | 77 | 16 | 0 |
 | `graphql` | 16.14.2 | 0 | 0 | 0 | 82 |
 | `rxjs` | 7.8.2 | 0 | 59 | 3 | 0 |
@@ -158,7 +143,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/microservices` | 11.1.19 | 0 | 0 | 0 | 0 |
 | `@nestjs/schedule` | 6.1.3 | 0 | 0 | 0 | 0 |
 | `passport` | 0.7.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **1,231** | **66** | **532** |
+| **Total** | | **0** | **1,231** | **67** | **532** |
 
 <details>
 <summary>Results by rule (104 rules)</summary>
@@ -233,7 +218,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NODEMAILER-010`](https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L869-L876) | 0 | 0 | 0 | 1 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 11 | 2 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 3 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 10 | 2 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 3 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 3 | 10 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 13 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 10 | 3 | 0 |
@@ -287,7 +272,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/redfoxes8/inctagram-backend.git

@@ -1,26 +1,26 @@
 # AngelParadaP/ChangeBook
 
-The scan reported no problems. 73 of the 2,102 checks stayed open.
+The scan reported no problems. 73 of the 2,047 checks stayed open.
 
 | | |
 |---|---|
 | Project | [AngelParadaP/ChangeBook](https://github.com/AngelParadaP/ChangeBook) |
 | Commit | [`6455a1c`](https://github.com/AngelParadaP/ChangeBook/tree/6455a1ceaccb303c540b74279b17560519942780) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 212 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,102 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,047 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,249 | The code follows the rule |
+| Passed | 1,194 | The code follows the rule |
 | Open | 73 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 780 | The rule does not concern this place or the installed version |
-| **Total** | **2,102** | |
+| **Total** | **2,047** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 45 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 10 | It comes from other components or from a condition. |
 | An export or result cannot be read | 10 | Another function builds it. |
 | The code may not run | 6 | It depends on a condition that the source does not settle. |
@@ -44,44 +45,44 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-015` | [app/(dashboard)/communities/\[id\]/CommunityDetailClient.tsx:768](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/%28dashboard%29/communities/%5Bid%5D/CommunityDetailClient.tsx#L768) | Unresolved argument of date-fns#formatDistanceToNow |
+| 1 | `DATEFNS-015` | [app/(dashboard)/communities/\[id\]/CommunityDetailClient.tsx:768](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/%28dashboard%29/communities/%5Bid%5D/CommunityDetailClient.tsx#L768) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 2 | `DATEFNS-015` | [app/(dashboard)/communities/\[id\]/posts/\[postId\]/PostDetailClient.tsx:99](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/%28dashboard%29/communities/%5Bid%5D/posts/%5BpostId%5D/PostDetailClient.tsx#L99) | Unresolved argument of date-fns#formatDistanceToNow |
 | 3 | `DATEFNS-015` | [app/(dashboard)/communities/\[id\]/posts/\[postId\]/PostDetailClient.tsx:417](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/%28dashboard%29/communities/%5Bid%5D/posts/%5BpostId%5D/PostDetailClient.tsx#L417) | Unresolved argument of date-fns#formatDistanceToNow |
 | 4 | `DATEFNS-015` | [components/community/BookRecommendationSidebar.tsx:464](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/components/community/BookRecommendationSidebar.tsx#L464) | Unresolved argument of date-fns#formatDistanceToNow |
 | 5 | `DATEFNS-015` | [components/community/PostCard.tsx:109](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/components/community/PostCard.tsx#L109) | Unresolved argument of date-fns#formatDistanceToNow |
-| 6 | `DRIZZLE-005` | [server/actions/communities/getRecommendedCommunities.ts:46](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/getRecommendedCommunities.ts#L46) | Unresolved argument of drizzle-orm#sql.join |
-| 7 | `DRIZZLE-005` | [server/actions/feed/getCommunityRecommendationLog.ts:56](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getCommunityRecommendationLog.ts#L56) | Unresolved argument of drizzle-orm#sql.join |
-| 8 | `DRIZZLE-006` | [app/api/cron/exchanges/route.ts:154](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/api/cron/exchanges/route.ts#L154) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 9 | `DRIZZLE-006` | [server/actions/admin/adminActions.ts:130](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/admin/adminActions.ts#L130) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 10 | `DRIZZLE-006` | [server/actions/admin/adminActions.ts:135](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/admin/adminActions.ts#L135) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 6 | `DRIZZLE-005` | [server/actions/communities/getRecommendedCommunities.ts:46](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/getRecommendedCommunities.ts#L46) | A condition decides whether drizzle-orm#sql.join runs |
+| 7 | `DRIZZLE-005` | [server/actions/feed/getCommunityRecommendationLog.ts:56](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getCommunityRecommendationLog.ts#L56) | A condition decides whether drizzle-orm#sql.join runs |
+| 8 | `DRIZZLE-006` | [app/api/cron/exchanges/route.ts:154](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/api/cron/exchanges/route.ts#L154) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 9 | `DRIZZLE-006` | [server/actions/admin/adminActions.ts:130](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/admin/adminActions.ts#L130) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 10 | `DRIZZLE-006` | [server/actions/admin/adminActions.ts:135](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/admin/adminActions.ts#L135) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 11 | `DRIZZLE-006` | [server/actions/books/updateBook.ts:89](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/books/updateBook.ts#L89) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 12 | `DRIZZLE-006` | [server/actions/chat/getMessages.ts:53](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/chat/getMessages.ts#L53) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 12 | `DRIZZLE-006` | [server/actions/chat/getMessages.ts:53](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/chat/getMessages.ts#L53) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 13 | `DRIZZLE-006` | [server/actions/communities/manageCommunity.ts:115](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/manageCommunity.ts#L115) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 14 | `DRIZZLE-006` | [server/actions/communities/moderation.ts:175](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/moderation.ts#L175) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 15 | `DRIZZLE-006` | [server/actions/communities/togglePostLike.ts:26](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/togglePostLike.ts#L26) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 16 | `DRIZZLE-006` | [server/actions/communities/togglePostLike.ts:37](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/togglePostLike.ts#L37) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 14 | `DRIZZLE-006` | [server/actions/communities/moderation.ts:175](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/moderation.ts#L175) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 15 | `DRIZZLE-006` | [server/actions/communities/togglePostLike.ts:26](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/togglePostLike.ts#L26) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 16 | `DRIZZLE-006` | [server/actions/communities/togglePostLike.ts:37](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/togglePostLike.ts#L37) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 17 | `DRIZZLE-006` | [server/actions/exchanges/updateExchange.ts:162](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/exchanges/updateExchange.ts#L162) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 18 | `DRIZZLE-006` | [server/actions/exchanges/updateExchange.ts:186](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/exchanges/updateExchange.ts#L186) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 19 | `DRIZZLE-006` | [server/actions/exchanges/updateExchange.ts:287](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/exchanges/updateExchange.ts#L287) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 20 | `DRIZZLE-006` | [server/actions/friends/index.ts:83](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/friends/index.ts#L83) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 21 | `DRIZZLE-006` | [server/actions/support/supportActions.ts:165](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/support/supportActions.ts#L165) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 22 | `DRIZZLE-006` | [server/actions/support/supportActions.ts:167](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/support/supportActions.ts#L167) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 18 | `DRIZZLE-006` | [server/actions/exchanges/updateExchange.ts:186](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/exchanges/updateExchange.ts#L186) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 19 | `DRIZZLE-006` | [server/actions/exchanges/updateExchange.ts:287](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/exchanges/updateExchange.ts#L287) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 20 | `DRIZZLE-006` | [server/actions/friends/index.ts:83](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/friends/index.ts#L83) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 21 | `DRIZZLE-006` | [server/actions/support/supportActions.ts:165](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/support/supportActions.ts#L165) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 22 | `DRIZZLE-006` | [server/actions/support/supportActions.ts:167](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/support/supportActions.ts#L167) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 23 | `DRIZZLE-006` | [server/actions/user/updateUserProfile.ts:119](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/user/updateUserProfile.ts#L119) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 24 | `DRIZZLE-008` | [server/actions/communities/getRecommendedCommunities.ts:79](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/getRecommendedCommunities.ts#L79) | Unresolved argument of drizzle-orm#sql.raw |
-| 25 | `DRIZZLE-008` | [server/actions/communities/getRecommendedCommunities.ts:146](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/getRecommendedCommunities.ts#L146) | Unresolved argument of drizzle-orm#sql.raw |
-| 26 | `DRIZZLE-008` | [server/actions/feed/getCommunityRecommendationLog.ts:82](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getCommunityRecommendationLog.ts#L82) | Unresolved argument of drizzle-orm#sql.raw |
-| 27 | `DRIZZLE-008` | [server/actions/feed/getCommunityRecommendationLog.ts:133](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getCommunityRecommendationLog.ts#L133) | Unresolved argument of drizzle-orm#sql.raw |
-| 28 | `DRIZZLE-008` | [server/actions/feed/getPersonalizedFeed.ts:65](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getPersonalizedFeed.ts#L65) | Unresolved argument of drizzle-orm#sql.raw |
-| 29 | `DRIZZLE-008` | [server/actions/feed/getPersonalizedFeed.ts:83](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getPersonalizedFeed.ts#L83) | Unresolved argument of drizzle-orm#sql.raw |
-| 30 | `DRIZZLE-008` | [server/actions/feed/getPersonalizedFeed.ts:154](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getPersonalizedFeed.ts#L154) | Unresolved argument of drizzle-orm#sql.raw |
-| 31 | `DRIZZLE-008` | [server/actions/feed/getRecommendationLog.ts:78](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getRecommendationLog.ts#L78) | Unresolved argument of drizzle-orm#sql.raw |
-| 32 | `DRIZZLE-008` | [server/actions/feed/getRecommendationLog.ts:133](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getRecommendationLog.ts#L133) | Unresolved argument of drizzle-orm#sql.raw |
-| 33 | `DRIZZLE-018` | [app/api/cron/exchanges/route.ts:234](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/api/cron/exchanges/route.ts#L234) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 34 | `DRIZZLE-018` | [app/api/cron/exchanges/route.ts:266](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/api/cron/exchanges/route.ts#L266) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 35 | `DRIZZLE-018` | [server/actions/admin/adminActions.ts:147](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/admin/adminActions.ts#L147) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 36 | `DRIZZLE-018` | [server/actions/communities/togglePostLike.ts:33](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/togglePostLike.ts#L33) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 37 | `DRIZZLE-018` | [server/actions/exchanges/updateExchange.ts:203](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/exchanges/updateExchange.ts#L203) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 38 | `DRIZZLE-018` | [server/actions/friends/index.ts:88](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/friends/index.ts#L88) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 24 | `DRIZZLE-008` | [server/actions/communities/getRecommendedCommunities.ts:79](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/getRecommendedCommunities.ts#L79) | A condition decides whether drizzle-orm#sql.raw runs |
+| 25 | `DRIZZLE-008` | [server/actions/communities/getRecommendedCommunities.ts:146](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/getRecommendedCommunities.ts#L146) | A condition decides whether drizzle-orm#sql.raw runs |
+| 26 | `DRIZZLE-008` | [server/actions/feed/getCommunityRecommendationLog.ts:82](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getCommunityRecommendationLog.ts#L82) | A condition decides whether drizzle-orm#sql.raw runs |
+| 27 | `DRIZZLE-008` | [server/actions/feed/getCommunityRecommendationLog.ts:133](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getCommunityRecommendationLog.ts#L133) | A condition decides whether drizzle-orm#sql.raw runs |
+| 28 | `DRIZZLE-008` | [server/actions/feed/getPersonalizedFeed.ts:65](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getPersonalizedFeed.ts#L65) | A condition decides whether drizzle-orm#sql.raw runs |
+| 29 | `DRIZZLE-008` | [server/actions/feed/getPersonalizedFeed.ts:83](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getPersonalizedFeed.ts#L83) | A condition decides whether drizzle-orm#sql.raw runs |
+| 30 | `DRIZZLE-008` | [server/actions/feed/getPersonalizedFeed.ts:154](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getPersonalizedFeed.ts#L154) | A condition decides whether drizzle-orm#sql.raw runs |
+| 31 | `DRIZZLE-008` | [server/actions/feed/getRecommendationLog.ts:78](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getRecommendationLog.ts#L78) | A condition decides whether drizzle-orm#sql.raw runs |
+| 32 | `DRIZZLE-008` | [server/actions/feed/getRecommendationLog.ts:133](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/feed/getRecommendationLog.ts#L133) | A condition decides whether drizzle-orm#sql.raw runs |
+| 33 | `DRIZZLE-018` | [app/api/cron/exchanges/route.ts:234](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/api/cron/exchanges/route.ts#L234) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 34 | `DRIZZLE-018` | [app/api/cron/exchanges/route.ts:266](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/app/api/cron/exchanges/route.ts#L266) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 35 | `DRIZZLE-018` | [server/actions/admin/adminActions.ts:147](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/admin/adminActions.ts#L147) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 36 | `DRIZZLE-018` | [server/actions/communities/togglePostLike.ts:33](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/communities/togglePostLike.ts#L33) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 37 | `DRIZZLE-018` | [server/actions/exchanges/updateExchange.ts:203](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/exchanges/updateExchange.ts#L203) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 38 | `DRIZZLE-018` | [server/actions/friends/index.ts:88](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/server/actions/friends/index.ts#L88) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 39 | `NEXT-ACTION-001` | [lib/pusher-client.ts:9](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/lib/pusher-client.ts#L9) | Conditional module reachability |
 | 40 | `NEXT-ACTION-001` | [lib/pusher-client.ts:22](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/lib/pusher-client.ts#L22) | Conditional module reachability |
 | 41 | `NEXT-ACTION-001` | [lib/pusher.ts:5](https://github.com/AngelParadaP/ChangeBook/blob/6455a1ceaccb303c540b74279b17560519942780/lib/pusher.ts#L5) | Conditional module reachability |
@@ -127,7 +128,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.1.4 | 0 | 322 | 32 | 780 |
-| `drizzle-orm` | 0.45.2 | 0 | 663 | 33 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 608 | 33 | 0 |
 | `react` | 19.2.3 | 0 | 195 | 0 | 0 |
 | `next-auth` | 4.24.14 | 0 | 51 | 2 | 0 |
 | `zod` | 4.4.3 | 0 | 13 | 0 | 0 |
@@ -136,10 +137,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.3 | 0 | 1 | 0 | 0 |
 | `pg` | 8.20.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,249** | **73** | **780** |
+| **Total** | | **0** | **1,194** | **73** | **780** |
 
 <details>
-<summary>Results by rule (55 rules)</summary>
+<summary>Results by rule (54 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -152,7 +153,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 496 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 34 | 6 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 55 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 28 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 102 | 3 | 245 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 31 | 0 | 0 |
@@ -215,7 +215,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AngelParadaP/ChangeBook.git

@@ -6,21 +6,21 @@ The scan reported no problems.
 |---|---|
 | Project | [ViniciusCestarii/modular-pets](https://github.com/ViniciusCestarii/modular-pets), "Modular Monolith Pet Shop App" |
 | Commit | [`bf00101`](https://github.com/ViniciusCestarii/modular-pets/tree/bf00101797030e102b50ae976d2921a2a6e750f8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 177 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 323 checks. A check is one rule applied to one place in the code.
+Code Assist made 317 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 11 | The code follows the rule |
 | Open | 0 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 312 | The rule does not concern this place or the installed version |
-| **Total** | **323** | |
+| Not applicable | 306 | The rule does not concern this place or the installed version |
+| **Total** | **317** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,14 +32,14 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.39.3 | 0 | 0 | 0 | 288 |
+| `drizzle-orm` | 0.39.3 | 0 | 0 | 0 | 282 |
 | `elysia` | 1.2.21 | 0 | 0 | 0 | 24 |
 | `pg` | 8.13.3 | 0 | 6 | 0 | 0 |
 | `jose` | 6.0.8 | 0 | 5 | 0 | 0 |
-| **Total** | | **0** | **11** | **0** | **312** |
+| **Total** | | **0** | **11** | **0** | **306** |
 
 <details>
-<summary>Results by rule (12 rules)</summary>
+<summary>Results by rule (11 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -48,7 +48,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 4 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 199 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 75 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 6 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 24 |
 | [`JOSE-011`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307) | 0 | 1 | 0 | 0 |
 | [`JOSE-012`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwt/verify.ts#L36-L40) | 0 | 3 | 0 | 0 |
@@ -72,7 +71,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ViniciusCestarii/modular-pets.git

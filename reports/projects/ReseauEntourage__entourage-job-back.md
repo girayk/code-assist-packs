@@ -1,13 +1,13 @@
 # ReseauEntourage/entourage-job-back
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review gave each of them a verdict: 2 right, 2 unclear.
 
 | | |
 |---|---|
 | Project | [ReseauEntourage/entourage-job-back](https://github.com/ReseauEntourage/entourage-job-back) |
 | Commit | [`97741e6`](https://github.com/ReseauEntourage/entourage-job-back/tree/97741e69e11e077fe03cbf9fa887b3534138b9f0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,025 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [ReseauEntourage__entourage-job-back.csv.gz](ReseauEnto
 | Rule | `SEQUELIZE-006` ([source](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061)) |
 | Severity | Warning |
 | Library | `sequelize` 6.37.8 |
-| Review | Not reviewed |
+| Review | Unclear: 2, Confirmed by reading the code: 1 |
 
 **Problem.** Sequelize.literal() wraps its argument in a value that is not escaped, so the string is emitted into the SQL text verbatim; interpolating runtime input into it is a SQL injection sink.
 
@@ -50,7 +50,7 @@ Every check is listed in [ReseauEntourage__entourage-job-back.csv.gz](ReseauEnto
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -69,8 +69,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,306 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 415 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1,296 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 425 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 388 | Another function builds it. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **2,113** | |
@@ -234,7 +234,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ReseauEntourage/entourage-job-back.git

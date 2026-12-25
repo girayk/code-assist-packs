@@ -1,13 +1,13 @@
 # techmefr/HeryJs
 
-The scan reported 28 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 281 of the 5,711 checks stayed open.
 
 | | |
 |---|---|
 | Project | [techmefr/HeryJs](https://github.com/techmefr/HeryJs), "The batteries-included framework for NestJS: generate secured, multi-tenant resources from a blueprint, then own every line. Auth, RBAC, Postgres RLS, jobs, real time, vector search, OpenAPI." |
 | Commit | [`43cab96`](https://github.com/techmefr/HeryJs/tree/43cab961cfa2d197be6622910daec3501a8821a6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,611 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 5,711 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 28 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 5,339 | The code follows the rule |
-| Open | 253 | The source does not show enough to decide, so nothing is reported |
+| Open | 281 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 91 | The rule does not concern this place or the installed version |
 | **Total** | **5,711** | |
 
@@ -26,66 +26,19 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [techmefr__HeryJs.csv.gz](techmefr__HeryJs.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PRISMA-010`, 23 places
-
-| | |
-|---|---|
-| Rule | `PRISMA-010` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658)) |
-| Severity | Warning |
-| Library | `@prisma/client` 7.10.1 |
-| Review | Not reviewed |
-
-**Problem.** $executeRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Keep the SQL static and pass values as parameters: prisma.$executeRawUnsafe('UPDATE t SET a = $1 WHERE id = $2', a, id).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `PG-006`, 4 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 3. Warning: `PRISMA-009`, 1 place
-
-| | |
-|---|---|
-| Rule | `PRISMA-009` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766)) |
-| Severity | Warning |
-| Library | `@prisma/client` 7.10.1 |
-| Review | Not reviewed |
-
-**Problem.** $queryRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Keep the SQL static and pass values as parameters: prisma.$queryRawUnsafe('SELECT * FROM t WHERE id = $1', id).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 248 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 275 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
-| **Total** | **253** | |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| **Total** | **281** | |
 
 <details>
-<summary>All 253 open checks</summary>
+<summary>All 281 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -275,73 +228,101 @@ The following table groups the open checks by the reason that Code Assist record
 | 184 | `PG-006` | [src/technical/backup/database-backup.postgres.spec.ts:111](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L111) | Unresolved argument of pg#Client |
 | 185 | `PG-006` | [src/technical/backup/database-backup.postgres.spec.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L112) | Unresolved argument of pg#Client |
 | 186 | `PG-006` | [src/technical/backup/database-backup.postgres.spec.ts:113](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L113) | Unresolved argument of pg#Client |
-| 187 | `PG-006` | [test/parallel-setup.ts:59](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L59) | Unresolved argument of pg#Client |
-| 188 | `PG-006` | [test/parallel-setup.ts:96](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L96) | Unresolved argument of pg#Client |
-| 189 | `PG-006` | [test/parallel-setup.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L102) | Unresolved argument of pg#Client |
-| 190 | `PG-006` | [test/parallel-setup.ts:107](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L107) | Unresolved argument of pg#Client |
-| 191 | `PG-006` | [test/parallel-setup.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L112) | Unresolved argument of pg#Client |
-| 192 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:36](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L36) | Cannot verify pg#Client text |
-| 193 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:48](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L48) | Cannot verify pg#Client text |
-| 194 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:60](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L60) | Cannot verify pg#Client text |
-| 195 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:63](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L63) | Cannot verify pg#Client text |
-| 196 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:101](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L101) | Cannot verify pg#Client text |
-| 197 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L102) | Cannot verify pg#Client text |
-| 198 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:103](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L103) | Cannot verify pg#Client text |
-| 199 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:111](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L111) | Cannot verify pg#Client text |
-| 200 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L112) | Cannot verify pg#Client text |
-| 201 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:113](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L113) | Cannot verify pg#Client text |
-| 202 | `PG-008` | [src/technical/backup/database-backup.ts:260](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.ts#L260) | Cannot verify pg#Client text |
-| 203 | `PG-008` | [test/parallel-setup.ts:59](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L59) | Cannot verify pg#Client text |
-| 204 | `PG-008` | [test/parallel-setup.ts:96](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L96) | Cannot verify pg#Client text |
-| 205 | `PG-008` | [test/parallel-setup.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L102) | Cannot verify pg#Client text |
-| 206 | `PG-008` | [test/parallel-setup.ts:107](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L107) | Cannot verify pg#Client text |
-| 207 | `PG-008` | [test/parallel-setup.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L112) | Cannot verify pg#Client text |
-| 208 | `PG-008` | [test/parallel-setup.ts:150](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L150) | Cannot verify pg#Client text |
-| 209 | `PG-008` | [test/parallel-setup.ts:151](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L151) | Cannot verify pg#Client text |
-| 210 | `PG-008` | [test/parallel-teardown.ts:34](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-teardown.ts#L34) | Cannot verify pg#Client text |
-| 211 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:36](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L36) | Unresolved argument of pg#Client |
-| 212 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:48](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L48) | Unresolved argument of pg#Client |
-| 213 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:60](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L60) | Unresolved argument of pg#Client |
-| 214 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:63](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L63) | Unresolved argument of pg#Client |
-| 215 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:101](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L101) | Unresolved argument of pg#Client |
-| 216 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L102) | Unresolved argument of pg#Client |
-| 217 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:103](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L103) | Unresolved argument of pg#Client |
-| 218 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:111](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L111) | Unresolved argument of pg#Client |
-| 219 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L112) | Unresolved argument of pg#Client |
-| 220 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:113](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L113) | Unresolved argument of pg#Client |
-| 221 | `PG-010` | [src/technical/backup/database-backup.ts:260](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.ts#L260) | Unresolved condition argument of pg#Client |
-| 222 | `PG-010` | [test/parallel-setup.ts:59](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L59) | Unresolved argument of pg#Client |
-| 223 | `PG-010` | [test/parallel-setup.ts:96](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L96) | Unresolved argument of pg#Client |
-| 224 | `PG-010` | [test/parallel-setup.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L102) | Unresolved argument of pg#Client |
-| 225 | `PG-010` | [test/parallel-setup.ts:107](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L107) | Unresolved argument of pg#Client |
-| 226 | `PG-010` | [test/parallel-setup.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L112) | Unresolved argument of pg#Client |
-| 227 | `PG-010` | [test/parallel-setup.ts:150](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L150) | Unresolved condition argument of pg#Client |
-| 228 | `PG-010` | [test/parallel-setup.ts:151](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L151) | Unresolved condition argument of pg#Client |
-| 229 | `PG-010` | [test/parallel-teardown.ts:34](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-teardown.ts#L34) | Unresolved condition argument of pg#Client |
-| 230 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:46](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L46) | Cannot verify pg#Client sslnegotiation |
-| 231 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:50](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L50) | Cannot verify pg#Client sslnegotiation |
-| 232 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:74](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L74) | Cannot verify pg#Client sslnegotiation |
-| 233 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:98](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L98) | Cannot verify pg#Client sslnegotiation |
-| 234 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:119](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L119) | Cannot verify pg#Client sslnegotiation |
-| 235 | `PG-011` | [packages/cli/src/lib/database-session.ts:21](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-session.ts#L21) | Cannot verify pg#Client sslnegotiation |
-| 236 | `PG-011` | [packages/cli/src/lib/infra-checks.ts:89](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/infra-checks.ts#L89) | Cannot verify pg#Client sslnegotiation |
-| 237 | `PG-011` | [src/technical/backup/database-backup.postgres.spec.ts:25](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L25) | Cannot verify pg#Client sslnegotiation |
-| 238 | `PG-011` | [src/technical/backup/database-backup.postgres.spec.ts:99](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L99) | Cannot verify pg#Client sslnegotiation |
-| 239 | `PG-011` | [src/technical/backup/database-backup.ts:247](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.ts#L247) | Cannot verify pg#Client sslnegotiation |
-| 240 | `PG-011` | [test/parallel-setup.ts:134](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L134) | Cannot verify pg#Client sslnegotiation |
-| 241 | `PG-011` | [test/parallel-teardown.ts:24](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-teardown.ts#L24) | Cannot verify pg#Client sslnegotiation |
-| 242 | `PRISMA-001` | [src/technical/prisma/prisma.client.ts:295](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/prisma.client.ts#L295) | Unresolved argument of @prisma/client#PrismaClient |
-| 243 | `PRISMA-001` | [src/technical/prisma/tenant-rls.spec.ts:78](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L78) | Unresolved argument of @prisma/client#PrismaClient |
-| 244 | `PRISMA-001` | [src/technical/prisma/tenant-rls.spec.ts:87](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L87) | Unresolved argument of @prisma/client#PrismaClient |
-| 245 | `PRISMA-001` | [src/technical/prisma/tenant-rls.spec.ts:99](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L99) | Unresolved argument of @prisma/client#PrismaClient |
-| 246 | `PRISMA-001` | [src/technical/privacy/privacy-retention.task.ts:45](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/privacy/privacy-retention.task.ts#L45) | Unresolved argument of @prisma/client#PrismaClient |
-| 247 | `PRISMA-004` | [src/technical/vector/vector-store.spec.ts:318](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L318) | Unresolved argument of @prisma/client#PrismaClient |
-| 248 | `PRISMA-009` | [src/technical/vector/vector-store.spec.ts:318](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L318) | Unresolved argument of @prisma/client#PrismaClient |
-| 249 | `SUPERTEST-001` | [src/modules/notifier/notification-preferences.http.spec.ts:85](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/notifier/notification-preferences.http.spec.ts#L85) | Unresolved argument of supertest#default |
-| 250 | `SUPERTEST-001` | [src/modules/scim/scim.http.spec.ts:77](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/scim/scim.http.spec.ts#L77) | Unresolved argument of supertest#default |
-| 251 | `SUPERTEST-001` | [src/modules/scim/scim.http.spec.ts:281](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/scim/scim.http.spec.ts#L281) | Unresolved argument of supertest#default |
-| 252 | `SUPERTEST-001` | [src/modules/two-factor/two-factor.spec.ts:65](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/two-factor/two-factor.spec.ts#L65) | Unresolved argument of supertest#default |
-| 253 | `ZOD-027` | [src/technical/config/module-env.ts:20](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/config/module-env.ts#L20) | Unresolved argument of zod#z.object |
+| 187 | `PG-006` | [src/technical/backup/database-backup.ts:260](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.ts#L260) | Unresolved argument of pg#Client |
+| 188 | `PG-006` | [test/parallel-setup.ts:59](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L59) | Unresolved argument of pg#Client |
+| 189 | `PG-006` | [test/parallel-setup.ts:96](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L96) | Unresolved argument of pg#Client |
+| 190 | `PG-006` | [test/parallel-setup.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L102) | Unresolved argument of pg#Client |
+| 191 | `PG-006` | [test/parallel-setup.ts:107](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L107) | Unresolved argument of pg#Client |
+| 192 | `PG-006` | [test/parallel-setup.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L112) | Unresolved argument of pg#Client |
+| 193 | `PG-006` | [test/parallel-setup.ts:150](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L150) | Unresolved argument of pg#Client |
+| 194 | `PG-006` | [test/parallel-setup.ts:151](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L151) | Unresolved argument of pg#Client |
+| 195 | `PG-006` | [test/parallel-teardown.ts:34](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-teardown.ts#L34) | Unresolved argument of pg#Client |
+| 196 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:36](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L36) | Cannot verify pg#Client text |
+| 197 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:48](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L48) | Cannot verify pg#Client text |
+| 198 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:60](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L60) | Cannot verify pg#Client text |
+| 199 | `PG-008` | [packages/cli/src/lib/database-branch.spec.ts:63](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L63) | Cannot verify pg#Client text |
+| 200 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:101](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L101) | Cannot verify pg#Client text |
+| 201 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L102) | Cannot verify pg#Client text |
+| 202 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:103](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L103) | Cannot verify pg#Client text |
+| 203 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:111](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L111) | Cannot verify pg#Client text |
+| 204 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L112) | Cannot verify pg#Client text |
+| 205 | `PG-008` | [src/technical/backup/database-backup.postgres.spec.ts:113](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L113) | Cannot verify pg#Client text |
+| 206 | `PG-008` | [src/technical/backup/database-backup.ts:260](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.ts#L260) | Cannot verify pg#Client text |
+| 207 | `PG-008` | [test/parallel-setup.ts:59](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L59) | Cannot verify pg#Client text |
+| 208 | `PG-008` | [test/parallel-setup.ts:96](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L96) | Cannot verify pg#Client text |
+| 209 | `PG-008` | [test/parallel-setup.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L102) | Cannot verify pg#Client text |
+| 210 | `PG-008` | [test/parallel-setup.ts:107](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L107) | Cannot verify pg#Client text |
+| 211 | `PG-008` | [test/parallel-setup.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L112) | Cannot verify pg#Client text |
+| 212 | `PG-008` | [test/parallel-setup.ts:150](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L150) | Cannot verify pg#Client text |
+| 213 | `PG-008` | [test/parallel-setup.ts:151](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L151) | Cannot verify pg#Client text |
+| 214 | `PG-008` | [test/parallel-teardown.ts:34](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-teardown.ts#L34) | Cannot verify pg#Client text |
+| 215 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:36](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L36) | Unresolved argument of pg#Client |
+| 216 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:48](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L48) | Unresolved argument of pg#Client |
+| 217 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:60](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L60) | Unresolved argument of pg#Client |
+| 218 | `PG-010` | [packages/cli/src/lib/database-branch.spec.ts:63](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L63) | Unresolved argument of pg#Client |
+| 219 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:101](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L101) | Unresolved argument of pg#Client |
+| 220 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L102) | Unresolved argument of pg#Client |
+| 221 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:103](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L103) | Unresolved argument of pg#Client |
+| 222 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:111](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L111) | Unresolved argument of pg#Client |
+| 223 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L112) | Unresolved argument of pg#Client |
+| 224 | `PG-010` | [src/technical/backup/database-backup.postgres.spec.ts:113](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L113) | Unresolved argument of pg#Client |
+| 225 | `PG-010` | [src/technical/backup/database-backup.ts:260](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.ts#L260) | Unresolved condition argument of pg#Client |
+| 226 | `PG-010` | [test/parallel-setup.ts:59](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L59) | Unresolved argument of pg#Client |
+| 227 | `PG-010` | [test/parallel-setup.ts:96](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L96) | Unresolved argument of pg#Client |
+| 228 | `PG-010` | [test/parallel-setup.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L102) | Unresolved argument of pg#Client |
+| 229 | `PG-010` | [test/parallel-setup.ts:107](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L107) | Unresolved argument of pg#Client |
+| 230 | `PG-010` | [test/parallel-setup.ts:112](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L112) | Unresolved argument of pg#Client |
+| 231 | `PG-010` | [test/parallel-setup.ts:150](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L150) | Unresolved condition argument of pg#Client |
+| 232 | `PG-010` | [test/parallel-setup.ts:151](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L151) | Unresolved condition argument of pg#Client |
+| 233 | `PG-010` | [test/parallel-teardown.ts:34](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-teardown.ts#L34) | Unresolved condition argument of pg#Client |
+| 234 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:46](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L46) | Cannot verify pg#Client sslnegotiation |
+| 235 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:50](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L50) | Cannot verify pg#Client sslnegotiation |
+| 236 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:74](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L74) | Cannot verify pg#Client sslnegotiation |
+| 237 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:98](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L98) | Cannot verify pg#Client sslnegotiation |
+| 238 | `PG-011` | [packages/cli/src/lib/database-branch.spec.ts:119](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-branch.spec.ts#L119) | Cannot verify pg#Client sslnegotiation |
+| 239 | `PG-011` | [packages/cli/src/lib/database-session.ts:21](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/database-session.ts#L21) | Cannot verify pg#Client sslnegotiation |
+| 240 | `PG-011` | [packages/cli/src/lib/infra-checks.ts:89](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/packages/cli/src/lib/infra-checks.ts#L89) | Cannot verify pg#Client sslnegotiation |
+| 241 | `PG-011` | [src/technical/backup/database-backup.postgres.spec.ts:25](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L25) | Cannot verify pg#Client sslnegotiation |
+| 242 | `PG-011` | [src/technical/backup/database-backup.postgres.spec.ts:99](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.postgres.spec.ts#L99) | Cannot verify pg#Client sslnegotiation |
+| 243 | `PG-011` | [src/technical/backup/database-backup.ts:247](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/backup/database-backup.ts#L247) | Cannot verify pg#Client sslnegotiation |
+| 244 | `PG-011` | [test/parallel-setup.ts:134](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-setup.ts#L134) | Cannot verify pg#Client sslnegotiation |
+| 245 | `PG-011` | [test/parallel-teardown.ts:24](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/test/parallel-teardown.ts#L24) | Cannot verify pg#Client sslnegotiation |
+| 246 | `PRISMA-001` | [src/technical/prisma/prisma.client.ts:295](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/prisma.client.ts#L295) | A condition decides whether @prisma/client#PrismaClient runs |
+| 247 | `PRISMA-001` | [src/technical/prisma/tenant-rls.spec.ts:78](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L78) | Unresolved argument of @prisma/client#PrismaClient |
+| 248 | `PRISMA-001` | [src/technical/prisma/tenant-rls.spec.ts:87](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L87) | Unresolved argument of @prisma/client#PrismaClient |
+| 249 | `PRISMA-001` | [src/technical/prisma/tenant-rls.spec.ts:99](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L99) | Unresolved argument of @prisma/client#PrismaClient |
+| 250 | `PRISMA-001` | [src/technical/privacy/privacy-retention.task.ts:45](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/privacy/privacy-retention.task.ts#L45) | Unresolved argument of @prisma/client#PrismaClient |
+| 251 | `PRISMA-004` | [src/technical/vector/vector-store.spec.ts:318](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L318) | Unresolved argument of @prisma/client#PrismaClient |
+| 252 | `PRISMA-009` | [src/technical/vector/vector-store.spec.ts:302](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L302) | Unresolved argument of @prisma/client#PrismaClient |
+| 253 | `PRISMA-009` | [src/technical/vector/vector-store.spec.ts:318](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L318) | Unresolved argument of @prisma/client#PrismaClient |
+| 254 | `PRISMA-010` | [src/technical/outbox/outbox-atomicity.spec.ts:98](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/outbox/outbox-atomicity.spec.ts#L98) | Unresolved argument of @prisma/client#PrismaClient |
+| 255 | `PRISMA-010` | [src/technical/outbox/outbox-atomicity.spec.ts:101](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/outbox/outbox-atomicity.spec.ts#L101) | Unresolved argument of @prisma/client#PrismaClient |
+| 256 | `PRISMA-010` | [src/technical/outbox/outbox-atomicity.spec.ts:110](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/outbox/outbox-atomicity.spec.ts#L110) | Unresolved argument of @prisma/client#PrismaClient |
+| 257 | `PRISMA-010` | [src/technical/outbox/outbox-atomicity.spec.ts:113](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/outbox/outbox-atomicity.spec.ts#L113) | Unresolved argument of @prisma/client#PrismaClient |
+| 258 | `PRISMA-010` | [src/technical/prisma/tenant-rls.spec.ts:35](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L35) | Unresolved argument of @prisma/client#PrismaClient |
+| 259 | `PRISMA-010` | [src/technical/prisma/tenant-rls.spec.ts:38](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L38) | Unresolved argument of @prisma/client#PrismaClient |
+| 260 | `PRISMA-010` | [src/technical/prisma/tenant-rls.spec.ts:41](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L41) | Unresolved argument of @prisma/client#PrismaClient |
+| 261 | `PRISMA-010` | [src/technical/prisma/tenant-rls.spec.ts:59](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L59) | Unresolved argument of @prisma/client#PrismaClient |
+| 262 | `PRISMA-010` | [src/technical/prisma/tenant-rls.spec.ts:62](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L62) | Unresolved argument of @prisma/client#PrismaClient |
+| 263 | `PRISMA-010` | [src/technical/prisma/tenant-rls.spec.ts:65](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/prisma/tenant-rls.spec.ts#L65) | Unresolved argument of @prisma/client#PrismaClient |
+| 264 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:44](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L44) | Unresolved argument of @prisma/client#PrismaClient |
+| 265 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:79](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L79) | Unresolved argument of @prisma/client#PrismaClient |
+| 266 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:90](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L90) | Unresolved argument of @prisma/client#PrismaClient |
+| 267 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:93](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L93) | Unresolved argument of @prisma/client#PrismaClient |
+| 268 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:96](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L96) | Unresolved argument of @prisma/client#PrismaClient |
+| 269 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:102](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L102) | Unresolved argument of @prisma/client#PrismaClient |
+| 270 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:105](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L105) | Unresolved argument of @prisma/client#PrismaClient |
+| 271 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:108](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L108) | Unresolved argument of @prisma/client#PrismaClient |
+| 272 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:122](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L122) | Unresolved argument of @prisma/client#PrismaClient |
+| 273 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:123](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L123) | Unresolved argument of @prisma/client#PrismaClient |
+| 274 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:124](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L124) | Unresolved argument of @prisma/client#PrismaClient |
+| 275 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:130](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L130) | Unresolved argument of @prisma/client#PrismaClient |
+| 276 | `PRISMA-010` | [src/technical/vector/vector-store.spec.ts:267](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/vector/vector-store.spec.ts#L267) | Unresolved argument of @prisma/client#PrismaClient |
+| 277 | `SUPERTEST-001` | [src/modules/notifier/notification-preferences.http.spec.ts:85](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/notifier/notification-preferences.http.spec.ts#L85) | Unresolved argument of supertest#default |
+| 278 | `SUPERTEST-001` | [src/modules/scim/scim.http.spec.ts:77](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/scim/scim.http.spec.ts#L77) | Unresolved argument of supertest#default |
+| 279 | `SUPERTEST-001` | [src/modules/scim/scim.http.spec.ts:281](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/scim/scim.http.spec.ts#L281) | Unresolved argument of supertest#default |
+| 280 | `SUPERTEST-001` | [src/modules/two-factor/two-factor.spec.ts:65](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/modules/two-factor/two-factor.spec.ts#L65) | Unresolved argument of supertest#default |
+| 281 | `ZOD-027` | [src/technical/config/module-env.ts:20](https://github.com/techmefr/HeryJs/blob/43cab961cfa2d197be6622910daec3501a8821a6/src/technical/config/module-env.ts#L20) | Unresolved argument of zod#z.object |
 
 </details>
 
@@ -353,8 +334,8 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `supertest` | 7.3.2 | 0 | 4,258 | 4 | 0 |
 | `zod` | 4.6.7 | 0 | 484 | 1 | 0 |
-| `@prisma/client` | 7.10.1 | 24 | 300 | 7 | 1 |
-| `pg` | 8.23.1 | 4 | 74 | 99 | 54 |
+| `@prisma/client` | 7.10.1 | 0 | 300 | 31 | 1 |
+| `pg` | 8.23.1 | 0 | 74 | 103 | 54 |
 | `ioredis` | 6.1.1 | 0 | 14 | 101 | 9 |
 | `@nestjs/testing` | 12.6.3 | 0 | 77 | 2 | 0 |
 | `@nestjs/core` | 12.6.3 | 0 | 34 | 20 | 0 |
@@ -377,7 +358,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/terminus` | 12.2.1 | 0 | 0 | 0 | 0 |
 | `@nestjs/websockets` | 12.6.3 | 0 | 0 | 0 | 0 |
 | `better-auth` | 1.7.30 | 0 | 0 | 0 | 0 |
-| **Total** | | **28** | **5,339** | **253** | **91** |
+| **Total** | | **0** | **5,339** | **281** | **91** |
 
 <details>
 <summary>Results by rule (115 rules)</summary>
@@ -451,7 +432,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 11 | 15 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 3 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 7 | 19 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 4 | 7 | 15 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 7 | 19 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 19 | 7 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 11 | 0 | 15 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 7 | 19 | 0 |
@@ -471,8 +452,8 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PRISMA-004`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 0 | 1 | 1 | 0 |
 | [`PRISMA-005`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 25 | 0 | 0 |
 | [`PRISMA-006`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120) | 0 | 11 | 0 | 0 |
-| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 1 | 0 | 1 | 0 |
-| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 23 | 2 | 0 | 0 |
+| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 0 | 0 | 2 | 0 |
+| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 2 | 23 | 0 |
 | [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 0 | 32 | 0 | 0 |
 | [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 32 | 0 | 0 |
 | [`PRISMA-014`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74) | 0 | 26 | 0 | 1 |
@@ -518,7 +499,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/techmefr/HeryJs.git

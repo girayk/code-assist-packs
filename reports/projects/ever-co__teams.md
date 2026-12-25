@@ -1,26 +1,26 @@
 # ever-co/teams
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [ever-co/teams](https://github.com/ever-co/teams), "Ever Teams - Open Work and Project Management Platform" |
 | Commit | [`63b1889`](https://github.com/ever-co/teams/tree/63b1889a4c62484c9ea575f6c39ce822ec04fbd1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 7,911 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 59,218 checks. A check is one rule applied to one place in the code.
+Code Assist made 59,215 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 3 | Code Assist found that the code breaks the rule |
 | Passed | 22,086 | The code follows the rule |
 | Open | 5,786 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 31,343 | The rule does not concern this place or the installed version |
-| **Total** | **59,218** | |
+| Not applicable | 31,340 | The rule does not concern this place or the installed version |
+| **Total** | **59,215** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [ever-co__teams.csv.gz](ever-co__teams.csv.gz). Some ro
 | Rule | `NEXT-IMAGE-001` ([source](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/image.mdx#L104-L118)) |
 | Severity | Warning |
 | Library | `next` 16.5.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** next/image#default requires width and height.
 
@@ -58,12 +58,12 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 1,743 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The code may not run | 1,450 | It depends on a condition that the source does not settle. |
-| An export or result cannot be read | 1,130 | Another function builds it. |
-| A value cannot be read with certainty | 814 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 758 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 586 | For example, a function builds the configuration. |
+| An export or result cannot be read | 573 | Another function builds it. |
 | The call cannot be followed | 544 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 75 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 27 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 57 | It is added in a way that the source does not show completely. |
 | **Total** | **5,786** | |
 
 The scan also recorded these project-wide gaps:
@@ -101,19 +101,19 @@ The following table lists the libraries in this project that have a rule pack.
 | `stripe` | 17.7.0 | 0 | 0 | 0 | 10 |
 | `ai` | 7.0.159 | 0 | 8 | 1 | 0 |
 | `next-auth` | 5.0.0-beta.32 | 0 | 0 | 0 | 7 |
-| `i18next` | 24.2.3, 27.2.9 | 0 | 2 | 0 | 4 |
 | `@clerk/nextjs` | 6.39.8 | 0 | 0 | 0 | 3 |
 | `express` | 5.2.1 | 0 | 3 | 0 | 0 |
+| `i18next` | 24.2.3, 27.2.9 | 0 | 2 | 0 | 1 |
 | `cors` | 2.8.6 | 0 | 2 | 0 | 0 |
 | `pg` | 8.20.0 | 0 | 0 | 2 | 0 |
 | `playwright` | 1.57.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19, 4.2.2 | 0 | 0 | 0 | 0 |
 | `vite` | 5.4.21, 6.4.5, 7.3.7 | 0 | 0 | 0 | 0 |
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **22,086** | **5,786** | **31,343** |
+| **Total** | | **3** | **22,086** | **5,786** | **31,340** |
 
 <details>
-<summary>Results by rule (191 rules)</summary>
+<summary>Results by rule (190 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -159,7 +159,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 2 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 3 |
 | [`JOSE-007`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445) | 0 | 0 | 1 | 0 |
 | [`JOSE-009`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436) | 0 | 0 | 1 | 0 |
 | [`JOSE-011`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307) | 0 | 0 | 2 | 0 |
@@ -327,7 +326,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ever-co/teams.git

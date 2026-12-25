@@ -39,7 +39,7 @@ express,EXPRESS-005,Passed,mcp-server/src/index.ts,451,
 express,EXPRESS-005,Passed,mcp-server/src/index.ts,452,
 express,EXPRESS-005,Passed,mcp-server/src/index.ts,453,
 express,EXPRESS-007,Passed,api-gateway/index.js,225,
-express,EXPRESS-007,Open,api-gateway/index.js,250,Unresolved argument of express#default
+express,EXPRESS-007,Open,api-gateway/index.js,250,A condition decides whether express#default runs
 express,EXPRESS-007,Not applicable,api/src/server.ts,256,
 express,EXPRESS-007,Not applicable,api/src/v1/market-router.ts,143,
 express,EXPRESS-007,Not applicable,api/src/v1/router.ts,105,
@@ -119,22 +119,22 @@ express,EXPRESS-007,Not applicable,api/src/v1/routes/webhooks.ts,143,
 express,EXPRESS-007,Not applicable,api/src/v1/routes/webhooks.ts,167,
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,475,
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,488,
-express,EXPRESS-007,Open,mcp-server/src/index.ts,491,Unresolved argument of express#default
-express,EXPRESS-007,Open,mcp-server/src/index.ts,494,Unresolved argument of express#default
+express,EXPRESS-007,Open,mcp-server/src/index.ts,491,A condition decides whether express#default runs
+express,EXPRESS-007,Open,mcp-server/src/index.ts,494,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,507,
-express,EXPRESS-007,Open,mcp-server/src/index.ts,517,Unresolved argument of express#default
+express,EXPRESS-007,Open,mcp-server/src/index.ts,517,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,524,
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,534,
-express,EXPRESS-007,Open,mcp-server/src/index.ts,568,Unresolved argument of express#default
-express,EXPRESS-007,Open,mcp-server/src/index.ts,583,Unresolved argument of express#default
+express,EXPRESS-007,Open,mcp-server/src/index.ts,568,A condition decides whether express#default runs
+express,EXPRESS-007,Open,mcp-server/src/index.ts,583,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,587,
-express,EXPRESS-007,Open,mcp-server/src/index.ts,596,Unresolved argument of express#default
+express,EXPRESS-007,Open,mcp-server/src/index.ts,596,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,610,
 express,EXPRESS-007,Passed,mcp-server/src/index.ts,612,
-express,EXPRESS-007,Open,mcp-server/src/index.ts,629,Unresolved argument of express#default
+express,EXPRESS-007,Open,mcp-server/src/index.ts,629,A condition decides whether express#default runs
 express,EXPRESS-010,Not applicable,api/src/server.ts,79,
 express,EXPRESS-011,Not applicable,api/src/server.ts,79,
-express,EXPRESS-013,Open,api-gateway/index.js,219,Unresolved argument of express#default
+express,EXPRESS-013,Open,api-gateway/index.js,219,A condition decides whether express#default runs
 express,EXPRESS-017,Not applicable,api/src/server.ts,144,
 express,EXPRESS-017,Not applicable,mcp-server/src/index.ts,452,
 express,EXPRESS-017,Passed,mcp-server/src/index.ts,453,
@@ -248,52 +248,52 @@ express,EXPRESS-022,Passed,mcp-server/src/index.ts,626,
 express,EXPRESS-022,Passed,mcp-server/src/index.ts,635,
 jsonwebtoken,JWT-001,Passed,api/src/v1/routes/ext.ts,46,
 jsonwebtoken,JWT-002,Open,api/src/v1/routes/ext.ts,46,Unresolved argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-003,Open,api-gateway/index.js,83,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-003,Open,api/src/server.ts,331,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-003,Open,api/src/services/domains.ts,42,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-003,Open,api/src/services/mailbox.ts,28,Unresolved argument of jsonwebtoken#verify
-jsonwebtoken,JWT-003,Open,api/src/v1/api-auth.ts,75,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,api-gateway/index.js,83,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-003,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-004,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-004,Open,api/src/server.ts,331,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-004,Open,api/src/services/domains.ts,42,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,api/src/services/mailbox.ts,28,Unresolved argument of jsonwebtoken#verify
-jsonwebtoken,JWT-004,Open,api/src/v1/api-auth.ts,75,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-004,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-006,Passed,api/src/v1/routes/ext.ts,46,
 jsonwebtoken,JWT-007,Passed,api/src/v1/routes/ext.ts,46,
 jsonwebtoken,JWT-008,Passed,api/src/v1/routes/ext.ts,46,
-jsonwebtoken,JWT-009,Open,api-gateway/index.js,83,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-009,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-009,Passed,api/src/server.ts,331,
 jsonwebtoken,JWT-009,Passed,api/src/services/domains.ts,42,
-jsonwebtoken,JWT-009,Open,api/src/services/mailbox.ts,28,Cannot verify jsonwebtoken#verify algorithms
-jsonwebtoken,JWT-009,Open,api/src/v1/api-auth.ts,75,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-010,Open,api-gateway/index.js,83,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-009,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-009,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-010,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-010,Not applicable,api/src/server.ts,331,
 jsonwebtoken,JWT-010,Not applicable,api/src/services/domains.ts,42,
-jsonwebtoken,JWT-010,Open,api/src/services/mailbox.ts,28,Cannot verify jsonwebtoken#verify nonce
-jsonwebtoken,JWT-010,Open,api/src/v1/api-auth.ts,75,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-010,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-010,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-011,Passed,api/src/v1/routes/ext.ts,46,
 jsonwebtoken,JWT-012,Passed,api/src/v1/routes/ext.ts,46,
-jsonwebtoken,JWT-013,Open,api-gateway/index.js,83,Cannot verify jsonwebtoken#default.verify clockTimestamp
+jsonwebtoken,JWT-013,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-013,Not applicable,api/src/server.ts,331,
 jsonwebtoken,JWT-013,Not applicable,api/src/services/domains.ts,42,
-jsonwebtoken,JWT-013,Open,api/src/services/mailbox.ts,28,Cannot verify jsonwebtoken#verify clockTimestamp
-jsonwebtoken,JWT-013,Open,api/src/v1/api-auth.ts,75,Cannot verify jsonwebtoken#default.verify clockTimestamp
-jsonwebtoken,JWT-014,Open,api-gateway/index.js,83,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-013,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-013,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-014,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-014,Not applicable,api/src/server.ts,331,
 jsonwebtoken,JWT-014,Not applicable,api/src/services/domains.ts,42,
-jsonwebtoken,JWT-014,Open,api/src/services/mailbox.ts,28,Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes
-jsonwebtoken,JWT-014,Open,api/src/v1/api-auth.ts,75,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-014,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-015,Passed,api/src/v1/routes/ext.ts,46,
-jsonwebtoken,JWT-016,Open,api-gateway/index.js,83,Cannot verify jsonwebtoken#default.verify algorithms
+jsonwebtoken,JWT-016,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-016,Not applicable,api/src/server.ts,331,
 jsonwebtoken,JWT-016,Not applicable,api/src/services/domains.ts,42,
-jsonwebtoken,JWT-016,Open,api/src/services/mailbox.ts,28,Cannot verify jsonwebtoken#verify algorithms
-jsonwebtoken,JWT-016,Open,api/src/v1/api-auth.ts,75,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-017,Open,api-gateway/index.js,83,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-016,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-016,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-017,Open,api-gateway/index.js,83,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-017,Not applicable,api/src/server.ts,331,
 jsonwebtoken,JWT-017,Not applicable,api/src/services/domains.ts,42,
-jsonwebtoken,JWT-017,Open,api/src/services/mailbox.ts,28,"Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore"
-jsonwebtoken,JWT-017,Open,api/src/v1/api-auth.ts,75,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,api/src/services/mailbox.ts,28,A condition decides whether jsonwebtoken#verify runs
+jsonwebtoken,JWT-017,Open,api/src/v1/api-auth.ts,75,A condition decides whether jsonwebtoken#default.verify runs
 redis,REDIS-002,Not applicable,api-gateway/index.js,13,
 redis,REDIS-002,Not applicable,api/src/config/redis.ts,9,
 redis,REDIS-002,Not applicable,api/src/config/redis.ts,13,

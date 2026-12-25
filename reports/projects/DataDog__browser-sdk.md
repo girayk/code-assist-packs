@@ -1,13 +1,13 @@
 # DataDog/browser-sdk
 
-The scan reported no problems. 90 of the 1,144 checks stayed open.
+The scan reported no problems. 14 of the 1,144 checks stayed open.
 
 | | |
 |---|---|
 | Project | [DataDog/browser-sdk](https://github.com/DataDog/browser-sdk), "browser SDK" |
 | Commit | [`f36ed92`](https://github.com/DataDog/browser-sdk/tree/f36ed92dc972c2cc80ea6a642db5c32b1aac994c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,284 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,144 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 939 | The code follows the rule |
-| Open | 90 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 115 | The rule does not concern this place or the installed version |
+| Passed | 994 | The code follows the rule |
+| Open | 14 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 136 | The rule does not concern this place or the installed version |
 | **Total** | **1,144** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,114 +32,31 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| No separate reason recorded | 55 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 14 | Another function builds it. |
-| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | The code may not run | 2 | It depends on a condition that the source does not settle. |
-| **Total** | **90** | |
-
-The scan also recorded these project-wide gaps:
-
-- No verified release binding for nuxt (missing lock evidence for nuxt)
-- Cannot resolve configuration ([test/apps/nextjs/next.config.js:2](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L2))
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| **Total** | **14** | |
 
 <details>
-<summary>All 90 open checks</summary>
+<summary>All 14 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-005` | [scripts/dev-server/lib/server.ts:58](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/scripts/dev-server/lib/server.ts#L58) | Unresolved condition argument of express#default |
 | 2 | `NEXT-ACTION-001` | [test/apps/nextjs/app/hydration-marker.tsx:5](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/hydration-marker.tsx#L5) | Conditional module reachability |
-| 3 | `NEXT-APP-001` | [test/apps/nextjs/app/@sidebar/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/guides/%5B...slug%5D/page.tsx#L1) | - |
-| 4 | `NEXT-APP-001` | [test/apps/nextjs/app/@sidebar/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/page.tsx#L1) | - |
-| 5 | `NEXT-APP-001` | [test/apps/nextjs/app/@sidebar/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/user/%5Bid%5D/page.tsx#L1) | - |
-| 6 | `NEXT-APP-001` | [test/apps/nextjs/app/error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/page.tsx#L1) | - |
-| 7 | `NEXT-APP-001` | [test/apps/nextjs/app/error-test/server-error/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/server-error/page.tsx#L1) | - |
-| 8 | `NEXT-APP-001` | [test/apps/nextjs/app/global-error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error-test/page.tsx#L1) | - |
-| 9 | `NEXT-APP-001` | [test/apps/nextjs/app/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/guides/%5B...slug%5D/page.tsx#L1) | - |
-| 10 | `NEXT-APP-001` | [test/apps/nextjs/app/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/page.tsx#L1) | - |
-| 11 | `NEXT-APP-001` | [test/apps/nextjs/app/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/user/%5Bid%5D/page.tsx#L1) | - |
-| 12 | `NEXT-CACHE-001` | [test/apps/nextjs/app/hydration-marker.tsx:5](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/hydration-marker.tsx#L5) | Conditional module reachability |
-| 13 | `NEXT-CLIENT-001` | [test/apps/nextjs/app/error-test/page.tsx:3](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/page.tsx#L3) | - |
-| 14 | `NEXT-CLIENT-001` | [test/apps/nextjs/app/error-test/page.tsx:3](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/page.tsx#L3) | - |
-| 15 | `NEXT-CONFIG-001` | [test/apps/nextjs/next.config.js:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L1) | Unresolved configuration field pageExtensions |
-| 16 | `NEXT-CONFIG-002` | [test/apps/nextjs/next.config.js:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L1) | Unresolved configuration field distDir |
-| 17 | `NEXT-CONFIG-003` | [test/apps/nextjs/next.config.js:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L1) | Unresolved configuration field basePath |
-| 18 | `NEXT-DYN-001` | [test/apps/nextjs/pages/pages-router/guides/\[...slug\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/guides/%5B...slug%5D.tsx#L1) | - |
-| 19 | `NEXT-DYN-001` | [test/apps/nextjs/pages/pages-router/user/\[id\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/user/%5Bid%5D.tsx#L1) | - |
-| 20 | `NEXT-DYN-002` | [test/apps/nextjs/pages/pages-router/guides/\[...slug\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/guides/%5B...slug%5D.tsx#L1) | - |
-| 21 | `NEXT-DYN-002` | [test/apps/nextjs/pages/pages-router/user/\[id\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/user/%5Bid%5D.tsx#L1) | - |
-| 22 | `NEXT-DYN-003` | [test/apps/nextjs/pages/pages-router/guides/\[...slug\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/guides/%5B...slug%5D.tsx#L1) | - |
-| 23 | `NEXT-DYN-003` | [test/apps/nextjs/pages/pages-router/user/\[id\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/user/%5Bid%5D.tsx#L1) | - |
-| 24 | `NEXT-EXPORT-001` | [test/apps/nextjs/next.config.js:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L1) | Unresolved configuration combination |
-| 25 | `NEXT-EXPORT-SSR` | [test/apps/nextjs/pages/pages-router/error-test.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/error-test.tsx#L1) | Unresolved file contract |
-| 26 | `NEXT-EXPORT-SSR` | [test/apps/nextjs/pages/pages-router/guides/\[...slug\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/guides/%5B...slug%5D.tsx#L1) | Unresolved file contract |
-| 27 | `NEXT-EXPORT-SSR` | [test/apps/nextjs/pages/pages-router/index.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/index.tsx#L1) | Unresolved file contract |
-| 28 | `NEXT-EXPORT-SSR` | [test/apps/nextjs/pages/pages-router/user/\[id\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/user/%5Bid%5D.tsx#L1) | Unresolved file contract |
-| 29 | `NEXT-FETCH-001` | [test/apps/nextjs/app/@sidebar/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
-| 30 | `NEXT-FETCH-001` | [test/apps/nextjs/app/@sidebar/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/page.tsx#L1) | - |
-| 31 | `NEXT-FETCH-001` | [test/apps/nextjs/app/@sidebar/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/user/%5Bid%5D/page.tsx#L1) | - |
-| 32 | `NEXT-FETCH-001` | [test/apps/nextjs/app/error-test/server-error/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/server-error/page.tsx#L1) | - |
-| 33 | `NEXT-FETCH-001` | [test/apps/nextjs/app/global-error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error-test/page.tsx#L1) | - |
-| 34 | `NEXT-FETCH-001` | [test/apps/nextjs/app/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
-| 35 | `NEXT-FETCH-001` | [test/apps/nextjs/app/layout.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/layout.tsx#L1) | - |
-| 36 | `NEXT-FETCH-001` | [test/apps/nextjs/app/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/page.tsx#L1) | - |
-| 37 | `NEXT-FETCH-001` | [test/apps/nextjs/app/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/user/%5Bid%5D/page.tsx#L1) | - |
-| 38 | `NEXT-FILE-002` | [test/apps/nextjs/app/global-error.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error.tsx#L1) | - |
-| 39 | `NEXT-GROUP-001` | [test/apps/nextjs/app/error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/page.tsx#L1) | - |
-| 40 | `NEXT-GROUP-001` | [test/apps/nextjs/app/error-test/server-error/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/server-error/page.tsx#L1) | - |
-| 41 | `NEXT-GROUP-001` | [test/apps/nextjs/app/global-error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error-test/page.tsx#L1) | - |
-| 42 | `NEXT-GROUP-001` | [test/apps/nextjs/app/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/page.tsx#L1) | - |
-| 43 | `NEXT-LAYOUT-001` | [test/apps/nextjs/app/layout.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/layout.tsx#L1) | - |
-| 44 | `NEXT-LOCALE-001` | [test/apps/nextjs/next.config.js:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L1) | Unresolved configuration combination |
-| 45 | `NEXT-META-001` | [test/apps/nextjs/app/@sidebar/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/guides/%5B...slug%5D/page.tsx#L1) | - |
-| 46 | `NEXT-META-001` | [test/apps/nextjs/app/@sidebar/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/page.tsx#L1) | - |
-| 47 | `NEXT-META-001` | [test/apps/nextjs/app/@sidebar/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/user/%5Bid%5D/page.tsx#L1) | - |
-| 48 | `NEXT-META-001` | [test/apps/nextjs/app/error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/page.tsx#L1) | - |
-| 49 | `NEXT-META-001` | [test/apps/nextjs/app/error-test/server-error/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/server-error/page.tsx#L1) | - |
-| 50 | `NEXT-META-001` | [test/apps/nextjs/app/global-error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error-test/page.tsx#L1) | - |
-| 51 | `NEXT-META-001` | [test/apps/nextjs/app/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/guides/%5B...slug%5D/page.tsx#L1) | - |
-| 52 | `NEXT-META-001` | [test/apps/nextjs/app/layout.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/layout.tsx#L1) | - |
-| 53 | `NEXT-META-001` | [test/apps/nextjs/app/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/page.tsx#L1) | - |
-| 54 | `NEXT-META-001` | [test/apps/nextjs/app/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/user/%5Bid%5D/page.tsx#L1) | - |
-| 55 | `NEXT-PAGES-001` | [test/apps/nextjs/pages/pages-router/error-test.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/error-test.tsx#L1) | - |
-| 56 | `NEXT-PAGES-001` | [test/apps/nextjs/pages/pages-router/guides/\[...slug\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/guides/%5B...slug%5D.tsx#L1) | - |
-| 57 | `NEXT-PAGES-001` | [test/apps/nextjs/pages/pages-router/index.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/index.tsx#L1) | - |
-| 58 | `NEXT-PAGES-001` | [test/apps/nextjs/pages/pages-router/user/\[id\].tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/pages/pages-router/user/%5Bid%5D.tsx#L1) | - |
-| 59 | `NEXT-RSC-001` | [test/apps/nextjs/app/@sidebar/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
-| 60 | `NEXT-RSC-001` | [test/apps/nextjs/app/@sidebar/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/page.tsx#L1) | - |
-| 61 | `NEXT-RSC-001` | [test/apps/nextjs/app/@sidebar/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/user/%5Bid%5D/page.tsx#L1) | - |
-| 62 | `NEXT-RSC-001` | [test/apps/nextjs/app/error-test/server-error/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/server-error/page.tsx#L1) | - |
-| 63 | `NEXT-RSC-001` | [test/apps/nextjs/app/global-error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error-test/page.tsx#L1) | - |
-| 64 | `NEXT-RSC-001` | [test/apps/nextjs/app/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
-| 65 | `NEXT-RSC-001` | [test/apps/nextjs/app/layout.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/layout.tsx#L1) | - |
-| 66 | `NEXT-RSC-001` | [test/apps/nextjs/app/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/page.tsx#L1) | - |
-| 67 | `NEXT-RSC-001` | [test/apps/nextjs/app/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/user/%5Bid%5D/page.tsx#L1) | - |
-| 68 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/@sidebar/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/guides/%5B...slug%5D/page.tsx#L1) | Unresolved file contract |
-| 69 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/@sidebar/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/page.tsx#L1) | Unresolved file contract |
-| 70 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/@sidebar/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/user/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 71 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/page.tsx#L1) | Unresolved file contract |
-| 72 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/error-test/server-error/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/server-error/page.tsx#L1) | Unresolved file contract |
-| 73 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/global-error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error-test/page.tsx#L1) | Unresolved file contract |
-| 74 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/guides/%5B...slug%5D/page.tsx#L1) | Unresolved file contract |
-| 75 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/layout.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/layout.tsx#L1) | Unresolved file contract |
-| 76 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/page.tsx#L1) | Unresolved file contract |
-| 77 | `NEXT-RUNTIME-002` | [test/apps/nextjs/app/user/\[id\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/user/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 78 | `NEXT-SCRIPT-001` | [test/apps/nextjs/app/@sidebar/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/page.tsx#L1) | - |
-| 79 | `NEXT-SCRIPT-001` | [test/apps/nextjs/app/error-test/server-error/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/error-test/server-error/page.tsx#L1) | - |
-| 80 | `NEXT-SCRIPT-001` | [test/apps/nextjs/app/global-error-test/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/global-error-test/page.tsx#L1) | - |
-| 81 | `NEXT-SLOT-001` | [test/apps/nextjs/app/@sidebar/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/page.tsx#L1) | - |
-| 82 | `NEXT-TARGET-001` | [test/apps/nextjs/next.config.js:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L1) | Unresolved configuration field target |
-| 83 | `NEXT-WORKSPACE-001` | [test/apps/nextjs/next.config.js:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/next.config.js#L1) | Unresolved configuration field transpilePackages |
-| 84 | `REACT-016` | [packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx:80](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx#L80) | Unresolved argument of react#useLayoutEffect |
-| 85 | `REACT-016` | [packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx:81](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx#L81) | Unresolved argument of react#useEffect |
-| 86 | `REACT-ROUTER-010` | [test/apps/react-router-app/app.tsx:177](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/react-router-app/app.tsx#L177) | Cannot verify react-router#RouterProvider router |
-| 87 | `TQ-ROUTER-005` | [test/apps/tanstack-router-app/app.tsx:122](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/tanstack-router-app/app.tsx#L122) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 88 | `VITEST-001` | [packages/browser-core/test/consoleLog.ts:22](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/packages/browser-core/test/consoleLog.ts#L22) | Unresolved argument of vitest#vi.spyOn |
-| 89 | `VUE-005` | [test/apps/vue-router-app/src/main.ts:38](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/vue-router-app/src/main.ts#L38) | Unresolved argument of vue#createApp |
-| 90 | `VUE-007` | [test/apps/vue-router-app/src/main.ts:40](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/vue-router-app/src/main.ts#L40) | Unresolved argument of vue#createApp |
+| 3 | `NEXT-CACHE-001` | [test/apps/nextjs/app/hydration-marker.tsx:5](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/hydration-marker.tsx#L5) | Conditional module reachability |
+| 4 | `NEXT-FETCH-001` | [test/apps/nextjs/app/@sidebar/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
+| 5 | `NEXT-FETCH-001` | [test/apps/nextjs/app/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
+| 6 | `NEXT-RSC-001` | [test/apps/nextjs/app/@sidebar/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/%40sidebar/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
+| 7 | `NEXT-RSC-001` | [test/apps/nextjs/app/guides/\[...slug\]/page.tsx:1](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/nextjs/app/guides/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
+| 8 | `REACT-016` | [packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx:80](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx#L80) | Unresolved argument of react#useLayoutEffect |
+| 9 | `REACT-016` | [packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx:81](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/packages/browser-rum-react/src/domain/performance/reactComponentTracker.tsx#L81) | Unresolved argument of react#useEffect |
+| 10 | `REACT-ROUTER-010` | [test/apps/react-router-app/app.tsx:177](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/react-router-app/app.tsx#L177) | Cannot verify react-router#RouterProvider router |
+| 11 | `TQ-ROUTER-005` | [test/apps/tanstack-router-app/app.tsx:122](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/tanstack-router-app/app.tsx#L122) | Cannot verify @tanstack/react-router#RouterProvider router |
+| 12 | `VITEST-001` | [packages/browser-core/test/consoleLog.ts:22](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/packages/browser-core/test/consoleLog.ts#L22) | A condition decides whether vitest#vi.spyOn runs |
+| 13 | `VUE-005` | [test/apps/vue-router-app/src/main.ts:38](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/vue-router-app/src/main.ts#L38) | Unresolved argument of vue#createApp |
+| 14 | `VUE-007` | [test/apps/vue-router-app/src/main.ts:40](https://github.com/DataDog/browser-sdk/blob/f36ed92dc972c2cc80ea6a642db5c32b1aac994c/test/apps/vue-router-app/src/main.ts#L40) | Unresolved argument of vue#createApp |
 
 </details>
 
@@ -150,7 +67,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `vitest` | 5.1.2 | 0 | 670 | 1 | 0 |
-| `next` | 16.5.1 | 0 | 23 | 82 | 108 |
+| `next` | 16.5.1 | 0 | 78 | 6 | 129 |
 | `react` | 19.3.1 | 0 | 172 | 2 | 0 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 36 | 1 | 0 |
 | `express` | 5.3.0 | 0 | 15 | 1 | 3 |
@@ -162,7 +79,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `nuxt` | 4.7.1 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2, 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **939** | **90** | **115** |
+| **Total** | | **0** | **994** | **14** | **136** |
 
 <details>
 <summary>Results by rule (70 rules)</summary>
@@ -177,34 +94,34 @@ The following table lists the libraries in this project that have a rule pack.
 | [`EXPRESS-019`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L58-L60) | 0 | 0 | 0 | 2 |
 | [`EXPRESS-022`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L471-L482) | 0 | 2 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 1 | 37 |
-| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 9 | 0 |
+| [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 9 | 0 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 1 | 37 |
-| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 0 | 2 | 18 |
-| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 1 | 0 |
-| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 1 | 0 |
-| [`NEXT-DYN-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202) | 0 | 0 | 2 | 0 |
-| [`NEXT-DYN-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202) | 0 | 0 | 2 | 0 |
-| [`NEXT-DYN-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202) | 0 | 0 | 2 | 0 |
-| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
-| [`NEXT-EXPORT-SSR`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 4 | 0 |
-| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 0 | 9 | 1 |
+| [`NEXT-CLIENT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120) | 0 | 2 | 0 | 18 |
+| [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419) | 0 | 0 | 0 | 1 |
+| [`NEXT-CONFIG-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778) | 0 | 0 | 0 | 1 |
+| [`NEXT-DYN-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202) | 0 | 2 | 0 | 0 |
+| [`NEXT-DYN-002`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202) | 0 | 2 | 0 | 0 |
+| [`NEXT-DYN-003`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202) | 0 | 2 | 0 | 0 |
+| [`NEXT-EXPORT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-EXPORT-SSR`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 4 |
+| [`NEXT-FETCH-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79) | 0 | 7 | 2 | 1 |
 | [`NEXT-FILE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L21) | 0 | 0 | 0 | 2 |
-| [`NEXT-FILE-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L163-L167) | 0 | 0 | 1 | 0 |
-| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 0 | 4 | 0 |
-| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 0 | 1 | 0 |
+| [`NEXT-FILE-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L163-L167) | 0 | 1 | 0 | 0 |
+| [`NEXT-GROUP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31) | 0 | 4 | 0 | 0 |
+| [`NEXT-LAYOUT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147) | 0 | 1 | 0 | 0 |
 | [`NEXT-LINK-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/link.mdx#L58-L81) | 0 | 22 | 0 | 0 |
-| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 1 | 0 |
-| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 0 | 10 | 0 |
+| [`NEXT-LOCALE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334) | 0 | 0 | 0 | 1 |
+| [`NEXT-META-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111) | 0 | 10 | 0 | 0 |
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 1 | 0 | 0 |
-| [`NEXT-PAGES-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/02-pages/03-building-your-application/03-data-fetching/02-get-static-paths.mdx#L97-L103) | 0 | 0 | 4 | 0 |
-| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 0 | 9 | 1 |
-| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 10 | 0 |
-| [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 0 | 3 | 11 |
-| [`NEXT-SLOT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/parallel-routes.mdx#L92-L114) | 0 | 0 | 1 | 0 |
-| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 1 | 0 |
-| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 1 | 0 |
+| [`NEXT-PAGES-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/02-pages/03-building-your-application/03-data-fetching/02-get-static-paths.mdx#L97-L103) | 0 | 4 | 0 | 0 |
+| [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 7 | 2 | 1 |
+| [`NEXT-RUNTIME-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25) | 0 | 0 | 0 | 10 |
+| [`NEXT-SCRIPT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83) | 0 | 3 | 0 | 11 |
+| [`NEXT-SLOT-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/parallel-routes.mdx#L92-L114) | 0 | 1 | 0 | 0 |
+| [`NEXT-TARGET-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367) | 0 | 0 | 0 | 1 |
+| [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 0 | 1 |
 | [`NUXT-007`](https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/src/config/index.ts#L6-L8) | 0 | 1 | 0 | 0 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 4 | 0 | 0 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 6 | 0 | 0 |
@@ -257,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DataDog/browser-sdk.git

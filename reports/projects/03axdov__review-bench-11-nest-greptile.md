@@ -1,13 +1,13 @@
 # 03axdov/review-bench-11-nest-greptile
 
-The scan reported 42 warnings. Nobody has reviewed the warnings yet.
+The scan reported 42 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [03axdov/review-bench-11-nest-greptile](https://github.com/03axdov/review-bench-11-nest-greptile), "Modern, fast, powerful node.js web framework" |
 | Commit | [`5be7d04`](https://github.com/03axdov/review-bench-11-nest-greptile/tree/5be7d04750dc48eec7ef3a738f307de0a4d3879b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,093 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [03axdov__review-bench-11-nest-greptile.csv.gz](03axdov
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 41, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -95,7 +95,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 75 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 65 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | **Total** | **75** | |
 
 <details>
@@ -105,14 +106,14 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `CORS-002` | [packages/platform-express/adapters/express-adapter.ts:334](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L334) | Cannot verify cors#default origin |
 | 2 | `CORS-003` | [packages/platform-express/adapters/express-adapter.ts:334](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L334) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
-| 3 | `EXPRESS-001` | [packages/platform-express/adapters/express-adapter.ts:308](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L308) | Unresolved argument of express#default.static |
+| 3 | `EXPRESS-001` | [packages/platform-express/adapters/express-adapter.ts:308](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L308) | A condition decides whether express#default.static runs |
 | 4 | `EXPRESS-017` | [packages/platform-express/adapters/express-adapter.ts:406](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L406) | Cannot verify express#default.json verify |
 | 5 | `EXPRESS-017` | [packages/platform-express/adapters/express-adapter.ts:407](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L407) | Cannot verify express#default.urlencoded verify |
 | 6 | `EXPRESS-018` | [packages/platform-express/adapters/express-adapter.ts:407](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L407) | Cannot verify express#default.urlencoded parameterLimit |
-| 7 | `EXPRESS-019` | [packages/platform-express/adapters/express-adapter.ts:308](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L308) | Cannot verify express#default.static setHeaders |
+| 7 | `EXPRESS-019` | [packages/platform-express/adapters/express-adapter.ts:308](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L308) | A condition decides whether express#default.static runs |
 | 8 | `EXPRESS-019` | [packages/platform-express/adapters/express-adapter.ts:310](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L310) | Cannot verify express#default.static setHeaders |
 | 9 | `EXPRESS-022` | [packages/platform-express/adapters/express-adapter.ts:197](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-express/adapters/express-adapter.ts#L197) | Unresolved argument of express#default.Router |
-| 10 | `FASTIFY-011` | [packages/platform-fastify/adapters/fastify-adapter.ts:311](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-fastify/adapters/fastify-adapter.ts#L311) | Unresolved argument of fastify#fastify |
+| 10 | `FASTIFY-011` | [packages/platform-fastify/adapters/fastify-adapter.ts:311](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-fastify/adapters/fastify-adapter.ts#L311) | A condition decides whether fastify#fastify runs |
 | 11 | `FASTIFY-014` | [tools/benchmarks/src/frameworks/fastify.ts:6](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/tools/benchmarks/src/frameworks/fastify.ts#L6) | Cannot verify fastify#default handlerTimeout |
 | 12 | `FASTIFY-016` | [tools/benchmarks/src/frameworks/fastify.ts:6](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/tools/benchmarks/src/frameworks/fastify.ts#L6) | Cannot verify fastify#default bodyLimit |
 | 13 | `FASTIFY-021` | [tools/benchmarks/src/frameworks/fastify.ts:6](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/tools/benchmarks/src/frameworks/fastify.ts#L6) | Cannot verify fastify#default schema.body |
@@ -169,13 +170,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 64 | `NEST-TYPEORM-005` | [integration/typeorm/src/async-class-options.module.ts:29](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/integration/typeorm/src/async-class-options.module.ts#L29) | Unresolved argument of @nestjs/typeorm#TypeOrmModule.forRootAsync |
 | 65 | `NEST-TYPEORM-005` | [integration/typeorm/src/async-existing-options.module.ts:35](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/integration/typeorm/src/async-existing-options.module.ts#L35) | Unresolved argument of @nestjs/typeorm#TypeOrmModule.forRootAsync |
 | 66 | `NEST-TYPEORM-005` | [integration/typeorm/src/async-options.module.ts:8](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/integration/typeorm/src/async-options.module.ts#L8) | Unresolved argument of @nestjs/typeorm#TypeOrmModule.forRootAsync |
-| 67 | `RXJS-007` | [packages/core/guards/guards-consumer.ts:53](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/guards/guards-consumer.ts#L53) | Unresolved argument of rxjs#lastValueFrom |
-| 68 | `RXJS-007` | [packages/core/helpers/external-context-creator.ts:344](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/helpers/external-context-creator.ts#L344) | Unresolved argument of rxjs#lastValueFrom |
-| 69 | `RXJS-007` | [packages/core/router/router-response-controller.ts:70](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/router/router-response-controller.ts#L70) | Unresolved argument of rxjs#lastValueFrom |
-| 70 | `RXJS-007` | [packages/core/test/interceptors/interceptors-consumer.spec.ts:262](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/test/interceptors/interceptors-consumer.spec.ts#L262) | Unresolved argument of rxjs#lastValueFrom |
-| 71 | `RXJS-007` | [packages/microservices/server/server-kafka.ts:457](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/microservices/server/server-kafka.ts#L457) | Unresolved argument of rxjs#lastValueFrom |
-| 72 | `RXJS-008` | [packages/microservices/exceptions/grpc-exception-filter.ts:23](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/microservices/exceptions/grpc-exception-filter.ts#L23) | Unresolved argument of rxjs#throwError |
-| 73 | `RXJS-008` | [packages/microservices/exceptions/grpc-exception-filter.ts:27](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/microservices/exceptions/grpc-exception-filter.ts#L27) | Unresolved argument of rxjs#throwError |
+| 67 | `RXJS-007` | [packages/core/guards/guards-consumer.ts:53](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/guards/guards-consumer.ts#L53) | A condition decides whether rxjs#lastValueFrom runs |
+| 68 | `RXJS-007` | [packages/core/helpers/external-context-creator.ts:344](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/helpers/external-context-creator.ts#L344) | A condition decides whether rxjs#lastValueFrom runs |
+| 69 | `RXJS-007` | [packages/core/router/router-response-controller.ts:70](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/router/router-response-controller.ts#L70) | A condition decides whether rxjs#lastValueFrom runs |
+| 70 | `RXJS-007` | [packages/core/test/interceptors/interceptors-consumer.spec.ts:262](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/core/test/interceptors/interceptors-consumer.spec.ts#L262) | A condition decides whether rxjs#lastValueFrom runs |
+| 71 | `RXJS-007` | [packages/microservices/server/server-kafka.ts:457](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/microservices/server/server-kafka.ts#L457) | A condition decides whether rxjs#lastValueFrom runs |
+| 72 | `RXJS-008` | [packages/microservices/exceptions/grpc-exception-filter.ts:23](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/microservices/exceptions/grpc-exception-filter.ts#L23) | A condition decides whether rxjs#throwError runs |
+| 73 | `RXJS-008` | [packages/microservices/exceptions/grpc-exception-filter.ts:27](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/microservices/exceptions/grpc-exception-filter.ts#L27) | A condition decides whether rxjs#throwError runs |
 | 74 | `SOCKETIO-004` | [packages/platform-socket.io/adapters/io-adapter.ts:44](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-socket.io/adapters/io-adapter.ts#L44) | Unresolved argument of socket.io#Server |
 | 75 | `SOCKETIO-004` | [packages/platform-socket.io/adapters/io-adapter.ts:46](https://github.com/03axdov/review-bench-11-nest-greptile/blob/5be7d04750dc48eec7ef3a738f307de0a4d3879b/packages/platform-socket.io/adapters/io-adapter.ts#L46) | Unresolved argument of socket.io#Server |
 
@@ -297,7 +298,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/03axdov/review-bench-11-nest-greptile.git

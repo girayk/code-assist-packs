@@ -1,25 +1,25 @@
 library,rule,outcome,file,line,reason
 bullmq,BULLMQ-002,Passed,lib/notification-queue.ts,57,
 bullmq,BULLMQ-002,Passed,lib/notification-queue.ts,58,
-bullmq,BULLMQ-003,Open,lib/notification-queue.ts,67,Unresolved argument of bullmq#Worker
-bullmq,BULLMQ-003,Open,lib/notification-queue.ts,113,Unresolved argument of bullmq#Worker
-bullmq,BULLMQ-005,Open,lib/notification-queue.ts,86,Cannot verify bullmq#Queue debounce
+bullmq,BULLMQ-003,Open,lib/notification-queue.ts,67,A condition decides whether bullmq#Worker runs
+bullmq,BULLMQ-003,Open,lib/notification-queue.ts,113,A condition decides whether bullmq#Worker runs
+bullmq,BULLMQ-005,Open,lib/notification-queue.ts,86,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-005,Passed,lib/notification-queue.ts,187,
-bullmq,BULLMQ-006,Open,lib/notification-queue.ts,86,"Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-006,Open,lib/notification-queue.ts,86,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-006,Not applicable,lib/notification-queue.ts,187,
-bullmq,BULLMQ-007,Open,lib/notification-queue.ts,86,Cannot verify bullmq#Queue priority
+bullmq,BULLMQ-007,Open,lib/notification-queue.ts,86,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-007,Not applicable,lib/notification-queue.ts,187,
-bullmq,BULLMQ-008,Open,lib/notification-queue.ts,86,Cannot verify bullmq#Queue repeat
+bullmq,BULLMQ-008,Open,lib/notification-queue.ts,86,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-008,Passed,lib/notification-queue.ts,187,
-bullmq,BULLMQ-016,Open,lib/notification-queue.ts,86,"Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure"
+bullmq,BULLMQ-016,Open,lib/notification-queue.ts,86,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-016,Not applicable,lib/notification-queue.ts,187,
-bullmq,BULLMQ-017,Open,lib/notification-queue.ts,86,Cannot verify bullmq#Queue ignoreDependencyOnFailure
+bullmq,BULLMQ-017,Open,lib/notification-queue.ts,86,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-017,Not applicable,lib/notification-queue.ts,187,
 cors,CORS-002,Open,server.ts,311,Cannot verify cors#default origin
 cors,CORS-003,Passed,server.ts,311,
-express,EXPRESS-001,Open,server.ts,348,Unresolved argument of express#default.static
-express,EXPRESS-001,Open,server.ts,375,Unresolved argument of express#default.static
-express,EXPRESS-001,Open,server.ts,394,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,server.ts,348,A condition decides whether express#default.static runs
+express,EXPRESS-001,Open,server.ts,375,A condition decides whether express#default.static runs
+express,EXPRESS-001,Open,server.ts,394,A condition decides whether express#default.static runs
 express,EXPRESS-005,Passed,server.ts,246,
 express,EXPRESS-005,Passed,server.ts,305,
 express,EXPRESS-005,Passed,server.ts,311,
@@ -31,12 +31,12 @@ express,EXPRESS-005,Open,server.ts,336,Unresolved condition argument of express#
 express,EXPRESS-005,Open,server.ts,337,Unresolved condition argument of express#default
 express,EXPRESS-005,Open,server.ts,341,Unresolved condition argument of express#default
 express,EXPRESS-005,Passed,server.ts,344,
-express,EXPRESS-005,Open,server.ts,348,Unresolved argument of express#default
-express,EXPRESS-005,Open,server.ts,374,Unresolved argument of express#default
-express,EXPRESS-005,Open,server.ts,375,Unresolved argument of express#default
-express,EXPRESS-005,Open,server.ts,393,Unresolved argument of express#default
-express,EXPRESS-005,Open,server.ts,394,Unresolved argument of express#default
-express,EXPRESS-005,Open,server.ts,415,Unresolved argument of express#default
+express,EXPRESS-005,Open,server.ts,348,A condition decides whether express#default runs
+express,EXPRESS-005,Open,server.ts,374,A condition decides whether express#default runs
+express,EXPRESS-005,Open,server.ts,375,A condition decides whether express#default runs
+express,EXPRESS-005,Open,server.ts,393,A condition decides whether express#default runs
+express,EXPRESS-005,Open,server.ts,394,A condition decides whether express#default runs
+express,EXPRESS-005,Open,server.ts,415,A condition decides whether express#default runs
 express,EXPRESS-005,Not applicable,server.ts,428,
 express,EXPRESS-005,Passed,server.ts,442,
 express,EXPRESS-005,Passed,server.ts,454,
@@ -80,28 +80,28 @@ express,EXPRESS-007,Passed,routes/admin.ts,248,
 express,EXPRESS-007,Passed,routes/admin.ts,254,
 express,EXPRESS-007,Passed,routes/backup.ts,367,
 express,EXPRESS-007,Passed,routes/backup.ts,386,
-express,EXPRESS-007,Open,routes/health.ts,44,Unresolved argument of express#Router
+express,EXPRESS-007,Open,routes/health.ts,44,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,routes/health.ts,50,
 express,EXPRESS-007,Open,routes/health.ts,66,Unresolved argument of express#Router
 express,EXPRESS-007,Open,routes/health.ts,80,Unresolved argument of express#Router
 express,EXPRESS-007,Open,routes/health.ts,164,Unresolved argument of express#Router
 express,EXPRESS-007,Passed,routes/health.ts,215,
 express,EXPRESS-007,Passed,routes/system.ts,118,
-express,EXPRESS-007,Open,routes/system.ts,146,Unresolved argument of express#Router
-express,EXPRESS-007,Open,routes/system.ts,149,Unresolved argument of express#Router
+express,EXPRESS-007,Open,routes/system.ts,146,A condition decides whether express#Router runs
+express,EXPRESS-007,Open,routes/system.ts,149,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,routes/system.ts,193,
-express,EXPRESS-007,Open,routes/system.ts,200,Unresolved argument of express#Router
+express,EXPRESS-007,Open,routes/system.ts,200,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,server.ts,545,
 express,EXPRESS-007,Passed,server.ts,552,
-express,EXPRESS-007,Open,server.ts,586,Unresolved argument of express#default
+express,EXPRESS-007,Open,server.ts,586,A condition decides whether express#default runs
 express,EXPRESS-010,Open,server.ts,237,Unresolved argument of express#default
 express,EXPRESS-010,Open,server.ts,240,Unresolved argument of express#default
 express,EXPRESS-011,Open,server.ts,237,Unresolved argument of express#default
 express,EXPRESS-011,Open,server.ts,240,Unresolved argument of express#default
 express,EXPRESS-013,Open,routes/health.ts,252,Unresolved argument of express#Router
 express,EXPRESS-013,Open,routes/system.ts,114,Unresolved argument of express#Router
-express,EXPRESS-014,Open,server.ts,570,Unresolved argument of express#default
-express,EXPRESS-014,Open,server.ts,575,Unresolved argument of express#default
+express,EXPRESS-014,Open,server.ts,570,A condition decides whether express#default runs
+express,EXPRESS-014,Open,server.ts,575,A condition decides whether express#default runs
 express,EXPRESS-015,Open,routes/admin.ts,130,Unresolved argument of express#Router
 express,EXPRESS-015,Open,routes/system.ts,216,Unresolved argument of express#Router
 express,EXPRESS-015,Open,routes/system.ts,219,Unresolved argument of express#Router
@@ -122,11 +122,11 @@ express,EXPRESS-017,Passed,server.ts,344,
 express,EXPRESS-017,Not applicable,tests/unit/cups-route.test.ts,37,
 express,EXPRESS-017,Not applicable,tests/unit/login-csrf.test.ts,43,
 express,EXPRESS-017,Not applicable,tests/unit/upload-access-control.test.ts,111,
-express,EXPRESS-019,Open,server.ts,348,Cannot verify express#default.static setHeaders
-express,EXPRESS-019,Open,server.ts,375,Cannot verify express#default.static setHeaders
-express,EXPRESS-019,Open,server.ts,394,Cannot verify express#default.static setHeaders
-express,EXPRESS-021,Open,server.ts,570,Unresolved argument of express#default
-express,EXPRESS-021,Open,server.ts,575,Unresolved argument of express#default
+express,EXPRESS-019,Open,server.ts,348,A condition decides whether express#default.static runs
+express,EXPRESS-019,Open,server.ts,375,A condition decides whether express#default.static runs
+express,EXPRESS-019,Open,server.ts,394,A condition decides whether express#default.static runs
+express,EXPRESS-021,Open,server.ts,570,A condition decides whether express#default runs
+express,EXPRESS-021,Open,server.ts,575,A condition decides whether express#default runs
 express,EXPRESS-022,Open,routes/admin.ts,33,Unresolved argument of express#Router
 express,EXPRESS-022,Open,routes/admin.ts,50,Unresolved argument of express#Router
 express,EXPRESS-022,Open,routes/admin.ts,81,Unresolved argument of express#Router
@@ -274,34 +274,34 @@ jsonwebtoken,JWT-001,Passed,lib/jwt-encryption.ts,108,
 jsonwebtoken,JWT-001,Passed,lib/jwt-encryption.ts,133,
 jsonwebtoken,JWT-002,Open,lib/jwt-encryption.ts,108,Unresolved condition argument of jsonwebtoken#default.sign
 jsonwebtoken,JWT-002,Open,lib/jwt-encryption.ts,133,Unresolved condition argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-003,Open,lib/jwt-encryption.ts,195,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-003,Open,lib/jwt-encryption.ts,199,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,lib/jwt-encryption.ts,195,Unresolved argument of jsonwebtoken#default.verify
-jsonwebtoken,JWT-004,Open,lib/jwt-encryption.ts,199,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-003,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-003,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-004,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-004,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-006,Passed,lib/jwt-encryption.ts,108,
 jsonwebtoken,JWT-006,Passed,lib/jwt-encryption.ts,133,
 jsonwebtoken,JWT-007,Passed,lib/jwt-encryption.ts,108,
 jsonwebtoken,JWT-007,Passed,lib/jwt-encryption.ts,133,
 jsonwebtoken,JWT-008,Open,lib/jwt-encryption.ts,108,Cannot verify jsonwebtoken#default.sign algorithm
 jsonwebtoken,JWT-008,Open,lib/jwt-encryption.ts,133,Cannot verify jsonwebtoken#default.sign algorithm
-jsonwebtoken,JWT-009,Open,lib/jwt-encryption.ts,195,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-009,Open,lib/jwt-encryption.ts,199,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-010,Open,lib/jwt-encryption.ts,195,Cannot verify jsonwebtoken#default.verify nonce
-jsonwebtoken,JWT-010,Open,lib/jwt-encryption.ts,199,Cannot verify jsonwebtoken#default.verify nonce
+jsonwebtoken,JWT-009,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-009,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-010,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-010,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-011,Passed,lib/jwt-encryption.ts,108,
 jsonwebtoken,JWT-011,Passed,lib/jwt-encryption.ts,133,
 jsonwebtoken,JWT-012,Passed,lib/jwt-encryption.ts,108,
 jsonwebtoken,JWT-012,Passed,lib/jwt-encryption.ts,133,
-jsonwebtoken,JWT-013,Open,lib/jwt-encryption.ts,195,Cannot verify jsonwebtoken#default.verify clockTimestamp
-jsonwebtoken,JWT-013,Open,lib/jwt-encryption.ts,199,Cannot verify jsonwebtoken#default.verify clockTimestamp
-jsonwebtoken,JWT-014,Open,lib/jwt-encryption.ts,195,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
-jsonwebtoken,JWT-014,Open,lib/jwt-encryption.ts,199,Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-013,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-013,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-014,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-014,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
 jsonwebtoken,JWT-015,Passed,lib/jwt-encryption.ts,108,
 jsonwebtoken,JWT-015,Passed,lib/jwt-encryption.ts,133,
-jsonwebtoken,JWT-016,Open,lib/jwt-encryption.ts,195,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-016,Open,lib/jwt-encryption.ts,199,Cannot verify jsonwebtoken#default.verify algorithms
-jsonwebtoken,JWT-017,Open,lib/jwt-encryption.ts,195,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
-jsonwebtoken,JWT-017,Open,lib/jwt-encryption.ts,199,"Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-016,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-016,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-017,Open,lib/jwt-encryption.ts,195,A condition decides whether jsonwebtoken#default.verify runs
+jsonwebtoken,JWT-017,Open,lib/jwt-encryption.ts,199,A condition decides whether jsonwebtoken#default.verify runs
 multer,MULTER-002,Passed,routes/backup.ts,600,
 multer,MULTER-002,Passed,routes/cups.ts,42,
 multer,MULTER-002,Open,routes/images.ts,46,Unresolved argument of multer#default

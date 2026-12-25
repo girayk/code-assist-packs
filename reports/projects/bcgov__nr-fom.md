@@ -1,13 +1,13 @@
 # bcgov/nr-fom
 
-The scan reported 9 warnings. Nobody has reviewed the warnings yet.
+The scan reported 9 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [bcgov/nr-fom](https://github.com/bcgov/nr-fom) |
 | Commit | [`65e018d`](https://github.com/bcgov/nr-fom/tree/65e018d27aae7123c80bfcf7026bda7e5b48399e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 425 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [bcgov__nr-fom.csv](bcgov__nr-fom.csv).
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -62,8 +62,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 58 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 55 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **62** | |
 
 <details>
@@ -117,9 +118,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 44 | `NODEMAILER-008` | [api/src/core/mail/mail.config.ts:15](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/api/src/core/mail/mail.config.ts#L15) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
 | 45 | `NODEMAILER-009` | [api/src/core/mail/mail.config.ts:15](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/api/src/core/mail/mail.config.ts#L15) | Cannot verify nodemailer#default.createTransport secure |
 | 46 | `NODEMAILER-010` | [api/src/core/mail/mail.config.ts:15](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/api/src/core/mail/mail.config.ts#L15) | Cannot verify nodemailer#default.createTransport tls |
-| 47 | `RXJS-007` | [admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts:313](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts#L313) | Unresolved argument of rxjs#lastValueFrom |
-| 48 | `RXJS-007` | [admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts:321](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts#L321) | Unresolved argument of rxjs#lastValueFrom |
-| 49 | `RXJS-008` | [admin/src/core/utils/auth-token-interceptor.ts:94](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/admin/src/core/utils/auth-token-interceptor.ts#L94) | Unresolved argument of rxjs#throwError |
+| 47 | `RXJS-007` | [admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts:313](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts#L313) | A condition decides whether rxjs#lastValueFrom runs |
+| 48 | `RXJS-007` | [admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts:321](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/admin/src/app/foms/fom-add-edit/fom-add-edit.component.ts#L321) | A condition decides whether rxjs#lastValueFrom runs |
+| 49 | `RXJS-008` | [admin/src/core/utils/auth-token-interceptor.ts:94](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/admin/src/core/utils/auth-token-interceptor.ts#L94) | A condition decides whether rxjs#throwError runs |
 | 50 | `TYPEORM-007` | [api/src/app/modules/project/project-auth.service.ts:88](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/api/src/app/modules/project/project-auth.service.ts#L88) | Cannot verify typeorm#Repository where |
 | 51 | `TYPEORM-011` | [api/src/e2e/batch.e2e.spec.ts:271](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/api/src/e2e/batch.e2e.spec.ts#L271) | Unresolved argument of typeorm#DataSource |
 | 52 | `TYPEORM-011` | [api/src/e2e/batch.e2e.spec.ts:279](https://github.com/bcgov/nr-fom/blob/65e018d27aae7123c80bfcf7026bda7e5b48399e/api/src/e2e/batch.e2e.spec.ts#L279) | Unresolved argument of typeorm#DataSource |
@@ -268,7 +269,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bcgov/nr-fom.git

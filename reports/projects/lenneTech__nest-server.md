@@ -1,13 +1,13 @@
 # lenneTech/nest-server
 
-The scan reported 23 warnings. Nobody has reviewed the warnings yet.
+The scan reported 7 warnings. The review gave each of them a verdict: 5 right, 2 wrong.
 
 | | |
 |---|---|
 | Project | [lenneTech/nest-server](https://github.com/lenneTech/nest-server), "Server framework in TypeScript on top of NestJS: GraphQL and REST APIs on MongoDB, PostgreSQL, MySQL or MariaDB, with authentication, field-level permissions, multi-tenancy, offline sync and an AI ass" |
 | Commit | [`c8e4ada`](https://github.com/lenneTech/nest-server/tree/c8e4adab59247499faff670d8869a960aa3bb991) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,170 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 4,261 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 23 | Code Assist found that the code breaks the rule |
-| Passed | 3,577 | The code follows the rule |
-| Open | 461 | The source does not show enough to decide, so nothing is reported |
+| Failed | 7 | Code Assist found that the code breaks the rule |
+| Passed | 3,585 | The code follows the rule |
+| Open | 469 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 200 | The rule does not concern this place or the installed version |
 | **Total** | **4,261** | |
 
@@ -28,44 +28,14 @@ Every check is listed in [lenneTech__nest-server.csv.gz](lenneTech__nest-server.
 
 ## Findings
 
-### 1. Warning: `PG-006`, 9 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `MYSQL2-004`, 5 places
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.27.0 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 3. Warning: `RXJS-011`, 5 places
+### 1. Warning: `RXJS-011`, 5 places
 
 | | |
 |---|---|
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -82,28 +52,20 @@ Every check is listed in [lenneTech__nest-server.csv.gz](lenneTech__nest-server.
 
 </details>
 
-### 4. Warning: `SUPERTEST-004`, 4 places
+### 2. Warning: `MYSQL2-004`, 2 places
 
 | | |
 |---|---|
-| Rule | `SUPERTEST-004` ([source](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L397)) |
+| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
 | Severity | Warning |
-| Library | `supertest` 7.3.2 |
-| Review | Not reviewed |
+| Library | `mysql2` 3.27.0 |
+| Review | Wrong finding |
 
-**Problem.** A supertest request chain is only sent when the Test is awaited, returned or terminated with .end(); a bare chain statement discards the Test. A callback in the last argument position (.end(fn), .expect(status, fn)) still terminates the request.
+**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
 
-**Fix.** Await the chain, return it from the test, or finish it with .expect(status, done) / .end(callback).
+**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
 
-<details>
-<summary>All 4 places</summary>
-
-- [src/test/test.helper.ts:393](https://github.com/lenneTech/nest-server/blob/c8e4adab59247499faff670d8869a960aa3bb991/src/test/test.helper.ts#L393)
-- [src/test/test.helper.ts:408](https://github.com/lenneTech/nest-server/blob/c8e4adab59247499faff670d8869a960aa3bb991/src/test/test.helper.ts#L408)
-- [src/test/test.helper.ts:441](https://github.com/lenneTech/nest-server/blob/c8e4adab59247499faff670d8869a960aa3bb991/src/test/test.helper.ts#L441)
-- [src/test/test.helper.ts:456](https://github.com/lenneTech/nest-server/blob/c8e4adab59247499faff670d8869a960aa3bb991/src/test/test.helper.ts#L456)
-
-</details>
+**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -111,13 +73,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 375 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 58 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 363 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 78 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 19 | Another function builds it. |
 | The call cannot be followed | 9 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **461** | |
+| **Total** | **469** | |
 
-To see all 461 open checks, filter [lenneTech__nest-server.csv.gz](lenneTech__nest-server.csv.gz) by the outcome `Open`.
+To see all 469 open checks, filter [lenneTech__nest-server.csv.gz](lenneTech__nest-server.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -125,16 +87,16 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `supertest` | 7.3.2 | 4 | 1,981 | 5 | 0 |
+| `supertest` | 7.3.2 | 0 | 1,989 | 1 | 0 |
 | `vitest` | 5.1.2 | 0 | 987 | 0 | 0 |
-| `pg` | 8.23.1 | 9 | 149 | 254 | 136 |
+| `pg` | 8.23.1 | 0 | 149 | 263 | 136 |
 | `@nestjs/core` | 12.7.6 | 0 | 106 | 88 | 7 |
 | `@nestjs/testing` | 12.7.6 | 0 | 158 | 2 | 0 |
 | `@nestjs/mongoose` | 12.0.3 | 0 | 52 | 25 | 5 |
 | `jose` | 6.3.1 | 0 | 41 | 9 | 1 |
 | `express` | 5.3.0 | 0 | 16 | 19 | 3 |
 | `graphql` | 16.15.0 | 0 | 0 | 0 | 34 |
-| `mysql2` | 3.27.0 | 5 | 21 | 8 | 0 |
+| `mysql2` | 3.27.0 | 2 | 21 | 11 | 0 |
 | `better-auth` | 1.7.31 | 0 | 14 | 3 | 7 |
 | `mongoose` | 9.13.6 | 0 | 7 | 9 | 0 |
 | `@nestjs/jwt` | 12.0.6 | 0 | 1 | 11 | 3 |
@@ -160,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `typeorm` | 1.1.4 | 0 | 1 | 0 | 0 |
 | `vite` | 8.4.5 | 0 | 1 | 0 | 0 |
 | `@nestjs/schedule` | 12.0.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **23** | **3,577** | **461** | **200** |
+| **Total** | | **7** | **3,585** | **469** | **200** |
 
 <details>
 <summary>Results by rule (153 rules)</summary>
@@ -213,7 +175,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MYSQL2-001`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58) | 0 | 1 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 5 | 1 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 1 | 5 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 5 | 2 | 2 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 2 | 2 | 5 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 12 | 0 | 0 |
 | [`NEST-ASYNC-CONTEXT-001`](https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args) | 0 | 2 | 0 | 0 |
 | [`NEST-CIRC-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L226-L235) | 0 | 0 | 1 | 0 |
@@ -284,7 +246,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 16 | 37 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 0 | 12 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 9 | 16 | 40 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 16 | 49 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 49 | 16 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 25 | 0 | 40 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 16 | 49 | 0 |
@@ -306,7 +268,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`SUPERTEST-001`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L26-L31) | 0 | 307 | 1 | 0 |
 | [`SUPERTEST-002`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L26-L30) | 0 | 3 | 0 | 0 |
 | [`SUPERTEST-003`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/package.json#L28-L30) | 0 | 1 | 0 | 0 |
-| [`SUPERTEST-004`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L397) | 4 | 1,073 | 4 | 0 |
+| [`SUPERTEST-004`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L397) | 0 | 1,081 | 0 | 0 |
 | [`SUPERTEST-006`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L71-L88) | 0 | 8 | 0 | 0 |
 | [`SUPERTEST-007`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L44-L49) | 0 | 409 | 0 | 0 |
 | [`SUPERTEST-009`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L359-L362) | 0 | 180 | 0 | 0 |
@@ -338,7 +300,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/lenneTech/nest-server.git

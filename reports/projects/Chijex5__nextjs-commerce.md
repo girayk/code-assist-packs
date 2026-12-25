@@ -1,26 +1,26 @@
 # Chijex5/nextjs-commerce
 
-The scan reported no problems. 344 of the 6,042 checks stayed open.
+The scan reported no problems. 342 of the 5,962 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Chijex5/nextjs-commerce](https://github.com/Chijex5/nextjs-commerce) |
 | Commit | [`3aac7fb`](https://github.com/Chijex5/nextjs-commerce/tree/3aac7fbd925ad5f8cc416cae0187521683257a26) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 471 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 6,042 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,962 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,519 | The code follows the rule |
-| Open | 344 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 3,179 | The rule does not concern this place or the installed version |
-| **Total** | **6,042** | |
+| Passed | 2,436 | The code follows the rule |
+| Open | 342 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 3,184 | The rule does not concern this place or the installed version |
+| **Total** | **5,962** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,11 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | An export or result cannot be read | 154 | Another function builds it. |
-| A value cannot be read with certainty | 97 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 93 | It comes from other components or from a condition. |
-| **Total** | **344** | |
+| A module or registration cannot be read | 49 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **342** | |
 
-To see all 344 open checks, filter [Chijex5__nextjs-commerce.csv.gz](Chijex5__nextjs-commerce.csv.gz) by the outcome `Open`.
+To see all 342 open checks, filter [Chijex5__nextjs-commerce.csv.gz](Chijex5__nextjs-commerce.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -45,8 +46,8 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `next` | 15.6.0-canary.60 | 0 | 760 | 276 | 3,088 |
-| `drizzle-orm` | 0.45.1 | 0 | 1,460 | 64 | 0 |
+| `next` | 15.6.0-canary.60 | 0 | 757 | 274 | 3,093 |
+| `drizzle-orm` | 0.45.1 | 0 | 1,380 | 64 | 0 |
 | `react` | 19.0.0 | 0 | 257 | 0 | 0 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 84 |
 | `next-auth` | 4.24.13 | 0 | 42 | 2 | 0 |
@@ -56,10 +57,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.0.0 | 0 | 0 | 0 | 0 |
 | `react-hook-form` | 7.71.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.0.14 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,519** | **344** | **3,179** |
+| **Total** | | **0** | **2,436** | **342** | **3,184** |
 
 <details>
-<summary>Results by rule (65 rules)</summary>
+<summary>Results by rule (64 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -73,7 +74,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 44 | 19 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 11 | 1 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 38 | 23 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 80 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 6 | 4 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 16 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 1 | 0 | 1,151 |
@@ -101,7 +101,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-MIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105) | 0 | 0 | 0 | 1 |
 | [`NEXT-PROXY-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68) | 0 | 0 | 0 | 1 |
 | [`NEXT-PROXY-002`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260) | 0 | 0 | 0 | 1 |
-| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 0 | 3 | 2 | 0 |
+| [`NEXT-REVALIDATE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45) | 0 | 0 | 0 | 5 |
 | [`NEXT-REWRITE-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L290-L313) | 0 | 1 | 0 | 0 |
 | [`NEXT-RSC-001`](https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23) | 0 | 274 | 46 | 7 |
 | [`NEXT-RUNTIME-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165) | 0 | 0 | 0 | 154 |
@@ -146,7 +146,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Chijex5/nextjs-commerce.git

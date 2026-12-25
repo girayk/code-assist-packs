@@ -6,8 +6,8 @@ The scan reported no problems. 53 of the 308 checks stayed open.
 |---|---|
 | Project | [opengovsg/GoGovSG](https://github.com/opengovsg/GoGovSG), "Link shortener for Singapore government." |
 | Commit | [`424da85`](https://github.com/opengovsg/GoGovSG/tree/424da854f2ebbbc2887f96852da003e10d1b09e9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 539 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 53 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 45 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **53** | |
 
 <details>
@@ -44,15 +45,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AWS-S3-004` | [src/server/services/aws.ts:76](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/services/aws.ts#L76) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 3 | `AWS-S3-005` | [src/server/services/aws.ts:60](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/services/aws.ts#L60) | Cannot verify @aws-sdk/client-s3#PutObjectAclCommand Key |
 | 4 | `AWS-S3-005` | [src/server/services/aws.ts:76](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/services/aws.ts#L76) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 5 | `AWS-S3-007` | [src/server/inversify.config.ts:214](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L214) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 6 | `AWS-S3-007` | [src/server/inversify.config.ts:246](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L246) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 7 | `AWS-S3-008` | [src/server/inversify.config.ts:214](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L214) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 8 | `AWS-S3-008` | [src/server/inversify.config.ts:246](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L246) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 5 | `AWS-S3-007` | [src/server/inversify.config.ts:214](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L214) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 6 | `AWS-S3-007` | [src/server/inversify.config.ts:246](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L246) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 7 | `AWS-S3-008` | [src/server/inversify.config.ts:214](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L214) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 8 | `AWS-S3-008` | [src/server/inversify.config.ts:246](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/inversify.config.ts#L246) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 9 | `EXPRESS-005` | [src/server/index.ts:237](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/index.ts#L237) | Unresolved condition argument of express#default |
 | 10 | `EXPRESS-005` | [src/server/util/\_\_tests\_\_/handleUriError.test.ts:19](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/util/__tests__/handleUriError.test.ts#L19) | Unresolved condition argument of express#default |
 | 11 | `EXPRESS-005` | [test/server/api/setup.ts:75](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/test/server/api/setup.ts#L75) | Unresolved condition argument of express#default |
-| 12 | `EXPRESS-010` | [src/server/index.ts:188](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/index.ts#L188) | Unresolved argument of express#default |
-| 13 | `EXPRESS-011` | [src/server/index.ts:188](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/index.ts#L188) | Unresolved argument of express#default |
+| 12 | `EXPRESS-010` | [src/server/index.ts:188](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/index.ts#L188) | A condition decides whether express#default runs |
+| 13 | `EXPRESS-011` | [src/server/index.ts:188](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/index.ts#L188) | A condition decides whether express#default runs |
 | 14 | `EXPRESS-022` | [src/server/api/\_\_tests\_\_/expressJoiValidationQuerySupport.test.ts:13](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/__tests__/expressJoiValidationQuerySupport.test.ts#L13) | Unresolved argument of express#default |
 | 15 | `EXPRESS-022` | [src/server/api/admin-v1/index.ts:19](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/admin-v1/index.ts#L19) | Unresolved argument of express#default.Router |
 | 16 | `EXPRESS-022` | [src/server/api/callback.ts:26](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/callback.ts#L26) | Unresolved argument of express#default.Router |
@@ -70,8 +71,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 28 | `EXPRESS-022` | [src/server/api/login/index.ts:51](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/login/index.ts#L51) | Unresolved argument of express#default.Router |
 | 29 | `EXPRESS-022` | [src/server/api/logout.ts:11](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/logout.ts#L11) | Unresolved argument of express#default.Router |
 | 30 | `EXPRESS-022` | [src/server/api/qrcode.ts:43](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/qrcode.ts#L43) | Unresolved argument of express#default.Router |
-| 31 | `EXPRESS-022` | [src/server/api/sso/index.ts:27](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/sso/index.ts#L27) | Unresolved argument of express#default.Router |
-| 32 | `EXPRESS-022` | [src/server/api/sso/index.ts:32](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/sso/index.ts#L32) | Unresolved argument of express#default.Router |
+| 31 | `EXPRESS-022` | [src/server/api/sso/index.ts:27](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/sso/index.ts#L27) | A condition decides whether express#default.Router runs |
+| 32 | `EXPRESS-022` | [src/server/api/sso/index.ts:32](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/sso/index.ts#L32) | A condition decides whether express#default.Router runs |
 | 33 | `EXPRESS-022` | [src/server/api/statistics.ts:15](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/statistics.ts#L15) | Unresolved argument of express#default.Router |
 | 34 | `EXPRESS-022` | [src/server/api/user/index.ts:99](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/user/index.ts#L99) | Unresolved argument of express#default.Router |
 | 35 | `EXPRESS-022` | [src/server/api/user/index.ts:117](https://github.com/opengovsg/GoGovSG/blob/424da854f2ebbbc2887f96852da003e10d1b09e9/src/server/api/user/index.ts#L117) | Unresolved argument of express#default.Router |
@@ -201,7 +202,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/opengovsg/GoGovSG.git

@@ -6,8 +6,8 @@ The scan reported no problems. 176 of the 4,632 checks stayed open.
 |---|---|
 | Project | [OfficialEseosa/panther-watch](https://github.com/OfficialEseosa/panther-watch) |
 | Commit | [`29cadf3`](https://github.com/OfficialEseosa/panther-watch/tree/29cadf39e547f4da2ae86bcd017a586b88e661d5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 439 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,9 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | An export or result cannot be read | 107 | Another function builds it. |
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 27 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 8 | It depends on a condition that the source does not settle. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | **Total** | **176** | |
 
@@ -44,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-008` | [web/src/app/api/test/reset/route.ts:17](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/app/api/test/reset/route.ts#L17) | Unresolved argument of drizzle-orm#sql.raw |
+| 1 | `DRIZZLE-008` | [web/src/app/api/test/reset/route.ts:17](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/app/api/test/reset/route.ts#L17) | A condition decides whether drizzle-orm#sql.raw runs |
 | 2 | `DRIZZLE-008` | [web/src/lib/course-meta/catalog.ts:235](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/lib/course-meta/catalog.ts#L235) | Unresolved argument of drizzle-orm#sql.raw |
 | 3 | `JOSE-005` | [web/src/lib/oauth/client-assertion.ts:48](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/lib/oauth/client-assertion.ts#L48) | Unresolved argument of jose#decodeJwt |
 | 4 | `JOSE-006` | [web/src/lib/oauth/client-assertion.ts:84](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/lib/oauth/client-assertion.ts#L84) | Cannot verify jose#createLocalJWKSet keys |
@@ -207,14 +208,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 161 | `NEXT-LINK-001` | [web/src/components/ui/TabNav.tsx:50](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/components/ui/TabNav.tsx#L50) | Cannot verify next/link#default href, as |
 | 162 | `NEXT-RSC-001` | [web/src/app/developers/page.tsx:1](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/app/developers/page.tsx#L1) | Unresolved nested view calls |
 | 163 | `NEXT-RSC-001` | [web/src/app/page.tsx:1](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/app/page.tsx#L1) | Unresolved nested view calls |
-| 164 | `PG-001` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | Unresolved argument of pg#Client |
-| 165 | `PG-004` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | Unresolved argument of pg#Client |
+| 164 | `PG-001` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | A condition decides whether pg#Client runs |
+| 165 | `PG-004` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | A condition decides whether pg#Client runs |
 | 166 | `PG-004` | [web/scripts/dev-local.ts:189](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L189) | Unresolved condition argument of pg#Client |
-| 167 | `PG-006` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | Unresolved argument of pg#Client |
+| 167 | `PG-006` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | A condition decides whether pg#Client runs |
 | 168 | `PG-006` | [web/scripts/dev-local.ts:189](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L189) | Unresolved argument of pg#Client |
-| 169 | `PG-008` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | Cannot verify pg#Client text |
+| 169 | `PG-008` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | A condition decides whether pg#Client runs |
 | 170 | `PG-008` | [web/scripts/dev-local.ts:189](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L189) | Cannot verify pg#Client text |
-| 171 | `PG-010` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | Unresolved argument of pg#Client |
+| 171 | `PG-010` | [web/scripts/dev-local.ts:170](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L170) | A condition decides whether pg#Client runs |
 | 172 | `PG-010` | [web/scripts/dev-local.ts:189](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/scripts/dev-local.ts#L189) | Unresolved condition argument of pg#Client |
 | 173 | `REACT-005` | [web/src/components/shell/ViewerContext.tsx:23](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/components/shell/ViewerContext.tsx#L23) | Unresolved argument of react#useContext |
 | 174 | `REACT-006` | [web/src/components/shell/AnnouncementBanner.tsx:235](https://github.com/OfficialEseosa/panther-watch/blob/29cadf39e547f4da2ae86bcd017a586b88e661d5/web/src/components/shell/AnnouncementBanner.tsx#L235) | Unresolved argument of react#use |
@@ -343,7 +344,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OfficialEseosa/panther-watch.git

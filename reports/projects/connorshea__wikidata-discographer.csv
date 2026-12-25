@@ -8,8 +8,8 @@ drizzle-orm,DRIZZLE-002,Passed,db/schema.ts,137,
 drizzle-orm,DRIZZLE-002,Passed,db/schema.ts,159,
 drizzle-orm,DRIZZLE-002,Passed,db/schema.ts,177,
 drizzle-orm,DRIZZLE-002,Passed,db/schema.ts,206,
-drizzle-orm,DRIZZLE-005,Open,server/matches.ts,364,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,server/mirror.ts,287,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,server/matches.ts,364,A condition decides whether drizzle-orm#sql.join runs
+drizzle-orm,DRIZZLE-005,Open,server/mirror.ts,287,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-011,Not applicable,scripts/migrate.ts,14,
 drizzle-orm,DRIZZLE-011,Open,server/db.ts,13,Cannot verify drizzle-orm/mysql2#drizzle mode
 drizzle-orm,DRIZZLE-012,Passed,scripts/wait-idle.ts,15,
@@ -253,15 +253,15 @@ drizzle-orm,DRIZZLE-012,Passed,server/submissions.ts,875,
 drizzle-orm,DRIZZLE-012,Passed,server/submissions.ts,875,
 drizzle-orm,DRIZZLE-016,Passed,server/auth/profile-recheck.ts,48,
 drizzle-orm,DRIZZLE-016,Passed,server/auth/session.ts,83,
-drizzle-orm,DRIZZLE-016,Open,server/auth/session.ts,183,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-016,Open,server/mirror.ts,295,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-016,Open,server/auth/session.ts,183,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-016,Open,server/mirror.ts,295,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-016,Passed,server/submissions.ts,436,
 drizzle-orm,DRIZZLE-016,Passed,server/submissions.ts,444,
 drizzle-orm,DRIZZLE-016,Passed,server/submissions.ts,453,
-drizzle-orm,DRIZZLE-016,Open,server/submissions.ts,555,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-016,Open,server/submissions.ts,560,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-016,Open,server/submissions.ts,555,A condition decides whether drizzle-orm/mysql2#drizzle runs
+drizzle-orm,DRIZZLE-016,Open,server/submissions.ts,560,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-016,Passed,server/submissions.ts,722,
-drizzle-orm,DRIZZLE-016,Open,server/submissions.ts,741,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-016,Open,server/submissions.ts,741,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-016,Passed,server/submissions.ts,753,
 drizzle-orm,DRIZZLE-016,Passed,server/submissions.ts,766,
 drizzle-orm,DRIZZLE-016,Passed,server/submissions.ts,851,
@@ -278,7 +278,7 @@ drizzle-orm,DRIZZLE-018,Passed,server/artists.db.test.ts,77,
 drizzle-orm,DRIZZLE-018,Passed,server/artists.db.test.ts,119,
 drizzle-orm,DRIZZLE-018,Passed,server/artists.db.test.ts,122,
 drizzle-orm,DRIZZLE-018,Passed,server/artists.db.test.ts,131,
-drizzle-orm,DRIZZLE-018,Open,server/artists.db.test.ts,133,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-018,Open,server/artists.db.test.ts,133,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,server/auth/oauth.ts,172,
 drizzle-orm,DRIZZLE-018,Passed,server/auth/session.ts,49,
 drizzle-orm,DRIZZLE-018,Passed,server/auth/tokens.ts,93,
@@ -297,42 +297,6 @@ drizzle-orm,DRIZZLE-018,Passed,server/submissions.db.test.ts,313,
 drizzle-orm,DRIZZLE-018,Passed,server/submissions.db.test.ts,345,
 drizzle-orm,DRIZZLE-018,Passed,server/submissions.ts,266,
 drizzle-orm,DRIZZLE-018,Passed,server/submissions.ts,680,
-drizzle-orm,DRIZZLE-019,Passed,server/albums.db.test.ts,40,
-drizzle-orm,DRIZZLE-019,Passed,server/albums.db.test.ts,41,
-drizzle-orm,DRIZZLE-019,Passed,server/albums.db.test.ts,42,
-drizzle-orm,DRIZZLE-019,Passed,server/albums.db.test.ts,43,
-drizzle-orm,DRIZZLE-019,Passed,server/artists.db.test.ts,44,
-drizzle-orm,DRIZZLE-019,Passed,server/artists.db.test.ts,45,
-drizzle-orm,DRIZZLE-019,Passed,server/artists.db.test.ts,46,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/oauth.ts,191,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/profile-recheck.ts,48,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,62,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,72,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,73,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,83,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,94,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,112,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,120,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/session.ts,183,
-drizzle-orm,DRIZZLE-019,Passed,server/auth/tokens.ts,100,
-drizzle-orm,DRIZZLE-019,Passed,server/mirror.ts,295,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.db.test.ts,130,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.db.test.ts,131,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.db.test.ts,132,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.db.test.ts,135,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.db.test.ts,136,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.db.test.ts,137,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,436,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,444,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,453,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,555,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,560,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,722,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,741,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,753,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,766,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,851,
-drizzle-orm,DRIZZLE-019,Passed,server/submissions.ts,875,
 drizzle-orm,DRIZZLE-021,Passed,server/auth/oauth.ts,172,
 drizzle-orm,DRIZZLE-021,Open,server/auth/tokens.ts,93,Cannot verify drizzle-orm/mysql2#drizzle set
 drizzle-orm,DRIZZLE-021,Passed,server/mirror.ts,331,
@@ -487,12 +451,12 @@ react,REACT-018,Passed,src/components/use-matches.ts,37,
 react,REACT-018,Passed,src/components/use-storage-event.ts,10,
 react,REACT-018,Passed,src/components/use-storage-event.ts,13,
 react-dom,REACT-DOM-001,Passed,src/main.tsx,7,
-react-dom,REACT-DOM-003,Open,src/components/RunSection.tsx,496,Unresolved argument of react-dom#createPortal
-react-dom,REACT-DOM-003,Open,src/components/RunSection.tsx,511,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,src/components/RunSection.tsx,496,A condition decides whether react-dom#createPortal runs
+react-dom,REACT-DOM-003,Open,src/components/RunSection.tsx,511,A condition decides whether react-dom#createPortal runs
 @vitejs/plugin-react,VITE-REACT-001,Passed,package.json,1,
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,53,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,53,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,53,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,53,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,53,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,53,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,53,

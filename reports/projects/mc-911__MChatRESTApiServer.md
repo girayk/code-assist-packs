@@ -6,8 +6,8 @@ The scan reported no problems. 40 of the 95 checks stayed open.
 |---|---|
 | Project | [mc-911/MChatRESTApiServer](https://github.com/mc-911/MChatRESTApiServer), "Social Media API" |
 | Commit | [`15a2159`](https://github.com/mc-911/MChatRESTApiServer/tree/15a2159265b51bf5347d45e52995c9dad79a9b02) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 21 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 25 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **40** | |
 
 <details>
@@ -44,41 +45,41 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AWS-S3-005` | [controllers/user.controllers.ts:154](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L154) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 3 | `CORS-002` | [dist/index.js:76](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/dist/index.js#L76) | Cannot verify cors#default origin |
 | 4 | `CORS-002` | [index.ts:95](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L95) | Cannot verify cors#default origin |
-| 5 | `JWT-001` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Unresolved argument of jsonwebtoken#sign |
-| 6 | `JWT-001` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Unresolved argument of jsonwebtoken#sign |
-| 7 | `JWT-002` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Unresolved argument of jsonwebtoken#sign |
-| 8 | `JWT-002` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Unresolved argument of jsonwebtoken#sign |
+| 5 | `JWT-001` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 6 | `JWT-001` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
+| 7 | `JWT-002` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 8 | `JWT-002` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
 | 9 | `JWT-003` | [controllers/user.controllers.ts:115](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L115) | Unresolved argument of jsonwebtoken#verify |
 | 10 | `JWT-003` | [index.ts:25](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L25) | Unresolved argument of jsonwebtoken#verify |
 | 11 | `JWT-003` | [index.ts:43](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L43) | Unresolved argument of jsonwebtoken#verify |
 | 12 | `JWT-003` | [index.ts:61](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L61) | Unresolved argument of jsonwebtoken#verify |
 | 13 | `JWT-003` | [index.ts:74](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L74) | Unresolved argument of jsonwebtoken#verify |
-| 14 | `JWT-003` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Unresolved argument of jsonwebtoken#verify |
+| 14 | `JWT-003` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
 | 15 | `JWT-004` | [controllers/user.controllers.ts:115](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L115) | Unresolved argument of jsonwebtoken#verify |
 | 16 | `JWT-004` | [index.ts:25](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L25) | Unresolved argument of jsonwebtoken#verify |
 | 17 | `JWT-004` | [index.ts:43](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L43) | Unresolved argument of jsonwebtoken#verify |
 | 18 | `JWT-004` | [index.ts:61](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L61) | Unresolved argument of jsonwebtoken#verify |
 | 19 | `JWT-004` | [index.ts:74](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L74) | Unresolved argument of jsonwebtoken#verify |
-| 20 | `JWT-004` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Unresolved argument of jsonwebtoken#verify |
-| 21 | `JWT-006` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Cannot verify jsonwebtoken#sign expiresInSeconds |
-| 22 | `JWT-006` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Cannot verify jsonwebtoken#sign expiresInSeconds |
-| 23 | `JWT-007` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 24 | `JWT-007` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 25 | `JWT-008` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Cannot verify jsonwebtoken#sign algorithm |
-| 26 | `JWT-008` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Cannot verify jsonwebtoken#sign algorithm |
-| 27 | `JWT-009` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Cannot verify jsonwebtoken#verify algorithms |
-| 28 | `JWT-010` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Cannot verify jsonwebtoken#verify nonce |
-| 29 | `JWT-011` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Cannot verify jsonwebtoken#sign noTimestamp |
-| 30 | `JWT-011` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Cannot verify jsonwebtoken#sign noTimestamp |
-| 31 | `JWT-012` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 32 | `JWT-012` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 33 | `JWT-013` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Cannot verify jsonwebtoken#verify clockTimestamp |
-| 34 | `JWT-014` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes |
-| 35 | `JWT-015` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | Cannot verify jsonwebtoken#sign header |
-| 36 | `JWT-015` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | Cannot verify jsonwebtoken#sign header |
-| 37 | `JWT-016` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Cannot verify jsonwebtoken#verify algorithms |
-| 38 | `JWT-017` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore |
-| 39 | `SOCKETIO-001` | [index.ts:51](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L51) | Unresolved argument of socket.io#Server |
+| 20 | `JWT-004` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
+| 21 | `JWT-006` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 22 | `JWT-006` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
+| 23 | `JWT-007` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 24 | `JWT-007` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
+| 25 | `JWT-008` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 26 | `JWT-008` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
+| 27 | `JWT-009` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
+| 28 | `JWT-010` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
+| 29 | `JWT-011` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 30 | `JWT-011` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
+| 31 | `JWT-012` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 32 | `JWT-012` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
+| 33 | `JWT-013` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
+| 34 | `JWT-014` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
+| 35 | `JWT-015` | [controllers/user.controllers.ts:35](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L35) | A condition decides whether jsonwebtoken#sign runs |
+| 36 | `JWT-015` | [controllers/user.controllers.ts:94](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/controllers/user.controllers.ts#L94) | A condition decides whether jsonwebtoken#sign runs |
+| 37 | `JWT-016` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
+| 38 | `JWT-017` | [middleware/auth.middleware.ts:10](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/middleware/auth.middleware.ts#L10) | A condition decides whether jsonwebtoken#verify runs |
+| 39 | `SOCKETIO-001` | [index.ts:51](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L51) | A condition decides whether socket.io#Server runs |
 | 40 | `SOCKETIO-004` | [index.ts:12](https://github.com/mc-911/MChatRESTApiServer/blob/15a2159265b51bf5347d45e52995c9dad79a9b02/index.ts#L12) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -159,7 +160,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mc-911/MChatRESTApiServer.git

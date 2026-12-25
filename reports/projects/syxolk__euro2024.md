@@ -6,8 +6,8 @@ The scan reported no problems. 23 of the 297 checks stayed open.
 |---|---|
 | Project | [syxolk/euro2024](https://github.com/syxolk/euro2024), "Worldcup 2026: Betting with your friends" |
 | Commit | [`a1e6f8e`](https://github.com/syxolk/euro2024/tree/a1e6f8e548abc157fe1f49696001bbf9c53da0ac) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 78 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 21 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **23** | |
 
 <details>
@@ -40,29 +41,29 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-007` | [routes/send\_mail.ts:78](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L78) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 2 | `AXIOS-010` | [routes/send\_mail.ts:78](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L78) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 3 | `AXIOS-013` | [routes/send\_mail.ts:78](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L78) | Cannot verify axios#default.post validateStatus |
+| 1 | `AXIOS-007` | [routes/send\_mail.ts:78](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L78) | A condition decides whether axios#default.post runs |
+| 2 | `AXIOS-010` | [routes/send\_mail.ts:78](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L78) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-013` | [routes/send\_mail.ts:78](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L78) | A condition decides whether axios#default.post runs |
 | 4 | `EXPRESS-005` | [app.ts:98](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/app.ts#L98) | Unresolved condition argument of express#default |
-| 5 | `EXPRESS-005` | [app.ts:104](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/app.ts#L104) | Unresolved argument of express#default |
-| 6 | `EXPRESS-005` | [app.ts:106](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/app.ts#L106) | Unresolved argument of express#default |
-| 7 | `EXPRESS-005` | [app.ts:167](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/app.ts#L167) | Unresolved argument of express#default |
-| 8 | `EXPRESS-007` | [routes/flags.ts:97](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/flags.ts#L97) | Unresolved argument of express#Router |
-| 9 | `EXPRESS-007` | [routes/match\_type.ts:69](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/match_type.ts#L69) | Unresolved argument of express#Router |
-| 10 | `EXPRESS-007` | [routes/save\_bet.ts:29](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/save_bet.ts#L29) | Unresolved argument of express#Router |
-| 11 | `EXPRESS-007` | [routes/user.ts:46](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/user.ts#L46) | Unresolved argument of express#Router |
-| 12 | `EXPRESS-007` | [routes/user.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/user.ts#L58) | Unresolved argument of express#Router |
+| 5 | `EXPRESS-005` | [app.ts:104](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/app.ts#L104) | A condition decides whether express#default runs |
+| 6 | `EXPRESS-005` | [app.ts:106](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/app.ts#L106) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-005` | [app.ts:167](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/app.ts#L167) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-007` | [routes/flags.ts:97](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/flags.ts#L97) | A condition decides whether express#Router runs |
+| 9 | `EXPRESS-007` | [routes/match\_type.ts:69](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/match_type.ts#L69) | A condition decides whether express#Router runs |
+| 10 | `EXPRESS-007` | [routes/save\_bet.ts:29](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/save_bet.ts#L29) | A condition decides whether express#Router runs |
+| 11 | `EXPRESS-007` | [routes/user.ts:46](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/user.ts#L46) | A condition decides whether express#Router runs |
+| 12 | `EXPRESS-007` | [routes/user.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/user.ts#L58) | A condition decides whether express#Router runs |
 | 13 | `EXPRESS-022` | [routes/login.ts:87](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/login.ts#L87) | Unresolved argument of express#Router |
-| 14 | `NODEMAILER-002` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | Unresolved argument of nodemailer#default.createTransport |
-| 15 | `NODEMAILER-003` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 16 | `NODEMAILER-004` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 17 | `NODEMAILER-007` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | Cannot verify nodemailer#default.createTransport pool |
-| 18 | `NODEMAILER-008` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 19 | `NODEMAILER-009` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | Cannot verify nodemailer#default.createTransport secure |
-| 20 | `NODEMAILER-010` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | Cannot verify nodemailer#default.createTransport tls |
-| 21 | `NODEMAILER-011` | [routes/send\_mail.ts:60](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L60) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
-| 22 | `PASSPORT-003` | [routes/google.ts:60](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/google.ts#L60) | Unresolved argument of passport#default.use |
-| 23 | `PASSPORT-003` | [routes/google.ts:95](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/google.ts#L95) | Unresolved argument of passport#default.use |
+| 14 | `NODEMAILER-002` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | A condition decides whether nodemailer#default.createTransport runs |
+| 15 | `NODEMAILER-003` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | A condition decides whether nodemailer#default.createTransport runs |
+| 16 | `NODEMAILER-004` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | A condition decides whether nodemailer#default.createTransport runs |
+| 17 | `NODEMAILER-007` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | A condition decides whether nodemailer#default.createTransport runs |
+| 18 | `NODEMAILER-008` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | A condition decides whether nodemailer#default.createTransport runs |
+| 19 | `NODEMAILER-009` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | A condition decides whether nodemailer#default.createTransport runs |
+| 20 | `NODEMAILER-010` | [routes/send\_mail.ts:58](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L58) | A condition decides whether nodemailer#default.createTransport runs |
+| 21 | `NODEMAILER-011` | [routes/send\_mail.ts:60](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/send_mail.ts#L60) | A condition decides whether nodemailer#default.createTransport runs |
+| 22 | `PASSPORT-003` | [routes/google.ts:60](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/google.ts#L60) | A condition decides whether passport#default.use runs |
+| 23 | `PASSPORT-003` | [routes/google.ts:95](https://github.com/syxolk/euro2024/blob/a1e6f8e548abc157fe1f49696001bbf9c53da0ac/routes/google.ts#L95) | A condition decides whether passport#default.use runs |
 
 </details>
 
@@ -146,7 +147,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/syxolk/euro2024.git

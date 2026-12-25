@@ -6,8 +6,8 @@ The scan reported no problems. 8 of the 115 checks stayed open.
 |---|---|
 | Project | [nuxt-modules/i18n](https://github.com/nuxt-modules/i18n), "Internationalization for Nuxt" |
 | Commit | [`8973d7d`](https://github.com/nuxt-modules/i18n/tree/8973d7d25e31ca6c470335cc38a26846c67f799a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 277 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **8** | |
 
 <details>
@@ -41,13 +42,13 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `NUXT-003` | [src/runtime/context.ts:105](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/context.ts#L105) | Cannot verify #imports#useCookie secure |
-| 2 | `NUXT-003` | [src/runtime/shared/detection.ts:20](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/shared/detection.ts#L20) | Cannot verify #app#useCookie secure |
-| 3 | `NUXT-006` | [src/runtime/plugins/route-locale-detect.ts:43](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/plugins/route-locale-detect.ts#L43) | Cannot verify #imports#createError statusCode, statusMessage |
+| 2 | `NUXT-003` | [src/runtime/shared/detection.ts:20](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/shared/detection.ts#L20) | A condition decides whether #app#useCookie runs |
+| 3 | `NUXT-006` | [src/runtime/plugins/route-locale-detect.ts:43](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/plugins/route-locale-detect.ts#L43) | A condition decides whether #imports#createError runs |
 | 4 | `NUXT-012` | [src/runtime/composables/index.ts:250](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/composables/index.ts#L250) | Unresolved argument of #imports#useCookie |
 | 5 | `NUXT-012` | [src/runtime/context.ts:105](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/context.ts#L105) | Unresolved argument of #imports#useCookie |
-| 6 | `NUXT-012` | [src/runtime/shared/detection.ts:20](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/shared/detection.ts#L20) | Unresolved argument of #app#useCookie |
-| 7 | `VUE-008` | [src/runtime/composables/index.ts:106](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/composables/index.ts#L106) | Unresolved argument of vue#watch |
-| 8 | `VUE-008` | [src/runtime/plugins/i18n.ts:77](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/plugins/i18n.ts#L77) | Unresolved argument of vue#watch |
+| 6 | `NUXT-012` | [src/runtime/shared/detection.ts:20](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/shared/detection.ts#L20) | A condition decides whether #app#useCookie runs |
+| 7 | `VUE-008` | [src/runtime/composables/index.ts:106](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/composables/index.ts#L106) | A condition decides whether vue#watch runs |
+| 8 | `VUE-008` | [src/runtime/plugins/i18n.ts:77](https://github.com/nuxt-modules/i18n/blob/8973d7d25e31ca6c470335cc38a26846c67f799a/src/runtime/plugins/i18n.ts#L77) | A condition decides whether vue#watch runs |
 
 </details>
 
@@ -97,7 +98,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nuxt-modules/i18n.git

@@ -6,8 +6,8 @@ The scan reported no problems. 41 of the 143 checks stayed open.
 |---|---|
 | Project | [ThallesP/typedhook](https://github.com/ThallesP/typedhook) |
 | Commit | [`6ea5a90`](https://github.com/ThallesP/typedhook/tree/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 82 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 37 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **41** | |
 
 <details>
@@ -69,18 +70,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 27 | `PG-019` | [packages/drizzle/test/postgres.test.ts:24](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/drizzle/test/postgres.test.ts#L24) | Unresolved argument of pg#Pool |
 | 28 | `PG-019` | [packages/drizzle/test/postgres.test.ts:42](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/drizzle/test/postgres.test.ts#L42) | Unresolved argument of pg#Pool |
 | 29 | `SEQUELIZE-002` | [packages/sequelize/test/sequelize.test.ts:102](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L102) | Unresolved argument of sequelize#Sequelize |
-| 30 | `SEQUELIZE-005` | [packages/sequelize/test/sequelize.test.ts:20](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L20) | Cannot verify sequelize#Sequelize operatorsAliases |
+| 30 | `SEQUELIZE-005` | [packages/sequelize/test/sequelize.test.ts:20](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L20) | A condition decides whether sequelize#Sequelize runs |
 | 31 | `SEQUELIZE-005` | [packages/sequelize/test/sequelize.test.ts:21](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L21) | Cannot verify sequelize#Sequelize operatorsAliases |
 | 32 | `SEQUELIZE-007` | [packages/sequelize/test/sequelize.test.ts:102](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L102) | Cannot verify sequelize#Sequelize bind |
 | 33 | `SEQUELIZE-008` | [packages/sequelize/test/sequelize.test.ts:102](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L102) | Cannot verify sequelize#Sequelize replacements |
-| 34 | `SEQUELIZE-009` | [packages/sequelize/test/sequelize.test.ts:20](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L20) | Cannot verify sequelize#Sequelize dialect |
+| 34 | `SEQUELIZE-009` | [packages/sequelize/test/sequelize.test.ts:20](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L20) | A condition decides whether sequelize#Sequelize runs |
 | 35 | `SEQUELIZE-009` | [packages/sequelize/test/sequelize.test.ts:21](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L21) | Cannot verify sequelize#Sequelize dialect |
-| 36 | `SEQUELIZE-010` | [packages/sequelize/test/sequelize.test.ts:20](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L20) | Cannot verify sequelize#Sequelize timezone |
+| 36 | `SEQUELIZE-010` | [packages/sequelize/test/sequelize.test.ts:20](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L20) | A condition decides whether sequelize#Sequelize runs |
 | 37 | `SEQUELIZE-010` | [packages/sequelize/test/sequelize.test.ts:21](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/sequelize/test/sequelize.test.ts#L21) | Cannot verify sequelize#Sequelize timezone |
 | 38 | `TYPEORM-011` | [packages/typeorm/test/typeorm.test.ts:98](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/typeorm/test/typeorm.test.ts#L98) | Unresolved argument of typeorm#DataSource |
 | 39 | `TYPEORM-011` | [packages/typeorm/test/typeorm.test.ts:99](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/typeorm/test/typeorm.test.ts#L99) | Unresolved argument of typeorm#DataSource |
 | 40 | `TYPEORM-011` | [packages/typeorm/test/typeorm.test.ts:104](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/typeorm/test/typeorm.test.ts#L104) | Unresolved argument of typeorm#DataSource |
-| 41 | `TYPEORM-013` | [packages/typeorm/test/typeorm.test.ts:59](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/typeorm/test/typeorm.test.ts#L59) | Unresolved argument of typeorm#DataSource |
+| 41 | `TYPEORM-013` | [packages/typeorm/test/typeorm.test.ts:59](https://github.com/ThallesP/typedhook/blob/6ea5a905937a7404f3cac62fe32dc2a2d63e9b6e/packages/typeorm/test/typeorm.test.ts#L59) | A condition decides whether typeorm#DataSource runs |
 
 </details>
 
@@ -175,7 +176,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ThallesP/typedhook.git

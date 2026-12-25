@@ -6,8 +6,8 @@ The scan reported no problems. 15 of the 3,587 checks stayed open.
 |---|---|
 | Project | [KrakeKrake/P92-GeoTab-Road-Compliance](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance) |
 | Commit | [`b926dd8`](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/tree/b926dd8b789c849162de8f3d99c0c3af16bc4913) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 300 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **15** | |
 
 <details>
@@ -40,21 +41,21 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [web-app/src/components/ui/date-time-button.tsx:52](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L52) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [web-app/src/components/ui/date-time-button.tsx:53](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L53) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [web-app/src/components/ui/date-time-button.tsx:71](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L71) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [web-app/src/components/ui/date-time-button.tsx:52](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L52) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [web-app/src/components/ui/date-time-button.tsx:53](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L53) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [web-app/src/components/ui/date-time-button.tsx:71](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L71) | A condition decides whether date-fns#format runs |
 | 4 | `DATEFNS-009` | [web-app/src/components/ui/date-time-button.tsx:48](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L48) | Unresolved argument of date-fns#parseISO |
 | 5 | `DATEFNS-009` | [web-app/src/components/ui/date-time-button.tsx:69](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/ui/date-time-button.tsx#L69) | Unresolved argument of date-fns#parseISO |
 | 6 | `DATEFNS-013` | [web-app/src/utils/date-time.ts:4](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/utils/date-time.ts#L4) | Cannot verify date-fns#intervalToDuration start, end |
-| 7 | `DATEFNS-015` | [web-app/src/components/data-info-table.tsx:82](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/data-info-table.tsx#L82) | Unresolved argument of date-fns#formatDistanceToNow |
-| 8 | `TLUE-011` | [web-app/src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/map/parts/map-info-popup.spec.tsx#L35) | Unresolved argument of @testing-library/user-event#default.setup |
-| 9 | `TLUE-030` | [web-app/src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/map/parts/map-info-popup.spec.tsx#L35) | Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, |
+| 7 | `DATEFNS-015` | [web-app/src/components/data-info-table.tsx:82](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/data-info-table.tsx#L82) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 8 | `TLUE-011` | [web-app/src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/map/parts/map-info-popup.spec.tsx#L35) | A condition decides whether @testing-library/user-event#default.setup runs |
+| 9 | `TLUE-030` | [web-app/src/components/map/parts/map-info-popup.spec.tsx:35](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/components/map/parts/map-info-popup.spec.tsx#L35) | A condition decides whether @testing-library/user-event#default.setup runs |
 | 10 | `TQ-QUERY-002` | [web-app/src/lib/tanstack-query/root-provider.tsx:28](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/lib/tanstack-query/root-provider.tsx#L28) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 11 | `TQ-QUERY-012` | [web-app/src/hooks/use-network-access-detail-query.ts:48](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/hooks/use-network-access-detail-query.ts#L48) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 12 | `TQ-ROUTER-004` | [web-app/src/routes.tsx:124](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/routes.tsx#L124) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 13 | `TQ-ROUTER-005` | [web-app/src/index.tsx:25](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/index.tsx#L25) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 14 | `TQ-ROUTER-008` | [web-app/src/routes.spec.ts:22](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/routes.spec.ts#L22) | Unresolved argument of @tanstack/react-router#redirect |
-| 15 | `TQ-ROUTER-008` | [web-app/src/routes.tsx:72](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/routes.tsx#L72) | Unresolved argument of @tanstack/react-router#redirect |
+| 14 | `TQ-ROUTER-008` | [web-app/src/routes.spec.ts:22](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/routes.spec.ts#L22) | A condition decides whether @tanstack/react-router#redirect runs |
+| 15 | `TQ-ROUTER-008` | [web-app/src/routes.tsx:72](https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance/blob/b926dd8b789c849162de8f3d99c0c3af16bc4913/web-app/src/routes.tsx#L72) | A condition decides whether @tanstack/react-router#redirect runs |
 
 </details>
 
@@ -175,7 +176,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KrakeKrake/P92-GeoTab-Road-Compliance.git

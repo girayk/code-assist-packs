@@ -1,26 +1,26 @@
 # nifrajs/nifra
 
-The scan reported no problems. 113 of the 775 checks stayed open.
+The scan reported no problems. 113 of the 773 checks stayed open.
 
 | | |
 |---|---|
 | Project | [nifrajs/nifra](https://github.com/nifrajs/nifra) |
 | Commit | [`8940147`](https://github.com/nifrajs/nifra/tree/89401470e8368d999ee4b3940afad0ad7201d042) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,141 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 775 checks. A check is one rule applied to one place in the code.
+Code Assist made 773 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 624 | The code follows the rule |
+| Passed | 622 | The code follows the rule |
 | Open | 113 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 38 | The rule does not concern this place or the installed version |
-| **Total** | **775** | |
+| **Total** | **773** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 113 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 64 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 49 | It is added in a way that the source does not show completely. |
 | **Total** | **113** | |
 
 <details>
@@ -40,38 +41,38 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `FASTIFY-005` | [bench/http/worst-case/serve-node-fastify.ts:45](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/http/worst-case/serve-node-fastify.ts#L45) | Unresolved argument of fastify#default |
-| 2 | `FASTIFY-006` | [bench/http/worst-case/serve-node-fastify.ts:45](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/http/worst-case/serve-node-fastify.ts#L45) | Unresolved argument of fastify#default |
+| 1 | `FASTIFY-005` | [bench/http/worst-case/serve-node-fastify.ts:45](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/http/worst-case/serve-node-fastify.ts#L45) | A condition decides whether fastify#default runs |
+| 2 | `FASTIFY-006` | [bench/http/worst-case/serve-node-fastify.ts:45](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/http/worst-case/serve-node-fastify.ts#L45) | A condition decides whether fastify#default runs |
 | 3 | `FASTIFY-014` | [bench/http/worst-case/serve-node-fastify.ts:21](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/http/worst-case/serve-node-fastify.ts#L21) | Cannot verify fastify#default handlerTimeout |
 | 4 | `FASTIFY-014` | [bench/profiling/proto-policy-probe.ts:33](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/profiling/proto-policy-probe.ts#L33) | Cannot verify fastify#default handlerTimeout |
 | 5 | `FASTIFY-016` | [bench/http/worst-case/serve-node-fastify.ts:21](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/http/worst-case/serve-node-fastify.ts#L21) | Cannot verify fastify#default bodyLimit |
 | 6 | `FASTIFY-016` | [bench/profiling/proto-policy-probe.ts:33](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/profiling/proto-policy-probe.ts#L33) | Cannot verify fastify#default bodyLimit |
 | 7 | `FASTIFY-021` | [bench/http/worst-case/serve-node-fastify.ts:21](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/bench/http/worst-case/serve-node-fastify.ts#L21) | Cannot verify fastify#default schema.body |
-| 8 | `GRAPHQL-014` | [packages/graphql/src/http.ts:226](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L226) | Unresolved argument of graphql#GraphQLError |
-| 9 | `GRAPHQL-014` | [packages/graphql/src/http.ts:241](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L241) | Unresolved argument of graphql#GraphQLError |
-| 10 | `GRAPHQL-014` | [packages/graphql/src/http.ts:246](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L246) | Unresolved argument of graphql#GraphQLError |
-| 11 | `GRAPHQL-014` | [packages/graphql/src/http.ts:279](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L279) | Unresolved argument of graphql#GraphQLError |
-| 12 | `GRAPHQL-014` | [packages/graphql/src/http.ts:287](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L287) | Unresolved argument of graphql#GraphQLError |
-| 13 | `GRAPHQL-014` | [packages/graphql/src/http.ts:301](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L301) | Unresolved argument of graphql#GraphQLError |
-| 14 | `GRAPHQL-014` | [packages/graphql/src/http.ts:331](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L331) | Unresolved argument of graphql#GraphQLError |
-| 15 | `GRAPHQL-014` | [packages/graphql/src/http.ts:361](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L361) | Unresolved argument of graphql#GraphQLError |
-| 16 | `GRAPHQL-014` | [packages/graphql/src/http.ts:362](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L362) | Unresolved argument of graphql#GraphQLError |
-| 17 | `GRAPHQL-014` | [packages/graphql/src/http.ts:475](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L475) | Unresolved argument of graphql#GraphQLError |
-| 18 | `GRAPHQL-014` | [packages/graphql/src/http.ts:515](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L515) | Unresolved argument of graphql#GraphQLError |
-| 19 | `GRAPHQL-014` | [packages/graphql/src/ws.ts:444](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L444) | Unresolved argument of graphql#GraphQLError |
-| 20 | `GRAPHQL-015` | [packages/graphql/src/http.ts:226](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L226) | Cannot verify graphql#GraphQLError originalError |
-| 21 | `GRAPHQL-015` | [packages/graphql/src/http.ts:241](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L241) | Cannot verify graphql#GraphQLError originalError |
-| 22 | `GRAPHQL-015` | [packages/graphql/src/http.ts:246](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L246) | Cannot verify graphql#GraphQLError originalError |
-| 23 | `GRAPHQL-015` | [packages/graphql/src/http.ts:279](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L279) | Cannot verify graphql#GraphQLError originalError |
-| 24 | `GRAPHQL-015` | [packages/graphql/src/http.ts:287](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L287) | Cannot verify graphql#GraphQLError originalError |
-| 25 | `GRAPHQL-015` | [packages/graphql/src/http.ts:301](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L301) | Cannot verify graphql#GraphQLError originalError |
-| 26 | `GRAPHQL-015` | [packages/graphql/src/http.ts:331](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L331) | Cannot verify graphql#GraphQLError originalError |
-| 27 | `GRAPHQL-015` | [packages/graphql/src/http.ts:361](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L361) | Cannot verify graphql#GraphQLError originalError |
-| 28 | `GRAPHQL-015` | [packages/graphql/src/http.ts:362](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L362) | Cannot verify graphql#GraphQLError originalError |
+| 8 | `GRAPHQL-014` | [packages/graphql/src/http.ts:226](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L226) | A condition decides whether graphql#GraphQLError runs |
+| 9 | `GRAPHQL-014` | [packages/graphql/src/http.ts:241](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L241) | A condition decides whether graphql#GraphQLError runs |
+| 10 | `GRAPHQL-014` | [packages/graphql/src/http.ts:246](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L246) | A condition decides whether graphql#GraphQLError runs |
+| 11 | `GRAPHQL-014` | [packages/graphql/src/http.ts:279](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L279) | A condition decides whether graphql#GraphQLError runs |
+| 12 | `GRAPHQL-014` | [packages/graphql/src/http.ts:287](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L287) | A condition decides whether graphql#GraphQLError runs |
+| 13 | `GRAPHQL-014` | [packages/graphql/src/http.ts:301](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L301) | A condition decides whether graphql#GraphQLError runs |
+| 14 | `GRAPHQL-014` | [packages/graphql/src/http.ts:331](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L331) | A condition decides whether graphql#GraphQLError runs |
+| 15 | `GRAPHQL-014` | [packages/graphql/src/http.ts:361](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L361) | A condition decides whether graphql#GraphQLError runs |
+| 16 | `GRAPHQL-014` | [packages/graphql/src/http.ts:362](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L362) | A condition decides whether graphql#GraphQLError runs |
+| 17 | `GRAPHQL-014` | [packages/graphql/src/http.ts:475](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L475) | A condition decides whether graphql#GraphQLError runs |
+| 18 | `GRAPHQL-014` | [packages/graphql/src/http.ts:515](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L515) | A condition decides whether graphql#GraphQLError runs |
+| 19 | `GRAPHQL-014` | [packages/graphql/src/ws.ts:444](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L444) | A condition decides whether graphql#GraphQLError runs |
+| 20 | `GRAPHQL-015` | [packages/graphql/src/http.ts:226](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L226) | A condition decides whether graphql#GraphQLError runs |
+| 21 | `GRAPHQL-015` | [packages/graphql/src/http.ts:241](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L241) | A condition decides whether graphql#GraphQLError runs |
+| 22 | `GRAPHQL-015` | [packages/graphql/src/http.ts:246](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L246) | A condition decides whether graphql#GraphQLError runs |
+| 23 | `GRAPHQL-015` | [packages/graphql/src/http.ts:279](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L279) | A condition decides whether graphql#GraphQLError runs |
+| 24 | `GRAPHQL-015` | [packages/graphql/src/http.ts:287](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L287) | A condition decides whether graphql#GraphQLError runs |
+| 25 | `GRAPHQL-015` | [packages/graphql/src/http.ts:301](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L301) | A condition decides whether graphql#GraphQLError runs |
+| 26 | `GRAPHQL-015` | [packages/graphql/src/http.ts:331](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L331) | A condition decides whether graphql#GraphQLError runs |
+| 27 | `GRAPHQL-015` | [packages/graphql/src/http.ts:361](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L361) | A condition decides whether graphql#GraphQLError runs |
+| 28 | `GRAPHQL-015` | [packages/graphql/src/http.ts:362](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L362) | A condition decides whether graphql#GraphQLError runs |
 | 29 | `GRAPHQL-015` | [packages/graphql/src/http.ts:449](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L449) | Cannot verify graphql#GraphQLError originalError |
-| 30 | `GRAPHQL-015` | [packages/graphql/src/http.ts:475](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L475) | Cannot verify graphql#GraphQLError originalError |
-| 31 | `GRAPHQL-015` | [packages/graphql/src/http.ts:515](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L515) | Cannot verify graphql#GraphQLError originalError |
-| 32 | `GRAPHQL-015` | [packages/graphql/src/ws.ts:444](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L444) | Cannot verify graphql#GraphQLError originalError |
+| 30 | `GRAPHQL-015` | [packages/graphql/src/http.ts:475](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L475) | A condition decides whether graphql#GraphQLError runs |
+| 31 | `GRAPHQL-015` | [packages/graphql/src/http.ts:515](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L515) | A condition decides whether graphql#GraphQLError runs |
+| 32 | `GRAPHQL-015` | [packages/graphql/src/ws.ts:444](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L444) | A condition decides whether graphql#GraphQLError runs |
 | 33 | `GRAPHQL-020` | [packages/graphql/src/limits.ts:30](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/limits.ts#L30) | Unresolved argument of graphql#validate |
 | 34 | `GRAPHQL-021` | [packages/graphql/src/http.ts:344](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/http.ts#L344) | Cannot verify graphql#execute schema, document |
 | 35 | `GRAPHQL-021` | [packages/graphql/src/ws.ts:304](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L304) | Cannot verify graphql#execute schema, document |
@@ -82,23 +83,23 @@ The following table groups the open checks by the reason that Code Assist record
 | 40 | `GRAPHQL-022` | [packages/graphql/src/ws.ts:306](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L306) | Cannot verify graphql#execute source |
 | 41 | `GRAPHQL-022` | [packages/graphql/src/ws.ts:312](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L312) | Cannot verify graphql#subscribe source |
 | 42 | `GRAPHQL-022` | [packages/graphql/src/ws.ts:314](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/graphql/src/ws.ts#L314) | Cannot verify graphql#subscribe source |
-| 43 | `REACT-001` | [packages/web-react/src/await.ts:74](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/await.ts#L74) | Unresolved argument of react#createElement |
+| 43 | `REACT-001` | [packages/web-react/src/await.ts:74](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/await.ts#L74) | A condition decides whether react#createElement runs |
 | 44 | `REACT-001` | [packages/web-react/src/client.ts:64](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/client.ts#L64) | Unresolved argument of react#createElement |
-| 45 | `REACT-001` | [packages/web-react/src/client.ts:74](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/client.ts#L74) | Unresolved argument of react#createElement |
-| 46 | `REACT-001` | [packages/web-react/src/i18n.ts:88](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/i18n.ts#L88) | Unresolved argument of react#createElement |
-| 47 | `REACT-001` | [packages/web-react/src/keep-alive.ts:77](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L77) | Unresolved argument of react#createElement |
-| 48 | `REACT-001` | [packages/web-react/src/keep-alive.ts:84](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L84) | Unresolved argument of react#createElement |
-| 49 | `REACT-001` | [packages/web-react/src/keep-alive.ts:98](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L98) | Unresolved argument of react#createElement |
-| 50 | `REACT-001` | [packages/web-react/src/keep-alive.ts:127](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L127) | Unresolved argument of react#createElement |
-| 51 | `REACT-001` | [packages/web-react/src/ppr.ts:142](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/ppr.ts#L142) | Unresolved argument of react#createElement |
-| 52 | `REACT-001` | [packages/web-react/src/route-slot.ts:66](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/route-slot.ts#L66) | Unresolved argument of react#createElement |
-| 53 | `REACT-001` | [packages/web-react/src/slot.ts:76](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/slot.ts#L76) | Unresolved argument of react#createElement |
-| 54 | `REACT-001` | [packages/web-react/test/fixtures/server-components/Summary.component.server.tsx:35](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/Summary.component.server.tsx#L35) | Unresolved argument of react#createElement |
+| 45 | `REACT-001` | [packages/web-react/src/client.ts:74](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/client.ts#L74) | A condition decides whether react#createElement runs |
+| 46 | `REACT-001` | [packages/web-react/src/i18n.ts:88](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/i18n.ts#L88) | A condition decides whether react#createElement runs |
+| 47 | `REACT-001` | [packages/web-react/src/keep-alive.ts:77](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L77) | A condition decides whether react#createElement runs |
+| 48 | `REACT-001` | [packages/web-react/src/keep-alive.ts:84](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L84) | A condition decides whether react#createElement runs |
+| 49 | `REACT-001` | [packages/web-react/src/keep-alive.ts:98](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L98) | A condition decides whether react#createElement runs |
+| 50 | `REACT-001` | [packages/web-react/src/keep-alive.ts:127](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L127) | A condition decides whether react#createElement runs |
+| 51 | `REACT-001` | [packages/web-react/src/ppr.ts:142](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/ppr.ts#L142) | A condition decides whether react#createElement runs |
+| 52 | `REACT-001` | [packages/web-react/src/route-slot.ts:66](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/route-slot.ts#L66) | A condition decides whether react#createElement runs |
+| 53 | `REACT-001` | [packages/web-react/src/slot.ts:76](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/slot.ts#L76) | A condition decides whether react#createElement runs |
+| 54 | `REACT-001` | [packages/web-react/test/fixtures/server-components/Summary.component.server.tsx:35](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/Summary.component.server.tsx#L35) | A condition decides whether react#createElement runs |
 | 55 | `REACT-001` | [packages/web-react/test/fixtures/server-components/entry-ssr.backend.ts:119](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/entry-ssr.backend.ts#L119) | Unresolved argument of react#createElement |
-| 56 | `REACT-002` | [packages/web-react/src/server-components/guard.ts:154](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/server-components/guard.ts#L154) | Unresolved argument of react#cloneElement |
-| 57 | `REACT-002` | [packages/web-react/test/fixtures/server-components/Summary.component.server.tsx:65](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/Summary.component.server.tsx#L65) | Unresolved argument of react#default.cloneElement |
-| 58 | `REACT-002` | [packages/web-react/test/fixtures/server-components/Summary.component.server.tsx:66](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/Summary.component.server.tsx#L66) | Unresolved argument of react#default.cloneElement |
-| 59 | `REACT-003` | [packages/web-react/src/memo-chain.ts:16](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/memo-chain.ts#L16) | Unresolved argument of react#memo |
+| 56 | `REACT-002` | [packages/web-react/src/server-components/guard.ts:154](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/server-components/guard.ts#L154) | A condition decides whether react#cloneElement runs |
+| 57 | `REACT-002` | [packages/web-react/test/fixtures/server-components/Summary.component.server.tsx:65](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/Summary.component.server.tsx#L65) | A condition decides whether react#default.cloneElement runs |
+| 58 | `REACT-002` | [packages/web-react/test/fixtures/server-components/Summary.component.server.tsx:66](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/Summary.component.server.tsx#L66) | A condition decides whether react#default.cloneElement runs |
+| 59 | `REACT-003` | [packages/web-react/src/memo-chain.ts:16](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/memo-chain.ts#L16) | A condition decides whether react#memo runs |
 | 60 | `REACT-005` | [packages/web-react/src/keep-alive.ts:67](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/keep-alive.ts#L67) | Unresolved argument of react#useContext |
 | 61 | `REACT-013` | [packages/web-react/src/client.ts:108](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/client.ts#L108) | Unresolved argument of react#useSyncExternalStore |
 | 62 | `REACT-013` | [packages/web-react/src/fetcher.ts:49](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/fetcher.ts#L49) | Unresolved argument of react#useSyncExternalStore |
@@ -116,9 +117,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 74 | `REACT-014` | [packages/web-react/src/query.ts:131](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/query.ts#L131) | Unresolved argument of react#useSyncExternalStore |
 | 75 | `REACT-014` | [packages/web-react/src/query.ts:205](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/query.ts#L205) | Unresolved argument of react#useSyncExternalStore |
 | 76 | `REACT-014` | [packages/web-react/src/route-slot.ts:40](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/route-slot.ts#L40) | Unresolved argument of react#useSyncExternalStore |
-| 77 | `REACT-DOM-002` | [packages/web-react/src/client.ts:46](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/client.ts#L46) | Unresolved argument of react-dom/client#hydrateRoot |
-| 78 | `REACT-DOM-002` | [packages/web-react/src/ppr.ts:108](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/ppr.ts#L108) | Unresolved argument of react-dom/client#hydrateRoot |
-| 79 | `REACT-DOM-003` | [packages/web-react/test/fixtures/server-components/frontend/Client.tsx:34](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/frontend/Client.tsx#L34) | Unresolved argument of react-dom#createPortal |
+| 77 | `REACT-DOM-002` | [packages/web-react/src/client.ts:46](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/client.ts#L46) | A condition decides whether react-dom/client#hydrateRoot runs |
+| 78 | `REACT-DOM-002` | [packages/web-react/src/ppr.ts:108](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/src/ppr.ts#L108) | A condition decides whether react-dom/client#hydrateRoot runs |
+| 79 | `REACT-DOM-003` | [packages/web-react/test/fixtures/server-components/frontend/Client.tsx:34](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-react/test/fixtures/server-components/frontend/Client.tsx#L34) | A condition decides whether react-dom#createPortal runs |
 | 80 | `SVELTE-005` | [packages/web/test/fixtures/server-components/svelte/entry.backend.ts:115](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web/test/fixtures/server-components/svelte/entry.backend.ts#L115) | Cannot verify svelte/server#render csp.nonce |
 | 81 | `SVELTE-006` | [packages/web-svelte/test/href-prop.test-d.ts:8](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-svelte/test/href-prop.test-d.ts#L8) | Cannot verify svelte#mount target, anchor, renderer |
 | 82 | `SVELTE-006` | [packages/web-svelte/test/href-prop.test-d.ts:10](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-svelte/test/href-prop.test-d.ts#L10) | Cannot verify svelte#mount target, anchor, renderer |
@@ -129,16 +130,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 87 | `SVELTE-007` | [packages/web-svelte/src/keep-alive.ts:55](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-svelte/src/keep-alive.ts#L55) | Cannot verify svelte#hydrate target |
 | 88 | `SVELTE-007` | [packages/web-svelte/src/server-components/client.ts:27](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-svelte/src/server-components/client.ts#L27) | Cannot verify svelte#hydrate target |
 | 89 | `SVELTE-007` | [packages/web/test/fixtures/server-components/svelte/entry.client.ts:31](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web/test/fixtures/server-components/svelte/entry.client.ts#L31) | Cannot verify svelte#hydrate target |
-| 90 | `VUE-004` | [packages/web-vue/src/hole-app.ts:27](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/hole-app.ts#L27) | Unresolved argument of vue#createSSRApp |
-| 91 | `VUE-004` | [packages/web-vue/src/ppr.ts:72](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/ppr.ts#L72) | Unresolved argument of vue#createSSRApp |
+| 90 | `VUE-004` | [packages/web-vue/src/hole-app.ts:27](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/hole-app.ts#L27) | A condition decides whether vue#createSSRApp runs |
+| 91 | `VUE-004` | [packages/web-vue/src/ppr.ts:72](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/ppr.ts#L72) | A condition decides whether vue#createSSRApp runs |
 | 92 | `VUE-004` | [packages/web-vue/test/image.test.ts:10](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/test/image.test.ts#L10) | Unresolved argument of vue#createSSRApp |
 | 93 | `VUE-004` | [packages/web/test/fixtures/server-components/vue/entry.backend.ts:116](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web/test/fixtures/server-components/vue/entry.backend.ts#L116) | Unresolved argument of vue#createSSRApp |
 | 94 | `VUE-005` | [packages/web-vue/src/client.ts:49](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/client.ts#L49) | Unresolved argument of vue#createSSRApp |
 | 95 | `VUE-005` | [packages/web-vue/src/client.ts:160](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/client.ts#L160) | Unresolved argument of vue#createSSRApp |
-| 96 | `VUE-005` | [packages/web-vue/src/hole-app.ts:27](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/hole-app.ts#L27) | Unresolved argument of vue#createSSRApp |
+| 96 | `VUE-005` | [packages/web-vue/src/hole-app.ts:27](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/hole-app.ts#L27) | A condition decides whether vue#createSSRApp runs |
 | 97 | `VUE-005` | [packages/web-vue/src/index.ts:80](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/index.ts#L80) | Unresolved argument of vue#createSSRApp |
 | 98 | `VUE-005` | [packages/web-vue/src/keep-alive.ts:277](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/keep-alive.ts#L277) | Unresolved argument of vue#createSSRApp |
-| 99 | `VUE-005` | [packages/web-vue/src/ppr.ts:72](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/ppr.ts#L72) | Unresolved argument of vue#createSSRApp |
+| 99 | `VUE-005` | [packages/web-vue/src/ppr.ts:72](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/ppr.ts#L72) | A condition decides whether vue#createSSRApp runs |
 | 100 | `VUE-005` | [packages/web-vue/test/declared-props.test.ts:174](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/test/declared-props.test.ts#L174) | Unresolved argument of vue#createSSRApp |
 | 101 | `VUE-005` | [packages/web-vue/test/image.test.ts:10](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/test/image.test.ts#L10) | Unresolved argument of vue#createSSRApp |
 | 102 | `VUE-005` | [packages/web-vue/test/ppr-hole-dom.test.ts:135](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/test/ppr-hole-dom.test.ts#L135) | Unresolved argument of vue#createSSRApp |
@@ -152,7 +153,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 110 | `VUE-005` | [packages/web-vue/test/query.test.ts:213](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/test/query.test.ts#L213) | Unresolved argument of vue#createSSRApp |
 | 111 | `VUE-005` | [packages/web/test/fixtures/server-components/vue/entry.backend.ts:116](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web/test/fixtures/server-components/vue/entry.backend.ts#L116) | Unresolved argument of vue#createSSRApp |
 | 112 | `VUE-005` | [packages/web/test/fixtures/server-components/vue/entry.client.ts:31](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web/test/fixtures/server-components/vue/entry.client.ts#L31) | Unresolved argument of vue#createSSRApp |
-| 113 | `VUE-006` | [packages/web-vue/src/ppr.ts:74](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/ppr.ts#L74) | Unresolved argument of vue#createSSRApp |
+| 113 | `VUE-006` | [packages/web-vue/src/ppr.ts:74](https://github.com/nifrajs/nifra/blob/89401470e8368d999ee4b3940afad0ad7201d042/packages/web-vue/src/ppr.ts#L74) | A condition decides whether vue#createSSRApp runs |
 
 </details>
 
@@ -166,8 +167,8 @@ The following table lists the libraries in this project that have a rule pack.
 | `vue` | 3.5.45 | 0 | 126 | 24 | 0 |
 | `graphql` | 17.1.0 | 0 | 71 | 35 | 0 |
 | `fastify` | 5.12.8 | 0 | 13 | 7 | 8 |
-| `drizzle-orm` | 0.45.4 | 0 | 19 | 0 | 0 |
 | `@vitejs/plugin-react` | 6.3.0 | 0 | 15 | 0 | 3 |
+| `drizzle-orm` | 0.45.4 | 0 | 17 | 0 | 0 |
 | `svelte` | 5.57.3 | 0 | 2 | 10 | 3 |
 | `zod` | 4.6.7 | 0 | 14 | 0 | 0 |
 | `hono` | 4.13.26 | 0 | 0 | 0 | 13 |
@@ -177,10 +178,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `express` | 5.3.0 | 0 | 0 | 0 | 1 |
 | `valibot` | 1.5.0 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.8 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **624** | **113** | **38** |
+| **Total** | | **0** | **622** | **113** | **38** |
 
 <details>
-<summary>Results by rule (64 rules)</summary>
+<summary>Results by rule (63 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -188,7 +189,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 14 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 2 | 0 | 0 |
 | [`ELYSIA-002`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1271-L1276) | 0 | 0 | 0 | 1 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 8 |
 | [`EXPRESS-002`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84) | 0 | 0 | 0 | 1 |
@@ -267,7 +267,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nifrajs/nifra.git

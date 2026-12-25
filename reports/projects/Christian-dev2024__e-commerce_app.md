@@ -6,8 +6,8 @@ The scan reported no problems. 24 of the 598 checks stayed open.
 |---|---|
 | Project | [Christian-dev2024/e-commerce_app](https://github.com/Christian-dev2024/e-commerce_app) |
 | Commit | [`267c139`](https://github.com/Christian-dev2024/e-commerce_app/tree/267c139aa782095fca7b17da336953154e854995) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 107 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 10 | Another function builds it. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **24** | |
 
 <details>
@@ -41,18 +42,18 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-007` | [controllers/controller.auth/connexionVendeur.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/connexionVendeur.ts#L35) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 2 | `AXIOS-007` | [controllers/controller.auth/submitformconnxion.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/submitformconnxion.ts#L35) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 3 | `AXIOS-007` | [controllers/produit.controller/submitAddProduit.ts:26](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/produit.controller/submitAddProduit.ts#L26) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 4 | `AXIOS-007` | [controllers/shop.controller/createShop.ts:27](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/shop.controller/createShop.ts#L27) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 5 | `AXIOS-010` | [controllers/controller.auth/connexionVendeur.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/connexionVendeur.ts#L35) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 6 | `AXIOS-010` | [controllers/controller.auth/submitformconnxion.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/submitformconnxion.ts#L35) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 7 | `AXIOS-010` | [controllers/produit.controller/submitAddProduit.ts:26](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/produit.controller/submitAddProduit.ts#L26) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 8 | `AXIOS-010` | [controllers/shop.controller/createShop.ts:27](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/shop.controller/createShop.ts#L27) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 9 | `AXIOS-013` | [controllers/controller.auth/connexionVendeur.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/connexionVendeur.ts#L35) | Cannot verify axios#default.post validateStatus |
-| 10 | `AXIOS-013` | [controllers/controller.auth/submitformconnxion.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/submitformconnxion.ts#L35) | Cannot verify axios#default.post validateStatus |
-| 11 | `AXIOS-013` | [controllers/produit.controller/submitAddProduit.ts:26](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/produit.controller/submitAddProduit.ts#L26) | Cannot verify axios#default.post validateStatus |
-| 12 | `AXIOS-013` | [controllers/shop.controller/createShop.ts:27](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/shop.controller/createShop.ts#L27) | Cannot verify axios#default.post validateStatus |
+| 1 | `AXIOS-007` | [controllers/controller.auth/connexionVendeur.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/connexionVendeur.ts#L35) | A condition decides whether axios#default.post runs |
+| 2 | `AXIOS-007` | [controllers/controller.auth/submitformconnxion.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/submitformconnxion.ts#L35) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-007` | [controllers/produit.controller/submitAddProduit.ts:26](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/produit.controller/submitAddProduit.ts#L26) | A condition decides whether axios#default.post runs |
+| 4 | `AXIOS-007` | [controllers/shop.controller/createShop.ts:27](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/shop.controller/createShop.ts#L27) | A condition decides whether axios#default.post runs |
+| 5 | `AXIOS-010` | [controllers/controller.auth/connexionVendeur.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/connexionVendeur.ts#L35) | A condition decides whether axios#default.post runs |
+| 6 | `AXIOS-010` | [controllers/controller.auth/submitformconnxion.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/submitformconnxion.ts#L35) | A condition decides whether axios#default.post runs |
+| 7 | `AXIOS-010` | [controllers/produit.controller/submitAddProduit.ts:26](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/produit.controller/submitAddProduit.ts#L26) | A condition decides whether axios#default.post runs |
+| 8 | `AXIOS-010` | [controllers/shop.controller/createShop.ts:27](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/shop.controller/createShop.ts#L27) | A condition decides whether axios#default.post runs |
+| 9 | `AXIOS-013` | [controllers/controller.auth/connexionVendeur.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/connexionVendeur.ts#L35) | A condition decides whether axios#default.post runs |
+| 10 | `AXIOS-013` | [controllers/controller.auth/submitformconnxion.ts:35](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/submitformconnxion.ts#L35) | A condition decides whether axios#default.post runs |
+| 11 | `AXIOS-013` | [controllers/produit.controller/submitAddProduit.ts:26](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/produit.controller/submitAddProduit.ts#L26) | A condition decides whether axios#default.post runs |
+| 12 | `AXIOS-013` | [controllers/shop.controller/createShop.ts:27](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/shop.controller/createShop.ts#L27) | A condition decides whether axios#default.post runs |
 | 13 | `JOSE-004` | [controllers/controller.auth/jose.ts:21](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/controllers/controller.auth/jose.ts#L21) | Unresolved argument of jose#CompactEncrypt |
 | 14 | `NEXT-HANDLER-001` | [app/api/add-produit/route.ts:9](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/app/api/add-produit/route.ts#L9) | Unresolved result flow for POST |
 | 15 | `NEXT-HANDLER-001` | [app/api/auth/add-user/route.ts:6](https://github.com/Christian-dev2024/e-commerce_app/blob/267c139aa782095fca7b17da336953154e854995/app/api/auth/add-user/route.ts#L6) | Unresolved result flow for POST |
@@ -146,7 +147,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Christian-dev2024/e-commerce_app.git

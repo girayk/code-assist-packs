@@ -1,26 +1,26 @@
 # theg1239/the-everything-assistant
 
-The scan reported no problems. 399 of the 5,291 checks stayed open.
+The scan reported no problems. 399 of the 5,290 checks stayed open.
 
 | | |
 |---|---|
 | Project | [theg1239/the-everything-assistant](https://github.com/theg1239/the-everything-assistant) |
 | Commit | [`f421efa`](https://github.com/theg1239/the-everything-assistant/tree/f421efac92a5a38e4375c270ebddbfe51854e234) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 516 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,291 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,290 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,705 | The code follows the rule |
+| Passed | 2,702 | The code follows the rule |
 | Open | 399 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,187 | The rule does not concern this place or the installed version |
-| **Total** | **5,291** | |
+| Not applicable | 2,189 | The rule does not concern this place or the installed version |
+| **Total** | **5,290** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,11 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The code may not run | 144 | It depends on a condition that the source does not settle. |
-| An export or result cannot be read | 85 | Another function builds it. |
+| An export or result cannot be read | 86 | Another function builds it. |
 | The call cannot be followed | 83 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 33 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 18 | It comes from other components or from a condition. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **399** | |
 
 To see all 399 open checks, filter [theg1239__the-everything-assistant.csv.gz](theg1239__the-everything-assistant.csv.gz) by the outcome `Open`.
@@ -49,13 +49,13 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.3 | 0 | 365 | 332 | 2,107 |
-| `zod` | 4.6.7 | 0 | 1,298 | 5 | 0 |
+| `zod` | 4.6.7 | 0 | 1,296 | 5 | 2 |
 | `react` | 19.3.1 | 0 | 780 | 1 | 0 |
 | `express` | 5.3.0 | 0 | 69 | 24 | 7 |
 | `ai` | 7.0.159 | 0 | 61 | 1 | 0 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 59 |
 | `@tanstack/react-query` | 5.105.1 | 0 | 37 | 6 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 20 | 0 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 19 | 0 | 0 |
 | `nodemailer` | 10.3.1 | 0 | 11 | 1 | 7 |
 | `jsonwebtoken` | 9.0.3 | 0 | 12 | 2 | 2 |
 | `zustand` | 5.0.16 | 0 | 13 | 0 | 0 |
@@ -69,10 +69,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `next-auth` | 4.24.15 | 0 | 1 | 1 | 0 |
 | `resend` | 6.37.0 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 3.4.19, 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,705** | **399** | **2,187** |
+| **Total** | | **0** | **2,702** | **399** | **2,189** |
 
 <details>
-<summary>Results by rule (170 rules)</summary>
+<summary>Results by rule (169 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -100,7 +100,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 17 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`EXPRESS-002`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84) | 0 | 3 | 0 | 0 |
 | [`EXPRESS-005`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L210-L214) | 0 | 18 | 1 | 1 |
 | [`EXPRESS-007`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77) | 0 | 19 | 4 | 0 |
@@ -231,7 +230,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-017`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 4 | 0 | 0 |
 | [`TQ-QUERY-018`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryClientProvider.tsx#L37-L48) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-019`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 4 | 0 | 0 |
-| [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 19 | 0 | 0 |
+| [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 17 | 0 | 2 |
 | [`ZOD-013`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2686-L2696) | 0 | 5 | 0 | 0 |
 | [`ZOD-015`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794) | 0 | 27 | 0 | 0 |
 | [`ZOD-017`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1923-L1946) | 0 | 3 | 0 | 0 |
@@ -264,7 +263,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/theg1239/the-everything-assistant.git

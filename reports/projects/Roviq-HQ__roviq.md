@@ -1,13 +1,13 @@
 # Roviq-HQ/roviq
 
-The scan reported 47 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 709 of the 6,205 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Roviq-HQ/roviq](https://github.com/Roviq-HQ/roviq) |
 | Commit | [`a0eba3b`](https://github.com/Roviq-HQ/roviq/tree/a0eba3b16fb34c9582e35d7f59393344bb06257d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,456 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,83 +16,15 @@ Code Assist made 6,205 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 47 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,263 | The code follows the rule |
 | Open | 709 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4,186 | The rule does not concern this place or the installed version |
+| Not applicable | 4,233 | The rule does not concern this place or the installed version |
 | **Total** | **6,205** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Roviq-HQ__roviq.csv.gz](Roviq-HQ__roviq.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 47 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.31.0 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 47 places</summary>
-
-- [apps/web/src/app/\[locale\]/admin/(dashboard)/institute-groups/new/page.tsx:155](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/admin/%28dashboard%29/institute-groups/new/page.tsx#L155)
-- [apps/web/src/app/\[locale\]/admin/(dashboard)/institutes/new/page.tsx:318](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/admin/%28dashboard%29/institutes/new/page.tsx#L318)
-- [apps/web/src/app/\[locale\]/admin/(dashboard)/institutes/new/page.tsx:320](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/admin/%28dashboard%29/institutes/new/page.tsx#L320)
-- [apps/web/src/app/\[locale\]/admin/(dashboard)/institutes/new/page.tsx:324](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/admin/%28dashboard%29/institutes/new/page.tsx#L324)
-- [apps/web/src/app/\[locale\]/admin/(dashboard)/resellers/new/page.tsx:130](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/admin/%28dashboard%29/resellers/new/page.tsx#L130)
-- [apps/web/src/app/\[locale\]/admin/(dashboard)/resellers/new/page.tsx:131](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/admin/%28dashboard%29/resellers/new/page.tsx#L131)
-- [apps/web/src/app/\[locale\]/admin/(dashboard)/resellers/new/page.tsx:132](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/admin/%28dashboard%29/resellers/new/page.tsx#L132)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/academic-years/edit-year-sheet.tsx:176](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/academic-years/edit-year-sheet.tsx#L176)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/academic-years/edit-year-sheet.tsx:180](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/academic-years/edit-year-sheet.tsx#L180)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/academic-years/edit-year-sheet.tsx:184](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/academic-years/edit-year-sheet.tsx#L184)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/academics/\[standardId\]/page.tsx:966](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/academics/%5BstandardId%5D/page.tsx#L966)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/certificates/other/page.tsx:647](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/certificates/other/page.tsx#L647)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/certificates/other/page.tsx:651](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/certificates/other/page.tsx#L651)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/certificates/other/page.tsx:655](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/certificates/other/page.tsx#L655)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/certificates/other/page.tsx:657](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/certificates/other/page.tsx#L657)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/certificates/tc/page.tsx:456](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/certificates/tc/page.tsx#L456)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/certificates/templates/template-form.tsx:252](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/certificates/templates/template-form.tsx#L252)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/certificates/templates/template-form.tsx:253](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/certificates/templates/template-form.tsx#L253)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/groups/new/page.tsx:314](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/groups/new/page.tsx#L314)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/groups/new/page.tsx:318](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/groups/new/page.tsx#L318)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/guardians/\[id\]/guardian-detail-view.tsx:457](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/guardians/%5Bid%5D/guardian-detail-view.tsx#L457)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/staff/\[id\]/page.tsx:533](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/staff/%5Bid%5D/page.tsx#L533)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/students/\[id\]/student-detail-view.tsx:985](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/students/%5Bid%5D/student-detail-view.tsx#L985)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/students/\[id\]/student-detail-view.tsx:986](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/students/%5Bid%5D/student-detail-view.tsx#L986)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/students/\[id\]/student-detail-view.tsx:987](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/students/%5Bid%5D/student-detail-view.tsx#L987)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/students/new/guardian-fields.tsx:32](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/students/new/guardian-fields.tsx#L32)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/students/new/page.tsx:185](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/students/new/page.tsx#L185)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/students/new/page.tsx:189](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/students/new/page.tsx#L189)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/people/students/new/page.tsx:193](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/people/students/new/page.tsx#L193)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/components/address-form.tsx:134](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/components/address-form.tsx#L134)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/components/branding-preview.tsx:42](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/components/branding-preview.tsx#L42)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/components/branding-preview.tsx:43](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/components/branding-preview.tsx#L43)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-branding-tab.tsx:94](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-branding-tab.tsx#L94)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-branding-tab.tsx:95](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-branding-tab.tsx#L95)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-branding-tab.tsx:99](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-branding-tab.tsx#L99)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-branding-tab.tsx:133](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-branding-tab.tsx#L133)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-branding-tab.tsx:137](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-branding-tab.tsx#L137)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-branding-tab.tsx:141](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-branding-tab.tsx#L141)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-config-tab.tsx:99](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-config-tab.tsx#L99)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-info-tab.tsx:130](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-info-tab.tsx#L130)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/institute/institute-info-tab.tsx:174](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/institute/institute-info-tab.tsx#L174)
-- [apps/web/src/app/\[locale\]/institute/(dashboard)/settings/privacy/erasure-setup-card.tsx:197](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/institute/%28dashboard%29/settings/privacy/erasure-setup-card.tsx#L197)
-- [apps/web/src/app/\[locale\]/reseller/(dashboard)/institutes/new/page.tsx:212](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/reseller/%28dashboard%29/institutes/new/page.tsx#L212)
-- [apps/web/src/app/\[locale\]/reseller/(dashboard)/institutes/new/page.tsx:214](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/reseller/%28dashboard%29/institutes/new/page.tsx#L214)
-- [apps/web/src/app/\[locale\]/reseller/(dashboard)/settings/branding/page.tsx:142](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/reseller/%28dashboard%29/settings/branding/page.tsx#L142)
-- [apps/web/src/app/\[locale\]/reseller/(dashboard)/settings/branding/page.tsx:143](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/reseller/%28dashboard%29/settings/branding/page.tsx#L143)
-- [apps/web/src/app/\[locale\]/reseller/(dashboard)/settings/profile/page.tsx:139](https://github.com/Roviq-HQ/roviq/blob/a0eba3b16fb34c9582e35d7f59393344bb06257d/apps/web/src/app/%5Blocale%5D/reseller/%28dashboard%29/settings/profile/page.tsx#L139)
-
-</details>
 
 ## Open checks
 
@@ -101,13 +33,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 515 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 130 | Another function builds it. |
-| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 134 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 12 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 8 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 3 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **709** | |
 
 The scan also recorded these project-wide gaps:
@@ -126,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 1,003 | 6 | 0 |
 | `zod` | 4.6.7 | 0 | 194 | 0 | 0 |
 | `graphql` | 16.13.2 | 0 | 0 | 0 | 52 |
-| `@tanstack/react-form` | 1.31.0 | 47 | 2 | 1 | 0 |
+| `@tanstack/react-form` | 1.31.0 | 0 | 2 | 1 | 47 |
 | `@tanstack/react-table` | 9.3.1 | 0 | 11 | 5 | 0 |
 | `pino` | 10.4.0 | 0 | 0 | 13 | 1 |
 | `pg` | 8.23.1 | 0 | 8 | 1 | 2 |
@@ -156,7 +88,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.1 | 0 | 0 | 0 | 0 |
 | `vitest` | 5.1.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **47** | **1,263** | **709** | **4,186** |
+| **Total** | | **0** | **1,263** | **709** | **4,233** |
 
 <details>
 <summary>Results by rule (76 rules)</summary>
@@ -222,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-005`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 47 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 47 |
 | [`TQ-TABLE-001`](https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/useTable.ts#L149-L167) | 0 | 3 | 0 | 0 |
 | [`TQ-TABLE-002`](https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L105-L110) | 0 | 0 | 3 | 0 |
 | [`TQ-TABLE-008`](https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/table-core/src/helpers/tableFeatures.ts#L46-L50) | 0 | 1 | 0 | 0 |
@@ -257,7 +189,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Roviq-HQ/roviq.git

@@ -1,26 +1,26 @@
 # alexwox/genesis-template
 
-The scan reported no problems. 58 of the 1,251 checks stayed open.
+The scan reported no problems. 58 of the 1,244 checks stayed open.
 
 | | |
 |---|---|
 | Project | [alexwox/genesis-template](https://github.com/alexwox/genesis-template) |
 | Commit | [`1c58f55`](https://github.com/alexwox/genesis-template/tree/1c58f55a0d1468a2cb1cbfb40046c531fcd82632) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 135 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,251 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,244 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 350 | The code follows the rule |
+| Passed | 343 | The code follows the rule |
 | Open | 58 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 843 | The rule does not concern this place or the installed version |
-| **Total** | **1,251** | |
+| **Total** | **1,244** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 16 | Another function builds it. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 10 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **58** | |
@@ -50,8 +51,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `AWS-S3-005` | [lib/uploads/r2.ts:91](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/uploads/r2.ts#L91) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 6 | `AWS-S3-005` | [lib/uploads/r2.ts:107](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/uploads/r2.ts#L107) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 7 | `BETTER-AUTH-004` | [lib/auth.ts:59](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/auth.ts#L59) | Cannot verify better-auth#betterAuth secret |
-| 8 | `DRIZZLE-006` | [lib/payments/repository.ts:100](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/payments/repository.ts#L100) | Unresolved argument of drizzle-orm/neon-http#drizzle |
-| 9 | `DRIZZLE-006` | [lib/payments/repository.ts:183](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/payments/repository.ts#L183) | Unresolved argument of drizzle-orm/neon-http#drizzle |
+| 8 | `DRIZZLE-006` | [lib/payments/repository.ts:100](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/payments/repository.ts#L100) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
+| 9 | `DRIZZLE-006` | [lib/payments/repository.ts:183](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/payments/repository.ts#L183) | A condition decides whether drizzle-orm/neon-http#drizzle runs |
 | 10 | `DRIZZLE-009` | [server/trpc/routers/dashboard.ts:202](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L202) | Cannot verify drizzle-orm/neon-http#drizzle target, set |
 | 11 | `DRIZZLE-018` | [lib/commerce/repository.ts:178](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/commerce/repository.ts#L178) | Unresolved argument of drizzle-orm/neon-http#drizzle |
 | 12 | `DRIZZLE-018` | [server/trpc/routers/dashboard.ts:73](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L73) | Unresolved argument of drizzle-orm/neon-http#drizzle |
@@ -89,18 +90,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 44 | `RESEND-006` | [lib/email/resend.ts:113](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/lib/email/resend.ts#L113) | Cannot verify resend#Resend payload, webhookSecret, headers, headers.id, headers.timestamp, headers.signature |
 | 45 | `TQ-QUERY-002` | [trpc/client.tsx:46](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/trpc/client.tsx#L46) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 46 | `TRPC-009` | [server/trpc/init.ts:12](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L12) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 47 | `TRPC-010` | [server/trpc/init.ts:20](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L20) | Cannot verify @trpc/server#TRPCError code |
-| 48 | `TRPC-010` | [server/trpc/init.ts:56](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L56) | Cannot verify @trpc/server#TRPCError code |
-| 49 | `TRPC-010` | [server/trpc/routers/dashboard.ts:180](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L180) | Cannot verify @trpc/server#TRPCError code |
-| 50 | `TRPC-010` | [server/trpc/routers/dashboard.ts:195](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L195) | Cannot verify @trpc/server#TRPCError code |
-| 51 | `TRPC-011` | [server/trpc/init.ts:20](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L20) | Cannot verify @trpc/server#TRPCError code |
-| 52 | `TRPC-011` | [server/trpc/init.ts:56](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L56) | Cannot verify @trpc/server#TRPCError code |
-| 53 | `TRPC-011` | [server/trpc/routers/dashboard.ts:180](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L180) | Cannot verify @trpc/server#TRPCError code |
-| 54 | `TRPC-011` | [server/trpc/routers/dashboard.ts:195](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L195) | Cannot verify @trpc/server#TRPCError code |
-| 55 | `TRPC-012` | [server/trpc/init.ts:20](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L20) | Unresolved argument of @trpc/server#TRPCError |
-| 56 | `TRPC-012` | [server/trpc/init.ts:56](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L56) | Unresolved argument of @trpc/server#TRPCError |
-| 57 | `TRPC-012` | [server/trpc/routers/dashboard.ts:180](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L180) | Unresolved argument of @trpc/server#TRPCError |
-| 58 | `TRPC-012` | [server/trpc/routers/dashboard.ts:195](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L195) | Unresolved argument of @trpc/server#TRPCError |
+| 47 | `TRPC-010` | [server/trpc/init.ts:20](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L20) | A condition decides whether @trpc/server#TRPCError runs |
+| 48 | `TRPC-010` | [server/trpc/init.ts:56](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L56) | A condition decides whether @trpc/server#TRPCError runs |
+| 49 | `TRPC-010` | [server/trpc/routers/dashboard.ts:180](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L180) | A condition decides whether @trpc/server#TRPCError runs |
+| 50 | `TRPC-010` | [server/trpc/routers/dashboard.ts:195](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L195) | A condition decides whether @trpc/server#TRPCError runs |
+| 51 | `TRPC-011` | [server/trpc/init.ts:20](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L20) | A condition decides whether @trpc/server#TRPCError runs |
+| 52 | `TRPC-011` | [server/trpc/init.ts:56](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L56) | A condition decides whether @trpc/server#TRPCError runs |
+| 53 | `TRPC-011` | [server/trpc/routers/dashboard.ts:180](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L180) | A condition decides whether @trpc/server#TRPCError runs |
+| 54 | `TRPC-011` | [server/trpc/routers/dashboard.ts:195](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L195) | A condition decides whether @trpc/server#TRPCError runs |
+| 55 | `TRPC-012` | [server/trpc/init.ts:20](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L20) | A condition decides whether @trpc/server#TRPCError runs |
+| 56 | `TRPC-012` | [server/trpc/init.ts:56](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/init.ts#L56) | A condition decides whether @trpc/server#TRPCError runs |
+| 57 | `TRPC-012` | [server/trpc/routers/dashboard.ts:180](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L180) | A condition decides whether @trpc/server#TRPCError runs |
+| 58 | `TRPC-012` | [server/trpc/routers/dashboard.ts:195](https://github.com/alexwox/genesis-template/blob/1c58f55a0d1468a2cb1cbfb40046c531fcd82632/server/trpc/routers/dashboard.ts#L195) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -111,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.1 | 0 | 126 | 28 | 836 |
-| `drizzle-orm` | 0.45.1 | 0 | 124 | 7 | 0 |
+| `drizzle-orm` | 0.45.1 | 0 | 117 | 7 | 0 |
 | `zod` | 4.3.6 | 0 | 44 | 0 | 0 |
 | `react` | 19.2.4 | 0 | 38 | 0 | 0 |
 | `@trpc/server` | 11.15.0 | 0 | 11 | 13 | 0 |
@@ -122,10 +123,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `better-auth` | 1.5.6 | 0 | 1 | 1 | 1 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **350** | **58** | **843** |
+| **Total** | | **0** | **343** | **58** | **843** |
 
 <details>
-<summary>Results by rule (78 rules)</summary>
+<summary>Results by rule (77 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -143,7 +144,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 1 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 65 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 7 | 3 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 7 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 1 | 1 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 4 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 387 |
@@ -225,7 +225,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/alexwox/genesis-template.git

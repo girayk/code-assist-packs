@@ -6,8 +6,8 @@ The scan reported no problems. 97 of the 1,054 checks stayed open.
 |---|---|
 | Project | [Satoshi-Engineering/tipcards](https://github.com/Satoshi-Engineering/tipcards) |
 | Commit | [`ea4d1f8`](https://github.com/Satoshi-Engineering/tipcards/tree/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 551 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 97 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 84 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | **Total** | **97** | |
 
 <details>
@@ -43,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `AXIOS-005` | [backend/src/services/jwt.ts:25](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/jwt.ts#L25) | Cannot verify axios#default baseUrl, withXsrfToken |
 | 2 | `AXIOS-006` | [backend/src/services/lnbitsHelpers.ts:145](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L145) | Cannot verify axios#default.get baseUrl, withXsrfToken |
 | 3 | `AXIOS-006` | [backend/src/services/lnbitsHelpers.ts:202](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L202) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 4 | `AXIOS-006` | [backend/src/services/lnbitsHelpers.ts:294](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L294) | Cannot verify axios#default.delete baseUrl, withXsrfToken |
+| 4 | `AXIOS-006` | [backend/src/services/lnbitsHelpers.ts:294](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L294) | A condition decides whether axios#default.delete runs |
 | 5 | `AXIOS-006` | [backend/src/services/lnbitsHelpers.ts:712](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L712) | Cannot verify axios#default.delete baseUrl, withXsrfToken |
 | 6 | `AXIOS-006` | [backend/src/services/lnbitsHelpers.ts:744](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L744) | Cannot verify axios#default.get baseUrl, withXsrfToken |
 | 7 | `AXIOS-006` | [backend/tests/integration/lib/frontend/FrontendWithAuth.ts:81](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/frontend/FrontendWithAuth.ts#L81) | Cannot verify axios#default.get baseUrl, withXsrfToken |
@@ -51,7 +52,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `AXIOS-006` | [backend/tests/integration/lib/lightning/LNBitsWallet.ts:22](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/lightning/LNBitsWallet.ts#L22) | Cannot verify axios#default.get baseUrl, withXsrfToken |
 | 10 | `AXIOS-006` | [backend/tests/integration/lib/lightning/LNBitsWallet.ts:71](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/lightning/LNBitsWallet.ts#L71) | Cannot verify axios#default.get baseUrl, withXsrfToken |
 | 11 | `AXIOS-007` | [backend/src/services/lnbitsHelpers.ts:269](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L269) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 12 | `AXIOS-007` | [backend/src/services/lnbitsHelpers.ts:517](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L517) | Cannot verify axios#default.post baseUrl, withXsrfToken |
+| 12 | `AXIOS-007` | [backend/src/services/lnbitsHelpers.ts:517](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L517) | A condition decides whether axios#default.post runs |
 | 13 | `AXIOS-007` | [backend/src/services/lnbitsHelpers.ts:695](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L695) | Cannot verify axios#default.put baseUrl, withXsrfToken |
 | 14 | `AXIOS-007` | [backend/src/services/lnbitsHelpers.ts:719](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L719) | Cannot verify axios#default.post baseUrl, withXsrfToken |
 | 15 | `AXIOS-007` | [backend/tests/integration/lib/frontend/FrontendWithAuth.ts:89](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/frontend/FrontendWithAuth.ts#L89) | Cannot verify axios#default.post baseUrl, withXsrfToken |
@@ -61,7 +62,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 19 | `AXIOS-008` | [backend/src/services/jwt.ts:25](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/jwt.ts#L25) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
 | 20 | `AXIOS-009` | [backend/src/services/lnbitsHelpers.ts:145](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L145) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
 | 21 | `AXIOS-009` | [backend/src/services/lnbitsHelpers.ts:202](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L202) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 22 | `AXIOS-009` | [backend/src/services/lnbitsHelpers.ts:294](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L294) | Cannot verify axios#default.delete transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
+| 22 | `AXIOS-009` | [backend/src/services/lnbitsHelpers.ts:294](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L294) | A condition decides whether axios#default.delete runs |
 | 23 | `AXIOS-009` | [backend/src/services/lnbitsHelpers.ts:712](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L712) | Cannot verify axios#default.delete transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercep |
 | 24 | `AXIOS-009` | [backend/src/services/lnbitsHelpers.ts:744](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L744) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
 | 25 | `AXIOS-009` | [backend/tests/integration/lib/frontend/FrontendWithAuth.ts:81](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/frontend/FrontendWithAuth.ts#L81) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
@@ -69,7 +70,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 27 | `AXIOS-009` | [backend/tests/integration/lib/lightning/LNBitsWallet.ts:22](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/lightning/LNBitsWallet.ts#L22) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
 | 28 | `AXIOS-009` | [backend/tests/integration/lib/lightning/LNBitsWallet.ts:71](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/lightning/LNBitsWallet.ts#L71) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
 | 29 | `AXIOS-010` | [backend/src/services/lnbitsHelpers.ts:269](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L269) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 30 | `AXIOS-010` | [backend/src/services/lnbitsHelpers.ts:517](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L517) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
+| 30 | `AXIOS-010` | [backend/src/services/lnbitsHelpers.ts:517](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L517) | A condition decides whether axios#default.post runs |
 | 31 | `AXIOS-010` | [backend/src/services/lnbitsHelpers.ts:695](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L695) | Cannot verify axios#default.put transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
 | 32 | `AXIOS-010` | [backend/src/services/lnbitsHelpers.ts:719](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L719) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
 | 33 | `AXIOS-010` | [backend/tests/integration/lib/frontend/FrontendWithAuth.ts:89](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/frontend/FrontendWithAuth.ts#L89) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
@@ -79,7 +80,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 37 | `AXIOS-011` | [backend/src/services/jwt.ts:25](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/jwt.ts#L25) | Cannot verify axios#default validateStatus |
 | 38 | `AXIOS-012` | [backend/src/services/lnbitsHelpers.ts:145](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L145) | Cannot verify axios#default.get validateStatus |
 | 39 | `AXIOS-012` | [backend/src/services/lnbitsHelpers.ts:202](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L202) | Cannot verify axios#default.get validateStatus |
-| 40 | `AXIOS-012` | [backend/src/services/lnbitsHelpers.ts:294](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L294) | Cannot verify axios#default.delete validateStatus |
+| 40 | `AXIOS-012` | [backend/src/services/lnbitsHelpers.ts:294](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L294) | A condition decides whether axios#default.delete runs |
 | 41 | `AXIOS-012` | [backend/src/services/lnbitsHelpers.ts:712](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L712) | Cannot verify axios#default.delete validateStatus |
 | 42 | `AXIOS-012` | [backend/src/services/lnbitsHelpers.ts:744](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L744) | Cannot verify axios#default.get validateStatus |
 | 43 | `AXIOS-012` | [backend/tests/integration/lib/frontend/FrontendWithAuth.ts:81](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/frontend/FrontendWithAuth.ts#L81) | Cannot verify axios#default.get validateStatus |
@@ -87,7 +88,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 45 | `AXIOS-012` | [backend/tests/integration/lib/lightning/LNBitsWallet.ts:22](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/lightning/LNBitsWallet.ts#L22) | Cannot verify axios#default.get validateStatus |
 | 46 | `AXIOS-012` | [backend/tests/integration/lib/lightning/LNBitsWallet.ts:71](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/lightning/LNBitsWallet.ts#L71) | Cannot verify axios#default.get validateStatus |
 | 47 | `AXIOS-013` | [backend/src/services/lnbitsHelpers.ts:269](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L269) | Cannot verify axios#default.post validateStatus |
-| 48 | `AXIOS-013` | [backend/src/services/lnbitsHelpers.ts:517](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L517) | Cannot verify axios#default.post validateStatus |
+| 48 | `AXIOS-013` | [backend/src/services/lnbitsHelpers.ts:517](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L517) | A condition decides whether axios#default.post runs |
 | 49 | `AXIOS-013` | [backend/src/services/lnbitsHelpers.ts:695](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L695) | Cannot verify axios#default.put validateStatus |
 | 50 | `AXIOS-013` | [backend/src/services/lnbitsHelpers.ts:719](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/services/lnbitsHelpers.ts#L719) | Cannot verify axios#default.post validateStatus |
 | 51 | `AXIOS-013` | [backend/tests/integration/lib/frontend/FrontendWithAuth.ts:89](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/tests/integration/lib/frontend/FrontendWithAuth.ts#L89) | Cannot verify axios#default.post validateStatus |
@@ -107,11 +108,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 65 | `EXPRESS-005` | [backend/src/app.ts:47](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/app.ts#L47) | Unresolved condition argument of express#default |
 | 66 | `EXPRESS-005` | [backend/src/app.ts:48](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/app.ts#L48) | Unresolved condition argument of express#default |
 | 67 | `EXPRESS-005` | [backend/src/app.ts:58](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/app.ts#L58) | Unresolved condition argument of express#default |
-| 68 | `EXPRESS-007` | [backend/src/api/cardLogos.ts:18](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/cardLogos.ts#L18) | Unresolved argument of express#Router |
-| 69 | `EXPRESS-007` | [backend/src/api/landingPages.ts:18](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/landingPages.ts#L18) | Unresolved argument of express#Router |
-| 70 | `EXPRESS-007` | [backend/src/api/set.ts:39](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/set.ts#L39) | Unresolved argument of express#Router |
-| 71 | `EXPRESS-007` | [backend/src/api/set.ts:72](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/set.ts#L72) | Unresolved argument of express#Router |
-| 72 | `EXPRESS-007` | [backend/src/api/set.ts:142](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/set.ts#L142) | Unresolved argument of express#Router |
+| 68 | `EXPRESS-007` | [backend/src/api/cardLogos.ts:18](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/cardLogos.ts#L18) | A condition decides whether express#Router runs |
+| 69 | `EXPRESS-007` | [backend/src/api/landingPages.ts:18](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/landingPages.ts#L18) | A condition decides whether express#Router runs |
+| 70 | `EXPRESS-007` | [backend/src/api/set.ts:39](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/set.ts#L39) | A condition decides whether express#Router runs |
+| 71 | `EXPRESS-007` | [backend/src/api/set.ts:72](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/set.ts#L72) | A condition decides whether express#Router runs |
+| 72 | `EXPRESS-007` | [backend/src/api/set.ts:142](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/set.ts#L142) | A condition decides whether express#Router runs |
 | 73 | `EXPRESS-022` | [backend/src/api/card.ts:112](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/card.ts#L112) | Unresolved argument of express#Router |
 | 74 | `EXPRESS-022` | [backend/src/api/invoice.ts:32](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/invoice.ts#L32) | Unresolved argument of express#Router |
 | 75 | `EXPRESS-022` | [backend/src/api/invoice.ts:249](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/api/invoice.ts#L249) | Unresolved argument of express#Router |
@@ -135,8 +136,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 93 | `VUE-007` | [frontend/src/main.ts:18](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/frontend/src/main.ts#L18) | Unresolved argument of vue#createApp |
 | 94 | `VUE-007` | [frontend/src/main.ts:19](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/frontend/src/main.ts#L19) | Unresolved argument of vue#createApp |
 | 95 | `VUE-010` | [frontend/src/modules/useSetSettingsFromUrl.ts:37](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/frontend/src/modules/useSetSettingsFromUrl.ts#L37) | Unresolved argument of vue#reactive |
-| 96 | `ZOD-056` | [backend/src/constants.ts:35](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/constants.ts#L35) | Cannot verify zod#default.string errorMap, invalid_type_error, required_error |
-| 97 | `ZOD-056` | [backend/src/constants.ts:60](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/constants.ts#L60) | Cannot verify zod#default.string errorMap, invalid_type_error, required_error |
+| 96 | `ZOD-056` | [backend/src/constants.ts:35](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/constants.ts#L35) | A condition decides whether zod#default.string runs |
+| 97 | `ZOD-056` | [backend/src/constants.ts:60](https://github.com/Satoshi-Engineering/tipcards/blob/ea4d1f83dbce9788ac47ff8655694f685bfd4ed1/backend/src/constants.ts#L60) | A condition decides whether zod#default.string runs |
 
 </details>
 
@@ -240,7 +241,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Satoshi-Engineering/tipcards.git

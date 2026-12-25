@@ -1,26 +1,26 @@
 # stackrb/ai
 
-The scan reported no problems. 84 of the 1,223 checks stayed open.
+The scan reported no problems. 84 of the 1,221 checks stayed open.
 
 | | |
 |---|---|
 | Project | [stackrb/ai](https://github.com/stackrb/ai), "Standalone AI translation service (NestJS + Ollama + PostgreSQL)" |
 | Commit | [`8e1b594`](https://github.com/stackrb/ai/tree/8e1b5947e9c0e94b5e7bd18659715faea20dc1b0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 421 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,223 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,221 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 943 | The code follows the rule |
 | Open | 84 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 196 | The rule does not concern this place or the installed version |
-| **Total** | **1,223** | |
+| Not applicable | 194 | The rule does not concern this place or the installed version |
+| **Total** | **1,221** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -138,7 +138,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.3 | 0 | 323 | 0 | 59 |
 | `@nestjs/core` | 12.5.1 | 0 | 193 | 70 | 8 |
 | `zod` | 4.6.7 | 0 | 192 | 1 | 0 |
-| `drizzle-orm` | 1.0.0-rc.5 | 0 | 0 | 0 | 82 |
+| `drizzle-orm` | 1.0.0-rc.5 | 0 | 0 | 0 | 80 |
 | `@tanstack/react-query` | 5.108.0 | 0 | 73 | 3 | 0 |
 | `pg` | 8.23.1 | 0 | 25 | 0 | 28 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 43 | 2 | 0 |
@@ -161,10 +161,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/platform-fastify` | 12.5.1 | 0 | 0 | 0 | 0 |
 | `@nestjs/terminus` | 12.2.0 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **943** | **84** | **196** |
+| **Total** | | **0** | **943** | **84** | **194** |
 
 <details>
-<summary>Results by rule (115 rules)</summary>
+<summary>Results by rule (114 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -173,7 +173,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 26 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 44 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 5 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 2 |
 | [`FASTIFY-011`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L909-L913) | 0 | 4 | 0 | 0 |
 | [`FASTIFY-013`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L693-L698) | 0 | 0 | 0 | 6 |
 | [`FASTIFY-014`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L693-L698) | 0 | 4 | 2 | 0 |
@@ -301,7 +300,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/stackrb/ai.git

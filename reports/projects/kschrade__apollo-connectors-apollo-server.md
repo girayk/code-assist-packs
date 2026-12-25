@@ -6,8 +6,8 @@ The scan reported no problems.
 |---|---|
 | Project | [kschrade/apollo-connectors-apollo-server](https://github.com/kschrade/apollo-connectors-apollo-server), "Generate a runnable Apollo Server from an Apollo Connectors schema" |
 | Commit | [`61567ec`](https://github.com/kschrade/apollo-connectors-apollo-server/tree/61567ec1577e0d5344af0b1c022ac843688c040b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 9 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -64,7 +64,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/kschrade/apollo-connectors-apollo-server.git

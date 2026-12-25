@@ -5,7 +5,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,src/MediaStream/Cache/services/rendition-store.service.ts,144,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/MediaStream/Cache/services/rendition-store.service.ts,161,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/MediaStream/Cache/services/rendition-store.service.ts,181,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/MediaStream/Cache/services/rendition-store.service.ts,193,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/MediaStream/Cache/services/rendition-store.service.ts,193,A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/MediaStream/Cache/services/rendition-store.service.ts,104,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/MediaStream/Cache/services/rendition-store.service.ts,133,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/MediaStream/Cache/services/rendition-store.service.ts,144,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
@@ -132,7 +132,7 @@ ioredis,IOREDIS-019,Passed,src/test/e2e/profile-photos.e2e-spec.ts,155,
 @nestjs/testing,NEST-TEST-002,Passed,src/test/e2e/profile-photos.e2e-spec.ts,131,
 @nestjs/testing,NEST-TEST-002,Passed,src/test/media-stream.module.spec.ts,16,
 rxjs,RXJS-007,Passed,src/MediaStream/HTTP/services/http-client.service.ts,180,
-rxjs,RXJS-008,Open,src/MediaStream/HTTP/services/http-client.service.ts,186,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,src/MediaStream/HTTP/services/http-client.service.ts,186,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,src/test/HTTP/services/http-client.service.spec.ts,78,
 rxjs,RXJS-008,Passed,src/test/HTTP/services/http-client.service.spec.ts,149,
 rxjs,RXJS-008,Passed,src/test/HTTP/services/http-client.service.spec.ts,162,

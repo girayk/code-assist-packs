@@ -1,7 +1,7 @@
 library,rule,outcome,file,line,reason
 bullmq,BULLMQ-002,Open,scripts/bench-cleanup.ts,19,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,src/shared/queue.ts,35,Unresolved argument of bullmq#Queue
-bullmq,BULLMQ-002,Open,src/worker/worker.ts,301,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,src/worker/worker.ts,301,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-003,Open,src/worker/worker.ts,253,Unresolved argument of bullmq#Worker
 bullmq,BULLMQ-003,Open,tests/integration/reconciler.test.ts,29,Unresolved argument of bullmq#Worker
 bullmq,BULLMQ-005,Open,scripts/inject-skew.ts,45,Cannot verify bullmq#Queue debounce
@@ -34,10 +34,10 @@ express,EXPRESS-005,Passed,src/api/server.ts,186,
 express,EXPRESS-005,Passed,tests/integration/rateLimit.test.ts,107,
 express,EXPRESS-007,Passed,src/api/server.ts,77,
 express,EXPRESS-007,Passed,src/api/server.ts,82,
-express,EXPRESS-007,Open,src/api/server.ts,85,Unresolved argument of express#default
+express,EXPRESS-007,Open,src/api/server.ts,85,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,src/api/server.ts,88,
-express,EXPRESS-007,Open,src/api/server.ts,91,Unresolved argument of express#default
-express,EXPRESS-007,Open,src/api/server.ts,94,Unresolved argument of express#default
+express,EXPRESS-007,Open,src/api/server.ts,91,A condition decides whether express#default runs
+express,EXPRESS-007,Open,src/api/server.ts,94,A condition decides whether express#default runs
 express,EXPRESS-007,Passed,src/api/server.ts,127,
 express,EXPRESS-007,Passed,src/api/server.ts,145,
 express,EXPRESS-007,Passed,src/api/server.ts,151,
@@ -57,18 +57,18 @@ express,EXPRESS-022,Passed,src/api/server.ts,148,
 express,EXPRESS-022,Passed,src/api/server.ts,175,
 express,EXPRESS-022,Passed,src/api/server.ts,181,
 express,EXPRESS-022,Open,tests/integration/rateLimit.test.ts,120,Unresolved argument of express#default
-ioredis,IOREDIS-009,Open,src/shared/redis.ts,62,Cannot verify ioredis#Redis protocol
-ioredis,IOREDIS-009,Open,src/shared/redis.ts,63,Cannot verify ioredis#Redis protocol
-ioredis,IOREDIS-010,Open,src/shared/redis.ts,62,Cannot verify ioredis#Redis sentinels
-ioredis,IOREDIS-010,Open,src/shared/redis.ts,63,Cannot verify ioredis#Redis sentinels
-ioredis,IOREDIS-011,Open,src/shared/redis.ts,62,Cannot verify ioredis#Redis name
-ioredis,IOREDIS-011,Open,src/shared/redis.ts,63,Cannot verify ioredis#Redis name
-ioredis,IOREDIS-016,Open,src/shared/redis.ts,62,Cannot verify ioredis#Redis retryStrategy
-ioredis,IOREDIS-016,Open,src/shared/redis.ts,63,Cannot verify ioredis#Redis retryStrategy
-ioredis,IOREDIS-017,Open,src/shared/redis.ts,62,Cannot verify ioredis#Redis maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,src/shared/redis.ts,63,Cannot verify ioredis#Redis maxRetriesPerRequest
-ioredis,IOREDIS-019,Open,src/shared/redis.ts,62,Cannot verify ioredis#Redis himportFieldsets
-ioredis,IOREDIS-019,Open,src/shared/redis.ts,63,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-009,Open,src/shared/redis.ts,62,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-009,Open,src/shared/redis.ts,63,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-010,Open,src/shared/redis.ts,62,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-010,Open,src/shared/redis.ts,63,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-011,Open,src/shared/redis.ts,62,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-011,Open,src/shared/redis.ts,63,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-016,Open,src/shared/redis.ts,62,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-016,Open,src/shared/redis.ts,63,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-017,Open,src/shared/redis.ts,62,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-017,Open,src/shared/redis.ts,63,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-019,Open,src/shared/redis.ts,62,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-019,Open,src/shared/redis.ts,63,A condition decides whether ioredis#Redis runs
 pg,PG-001,Passed,scripts/bench-cleanup.ts,28,
 pg,PG-001,Passed,scripts/events-check.ts,33,
 pg,PG-001,Passed,scripts/migrate.ts,21,
@@ -91,7 +91,7 @@ pg,PG-001,Passed,scripts/verify.ts,106,
 pg,PG-001,Passed,scripts/verify.ts,116,
 pg,PG-001,Passed,scripts/verify.ts,122,
 pg,PG-001,Passed,tests/helpers/testDb.ts,27,
-pg,PG-001,Open,tests/helpers/testDb.ts,29,Unresolved argument of pg#default.Client
+pg,PG-001,Open,tests/helpers/testDb.ts,29,A condition decides whether pg#default.Client runs
 pg,PG-001,Passed,tests/integration/reconciler.test.ts,38,
 pg,PG-001,Passed,tests/integration/reconciler.test.ts,47,
 pg,PG-001,Passed,tests/integration/reconciler.test.ts,48,
@@ -107,11 +107,11 @@ pg,PG-002,Passed,scripts/bench-db.ts,60,
 pg,PG-002,Passed,scripts/bench-db.ts,61,
 pg,PG-002,Passed,scripts/inject-skew.ts,38,
 pg,PG-002,Open,scripts/inject-skew.ts,50,Unresolved argument of pg#default.Pool
-pg,PG-002,Open,scripts/inject-skew.ts,68,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,scripts/inject-skew.ts,68,A condition decides whether pg#default.Pool runs
 pg,PG-002,Passed,scripts/inject-skew.ts,77,
 pg,PG-002,Passed,scripts/judge-corpus.ts,23,
 pg,PG-002,Passed,src/api/server.ts,104,
-pg,PG-002,Open,src/api/server.ts,116,Unresolved argument of pg#default.Pool
+pg,PG-002,Open,src/api/server.ts,116,A condition decides whether pg#default.Pool runs
 pg,PG-002,Passed,src/api/server.ts,154,
 pg,PG-002,Passed,src/worker/worker.ts,118,
 pg,PG-002,Passed,src/worker/worker.ts,125,
@@ -170,7 +170,7 @@ pg,PG-004,Passed,scripts/verify.ts,106,
 pg,PG-004,Passed,scripts/verify.ts,116,
 pg,PG-004,Passed,scripts/verify.ts,122,
 pg,PG-004,Passed,tests/helpers/testDb.ts,27,
-pg,PG-004,Open,tests/helpers/testDb.ts,29,Unresolved argument of pg#default.Client
+pg,PG-004,Open,tests/helpers/testDb.ts,29,A condition decides whether pg#default.Client runs
 pg,PG-004,Passed,tests/integration/reconciler.test.ts,38,
 pg,PG-004,Passed,tests/integration/reconciler.test.ts,47,
 pg,PG-004,Passed,tests/integration/reconciler.test.ts,48,
@@ -186,11 +186,11 @@ pg,PG-005,Passed,scripts/bench-db.ts,60,
 pg,PG-005,Passed,scripts/bench-db.ts,61,
 pg,PG-005,Passed,scripts/inject-skew.ts,38,
 pg,PG-005,Open,scripts/inject-skew.ts,50,Unresolved argument of pg#default.Pool
-pg,PG-005,Open,scripts/inject-skew.ts,68,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,scripts/inject-skew.ts,68,A condition decides whether pg#default.Pool runs
 pg,PG-005,Passed,scripts/inject-skew.ts,77,
 pg,PG-005,Passed,scripts/judge-corpus.ts,23,
 pg,PG-005,Passed,src/api/server.ts,104,
-pg,PG-005,Open,src/api/server.ts,116,Unresolved argument of pg#default.Pool
+pg,PG-005,Open,src/api/server.ts,116,A condition decides whether pg#default.Pool runs
 pg,PG-005,Passed,src/api/server.ts,154,
 pg,PG-005,Passed,src/worker/worker.ts,118,
 pg,PG-005,Passed,src/worker/worker.ts,125,
@@ -237,7 +237,7 @@ pg,PG-006,Passed,scripts/bench-db.ts,61,
 pg,PG-006,Passed,scripts/events-check.ts,33,
 pg,PG-006,Passed,scripts/inject-skew.ts,38,
 pg,PG-006,Open,scripts/inject-skew.ts,50,Unresolved argument of pg#default.Pool
-pg,PG-006,Open,scripts/inject-skew.ts,68,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,scripts/inject-skew.ts,68,A condition decides whether pg#default.Pool runs
 pg,PG-006,Passed,scripts/inject-skew.ts,77,
 pg,PG-006,Passed,scripts/judge-corpus.ts,23,
 pg,PG-006,Passed,scripts/migrate.ts,21,
@@ -260,7 +260,7 @@ pg,PG-006,Passed,scripts/verify.ts,106,
 pg,PG-006,Passed,scripts/verify.ts,116,
 pg,PG-006,Passed,scripts/verify.ts,122,
 pg,PG-006,Passed,src/api/server.ts,104,
-pg,PG-006,Open,src/api/server.ts,116,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,src/api/server.ts,116,A condition decides whether pg#default.Pool runs
 pg,PG-006,Passed,src/api/server.ts,154,
 pg,PG-006,Passed,src/worker/worker.ts,118,
 pg,PG-006,Passed,src/worker/worker.ts,125,
@@ -269,7 +269,7 @@ pg,PG-006,Passed,src/worker/worker.ts,190,
 pg,PG-006,Passed,src/worker/worker.ts,211,
 pg,PG-006,Passed,src/worker/worker.ts,274,
 pg,PG-006,Passed,tests/helpers/testDb.ts,27,
-pg,PG-006,Open,tests/helpers/testDb.ts,29,Unresolved argument of pg#default.Client
+pg,PG-006,Open,tests/helpers/testDb.ts,29,A condition decides whether pg#default.Client runs
 pg,PG-006,Passed,tests/integration/db.test.ts,26,
 pg,PG-006,Passed,tests/integration/db.test.ts,27,
 pg,PG-006,Passed,tests/integration/db.test.ts,28,
@@ -316,7 +316,7 @@ pg,PG-008,Not applicable,scripts/bench-db.ts,61,
 pg,PG-008,Not applicable,scripts/events-check.ts,33,
 pg,PG-008,Not applicable,scripts/inject-skew.ts,38,
 pg,PG-008,Open,scripts/inject-skew.ts,50,Cannot verify pg#default.Pool text
-pg,PG-008,Open,scripts/inject-skew.ts,68,Cannot verify pg#default.Pool text
+pg,PG-008,Open,scripts/inject-skew.ts,68,A condition decides whether pg#default.Pool runs
 pg,PG-008,Not applicable,scripts/inject-skew.ts,77,
 pg,PG-008,Not applicable,scripts/judge-corpus.ts,23,
 pg,PG-008,Not applicable,scripts/migrate.ts,21,
@@ -339,7 +339,7 @@ pg,PG-008,Not applicable,scripts/verify.ts,106,
 pg,PG-008,Not applicable,scripts/verify.ts,116,
 pg,PG-008,Not applicable,scripts/verify.ts,122,
 pg,PG-008,Not applicable,src/api/server.ts,104,
-pg,PG-008,Open,src/api/server.ts,116,Cannot verify pg#default.Pool text
+pg,PG-008,Open,src/api/server.ts,116,A condition decides whether pg#default.Pool runs
 pg,PG-008,Not applicable,src/api/server.ts,154,
 pg,PG-008,Not applicable,src/worker/worker.ts,118,
 pg,PG-008,Not applicable,src/worker/worker.ts,125,
@@ -348,7 +348,7 @@ pg,PG-008,Not applicable,src/worker/worker.ts,190,
 pg,PG-008,Not applicable,src/worker/worker.ts,211,
 pg,PG-008,Not applicable,src/worker/worker.ts,274,
 pg,PG-008,Not applicable,tests/helpers/testDb.ts,27,
-pg,PG-008,Open,tests/helpers/testDb.ts,29,Cannot verify pg#default.Client text
+pg,PG-008,Open,tests/helpers/testDb.ts,29,A condition decides whether pg#default.Client runs
 pg,PG-008,Not applicable,tests/integration/db.test.ts,26,
 pg,PG-008,Not applicable,tests/integration/db.test.ts,27,
 pg,PG-008,Not applicable,tests/integration/db.test.ts,28,
@@ -474,7 +474,7 @@ pg,PG-010,Passed,scripts/bench-db.ts,61,
 pg,PG-010,Passed,scripts/events-check.ts,33,
 pg,PG-010,Passed,scripts/inject-skew.ts,38,
 pg,PG-010,Open,scripts/inject-skew.ts,50,Unresolved argument of pg#default.Pool
-pg,PG-010,Open,scripts/inject-skew.ts,68,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,scripts/inject-skew.ts,68,A condition decides whether pg#default.Pool runs
 pg,PG-010,Passed,scripts/inject-skew.ts,77,
 pg,PG-010,Passed,scripts/judge-corpus.ts,23,
 pg,PG-010,Passed,scripts/migrate.ts,21,
@@ -497,7 +497,7 @@ pg,PG-010,Passed,scripts/verify.ts,106,
 pg,PG-010,Passed,scripts/verify.ts,116,
 pg,PG-010,Passed,scripts/verify.ts,122,
 pg,PG-010,Passed,src/api/server.ts,104,
-pg,PG-010,Open,src/api/server.ts,116,Unresolved argument of pg#default.Pool
+pg,PG-010,Open,src/api/server.ts,116,A condition decides whether pg#default.Pool runs
 pg,PG-010,Passed,src/api/server.ts,154,
 pg,PG-010,Passed,src/worker/worker.ts,118,
 pg,PG-010,Passed,src/worker/worker.ts,125,
@@ -506,7 +506,7 @@ pg,PG-010,Passed,src/worker/worker.ts,190,
 pg,PG-010,Passed,src/worker/worker.ts,211,
 pg,PG-010,Passed,src/worker/worker.ts,274,
 pg,PG-010,Passed,tests/helpers/testDb.ts,27,
-pg,PG-010,Open,tests/helpers/testDb.ts,29,Unresolved argument of pg#default.Client
+pg,PG-010,Open,tests/helpers/testDb.ts,29,A condition decides whether pg#default.Client runs
 pg,PG-010,Passed,tests/integration/db.test.ts,26,
 pg,PG-010,Passed,tests/integration/db.test.ts,27,
 pg,PG-010,Passed,tests/integration/db.test.ts,28,
@@ -609,11 +609,11 @@ pg,PG-019,Passed,scripts/bench-db.ts,60,
 pg,PG-019,Passed,scripts/bench-db.ts,61,
 pg,PG-019,Passed,scripts/inject-skew.ts,38,
 pg,PG-019,Open,scripts/inject-skew.ts,50,Unresolved argument of pg#default.Pool
-pg,PG-019,Open,scripts/inject-skew.ts,68,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,scripts/inject-skew.ts,68,A condition decides whether pg#default.Pool runs
 pg,PG-019,Passed,scripts/inject-skew.ts,77,
 pg,PG-019,Passed,scripts/judge-corpus.ts,23,
 pg,PG-019,Passed,src/api/server.ts,104,
-pg,PG-019,Open,src/api/server.ts,116,Unresolved argument of pg#default.Pool
+pg,PG-019,Open,src/api/server.ts,116,A condition decides whether pg#default.Pool runs
 pg,PG-019,Passed,src/api/server.ts,154,
 pg,PG-019,Passed,src/worker/worker.ts,118,
 pg,PG-019,Passed,src/worker/worker.ts,125,

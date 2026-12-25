@@ -1,26 +1,26 @@
 # NarraFork/NarraFork
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [NarraFork/NarraFork](https://github.com/NarraFork/NarraFork) |
 | Commit | [`f05db31`](https://github.com/NarraFork/NarraFork/tree/f05db310702e08387c10740864aa6fbd711d03ae) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 7,812 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 18,842 checks. A check is one rule applied to one place in the code.
+Code Assist made 18,703 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 6 | Code Assist found that the code breaks the rule |
-| Passed | 16,233 | The code follows the rule |
-| Open | 976 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,627 | The rule does not concern this place or the installed version |
-| **Total** | **18,842** | |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 16,131 | The code follows the rule |
+| Open | 980 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 1,591 | The rule does not concern this place or the installed version |
+| **Total** | **18,703** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,14 +28,14 @@ Every check is listed in [NarraFork__NarraFork.csv.gz](NarraFork__NarraFork.csv.
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 6 places
+### 1. Warning: `DRIZZLE-008`, 1 place
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -49,11 +49,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 975 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **976** | |
+| A value cannot be read with certainty | 914 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 66 | It is added in a way that the source does not show completely. |
+| **Total** | **980** | |
 
-To see all 976 open checks, filter [NarraFork__NarraFork.csv.gz](NarraFork__NarraFork.csv.gz) by the outcome `Open`.
+To see all 980 open checks, filter [NarraFork__NarraFork.csv.gz](NarraFork__NarraFork.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -65,17 +65,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 4,746 | 8 | 0 |
 | `@tanstack/react-query` | 5.108.7 | 0 | 3,857 | 571 | 0 |
 | `react-i18next` | 16.6.6 | 0 | 0 | 0 | 1,340 |
-| `drizzle-orm` | 0.45.4 | 6 | 1,098 | 133 | 0 |
+| `drizzle-orm` | 0.45.4 | 1 | 996 | 137 | 38 |
 | `react-dom` | 19.2.5 | 0 | 430 | 24 | 0 |
 | `@tanstack/react-router` | 1.168.23 | 0 | 332 | 101 | 0 |
-| `i18next` | 25.10.10 | 0 | 0 | 0 | 283 |
+| `i18next` | 25.10.10 | 0 | 0 | 0 | 209 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 10 | 0 | 2 |
 | `hono` | 5.0.1 | 0 | 4 | 0 | 2 |
 | `vite` | 8.4.2 | 0 | 3 | 0 | 0 |
-| **Total** | | **6** | **16,233** | **976** | **1,627** |
+| **Total** | | **1** | **16,131** | **980** | **1,591** |
 
 <details>
-<summary>Results by rule (103 rules)</summary>
+<summary>Results by rule (101 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -85,10 +85,9 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 5 | 46 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 51 | 11 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 11 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 6 | 151 | 68 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 113 | 73 | 38 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 315 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 87 | 7 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 64 | 1 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 26 | 0 | 0 |
 | [`HONO-002`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L114-L116) | 0 | 2 | 0 | 0 |
 | [`HONO-005`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jws.ts#L221-L222) | 0 | 2 | 0 | 0 |
@@ -96,12 +95,11 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 9 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 0 | 0 | 4 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 6 |
 | [`I18NEXT-009`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L666-L687) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 0 | 0 | 4 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 0 | 0 | 4 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 0 | 0 | 4 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 247 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 179 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 3 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 135 | 28 | 0 |
 | [`REACT-002`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L769-L775) | 0 | 1 | 0 | 0 |
@@ -199,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NarraFork/NarraFork.git

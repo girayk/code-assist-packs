@@ -1,12 +1,12 @@
 # AlessioBrillo/dominus
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [AlessioBrillo/dominus](https://github.com/AlessioBrillo/dominus), "Open-source decision-support engine for buying, reselling, and managing DNS domain portfolios — self-hosted community edition or managed DOMINUS Cloud" |
 | Commit | [`d7fbc7d`](https://github.com/AlessioBrillo/dominus/tree/d7fbc7d02e0f81caee9447bb14c1d7d153389ecf) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 1,134 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 6,674 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 5,617 | The code follows the rule |
-| Open | 360 | The source does not show enough to decide, so nothing is reported |
+| Open | 364 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 692 | The rule does not concern this place or the installed version |
 | **Total** | **6,674** | |
 
@@ -28,14 +28,14 @@ Every check is listed in [AlessioBrillo__dominus.csv.gz](AlessioBrillo__dominus.
 
 ## Findings
 
-### 1. Warning: `PG-006`, 5 places
+### 1. Warning: `PG-006`, 1 place
 
 | | |
 |---|---|
 | Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
 | Severity | Warning |
 | Library | `pg` 8.23.1 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
 
@@ -49,10 +49,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 360 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **360** | |
+| A value cannot be read with certainty | 288 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 76 | It is added in a way that the source does not show completely. |
+| **Total** | **364** | |
 
-To see all 360 open checks, filter [AlessioBrillo__dominus.csv.gz](AlessioBrillo__dominus.csv.gz) by the outcome `Open`.
+To see all 364 open checks, filter [AlessioBrillo__dominus.csv.gz](AlessioBrillo__dominus.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -68,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 513 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.15 | 0 | 279 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 115 | 0 | 0 |
-| `pg` | 8.23.1 | 5 | 36 | 10 | 0 |
+| `pg` | 8.23.1 | 1 | 36 | 14 | 0 |
 | `pino` | 10.4.0 | 0 | 0 | 20 | 1 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 10 | 0 | 2 |
 | `ioredis` | 6.2.0 | 0 | 1 | 5 | 1 |
@@ -80,7 +81,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **5,617** | **360** | **692** |
+| **Total** | | **1** | **5,617** | **364** | **692** |
 
 <details>
 <summary>Results by rule (127 rules)</summary>
@@ -121,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 5 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 5 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 5 | 0 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 0 | 4 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 5 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 5 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 5 | 0 |
@@ -232,7 +233,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AlessioBrillo/dominus.git

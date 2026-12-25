@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 176 checks stayed open.
 |---|---|
 | Project | [TNG/virtual-office](https://github.com/TNG/virtual-office) |
 | Commit | [`32f3d7c`](https://github.com/TNG/virtual-office/tree/32f3d7ceb5cab42250cb027df3c72154013ef010) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 104 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 176 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 83 | The code follows the rule |
+| Passed | 82 | The code follows the rule |
 | Open | 19 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 74 | The rule does not concern this place or the installed version |
+| Not applicable | 75 | The rule does not concern this place or the installed version |
 | **Total** | **176** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **19** | |
 
 <details>
@@ -40,24 +41,24 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-007` | [server/services/EventService.ts:30](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/EventService.ts#L30) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 2 | `AXIOS-007` | [server/services/ZoomWebhookService.ts:49](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/ZoomWebhookService.ts#L49) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 3 | `AXIOS-010` | [server/services/EventService.ts:30](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/EventService.ts#L30) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 4 | `AXIOS-010` | [server/services/ZoomWebhookService.ts:49](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/ZoomWebhookService.ts#L49) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 5 | `AXIOS-013` | [server/services/EventService.ts:30](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/EventService.ts#L30) | Cannot verify axios#default.post validateStatus |
-| 6 | `AXIOS-013` | [server/services/ZoomWebhookService.ts:49](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/ZoomWebhookService.ts#L49) | Cannot verify axios#default.post validateStatus |
-| 7 | `PASSPORT-002` | [server/express/middleware/ensureLoggedIn.ts:37](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/middleware/ensureLoggedIn.ts#L37) | Unresolved argument of passport#default.authenticate |
-| 8 | `PASSPORT-003` | [server/express/routes/AuthRoute.ts:44](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/routes/AuthRoute.ts#L44) | Unresolved argument of passport#default.use |
-| 9 | `PASSPORT-003` | [server/express/routes/AuthRoute.ts:60](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/routes/AuthRoute.ts#L60) | Unresolved argument of passport#default.use |
-| 10 | `PASSPORT-004` | [server/express/middleware/ensureLoggedIn.ts:37](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/middleware/ensureLoggedIn.ts#L37) | Cannot verify passport#default.authenticate session, keepSessionInfo, failWithError, authInfo |
+| 1 | `AXIOS-007` | [server/services/EventService.ts:30](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/EventService.ts#L30) | A condition decides whether axios#default.post runs |
+| 2 | `AXIOS-007` | [server/services/ZoomWebhookService.ts:49](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/ZoomWebhookService.ts#L49) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-010` | [server/services/EventService.ts:30](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/EventService.ts#L30) | A condition decides whether axios#default.post runs |
+| 4 | `AXIOS-010` | [server/services/ZoomWebhookService.ts:49](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/ZoomWebhookService.ts#L49) | A condition decides whether axios#default.post runs |
+| 5 | `AXIOS-013` | [server/services/EventService.ts:30](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/EventService.ts#L30) | A condition decides whether axios#default.post runs |
+| 6 | `AXIOS-013` | [server/services/ZoomWebhookService.ts:49](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/services/ZoomWebhookService.ts#L49) | A condition decides whether axios#default.post runs |
+| 7 | `PASSPORT-002` | [server/express/middleware/ensureLoggedIn.ts:37](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/middleware/ensureLoggedIn.ts#L37) | A condition decides whether passport#default.authenticate runs |
+| 8 | `PASSPORT-003` | [server/express/routes/AuthRoute.ts:44](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/routes/AuthRoute.ts#L44) | A condition decides whether passport#default.use runs |
+| 9 | `PASSPORT-003` | [server/express/routes/AuthRoute.ts:60](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/routes/AuthRoute.ts#L60) | A condition decides whether passport#default.use runs |
+| 10 | `PASSPORT-004` | [server/express/middleware/ensureLoggedIn.ts:37](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/middleware/ensureLoggedIn.ts#L37) | A condition decides whether passport#default.authenticate runs |
 | 11 | `PASSPORT-004` | [server/express/routes/AuthRoute.ts:77](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/routes/AuthRoute.ts#L77) | Cannot verify passport#default.authenticate session, keepSessionInfo, failWithError, authInfo |
-| 12 | `PASSPORT-005` | [server/express/middleware/ensureLoggedIn.ts:37](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/middleware/ensureLoggedIn.ts#L37) | Cannot verify passport#default.authenticate successRedirect, failureRedirect |
+| 12 | `PASSPORT-005` | [server/express/middleware/ensureLoggedIn.ts:37](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/middleware/ensureLoggedIn.ts#L37) | A condition decides whether passport#default.authenticate runs |
 | 13 | `PASSPORT-005` | [server/express/routes/AuthRoute.ts:77](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/routes/AuthRoute.ts#L77) | Cannot verify passport#default.authenticate successRedirect, failureRedirect |
 | 14 | `SOCKETIO-001` | [server/express/WebSocketController.ts:28](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L28) | Unresolved argument of socket.io#Server |
 | 15 | `SOCKETIO-001` | [server/express/WebSocketController.ts:31](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L31) | Unresolved argument of socket.io#Server |
 | 16 | `SOCKETIO-001` | [server/express/WebSocketController.ts:34](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L34) | Unresolved argument of socket.io#Server |
-| 17 | `SOCKETIO-001` | [server/express/WebSocketController.ts:51](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L51) | Unresolved argument of socket.io#Server |
-| 18 | `SOCKETIO-001` | [server/express/WebSocketController.ts:61](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L61) | Unresolved argument of socket.io#Server |
+| 17 | `SOCKETIO-001` | [server/express/WebSocketController.ts:51](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L51) | A condition decides whether socket.io#Server runs |
+| 18 | `SOCKETIO-001` | [server/express/WebSocketController.ts:61](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L61) | A condition decides whether socket.io#Server runs |
 | 19 | `SOCKETIO-004` | [server/express/WebSocketController.ts:39](https://github.com/TNG/virtual-office/blob/32f3d7ceb5cab42250cb027df3c72154013ef010/server/express/WebSocketController.ts#L39) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -75,7 +76,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `passport` | 0.7.0 | 0 | 6 | 7 | 0 |
 | `react` | 18.3.1 | 0 | 0 | 0 | 11 |
 | `@testing-library/react` | 16.3.3 | 0 | 9 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `socket.io` | 4.8.3 | 0 | 1 | 6 | 0 |
 | `cors` | 2.8.6 | 0 | 1 | 0 | 2 |
 | `@testing-library/user-event` | 14.6.15 | 0 | 1 | 0 | 0 |
@@ -83,7 +84,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 1 |
 | `vite` | 8.2.6 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **83** | **19** | **74** |
+| **Total** | | **0** | **82** | **19** | **75** |
 
 <details>
 <summary>Results by rule (58 rules)</summary>
@@ -145,7 +146,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 
@@ -166,7 +167,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TNG/virtual-office.git

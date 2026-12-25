@@ -25,11 +25,11 @@ drizzle-orm,DRIZZLE-003,Passed,src/server/db/schema/settings.ts,7,
 drizzle-orm,DRIZZLE-003,Passed,src/server/db/schema/settings.ts,41,
 drizzle-orm,DRIZZLE-006,Passed,src/server/workflows/nfse-generation.ts,64,
 drizzle-orm,DRIZZLE-006,Passed,src/server/workflows/nfse-generation.ts,105,
-drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,175,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,204,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,175,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,204,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,src/server/workflows/nfse-generation.ts,221,
-drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,254,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,273,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,254,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,src/server/workflows/nfse-generation.ts,273,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-012,Passed,src/server/workflows/nfse-generation.ts,37,
 drizzle-orm,DRIZZLE-012,Passed,src/server/workflows/nfse-generation.ts,37,
 drizzle-orm,DRIZZLE-012,Passed,src/server/workflows/nfse-generation.ts,47,
@@ -50,19 +50,8 @@ drizzle-orm,DRIZZLE-012,Passed,src/server/workflows/nfse-generation.ts,273,
 drizzle-orm,DRIZZLE-012,Passed,src/server/workflows/nfse-generation.ts,273,
 drizzle-orm,DRIZZLE-012,Passed,src/server/workflows/nfse-generation.ts,284,
 drizzle-orm,DRIZZLE-012,Passed,src/server/workflows/nfse-generation.ts,284,
-drizzle-orm,DRIZZLE-019,Passed,src/server/workflows/nfse-generation.ts,64,
-drizzle-orm,DRIZZLE-019,Passed,src/server/workflows/nfse-generation.ts,105,
-drizzle-orm,DRIZZLE-019,Passed,src/server/workflows/nfse-generation.ts,175,
-drizzle-orm,DRIZZLE-019,Passed,src/server/workflows/nfse-generation.ts,204,
-drizzle-orm,DRIZZLE-019,Passed,src/server/workflows/nfse-generation.ts,221,
-drizzle-orm,DRIZZLE-019,Passed,src/server/workflows/nfse-generation.ts,254,
-drizzle-orm,DRIZZLE-019,Passed,src/server/workflows/nfse-generation.ts,273,
 hono,HONO-016,Not applicable,src/server/index.ts,178,
 i18next,I18NEXT-001,Passed,src/client/lib/i18n.ts,8,
-i18next,I18NEXT-008,Passed,src/client/components/layout/UserMenu.tsx,174,
-i18next,I18NEXT-008,Passed,test/integration/i18n.spec.ts,24,
-i18next,I18NEXT-008,Passed,test/integration/i18n.spec.ts,48,
-i18next,I18NEXT-008,Passed,test/integration/i18n.spec.ts,54,
 react,REACT-001,Passed,test/integration/i18n.spec.ts,9,
 react,REACT-001,Passed,test/integration/i18n.spec.ts,31,
 react,REACT-001,Passed,test/integration/i18n.spec.ts,34,
@@ -238,12 +227,12 @@ stripe,STRIPE-018,Passed,src/server/services/billing.ts,120,
 @trpc/server,TRPC-010,Passed,src/server/routers/trpc/invoices.ts,150,
 @trpc/server,TRPC-010,Passed,src/server/routers/trpc/nfse.ts,58,
 @trpc/server,TRPC-010,Passed,src/server/routers/trpc/nfse.ts,64,
-@trpc/server,TRPC-010,Open,src/server/routers/trpc/nfse.ts,88,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/routers/trpc/referral.ts,34,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/routers/trpc/referral.ts,40,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,src/server/routers/trpc/nfse.ts,88,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/routers/trpc/referral.ts,34,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/routers/trpc/referral.ts,40,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,src/server/routers/trpc/referral.ts,46,
 @trpc/server,TRPC-010,Passed,src/server/routers/trpc/user.ts,73,
-@trpc/server,TRPC-010,Open,src/server/routers/trpc/user.ts,83,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,src/server/routers/trpc/user.ts,83,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,src/server/routers/trpc/user.ts,107,
 @trpc/server,TRPC-011,Passed,src/server/lib/trpc.ts,13,
 @trpc/server,TRPC-011,Passed,src/server/lib/trpc.ts,34,
@@ -264,12 +253,12 @@ stripe,STRIPE-018,Passed,src/server/services/billing.ts,120,
 @trpc/server,TRPC-011,Passed,src/server/routers/trpc/invoices.ts,150,
 @trpc/server,TRPC-011,Passed,src/server/routers/trpc/nfse.ts,58,
 @trpc/server,TRPC-011,Passed,src/server/routers/trpc/nfse.ts,64,
-@trpc/server,TRPC-011,Open,src/server/routers/trpc/nfse.ts,88,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/routers/trpc/referral.ts,34,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/routers/trpc/referral.ts,40,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,src/server/routers/trpc/nfse.ts,88,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/routers/trpc/referral.ts,34,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/routers/trpc/referral.ts,40,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,src/server/routers/trpc/referral.ts,46,
 @trpc/server,TRPC-011,Passed,src/server/routers/trpc/user.ts,73,
-@trpc/server,TRPC-011,Open,src/server/routers/trpc/user.ts,83,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,src/server/routers/trpc/user.ts,83,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,src/server/routers/trpc/user.ts,107,
 @trpc/server,TRPC-012,Passed,src/server/lib/trpc.ts,13,
 @trpc/server,TRPC-012,Passed,src/server/lib/trpc.ts,34,
@@ -290,17 +279,17 @@ stripe,STRIPE-018,Passed,src/server/services/billing.ts,120,
 @trpc/server,TRPC-012,Passed,src/server/routers/trpc/invoices.ts,150,
 @trpc/server,TRPC-012,Passed,src/server/routers/trpc/nfse.ts,58,
 @trpc/server,TRPC-012,Passed,src/server/routers/trpc/nfse.ts,64,
-@trpc/server,TRPC-012,Open,src/server/routers/trpc/nfse.ts,88,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/routers/trpc/referral.ts,34,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/routers/trpc/referral.ts,40,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,src/server/routers/trpc/nfse.ts,88,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/routers/trpc/referral.ts,34,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/routers/trpc/referral.ts,40,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,src/server/routers/trpc/referral.ts,46,
 @trpc/server,TRPC-012,Passed,src/server/routers/trpc/user.ts,73,
-@trpc/server,TRPC-012,Open,src/server/routers/trpc/user.ts,83,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,src/server/routers/trpc/user.ts,83,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,src/server/routers/trpc/user.ts,107,
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,44,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,44,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,44,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,44,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,44,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,44,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,44,
 vitest,VITEST-002,Not applicable,test/integration/auth-security.spec.ts,56,

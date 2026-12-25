@@ -1,26 +1,26 @@
 # AlexanderOI/oi-nestjs-template
 
-The scan reported no problems. 137 of the 895 checks stayed open.
+The scan reported no problems. 137 of the 894 checks stayed open.
 
 | | |
 |---|---|
 | Project | [AlexanderOI/oi-nestjs-template](https://github.com/AlexanderOI/oi-nestjs-template) |
 | Commit | [`9dd9bac`](https://github.com/AlexanderOI/oi-nestjs-template/tree/9dd9bac7972e8d7660c0549b468f679e5a4b0887) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 185 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 895 checks. A check is one rule applied to one place in the code.
+Code Assist made 894 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 725 | The code follows the rule |
 | Open | 137 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 33 | The rule does not concern this place or the installed version |
-| **Total** | **895** | |
+| Not applicable | 32 | The rule does not concern this place or the installed version |
+| **Total** | **894** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -192,7 +192,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.3.2 | 0 | 356 | 0 | 0 |
 | `@nestjs/throttler` | 6.8.0 | 0 | 28 | 0 | 0 |
 | `ioredis` | 6.1.1 | 0 | 1 | 16 | 2 |
-| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 15 |
+| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 14 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 14 |
 | `@nestjs/config` | 12.1.1 | 0 | 11 | 0 | 1 |
 | `@nestjs/testing` | 12.6.3 | 0 | 7 | 0 | 0 |
@@ -205,10 +205,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.0 | 0 | 0 | 0 | 0 |
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **725** | **137** | **33** |
+| **Total** | | **0** | **725** | **137** | **32** |
 
 <details>
-<summary>Results by rule (66 rules)</summary>
+<summary>Results by rule (65 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -216,7 +216,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 0 | 0 | 10 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 2 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 1 |
 | [`HELMET-002`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L352-L358) | 0 | 0 | 0 | 1 |
 | [`HELMET-005`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L186-L190) | 0 | 0 | 0 | 1 |
 | [`HELMET-006`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L205-L209) | 0 | 0 | 0 | 1 |
@@ -296,7 +295,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AlexanderOI/oi-nestjs-template.git

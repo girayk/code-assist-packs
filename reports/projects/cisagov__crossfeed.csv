@@ -232,9 +232,9 @@ jsonwebtoken,JWT-001,Passed,backend/test/util.ts,8,
 jsonwebtoken,JWT-002,Open,backend/src/api/auth.ts,175,Unresolved argument of jsonwebtoken#sign
 jsonwebtoken,JWT-002,Open,backend/test/util.ts,8,Unresolved argument of jsonwebtoken#sign
 jsonwebtoken,JWT-003,Open,backend/src/api/auth.ts,108,Unresolved argument of jsonwebtoken#verify
-jsonwebtoken,JWT-003,Open,backend/src/api/auth.ts,208,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-004,Passed,backend/src/api/auth.ts,108,
-jsonwebtoken,JWT-004,Open,backend/src/api/auth.ts,208,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-005,Passed,backend/package.json,1,
 jsonwebtoken,JWT-006,Passed,backend/src/api/auth.ts,175,
 jsonwebtoken,JWT-006,Passed,backend/test/util.ts,8,
@@ -243,23 +243,23 @@ jsonwebtoken,JWT-007,Passed,backend/test/util.ts,8,
 jsonwebtoken,JWT-008,Passed,backend/src/api/auth.ts,175,
 jsonwebtoken,JWT-008,Passed,backend/test/util.ts,8,
 jsonwebtoken,JWT-009,Open,backend/src/api/auth.ts,108,Cannot verify jsonwebtoken#verify algorithms
-jsonwebtoken,JWT-009,Open,backend/src/api/auth.ts,208,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-009,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-010,Open,backend/src/api/auth.ts,108,Cannot verify jsonwebtoken#verify nonce
-jsonwebtoken,JWT-010,Open,backend/src/api/auth.ts,208,Cannot verify jsonwebtoken#verify nonce
+jsonwebtoken,JWT-010,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-011,Passed,backend/src/api/auth.ts,175,
 jsonwebtoken,JWT-011,Passed,backend/test/util.ts,8,
 jsonwebtoken,JWT-012,Passed,backend/src/api/auth.ts,175,
 jsonwebtoken,JWT-012,Passed,backend/test/util.ts,8,
 jsonwebtoken,JWT-013,Open,backend/src/api/auth.ts,108,Cannot verify jsonwebtoken#verify clockTimestamp
-jsonwebtoken,JWT-013,Open,backend/src/api/auth.ts,208,Cannot verify jsonwebtoken#verify clockTimestamp
+jsonwebtoken,JWT-013,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-014,Open,backend/src/api/auth.ts,108,Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes
-jsonwebtoken,JWT-014,Open,backend/src/api/auth.ts,208,Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-015,Passed,backend/src/api/auth.ts,175,
 jsonwebtoken,JWT-015,Passed,backend/test/util.ts,8,
 jsonwebtoken,JWT-016,Open,backend/src/api/auth.ts,108,Cannot verify jsonwebtoken#verify algorithms
-jsonwebtoken,JWT-016,Open,backend/src/api/auth.ts,208,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-016,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-017,Open,backend/src/api/auth.ts,108,"Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore"
-jsonwebtoken,JWT-017,Open,backend/src/api/auth.ts,208,"Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,backend/src/api/auth.ts,208,A condition decides whether jsonwebtoken#verify runs
 nodemailer,NODEMAILER-001,Not applicable,backend/package.json,1,
 nodemailer,NODEMAILER-002,Not applicable,backend/src/api/helpers.ts,89,
 nodemailer,NODEMAILER-002,Not applicable,backend/src/api/helpers.ts,103,
@@ -320,6 +320,7 @@ pg,PG-001,Passed,backend/src/tasks/pesyncdb.ts,6638,
 pg,PG-003,Passed,backend/package.json,1,
 pg,PG-004,Open,backend/src/tasks/pesyncdb.ts,6632,Unresolved condition argument of pg#Client
 pg,PG-004,Open,backend/src/tasks/pesyncdb.ts,6638,Unresolved condition argument of pg#Client
+pg,PG-006,Open,backend/src/tasks/pesyncdb.ts,6632,Unresolved argument of pg#Client
 pg,PG-006,Open,backend/src/tasks/pesyncdb.ts,6638,Unresolved argument of pg#Client
 pg,PG-008,Open,backend/src/tasks/pesyncdb.ts,6632,Cannot verify pg#Client text
 pg,PG-008,Open,backend/src/tasks/pesyncdb.ts,6638,Cannot verify pg#Client text
@@ -503,4 +504,3 @@ supertest,SUPERTEST-003,Not applicable,backend/package.json,1,
 typeorm,TYPEORM-001,Not applicable,backend/package.json,1,
 typeorm,TYPEORM-002,Not applicable,backend/src/models/connection.ts,22,
 typeorm,TYPEORM-002,Not applicable,backend/src/tasks/checkUserExpiration.ts,130,
-pg,PG-006,Failed,,,location withheld

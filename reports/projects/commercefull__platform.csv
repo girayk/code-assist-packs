@@ -26,11 +26,11 @@ axios,AXIOS-011,Passed,tests/integration/testUtils.ts,47,
 cors,CORS-001,Passed,package.json,1,
 cors,CORS-002,Open,boot/createApp.ts,270,Cannot verify cors#default origin
 cors,CORS-003,Passed,boot/createApp.ts,270,
-express,EXPRESS-001,Open,boot/routes.ts,212,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,boot/routes.ts,212,A condition decides whether express#default.static runs
 express,EXPRESS-001,Passed,boot/staticFiles.ts,16,
 express,EXPRESS-001,Passed,boot/staticFiles.ts,27,
 express,EXPRESS-001,Passed,boot/staticFiles.ts,38,
-express,EXPRESS-001,Open,boot/staticFiles.ts,52,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,boot/staticFiles.ts,52,A condition decides whether express#default.static runs
 express,EXPRESS-001,Passed,boot/staticFiles.ts,66,
 express,EXPRESS-001,Passed,boot/staticFiles.ts,73,
 express,EXPRESS-002,Passed,package.json,1,
@@ -41,7 +41,7 @@ express,EXPRESS-005,Passed,boot/createApp.ts,270,
 express,EXPRESS-005,Passed,boot/createApp.ts,271,
 express,EXPRESS-005,Passed,boot/createApp.ts,322,
 express,EXPRESS-005,Open,boot/createApp.ts,323,Unresolved condition argument of express#default
-express,EXPRESS-005,Open,boot/createApp.ts,327,Unresolved argument of express#default
+express,EXPRESS-005,Open,boot/createApp.ts,327,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,boot/createApp.ts,405,
 express,EXPRESS-005,Passed,boot/createApp.ts,413,
 express,EXPRESS-005,Passed,boot/createApp.ts,421,
@@ -65,17 +65,17 @@ express,EXPRESS-017,Passed,boot/createApp.ts,437,
 express,EXPRESS-017,Passed,boot/routes.ts,90,
 express,EXPRESS-017,Open,libs/http/expressAdapter.ts,9,Cannot verify express#default.raw verify
 express,EXPRESS-018,Passed,boot/createApp.ts,421,
-express,EXPRESS-019,Open,boot/routes.ts,212,Cannot verify express#default.static setHeaders
+express,EXPRESS-019,Open,boot/routes.ts,212,A condition decides whether express#default.static runs
 express,EXPRESS-019,Passed,boot/staticFiles.ts,16,
 express,EXPRESS-019,Passed,boot/staticFiles.ts,27,
 express,EXPRESS-019,Passed,boot/staticFiles.ts,38,
-express,EXPRESS-019,Open,boot/staticFiles.ts,52,Cannot verify express#default.static setHeaders
+express,EXPRESS-019,Open,boot/staticFiles.ts,52,A condition decides whether express#default.static runs
 express,EXPRESS-019,Passed,boot/staticFiles.ts,66,
 express,EXPRESS-019,Not applicable,boot/staticFiles.ts,73,
 express,EXPRESS-022,Passed,boot/createApp.ts,277,
 express,EXPRESS-022,Passed,boot/createApp.ts,278,
 express,EXPRESS-022,Passed,boot/createApp.ts,282,
-express,EXPRESS-022,Open,boot/createApp.ts,292,Unresolved argument of express#default
+express,EXPRESS-022,Open,boot/createApp.ts,292,A condition decides whether express#default runs
 express,EXPRESS-022,Open,libs/search/searchRouter.ts,28,Unresolved argument of express#default.Router
 express,EXPRESS-022,Open,libs/search/searchRouter.ts,29,Unresolved argument of express#default.Router
 express,EXPRESS-022,Passed,libs/search/searchRouter.ts,35,
@@ -1476,15 +1476,15 @@ graphql,GRAPHQL-014,Passed,libs/graphqlAuth.ts,41,
 graphql,GRAPHQL-014,Passed,libs/graphqlAuth.ts,47,
 graphql,GRAPHQL-014,Passed,libs/graphqlAuth.ts,68,
 graphql,GRAPHQL-014,Passed,libs/graphqlAuth.ts,82,
-graphql,GRAPHQL-014,Open,libs/graphqlSecurity.ts,100,Unresolved argument of graphql#GraphQLError
-graphql,GRAPHQL-014,Open,libs/graphqlSecurity.ts,182,Unresolved argument of graphql#GraphQLError
+graphql,GRAPHQL-014,Open,libs/graphqlSecurity.ts,100,A condition decides whether graphql#GraphQLError runs
+graphql,GRAPHQL-014,Open,libs/graphqlSecurity.ts,182,A condition decides whether graphql#GraphQLError runs
 graphql,GRAPHQL-015,Passed,libs/graphqlAuth.ts,27,
 graphql,GRAPHQL-015,Passed,libs/graphqlAuth.ts,41,
 graphql,GRAPHQL-015,Passed,libs/graphqlAuth.ts,47,
 graphql,GRAPHQL-015,Passed,libs/graphqlAuth.ts,68,
 graphql,GRAPHQL-015,Passed,libs/graphqlAuth.ts,82,
-graphql,GRAPHQL-015,Open,libs/graphqlSecurity.ts,100,Cannot verify graphql#GraphQLError originalError
-graphql,GRAPHQL-015,Open,libs/graphqlSecurity.ts,182,Cannot verify graphql#GraphQLError originalError
+graphql,GRAPHQL-015,Open,libs/graphqlSecurity.ts,100,A condition decides whether graphql#GraphQLError runs
+graphql,GRAPHQL-015,Open,libs/graphqlSecurity.ts,182,A condition decides whether graphql#GraphQLError runs
 graphql,GRAPHQL-016,Passed,libs/graphqlSecurity.test.ts,46,
 graphql,GRAPHQL-016,Passed,libs/graphqlSecurity.test.ts,55,
 graphql,GRAPHQL-016,Passed,libs/graphqlSecurity.test.ts,63,
@@ -1523,24 +1523,24 @@ helmet,HELMET-017,Passed,boot/createApp.ts,197,
 i18next,I18NEXT-001,Passed,boot/createApp.ts,344,
 i18next,I18NEXT-006,Passed,package.json,1,
 ioredis,IOREDIS-004,Passed,package.json,1,
-ioredis,IOREDIS-009,Open,libs/redisClient.ts,66,Cannot verify ioredis#default protocol
-ioredis,IOREDIS-009,Open,libs/redisClient.ts,68,Cannot verify ioredis#default protocol
-ioredis,IOREDIS-009,Open,libs/redisClient.ts,73,Cannot verify ioredis#default protocol
-ioredis,IOREDIS-010,Open,libs/redisClient.ts,66,Cannot verify ioredis#default sentinels
-ioredis,IOREDIS-010,Open,libs/redisClient.ts,68,Cannot verify ioredis#default sentinels
-ioredis,IOREDIS-010,Open,libs/redisClient.ts,73,Cannot verify ioredis#default sentinels
-ioredis,IOREDIS-011,Open,libs/redisClient.ts,66,Cannot verify ioredis#default name
-ioredis,IOREDIS-011,Open,libs/redisClient.ts,68,Cannot verify ioredis#default name
-ioredis,IOREDIS-011,Open,libs/redisClient.ts,73,Cannot verify ioredis#default name
-ioredis,IOREDIS-016,Open,libs/redisClient.ts,66,Cannot verify ioredis#default retryStrategy
-ioredis,IOREDIS-016,Open,libs/redisClient.ts,68,Cannot verify ioredis#default retryStrategy
-ioredis,IOREDIS-016,Open,libs/redisClient.ts,73,Cannot verify ioredis#default retryStrategy
-ioredis,IOREDIS-017,Open,libs/redisClient.ts,66,Cannot verify ioredis#default maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,libs/redisClient.ts,68,Cannot verify ioredis#default maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,libs/redisClient.ts,73,Cannot verify ioredis#default maxRetriesPerRequest
-ioredis,IOREDIS-019,Open,libs/redisClient.ts,66,Cannot verify ioredis#default himportFieldsets
-ioredis,IOREDIS-019,Open,libs/redisClient.ts,68,Cannot verify ioredis#default himportFieldsets
-ioredis,IOREDIS-019,Open,libs/redisClient.ts,73,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-009,Open,libs/redisClient.ts,66,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-009,Open,libs/redisClient.ts,68,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-009,Open,libs/redisClient.ts,73,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-010,Open,libs/redisClient.ts,66,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-010,Open,libs/redisClient.ts,68,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-010,Open,libs/redisClient.ts,73,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-011,Open,libs/redisClient.ts,66,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-011,Open,libs/redisClient.ts,68,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-011,Open,libs/redisClient.ts,73,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-016,Open,libs/redisClient.ts,66,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-016,Open,libs/redisClient.ts,68,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-016,Open,libs/redisClient.ts,73,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-017,Open,libs/redisClient.ts,66,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-017,Open,libs/redisClient.ts,68,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-017,Open,libs/redisClient.ts,73,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-019,Open,libs/redisClient.ts,66,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-019,Open,libs/redisClient.ts,68,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-019,Open,libs/redisClient.ts,73,A condition decides whether ioredis#default runs
 jsonwebtoken,JWT-001,Passed,libs/jwt.ts,43,
 jsonwebtoken,JWT-002,Open,libs/jwt.ts,43,Unresolved condition argument of jsonwebtoken#default.sign
 jsonwebtoken,JWT-003,Open,libs/jwt.ts,47,Unresolved argument of jsonwebtoken#default.verify

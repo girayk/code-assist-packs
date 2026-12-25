@@ -6,8 +6,8 @@ The scan reported no problems. 37 of the 200 checks stayed open.
 |---|---|
 | Project | [jins-coder/uReact](https://github.com/jins-coder/uReact), "A developer-first reactive framework built on top of React to eliminate hook boilerplate and simplify state, forms, and async flows." |
 | Commit | [`65db4a4`](https://github.com/jins-coder/uReact/tree/65db4a409c4c526cdc7aac4873f95ec3c22be24b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 110 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 37 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | **Total** | **37** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-005` | [src/system/actions/helpers.ts:92](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/helpers.ts#L92) | Unresolved argument of react#useContext |
+| 1 | `REACT-005` | [src/system/actions/helpers.ts:92](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/helpers.ts#L92) | A condition decides whether react#useContext runs |
 | 2 | `REACT-013` | [src/system/components/DevTools.tsx:41](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/components/DevTools.tsx#L41) | Unresolved argument of react#useSyncExternalStore |
 | 3 | `REACT-013` | [src/system/components/SignalValue.tsx:22](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/components/SignalValue.tsx#L22) | Unresolved argument of react#useSyncExternalStore |
 | 4 | `REACT-013` | [src/system/core/history.ts:152](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/core/history.ts#L152) | Unresolved argument of react#useSyncExternalStore |
@@ -61,22 +62,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 19 | `REACT-018` | [src/system/core/effect.ts:49](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/core/effect.ts#L49) | Unresolved argument of react#useEffect |
 | 20 | `REACT-018` | [src/system/core/state.ts:416](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/core/state.ts#L416) | Unresolved argument of react#useMemo |
 | 21 | `REACT-018` | [src/system/hooks/useAsync.ts:145](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/hooks/useAsync.ts#L145) | Unresolved argument of react#useEffect |
-| 22 | `REACT-DOM-001` | [src/projects/docs-portal/main.tsx:8](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/projects/docs-portal/main.tsx#L8) | Unresolved argument of react-dom/client#default.createRoot |
-| 23 | `REACT-DOM-013` | [src/system/actions/resources.ts:91](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L91) | Unresolved argument of react-dom#prefetchDNS |
-| 24 | `REACT-DOM-014` | [src/system/actions/resources.ts:105](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L105) | Unresolved argument of react-dom#preconnect |
-| 25 | `REACT-DOM-015` | [src/system/actions/resources.ts:54](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L54) | Unresolved argument of react-dom#preload |
-| 26 | `REACT-DOM-016` | [src/system/actions/resources.ts:54](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L54) | Unresolved argument of react-dom#preload |
-| 27 | `REACT-DOM-017` | [src/system/actions/resources.ts:120](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L120) | Unresolved argument of react-dom#preloadModule |
-| 28 | `REACT-DOM-018` | [src/system/actions/resources.ts:70](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L70) | Unresolved argument of react-dom#preinit |
-| 29 | `REACT-DOM-019` | [src/system/actions/resources.ts:70](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L70) | Unresolved argument of react-dom#preinit |
-| 30 | `REACT-DOM-020` | [src/system/actions/resources.ts:134](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L134) | Unresolved argument of react-dom#preinitModule |
-| 31 | `REACT-DOM-021` | [src/system/actions/helpers.ts:36](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/helpers.ts#L36) | Unresolved argument of react-dom#requestFormReset |
-| 32 | `REACT-DOM-022` | [src/system/actions/resources.ts:105](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L105) | Unresolved argument of react-dom#preconnect |
-| 33 | `REACT-DOM-023` | [src/system/actions/resources.ts:120](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L120) | Unresolved argument of react-dom#preloadModule |
-| 34 | `REACT-DOM-024` | [src/system/actions/resources.ts:134](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L134) | Unresolved argument of react-dom#preinitModule |
-| 35 | `REACT-DOM-025` | [src/system/actions/resources.ts:54](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L54) | Cannot verify react-dom#preload as |
-| 36 | `REACT-DOM-026` | [src/system/actions/resources.ts:70](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L70) | Cannot verify react-dom#preinit as |
-| 37 | `REACT-DOM-028` | [src/system/actions/resources.ts:134](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L134) | Cannot verify react-dom#preinitModule as |
+| 22 | `REACT-DOM-001` | [src/projects/docs-portal/main.tsx:8](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/projects/docs-portal/main.tsx#L8) | A condition decides whether react-dom/client#default.createRoot runs |
+| 23 | `REACT-DOM-013` | [src/system/actions/resources.ts:91](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L91) | A condition decides whether react-dom#prefetchDNS runs |
+| 24 | `REACT-DOM-014` | [src/system/actions/resources.ts:105](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L105) | A condition decides whether react-dom#preconnect runs |
+| 25 | `REACT-DOM-015` | [src/system/actions/resources.ts:54](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L54) | A condition decides whether react-dom#preload runs |
+| 26 | `REACT-DOM-016` | [src/system/actions/resources.ts:54](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L54) | A condition decides whether react-dom#preload runs |
+| 27 | `REACT-DOM-017` | [src/system/actions/resources.ts:120](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L120) | A condition decides whether react-dom#preloadModule runs |
+| 28 | `REACT-DOM-018` | [src/system/actions/resources.ts:70](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L70) | A condition decides whether react-dom#preinit runs |
+| 29 | `REACT-DOM-019` | [src/system/actions/resources.ts:70](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L70) | A condition decides whether react-dom#preinit runs |
+| 30 | `REACT-DOM-020` | [src/system/actions/resources.ts:134](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L134) | A condition decides whether react-dom#preinitModule runs |
+| 31 | `REACT-DOM-021` | [src/system/actions/helpers.ts:36](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/helpers.ts#L36) | A condition decides whether react-dom#requestFormReset runs |
+| 32 | `REACT-DOM-022` | [src/system/actions/resources.ts:105](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L105) | A condition decides whether react-dom#preconnect runs |
+| 33 | `REACT-DOM-023` | [src/system/actions/resources.ts:120](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L120) | A condition decides whether react-dom#preloadModule runs |
+| 34 | `REACT-DOM-024` | [src/system/actions/resources.ts:134](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L134) | A condition decides whether react-dom#preinitModule runs |
+| 35 | `REACT-DOM-025` | [src/system/actions/resources.ts:54](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L54) | A condition decides whether react-dom#preload runs |
+| 36 | `REACT-DOM-026` | [src/system/actions/resources.ts:70](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L70) | A condition decides whether react-dom#preinit runs |
+| 37 | `REACT-DOM-028` | [src/system/actions/resources.ts:134](https://github.com/jins-coder/uReact/blob/65db4a409c4c526cdc7aac4873f95ec3c22be24b/src/system/actions/resources.ts#L134) | A condition decides whether react-dom#preinitModule runs |
 
 </details>
 
@@ -144,7 +145,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jins-coder/uReact.git

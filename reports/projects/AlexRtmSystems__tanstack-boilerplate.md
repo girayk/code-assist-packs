@@ -6,8 +6,8 @@ The scan reported no problems. 29 of the 135 checks stayed open.
 |---|---|
 | Project | [AlexRtmSystems/tanstack-boilerplate](https://github.com/AlexRtmSystems/tanstack-boilerplate) |
 | Commit | [`a322c99`](https://github.com/AlexRtmSystems/tanstack-boilerplate/tree/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 92 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **29** | |
 
 <details>
@@ -41,10 +42,10 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [src/server/auth.ts:17](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/server/auth.ts#L17) | Cannot verify better-auth#betterAuth secret |
-| 2 | `DATEFNS-008` | [src/components/ui/date-picker.tsx:46](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/components/ui/date-picker.tsx#L46) | Unresolved argument of date-fns#format |
-| 3 | `REACT-002` | [src/components/props-provider.tsx:13](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/components/props-provider.tsx#L13) | Unresolved argument of react#cloneElement |
-| 4 | `REACT-007` | [src/router.ts:73](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/router.ts#L73) | Unresolved argument of react#lazy |
-| 5 | `REACT-007` | [src/router.ts:79](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/router.ts#L79) | Unresolved argument of react#lazy |
+| 2 | `DATEFNS-008` | [src/components/ui/date-picker.tsx:46](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/components/ui/date-picker.tsx#L46) | A condition decides whether date-fns#format runs |
+| 3 | `REACT-002` | [src/components/props-provider.tsx:13](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/components/props-provider.tsx#L13) | A condition decides whether react#cloneElement runs |
+| 4 | `REACT-007` | [src/router.ts:73](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/router.ts#L73) | A condition decides whether react#lazy runs |
+| 5 | `REACT-007` | [src/router.ts:79](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/router.ts#L79) | A condition decides whether react#lazy runs |
 | 6 | `TQ-QUERY-003` | [src/services/auth.query.ts:13](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/services/auth.query.ts#L13) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
 | 7 | `TQ-QUERY-003` | [src/services/i18n.query.ts:12](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/services/i18n.query.ts#L12) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
 | 8 | `TQ-QUERY-003` | [src/services/preference.query.ts:13](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/services/preference.query.ts#L13) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
@@ -64,10 +65,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 22 | `TQ-QUERY-017` | [src/services/i18n.query.ts:12](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/services/i18n.query.ts#L12) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
 | 23 | `TQ-QUERY-017` | [src/services/preference.query.ts:13](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/services/preference.query.ts#L13) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
 | 24 | `TQ-ROUTER-004` | [src/router.ts:27](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/router.ts#L27) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 25 | `TQ-ROUTER-008` | [src/routes/admin.tsx:15](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/admin.tsx#L15) | Unresolved argument of @tanstack/react-router#redirect |
-| 26 | `TQ-ROUTER-008` | [src/routes/auth.tsx:21](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/auth.tsx#L21) | Unresolved argument of @tanstack/react-router#redirect |
-| 27 | `TQ-ROUTER-008` | [src/routes/auth.tsx:27](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/auth.tsx#L27) | Unresolved argument of @tanstack/react-router#redirect |
-| 28 | `TQ-ROUTER-008` | [src/routes/user.tsx:15](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/user.tsx#L15) | Unresolved argument of @tanstack/react-router#redirect |
+| 25 | `TQ-ROUTER-008` | [src/routes/admin.tsx:15](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/admin.tsx#L15) | A condition decides whether @tanstack/react-router#redirect runs |
+| 26 | `TQ-ROUTER-008` | [src/routes/auth.tsx:21](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/auth.tsx#L21) | A condition decides whether @tanstack/react-router#redirect runs |
+| 27 | `TQ-ROUTER-008` | [src/routes/auth.tsx:27](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/auth.tsx#L27) | A condition decides whether @tanstack/react-router#redirect runs |
+| 28 | `TQ-ROUTER-008` | [src/routes/user.tsx:15](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/routes/user.tsx#L15) | A condition decides whether @tanstack/react-router#redirect runs |
 | 29 | `TQ-ROUTER-017` | [src/components/ui/link.tsx:23](https://github.com/AlexRtmSystems/tanstack-boilerplate/blob/a322c99c93dfa0b489484f0b0aa43e5d77bbb47b/src/components/ui/link.tsx#L23) | Cannot verify @tanstack/react-router#Link preload |
 
 </details>
@@ -170,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AlexRtmSystems/tanstack-boilerplate.git

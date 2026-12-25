@@ -1,26 +1,26 @@
 # golemui/golemui
 
-The scan reported no problems. 4 of the 266 checks stayed open.
+The scan reported no problems. 4 of the 263 checks stayed open.
 
 | | |
 |---|---|
 | Project | [golemui/golemui](https://github.com/golemui/golemui) |
 | Commit | [`b2977e4`](https://github.com/golemui/golemui/tree/b2977e4c633807853206b4e49a2a630f978155f3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,067 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 266 checks. A check is one rule applied to one place in the code.
+Code Assist made 263 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 29 | The code follows the rule |
 | Open | 4 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 233 | The rule does not concern this place or the installed version |
-| **Total** | **266** | |
+| Not applicable | 230 | The rule does not concern this place or the installed version |
+| **Total** | **263** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -57,24 +57,23 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.0.0 | 0 | 21 | 2 | 0 |
 | `@vitejs/plugin-react` | 4.7.0 | 0 | 0 | 0 | 12 |
 | `vue` | 3.5.42 | 0 | 6 | 2 | 0 |
-| `i18next` | 25.10.10 | 0 | 0 | 0 | 3 |
 | `react-dom` | 19.0.0 | 0 | 2 | 0 | 0 |
 | `vitest` | 4.1.9 | 0 | 0 | 0 | 2 |
 | `@tanstack/react-router` | 1.170.44 | 0 | 0 | 0 | 0 |
 | `astro` | 7.2.10 | 0 | 0 | 0 | 0 |
+| `i18next` | 25.10.10 | 0 | 0 | 0 | 0 |
 | `nuxt` | 4.4.8 | 0 | 0 | 0 | 0 |
 | `react-router` | 7.18.2 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.5 | 0 | 0 | 0 | 0 |
 | `zod` | 4.3.6 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **29** | **4** | **233** |
+| **Total** | | **0** | **29** | **4** | **230** |
 
 <details>
-<summary>Results by rule (19 rules)</summary>
+<summary>Results by rule (18 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 3 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 108 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 0 | 108 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 2 | 2 | 0 |
@@ -112,7 +111,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/golemui/golemui.git

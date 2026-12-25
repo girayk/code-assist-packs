@@ -6,8 +6,8 @@ The scan reported no problems. 72 of the 319 checks stayed open.
 |---|---|
 | Project | [fringe4life/van-life](https://github.com/fringe4life/van-life) |
 | Commit | [`bd87304`](https://github.com/fringe4life/van-life/tree/bd873042cd2deea85b7c4e274eabc13d8666cb69) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 465 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 72 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **72** | |
 
 <details>
@@ -42,17 +43,17 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [app/lib/auth.server.ts:15](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/lib/auth.server.ts#L15) | Cannot verify better-auth/minimal#betterAuth secret |
 | 2 | `REACT-006` | [app/theme/theme.ts:37](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/theme/theme.ts#L37) | Unresolved argument of react#use |
-| 3 | `REACT-007` | [app/features/host/components/money-timeline/lazy-money-timeline.tsx:37](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/features/host/components/money-timeline/lazy-money-timeline.tsx#L37) | Unresolved argument of react#lazy |
-| 4 | `REACT-009` | [app/pagination/components/pagination-offset-transition.tsx:95](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/pagination/components/pagination-offset-transition.tsx#L95) | Unresolved argument of react#startTransition |
-| 5 | `REACT-ROUTER-008` | [app/middleware/functions/auth-middleware.ts:20](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/middleware/functions/auth-middleware.ts#L20) | Unresolved argument of react-router#redirect |
-| 6 | `REACT-ROUTER-008` | [app/routes/auth/login.tsx:48](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/auth/login.tsx#L48) | Unresolved argument of react-router#redirect |
+| 3 | `REACT-007` | [app/features/host/components/money-timeline/lazy-money-timeline.tsx:37](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/features/host/components/money-timeline/lazy-money-timeline.tsx#L37) | A condition decides whether react#lazy runs |
+| 4 | `REACT-009` | [app/pagination/components/pagination-offset-transition.tsx:95](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/pagination/components/pagination-offset-transition.tsx#L95) | A condition decides whether react#startTransition runs |
+| 5 | `REACT-ROUTER-008` | [app/middleware/functions/auth-middleware.ts:20](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/middleware/functions/auth-middleware.ts#L20) | A condition decides whether react-router#redirect runs |
+| 6 | `REACT-ROUTER-008` | [app/routes/auth/login.tsx:48](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/auth/login.tsx#L48) | A condition decides whether react-router#redirect runs |
 | 7 | `REACT-ROUTER-008` | [app/routes/auth/login.tsx:107](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/auth/login.tsx#L107) | Unresolved argument of react-router#replace |
 | 8 | `REACT-ROUTER-008` | [app/routes/auth/sign-out.ts:36](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/auth/sign-out.ts#L36) | Unresolved argument of react-router#replace |
 | 9 | `REACT-ROUTER-008` | [app/routes/auth/sign-up.tsx:45](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/auth/sign-up.tsx#L45) | Unresolved argument of react-router#redirect |
-| 10 | `REACT-ROUTER-008` | [app/routes/host/host.tsx:109](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/host/host.tsx#L109) | Unresolved argument of react-router#redirect |
+| 10 | `REACT-ROUTER-008` | [app/routes/host/host.tsx:109](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/host/host.tsx#L109) | A condition decides whether react-router#redirect runs |
 | 11 | `REACT-ROUTER-008` | [app/routes/host/rentals/rental-detail.tsx:104](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/host/rentals/rental-detail.tsx#L104) | Unresolved argument of react-router#redirect |
 | 12 | `REACT-ROUTER-008` | [app/routes/host/rentals/return-rental.tsx:129](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/routes/host/rentals/return-rental.tsx#L129) | Unresolved argument of react-router#redirect |
-| 13 | `REACT-ROUTER-009` | [app/features/vans/photos-ingest.server.ts:65](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/features/vans/photos-ingest.server.ts#L65) | Unresolved argument of react-router#data |
+| 13 | `REACT-ROUTER-009` | [app/features/vans/photos-ingest.server.ts:65](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/features/vans/photos-ingest.server.ts#L65) | A condition decides whether react-router#data runs |
 | 14 | `REACT-ROUTER-010` | [app/components/outcome-state/outcome-state.test.tsx:17](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/components/outcome-state/outcome-state.test.tsx#L17) | Cannot verify react-router#RouterProvider router |
 | 15 | `REACT-ROUTER-010` | [app/features/host/components/van-form.test.tsx:30](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/features/host/components/van-form.test.tsx#L30) | Cannot verify react-router#RouterProvider router |
 | 16 | `REACT-ROUTER-010` | [app/navigation/components/theme-toggle.test.tsx:40](https://github.com/fringe4life/van-life/blob/bd873042cd2deea85b7c4e274eabc13d8666cb69/app/navigation/components/theme-toggle.test.tsx#L40) | Cannot verify react-router#RouterProvider router |
@@ -200,7 +201,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fringe4life/van-life.git

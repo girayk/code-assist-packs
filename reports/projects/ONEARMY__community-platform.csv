@@ -1,12 +1,12 @@
 library,rule,outcome,file,line,reason
 date-fns,DATEFNS-008,Passed,src/components/ui/display-date.tsx,65,
-date-fns,DATEFNS-008,Open,src/components/ui/display-date.tsx,66,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/components/ui/display-date.tsx,66,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,src/pages/User/content/ProfileHeader.tsx,112,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Open,src/pages/common/Comments/CommentItem.tsx,304,Unresolved argument of date-fns#format
 date-fns,DATEFNS-015,Open,src/components/ui/display-date.tsx,84,Unresolved argument of date-fns#formatDistanceToNow
-date-fns,DATEFNS-015,Open,src/components/ui/display-date.tsx,86,Unresolved argument of date-fns#formatDistanceToNow
-date-fns,DATEFNS-015,Open,src/pages/Research/Content/ResearchListItem.tsx,44,Unresolved argument of date-fns#formatDistanceToNow
-date-fns,DATEFNS-015,Open,src/pages/User/content/ProfileHeader.tsx,99,Unresolved argument of date-fns#formatDistanceToNow
+date-fns,DATEFNS-015,Open,src/components/ui/display-date.tsx,86,A condition decides whether date-fns#formatDistanceToNow runs
+date-fns,DATEFNS-015,Open,src/pages/Research/Content/ResearchListItem.tsx,44,A condition decides whether date-fns#formatDistanceToNow runs
+date-fns,DATEFNS-015,Open,src/pages/User/content/ProfileHeader.tsx,99,A condition decides whether date-fns#formatDistanceToNow runs
 hono,HONO-001,Not applicable,package.json,1,
 jsonwebtoken,JWT-001,Passed,packages/cypress/cypress.config.ts,65,
 jsonwebtoken,JWT-001,Passed,src/routes/_.email-unfollow.test.ts,69,
@@ -96,7 +96,7 @@ pg,PG-015,Passed,seed.config.ts,10,
 pg,PG-015,Passed,seed.ts,586,
 pg,PG-016,Passed,seed.ts,596,
 pg,PG-020,Passed,seed.ts,587,
-react,REACT-002,Open,packages/components/src/ContentStatistics/ContentStatistics.tsx,39,Unresolved argument of react#cloneElement
+react,REACT-002,Open,packages/components/src/ContentStatistics/ContentStatistics.tsx,39,A condition decides whether react#cloneElement runs
 react,REACT-016,Passed,packages/components/src/ImageGallery/ImageGallery.tsx,147,
 react,REACT-016,Passed,packages/components/src/ImageInput/ImageInputV2.tsx,38,
 react,REACT-016,Passed,packages/components/src/Modal/Modal.tsx,32,
@@ -2205,17 +2205,17 @@ vite,VITE-002,Passed,.storybook/main.ts,45,
 vite,VITE-005,Not applicable,package.json,1,
 @vitejs/plugin-react,VITE-REACT-001,Not applicable,package.json,1,
 @vitejs/plugin-react,VITE-REACT-002,Passed,packages/components/vite.config.ts,25,
-@vitejs/plugin-react,VITE-REACT-002,Open,vite.config.ts,63,Cannot verify @vitejs/plugin-react#default babel
+@vitejs/plugin-react,VITE-REACT-002,Open,vite.config.ts,63,A condition decides whether @vitejs/plugin-react#default runs
 @vitejs/plugin-react,VITE-REACT-003,Passed,packages/components/vite.config.ts,25,
-@vitejs/plugin-react,VITE-REACT-003,Open,vite.config.ts,63,"Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure"
+@vitejs/plugin-react,VITE-REACT-003,Open,vite.config.ts,63,A condition decides whether @vitejs/plugin-react#default runs
 @vitejs/plugin-react,VITE-REACT-004,Passed,packages/components/vite.config.ts,25,
-@vitejs/plugin-react,VITE-REACT-004,Open,vite.config.ts,63,Cannot verify @vitejs/plugin-react#default disableOxcRecommendation
-@vitejs/plugin-react,VITE-REACT-005,Passed,packages/components/vite.config.ts,25,
-@vitejs/plugin-react,VITE-REACT-005,Open,vite.config.ts,63,Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics
+@vitejs/plugin-react,VITE-REACT-004,Open,vite.config.ts,63,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,packages/components/vite.config.ts,25,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,63,
 @vitejs/plugin-react,VITE-REACT-006,Passed,packages/components/vite.config.ts,25,
-@vitejs/plugin-react,VITE-REACT-006,Open,vite.config.ts,63,Cannot verify @vitejs/plugin-react#default compiler
+@vitejs/plugin-react,VITE-REACT-006,Open,vite.config.ts,63,A condition decides whether @vitejs/plugin-react#default runs
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,packages/components/vite.config.ts,25,
-@vitejs/plugin-react,VITE-REACT-007,Open,vite.config.ts,63,Cannot verify @vitejs/plugin-react#default jsxImportSource
+@vitejs/plugin-react,VITE-REACT-007,Open,vite.config.ts,63,A condition decides whether @vitejs/plugin-react#default runs
 vitest,VITEST-001,Passed,packages/components/src/Button/Button.test.tsx,44,
 vitest,VITEST-001,Passed,src/common/Alerts/AlertBanner.test.tsx,20,
 vitest,VITEST-001,Passed,src/common/Alerts/AlertBanner.test.tsx,39,

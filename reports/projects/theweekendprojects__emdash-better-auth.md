@@ -6,8 +6,8 @@ The scan reported no problems. 12 of the 76 checks stayed open.
 |---|---|
 | Project | [theweekendprojects/emdash-better-auth](https://github.com/theweekendprojects/emdash-better-auth), "Full authentication for EmDash CMS, powered by Better Auth: email/password + social login, passwordless, 2FA, passkeys, organizations, OIDC provider, Stripe billing, and audit logging, with prebuilt t" |
 | Commit | [`c5d80e1`](https://github.com/theweekendprojects/emdash-better-auth/tree/c5d80e18e1532ed8b126c5e85bb3182bf089348b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 94 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **12** | |
 
 <details>
@@ -46,11 +47,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `TQ-QUERY-002` | [src/ui/AuthView.tsx:365](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AuthView.tsx#L365) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 5 | `TQ-QUERY-012` | [src/ui/dashboard/data.ts:48](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/dashboard/data.ts#L48) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 6 | `TQ-QUERY-012` | [src/ui/dashboard/data.ts:71](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/dashboard/data.ts#L71) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 7 | `TQ-QUERY-013` | [src/ui/AccountView.tsx:62](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AccountView.tsx#L62) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
+| 7 | `TQ-QUERY-013` | [src/ui/AccountView.tsx:62](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AccountView.tsx#L62) | A condition decides whether @tanstack/react-query#QueryClient runs |
 | 8 | `TQ-QUERY-013` | [src/ui/AccountView.tsx:64](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AccountView.tsx#L64) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
-| 9 | `TQ-QUERY-013` | [src/ui/AuditLogView.tsx:50](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AuditLogView.tsx#L50) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
+| 9 | `TQ-QUERY-013` | [src/ui/AuditLogView.tsx:50](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AuditLogView.tsx#L50) | A condition decides whether @tanstack/react-query#QueryClient runs |
 | 10 | `TQ-QUERY-013` | [src/ui/AuditLogView.tsx:52](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AuditLogView.tsx#L52) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
-| 11 | `TQ-QUERY-013` | [src/ui/AuthView.tsx:54](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AuthView.tsx#L54) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
+| 11 | `TQ-QUERY-013` | [src/ui/AuthView.tsx:54](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AuthView.tsx#L54) | A condition decides whether @tanstack/react-query#QueryClient runs |
 | 12 | `TQ-QUERY-013` | [src/ui/AuthView.tsx:56](https://github.com/theweekendprojects/emdash-better-auth/blob/c5d80e18e1532ed8b126c5e85bb3182bf089348b/src/ui/AuthView.tsx#L56) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
 
 </details>
@@ -125,7 +126,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/theweekendprojects/emdash-better-auth.git

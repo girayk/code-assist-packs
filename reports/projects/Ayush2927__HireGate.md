@@ -1,26 +1,26 @@
 # Ayush2927/HireGate
 
-The scan reported no problems. 87 of the 1,326 checks stayed open.
+The scan reported no problems. 87 of the 1,319 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Ayush2927/HireGate](https://github.com/Ayush2927/HireGate) |
 | Commit | [`e6e4343`](https://github.com/Ayush2927/HireGate/tree/e6e4343bdb7fe6673f0864a40435dc6e42ae571a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 130 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,326 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,319 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 599 | The code follows the rule |
+| Passed | 592 | The code follows the rule |
 | Open | 87 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 640 | The rule does not concern this place or the installed version |
-| **Total** | **1,326** | |
+| **Total** | **1,319** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,8 +33,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 63 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 6 | Another function builds it. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **87** | |
 
@@ -44,17 +45,17 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DRIZZLE-009` | [src/server/services/student.service.ts:78](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/services/student.service.ts#L78) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
-| 2 | `DRIZZLE-014` | [src/server/actions/auth.actions.ts:107](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/actions/auth.actions.ts#L107) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 3 | `DRIZZLE-018` | [src/server/actions/admin.actions.ts:442](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/actions/admin.actions.ts#L442) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 4 | `DRIZZLE-018` | [src/server/db/seed.ts:33](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L33) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 5 | `DRIZZLE-018` | [src/server/db/seed.ts:58](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L58) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 6 | `DRIZZLE-018` | [src/server/db/seed.ts:77](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L77) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 7 | `DRIZZLE-018` | [src/server/db/seed.ts:209](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L209) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 8 | `DRIZZLE-018` | [src/server/db/seed.ts:300](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L300) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 9 | `DRIZZLE-018` | [src/server/db/seed.ts:316](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L316) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 10 | `DRIZZLE-018` | [src/server/db/seed.ts:321](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L321) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 11 | `DRIZZLE-018` | [src/server/db/seed.ts:351](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L351) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 12 | `DRIZZLE-018` | [src/server/db/seed.ts:363](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L363) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 2 | `DRIZZLE-014` | [src/server/actions/auth.actions.ts:107](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/actions/auth.actions.ts#L107) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 3 | `DRIZZLE-018` | [src/server/actions/admin.actions.ts:442](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/actions/admin.actions.ts#L442) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 4 | `DRIZZLE-018` | [src/server/db/seed.ts:33](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L33) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 5 | `DRIZZLE-018` | [src/server/db/seed.ts:58](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L58) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 6 | `DRIZZLE-018` | [src/server/db/seed.ts:77](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L77) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 7 | `DRIZZLE-018` | [src/server/db/seed.ts:209](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L209) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 8 | `DRIZZLE-018` | [src/server/db/seed.ts:300](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L300) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 9 | `DRIZZLE-018` | [src/server/db/seed.ts:316](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L316) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 10 | `DRIZZLE-018` | [src/server/db/seed.ts:321](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L321) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 11 | `DRIZZLE-018` | [src/server/db/seed.ts:351](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L351) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 12 | `DRIZZLE-018` | [src/server/db/seed.ts:363](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/db/seed.ts#L363) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 13 | `DRIZZLE-020` | [src/server/services/student.service.ts:78](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/services/student.service.ts#L78) | Cannot verify drizzle-orm/postgres-js#drizzle set |
 | 14 | `NEXT-FETCH-001` | [src/app/admin/audit-logs/page.tsx:1](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/app/admin/audit-logs/page.tsx#L1) | Unresolved nested view calls |
 | 15 | `NEXT-FETCH-001` | [src/app/admin/dashboard/page.tsx:1](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/app/admin/dashboard/page.tsx#L1) | Unresolved nested view calls |
@@ -129,7 +130,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 84 | `NEXT-SCRIPT-001` | [src/app/recruiter/applicants/page.tsx:1](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/app/recruiter/applicants/page.tsx#L1) | Unresolved view entry |
 | 85 | `NEXT-SCRIPT-001` | [src/app/recruiter/shortlisted/page.tsx:1](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/app/recruiter/shortlisted/page.tsx#L1) | Unresolved view entry |
 | 86 | `NEXT-SCRIPT-001` | [src/app/student/notifications/page.tsx:1](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/app/student/notifications/page.tsx#L1) | Unsupported view flow |
-| 87 | `RESEND-004` | [src/server/email/resend.ts:10](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/email/resend.ts#L10) | Unresolved argument of resend#Resend |
+| 87 | `RESEND-004` | [src/server/email/resend.ts:10](https://github.com/Ayush2927/HireGate/blob/e6e4343bdb7fe6673f0864a40435dc6e42ae571a/src/server/email/resend.ts#L10) | A condition decides whether resend#Resend runs |
 
 </details>
 
@@ -140,7 +141,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.5.3 | 0 | 338 | 73 | 639 |
-| `drizzle-orm` | 0.45.4 | 0 | 165 | 13 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 158 | 13 | 0 |
 | `zod` | 4.6.7 | 0 | 94 | 0 | 0 |
 | `react` | 19.3.0 | 0 | 2 | 0 | 0 |
 | `next-auth` | 5.0.0-beta.32 | 0 | 0 | 0 | 1 |
@@ -150,10 +151,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.5 | 0 | 0 | 0 | 0 |
 | `vitest` | 5.0.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **599** | **87** | **640** |
+| **Total** | | **0** | **592** | **87** | **640** |
 
 <details>
-<summary>Results by rule (45 rules)</summary>
+<summary>Results by rule (44 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -164,7 +165,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 4 | 1 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 14 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 4 | 10 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 7 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 68 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 31 | 0 | 233 |
@@ -220,7 +220,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ayush2927/HireGate.git

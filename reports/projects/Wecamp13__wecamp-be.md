@@ -1,13 +1,13 @@
 # Wecamp13/wecamp-be
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Wecamp13/wecamp-be](https://github.com/Wecamp13/wecamp-be) |
 | Commit | [`bf813bd`](https://github.com/Wecamp13/wecamp-be/tree/bf813bdad1d99c4547bd07991e11ac7f4153a7b3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 169 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 2,078 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 1,850 | The code follows the rule |
-| Open | 218 | The source does not show enough to decide, so nothing is reported |
+| Open | 219 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 8 | The rule does not concern this place or the installed version |
 | **Total** | **2,078** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [Wecamp13__wecamp-be.csv](Wecamp13__wecamp-be.csv). Som
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -48,35 +48,20 @@ Every check is listed in [Wecamp13__wecamp-be.csv](Wecamp13__wecamp-be.csv). Som
 
 </details>
 
-### 2. Warning: `TYPEORM-011`, 1 place
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.3 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 128 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 129 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A module or registration cannot be read | 53 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 32 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **218** | |
+| **Total** | **219** | |
 
 <details>
-<summary>All 218 open checks</summary>
+<summary>All 219 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -281,23 +266,24 @@ The following table groups the open checks by the reason that Code Assist record
 | 199 | `TYPEORM-007` | [src/modules/users/users.service.ts:174](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/modules/users/users.service.ts#L174) | Cannot verify typeorm#Repository where |
 | 200 | `TYPEORM-007` | [src/modules/users/users.service.ts:228](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/modules/users/users.service.ts#L228) | Cannot verify typeorm#Repository where |
 | 201 | `TYPEORM-009` | [src/modules/auth/auth.service.ts:271](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/modules/auth/auth.service.ts#L271) | Unresolved argument of typeorm#Repository |
-| 202 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:100](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L100) | Unresolved argument of typeorm#DataSource |
-| 203 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:106](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L106) | Unresolved argument of typeorm#DataSource |
-| 204 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:115](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L115) | Unresolved argument of typeorm#DataSource |
-| 205 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:121](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L121) | Unresolved argument of typeorm#DataSource |
-| 206 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:154](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L154) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 207 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:213](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L213) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 208 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:222](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L222) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 209 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:231](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L231) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 210 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:240](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L240) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 211 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:267](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L267) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 212 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:270](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L270) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 213 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:275](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L275) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 214 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:281](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L281) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 215 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:285](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L285) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 216 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:291](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L291) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 217 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:298](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L298) | Unresolved argument of typeorm#DataSource.createQueryRunner |
-| 218 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:305](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L305) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 202 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:89](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L89) | Unresolved argument of typeorm#DataSource |
+| 203 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:100](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L100) | Unresolved argument of typeorm#DataSource |
+| 204 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:106](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L106) | Unresolved argument of typeorm#DataSource |
+| 205 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:115](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L115) | Unresolved argument of typeorm#DataSource |
+| 206 | `TYPEORM-011` | [src/database/migrations/clinic-services.migration.spec.ts:121](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L121) | Unresolved argument of typeorm#DataSource |
+| 207 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:154](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L154) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 208 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:213](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L213) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 209 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:222](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L222) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 210 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:231](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L231) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 211 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:240](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L240) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 212 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:267](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L267) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 213 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:270](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L270) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 214 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:275](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L275) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 215 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:281](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L281) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 216 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:285](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L285) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 217 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:291](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L291) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 218 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:298](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L298) | Unresolved argument of typeorm#DataSource.createQueryRunner |
+| 219 | `TYPEORM-012` | [src/database/migrations/clinic-services.migration.spec.ts:305](https://github.com/Wecamp13/wecamp-be/blob/bf813bdad1d99c4547bd07991e11ac7f4153a7b3/src/database/migrations/clinic-services.migration.spec.ts#L305) | Unresolved argument of typeorm#DataSource.createQueryRunner |
 
 </details>
 
@@ -310,7 +296,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.3.2 | 0 | 1,545 | 0 | 0 |
 | `@nestjs/core` | 12.6.3 | 0 | 210 | 173 | 2 |
 | `@nestjs/typeorm` | 12.0.3 | 0 | 59 | 0 | 0 |
-| `typeorm` | 1.1.3 | 1 | 4 | 34 | 0 |
+| `typeorm` | 1.1.3 | 0 | 4 | 35 | 0 |
 | `@nestjs/testing` | 12.6.3 | 0 | 17 | 2 | 0 |
 | `@nestjs/jwt` | 12.0.5 | 0 | 7 | 7 | 0 |
 | `ioredis` | 6.1.0 | 0 | 4 | 0 | 3 |
@@ -326,7 +312,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `passport` | 0.7.0 | 0 | 0 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **1,850** | **218** | **8** |
+| **Total** | | **1** | **1,850** | **219** | **8** |
 
 <details>
 <summary>Results by rule (62 rules)</summary>
@@ -391,7 +377,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`SUPERTEST-009`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L359-L362) | 0 | 339 | 0 | 0 |
 | [`TYPEORM-007`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) | 0 | 0 | 16 | 0 |
 | [`TYPEORM-009`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) | 0 | 0 | 1 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 1 | 0 | 4 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 0 | 5 | 0 |
 | [`TYPEORM-012`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131) | 0 | 0 | 13 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 4 | 0 | 0 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 2 |
@@ -413,7 +399,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Wecamp13/wecamp-be.git

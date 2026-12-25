@@ -1,13 +1,13 @@
 # ciscoheat/sveltekit-superforms
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [ciscoheat/sveltekit-superforms](https://github.com/ciscoheat/sveltekit-superforms), "Making SvelteKit forms a pleasure to use!" |
 | Commit | [`8b26bb2`](https://github.com/ciscoheat/sveltekit-superforms/tree/8b26bb2c561fce492d41b528d2519bbcee1770ad) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 484 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [ciscoheat__sveltekit-superforms.csv](ciscoheat__svelte
 | Rule | `SVELTEKIT-010` ([source](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L153-L186)) |
 | Severity | Warning |
 | Library | `@sveltejs/kit` 3.0.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** json() and text() are deprecated in SvelteKit 3.
 
@@ -56,7 +56,7 @@ Every check is listed in [ciscoheat__sveltekit-superforms.csv](ciscoheat__svelte
 | Rule | `SVELTEKIT-012` ([source](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/client/client.js#L2717-L2722)) |
 | Severity | Warning |
 | Library | `@sveltejs/kit` 3.0.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** invalidateAll() is deprecated in SvelteKit 3 because it resets page.state; refreshAll() does not.
 
@@ -75,7 +75,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 101 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 97 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **101** | |
 
 <details>
@@ -83,10 +84,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SVELTEKIT-002` | [src/routes/(v1)/+page.server.ts:110](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/routes/%28v1%29/%2Bpage.server.ts#L110) | Unresolved argument of @sveltejs/kit#error |
-| 2 | `SVELTEKIT-002` | [src/routes/(v1)/tests/multiselect-2/+page.server.ts:33](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/routes/%28v1%29/tests/multiselect-2/%2Bpage.server.ts#L33) | Unresolved argument of @sveltejs/kit#error |
-| 3 | `SVELTEKIT-013` | [src/lib/client/superForm.ts:1284](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/lib/client/superForm.ts#L1284) | Cannot verify $app/navigation#goto keepFocus, noScroll |
-| 4 | `SVELTEKIT-014` | [src/lib/client/superForm.ts:1284](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/lib/client/superForm.ts#L1284) | Cannot verify $app/navigation#goto replaceState, invalidateAll |
+| 1 | `SVELTEKIT-002` | [src/routes/(v1)/+page.server.ts:110](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/routes/%28v1%29/%2Bpage.server.ts#L110) | A condition decides whether @sveltejs/kit#error runs |
+| 2 | `SVELTEKIT-002` | [src/routes/(v1)/tests/multiselect-2/+page.server.ts:33](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/routes/%28v1%29/tests/multiselect-2/%2Bpage.server.ts#L33) | A condition decides whether @sveltejs/kit#error runs |
+| 3 | `SVELTEKIT-013` | [src/lib/client/superForm.ts:1284](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/lib/client/superForm.ts#L1284) | A condition decides whether $app/navigation#goto runs |
+| 4 | `SVELTEKIT-014` | [src/lib/client/superForm.ts:1284](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/lib/client/superForm.ts#L1284) | A condition decides whether $app/navigation#goto runs |
 | 5 | `VALIBOT-006` | [src/lib/adapters/valibot.ts:56](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/lib/adapters/valibot.ts#L56) | Cannot verify valibot#safeParseAsync ~run |
 | 6 | `VALIBOT-007` | [src/routes/(v2)/v2/issue-366/schema.ts:17](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/routes/%28v2%29/v2/issue-366/schema.ts#L17) | Cannot verify valibot#pipe ~run |
 | 7 | `VALIBOT-007` | [src/routes/(v2)/v2/issue-366/schema.ts:18](https://github.com/ciscoheat/sveltekit-superforms/blob/8b26bb2c561fce492d41b528d2519bbcee1770ad/src/routes/%28v2%29/v2/issue-366/schema.ts#L18) | Cannot verify valibot#pipe ~run |
@@ -262,7 +263,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ciscoheat/sveltekit-superforms.git

@@ -6,8 +6,8 @@ The scan reported no problems. 221 of the 1,744 checks stayed open.
 |---|---|
 | Project | [Codennnn/Green-Wall](https://github.com/Codennnn/Green-Wall), "GitHub contribution graph generator. Review all the contributions you've made to GitHub over the years." |
 | Commit | [`0de07fe`](https://github.com/Codennnn/Green-Wall/tree/0de07fee73c242a5e7b437bc7f766b0447f697db) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 216 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,9 +34,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 84 | Usually a project-wide gap, listed below, keeps these checks open. |
 | A value cannot be read with certainty | 82 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 35 | Another function builds it. |
+| A configuration value cannot be read | 28 | For example, a function builds the configuration. |
+| An export or result cannot be read | 14 | Another function builds it. |
 | The call cannot be followed | 9 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | **Total** | **221** | |
 
@@ -173,27 +173,27 @@ The scan also recorded these project-wide gaps:
 | 122 | `NEXT-RSC-001` | [src/server/auth/get-github-access-token.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/server/auth/get-github-access-token.ts#L1) | - |
 | 123 | `NEXT-RSC-001` | [src/server/github/validation.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/server/github/validation.ts#L1) | - |
 | 124 | `NEXT-RSC-001` | [src/services.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/services.ts#L1) | - |
-| 125 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/\[...notFound\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/%5B...notFound%5D/page.tsx#L1) | Unresolved file contract |
-| 126 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/about/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/about/page.tsx#L1) | Unresolved file contract |
-| 127 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/auth/error/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/auth/error/page.tsx#L1) | Unresolved file contract |
-| 128 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/layout.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/layout.tsx#L1) | Unresolved file contract |
-| 129 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/page.tsx#L1) | Unresolved file contract |
-| 130 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/repo/\[owner\]/\[repo\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/repo/%5Bowner%5D/%5Brepo%5D/page.tsx#L1) | Unresolved file contract |
-| 131 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/share/\[username\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/share/%5Busername%5D/page.tsx#L1) | Unresolved file contract |
-| 132 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/test/animations/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/test/animations/page.tsx#L1) | Unresolved file contract |
-| 133 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/user/\[username\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/user/%5Busername%5D/page.tsx#L1) | Unresolved file contract |
-| 134 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/year/\[year\]/\[username\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/year/%5Byear%5D/%5Busername%5D/page.tsx#L1) | Unresolved file contract |
-| 135 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/year/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/year/page.tsx#L1) | Unresolved file contract |
-| 136 | `NEXT-RUNTIME-002` | [src/app/api/ai/test-connection/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/ai/test-connection/route.ts#L1) | Unresolved file contract |
-| 137 | `NEXT-RUNTIME-002` | [src/app/api/ai/yearly-report/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/ai/yearly-report/route.ts#L1) | Unresolved file contract |
-| 138 | `NEXT-RUNTIME-002` | [src/app/api/auth/\[...all\]/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/auth/%5B...all%5D/route.ts#L1) | Unresolved file contract |
-| 139 | `NEXT-RUNTIME-002` | [src/app/api/contribution/\[username\]/day/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/contribution/%5Busername%5D/day/route.ts#L1) | Unresolved file contract |
-| 140 | `NEXT-RUNTIME-002` | [src/app/api/contribution/\[username\]/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/contribution/%5Busername%5D/route.ts#L1) | Unresolved file contract |
-| 141 | `NEXT-RUNTIME-002` | [src/app/api/issues/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/issues/route.ts#L1) | Unresolved file contract |
-| 142 | `NEXT-RUNTIME-002` | [src/app/api/og/share/\[username\]/route.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/og/share/%5Busername%5D/route.tsx#L1) | Unresolved file contract |
-| 143 | `NEXT-RUNTIME-002` | [src/app/api/repo-interactions/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/repo-interactions/route.ts#L1) | Unresolved file contract |
-| 144 | `NEXT-RUNTIME-002` | [src/app/api/repo/\[owner\]/\[repo\]/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/repo/%5Bowner%5D/%5Brepo%5D/route.ts#L1) | Unresolved file contract |
-| 145 | `NEXT-RUNTIME-002` | [src/app/api/repos/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/repos/route.ts#L1) | Unresolved file contract |
+| 125 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/\[...notFound\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/%5B...notFound%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 126 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/about/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/about/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 127 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/auth/error/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/auth/error/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 128 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/layout.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 129 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 130 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/repo/\[owner\]/\[repo\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/repo/%5Bowner%5D/%5Brepo%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 131 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/share/\[username\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/share/%5Busername%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 132 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/test/animations/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/test/animations/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 133 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/user/\[username\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/user/%5Busername%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 134 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/year/\[year\]/\[username\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/year/%5Byear%5D/%5Busername%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 135 | `NEXT-RUNTIME-002` | [src/app/\[locale\]/year/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/year/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 136 | `NEXT-RUNTIME-002` | [src/app/api/ai/test-connection/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/ai/test-connection/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 137 | `NEXT-RUNTIME-002` | [src/app/api/ai/yearly-report/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/ai/yearly-report/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 138 | `NEXT-RUNTIME-002` | [src/app/api/auth/\[...all\]/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/auth/%5B...all%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 139 | `NEXT-RUNTIME-002` | [src/app/api/contribution/\[username\]/day/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/contribution/%5Busername%5D/day/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 140 | `NEXT-RUNTIME-002` | [src/app/api/contribution/\[username\]/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/contribution/%5Busername%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 141 | `NEXT-RUNTIME-002` | [src/app/api/issues/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/issues/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 142 | `NEXT-RUNTIME-002` | [src/app/api/og/share/\[username\]/route.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/og/share/%5Busername%5D/route.tsx#L1) | Unresolved configuration field cacheComponents |
+| 143 | `NEXT-RUNTIME-002` | [src/app/api/repo-interactions/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/repo-interactions/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 144 | `NEXT-RUNTIME-002` | [src/app/api/repo/\[owner\]/\[repo\]/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/repo/%5Bowner%5D/%5Brepo%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 145 | `NEXT-RUNTIME-002` | [src/app/api/repos/route.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/api/repos/route.ts#L1) | Unresolved configuration field cacheComponents |
 | 146 | `NEXT-SCRIPT-001` | [src/app/\[locale\]/\[...notFound\]/page.tsx:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/src/app/%5Blocale%5D/%5B...notFound%5D/page.tsx#L1) | - |
 | 147 | `NEXT-TARGET-001` | [next.config.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/next.config.ts#L1) | Unresolved configuration field target |
 | 148 | `NEXT-WORKSPACE-001` | [next.config.ts:1](https://github.com/Codennnn/Green-Wall/blob/0de07fee73c242a5e7b437bc7f766b0447f697db/next.config.ts#L1) | Unresolved configuration field transpilePackages |
@@ -371,7 +371,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Codennnn/Green-Wall.git

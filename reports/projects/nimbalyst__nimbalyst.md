@@ -6,8 +6,8 @@ The scan reported no problems. 78 of the 14,940 checks stayed open.
 |---|---|
 | Project | [nimbalyst/nimbalyst](https://github.com/nimbalyst/nimbalyst), "Monorepo for Nimbalyst - A rich text editor built with Meta's Lexical framework" |
 | Commit | [`767640d`](https://github.com/nimbalyst/nimbalyst/tree/767640da6213cf81067be684e15a2de6e45fc7f3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 7,881 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 78 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 63 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | **Total** | **78** | |
 
 <details>
@@ -40,13 +41,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [packages/electron/e2e/\_fixtures/transcript-tools/index.js:10](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/e2e/_fixtures/transcript-tools/index.js#L10) | Unresolved argument of react#createElement |
-| 2 | `REACT-001` | [packages/electron/e2e/\_fixtures/transcript-tools/index.js:21](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/e2e/_fixtures/transcript-tools/index.js#L21) | Unresolved argument of react#createElement |
-| 3 | `REACT-001` | [packages/electron/e2e/\_fixtures/transcript-tools/index.js:26](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/e2e/_fixtures/transcript-tools/index.js#L26) | Unresolved argument of react#createElement |
+| 1 | `REACT-001` | [packages/electron/e2e/\_fixtures/transcript-tools/index.js:10](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/e2e/_fixtures/transcript-tools/index.js#L10) | A condition decides whether react#createElement runs |
+| 2 | `REACT-001` | [packages/electron/e2e/\_fixtures/transcript-tools/index.js:21](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/e2e/_fixtures/transcript-tools/index.js#L21) | A condition decides whether react#createElement runs |
+| 3 | `REACT-001` | [packages/electron/e2e/\_fixtures/transcript-tools/index.js:26](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/e2e/_fixtures/transcript-tools/index.js#L26) | A condition decides whether react#createElement runs |
 | 4 | `REACT-001` | [packages/electron/src/renderer/devtools/\_\_tests\_\_/renderProfiler.test.tsx:35](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/devtools/__tests__/renderProfiler.test.tsx#L35) | Unresolved argument of react#default.createElement |
-| 5 | `REACT-001` | [packages/electron/src/renderer/store/atoms/sessionMention.ts:92](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/store/atoms/sessionMention.ts#L92) | Unresolved argument of react#default.createElement |
-| 6 | `REACT-001` | [packages/electron/src/renderer/store/atoms/sessionMention.ts:145](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/store/atoms/sessionMention.ts#L145) | Unresolved argument of react#default.createElement |
-| 7 | `REACT-002` | [packages/runtime/src/ui/AgentTranscript/components/MarkdownRenderer.tsx:869](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/ui/AgentTranscript/components/MarkdownRenderer.tsx#L869) | Unresolved argument of react#default.cloneElement |
+| 5 | `REACT-001` | [packages/electron/src/renderer/store/atoms/sessionMention.ts:92](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/store/atoms/sessionMention.ts#L92) | A condition decides whether react#default.createElement runs |
+| 6 | `REACT-001` | [packages/electron/src/renderer/store/atoms/sessionMention.ts:145](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/store/atoms/sessionMention.ts#L145) | A condition decides whether react#default.createElement runs |
+| 7 | `REACT-002` | [packages/runtime/src/ui/AgentTranscript/components/MarkdownRenderer.tsx:869](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/ui/AgentTranscript/components/MarkdownRenderer.tsx#L869) | A condition decides whether react#default.cloneElement runs |
 | 8 | `REACT-005` | [packages/collab-client/src/docs-ui/CollabTypeTreeRows.tsx:83](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/collab-client/src/docs-ui/CollabTypeTreeRows.tsx#L83) | Unresolved argument of react#default.useContext |
 | 9 | `REACT-005` | [packages/collab-client/src/docs-ui/CollabTypeTreeRows.tsx:142](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/collab-client/src/docs-ui/CollabTypeTreeRows.tsx#L142) | Unresolved argument of react#default.useContext |
 | 10 | `REACT-005` | [packages/collab-client/src/docs-ui/useCollabPagesState.ts:32](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/collab-client/src/docs-ui/useCollabPagesState.ts#L32) | Unresolved argument of react#useContext |
@@ -104,18 +105,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 62 | `REACT-014` | [packages/runtime/src/canvas/useCanvasComments.ts:199](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/canvas/useCanvasComments.ts#L199) | Unresolved argument of react#useSyncExternalStore |
 | 63 | `REACT-014` | [packages/runtime/src/editor/commenting/ui/useCollaborativeComments.ts:51](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/editor/commenting/ui/useCollaborativeComments.ts#L51) | Unresolved argument of react#useSyncExternalStore |
 | 64 | `REACT-014` | [packages/runtime/src/editor/plugins/RunSheetPlugin/runSheetLive.ts:39](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/editor/plugins/RunSheetPlugin/runSheetLive.ts#L39) | Unresolved argument of react#useSyncExternalStore |
-| 65 | `REACT-016` | [packages/electron/src/renderer/App.tsx:619](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L619) | Unresolved argument of react#default.useEffect |
-| 66 | `REACT-016` | [packages/electron/src/renderer/App.tsx:628](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L628) | Unresolved argument of react#default.useEffect |
-| 67 | `REACT-016` | [packages/electron/src/renderer/App.tsx:638](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L638) | Unresolved argument of react#default.useEffect |
-| 68 | `REACT-016` | [packages/electron/src/renderer/App.tsx:647](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L647) | Unresolved argument of react#default.useEffect |
+| 65 | `REACT-016` | [packages/electron/src/renderer/App.tsx:619](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L619) | A condition decides whether react#default.useEffect runs |
+| 66 | `REACT-016` | [packages/electron/src/renderer/App.tsx:628](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L628) | A condition decides whether react#default.useEffect runs |
+| 67 | `REACT-016` | [packages/electron/src/renderer/App.tsx:638](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L638) | A condition decides whether react#default.useEffect runs |
+| 68 | `REACT-016` | [packages/electron/src/renderer/App.tsx:647](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L647) | A condition decides whether react#default.useEffect runs |
 | 69 | `REACT-016` | [packages/extensions/csv-spreadsheet/src/components/FormulaBar.tsx:89](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/extensions/csv-spreadsheet/src/components/FormulaBar.tsx#L89) | Unresolved argument of react#useEffect |
 | 70 | `REACT-016` | [packages/runtime/src/editor/plugins/DraggableBlockPlugin/index.tsx:99](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/editor/plugins/DraggableBlockPlugin/index.tsx#L99) | Unresolved argument of react#useEffect |
 | 71 | `REACT-017` | [packages/runtime/src/editor/plugins/TablePlugin/TablePlugin.tsx:66](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/editor/plugins/TablePlugin/TablePlugin.tsx#L66) | Unresolved argument of react#useMemo |
-| 72 | `REACT-018` | [packages/electron/src/renderer/App.tsx:619](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L619) | Unresolved argument of react#default.useEffect |
-| 73 | `REACT-018` | [packages/electron/src/renderer/App.tsx:628](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L628) | Unresolved argument of react#default.useEffect |
-| 74 | `REACT-018` | [packages/electron/src/renderer/App.tsx:638](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L638) | Unresolved argument of react#default.useEffect |
-| 75 | `REACT-018` | [packages/electron/src/renderer/App.tsx:647](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L647) | Unresolved argument of react#default.useEffect |
-| 76 | `REACT-018` | [packages/extension-sdk/src/useEditorLifecycle.ts:485](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/extension-sdk/src/useEditorLifecycle.ts#L485) | Unresolved argument of react#useCallback |
+| 72 | `REACT-018` | [packages/electron/src/renderer/App.tsx:619](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L619) | A condition decides whether react#default.useEffect runs |
+| 73 | `REACT-018` | [packages/electron/src/renderer/App.tsx:628](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L628) | A condition decides whether react#default.useEffect runs |
+| 74 | `REACT-018` | [packages/electron/src/renderer/App.tsx:638](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L638) | A condition decides whether react#default.useEffect runs |
+| 75 | `REACT-018` | [packages/electron/src/renderer/App.tsx:647](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/electron/src/renderer/App.tsx#L647) | A condition decides whether react#default.useEffect runs |
+| 76 | `REACT-018` | [packages/extension-sdk/src/useEditorLifecycle.ts:485](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/extension-sdk/src/useEditorLifecycle.ts#L485) | A condition decides whether react#useCallback runs |
 | 77 | `REACT-018` | [packages/runtime/src/editor/plugins/TablePlugin/TablePlugin.tsx:66](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/editor/plugins/TablePlugin/TablePlugin.tsx#L66) | Unresolved argument of react#useMemo |
 | 78 | `REACT-020` | [packages/runtime/src/ui/AgentTranscript/components/MarkdownRenderer.tsx:864](https://github.com/nimbalyst/nimbalyst/blob/767640da6213cf81067be684e15a2de6e45fc7f3/packages/runtime/src/ui/AgentTranscript/components/MarkdownRenderer.tsx#L864) | Unresolved argument of react#default.Children.map |
 
@@ -213,7 +214,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nimbalyst/nimbalyst.git

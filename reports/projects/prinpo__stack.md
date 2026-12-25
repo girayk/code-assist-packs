@@ -6,8 +6,8 @@ The scan reported no problems. 22 of the 358 checks stayed open.
 |---|---|
 | Project | [prinpo/stack](https://github.com/prinpo/stack), "Composable Bun, Elysia, Eden, and TanStack Router integrations." |
 | Commit | [`d432e93`](https://github.com/prinpo/stack/tree/d432e9319d3849a366d426b02d147a340baa3b89) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 279 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **22** | |
 
 <details>
@@ -44,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `BETTER-AUTH-005` | [tests/auth-example.test.tsx:18](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/tests/auth-example.test.tsx#L18) | Cannot verify better-auth#betterAuth secrets |
 | 3 | `BETTER-AUTH-005` | [tests/auth-helpers.test.ts:102](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/tests/auth-helpers.test.ts#L102) | Cannot verify better-auth#betterAuth secrets |
 | 4 | `BULLMQ-002` | [src/jobs/runtime.ts:330](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/src/jobs/runtime.ts#L330) | Unresolved argument of bullmq#Queue |
-| 5 | `BULLMQ-004` | [src/jobs/runtime.ts:232](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/src/jobs/runtime.ts#L232) | Unresolved argument of bullmq#QueueEvents |
+| 5 | `BULLMQ-004` | [src/jobs/runtime.ts:232](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/src/jobs/runtime.ts#L232) | A condition decides whether bullmq#QueueEvents runs |
 | 6 | `TQ-QUERY-006` | [src/eden-query/options/queryOptions.ts:231](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/src/eden-query/options/queryOptions.ts#L231) | Cannot verify @tanstack/react-query#queryOptions queryKey |
 | 7 | `TQ-QUERY-013` | [src/api-client.tsx:88](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/src/api-client.tsx#L88) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
 | 8 | `TQ-QUERY-014` | [src/eden-query/options/queryOptions.ts:231](https://github.com/prinpo/stack/blob/d432e9319d3849a366d426b02d147a340baa3b89/src/eden-query/options/queryOptions.ts#L231) | Cannot verify @tanstack/react-query#queryOptions onSuccess, onError, onSettled |
@@ -161,7 +162,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/prinpo/stack.git

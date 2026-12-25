@@ -6,8 +6,8 @@ The scan reported no problems. 16 of the 662 checks stayed open.
 |---|---|
 | Project | [vertesia/llumiverse](https://github.com/vertesia/llumiverse) |
 | Commit | [`e16c608`](https://github.com/vertesia/llumiverse/tree/e16c6088f27b8bdef3bd911caa7dd27c3e64014b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 370 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **16** | |
 
 <details>
@@ -42,11 +43,11 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [drivers/src/bedrock/s3.ts:12](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/bedrock/s3.ts#L12) | Cannot verify @aws-sdk/client-s3#HeadBucketCommand Bucket |
 | 2 | `AWS-S3-004` | [drivers/src/bedrock/s3.ts:24](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/bedrock/s3.ts#L24) | Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket |
-| 3 | `OPENAI-002` | [drivers/src/vertexai/index.ts:374](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/vertexai/index.ts#L374) | Unresolved argument of openai#default |
-| 4 | `OPENAI-003` | [drivers/src/openai/azure\_openai.ts:186](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/openai/azure_openai.ts#L186) | Cannot verify openai#AzureOpenAI httpAgent |
-| 5 | `OPENAI-003` | [drivers/src/vertexai/index.ts:374](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/vertexai/index.ts#L374) | Cannot verify openai#default httpAgent |
-| 6 | `OPENAI-004` | [drivers/src/openai/azure\_openai.ts:186](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/openai/azure_openai.ts#L186) | Unresolved argument of openai#AzureOpenAI |
-| 7 | `OPENAI-005` | [drivers/src/openai/azure\_openai.ts:186](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/openai/azure_openai.ts#L186) | Unresolved argument of openai#AzureOpenAI |
+| 3 | `OPENAI-002` | [drivers/src/vertexai/index.ts:374](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/vertexai/index.ts#L374) | A condition decides whether openai#default runs |
+| 4 | `OPENAI-003` | [drivers/src/openai/azure\_openai.ts:186](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/openai/azure_openai.ts#L186) | A condition decides whether openai#AzureOpenAI runs |
+| 5 | `OPENAI-003` | [drivers/src/vertexai/index.ts:374](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/vertexai/index.ts#L374) | A condition decides whether openai#default runs |
+| 6 | `OPENAI-004` | [drivers/src/openai/azure\_openai.ts:186](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/openai/azure_openai.ts#L186) | A condition decides whether openai#AzureOpenAI runs |
+| 7 | `OPENAI-005` | [drivers/src/openai/azure\_openai.ts:186](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/openai/azure_openai.ts#L186) | A condition decides whether openai#AzureOpenAI runs |
 | 8 | `OPENAI-006` | [drivers/src/azure/azure\_foundry.ts:154](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/azure/azure_foundry.ts#L154) | Cannot verify openai#default timeout |
 | 9 | `OPENAI-006` | [drivers/src/azure/azure\_foundry.ts:172](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/azure/azure_foundry.ts#L172) | Cannot verify openai#default timeout |
 | 10 | `OPENAI-006` | [drivers/src/openai/openai\_chat\_completions.ts:1910](https://github.com/vertesia/llumiverse/blob/e16c6088f27b8bdef3bd911caa7dd27c3e64014b/drivers/src/openai/openai_chat_completions.ts#L1910) | Cannot verify openai#default timeout |
@@ -117,7 +118,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vertesia/llumiverse.git

@@ -1,26 +1,26 @@
 # kevinbioj/bus-tracker-2
 
-The scan reported no problems. 773 of the 2,497 checks stayed open.
+The scan reported no problems. 773 of the 2,476 checks stayed open.
 
 | | |
 |---|---|
 | Project | [kevinbioj/bus-tracker-2](https://github.com/kevinbioj/bus-tracker-2), "Application for tracking public transport vehicles." |
 | Commit | [`1e89cc1`](https://github.com/kevinbioj/bus-tracker-2/tree/1e89cc1c7e3d878aec650b6f68cdc17f03a1af6b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 468 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,497 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,476 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,723 | The code follows the rule |
+| Passed | 1,702 | The code follows the rule |
 | Open | 773 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1 | The rule does not concern this place or the installed version |
-| **Total** | **2,497** | |
+| **Total** | **2,476** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 773 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 759 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **773** | |
 
 To see all 773 open checks, filter [kevinbioj__bus-tracker-2.csv.gz](kevinbioj__bus-tracker-2.csv.gz) by the outcome `Open`.
@@ -46,7 +47,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.108.9 | 0 | 245 | 738 | 0 |
 | `zod` | 4.6.7 | 0 | 596 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 414 | 7 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 301 | 5 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 280 | 5 | 0 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 72 | 10 | 0 |
 | `react-hook-form` | 7.94.0 | 0 | 44 | 8 | 0 |
 | `vitest` | 5.1.2 | 0 | 36 | 0 | 0 |
@@ -55,10 +56,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 5.0.3 | 0 | 1 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,723** | **773** | **1** |
+| **Total** | | **0** | **1,702** | **773** | **1** |
 
 <details>
-<summary>Results by rule (75 rules)</summary>
+<summary>Results by rule (74 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -68,7 +69,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 243 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 6 | 2 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 21 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 2 | 0 | 0 |
 | [`HONO-003`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L174) | 0 | 1 | 0 | 0 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 1 | 0 |
@@ -154,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/kevinbioj/bus-tracker-2.git

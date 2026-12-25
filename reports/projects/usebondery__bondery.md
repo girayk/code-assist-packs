@@ -6,8 +6,8 @@ The scan reported no problems. 367 of the 8,050 checks stayed open.
 |---|---|
 | Project | [usebondery/bondery](https://github.com/usebondery/bondery) |
 | Commit | [`c5f3771`](https://github.com/usebondery/bondery/tree/c5f37718472c5013ae15ca1f8825afc56ca3ff1e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,406 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,11 +32,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 177 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 164 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 98 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 38 | It comes from other components or from a condition. |
 | An export or result cannot be read | 23 | Another function builds it. |
 | The call cannot be followed | 23 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | A configuration value cannot be read | 8 | For example, a function builds the configuration. |
 | **Total** | **367** | |
 
@@ -245,7 +246,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/usebondery/bondery.git

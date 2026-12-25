@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 984 checks stayed open.
 |---|---|
 | Project | [Y-RyuZU/MinecraftModsLocalizer](https://github.com/Y-RyuZU/MinecraftModsLocalizer) |
 | Commit | [`338c548`](https://github.com/Y-RyuZU/MinecraftModsLocalizer/tree/338c54896589cf542b5a8cc22d93f3d987087796) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 178 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | The code may not run | 1 | It depends on a condition that the source does not settle. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **6** | |
 
 <details>
@@ -42,10 +43,10 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `NEXT-ACTION-001` | [src/lib/services/translation-runner.ts:35](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/services/translation-runner.ts#L35) | Conditional module reachability |
-| 2 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:217](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L217) | Cannot verify openai#default timeout |
-| 3 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:217](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L217) | Cannot verify openai#default timeout |
-| 4 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:229](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L229) | Cannot verify openai#default timeout |
-| 5 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:350](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L350) | Cannot verify openai#default timeout |
+| 2 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:217](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L217) | A condition decides whether openai#default runs |
+| 3 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:217](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L217) | A condition decides whether openai#default runs |
+| 4 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:229](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L229) | A condition decides whether openai#default runs |
+| 5 | `OPENAI-006` | [src/lib/adapters/openai-adapter.ts:350](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L350) | A condition decides whether openai#default runs |
 | 6 | `OPENAI-008` | [src/lib/adapters/openai-adapter.ts:211](https://github.com/Y-RyuZU/MinecraftModsLocalizer/blob/338c54896589cf542b5a8cc22d93f3d987087796/src/lib/adapters/openai-adapter.ts#L211) | Unresolved argument of openai#default |
 
 </details>
@@ -156,7 +157,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Y-RyuZU/MinecraftModsLocalizer.git

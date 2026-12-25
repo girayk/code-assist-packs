@@ -6,8 +6,8 @@ The scan reported no problems. 57 of the 1,517 checks stayed open.
 |---|---|
 | Project | [nestjs/observe](https://github.com/nestjs/observe), "Observability and APM agent for NestJS - traces, runtime metrics and custom metrics" |
 | Commit | [`f1edc2d`](https://github.com/nestjs/observe/tree/f1edc2d09c6a60975c025b34bbb3a8da978f9f55) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 330 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 49 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 28 | It is added in a way that the source does not show completely. |
 | **Total** | **57** | |
 
 <details>
@@ -47,27 +47,27 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `IOREDIS-016` | [src/instrument/client-providers.int-spec.ts:90](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/instrument/client-providers.int-spec.ts#L90) | Cannot verify ioredis#Redis retryStrategy |
 | 5 | `IOREDIS-017` | [src/instrument/client-providers.int-spec.ts:90](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/instrument/client-providers.int-spec.ts#L90) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 6 | `IOREDIS-019` | [src/instrument/client-providers.int-spec.ts:90](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/instrument/client-providers.int-spec.ts#L90) | Cannot verify ioredis#Redis himportFieldsets |
-| 7 | `MIKRO-001` | [src/outgoing/orm-coverage.int-spec.ts:325](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L325) | Unresolved argument of @mikro-orm/core#MikroORM.init |
-| 8 | `MIKRO-001` | [src/outgoing/orm-coverage.int-spec.ts:359](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L359) | Unresolved argument of @mikro-orm/core#MikroORM.init |
-| 9 | `MIKRO-008` | [src/outgoing/orm-coverage.int-spec.ts:325](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L325) | Cannot verify @mikro-orm/core#MikroORM.init driver |
-| 10 | `MIKRO-008` | [src/outgoing/orm-coverage.int-spec.ts:359](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L359) | Cannot verify @mikro-orm/core#MikroORM.init driver |
-| 11 | `MIKRO-009` | [src/outgoing/orm-coverage.int-spec.ts:325](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L325) | Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl |
-| 12 | `MIKRO-009` | [src/outgoing/orm-coverage.int-spec.ts:359](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L359) | Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl |
+| 7 | `MIKRO-001` | [src/outgoing/orm-coverage.int-spec.ts:325](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L325) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
+| 8 | `MIKRO-001` | [src/outgoing/orm-coverage.int-spec.ts:359](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L359) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
+| 9 | `MIKRO-008` | [src/outgoing/orm-coverage.int-spec.ts:325](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L325) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
+| 10 | `MIKRO-008` | [src/outgoing/orm-coverage.int-spec.ts:359](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L359) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
+| 11 | `MIKRO-009` | [src/outgoing/orm-coverage.int-spec.ts:325](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L325) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
+| 12 | `MIKRO-009` | [src/outgoing/orm-coverage.int-spec.ts:359](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L359) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
 | 13 | `MIKRO-012` | [src/outgoing/orm-coverage.int-spec.ts:179](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L179) | Cannot verify @mikro-orm/core#MikroORM fields, exclude |
-| 14 | `MONGOOSE-005` | [src/outgoing/orm-coverage.int-spec.ts:381](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L381) | Unresolved argument of mongoose#default.connect |
-| 15 | `MONGOOSE-012` | [src/outgoing/orm-coverage.int-spec.ts:381](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L381) | Unresolved argument of mongoose#default.connect |
+| 14 | `MONGOOSE-005` | [src/outgoing/orm-coverage.int-spec.ts:381](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L381) | A condition decides whether mongoose#default.connect runs |
+| 15 | `MONGOOSE-012` | [src/outgoing/orm-coverage.int-spec.ts:381](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L381) | A condition decides whether mongoose#default.connect runs |
 | 16 | `MYSQL2-002` | [src/outgoing/mysql2-scenarios.int-spec.ts:212](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/mysql2-scenarios.int-spec.ts#L212) | Cannot verify mysql2#default.createPool ssl |
 | 17 | `MYSQL2-002` | [src/outgoing/mysql2-scenarios.int-spec.ts:213](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/mysql2-scenarios.int-spec.ts#L213) | Cannot verify mysql2/promise#default.createPool ssl |
 | 18 | `MYSQL2-002` | [src/outgoing/mysql2-scenarios.int-spec.ts:214](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/mysql2-scenarios.int-spec.ts#L214) | Cannot verify mysql2/promise#default.createConnection ssl |
-| 19 | `MYSQL2-002` | [src/outgoing/orm-coverage.int-spec.ts:347](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L347) | Cannot verify mysql2/promise#default.createPool ssl |
-| 20 | `MYSQL2-002` | [src/outgoing/outgoing-drivers.int-spec.ts:275](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L275) | Cannot verify mysql2/promise#default.createPool ssl |
-| 21 | `MYSQL2-002` | [src/outgoing/outgoing-drivers.int-spec.ts:276](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L276) | Cannot verify mysql2#default.createConnection ssl |
+| 19 | `MYSQL2-002` | [src/outgoing/orm-coverage.int-spec.ts:347](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L347) | A condition decides whether mysql2/promise#default.createPool runs |
+| 20 | `MYSQL2-002` | [src/outgoing/outgoing-drivers.int-spec.ts:275](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L275) | A condition decides whether mysql2/promise#default.createPool runs |
+| 21 | `MYSQL2-002` | [src/outgoing/outgoing-drivers.int-spec.ts:276](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L276) | A condition decides whether mysql2#default.createConnection runs |
 | 22 | `MYSQL2-003` | [src/outgoing/mysql2-scenarios.int-spec.ts:212](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/mysql2-scenarios.int-spec.ts#L212) | Cannot verify mysql2#default.createPool maxPreparedStatements |
 | 23 | `MYSQL2-003` | [src/outgoing/mysql2-scenarios.int-spec.ts:213](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/mysql2-scenarios.int-spec.ts#L213) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 24 | `MYSQL2-003` | [src/outgoing/mysql2-scenarios.int-spec.ts:214](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/mysql2-scenarios.int-spec.ts#L214) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
-| 25 | `MYSQL2-003` | [src/outgoing/orm-coverage.int-spec.ts:347](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L347) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
-| 26 | `MYSQL2-003` | [src/outgoing/outgoing-drivers.int-spec.ts:275](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L275) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
-| 27 | `MYSQL2-003` | [src/outgoing/outgoing-drivers.int-spec.ts:276](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L276) | Cannot verify mysql2#default.createConnection maxPreparedStatements |
+| 25 | `MYSQL2-003` | [src/outgoing/orm-coverage.int-spec.ts:347](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L347) | A condition decides whether mysql2/promise#default.createPool runs |
+| 26 | `MYSQL2-003` | [src/outgoing/outgoing-drivers.int-spec.ts:275](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L275) | A condition decides whether mysql2/promise#default.createPool runs |
+| 27 | `MYSQL2-003` | [src/outgoing/outgoing-drivers.int-spec.ts:276](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/outgoing-drivers.int-spec.ts#L276) | A condition decides whether mysql2#default.createConnection runs |
 | 28 | `NEST-ASYNC-CONTEXT-001` | [src/outgoing/mssql.integration.spec.ts:73](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/mssql.integration.spec.ts#L73) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
 | 29 | `NEST-FILTER-001` | [src/protocols/ws-interceptors.int-spec.ts:150](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/ws-interceptors.int-spec.ts#L150) | Unproven argument context |
 | 30 | `NEST-GQL-005` | [src/outgoing/opentelemetry-e2e-around.int-spec.ts:309](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/opentelemetry-e2e-around.int-spec.ts#L309) | Unresolved argument of @nestjs/graphql#GraphQLModule.forRoot |
@@ -85,19 +85,19 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `NEST-QUEUE-004` | [src/protocols/bullmq-trace-scenarios.int-spec.ts:165](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/bullmq-trace-scenarios.int-spec.ts#L165) | Unresolved token in InjectQueue |
 | 43 | `NEST-QUEUE-004` | [src/protocols/queue-trace-inheritance.int-spec.ts:58](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/queue-trace-inheritance.int-spec.ts#L58) | Unresolved token in InjectQueue |
 | 44 | `NEST-QUEUE-005` | [src/otlp/otlp-export-jobs-and-messages.int-spec.ts:189](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/otlp/otlp-export-jobs-and-messages.int-spec.ts#L189) | Unresolved argument of @nestjs/bullmq#BullModule.registerQueue |
-| 45 | `NEST-QUEUE-005` | [src/outgoing/cross-service-scenarios.int-spec.ts:119](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/cross-service-scenarios.int-spec.ts#L119) | Unresolved argument of @nestjs/bullmq#BullModule.registerQueue |
+| 45 | `NEST-QUEUE-005` | [src/outgoing/cross-service-scenarios.int-spec.ts:119](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/cross-service-scenarios.int-spec.ts#L119) | A condition decides whether @nestjs/bullmq#BullModule.registerQueue runs |
 | 46 | `NEST-QUEUE-005` | [src/outgoing/opentelemetry-e2e-bullmq-otel.int-spec.ts:182](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/opentelemetry-e2e-bullmq-otel.int-spec.ts#L182) | Unresolved argument of @nestjs/bullmq#BullModule.registerQueue |
 | 47 | `NEST-QUEUE-005` | [src/outgoing/opentelemetry-e2e-jobs-and-messages.int-spec.ts:273](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/opentelemetry-e2e-jobs-and-messages.int-spec.ts#L273) | Unresolved argument of @nestjs/bullmq#BullModule.registerQueue |
 | 48 | `NEST-QUEUE-006` | [src/otlp/otlp-export-jobs-and-messages.int-spec.ts:186](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/otlp/otlp-export-jobs-and-messages.int-spec.ts#L186) | Unresolved argument of @nestjs/bullmq#BullModule.forRoot |
-| 49 | `NEST-QUEUE-006` | [src/outgoing/cross-service-scenarios.int-spec.ts:116](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/cross-service-scenarios.int-spec.ts#L116) | Unresolved argument of @nestjs/bullmq#BullModule.forRoot |
+| 49 | `NEST-QUEUE-006` | [src/outgoing/cross-service-scenarios.int-spec.ts:116](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/cross-service-scenarios.int-spec.ts#L116) | A condition decides whether @nestjs/bullmq#BullModule.forRoot runs |
 | 50 | `NEST-QUEUE-006` | [src/outgoing/opentelemetry-e2e-bullmq-otel.int-spec.ts:179](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/opentelemetry-e2e-bullmq-otel.int-spec.ts#L179) | Unresolved argument of @nestjs/bullmq#BullModule.forRoot |
 | 51 | `NEST-QUEUE-006` | [src/outgoing/opentelemetry-e2e-jobs-and-messages.int-spec.ts:270](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/opentelemetry-e2e-jobs-and-messages.int-spec.ts#L270) | Unresolved argument of @nestjs/bullmq#BullModule.forRoot |
 | 52 | `NEST-REFLECTOR-002` | [src/protocols/graphql-private-members.int-spec.ts:62](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/graphql-private-members.int-spec.ts#L62) | Unresolved argument of @nestjs/core#Reflector |
 | 53 | `NEST-VALIDATE-002` | [src/instrument/validating-pipe-spans.int-spec.ts:62](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/instrument/validating-pipe-spans.int-spec.ts#L62) | Unresolved argument of @nestjs/common#ValidationPipe |
-| 54 | `RXJS-006` | [src/protocols/rpc-trace-isolation.int-spec.ts:143](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/rpc-trace-isolation.int-spec.ts#L143) | Unresolved argument of rxjs#firstValueFrom |
-| 55 | `RXJS-006` | [src/protocols/rpc-trace-isolation.int-spec.ts:144](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/rpc-trace-isolation.int-spec.ts#L144) | Unresolved argument of rxjs#firstValueFrom |
-| 56 | `TYPEORM-013` | [src/outgoing/orm-coverage.int-spec.ts:296](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L296) | Unresolved argument of typeorm#DataSource |
-| 57 | `TYPEORM-013` | [src/outgoing/orm-coverage.int-spec.ts:305](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L305) | Unresolved argument of typeorm#DataSource |
+| 54 | `RXJS-006` | [src/protocols/rpc-trace-isolation.int-spec.ts:143](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/rpc-trace-isolation.int-spec.ts#L143) | A condition decides whether rxjs#firstValueFrom runs |
+| 55 | `RXJS-006` | [src/protocols/rpc-trace-isolation.int-spec.ts:144](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/protocols/rpc-trace-isolation.int-spec.ts#L144) | A condition decides whether rxjs#firstValueFrom runs |
+| 56 | `TYPEORM-013` | [src/outgoing/orm-coverage.int-spec.ts:296](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L296) | A condition decides whether typeorm#DataSource runs |
+| 57 | `TYPEORM-013` | [src/outgoing/orm-coverage.int-spec.ts:305](https://github.com/nestjs/observe/blob/f1edc2d09c6a60975c025b34bbb3a8da978f9f55/src/outgoing/orm-coverage.int-spec.ts#L305) | A condition decides whether typeorm#DataSource runs |
 
 </details>
 
@@ -229,7 +229,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nestjs/observe.git

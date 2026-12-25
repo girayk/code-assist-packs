@@ -1,26 +1,26 @@
 # LuluDeer/AutoCodeFlow
 
-The scan reported 10 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [LuluDeer/AutoCodeFlow](https://github.com/LuluDeer/AutoCodeFlow), "AutoCodeFlow monorepo root — unified command entry (per-app installs remain independent; no workspace hoisting by design, see ARCH-20)" |
 | Commit | [`fb4a506`](https://github.com/LuluDeer/AutoCodeFlow/tree/fb4a506b19809dbf3d3438b36c2db0d6448207de) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5,113 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 31,832 checks. A check is one rule applied to one place in the code.
+Code Assist made 31,766 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 10 | Code Assist found that the code breaks the rule |
-| Passed | 26,433 | The code follows the rule |
-| Open | 4,107 | The source does not show enough to decide, so nothing is reported |
+| Failed | 4 | Code Assist found that the code breaks the rule |
+| Passed | 26,368 | The code follows the rule |
+| Open | 4,112 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,282 | The rule does not concern this place or the installed version |
-| **Total** | **31,832** | |
+| **Total** | **31,766** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,29 +28,14 @@ Every check is listed in [LuluDeer__AutoCodeFlow.csv.gz](LuluDeer__AutoCodeFlow.
 
 ## Findings
 
-### 1. Warning: `PG-006`, 5 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `RXJS-011`, 4 places
+### 1. Warning: `RXJS-011`, 4 places
 
 | | |
 |---|---|
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -66,39 +51,19 @@ Every check is listed in [LuluDeer__AutoCodeFlow.csv.gz](LuluDeer__AutoCodeFlow.
 
 </details>
 
-### 3. Warning: `I18NEXT-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `I18NEXT-008` ([source](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534)) |
-| Severity | Warning |
-| Library | `i18next` 27.2.11 |
-| Review | Not reviewed |
-
-**Problem.** i18next.changeLanguage() returns a promise that settles once the new language's bundles are loaded.
-
-**Fix.** Await changeLanguage(), or pass the callback as its second argument, before reading translations.
-
-<details>
-<summary>The place</summary>
-
-- [apps/admin-web/src/\_\_tests\_\_/i18n-infra.test.tsx:15](https://github.com/LuluDeer/AutoCodeFlow/blob/fb4a506b19809dbf3d3438b36c2db0d6448207de/apps/admin-web/src/__tests__/i18n-infra.test.tsx#L15)
-
-</details>
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 3,432 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 440 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3,365 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 512 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 228 | Another function builds it. |
 | The call cannot be followed | 7 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **4,107** | |
+| **Total** | **4,112** | |
 
-To see all 4,107 open checks, filter [LuluDeer__AutoCodeFlow.csv.gz](LuluDeer__AutoCodeFlow.csv.gz) by the outcome `Open`.
+To see all 4,112 open checks, filter [LuluDeer__AutoCodeFlow.csv.gz](LuluDeer__AutoCodeFlow.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -118,15 +83,15 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 18.0.3 | 0 | 382 | 0 | 0 |
 | `@nestjs/testing` | 12.6.3 | 0 | 312 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 262 | 6 | 0 |
-| `pg` | 8.23.1 | 5 | 79 | 100 | 37 |
+| `pg` | 8.23.1 | 0 | 79 | 105 | 37 |
 | `express` | 5.3.0 | 0 | 78 | 48 | 24 |
 | `ioredis` | 6.1.1 | 0 | 48 | 18 | 55 |
 | `@testing-library/user-event` | 14.6.14 | 0 | 119 | 0 | 0 |
-| `i18next` | 27.2.11 | 1 | 85 | 0 | 0 |
 | `@nestjs/throttler` | 6.8.0 | 0 | 41 | 29 | 0 |
 | `bullmq` | 6.7.14 | 0 | 1 | 38 | 0 |
 | `@nestjs/bullmq` | 12.0.2 | 0 | 28 | 0 | 1 |
 | `helmet` | 9.0.0 | 0 | 0 | 28 | 0 |
+| `i18next` | 27.2.11 | 0 | 20 | 0 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 15 | 0 | 3 |
 | `rxjs` | 7.8.2 | 4 | 8 | 1 | 0 |
 | `@nestjs/config` | 12.1.1 | 0 | 11 | 1 | 0 |
@@ -142,10 +107,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/schedule` | 12.0.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.1, 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **10** | **26,433** | **4,107** | **1,282** |
+| **Total** | | **4** | **26,368** | **4,112** | **1,282** |
 
 <details>
-<summary>Results by rule (212 rules)</summary>
+<summary>Results by rule (211 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -189,8 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 0 | 2 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 17 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 1 | 64 | 0 | 0 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 2 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 1 | 0 | 0 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 3 | 16 |
 | [`IOREDIS-010`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97) | 0 | 0 | 3 | 16 |
@@ -264,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PASSPORT-003`](https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/authenticator.js#L57-L66) | 0 | 2 | 0 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 6 | 17 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 22 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 5 | 1 | 17 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 22 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 22 | 1 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 13 | 0 | 10 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 1 | 22 | 0 |
@@ -379,7 +343,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/LuluDeer/AutoCodeFlow.git

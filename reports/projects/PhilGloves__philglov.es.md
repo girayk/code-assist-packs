@@ -6,8 +6,8 @@ The scan reported no problems. 4 of the 51 checks stayed open.
 |---|---|
 | Project | [PhilGloves/philglov.es](https://github.com/PhilGloves/philglov.es) |
 | Commit | [`383dc41`](https://github.com/PhilGloves/philglov.es/tree/383dc412ad9e59bb0bca900f6d318aefff823b9a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 199 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **4** | |
 
 <details>
@@ -42,8 +43,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `ASTRO-012` | [src/lib/large-photo.ts:18](https://github.com/PhilGloves/philglov.es/blob/383dc412ad9e59bb0bca900f6d318aefff823b9a/src/lib/large-photo.ts#L18) | Cannot verify astro:assets#getImage src |
 | 2 | `ASTRO-012` | [src/lib/portrait.ts:26](https://github.com/PhilGloves/philglov.es/blob/383dc412ad9e59bb0bca900f6d318aefff823b9a/src/lib/portrait.ts#L26) | Cannot verify astro:assets#getImage src |
-| 3 | `JOSE-007` | [worker/src/access.ts:30](https://github.com/PhilGloves/philglov.es/blob/383dc412ad9e59bb0bca900f6d318aefff823b9a/worker/src/access.ts#L30) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 4 | `JOSE-009` | [worker/src/access.ts:30](https://github.com/PhilGloves/philglov.es/blob/383dc412ad9e59bb0bca900f6d318aefff823b9a/worker/src/access.ts#L30) | Unresolved argument of jose#createRemoteJWKSet |
+| 3 | `JOSE-007` | [worker/src/access.ts:30](https://github.com/PhilGloves/philglov.es/blob/383dc412ad9e59bb0bca900f6d318aefff823b9a/worker/src/access.ts#L30) | A condition decides whether jose#createRemoteJWKSet runs |
+| 4 | `JOSE-009` | [worker/src/access.ts:30](https://github.com/PhilGloves/philglov.es/blob/383dc412ad9e59bb0bca900f6d318aefff823b9a/worker/src/access.ts#L30) | A condition decides whether jose#createRemoteJWKSet runs |
 
 </details>
 
@@ -94,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/PhilGloves/philglov.es.git

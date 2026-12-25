@@ -6,8 +6,8 @@ The scan reported no problems. 240 of the 989 checks stayed open.
 |---|---|
 | Project | [CodeCompasss/campus-student-app](https://github.com/CodeCompasss/campus-student-app) |
 | Commit | [`64a8644`](https://github.com/CodeCompasss/campus-student-app/tree/64a86440bdf5a0947cf764691b5b5781b60d2063) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 189 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,8 +33,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 200 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 10 | Another function builds it. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | A configuration value cannot be read | 6 | For example, a function builds the configuration. |
 | **Total** | **240** | |
 
@@ -49,21 +50,21 @@ The scan also recorded these project-wide gaps:
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/app/attendance/calendar/page.tsx:241](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/attendance/calendar/page.tsx#L241) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [src/app/attendance/calendar/page.tsx:318](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/attendance/calendar/page.tsx#L318) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [src/app/attendance/calendar/page.tsx:416](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/attendance/calendar/page.tsx#L416) | Unresolved argument of date-fns#format |
+| 3 | `DATEFNS-008` | [src/app/attendance/calendar/page.tsx:416](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/attendance/calendar/page.tsx#L416) | A condition decides whether date-fns#format runs |
 | 4 | `DATEFNS-008` | [src/app/subject/\[id\]/page.tsx:149](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L149) | Unresolved argument of date-fns#format |
 | 5 | `DATEFNS-008` | [src/app/subject/\[id\]/page.tsx:176](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L176) | Unresolved argument of date-fns#format |
 | 6 | `DATEFNS-008` | [src/app/subject/\[id\]/page.tsx:198](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L198) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [src/app/subject/\[id\]/page.tsx:206](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L206) | Unresolved argument of date-fns#format |
+| 7 | `DATEFNS-008` | [src/app/subject/\[id\]/page.tsx:206](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L206) | A condition decides whether date-fns#format runs |
 | 8 | `DATEFNS-008` | [src/components/attendance/page.tsx:111](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L111) | Unresolved argument of date-fns#format |
 | 9 | `DATEFNS-008` | [src/components/attendance/page.tsx:200](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L200) | Unresolved argument of date-fns#format |
 | 10 | `DATEFNS-008` | [src/components/attendance/page.tsx:222](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L222) | Unresolved argument of date-fns#format |
 | 11 | `DATEFNS-008` | [src/components/attendance/page.tsx:276](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L276) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [src/components/attendance/page.tsx:310](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L310) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-009` | [src/app/attendance/calendar/page.tsx:416](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/attendance/calendar/page.tsx#L416) | Unresolved argument of date-fns#parseISO |
-| 14 | `DATEFNS-009` | [src/app/subject/\[id\]/page.tsx:206](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L206) | Unresolved argument of date-fns#parseISO |
-| 15 | `DATEFNS-009` | [src/components/attendance/page.tsx:310](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L310) | Unresolved argument of date-fns#parseISO |
-| 16 | `DATEFNS-010` | [src/lib/sc.ts:42](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/lib/sc.ts#L42) | Unresolved argument of date-fns#addDays |
-| 17 | `DATEFNS-010` | [src/lib/sc.ts:44](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/lib/sc.ts#L44) | Unresolved argument of date-fns#addDays |
+| 12 | `DATEFNS-008` | [src/components/attendance/page.tsx:310](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L310) | A condition decides whether date-fns#format runs |
+| 13 | `DATEFNS-009` | [src/app/attendance/calendar/page.tsx:416](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/attendance/calendar/page.tsx#L416) | A condition decides whether date-fns#parseISO runs |
+| 14 | `DATEFNS-009` | [src/app/subject/\[id\]/page.tsx:206](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L206) | A condition decides whether date-fns#parseISO runs |
+| 15 | `DATEFNS-009` | [src/components/attendance/page.tsx:310](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L310) | A condition decides whether date-fns#parseISO runs |
+| 16 | `DATEFNS-010` | [src/lib/sc.ts:42](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/lib/sc.ts#L42) | A condition decides whether date-fns#addDays runs |
+| 17 | `DATEFNS-010` | [src/lib/sc.ts:44](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/lib/sc.ts#L44) | A condition decides whether date-fns#addDays runs |
 | 18 | `DATEFNS-012` | [src/app/attendance/calendar/page.tsx:50](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/attendance/calendar/page.tsx#L50) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 19 | `DATEFNS-012` | [src/app/subject/\[id\]/page.tsx:55](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/app/subject/%5Bid%5D/page.tsx#L55) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 20 | `DATEFNS-012` | [src/components/attendance/page.tsx:43](https://github.com/CodeCompasss/campus-student-app/blob/64a86440bdf5a0947cf764691b5b5781b60d2063/src/components/attendance/page.tsx#L43) | Cannot verify date-fns#eachDayOfInterval start, end |
@@ -369,7 +370,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CodeCompasss/campus-student-app.git

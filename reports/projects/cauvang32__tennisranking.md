@@ -6,8 +6,8 @@ The scan reported no problems. 233 of the 481 checks stayed open.
 |---|---|
 | Project | [cauvang32/tennisranking](https://github.com/cauvang32/tennisranking) |
 | Commit | [`8522fda`](https://github.com/cauvang32/tennisranking/tree/8522fda1c44bbe9dabeca1b44b24915819965882) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 103 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 233 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 188 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 45 | It is added in a way that the source does not show completely. |
 | **Total** | **233** | |
 
 <details>
@@ -40,27 +41,27 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `BULLMQ-003` | [lib/notification-queue.ts:67](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L67) | Unresolved argument of bullmq#Worker |
-| 2 | `BULLMQ-003` | [lib/notification-queue.ts:113](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L113) | Unresolved argument of bullmq#Worker |
-| 3 | `BULLMQ-005` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | Cannot verify bullmq#Queue debounce |
-| 4 | `BULLMQ-006` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure |
-| 5 | `BULLMQ-007` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | Cannot verify bullmq#Queue priority |
-| 6 | `BULLMQ-008` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | Cannot verify bullmq#Queue repeat |
-| 7 | `BULLMQ-016` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure |
-| 8 | `BULLMQ-017` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
+| 1 | `BULLMQ-003` | [lib/notification-queue.ts:67](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L67) | A condition decides whether bullmq#Worker runs |
+| 2 | `BULLMQ-003` | [lib/notification-queue.ts:113](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L113) | A condition decides whether bullmq#Worker runs |
+| 3 | `BULLMQ-005` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | A condition decides whether bullmq#Queue runs |
+| 4 | `BULLMQ-006` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | A condition decides whether bullmq#Queue runs |
+| 5 | `BULLMQ-007` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | A condition decides whether bullmq#Queue runs |
+| 6 | `BULLMQ-008` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | A condition decides whether bullmq#Queue runs |
+| 7 | `BULLMQ-016` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | A condition decides whether bullmq#Queue runs |
+| 8 | `BULLMQ-017` | [lib/notification-queue.ts:86](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/notification-queue.ts#L86) | A condition decides whether bullmq#Queue runs |
 | 9 | `CORS-002` | [server.ts:311](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L311) | Cannot verify cors#default origin |
-| 10 | `EXPRESS-001` | [server.ts:348](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L348) | Unresolved argument of express#default.static |
-| 11 | `EXPRESS-001` | [server.ts:375](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L375) | Unresolved argument of express#default.static |
-| 12 | `EXPRESS-001` | [server.ts:394](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L394) | Unresolved argument of express#default.static |
+| 10 | `EXPRESS-001` | [server.ts:348](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L348) | A condition decides whether express#default.static runs |
+| 11 | `EXPRESS-001` | [server.ts:375](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L375) | A condition decides whether express#default.static runs |
+| 12 | `EXPRESS-001` | [server.ts:394](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L394) | A condition decides whether express#default.static runs |
 | 13 | `EXPRESS-005` | [server.ts:336](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L336) | Unresolved condition argument of express#default |
 | 14 | `EXPRESS-005` | [server.ts:337](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L337) | Unresolved condition argument of express#default |
 | 15 | `EXPRESS-005` | [server.ts:341](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L341) | Unresolved condition argument of express#default |
-| 16 | `EXPRESS-005` | [server.ts:348](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L348) | Unresolved argument of express#default |
-| 17 | `EXPRESS-005` | [server.ts:374](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L374) | Unresolved argument of express#default |
-| 18 | `EXPRESS-005` | [server.ts:375](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L375) | Unresolved argument of express#default |
-| 19 | `EXPRESS-005` | [server.ts:393](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L393) | Unresolved argument of express#default |
-| 20 | `EXPRESS-005` | [server.ts:394](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L394) | Unresolved argument of express#default |
-| 21 | `EXPRESS-005` | [server.ts:415](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L415) | Unresolved argument of express#default |
+| 16 | `EXPRESS-005` | [server.ts:348](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L348) | A condition decides whether express#default runs |
+| 17 | `EXPRESS-005` | [server.ts:374](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L374) | A condition decides whether express#default runs |
+| 18 | `EXPRESS-005` | [server.ts:375](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L375) | A condition decides whether express#default runs |
+| 19 | `EXPRESS-005` | [server.ts:393](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L393) | A condition decides whether express#default runs |
+| 20 | `EXPRESS-005` | [server.ts:394](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L394) | A condition decides whether express#default runs |
+| 21 | `EXPRESS-005` | [server.ts:415](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L415) | A condition decides whether express#default runs |
 | 22 | `EXPRESS-005` | [server.ts:512](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L512) | Unresolved condition argument of express#default |
 | 23 | `EXPRESS-005` | [server.ts:513](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L513) | Unresolved condition argument of express#default |
 | 24 | `EXPRESS-005` | [server.ts:514](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L514) | Unresolved condition argument of express#default |
@@ -77,22 +78,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `EXPRESS-005` | [tests/unit/cups-route.test.ts:38](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/tests/unit/cups-route.test.ts#L38) | Unresolved condition argument of express#default |
 | 36 | `EXPRESS-005` | [tests/unit/upload-access-control.test.ts:112](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/tests/unit/upload-access-control.test.ts#L112) | Unresolved condition argument of express#default |
 | 37 | `EXPRESS-005` | [tests/unit/upload-access-control.test.ts:113](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/tests/unit/upload-access-control.test.ts#L113) | Unresolved condition argument of express#default |
-| 38 | `EXPRESS-007` | [routes/health.ts:44](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/health.ts#L44) | Unresolved argument of express#Router |
+| 38 | `EXPRESS-007` | [routes/health.ts:44](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/health.ts#L44) | A condition decides whether express#Router runs |
 | 39 | `EXPRESS-007` | [routes/health.ts:66](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/health.ts#L66) | Unresolved argument of express#Router |
 | 40 | `EXPRESS-007` | [routes/health.ts:80](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/health.ts#L80) | Unresolved argument of express#Router |
 | 41 | `EXPRESS-007` | [routes/health.ts:164](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/health.ts#L164) | Unresolved argument of express#Router |
-| 42 | `EXPRESS-007` | [routes/system.ts:146](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L146) | Unresolved argument of express#Router |
-| 43 | `EXPRESS-007` | [routes/system.ts:149](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L149) | Unresolved argument of express#Router |
-| 44 | `EXPRESS-007` | [routes/system.ts:200](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L200) | Unresolved argument of express#Router |
-| 45 | `EXPRESS-007` | [server.ts:586](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L586) | Unresolved argument of express#default |
+| 42 | `EXPRESS-007` | [routes/system.ts:146](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L146) | A condition decides whether express#Router runs |
+| 43 | `EXPRESS-007` | [routes/system.ts:149](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L149) | A condition decides whether express#Router runs |
+| 44 | `EXPRESS-007` | [routes/system.ts:200](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L200) | A condition decides whether express#Router runs |
+| 45 | `EXPRESS-007` | [server.ts:586](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L586) | A condition decides whether express#default runs |
 | 46 | `EXPRESS-010` | [server.ts:237](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L237) | Unresolved argument of express#default |
 | 47 | `EXPRESS-010` | [server.ts:240](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L240) | Unresolved argument of express#default |
 | 48 | `EXPRESS-011` | [server.ts:237](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L237) | Unresolved argument of express#default |
 | 49 | `EXPRESS-011` | [server.ts:240](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L240) | Unresolved argument of express#default |
 | 50 | `EXPRESS-013` | [routes/health.ts:252](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/health.ts#L252) | Unresolved argument of express#Router |
 | 51 | `EXPRESS-013` | [routes/system.ts:114](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L114) | Unresolved argument of express#Router |
-| 52 | `EXPRESS-014` | [server.ts:570](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L570) | Unresolved argument of express#default |
-| 53 | `EXPRESS-014` | [server.ts:575](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L575) | Unresolved argument of express#default |
+| 52 | `EXPRESS-014` | [server.ts:570](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L570) | A condition decides whether express#default runs |
+| 53 | `EXPRESS-014` | [server.ts:575](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L575) | A condition decides whether express#default runs |
 | 54 | `EXPRESS-015` | [routes/admin.ts:130](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/admin.ts#L130) | Unresolved argument of express#Router |
 | 55 | `EXPRESS-015` | [routes/system.ts:216](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L216) | Unresolved argument of express#Router |
 | 56 | `EXPRESS-015` | [routes/system.ts:219](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L219) | Unresolved argument of express#Router |
@@ -104,11 +105,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 62 | `EXPRESS-015` | [routes/system.ts:225](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L225) | Unresolved argument of express#Router |
 | 63 | `EXPRESS-015` | [routes/system.ts:226](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L226) | Unresolved argument of express#Router |
 | 64 | `EXPRESS-015` | [routes/system.ts:227](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/system.ts#L227) | Unresolved argument of express#Router |
-| 65 | `EXPRESS-019` | [server.ts:348](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L348) | Cannot verify express#default.static setHeaders |
-| 66 | `EXPRESS-019` | [server.ts:375](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L375) | Cannot verify express#default.static setHeaders |
-| 67 | `EXPRESS-019` | [server.ts:394](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L394) | Cannot verify express#default.static setHeaders |
-| 68 | `EXPRESS-021` | [server.ts:570](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L570) | Unresolved argument of express#default |
-| 69 | `EXPRESS-021` | [server.ts:575](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L575) | Unresolved argument of express#default |
+| 65 | `EXPRESS-019` | [server.ts:348](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L348) | A condition decides whether express#default.static runs |
+| 66 | `EXPRESS-019` | [server.ts:375](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L375) | A condition decides whether express#default.static runs |
+| 67 | `EXPRESS-019` | [server.ts:394](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L394) | A condition decides whether express#default.static runs |
+| 68 | `EXPRESS-021` | [server.ts:570](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L570) | A condition decides whether express#default runs |
+| 69 | `EXPRESS-021` | [server.ts:575](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/server.ts#L575) | A condition decides whether express#default runs |
 | 70 | `EXPRESS-022` | [routes/admin.ts:33](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/admin.ts#L33) | Unresolved argument of express#Router |
 | 71 | `EXPRESS-022` | [routes/admin.ts:50](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/admin.ts#L50) | Unresolved argument of express#Router |
 | 72 | `EXPRESS-022` | [routes/admin.ts:81](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/admin.ts#L81) | Unresolved argument of express#Router |
@@ -238,24 +239,24 @@ The following table groups the open checks by the reason that Code Assist record
 | 196 | `IOREDIS-019` | [middleware/rate-limiter.ts:49](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/middleware/rate-limiter.ts#L49) | Cannot verify ioredis#default himportFieldsets |
 | 197 | `JWT-002` | [lib/jwt-encryption.ts:108](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L108) | Unresolved condition argument of jsonwebtoken#default.sign |
 | 198 | `JWT-002` | [lib/jwt-encryption.ts:133](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L133) | Unresolved condition argument of jsonwebtoken#default.sign |
-| 199 | `JWT-003` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Unresolved argument of jsonwebtoken#default.verify |
-| 200 | `JWT-003` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Unresolved argument of jsonwebtoken#default.verify |
-| 201 | `JWT-004` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Unresolved argument of jsonwebtoken#default.verify |
-| 202 | `JWT-004` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Unresolved argument of jsonwebtoken#default.verify |
+| 199 | `JWT-003` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 200 | `JWT-003` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
+| 201 | `JWT-004` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 202 | `JWT-004` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
 | 203 | `JWT-008` | [lib/jwt-encryption.ts:108](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L108) | Cannot verify jsonwebtoken#default.sign algorithm |
 | 204 | `JWT-008` | [lib/jwt-encryption.ts:133](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L133) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 205 | `JWT-009` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 206 | `JWT-009` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 207 | `JWT-010` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Cannot verify jsonwebtoken#default.verify nonce |
-| 208 | `JWT-010` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Cannot verify jsonwebtoken#default.verify nonce |
-| 209 | `JWT-013` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 210 | `JWT-013` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 211 | `JWT-014` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 212 | `JWT-014` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 213 | `JWT-016` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 214 | `JWT-016` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 215 | `JWT-017` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 216 | `JWT-017` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 205 | `JWT-009` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 206 | `JWT-009` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
+| 207 | `JWT-010` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 208 | `JWT-010` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
+| 209 | `JWT-013` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 210 | `JWT-013` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
+| 211 | `JWT-014` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 212 | `JWT-014` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
+| 213 | `JWT-016` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 214 | `JWT-016` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
+| 215 | `JWT-017` | [lib/jwt-encryption.ts:195](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L195) | A condition decides whether jsonwebtoken#default.verify runs |
+| 216 | `JWT-017` | [lib/jwt-encryption.ts:199](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/lib/jwt-encryption.ts#L199) | A condition decides whether jsonwebtoken#default.verify runs |
 | 217 | `MULTER-002` | [routes/images.ts:46](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/images.ts#L46) | Unresolved argument of multer#default |
 | 218 | `MULTER-003` | [routes/images.ts:46](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/images.ts#L46) | Cannot verify multer#default streamHandler |
 | 219 | `MULTER-003` | [routes/images.ts:47](https://github.com/cauvang32/tennisranking/blob/8522fda1c44bbe9dabeca1b44b24915819965882/routes/images.ts#L47) | Cannot verify multer#default streamHandler |
@@ -412,7 +413,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cauvang32/tennisranking.git

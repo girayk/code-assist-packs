@@ -6,8 +6,8 @@ The scan reported no problems. 55 of the 268 checks stayed open.
 |---|---|
 | Project | [CraigChat/craig](https://github.com/CraigChat/craig) |
 | Commit | [`7d63b19`](https://github.com/CraigChat/craig/tree/7d63b19ef6b468b0a4df9420925aeffd6281c1b1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 262 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 55 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 38 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 1 | Another function builds it. |
 | **Total** | **55** | |
 
 <details>
@@ -77,24 +79,24 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `IOREDIS-016` | [apps/ferret/src/lib/server/redis.ts:9](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/ferret/src/lib/server/redis.ts#L9) | Cannot verify ioredis#default retryStrategy |
 | 36 | `IOREDIS-017` | [apps/ferret/src/lib/server/redis.ts:9](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/ferret/src/lib/server/redis.ts#L9) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 37 | `IOREDIS-019` | [apps/ferret/src/lib/server/redis.ts:9](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/ferret/src/lib/server/redis.ts#L9) | Cannot verify ioredis#default himportFieldsets |
-| 38 | `JOSE-005` | [apps/dashboard/src/routes/api/connections/google/callback/+server.ts:50](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/google/callback/%2Bserver.ts#L50) | Unresolved argument of jose#decodeJwt |
+| 38 | `JOSE-005` | [apps/dashboard/src/routes/api/connections/google/callback/+server.ts:50](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/google/callback/%2Bserver.ts#L50) | A condition decides whether jose#decodeJwt runs |
 | 39 | `JOSE-011` | [apps/dashboard/src/lib/server/jwt.ts:21](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/lib/server/jwt.ts#L21) | Unresolved argument of jose#SignJWT |
-| 40 | `SENTRY-NODE-007` | [apps/bot/src/instrument.ts:69](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/bot/src/instrument.ts#L69) | Cannot verify @sentry/node#init sendDefaultPii, skipOpenTelemetrySetup, enableLogs, enableMetrics |
-| 41 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/box/callback/+server.ts:39](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/box/callback/%2Bserver.ts#L39) | Unresolved argument of @sveltejs/kit#redirect |
-| 42 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/box/callback/+server.ts:67](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/box/callback/%2Bserver.ts#L67) | Unresolved argument of @sveltejs/kit#redirect |
-| 43 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/box/callback/+server.ts:68](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/box/callback/%2Bserver.ts#L68) | Unresolved argument of @sveltejs/kit#redirect |
-| 44 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts:28](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/dropbox/callback/%2Bserver.ts#L28) | Unresolved argument of @sveltejs/kit#redirect |
-| 45 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/google/callback/+server.ts:28](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/google/callback/%2Bserver.ts#L28) | Unresolved argument of @sveltejs/kit#redirect |
-| 46 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:42](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L42) | Unresolved argument of @sveltejs/kit#redirect |
-| 47 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:75](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L75) | Unresolved argument of @sveltejs/kit#redirect |
-| 48 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:78](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L78) | Unresolved argument of @sveltejs/kit#redirect |
-| 49 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:79](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L79) | Unresolved argument of @sveltejs/kit#redirect |
-| 50 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:82](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L82) | Unresolved argument of @sveltejs/kit#redirect |
-| 51 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:88](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L88) | Unresolved argument of @sveltejs/kit#redirect |
-| 52 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:34](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L34) | Unresolved argument of @sveltejs/kit#redirect |
-| 53 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:63](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L63) | Unresolved argument of @sveltejs/kit#redirect |
-| 54 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:72](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L72) | Unresolved argument of @sveltejs/kit#redirect |
-| 55 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:84](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L84) | Unresolved argument of @sveltejs/kit#redirect |
+| 40 | `SENTRY-NODE-007` | [apps/bot/src/instrument.ts:69](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/bot/src/instrument.ts#L69) | A condition decides whether @sentry/node#init runs |
+| 41 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/box/callback/+server.ts:39](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/box/callback/%2Bserver.ts#L39) | A condition decides whether @sveltejs/kit#redirect runs |
+| 42 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/box/callback/+server.ts:67](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/box/callback/%2Bserver.ts#L67) | A condition decides whether @sveltejs/kit#redirect runs |
+| 43 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/box/callback/+server.ts:68](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/box/callback/%2Bserver.ts#L68) | A condition decides whether @sveltejs/kit#redirect runs |
+| 44 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts:28](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/dropbox/callback/%2Bserver.ts#L28) | A condition decides whether @sveltejs/kit#redirect runs |
+| 45 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/google/callback/+server.ts:28](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/google/callback/%2Bserver.ts#L28) | A condition decides whether @sveltejs/kit#redirect runs |
+| 46 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:42](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L42) | A condition decides whether @sveltejs/kit#redirect runs |
+| 47 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:75](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L75) | A condition decides whether @sveltejs/kit#redirect runs |
+| 48 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:78](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L78) | A condition decides whether @sveltejs/kit#redirect runs |
+| 49 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:79](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L79) | A condition decides whether @sveltejs/kit#redirect runs |
+| 50 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:82](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L82) | A condition decides whether @sveltejs/kit#redirect runs |
+| 51 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts:88](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/microsoft/callback/%2Bserver.ts#L88) | A condition decides whether @sveltejs/kit#redirect runs |
+| 52 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:34](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L34) | A condition decides whether @sveltejs/kit#redirect runs |
+| 53 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:63](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L63) | A condition decides whether @sveltejs/kit#redirect runs |
+| 54 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:72](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L72) | A condition decides whether @sveltejs/kit#redirect runs |
+| 55 | `SVELTEKIT-003` | [apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts:84](https://github.com/CraigChat/craig/blob/7d63b19ef6b468b0a4df9420925aeffd6281c1b1/apps/dashboard/src/routes/api/connections/patreon/callback/%2Bserver.ts#L84) | A condition decides whether @sveltejs/kit#redirect runs |
 
 </details>
 
@@ -181,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CraigChat/craig.git

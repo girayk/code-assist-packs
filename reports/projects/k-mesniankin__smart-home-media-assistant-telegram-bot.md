@@ -1,13 +1,13 @@
 # k-mesniankin/smart-home-media-assistant-telegram-bot
 
-The scan reported 38 warnings. Nobody has reviewed the warnings yet.
+The scan reported 38 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [k-mesniankin/smart-home-media-assistant-telegram-bot](https://github.com/k-mesniankin/smart-home-media-assistant-telegram-bot) |
 | Commit | [`56339e2`](https://github.com/k-mesniankin/smart-home-media-assistant-telegram-bot/tree/56339e200394a61e271a1ccfaf4e01cc43770c4f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 92 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [k-mesniankin__smart-home-media-assistant-telegram-bot.
 | Rule | `MIKRO-016` ([source](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L49-L65)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `@mikro-orm/core` 7.0.11 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 26, Confirmed by reading the code: 12 |
 
 **Problem.** MikroORM 7 has no decorators in @mikro-orm/core and the driver packages. The import fails, or the decorator is not a function.
 
@@ -141,7 +141,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/k-mesniankin/smart-home-media-assistant-telegram-bot.git

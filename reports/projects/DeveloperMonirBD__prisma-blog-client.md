@@ -6,8 +6,8 @@ The scan reported no problems. 17 of the 676 checks stayed open.
 |---|---|
 | Project | [DeveloperMonirBD/prisma-blog-client](https://github.com/DeveloperMonirBD/prisma-blog-client) |
 | Commit | [`9f5f49d`](https://github.com/DeveloperMonirBD/prisma-blog-client/tree/9f5f49d072292c4c54f1bc05e3a18ecb1a638a09) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 93 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | An export or result cannot be read | 1 | Another function builds it. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **17** | |
 
 <details>
@@ -57,7 +58,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 13 | `NEXT-LINK-001` | [src/components/layout/Navbar.tsx:197](https://github.com/DeveloperMonirBD/prisma-blog-client/blob/9f5f49d072292c4c54f1bc05e3a18ecb1a638a09/src/components/layout/Navbar.tsx#L197) | Cannot verify next/link#default href, as |
 | 14 | `NEXT-LINK-001` | [src/components/layout/app-sidebar.tsx:52](https://github.com/DeveloperMonirBD/prisma-blog-client/blob/9f5f49d072292c4c54f1bc05e3a18ecb1a638a09/src/components/layout/app-sidebar.tsx#L52) | Cannot verify next/link#default href, as |
 | 15 | `NEXT-RENDER-001` | [src/app/(commonLayout)/blogs/\[id\]/page.tsx:15](https://github.com/DeveloperMonirBD/prisma-blog-client/blob/9f5f49d072292c4c54f1bc05e3a18ecb1a638a09/src/app/%28commonLayout%29/blogs/%5Bid%5D/page.tsx#L15) | Unresolved return for generateStaticParams |
-| 16 | `NEXT-REVALIDATE-001` | [src/components/modules/user/createBlog/CreateBlogFormServer.tsx:63](https://github.com/DeveloperMonirBD/prisma-blog-client/blob/9f5f49d072292c4c54f1bc05e3a18ecb1a638a09/src/components/modules/user/createBlog/CreateBlogFormServer.tsx#L63) | Unresolved argument of next/cache#revalidateTag |
+| 16 | `NEXT-REVALIDATE-001` | [src/components/modules/user/createBlog/CreateBlogFormServer.tsx:63](https://github.com/DeveloperMonirBD/prisma-blog-client/blob/9f5f49d072292c4c54f1bc05e3a18ecb1a638a09/src/components/modules/user/createBlog/CreateBlogFormServer.tsx#L63) | A condition decides whether next/cache#revalidateTag runs |
 | 17 | `NEXT-RSC-001` | [src/app/(commonLayout)/blogs/\[id\]/page.tsx:1](https://github.com/DeveloperMonirBD/prisma-blog-client/blob/9f5f49d072292c4c54f1bc05e3a18ecb1a638a09/src/app/%28commonLayout%29/blogs/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
 
 </details>
@@ -136,7 +137,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DeveloperMonirBD/prisma-blog-client.git

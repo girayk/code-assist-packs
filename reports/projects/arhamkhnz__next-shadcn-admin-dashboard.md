@@ -6,8 +6,8 @@ The scan reported no problems. 81 of the 2,473 checks stayed open.
 |---|---|
 | Project | [arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard) |
 | Commit | [`3ec8ae6`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/3ec8ae6351bc60007d165209ce38563c4be0d804) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 362 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 65 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 59 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **81** | |
 
 <details>
@@ -53,17 +54,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 10 | `DATEFNS-008` | [src/app/(main)/dashboard/ecommerce/\_components/kpi-strip.tsx:81](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/ecommerce/_components/kpi-strip.tsx#L81) | Unresolved argument of date-fns#format |
 | 11 | `DATEFNS-008` | [src/app/(main)/dashboard/ecommerce/\_components/kpi-strip.tsx:81](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/ecommerce/_components/kpi-strip.tsx#L81) | Unresolved argument of date-fns#format |
 | 12 | `DATEFNS-008` | [src/app/(main)/dashboard/ecommerce/\_components/kpi-strip.tsx:81](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/ecommerce/_components/kpi-strip.tsx#L81) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-008` | [src/app/(main)/dashboard/invoice/\_components/invoice-details.tsx:85](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/invoice/_components/invoice-details.tsx#L85) | Unresolved argument of date-fns#format |
+| 13 | `DATEFNS-008` | [src/app/(main)/dashboard/invoice/\_components/invoice-details.tsx:85](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/invoice/_components/invoice-details.tsx#L85) | A condition decides whether date-fns#format runs |
 | 14 | `DATEFNS-008` | [src/app/(main)/dashboard/patient-monitoring/page.tsx:35](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/patient-monitoring/page.tsx#L35) | Unresolved argument of date-fns#format |
 | 15 | `DATEFNS-008` | [src/app/(main)/dashboard/patient-monitoring/page.tsx:35](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/patient-monitoring/page.tsx#L35) | Unresolved argument of date-fns#format |
 | 16 | `DATEFNS-008` | [src/app/(main)/dashboard/productivity/\_components/projects-section.tsx:18](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/productivity/_components/projects-section.tsx#L18) | Unresolved argument of date-fns#format |
 | 17 | `DATEFNS-008` | [src/app/(main)/dashboard/productivity/\_components/projects-section.tsx:26](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/productivity/_components/projects-section.tsx#L26) | Unresolved argument of date-fns#format |
 | 18 | `DATEFNS-008` | [src/app/(main)/dashboard/productivity/\_components/projects-section.tsx:34](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/productivity/_components/projects-section.tsx#L34) | Unresolved argument of date-fns#format |
 | 19 | `DATEFNS-008` | [src/app/(main)/dashboard/productivity/\_components/recent-notes-card.tsx:17](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/productivity/_components/recent-notes-card.tsx#L17) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [src/app/(main)/mail/\_components/mail-view.tsx:170](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/mail/_components/mail-view.tsx#L170) | Unresolved argument of date-fns/format#format |
-| 21 | `DATEFNS-008` | [src/components/date-range-picker.tsx:28](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/components/date-range-picker.tsx#L28) | Unresolved argument of date-fns#format |
-| 22 | `DATEFNS-008` | [src/components/date-range-picker.tsx:32](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/components/date-range-picker.tsx#L32) | Unresolved argument of date-fns#format |
-| 23 | `DATEFNS-008` | [src/components/date-range-picker.tsx:32](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/components/date-range-picker.tsx#L32) | Unresolved argument of date-fns#format |
+| 20 | `DATEFNS-008` | [src/app/(main)/mail/\_components/mail-view.tsx:170](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/mail/_components/mail-view.tsx#L170) | A condition decides whether date-fns/format#format runs |
+| 21 | `DATEFNS-008` | [src/components/date-range-picker.tsx:28](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/components/date-range-picker.tsx#L28) | A condition decides whether date-fns#format runs |
+| 22 | `DATEFNS-008` | [src/components/date-range-picker.tsx:32](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/components/date-range-picker.tsx#L32) | A condition decides whether date-fns#format runs |
+| 23 | `DATEFNS-008` | [src/components/date-range-picker.tsx:32](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/components/date-range-picker.tsx#L32) | A condition decides whether date-fns#format runs |
 | 24 | `DATEFNS-009` | [src/app/(main)/dashboard/default/\_components/performance-overview.tsx:292](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/default/_components/performance-overview.tsx#L292) | Unresolved argument of date-fns#parseISO |
 | 25 | `DATEFNS-009` | [src/app/(main)/dashboard/default/\_components/performance-overview.tsx:305](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/default/_components/performance-overview.tsx#L305) | Unresolved argument of date-fns#parseISO |
 | 26 | `DATEFNS-009` | [src/app/(main)/dashboard/default/\_components/recent-customers-table/columns.tsx:120](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/default/_components/recent-customers-table/columns.tsx#L120) | Unresolved argument of date-fns#parseISO |
@@ -81,7 +82,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 38 | `DATEFNS-010` | [src/app/(main)/dashboard/productivity/\_components/projects-section.tsx:26](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/productivity/_components/projects-section.tsx#L26) | Unresolved argument of date-fns#addDays |
 | 39 | `DATEFNS-010` | [src/app/(main)/dashboard/productivity/\_components/projects-section.tsx:34](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/productivity/_components/projects-section.tsx#L34) | Unresolved argument of date-fns#addDays |
 | 40 | `DATEFNS-012` | [src/app/(main)/dashboard/(legacy)/analytics-v1/\_components/analytics-overview.tsx:128](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/%28legacy%29/analytics-v1/_components/analytics-overview.tsx#L128) | Cannot verify date-fns#eachDayOfInterval start, end |
-| 41 | `DATEFNS-015` | [src/app/(main)/mail/\_components/mail-list.tsx:109](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/mail/_components/mail-list.tsx#L109) | Unresolved argument of date-fns#formatDistanceToNow |
+| 41 | `DATEFNS-015` | [src/app/(main)/mail/\_components/mail-list.tsx:109](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/mail/_components/mail-list.tsx#L109) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 42 | `NEXT-FETCH-001` | [src/app/(external)/page.tsx:1](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28external%29/page.tsx#L1) | Unresolved nested view calls |
 | 43 | `NEXT-FETCH-001` | [src/app/(main)/dashboard/crypto/page.tsx:1](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/crypto/page.tsx#L1) | Unresolved nested view calls |
 | 44 | `NEXT-FETCH-001` | [src/app/(main)/dashboard/hr/page.tsx:1](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/3ec8ae6351bc60007d165209ce38563c4be0d804/src/app/%28main%29/dashboard/hr/page.tsx#L1) | Unresolved nested view calls |
@@ -224,7 +225,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git

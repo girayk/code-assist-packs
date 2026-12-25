@@ -6,8 +6,8 @@ The scan reported no problems. 4 of the 44 checks stayed open.
 |---|---|
 | Project | [svecosystem/runed](https://github.com/svecosystem/runed), "Monorepo for Runed." |
 | Commit | [`78e7898`](https://github.com/svecosystem/runed/tree/78e78987bf4f83691f6f8a0808dfe4260a8d6f09) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 128 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **4** | |
 
 <details>
@@ -40,10 +40,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SVELTEKIT-013` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:981](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L981) | Cannot verify $app/navigation#goto keepFocus, noScroll |
-| 2 | `SVELTEKIT-013` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:1870](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L1870) | Cannot verify $app/navigation#goto keepFocus, noScroll |
-| 3 | `SVELTEKIT-014` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:981](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L981) | Cannot verify $app/navigation#goto replaceState, invalidateAll |
-| 4 | `SVELTEKIT-014` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:1870](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L1870) | Cannot verify $app/navigation#goto replaceState, invalidateAll |
+| 1 | `SVELTEKIT-013` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:981](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L981) | A condition decides whether $app/navigation#goto runs |
+| 2 | `SVELTEKIT-013` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:1870](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L1870) | A condition decides whether $app/navigation#goto runs |
+| 3 | `SVELTEKIT-014` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:981](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L981) | A condition decides whether $app/navigation#goto runs |
+| 4 | `SVELTEKIT-014` | [packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts:1870](https://github.com/svecosystem/runed/blob/78e78987bf4f83691f6f8a0808dfe4260a8d6f09/packages/runed/src/lib/utilities/use-search-params/use-search-params.svelte.ts#L1870) | A condition decides whether $app/navigation#goto runs |
 
 </details>
 
@@ -94,7 +94,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/svecosystem/runed.git

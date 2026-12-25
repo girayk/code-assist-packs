@@ -1,13 +1,13 @@
 # Vytral/harly
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [Vytral/harly](https://github.com/Vytral/harly), "Open-source applicant tracking system for modern teams." |
 | Commit | [`407a85a`](https://github.com/Vytral/harly/tree/407a85a5135163c45a043725512473327639a09e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,629 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -18,8 +18,8 @@ Code Assist made 21,829 checks. A check is one rule applied to one place in the 
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 7,449 | The code follows the rule |
-| Open | 3,193 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 11,186 | The rule does not concern this place or the installed version |
+| Open | 3,191 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 11,188 | The rule does not concern this place or the installed version |
 | **Total** | **21,829** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -35,7 +35,7 @@ Every check is listed in [Vytral__harly.csv.gz](Vytral__harly.csv.gz). Some rows
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -50,21 +50,21 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 1,949 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 732 | Another function builds it. |
+| An export or result cannot be read | 458 | Another function builds it. |
+| A configuration value cannot be read | 282 | For example, a function builds the configuration. |
 | The call cannot be followed | 219 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 155 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 122 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 96 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
 | The code may not run | 8 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **3,193** | |
+| **Total** | **3,191** | |
 
 The scan also recorded these project-wide gaps:
 
 - No verified release binding for better-auth (missing lock evidence for better-auth)
 - Cannot resolve configuration ([apps/web/next.config.ts:1](https://github.com/Vytral/harly/blob/407a85a5135163c45a043725512473327639a09e/apps/web/next.config.ts#L1))
 
-To see all 3,193 open checks, filter [Vytral__harly.csv.gz](Vytral__harly.csv.gz) by the outcome `Open`.
+To see all 3,191 open checks, filter [Vytral__harly.csv.gz](Vytral__harly.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -76,7 +76,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 3,471 | 2 | 0 |
 | `vitest` | 5.1.2 | 0 | 2,707 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 807 | 27 | 0 |
-| `drizzle-orm` | 0.45.4 | 1 | 157 | 23 | 0 |
+| `drizzle-orm` | 0.45.4 | 1 | 157 | 21 | 2 |
 | `ai` | 7.0.186 | 0 | 132 | 0 | 0 |
 | `@aws-sdk/client-s3` | 3.1181.0 | 0 | 1 | 10 | 6 |
 | `pino` | 10.4.0 | 0 | 7 | 1 | 6 |
@@ -86,7 +86,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.4.0 | 0 | 1 | 0 | 0 |
 | `nodemailer` | 10.6.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **7,449** | **3,193** | **11,186** |
+| **Total** | | **1** | **7,449** | **3,191** | **11,188** |
 
 <details>
 <summary>Results by rule (86 rules)</summary>
@@ -106,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 147 | 0 | 0 |
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 9 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 17 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 1 | 6 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 1 | 4 | 2 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 431 | 5,209 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 261 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -197,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Vytral/harly.git

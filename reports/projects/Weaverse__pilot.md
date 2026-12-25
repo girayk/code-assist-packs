@@ -6,8 +6,8 @@ The scan reported no problems. 43 of the 268 checks stayed open.
 |---|---|
 | Project | [Weaverse/pilot](https://github.com/Weaverse/pilot), "A production-ready Shopify storefront built with Hydrogen and Weaverse" |
 | Commit | [`dfc2a4e`](https://github.com/Weaverse/pilot/tree/dfc2a4ef2f7a05b716e61eec054205ba90627c19) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 398 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 27 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **43** | |
 
 <details>
@@ -40,49 +41,49 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [app/components/pagination.tsx:157](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/pagination.tsx#L157) | Unresolved argument of react#createElement |
-| 2 | `REACT-001` | [app/components/pagination.tsx:174](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/pagination.tsx#L174) | Unresolved argument of react#createElement |
-| 3 | `REACT-009` | [app/entry.client.tsx:6](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/entry.client.tsx#L6) | Unresolved argument of react#startTransition |
-| 4 | `REACT-DOM-002` | [app/entry.client.tsx:7](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/entry.client.tsx#L7) | Unresolved argument of react-dom/client#hydrateRoot |
-| 5 | `REACT-DOM-015` | [app/components/product-media/media-item.tsx:88](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/product-media/media-item.tsx#L88) | Unresolved argument of react-dom#preload |
-| 6 | `REACT-DOM-016` | [app/components/product-media/media-item.tsx:88](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/product-media/media-item.tsx#L88) | Unresolved argument of react-dom#preload |
-| 7 | `REACT-DOM-025` | [app/components/product-media/media-item.tsx:88](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/product-media/media-item.tsx#L88) | Cannot verify react-dom#preload as |
+| 1 | `REACT-001` | [app/components/pagination.tsx:157](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/pagination.tsx#L157) | A condition decides whether react#createElement runs |
+| 2 | `REACT-001` | [app/components/pagination.tsx:174](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/pagination.tsx#L174) | A condition decides whether react#createElement runs |
+| 3 | `REACT-009` | [app/entry.client.tsx:6](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/entry.client.tsx#L6) | A condition decides whether react#startTransition runs |
+| 4 | `REACT-DOM-002` | [app/entry.client.tsx:7](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/entry.client.tsx#L7) | A condition decides whether react-dom/client#hydrateRoot runs |
+| 5 | `REACT-DOM-015` | [app/components/product-media/media-item.tsx:88](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/product-media/media-item.tsx#L88) | A condition decides whether react-dom#preload runs |
+| 6 | `REACT-DOM-016` | [app/components/product-media/media-item.tsx:88](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/product-media/media-item.tsx#L88) | A condition decides whether react-dom#preload runs |
+| 7 | `REACT-DOM-025` | [app/components/product-media/media-item.tsx:88](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/components/product-media/media-item.tsx#L88) | A condition decides whether react-dom#preload runs |
 | 8 | `REACT-ROUTER-006` | [tests/support/render-app.ts:178](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/tests/support/render-app.ts#L178) | Unresolved argument of react-router#createStaticHandler |
 | 9 | `REACT-ROUTER-007` | [tests/support/render-app.ts:187](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/tests/support/render-app.ts#L187) | Unresolved argument of react-router#createStaticRouter |
 | 10 | `REACT-ROUTER-008` | [app/.server/customer-account.ts:348](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/.server/customer-account.ts#L348) | Unresolved argument of react-router#redirectDocument |
-| 11 | `REACT-ROUTER-008` | [app/.server/customer-account.ts:432](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/.server/customer-account.ts#L432) | Unresolved argument of react-router#redirectDocument |
+| 11 | `REACT-ROUTER-008` | [app/.server/customer-account.ts:432](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/.server/customer-account.ts#L432) | A condition decides whether react-router#redirectDocument runs |
 | 12 | `REACT-ROUTER-008` | [app/.server/customer-account.ts:455](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/.server/customer-account.ts#L455) | Unresolved argument of react-router#redirectDocument |
-| 13 | `REACT-ROUTER-008` | [app/.server/redirect.ts:30](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/.server/redirect.ts#L30) | Unresolved argument of react-router#redirect |
-| 14 | `REACT-ROUTER-008` | [app/routes/account/address/index.tsx:59](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/index.tsx#L59) | Unresolved argument of react-router#redirect |
+| 13 | `REACT-ROUTER-008` | [app/.server/redirect.ts:30](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/.server/redirect.ts#L30) | A condition decides whether react-router#redirect runs |
+| 14 | `REACT-ROUTER-008` | [app/routes/account/address/index.tsx:59](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/index.tsx#L59) | A condition decides whether react-router#redirect runs |
 | 15 | `REACT-ROUTER-008` | [app/routes/account/address/index.tsx:105](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/index.tsx#L105) | Unresolved argument of react-router#redirect |
 | 16 | `REACT-ROUTER-008` | [app/routes/account/catch-all.ts:8](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/catch-all.ts#L8) | Unresolved argument of react-router#redirect |
 | 17 | `REACT-ROUTER-008` | [app/routes/account/edit.tsx:83](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/edit.tsx#L83) | Unresolved argument of react-router#redirect |
-| 18 | `REACT-ROUTER-008` | [app/routes/account/orders/order.tsx:22](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/orders/order.tsx#L22) | Unresolved argument of react-router#redirect |
-| 19 | `REACT-ROUTER-008` | [app/routes/blogs/article-redirect.tsx:56](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/blogs/article-redirect.tsx#L56) | Unresolved argument of react-router#redirect |
-| 20 | `REACT-ROUTER-008` | [app/routes/cart/checkout.tsx:29](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/cart/checkout.tsx#L29) | Unresolved argument of react-router#redirect |
+| 18 | `REACT-ROUTER-008` | [app/routes/account/orders/order.tsx:22](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/orders/order.tsx#L22) | A condition decides whether react-router#redirect runs |
+| 19 | `REACT-ROUTER-008` | [app/routes/blogs/article-redirect.tsx:56](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/blogs/article-redirect.tsx#L56) | A condition decides whether react-router#redirect runs |
+| 20 | `REACT-ROUTER-008` | [app/routes/cart/checkout.tsx:29](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/cart/checkout.tsx#L29) | A condition decides whether react-router#redirect runs |
 | 21 | `REACT-ROUTER-008` | [app/routes/cart/checkout.tsx:32](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/cart/checkout.tsx#L32) | Unresolved argument of react-router#redirect |
-| 22 | `REACT-ROUTER-008` | [app/routes/cart/lines.tsx:87](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/cart/lines.tsx#L87) | Unresolved argument of react-router#redirect |
-| 23 | `REACT-ROUTER-008` | [app/routes/collections/collection.tsx:44](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/collections/collection.tsx#L44) | Unresolved argument of react-router#redirect |
-| 24 | `REACT-ROUTER-008` | [app/routes/collections/collection.tsx:89](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/collections/collection.tsx#L89) | Unresolved argument of react-router#redirect |
-| 25 | `REACT-ROUTER-008` | [app/routes/others/discount-code.tsx:55](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/others/discount-code.tsx#L55) | Unresolved argument of react-router#redirect |
+| 22 | `REACT-ROUTER-008` | [app/routes/cart/lines.tsx:87](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/cart/lines.tsx#L87) | A condition decides whether react-router#redirect runs |
+| 23 | `REACT-ROUTER-008` | [app/routes/collections/collection.tsx:44](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/collections/collection.tsx#L44) | A condition decides whether react-router#redirect runs |
+| 24 | `REACT-ROUTER-008` | [app/routes/collections/collection.tsx:89](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/collections/collection.tsx#L89) | A condition decides whether react-router#redirect runs |
+| 25 | `REACT-ROUTER-008` | [app/routes/others/discount-code.tsx:55](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/others/discount-code.tsx#L55) | A condition decides whether react-router#redirect runs |
 | 26 | `REACT-ROUTER-008` | [app/routes/others/discount-code.tsx:93](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/others/discount-code.tsx#L93) | Unresolved argument of react-router#redirectDocument |
 | 27 | `REACT-ROUTER-008` | [app/routes/others/order-redirect.tsx:27](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/others/order-redirect.tsx#L27) | Unresolved argument of react-router#redirect |
-| 28 | `REACT-ROUTER-008` | [app/routes/products/list.tsx:31](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/products/list.tsx#L31) | Unresolved argument of react-router#redirect |
+| 28 | `REACT-ROUTER-008` | [app/routes/products/list.tsx:31](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/products/list.tsx#L31) | A condition decides whether react-router#redirect runs |
 | 29 | `REACT-ROUTER-008` | [tests/unit/cart-redirect.test.ts:16](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/tests/unit/cart-redirect.test.ts#L16) | Unresolved argument of react-router#redirect |
 | 30 | `REACT-ROUTER-008` | [tests/unit/cart-redirect.test.ts:117](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/tests/unit/cart-redirect.test.ts#L117) | Unresolved argument of react-router#redirect |
 | 31 | `REACT-ROUTER-008` | [tests/unit/cart-redirect.test.ts:142](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/tests/unit/cart-redirect.test.ts#L142) | Unresolved argument of react-router#redirect |
 | 32 | `REACT-ROUTER-008` | [tests/unit/cart-redirect.test.ts:165](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/tests/unit/cart-redirect.test.ts#L165) | Unresolved argument of react-router#redirect |
 | 33 | `REACT-ROUTER-009` | [app/root.tsx:89](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/root.tsx#L89) | Unresolved argument of react-router#data |
-| 34 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:107](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L107) | Unresolved argument of react-router#data |
-| 35 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:159](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L159) | Unresolved argument of react-router#data |
-| 36 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:202](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L202) | Unresolved argument of react-router#data |
-| 37 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:229](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L229) | Unresolved argument of react-router#data |
-| 38 | `REACT-ROUTER-009` | [app/routes/api/customer.ts:51](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/customer.ts#L51) | Unresolved argument of react-router#data |
-| 39 | `REACT-ROUTER-009` | [app/routes/api/customer.ts:61](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/customer.ts#L61) | Unresolved argument of react-router#data |
-| 40 | `REACT-ROUTER-009` | [app/routes/api/customer.ts:71](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/customer.ts#L71) | Unresolved argument of react-router#data |
-| 41 | `REACT-ROUTER-009` | [app/routes/api/klaviyo.ts:47](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/klaviyo.ts#L47) | Unresolved argument of react-router#data |
+| 34 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:107](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L107) | A condition decides whether react-router#data runs |
+| 35 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:159](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L159) | A condition decides whether react-router#data runs |
+| 36 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:202](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L202) | A condition decides whether react-router#data runs |
+| 37 | `REACT-ROUTER-009` | [app/routes/account/address/list.tsx:229](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/account/address/list.tsx#L229) | A condition decides whether react-router#data runs |
+| 38 | `REACT-ROUTER-009` | [app/routes/api/customer.ts:51](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/customer.ts#L51) | A condition decides whether react-router#data runs |
+| 39 | `REACT-ROUTER-009` | [app/routes/api/customer.ts:61](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/customer.ts#L61) | A condition decides whether react-router#data runs |
+| 40 | `REACT-ROUTER-009` | [app/routes/api/customer.ts:71](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/customer.ts#L71) | A condition decides whether react-router#data runs |
+| 41 | `REACT-ROUTER-009` | [app/routes/api/klaviyo.ts:47](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/klaviyo.ts#L47) | A condition decides whether react-router#data runs |
 | 42 | `REACT-ROUTER-009` | [app/routes/api/klaviyo.ts:49](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/klaviyo.ts#L49) | Unresolved argument of react-router#data |
-| 43 | `REACT-ROUTER-009` | [app/routes/api/product.ts:37](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/product.ts#L37) | Unresolved argument of react-router#data |
+| 43 | `REACT-ROUTER-009` | [app/routes/api/product.ts:37](https://github.com/Weaverse/pilot/blob/dfc2a4ef2f7a05b716e61eec054205ba90627c19/app/routes/api/product.ts#L37) | A condition decides whether react-router#data runs |
 
 </details>
 
@@ -147,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Weaverse/pilot.git

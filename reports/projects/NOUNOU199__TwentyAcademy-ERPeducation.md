@@ -6,8 +6,8 @@ The scan reported no problems. 45 of the 436 checks stayed open.
 |---|---|
 | Project | [NOUNOU199/TwentyAcademy-ERPeducation](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation) |
 | Commit | [`04a9344`](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/tree/04a9344ca35104acdc2a36587de31da7d698cd7d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 52 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,8 +33,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 23 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 7 | Another function builds it. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **45** | |
 
@@ -81,13 +82,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 36 | `NEXTAUTH-002` | [src/app/api/auth/\[...nextauth\]/route.ts:4](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/app/api/auth/%5B...nextauth%5D/route.ts#L4) | Cannot verify next-auth#default providers |
 | 37 | `NEXTAUTH-003` | [proxy.ts:5](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/proxy.ts#L5) | Cannot verify next-auth/jwt#getToken req |
 | 38 | `NEXTAUTH-003` | [src/proxy.ts:5](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/proxy.ts#L5) | Cannot verify next-auth/jwt#getToken req |
-| 39 | `PRISMA-011` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | Unresolved argument of @prisma/client#PrismaClient |
-| 40 | `PRISMA-012` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 41 | `PRISMA-015` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 42 | `PRISMA-016` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | Cannot verify @prisma/client#PrismaClient comments |
-| 43 | `PRISMA-017` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 44 | `PRISMA-018` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 45 | `PRISMA-019` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | Cannot verify @prisma/client#PrismaClient omit |
+| 39 | `PRISMA-011` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 40 | `PRISMA-012` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 41 | `PRISMA-015` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 42 | `PRISMA-016` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 43 | `PRISMA-017` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 44 | `PRISMA-018` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 45 | `PRISMA-019` | [src/lib/prisma.ts:10](https://github.com/NOUNOU199/TwentyAcademy-ERPeducation/blob/04a9344ca35104acdc2a36587de31da7d698cd7d/src/lib/prisma.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
 
 </details>
 
@@ -173,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NOUNOU199/TwentyAcademy-ERPeducation.git

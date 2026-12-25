@@ -6,8 +6,8 @@ The scan reported no problems. 52 of the 118 checks stayed open.
 |---|---|
 | Project | [GuilhermeMth/admin-so](https://github.com/GuilhermeMth/admin-so) |
 | Commit | [`863d801`](https://github.com/GuilhermeMth/admin-so/tree/863d80147350fb6c85e90c92e7d5e00917efe68d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 35 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,9 +33,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A configuration value cannot be read | 24 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 8 | Another function builds it. |
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **52** | |
 
@@ -94,8 +94,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 48 | `NEST-ROUTE-002` | [back/src/todo/todo.controller.ts:42](https://github.com/GuilhermeMth/admin-so/blob/863d80147350fb6c85e90c92e7d5e00917efe68d/back/src/todo/todo.controller.ts#L42) | Unresolved application route settings |
 | 49 | `NEST-TEST-001` | [back/src/app.controller.spec.ts:14](https://github.com/GuilhermeMth/admin-so/blob/863d80147350fb6c85e90c92e7d5e00917efe68d/back/src/app.controller.spec.ts#L14) | Unresolved lookup lifetime |
 | 50 | `NEST-TEST-001` | [back/src/app.controller.spec.ts:14](https://github.com/GuilhermeMth/admin-so/blob/863d80147350fb6c85e90c92e7d5e00917efe68d/back/src/app.controller.spec.ts#L14) | Unresolved lookup lifetime |
-| 51 | `SUPERTEST-001` | [back/test/app.e2e-spec.ts:19](https://github.com/GuilhermeMth/admin-so/blob/863d80147350fb6c85e90c92e7d5e00917efe68d/back/test/app.e2e-spec.ts#L19) | Unresolved argument of supertest#default |
-| 52 | `SUPERTEST-001` | [back/test/app.e2e-spec.ts:19](https://github.com/GuilhermeMth/admin-so/blob/863d80147350fb6c85e90c92e7d5e00917efe68d/back/test/app.e2e-spec.ts#L19) | Unresolved argument of supertest#default |
+| 51 | `SUPERTEST-001` | [back/test/app.e2e-spec.ts:19](https://github.com/GuilhermeMth/admin-so/blob/863d80147350fb6c85e90c92e7d5e00917efe68d/back/test/app.e2e-spec.ts#L19) | A condition decides whether supertest#default runs |
+| 52 | `SUPERTEST-001` | [back/test/app.e2e-spec.ts:19](https://github.com/GuilhermeMth/admin-so/blob/863d80147350fb6c85e90c92e7d5e00917efe68d/back/test/app.e2e-spec.ts#L19) | A condition decides whether supertest#default runs |
 
 </details>
 
@@ -183,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/GuilhermeMth/admin-so.git

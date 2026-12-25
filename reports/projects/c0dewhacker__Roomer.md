@@ -6,8 +6,8 @@ The scan reported no problems. 180 of the 2,551 checks stayed open.
 |---|---|
 | Project | [c0dewhacker/Roomer](https://github.com/c0dewhacker/Roomer) |
 | Commit | [`f51afc4`](https://github.com/c0dewhacker/Roomer/tree/f51afc4fe05057c05f32c2a61591d417888b5858) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 234 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 180 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 144 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 36 | It is added in a way that the source does not show completely. |
 | **Total** | **180** | |
 
 <details>
@@ -51,23 +52,23 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `AWS-S3-005` | [apps/api/src/lib/storage-backend.ts:217](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/lib/storage-backend.ts#L217) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 10 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:599](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L599) | Unresolved argument of date-fns#format |
 | 11 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:599](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L599) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:981](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L981) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:981](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L981) | Unresolved argument of date-fns#format |
-| 14 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:982](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L982) | Unresolved argument of date-fns#format |
-| 15 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:982](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L982) | Unresolved argument of date-fns#format |
-| 16 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1020](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1020) | Unresolved argument of date-fns#format |
-| 17 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1021](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1021) | Unresolved argument of date-fns#format |
-| 18 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1137](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1137) | Unresolved argument of date-fns#format |
-| 19 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1138](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1138) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1145](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1145) | Unresolved argument of date-fns#format |
+| 12 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:981](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L981) | A condition decides whether date-fns#format runs |
+| 13 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:981](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L981) | A condition decides whether date-fns#format runs |
+| 14 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:982](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L982) | A condition decides whether date-fns#format runs |
+| 15 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:982](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L982) | A condition decides whether date-fns#format runs |
+| 16 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1020](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1020) | A condition decides whether date-fns#format runs |
+| 17 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1021](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1021) | A condition decides whether date-fns#format runs |
+| 18 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1137](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1137) | A condition decides whether date-fns#format runs |
+| 19 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1138](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1138) | A condition decides whether date-fns#format runs |
+| 20 | `DATEFNS-008` | [apps/web/src/components/floor-plan/DeskPanel.tsx:1145](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/components/floor-plan/DeskPanel.tsx#L1145) | A condition decides whether date-fns#format runs |
 | 21 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:27](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L27) | Unresolved argument of date-fns#format |
 | 22 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:32](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L32) | Unresolved argument of date-fns#format |
 | 23 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:32](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L32) | Unresolved argument of date-fns#format |
 | 24 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:38](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L38) | Unresolved argument of date-fns#format |
 | 25 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:38](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L38) | Unresolved argument of date-fns#format |
-| 26 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:40](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L40) | Unresolved argument of date-fns#format |
-| 27 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:40](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L40) | Unresolved argument of date-fns#format |
-| 28 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:40](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L40) | Unresolved argument of date-fns#format |
+| 26 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:40](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L40) | A condition decides whether date-fns#format runs |
+| 27 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:40](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L40) | A condition decides whether date-fns#format runs |
+| 28 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:40](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L40) | A condition decides whether date-fns#format runs |
 | 29 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:42](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L42) | Unresolved argument of date-fns#format |
 | 30 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:42](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L42) | Unresolved argument of date-fns#format |
 | 31 | `DATEFNS-008` | [apps/web/src/lib/dateFormat.ts:42](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/dateFormat.ts#L42) | Unresolved argument of date-fns#format |
@@ -78,38 +79,38 @@ The following table groups the open checks by the reason that Code Assist record
 | 36 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:49](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L49) | Unresolved argument of date-fns#format |
 | 37 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:55](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L55) | Unresolved argument of date-fns#format |
 | 38 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:55](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L55) | Unresolved argument of date-fns#format |
-| 39 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:57](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L57) | Unresolved argument of date-fns#format |
-| 40 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:57](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L57) | Unresolved argument of date-fns#format |
-| 41 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:57](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L57) | Unresolved argument of date-fns#format |
+| 39 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:57](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L57) | A condition decides whether date-fns#format runs |
+| 40 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:57](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L57) | A condition decides whether date-fns#format runs |
+| 41 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:57](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L57) | A condition decides whether date-fns#format runs |
 | 42 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:59](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L59) | Unresolved argument of date-fns#format |
 | 43 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:59](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L59) | Unresolved argument of date-fns#format |
 | 44 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:59](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L59) | Unresolved argument of date-fns#format |
 | 45 | `DATEFNS-008` | [apps/web/src/lib/utils.ts:59](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/lib/utils.ts#L59) | Unresolved argument of date-fns#format |
 | 46 | `DATEFNS-008` | [apps/web/src/pages/FloorPage.tsx:260](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/FloorPage.tsx#L260) | Unresolved argument of date-fns#format |
-| 47 | `DATEFNS-008` | [apps/web/src/pages/FloorPage.tsx:399](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/FloorPage.tsx#L399) | Unresolved argument of date-fns#format |
-| 48 | `DATEFNS-008` | [apps/web/src/pages/FloorPage.tsx:463](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/FloorPage.tsx#L463) | Unresolved argument of date-fns#format |
-| 49 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:199](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L199) | Unresolved argument of date-fns#format |
-| 50 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:201](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L201) | Unresolved argument of date-fns#format |
-| 51 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:586](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L586) | Unresolved argument of date-fns#format |
-| 52 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:588](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L588) | Unresolved argument of date-fns#format |
+| 47 | `DATEFNS-008` | [apps/web/src/pages/FloorPage.tsx:399](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/FloorPage.tsx#L399) | A condition decides whether date-fns#format runs |
+| 48 | `DATEFNS-008` | [apps/web/src/pages/FloorPage.tsx:463](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/FloorPage.tsx#L463) | A condition decides whether date-fns#format runs |
+| 49 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:199](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L199) | A condition decides whether date-fns#format runs |
+| 50 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:201](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L201) | A condition decides whether date-fns#format runs |
+| 51 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:586](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L586) | A condition decides whether date-fns#format runs |
+| 52 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:588](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L588) | A condition decides whether date-fns#format runs |
 | 53 | `DATEFNS-008` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:998](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L998) | Unresolved argument of date-fns#format |
 | 54 | `DATEFNS-009` | [apps/web/src/pages/BookingsPage.tsx:494](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/BookingsPage.tsx#L494) | Unresolved argument of date-fns#parseISO |
-| 55 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:199](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L199) | Unresolved argument of date-fns#parseISO |
-| 56 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:201](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L201) | Unresolved argument of date-fns#parseISO |
-| 57 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:586](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L586) | Unresolved argument of date-fns#parseISO |
-| 58 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:588](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L588) | Unresolved argument of date-fns#parseISO |
+| 55 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:199](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L199) | A condition decides whether date-fns#parseISO runs |
+| 56 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:201](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L201) | A condition decides whether date-fns#parseISO runs |
+| 57 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:586](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L586) | A condition decides whether date-fns#parseISO runs |
+| 58 | `DATEFNS-009` | [apps/web/src/pages/admin/ReportsAdminPage.tsx:588](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/ReportsAdminPage.tsx#L588) | A condition decides whether date-fns#parseISO runs |
 | 59 | `DATEFNS-010` | [apps/web/src/pages/FloorPage.tsx:267](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/FloorPage.tsx#L267) | Unresolved argument of date-fns#addDays |
-| 60 | `DATEFNS-015` | [apps/web/src/pages/admin/WebhooksAdminPage.tsx:421](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/WebhooksAdminPage.tsx#L421) | Unresolved argument of date-fns#formatDistanceToNow |
-| 61 | `DATEFNS-015` | [apps/web/src/pages/admin/WebhooksAdminPage.tsx:427](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/WebhooksAdminPage.tsx#L427) | Unresolved argument of date-fns#formatDistanceToNow |
-| 62 | `FASTIFY-005` | [apps/api/src/app.ts:293](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L293) | Unresolved argument of fastify#default |
-| 63 | `FASTIFY-005` | [apps/api/src/app.ts:297](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L297) | Unresolved argument of fastify#default |
-| 64 | `FASTIFY-006` | [apps/api/src/app.ts:293](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L293) | Unresolved argument of fastify#default |
-| 65 | `FASTIFY-006` | [apps/api/src/app.ts:297](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L297) | Unresolved argument of fastify#default |
-| 66 | `FASTIFY-013` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | Cannot verify fastify#default handlerTimeout |
-| 67 | `FASTIFY-014` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | Cannot verify fastify#default handlerTimeout |
-| 68 | `FASTIFY-015` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | Cannot verify fastify#default bodyLimit |
-| 69 | `FASTIFY-016` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | Cannot verify fastify#default bodyLimit |
-| 70 | `FASTIFY-021` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | Cannot verify fastify#default schema.body |
+| 60 | `DATEFNS-015` | [apps/web/src/pages/admin/WebhooksAdminPage.tsx:421](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/WebhooksAdminPage.tsx#L421) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 61 | `DATEFNS-015` | [apps/web/src/pages/admin/WebhooksAdminPage.tsx:427](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/web/src/pages/admin/WebhooksAdminPage.tsx#L427) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 62 | `FASTIFY-005` | [apps/api/src/app.ts:293](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L293) | A condition decides whether fastify#default runs |
+| 63 | `FASTIFY-005` | [apps/api/src/app.ts:297](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L297) | A condition decides whether fastify#default runs |
+| 64 | `FASTIFY-006` | [apps/api/src/app.ts:293](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L293) | A condition decides whether fastify#default runs |
+| 65 | `FASTIFY-006` | [apps/api/src/app.ts:297](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L297) | A condition decides whether fastify#default runs |
+| 66 | `FASTIFY-013` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | A condition decides whether fastify#default runs |
+| 67 | `FASTIFY-014` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | A condition decides whether fastify#default runs |
+| 68 | `FASTIFY-015` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | A condition decides whether fastify#default runs |
+| 69 | `FASTIFY-016` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | A condition decides whether fastify#default runs |
+| 70 | `FASTIFY-021` | [apps/api/src/app.ts:367](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/app.ts#L367) | A condition decides whether fastify#default runs |
 | 71 | `JWT-002` | [apps/api/src/lib/jwt.ts:55](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/lib/jwt.ts#L55) | Unresolved argument of jsonwebtoken#default.sign |
 | 72 | `JWT-003` | [apps/api/src/lib/jwt.ts:71](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/lib/jwt.ts#L71) | Unresolved argument of jsonwebtoken#default.verify |
 | 73 | `NODEMAILER-009` | [apps/api/src/lib/mailer.ts:15](https://github.com/c0dewhacker/Roomer/blob/f51afc4fe05057c05f32c2a61591d417888b5858/apps/api/src/lib/mailer.ts#L15) | Cannot verify nodemailer#default.createTransport secure |
@@ -377,7 +378,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/c0dewhacker/Roomer.git

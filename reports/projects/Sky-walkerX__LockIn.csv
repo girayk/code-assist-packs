@@ -1,30 +1,30 @@
 library,rule,outcome,file,line,reason
 date-fns,DATEFNS-008,Open,app/(app)/inbox/inbox-view.tsx,104,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Open,app/components/analytics/heatmap.tsx,85,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/command/command-palette.tsx,114,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,app/components/command/command-palette.tsx,114,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,app/components/home/notebook-home.tsx,48,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/note/note-status.tsx,38,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/note/note-status.tsx,118,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,app/components/note/note-status.tsx,38,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,app/components/note/note-status.tsx,118,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,app/components/pace/pace.tsx,36,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Open,app/components/quick-add.tsx,268,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Open,app/components/quick-add.tsx,269,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/share/shared-node.tsx,82,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/subject/subject-header.tsx,24,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,app/components/share/shared-node.tsx,82,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,app/components/subject/subject-header.tsx,24,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,app/components/subject/subject-header.tsx,100,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/subject/task-row.tsx,60,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/subject/task-row.tsx,90,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,app/components/subject/task-row.tsx,203,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,app/components/subject/task-row.tsx,60,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,app/components/subject/task-row.tsx,90,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,app/components/subject/task-row.tsx,203,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Passed,hooks/use-activity-heatmap.ts,20,
 date-fns,DATEFNS-008,Passed,hooks/use-activity-heatmap.ts,27,
 date-fns,DATEFNS-008,Passed,hooks/use-analytics.ts,24,
-date-fns,DATEFNS-008,Open,lib/notes/append.ts,13,Unresolved argument of date-fns#format
-date-fns,DATEFNS-009,Open,app/components/analytics/heatmap.tsx,32,Unresolved argument of date-fns#parseISO
-date-fns,DATEFNS-009,Open,app/components/analytics/heatmap.tsx,59,Unresolved argument of date-fns#parseISO
-date-fns,DATEFNS-009,Open,app/components/analytics/heatmap.tsx,61,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-008,Open,lib/notes/append.ts,13,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-009,Open,app/components/analytics/heatmap.tsx,32,A condition decides whether date-fns#parseISO runs
+date-fns,DATEFNS-009,Open,app/components/analytics/heatmap.tsx,59,A condition decides whether date-fns#parseISO runs
+date-fns,DATEFNS-009,Open,app/components/analytics/heatmap.tsx,61,A condition decides whether date-fns#parseISO runs
 date-fns,DATEFNS-009,Open,app/components/analytics/heatmap.tsx,85,Unresolved argument of date-fns#parseISO
 date-fns,DATEFNS-010,Open,app/components/quick-add.tsx,269,Unresolved argument of date-fns#addDays
 date-fns,DATEFNS-010,Open,hooks/use-analytics.ts,39,Unresolved argument of date-fns#addDays
-date-fns,DATEFNS-010,Open,lib/tasks/recurrence.ts,37,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-010,Open,lib/tasks/recurrence.ts,37,A condition decides whether date-fns#addDays runs
 next,NEXT-ACTION-001,Not applicable,app/(app)/analytics/page.tsx,8,
 next,NEXT-ACTION-001,Not applicable,app/(app)/ask/ask-view.tsx,17,
 next,NEXT-ACTION-001,Not applicable,app/(app)/ask/page.tsx,4,
@@ -2780,9 +2780,9 @@ nodemailer,NODEMAILER-010,Open,lib/mail.ts,18,Cannot verify nodemailer#default.c
 @prisma/client,PRISMA-001,Passed,lib/oauth/server.ts,170,
 @prisma/client,PRISMA-001,Passed,lib/rag/freshness.ts,226,
 @prisma/client,PRISMA-001,Passed,lib/rag/freshness.ts,247,
-@prisma/client,PRISMA-001,Open,lib/rag/store.ts,104,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,lib/rag/store.ts,104,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-001,Passed,lib/subjects/inbox.ts,16,
-@prisma/client,PRISMA-001,Open,lib/tasks/update.ts,91,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,lib/tasks/update.ts,91,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-001,Passed,lib/tasks/update.ts,168,
 @prisma/client,PRISMA-001,Passed,lib/tasks/update.ts,178,
 @prisma/client,PRISMA-001,Passed,lib/tasks/update.ts,198,
@@ -2791,12 +2791,14 @@ nodemailer,NODEMAILER-010,Open,lib/mail.ts,18,Cannot verify nodemailer#default.c
 @prisma/client,PRISMA-004,Passed,lib/notes/recent.ts,49,
 @prisma/client,PRISMA-004,Passed,lib/notes/related.ts,70,
 @prisma/client,PRISMA-004,Passed,lib/search/keyword.ts,74,
-@prisma/client,PRISMA-004,Open,lib/tasks/update.ts,62,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-004,Open,lib/tasks/update.ts,62,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-004,Passed,lib/tasks/update.ts,141,
+@prisma/client,PRISMA-009,Open,app/api/milestones/[id]/route.ts,121,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-009,Passed,lib/notes/recent.ts,49,
 @prisma/client,PRISMA-009,Passed,lib/notes/related.ts,70,
 @prisma/client,PRISMA-009,Passed,lib/search/keyword.ts,74,
-@prisma/client,PRISMA-009,Open,lib/tasks/update.ts,62,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Open,lib/tasks/update.ts,62,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-009,Open,lib/tasks/update.ts,141,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-011,Passed,lib/prisma.ts,13,
 @prisma/client,PRISMA-012,Passed,lib/prisma.ts,13,
 @prisma/client,PRISMA-014,Passed,app/api/milestones/[id]/route.ts,121,
@@ -3636,5 +3638,3 @@ zod,ZOD-056,Passed,lib/http/fields.ts,12,
 zod,ZOD-056,Passed,lib/http/fields.ts,15,
 zod,ZOD-056,Passed,lib/http/fields.ts,18,
 zod,ZOD-056,Passed,lib/http/fields.ts,28,
-@prisma/client,PRISMA-009,Failed,,,location withheld
-@prisma/client,PRISMA-009,Failed,,,location withheld

@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 33 checks stayed open.
 |---|---|
 | Project | [dehypnosis/moleculer-api](https://github.com/dehypnosis/moleculer-api), "A dynamic API Gateway for MoleculerJS which updates REST endpoints and aggregated GraphQL schema, access control policy for each action calls from metadata of remote services schema without restart or" |
 | Commit | [`8ded7e6`](https://github.com/dehypnosis/moleculer-api/tree/8ded7e627a9d6934a8e5c7dafaf5f54915879583) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 280 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **6** | |
 
 <details>
@@ -40,10 +41,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `COOKIE-PARSER-002` | [dist/server/application/context/factory/cookie.js:29](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/dist/server/application/context/factory/cookie.js#L29) | Unresolved argument of cookie-parser#default.signedCookies |
-| 2 | `COOKIE-PARSER-002` | [src/server/application/context/factory/cookie.ts:40](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/src/server/application/context/factory/cookie.ts#L40) | Unresolved argument of cookie-parser#signedCookies |
-| 3 | `COOKIE-PARSER-005` | [dist/server/application/context/factory/cookie.js:29](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/dist/server/application/context/factory/cookie.js#L29) | Unresolved argument of cookie-parser#default.signedCookies |
-| 4 | `COOKIE-PARSER-005` | [src/server/application/context/factory/cookie.ts:40](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/src/server/application/context/factory/cookie.ts#L40) | Unresolved argument of cookie-parser#signedCookies |
+| 1 | `COOKIE-PARSER-002` | [dist/server/application/context/factory/cookie.js:29](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/dist/server/application/context/factory/cookie.js#L29) | A condition decides whether cookie-parser#default.signedCookies runs |
+| 2 | `COOKIE-PARSER-002` | [src/server/application/context/factory/cookie.ts:40](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/src/server/application/context/factory/cookie.ts#L40) | A condition decides whether cookie-parser#signedCookies runs |
+| 3 | `COOKIE-PARSER-005` | [dist/server/application/context/factory/cookie.js:29](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/dist/server/application/context/factory/cookie.js#L29) | A condition decides whether cookie-parser#default.signedCookies runs |
+| 4 | `COOKIE-PARSER-005` | [src/server/application/context/factory/cookie.ts:40](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/src/server/application/context/factory/cookie.ts#L40) | A condition decides whether cookie-parser#signedCookies runs |
 | 5 | `CORS-002` | [src/server/middleware/cors.ts:31](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/src/server/middleware/cors.ts#L31) | Cannot verify cors#default origin |
 | 6 | `CORS-003` | [src/server/middleware/cors.ts:31](https://github.com/dehypnosis/moleculer-api/blob/8ded7e627a9d6934a8e5c7dafaf5f54915879583/src/server/middleware/cors.ts#L31) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
 
@@ -111,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/dehypnosis/moleculer-api.git

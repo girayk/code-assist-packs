@@ -6,8 +6,8 @@ The scan reported no problems. 11 of the 484 checks stayed open.
 |---|---|
 | Project | [bancof/bancof-server](https://github.com/bancof/bancof-server) |
 | Commit | [`99ac574`](https://github.com/bancof/bancof-server/tree/99ac574455702c9aa80c24aea8451f68da81a7dd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 39 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **11** | |
 
 <details>
@@ -40,17 +41,17 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `JWT-001` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Unresolved argument of jsonwebtoken#sign |
+| 1 | `JWT-001` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
 | 2 | `JWT-002` | [src/auth/auth.service.ts:22](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L22) | Unresolved argument of jsonwebtoken#sign |
-| 3 | `JWT-002` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Unresolved argument of jsonwebtoken#sign |
+| 3 | `JWT-002` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
 | 4 | `JWT-003` | [src/auth/auth.middleware.ts:27](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.middleware.ts#L27) | Unresolved argument of jsonwebtoken#verify |
 | 5 | `JWT-003` | [src/auth/auth.service.ts:30](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L30) | Unresolved argument of jsonwebtoken#verify |
-| 6 | `JWT-006` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Cannot verify jsonwebtoken#sign expiresInSeconds |
-| 7 | `JWT-007` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 8 | `JWT-008` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Cannot verify jsonwebtoken#sign algorithm |
-| 9 | `JWT-011` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Cannot verify jsonwebtoken#sign noTimestamp |
-| 10 | `JWT-012` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 11 | `JWT-015` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | Cannot verify jsonwebtoken#sign header |
+| 6 | `JWT-006` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
+| 7 | `JWT-007` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
+| 8 | `JWT-008` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
+| 9 | `JWT-011` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
+| 10 | `JWT-012` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
+| 11 | `JWT-015` | [src/auth/auth.service.ts:44](https://github.com/bancof/bancof-server/blob/99ac574455702c9aa80c24aea8451f68da81a7dd/src/auth/auth.service.ts#L44) | A condition decides whether jsonwebtoken#sign runs |
 
 </details>
 
@@ -151,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bancof/bancof-server.git

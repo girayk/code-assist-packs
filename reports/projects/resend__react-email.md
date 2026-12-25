@@ -1,13 +1,13 @@
 # resend/react-email
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [resend/react-email](https://github.com/resend/react-email) |
 | Commit | [`dbb4093`](https://github.com/resend/react-email/tree/dbb4093a3693f80acd9335c500f2948eb09643af) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,203 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [resend__react-email.csv.gz](resend__react-email.csv.gz
 | Rule | `REACT-001` ([source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `react` 19.2.4 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** createElement requires a supplied element type.
 
@@ -55,10 +55,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 49 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 14 | It depends on a condition that the source does not settle. |
 | An export or result cannot be read | 12 | Another function builds it. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 8 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **101** | |
 
 <details>
@@ -157,12 +158,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 89 | `NEXT-RSC-001` | [packages/ui/src/app/preview/\[...slug\]/page.tsx:1](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/ui/src/app/preview/%5B...slug%5D/page.tsx#L1) | Unresolved nested view calls |
 | 90 | `NEXT-SCRIPT-001` | [packages/ui/src/app/preview/\[...slug\]/page.tsx:1](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/ui/src/app/preview/%5B...slug%5D/page.tsx#L1) | Unsupported view flow |
 | 91 | `REACT-001` | [apps/web/src/app/editor/page.tsx:102](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/apps/web/src/app/editor/page.tsx#L102) | Unresolved argument of react#createElement |
-| 92 | `REACT-001` | [apps/web/src/app/editor/page.tsx:116](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/apps/web/src/app/editor/page.tsx#L116) | Unresolved argument of react#createElement |
-| 93 | `REACT-002` | [packages/react-email/src/components/tailwind/tailwind.tsx:186](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/react-email/src/components/tailwind/tailwind.tsx#L186) | Unresolved argument of react#cloneElement |
-| 94 | `REACT-002` | [packages/react-email/src/components/tailwind/utils/react/map-react-tree.ts:29](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/react-email/src/components/tailwind/utils/react/map-react-tree.ts#L29) | Unresolved argument of react#default.cloneElement |
-| 95 | `REACT-002` | [packages/react-email/src/components/tailwind/utils/tailwindcss/clone-element-with-inlined-styles.ts:17](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/react-email/src/components/tailwind/utils/tailwindcss/clone-element-with-inlined-styles.ts#L17) | Unresolved argument of react#default.cloneElement |
-| 96 | `REACT-016` | [packages/ui/src/components/toolbar.tsx:135](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/ui/src/components/toolbar.tsx#L135) | Unresolved argument of react#useEffect |
-| 97 | `REACT-018` | [packages/ui/src/components/toolbar.tsx:135](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/ui/src/components/toolbar.tsx#L135) | Unresolved argument of react#useEffect |
+| 92 | `REACT-001` | [apps/web/src/app/editor/page.tsx:116](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/apps/web/src/app/editor/page.tsx#L116) | A condition decides whether react#createElement runs |
+| 93 | `REACT-002` | [packages/react-email/src/components/tailwind/tailwind.tsx:186](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/react-email/src/components/tailwind/tailwind.tsx#L186) | A condition decides whether react#cloneElement runs |
+| 94 | `REACT-002` | [packages/react-email/src/components/tailwind/utils/react/map-react-tree.ts:29](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/react-email/src/components/tailwind/utils/react/map-react-tree.ts#L29) | A condition decides whether react#default.cloneElement runs |
+| 95 | `REACT-002` | [packages/react-email/src/components/tailwind/utils/tailwindcss/clone-element-with-inlined-styles.ts:17](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/react-email/src/components/tailwind/utils/tailwindcss/clone-element-with-inlined-styles.ts#L17) | A condition decides whether react#default.cloneElement runs |
+| 96 | `REACT-016` | [packages/ui/src/components/toolbar.tsx:135](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/ui/src/components/toolbar.tsx#L135) | A condition decides whether react#useEffect runs |
+| 97 | `REACT-018` | [packages/ui/src/components/toolbar.tsx:135](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/ui/src/components/toolbar.tsx#L135) | A condition decides whether react#useEffect runs |
 | 98 | `REACT-020` | [packages/ui/src/components/toolbar/linter.tsx:268](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/ui/src/components/toolbar/linter.tsx#L268) | Unresolved argument of react#Children.map |
 | 99 | `SOCKETIO-004` | [packages/react-email/src/cli/utils/preview/hot-reloading/setup-hot-reloading.ts:13](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/packages/react-email/src/cli/utils/preview/hot-reloading/setup-hot-reloading.ts#L13) | Unresolved argument of socket.io#Server |
 | 100 | `SUPABASE-002` | [apps/web/src/app/api/send/test/route.ts:67](https://github.com/resend/react-email/blob/dbb4093a3693f80acd9335c500f2948eb09643af/apps/web/src/app/api/send/test/route.ts#L67) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -303,7 +304,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/resend/react-email.git

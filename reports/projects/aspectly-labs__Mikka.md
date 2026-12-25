@@ -1,47 +1,30 @@
 # aspectly-labs/Mikka
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 60,271 of the 92,401 checks stayed open.
 
 | | |
 |---|---|
 | Project | [aspectly-labs/Mikka](https://github.com/aspectly-labs/Mikka) |
 | Commit | [`1bce0c0`](https://github.com/aspectly-labs/Mikka/tree/1bce0c0dfeb296431b9ef17aee3fee48c11d4bef) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 5,892 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 92,409 checks. A check is one rule applied to one place in the code.
+Code Assist made 92,401 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 26,641 | The code follows the rule |
-| Open | 60,269 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 5,496 | The rule does not concern this place or the installed version |
-| **Total** | **92,409** | |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 26,620 | The code follows the rule |
+| Open | 60,271 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 5,510 | The rule does not concern this place or the installed version |
+| **Total** | **92,401** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [aspectly-labs__Mikka.csv.gz](aspectly-labs__Mikka.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 3 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 60,239 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
-| **Total** | **60,269** | |
+| A value cannot be read with certainty | 60,174 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 97 | It is added in a way that the source does not show completely. |
+| **Total** | **60,271** | |
 
-To see all 60,269 open checks, filter [aspectly-labs__Mikka.csv.gz](aspectly-labs__Mikka.csv.gz) by the outcome `Open`.
+To see all 60,271 open checks, filter [aspectly-labs__Mikka.csv.gz](aspectly-labs__Mikka.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -61,9 +44,9 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 0 | 17,437 | 60,133 | 5,456 |
-| `zod` | 4.6.7 | 0 | 8,307 | 43 | 0 |
-| `drizzle-orm` | 0.45.4 | 3 | 433 | 63 | 0 |
+| `pg` | 8.23.1 | 0 | 17,438 | 60,132 | 5,456 |
+| `zod` | 4.6.7 | 0 | 8,293 | 43 | 14 |
+| `drizzle-orm` | 0.45.4 | 0 | 425 | 66 | 0 |
 | `vitest` | 5.0.5 | 0 | 265 | 4 | 0 |
 | `ai` | 7.0.142, 7.0.179 | 0 | 122 | 18 | 0 |
 | `better-auth` | 1.7.12 | 0 | 35 | 5 | 20 |
@@ -77,10 +60,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.6 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **26,641** | **60,269** | **5,496** |
+| **Total** | | **0** | **26,620** | **60,271** | **5,510** |
 
 <details>
-<summary>Results by rule (83 rules)</summary>
+<summary>Results by rule (82 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -95,11 +78,10 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 18 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 7 | 1 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 28 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 3 | 2 | 35 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 2 | 38 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 85 | 9 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 100 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 20 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 8 | 0 | 0 |
 | [`HONO-001`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375) | 0 | 0 | 0 | 1 |
 | [`JOSE-007`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445) | 0 | 0 | 0 | 1 |
 | [`JOSE-009`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436) | 0 | 1 | 0 | 0 |
@@ -116,7 +98,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 9,807 | 0 | 209 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 10,016 | 0 |
 | [`PG-011`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L104-L113) | 0 | 1 | 11 | 2 |
-| [`PG-012`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28) | 0 | 364 | 21 | 7 |
+| [`PG-012`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28) | 0 | 365 | 20 | 7 |
 | [`PG-014`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L110-L112) | 0 | 0 | 6 | 8 |
 | [`PG-015`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L232-L247) | 0 | 4 | 0 | 0 |
 | [`PG-016`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L799-L836) | 0 | 5 | 0 | 2 |
@@ -153,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITEST-004`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L637-L691) | 0 | 6 | 0 | 0 |
 | [`VITEST-007`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116) | 0 | 2 | 0 | 0 |
 | [`VITEST-008`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/mock/timers.ts#L164-L193) | 0 | 22 | 0 | 0 |
-| [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 79 | 3 | 0 |
+| [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 65 | 3 | 14 |
 | [`ZOD-013`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2686-L2696) | 0 | 1 | 0 | 0 |
 | [`ZOD-015`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794) | 0 | 117 | 0 | 0 |
 | [`ZOD-017`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1923-L1946) | 0 | 31 | 1 | 0 |
@@ -185,7 +167,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aspectly-labs/Mikka.git

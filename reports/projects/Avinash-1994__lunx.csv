@@ -2,7 +2,7 @@ library,rule,outcome,file,line,reason
 playwright,PLAYWRIGHT-001,Passed,package.json,1,
 playwright,PLAYWRIGHT-005,Passed,e2e/fixtures/hmr-scenarios/run-test.js,56,
 playwright,PLAYWRIGHT-005,Passed,scripts/browser-matrix.mjs,518,
-playwright,PLAYWRIGHT-005,Open,scripts/browser-matrix.mjs,589,Cannot verify playwright#chromium.launch.newPage waitUntil
+playwright,PLAYWRIGHT-005,Open,scripts/browser-matrix.mjs,589,A condition decides whether playwright#chromium.launch.newPage runs
 playwright,PLAYWRIGHT-005,Passed,scripts/federation-interop.mjs,210,
 playwright,PLAYWRIGHT-005,Passed,tests/capture_browser.mjs,62,
 playwright,PLAYWRIGHT-007,Passed,e2e/fixtures/hmr-scenarios/run-test.js,49,
@@ -40,7 +40,7 @@ react,REACT-001,Passed,benchmarks/fixtures/small-app/src/main.jsx,9,
 react,REACT-001,Passed,benchmarks/fixtures/small-app/src/main.jsx,15,
 react,REACT-001,Passed,benchmarks/fixtures/small-app/src/main.jsx,18,
 react,REACT-001,Passed,benchmarks/fixtures/small-app/src/main.jsx,24,
-react-dom,REACT-DOM-001,Open,benchmarks/fixtures/small-app/src/main.jsx,24,Unresolved argument of react-dom/client#createRoot
+react-dom,REACT-DOM-001,Open,benchmarks/fixtures/small-app/src/main.jsx,24,A condition decides whether react-dom/client#createRoot runs
 react-dom,REACT-DOM-001,Passed,examples/react-app/src/main.tsx,6,
 svelte,SVELTE-001,Passed,package.json,1,
 zod,ZOD-001,Passed,scripts/verify-internal-schema.mjs,83,

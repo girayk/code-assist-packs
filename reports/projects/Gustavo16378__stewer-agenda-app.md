@@ -6,8 +6,8 @@ The scan reported no problems. 44 of the 511 checks stayed open.
 |---|---|
 | Project | [Gustavo16378/stewer-agenda-app](https://github.com/Gustavo16378/stewer-agenda-app) |
 | Commit | [`ffd603b`](https://github.com/Gustavo16378/stewer-agenda-app/tree/ffd603bffac8ac20fc9f1c274566edc35fab562a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 167 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 44 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **44** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [app/novo-agendamento/horario.tsx:78](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/app/novo-agendamento/horario.tsx#L78) | Unresolved argument of date-fns/format#format |
-| 2 | `DATEFNS-008` | [src/lib/datetime.ts:80](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/lib/datetime.ts#L80) | Unresolved argument of date-fns/format#format |
+| 1 | `DATEFNS-008` | [app/novo-agendamento/horario.tsx:78](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/app/novo-agendamento/horario.tsx#L78) | A condition decides whether date-fns/format#format runs |
+| 2 | `DATEFNS-008` | [src/lib/datetime.ts:80](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/lib/datetime.ts#L80) | A condition decides whether date-fns/format#format runs |
 | 3 | `DATEFNS-008` | [src/lib/datetime.ts:282](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/lib/datetime.ts#L282) | Unresolved argument of date-fns/format#format |
 | 4 | `DATEFNS-008` | [src/lib/datetime.ts:297](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/lib/datetime.ts#L297) | Unresolved argument of date-fns/format#format |
-| 5 | `DATEFNS-008` | [src/lib/datetime.ts:578](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/lib/datetime.ts#L578) | Unresolved argument of date-fns/format#format |
+| 5 | `DATEFNS-008` | [src/lib/datetime.ts:578](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/lib/datetime.ts#L578) | A condition decides whether date-fns/format#format runs |
 | 6 | `DATEFNS-009` | [src/lib/datetime.ts:69](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/lib/datetime.ts#L69) | Unresolved argument of date-fns/parseISO#parseISO |
 | 7 | `TQ-QUERY-002` | [app/\_layout.tsx:73](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/app/_layout.tsx#L73) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 8 | `TQ-QUERY-006` | [src/api/hooks.ts:65](https://github.com/Gustavo16378/stewer-agenda-app/blob/ffd603bffac8ac20fc9f1c274566edc35fab562a/src/api/hooks.ts#L65) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -151,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Gustavo16378/stewer-agenda-app.git

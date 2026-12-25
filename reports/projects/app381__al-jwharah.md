@@ -6,8 +6,8 @@ The scan reported no problems. 35 of the 252 checks stayed open.
 |---|---|
 | Project | [app381/al-jwharah](https://github.com/app381/al-jwharah) |
 | Commit | [`3e1d925`](https://github.com/app381/al-jwharah/tree/3e1d9259cd70e25b9e5f30113a54458d80148e95) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 36 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 25 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **35** | |
 
 <details>
@@ -43,38 +44,38 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `JWT-002` | [server.ts:147](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L147) | Unresolved argument of jsonwebtoken#default.sign |
 | 2 | `JWT-002` | [server.ts:181](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L181) | Unresolved argument of jsonwebtoken#default.sign |
 | 3 | `JWT-003` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Unresolved argument of jsonwebtoken#default.verify |
-| 4 | `JWT-003` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Unresolved argument of jsonwebtoken#default.verify |
-| 5 | `JWT-003` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Unresolved argument of jsonwebtoken#default.verify |
-| 6 | `JWT-003` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Unresolved argument of jsonwebtoken#default.verify |
+| 4 | `JWT-003` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 5 | `JWT-003` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 6 | `JWT-003` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
 | 7 | `JWT-004` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Unresolved argument of jsonwebtoken#default.verify |
-| 8 | `JWT-004` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Unresolved argument of jsonwebtoken#default.verify |
-| 9 | `JWT-004` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Unresolved argument of jsonwebtoken#default.verify |
-| 10 | `JWT-004` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Unresolved argument of jsonwebtoken#default.verify |
+| 8 | `JWT-004` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 9 | `JWT-004` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 10 | `JWT-004` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
 | 11 | `JWT-009` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 12 | `JWT-009` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 13 | `JWT-009` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 14 | `JWT-009` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Cannot verify jsonwebtoken#default.verify algorithms |
+| 12 | `JWT-009` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 13 | `JWT-009` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 14 | `JWT-009` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
 | 15 | `JWT-010` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Cannot verify jsonwebtoken#default.verify nonce |
-| 16 | `JWT-010` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Cannot verify jsonwebtoken#default.verify nonce |
-| 17 | `JWT-010` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Cannot verify jsonwebtoken#default.verify nonce |
-| 18 | `JWT-010` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Cannot verify jsonwebtoken#default.verify nonce |
+| 16 | `JWT-010` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 17 | `JWT-010` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 18 | `JWT-010` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
 | 19 | `JWT-013` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 20 | `JWT-013` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 21 | `JWT-013` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 22 | `JWT-013` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
+| 20 | `JWT-013` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 21 | `JWT-013` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 22 | `JWT-013` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
 | 23 | `JWT-014` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 24 | `JWT-014` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 25 | `JWT-014` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 26 | `JWT-014` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
+| 24 | `JWT-014` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 25 | `JWT-014` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 26 | `JWT-014` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
 | 27 | `JWT-016` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 28 | `JWT-016` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 29 | `JWT-016` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 30 | `JWT-016` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Cannot verify jsonwebtoken#default.verify algorithms |
+| 28 | `JWT-016` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 29 | `JWT-016` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 30 | `JWT-016` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
 | 31 | `JWT-017` | [server.ts:121](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L121) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 32 | `JWT-017` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 33 | `JWT-017` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 34 | `JWT-017` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 35 | `RESEND-004` | [server.ts:18](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L18) | Unresolved argument of resend#Resend |
+| 32 | `JWT-017` | [server.ts:359](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L359) | A condition decides whether jsonwebtoken#default.verify runs |
+| 33 | `JWT-017` | [server.ts:486](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L486) | A condition decides whether jsonwebtoken#default.verify runs |
+| 34 | `JWT-017` | [server.ts:618](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L618) | A condition decides whether jsonwebtoken#default.verify runs |
+| 35 | `RESEND-004` | [server.ts:18](https://github.com/app381/al-jwharah/blob/3e1d9259cd70e25b9e5f30113a54458d80148e95/server.ts#L18) | A condition decides whether resend#Resend runs |
 
 </details>
 
@@ -180,7 +181,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/app381/al-jwharah.git

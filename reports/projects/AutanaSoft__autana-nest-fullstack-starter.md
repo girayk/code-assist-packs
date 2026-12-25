@@ -6,8 +6,8 @@ The scan reported no problems. 70 of the 535 checks stayed open.
 |---|---|
 | Project | [AutanaSoft/autana-nest-fullstack-starter](https://github.com/AutanaSoft/autana-nest-fullstack-starter), "Base mínima full stack (API con NestJS, frontend con React y PostgreSQL) para iniciar nuevos proyectos." |
 | Commit | [`cc02fcf`](https://github.com/AutanaSoft/autana-nest-fullstack-starter/tree/cc02fcf63e12758e25f538f726fdd1ebfecf9245) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 175 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 26 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 32 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 12 | Another function builds it. |
 | **Total** | **70** | |
 
@@ -86,14 +86,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `NEST-MOD-005` | [apps/api/src/modules/health/health.module.ts:9](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/src/modules/health/health.module.ts#L9) | Unresolved collection entry |
 | 43 | `NEST-MOD-008` | [apps/api/src/common/modules/rate-limit.module.ts:38](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/src/common/modules/rate-limit.module.ts#L38) | Unresolved collection entry |
 | 44 | `NEST-MOD-009` | [apps/api/src/common/modules/rate-limit.module.ts:38](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/src/common/modules/rate-limit.module.ts#L38) | Unresolved local export token |
-| 45 | `NEST-OAS-006` | [apps/api/src/app.setup.ts:43](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/src/app.setup.ts#L43) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 45 | `NEST-OAS-006` | [apps/api/src/app.setup.ts:43](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/src/app.setup.ts#L43) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 46 | `NEST-PRV-001` | [apps/api/src/app.module.ts:32](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/src/app.module.ts#L32) | Unresolved registration strategy |
 | 47 | `NEST-PRV-001` | [apps/api/src/app.module.ts:34](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/src/app.module.ts#L34) | Unresolved registration strategy |
-| 48 | `PG-001` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | Unresolved argument of pg#Client |
-| 49 | `PG-004` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | Unresolved argument of pg#Client |
-| 50 | `PG-006` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | Unresolved argument of pg#Client |
-| 51 | `PG-008` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | Cannot verify pg#Client text |
-| 52 | `PG-010` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | Unresolved argument of pg#Client |
+| 48 | `PG-001` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | A condition decides whether pg#Client runs |
+| 49 | `PG-004` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | A condition decides whether pg#Client runs |
+| 50 | `PG-006` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | A condition decides whether pg#Client runs |
+| 51 | `PG-008` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | A condition decides whether pg#Client runs |
+| 52 | `PG-010` | [apps/api/test/support/ensure-database.ts:14](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L14) | A condition decides whether pg#Client runs |
 | 53 | `PG-011` | [apps/api/test/database/ensure-database.e2e-spec.ts:16](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/database/ensure-database.e2e-spec.ts#L16) | Cannot verify pg#Client sslnegotiation |
 | 54 | `PG-011` | [apps/api/test/support/ensure-database.ts:10](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/apps/api/test/support/ensure-database.ts#L10) | Cannot verify pg#Client sslnegotiation |
 | 55 | `PG-011` | [packages/database/src/reset.ts:21](https://github.com/AutanaSoft/autana-nest-fullstack-starter/blob/cc02fcf63e12758e25f538f726fdd1ebfecf9245/packages/database/src/reset.ts#L21) | Cannot verify pg#Client sslnegotiation |
@@ -289,7 +289,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AutanaSoft/autana-nest-fullstack-starter.git

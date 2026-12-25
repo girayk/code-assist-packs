@@ -6,8 +6,8 @@ The scan reported no problems. 70 of the 2,008 checks stayed open.
 |---|---|
 | Project | [Zakkaus/doona](https://github.com/Zakkaus/doona), "Static web UI for the daeuniverse native API." |
 | Commit | [`ee015eb`](https://github.com/Zakkaus/doona/tree/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,258 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 58 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **70** | |
 
 <details>
@@ -48,7 +49,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 6 | `OPENAPI-FETCH-007` | [src/api/client.ts:165](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/api/client.ts#L165) | Cannot verify openapi-fetch#default querySerializer |
 | 7 | `OPENAPI-FETCH-008` | [src/api/client.ts:162](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/api/client.ts#L162) | Unresolved argument of openapi-fetch#default |
 | 8 | `OPENAPI-FETCH-008` | [src/api/client.ts:165](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/api/client.ts#L165) | Unresolved argument of openapi-fetch#default |
-| 9 | `REACT-001` | [src/ui/DaeCode.tsx:8](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/DaeCode.tsx#L8) | Unresolved argument of react#createElement |
+| 9 | `REACT-001` | [src/ui/DaeCode.tsx:8](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/DaeCode.tsx#L8) | A condition decides whether react#createElement runs |
 | 10 | `REACT-005` | [apps/lite/src/i18n/index.tsx:12](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/i18n/index.tsx#L12) | Unresolved argument of react#useContext |
 | 11 | `REACT-005` | [apps/lite/src/ui.tsx:52](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/ui.tsx#L52) | Unresolved argument of react#useContext |
 | 12 | `REACT-005` | [src/features/nodes/NodeTable.tsx:67](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/features/nodes/NodeTable.tsx#L67) | Unresolved argument of react#useContext |
@@ -64,16 +65,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 22 | `REACT-005` | [src/ui/Button.tsx:109](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/Button.tsx#L109) | Unresolved argument of react#useContext |
 | 23 | `REACT-005` | [src/ui/Empty.tsx:31](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/Empty.tsx#L31) | Unresolved argument of react#useContext |
 | 24 | `REACT-005` | [src/ui/Table.tsx:153](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/Table.tsx#L153) | Unresolved argument of react#useContext |
-| 25 | `REACT-007` | [apps/lite/src/App.tsx:23](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L23) | Unresolved argument of react#lazy |
+| 25 | `REACT-007` | [apps/lite/src/App.tsx:23](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L23) | A condition decides whether react#lazy runs |
 | 26 | `REACT-007` | [src/ui/preloadable.ts:21](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/preloadable.ts#L21) | Unresolved argument of react#lazy |
-| 27 | `REACT-009` | [apps/lite/src/App.tsx:145](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L145) | Unresolved argument of react#startTransition |
-| 28 | `REACT-009` | [apps/lite/src/App.tsx:211](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L211) | Unresolved argument of react#startTransition |
-| 29 | `REACT-009` | [apps/lite/src/App.tsx:223](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L223) | Unresolved argument of react#startTransition |
-| 30 | `REACT-009` | [apps/lite/src/App.tsx:228](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L228) | Unresolved argument of react#startTransition |
-| 31 | `REACT-009` | [apps/lite/src/Nodes.tsx:88](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/Nodes.tsx#L88) | Unresolved argument of react#startTransition |
-| 32 | `REACT-009` | [apps/lite/src/RuleList.tsx:336](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/RuleList.tsx#L336) | Unresolved argument of react#startTransition |
-| 33 | `REACT-009` | [apps/lite/src/state.ts:27](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/state.ts#L27) | Unresolved argument of react#startTransition |
-| 34 | `REACT-009` | [src/shell/route.ts:141](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/shell/route.ts#L141) | Unresolved argument of react#startTransition |
+| 27 | `REACT-009` | [apps/lite/src/App.tsx:145](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L145) | A condition decides whether react#startTransition runs |
+| 28 | `REACT-009` | [apps/lite/src/App.tsx:211](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L211) | A condition decides whether react#startTransition runs |
+| 29 | `REACT-009` | [apps/lite/src/App.tsx:223](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L223) | A condition decides whether react#startTransition runs |
+| 30 | `REACT-009` | [apps/lite/src/App.tsx:228](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/App.tsx#L228) | A condition decides whether react#startTransition runs |
+| 31 | `REACT-009` | [apps/lite/src/Nodes.tsx:88](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/Nodes.tsx#L88) | A condition decides whether react#startTransition runs |
+| 32 | `REACT-009` | [apps/lite/src/RuleList.tsx:336](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/RuleList.tsx#L336) | A condition decides whether react#startTransition runs |
+| 33 | `REACT-009` | [apps/lite/src/state.ts:27](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/state.ts#L27) | A condition decides whether react#startTransition runs |
+| 34 | `REACT-009` | [src/shell/route.ts:141](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/shell/route.ts#L141) | A condition decides whether react#startTransition runs |
 | 35 | `REACT-013` | [apps/lite/src/NodeProbes.tsx:25](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/NodeProbes.tsx#L25) | Unresolved argument of react#useSyncExternalStore |
 | 36 | `REACT-013` | [src/features/shared/useCopyDiagnostics.ts:10](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/features/shared/useCopyDiagnostics.ts#L10) | Unresolved argument of react#useSyncExternalStore |
 | 37 | `REACT-013` | [src/features/shared/useCopyDiagnostics.ts:12](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/features/shared/useCopyDiagnostics.ts#L12) | Unresolved argument of react#useSyncExternalStore |
@@ -108,8 +109,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 66 | `REACT-017` | [src/shell/widgets/Editors.tsx:260](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/shell/widgets/Editors.tsx#L260) | Unresolved argument of react#useMemo |
 | 67 | `REACT-018` | [src/shell/widgets/Editors.tsx:260](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/shell/widgets/Editors.tsx#L260) | Unresolved argument of react#useMemo |
 | 68 | `REACT-020` | [apps/lite/src/ui/CollectionToolbar.tsx:24](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/apps/lite/src/ui/CollectionToolbar.tsx#L24) | Unresolved argument of react#Children.map |
-| 69 | `REACT-DOM-003` | [src/ui/PageActions.tsx:7](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/PageActions.tsx#L7) | Unresolved argument of react-dom#createPortal |
-| 70 | `REACT-DOM-003` | [src/ui/charts/tip.tsx:204](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/charts/tip.tsx#L204) | Unresolved argument of react-dom#createPortal |
+| 69 | `REACT-DOM-003` | [src/ui/PageActions.tsx:7](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/PageActions.tsx#L7) | A condition decides whether react-dom#createPortal runs |
+| 70 | `REACT-DOM-003` | [src/ui/charts/tip.tsx:204](https://github.com/Zakkaus/doona/blob/ee015eb575c9235c3e476c04a8a3c2c1f3bb981d/src/ui/charts/tip.tsx#L204) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -186,7 +187,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Zakkaus/doona.git

@@ -1,13 +1,13 @@
 # bimtheon-studio/ardha-app
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 98 of the 2,162 checks stayed open.
 
 | | |
 |---|---|
 | Project | [bimtheon-studio/ardha-app](https://github.com/bimtheon-studio/ardha-app) |
 | Commit | [`edceb92`](https://github.com/bimtheon-studio/ardha-app/tree/edceb921c13e8711fead8a01d51af6bde238663f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 286 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,37 +16,15 @@ Code Assist made 2,162 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2,041 | The code follows the rule |
 | Open | 98 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 22 | The rule does not concern this place or the installed version |
+| Not applicable | 23 | The rule does not concern this place or the installed version |
 | **Total** | **2,162** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [bimtheon-studio__ardha-app.csv](bimtheon-studio__ardha-app.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `NEST-QUEUE-004`, 1 place
-
-| | |
-|---|---|
-| Rule | `NEST-QUEUE-004` ([source](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209)) |
-| Severity | Warning |
-| Library | `@nestjs/bullmq` 12.0.0 |
-| Review | Not reviewed |
-
-**Problem.** "lookups" (context: default) is not registered via BullModule.registerQueue in GeoModule.
-
-**Fix.** Register the queue with BullModule.registerQueue in the owning module, or import a module that exports the queue provider.
-
-<details>
-<summary>The place</summary>
-
-- [src/geo/lookups.ts:38](https://github.com/bimtheon-studio/ardha-app/blob/edceb921c13e8711fead8a01d51af6bde238663f/src/geo/lookups.ts#L38)
-
-</details>
 
 ## Open checks
 
@@ -182,8 +160,8 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 6.0.0 | 0 | 2 | 24 | 0 |
 | `drizzle-orm` | 0.45.3 | 0 | 17 | 3 | 0 |
 | `@aws-sdk/client-s3` | 3.1143.0 | 0 | 2 | 6 | 4 |
-| `@nestjs/bullmq` | 12.0.0 | 1 | 6 | 4 | 1 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 1 |
+| `@nestjs/bullmq` | 12.0.0 | 0 | 7 | 4 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 0 | 2 |
 | `@nestjs/testing` | 12.1.1 | 0 | 4 | 0 | 0 |
 | `@nestjs/throttler` | 6.7.1 | 0 | 3 | 0 | 0 |
 | `bullmq` | 6.3.10 | 0 | 1 | 1 | 0 |
@@ -194,7 +172,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-router` | 8.4.0 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **2,041** | **98** | **22** |
+| **Total** | | **0** | **2,041** | **98** | **23** |
 
 <details>
 <summary>Results by rule (102 rules)</summary>
@@ -239,7 +217,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-NODE-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json) | 0 | 1 | 0 | 0 |
 | [`NEST-PRV-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/module.ts#L310-L351) | 0 | 17 | 0 | 0 |
 | [`NEST-QUEUE-001`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L112-L113) | 0 | 0 | 4 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 1 | 2 | 0 | 1 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 3 | 0 | 1 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 3 | 0 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 1 | 0 | 0 |
 | [`NEST-REFLECTOR-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L264-L275) | 0 | 0 | 2 | 0 |
@@ -288,7 +266,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 13 | 0 | 0 |
@@ -321,7 +299,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bimtheon-studio/ardha-app.git

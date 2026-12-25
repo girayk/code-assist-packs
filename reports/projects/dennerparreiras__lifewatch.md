@@ -1,26 +1,26 @@
 # dennerparreiras/lifewatch
 
-The scan reported no problems. 1 of the 48 checks stayed open.
+The scan reported no problems. 1 of the 47 checks stayed open.
 
 | | |
 |---|---|
 | Project | [dennerparreiras/lifewatch](https://github.com/dennerparreiras/lifewatch) |
 | Commit | [`001a7ea`](https://github.com/dennerparreiras/lifewatch/tree/001a7eae476a85f66e3484ba4e851dbeb4dfd20d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 23 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 48 checks. A check is one rule applied to one place in the code.
+Code Assist made 47 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 21 | The code follows the rule |
 | Open | 1 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 26 | The rule does not concern this place or the installed version |
-| **Total** | **48** | |
+| Not applicable | 25 | The rule does not concern this place or the installed version |
+| **Total** | **47** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -55,23 +55,22 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 17.0.11 | 0 | 0 | 0 | 9 |
 | `@vitejs/plugin-react` | 4.7.0 | 0 | 0 | 0 | 6 |
 | `react` | 18.3.1 | 0 | 0 | 0 | 6 |
-| `i18next` | 26.3.6 | 0 | 0 | 0 | 2 |
 | `vitest` | 2.1.9 | 0 | 0 | 0 | 2 |
 | `zustand` | 5.0.14 | 0 | 2 | 0 | 0 |
 | `date-fns` | 4.4.0 | 0 | 0 | 1 | 0 |
+| `i18next` | 26.3.6 | 0 | 0 | 0 | 1 |
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 5.4.21 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **21** | **1** | **26** |
+| **Total** | | **0** | **21** | **1** | **25** |
 
 <details>
-<summary>Results by rule (27 rules)</summary>
+<summary>Results by rule (26 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`DATEFNS-013`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intervalToDuration/index.ts#L37-L42) | 0 | 0 | 1 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`REACT-013`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48) | 0 | 0 | 0 | 1 |
 | [`REACT-014`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48) | 0 | 0 | 0 | 1 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 0 | 0 | 2 |
@@ -114,7 +113,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/dennerparreiras/lifewatch.git

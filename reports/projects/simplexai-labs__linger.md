@@ -1,26 +1,26 @@
 # simplexai-labs/linger
 
-The scan reported no problems. 1,722 of the 17,662 checks stayed open.
+The scan reported no problems. 1,722 of the 17,660 checks stayed open.
 
 | | |
 |---|---|
 | Project | [simplexai-labs/linger](https://github.com/simplexai-labs/linger) |
 | Commit | [`9a13a2d`](https://github.com/simplexai-labs/linger/tree/9a13a2dafd154fc2b0978b28a3e08169b9e23dee) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,152 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 17,662 checks. A check is one rule applied to one place in the code.
+Code Assist made 17,660 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 12,179 | The code follows the rule |
+| Passed | 12,174 | The code follows the rule |
 | Open | 1,722 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 3,761 | The rule does not concern this place or the installed version |
-| **Total** | **17,662** | |
+| Not applicable | 3,764 | The rule does not concern this place or the installed version |
+| **Total** | **17,660** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,722 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,708 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **1,722** | |
 
 To see all 1,722 open checks, filter [simplexai-labs__linger.csv.gz](simplexai-labs__linger.csv.gz) by the outcome `Open`.
@@ -44,18 +45,18 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@testing-library/react` | 16.3.2 | 0 | 7,600 | 0 | 1,232 |
-| `@tanstack/react-query` | 5.101.3 | 0 | 1,960 | 1,562 | 0 |
+| `@tanstack/react-query` | 5.101.3 | 0 | 1,958 | 1,562 | 0 |
 | `vitest` | 4.1.9 | 0 | 0 | 0 | 2,521 |
 | `react` | 19.2.7 | 0 | 1,655 | 40 | 0 |
 | `zod` | 4.4.3 | 0 | 749 | 2 | 0 |
 | `react-router` | 8.2.0 | 0 | 178 | 103 | 0 |
 | `react-dom` | 19.2.7 | 0 | 12 | 14 | 0 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 17 | 0 | 3 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 14 | 0 | 6 |
 | `openapi-fetch` | 0.17.0 | 0 | 6 | 0 | 4 |
 | `vite` | 8.1.5 | 0 | 2 | 1 | 0 |
 | `hono` | 4.12.32 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **12,179** | **1,722** | **3,761** |
+| **Total** | | **0** | **12,174** | **1,722** | **3,764** |
 
 <details>
 <summary>Results by rule (82 rules)</summary>
@@ -110,7 +111,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 51 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 46 | 239 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 4 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 10 | 12 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 8 | 12 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 4 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 28 | 178 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 353 | 139 | 0 |
@@ -127,7 +128,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 3 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 3 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 3 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 3 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 1,082 |
@@ -162,7 +163,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/simplexai-labs/linger.git

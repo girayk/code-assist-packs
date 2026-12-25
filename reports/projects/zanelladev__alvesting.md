@@ -1,13 +1,13 @@
 # zanelladev/alvesting
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 537 of the 3,653 checks stayed open.
 
 | | |
 |---|---|
 | Project | [zanelladev/alvesting](https://github.com/zanelladev/alvesting), "Alvesting v2: arena pública de LLMs operando ações da B3 com dinheiro fictício" |
 | Commit | [`a59ffd1`](https://github.com/zanelladev/alvesting/tree/a59ffd1e9ce34096ce2ccbfc3668745fafea401b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 693 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 3,653 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,795 | The code follows the rule |
-| Open | 533 | The source does not show enough to decide, so nothing is reported |
+| Open | 537 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,321 | The rule does not concern this place or the installed version |
 | **Total** | **3,653** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [zanelladev__alvesting.csv.gz](zanelladev__alvesting.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 4 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,13 +33,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 206 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 158 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 152 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 102 | It comes from other components or from a condition. |
-| An export or result cannot be read | 51 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 54 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 5 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **533** | |
+| **Total** | **537** | |
 
 The scan also recorded these project-wide gaps:
 
@@ -68,7 +51,7 @@ The scan also recorded these project-wide gaps:
 - Unverified application startup ([apps/api/src/role.spec.ts:96](https://github.com/zanelladev/alvesting/blob/a59ffd1e9ce34096ce2ccbfc3668745fafea401b/apps/api/src/role.spec.ts#L96))
 - Unverified application startup ([apps/api/src/role.ts:136](https://github.com/zanelladev/alvesting/blob/a59ffd1e9ce34096ce2ccbfc3668745fafea401b/apps/api/src/role.ts#L136))
 
-To see all 533 open checks, filter [zanelladev__alvesting.csv.gz](zanelladev__alvesting.csv.gz) by the outcome `Open`.
+To see all 537 open checks, filter [zanelladev__alvesting.csv.gz](zanelladev__alvesting.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -77,7 +60,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.5 | 0 | 2 | 370 | 1,242 |
-| `pg` | 8.23.1 | 4 | 274 | 85 | 63 |
+| `pg` | 8.23.1 | 0 | 274 | 89 | 63 |
 | `vitest` | 5.0.5 | 0 | 423 | 0 | 0 |
 | `@nestjs/core` | 12.3.2 | 0 | 341 | 67 | 0 |
 | `zod` | 4.6.7 | 0 | 349 | 1 | 0 |
@@ -94,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **1,795** | **533** | **1,321** |
+| **Total** | | **0** | **1,795** | **537** | **1,321** |
 
 <details>
 <summary>Results by rule (123 rules)</summary>
@@ -178,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`OPENAI-005`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/azure.ts#L139-L140) | 0 | 0 | 1 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 39 | 6 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 32 | 13 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 4 | 32 | 9 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 32 | 13 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 13 | 32 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 45 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 32 | 13 | 0 |
@@ -242,7 +225,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/zanelladev/alvesting.git

@@ -1,47 +1,30 @@
 # cloudflare/vinext
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 370 of the 5,135 checks stayed open.
 
 | | |
 |---|---|
 | Project | [cloudflare/vinext](https://github.com/cloudflare/vinext) |
 | Commit | [`3afdd69`](https://github.com/cloudflare/vinext/tree/3afdd69a117e6a96f0c94c3a3717e5b2b0636f86) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 7,092 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,136 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,135 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 1,881 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,880 | The code follows the rule |
 | Open | 370 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,884 | The rule does not concern this place or the installed version |
-| **Total** | **5,136** | |
+| Not applicable | 2,885 | The rule does not concern this place or the installed version |
+| **Total** | **5,135** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [cloudflare__vinext.csv.gz](cloudflare__vinext.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,12 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 217 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 74 | Another function builds it. |
-| A value cannot be read with certainty | 31 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 21 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 76 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 20 | Another function builds it. |
 | The call cannot be followed | 15 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 11 | It comes from other components or from a condition. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **370** | |
 
 The scan also recorded these project-wide gaps:
@@ -79,11 +62,11 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.7 | 0 | 67 | 340 | 2,853 |
 | `react` | 19.3.1 | 0 | 1,761 | 26 | 0 |
-| `drizzle-orm` | 0.45.2 | 1 | 26 | 3 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 26 | 3 | 0 |
 | `pg` | 8.23.0 | 0 | 9 | 0 | 2 |
 | `react-dom` | 19.3.1 | 0 | 10 | 1 | 0 |
 | `ai` | 3.4.33 | 0 | 0 | 0 | 10 |
-| `@vitejs/plugin-react` | 6.1.0 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.0 | 0 | 5 | 0 | 2 |
 | `ioredis` | 5.10.1 | 0 | 0 | 0 | 7 |
 | `zod` | 3.24.3, 3.25.76, 4.3.6 | 0 | 2 | 0 | 5 |
 | `openai` | 5.18.1 | 0 | 0 | 0 | 3 |
@@ -93,10 +76,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `playwright` | 1.63.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.4 | 0 | 0 | 0 | 0 |
 | `vitest` | 5.1.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **1,881** | **370** | **2,884** |
+| **Total** | | **0** | **1,880** | **370** | **2,885** |
 
 <details>
-<summary>Results by rule (94 rules)</summary>
+<summary>Results by rule (93 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -104,10 +87,9 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AI-SDK-009`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L199-L201) | 0 | 0 | 0 | 5 |
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 6 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 1 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 1 | 0 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 15 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 2 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 1 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 0 | 1 |
@@ -188,7 +170,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZOD-027`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1731-L1741) | 0 | 1 | 0 | 2 |
@@ -213,7 +195,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cloudflare/vinext.git

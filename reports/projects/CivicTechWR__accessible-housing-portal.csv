@@ -2,7 +2,7 @@ library,rule,outcome,file,line,reason
 better-auth,BETTER-AUTH-003,Passed,lib/auth.ts,46,
 better-auth,BETTER-AUTH-004,Open,lib/auth.ts,46,Cannot verify better-auth#betterAuth secret
 better-auth,BETTER-AUTH-005,Not applicable,lib/auth.ts,46,
-date-fns,DATEFNS-008,Open,components/listing-details/ListingDetails.tsx,74,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,components/listing-details/ListingDetails.tsx,74,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-009,Open,components/listing-details/ListingDetails.tsx,73,Unresolved argument of date-fns#parseISO
 date-fns,DATEFNS-015,Passed,lib/listings/store.ts,181,
 drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,136,
@@ -23,6 +23,7 @@ drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,494,
 drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,521,
 drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,539,
 drizzle-orm,DRIZZLE-001,Passed,db/schema.ts,557,
+drizzle-orm,DRIZZLE-008,Open,test/integration/resend-webhook.test.ts,376,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Passed,test/integration/resend-webhook.test.ts,395,
 drizzle-orm,DRIZZLE-009,Open,db/seed.ts,28,"Cannot verify drizzle-orm/postgres-js#drizzle target, set"
 drizzle-orm,DRIZZLE-009,Open,db/seed.ts,64,"Cannot verify drizzle-orm/postgres-js#drizzle target, set"
@@ -51,8 +52,6 @@ drizzle-orm,DRIZZLE-018,Passed,db/seed.ts,64,
 drizzle-orm,DRIZZLE-018,Passed,db/seed.ts,74,
 drizzle-orm,DRIZZLE-018,Passed,db/seed.ts,117,
 drizzle-orm,DRIZZLE-018,Passed,db/seed.ts,183,
-drizzle-orm,DRIZZLE-019,Passed,db/seed.ts,178,
-drizzle-orm,DRIZZLE-019,Passed,e2e/accounts.ts,54,
 drizzle-orm,DRIZZLE-020,Passed,db/seed.ts,28,
 drizzle-orm,DRIZZLE-020,Passed,db/seed.ts,64,
 drizzle-orm,DRIZZLE-020,Passed,db/seed.ts,74,
@@ -3026,4 +3025,3 @@ zod,ZOD-056,Passed,shared/schemas/string-normalizers.ts,10,
 zod,ZOD-056,Passed,shared/schemas/string-normalizers.ts,17,
 zod,ZOD-056,Passed,shared/schemas/string-normalizers.ts,19,
 zod,ZOD-056,Passed,shared/schemas/string-normalizers.ts,22,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

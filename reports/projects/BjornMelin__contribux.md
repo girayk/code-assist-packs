@@ -6,8 +6,8 @@ The scan reported no problems. 470 of the 12,577 checks stayed open.
 |---|---|
 | Project | [BjornMelin/contribux](https://github.com/BjornMelin/contribux) |
 | Commit | [`f048363`](https://github.com/BjornMelin/contribux/tree/f0483638bdcbc682ebd623d3f74e479b7c471f50) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 658 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 12,577 checks. A check is one rule applied to one place in the 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 4,833 | The code follows the rule |
+| Passed | 4,829 | The code follows the rule |
 | Open | 470 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 7,274 | The rule does not concern this place or the installed version |
+| Not applicable | 7,278 | The rule does not concern this place or the installed version |
 | **Total** | **12,577** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -33,11 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 189 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 107 | Another function builds it. |
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 63 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 61 | Another function builds it. |
+| A configuration value cannot be read | 53 | For example, a function builds the configuration. |
 | The call cannot be followed | 53 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The code may not run | 44 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **470** | |
 
@@ -63,7 +64,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.20.0 | 0 | 65 | 26 | 21 |
 | `@tanstack/react-query` | 5.100.9 | 0 | 66 | 12 | 0 |
 | `ioredis` | 5.10.1 | 0 | 0 | 0 | 30 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 20 | 0 | 4 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 16 | 0 | 8 |
 | `drizzle-orm` | 0.45.2 | 0 | 16 | 1 | 0 |
 | `next-auth` | 4.24.14 | 0 | 15 | 1 | 0 |
 | `pino` | 10.3.1 | 0 | 2 | 11 | 2 |
@@ -72,7 +73,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `supertest` | 7.2.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.11 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **4,833** | **470** | **7,274** |
+| **Total** | | **0** | **4,829** | **470** | **7,278** |
 
 <details>
 <summary>Results by rule (136 rules)</summary>
@@ -193,7 +194,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 4 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 4 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 4 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 4 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 4 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 4 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 4 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 64 |
@@ -234,7 +235,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BjornMelin/contribux.git

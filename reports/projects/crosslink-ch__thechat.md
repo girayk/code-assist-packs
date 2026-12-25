@@ -1,26 +1,26 @@
 # crosslink-ch/thechat
 
-The scan reported no problems. 98 of the 7,664 checks stayed open.
+The scan reported no problems. 98 of the 7,477 checks stayed open.
 
 | | |
 |---|---|
 | Project | [crosslink-ch/thechat](https://github.com/crosslink-ch/thechat) |
 | Commit | [`41fc5fa`](https://github.com/crosslink-ch/thechat/tree/41fc5fa0c9f4dec5552ef893b722434b6e7544f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 729 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 7,664 checks. A check is one rule applied to one place in the code.
+Code Assist made 7,477 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 6,313 | The code follows the rule |
+| Passed | 6,126 | The code follows the rule |
 | Open | 98 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,253 | The rule does not concern this place or the installed version |
-| **Total** | **7,664** | |
+| **Total** | **7,477** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 98 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 75 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 23 | It is added in a way that the source does not show completely. |
 | **Total** | **98** | |
 
 <details>
@@ -52,35 +53,35 @@ The following table groups the open checks by the reason that Code Assist record
 | 10 | `AWS-S3-005` | [packages/api/src/attachments/s3-object-store.ts:301](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L301) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key |
 | 11 | `AWS-S3-005` | [packages/api/src/attachments/s3-object-store.ts:329](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L329) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 12 | `AWS-S3-005` | [packages/api/src/attachments/s3-object-store.ts:355](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L355) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 13 | `AWS-S3-007` | [packages/api/src/attachments/s3-object-store.ts:107](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L107) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 14 | `AWS-S3-007` | [packages/api/src/attachments/s3-object-store.ts:123](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L123) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 15 | `AWS-S3-008` | [packages/api/src/attachments/s3-object-store.ts:107](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L107) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 16 | `AWS-S3-008` | [packages/api/src/attachments/s3-object-store.ts:123](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L123) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 13 | `AWS-S3-007` | [packages/api/src/attachments/s3-object-store.ts:107](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L107) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 14 | `AWS-S3-007` | [packages/api/src/attachments/s3-object-store.ts:123](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L123) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 15 | `AWS-S3-008` | [packages/api/src/attachments/s3-object-store.ts:107](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L107) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 16 | `AWS-S3-008` | [packages/api/src/attachments/s3-object-store.ts:123](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/attachments/s3-object-store.ts#L123) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 17 | `BETTER-AUTH-004` | [packages/api/src/auth/better-auth.ts:167](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/auth/better-auth.ts#L167) | Cannot verify better-auth#betterAuth secret |
 | 18 | `DRIZZLE-005` | [packages/api/src/async/cutover.integration.test.ts:35](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/async/cutover.integration.test.ts#L35) | Unresolved argument of drizzle-orm#sql.join |
 | 19 | `DRIZZLE-005` | [packages/api/src/async/cutover.integration.test.ts:46](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/async/cutover.integration.test.ts#L46) | Unresolved argument of drizzle-orm#sql.join |
 | 20 | `DRIZZLE-005` | [packages/api/src/async/queue.ts:233](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/async/queue.ts#L233) | Unresolved argument of drizzle-orm#sql.join |
 | 21 | `DRIZZLE-009` | [packages/api/src/push/preferences.ts:44](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/push/preferences.ts#L44) | Cannot verify drizzle-orm/postgres-js#drizzle target, set |
-| 22 | `DRIZZLE-014` | [packages/api/src/auth/index.ts:925](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/auth/index.ts#L925) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 23 | `DRIZZLE-014` | [packages/api/src/bot-requests/delivery.ts:125](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/bot-requests/delivery.ts#L125) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 22 | `DRIZZLE-014` | [packages/api/src/auth/index.ts:925](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/auth/index.ts#L925) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 23 | `DRIZZLE-014` | [packages/api/src/bot-requests/delivery.ts:125](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/bot-requests/delivery.ts#L125) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 24 | `DRIZZLE-014` | [packages/api/src/conversations/channel-settings.test.ts:722](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/conversations/channel-settings.test.ts#L722) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 25 | `DRIZZLE-014` | [packages/api/src/services/bot-runtime.ts:1359](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/bot-runtime.ts#L1359) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 26 | `DRIZZLE-014` | [packages/api/src/services/hermes.ts:67](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/hermes.ts#L67) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 27 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:116](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L116) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 28 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:149](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L149) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 29 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:182](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L182) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 30 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:269](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L269) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 31 | `DRIZZLE-015` | [packages/api/src/services/messages.ts:465](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/messages.ts#L465) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 25 | `DRIZZLE-014` | [packages/api/src/services/bot-runtime.ts:1359](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/bot-runtime.ts#L1359) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 26 | `DRIZZLE-014` | [packages/api/src/services/hermes.ts:67](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/hermes.ts#L67) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 27 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:116](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L116) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 28 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:149](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L149) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 29 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:182](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L182) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 30 | `DRIZZLE-014` | [packages/api/src/services/workspace-config.ts:269](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L269) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 31 | `DRIZZLE-015` | [packages/api/src/services/messages.ts:465](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/messages.ts#L465) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 32 | `DRIZZLE-018` | [packages/api/src/auth/bot-api-keys.ts:72](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/auth/bot-api-keys.ts#L72) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 33 | `DRIZZLE-018` | [packages/api/src/bots/bots.test.ts:347](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/bots/bots.test.ts#L347) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 34 | `DRIZZLE-018` | [packages/api/src/bots/bots.test.ts:348](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/bots/bots.test.ts#L348) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 33 | `DRIZZLE-018` | [packages/api/src/bots/bots.test.ts:347](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/bots/bots.test.ts#L347) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 34 | `DRIZZLE-018` | [packages/api/src/bots/bots.test.ts:348](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/bots/bots.test.ts#L348) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 35 | `DRIZZLE-018` | [packages/api/src/messages/edit.test.ts:94](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/messages/edit.test.ts#L94) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 36 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:124](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L124) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 37 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:157](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L157) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 38 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:190](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L190) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 39 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:274](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L274) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 36 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:124](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L124) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 37 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:157](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L157) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 38 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:190](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L190) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 39 | `DRIZZLE-018` | [packages/api/src/services/workspace-config.ts:274](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/services/workspace-config.ts#L274) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 40 | `REACT-005` | [packages/client/src/components/ResponsiveShell.tsx:22](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/components/ResponsiveShell.tsx#L22) | Unresolved argument of react#useContext |
-| 41 | `REACT-DOM-003` | [packages/client/src/components/HeaderActions.tsx:24](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/components/HeaderActions.tsx#L24) | Unresolved argument of react-dom#createPortal |
+| 41 | `REACT-DOM-003` | [packages/client/src/components/HeaderActions.tsx:24](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/components/HeaderActions.tsx#L24) | A condition decides whether react-dom#createPortal runs |
 | 42 | `TQ-QUERY-002` | [packages/client/src/test-utils/query.tsx:21](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/test-utils/query.tsx#L21) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 43 | `TQ-QUERY-006` | [packages/client/src/components/ForwardMessageDialog.tsx:271](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/components/ForwardMessageDialog.tsx#L271) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 44 | `TQ-QUERY-006` | [packages/client/src/hooks/useBotRuntime.ts:58](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/hooks/useBotRuntime.ts#L58) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -133,10 +134,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 91 | `TQ-ROUTER-005` | [packages/desktop/browser-tests/fixtures/updater.tsx:76](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/desktop/browser-tests/fixtures/updater.tsx#L76) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 92 | `TQ-ROUTER-005` | [packages/desktop/src/routes/agent-chat.test.tsx:114](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/desktop/src/routes/agent-chat.test.tsx#L114) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 93 | `TQ-ROUTER-005` | [packages/web/mobile-tests/fixture.jsx:80](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/web/mobile-tests/fixture.jsx#L80) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 94 | `TQ-ROUTER-008` | [packages/client/src/router.tsx:153](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/router.tsx#L153) | Unresolved argument of @tanstack/react-router#redirect |
-| 95 | `TQ-ROUTER-008` | [packages/client/src/router.tsx:164](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/router.tsx#L164) | Unresolved argument of @tanstack/react-router#redirect |
+| 94 | `TQ-ROUTER-008` | [packages/client/src/router.tsx:153](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/router.tsx#L153) | A condition decides whether @tanstack/react-router#redirect runs |
+| 95 | `TQ-ROUTER-008` | [packages/client/src/router.tsx:164](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/client/src/router.tsx#L164) | A condition decides whether @tanstack/react-router#redirect runs |
 | 96 | `ZOD-027` | [packages/api/src/messages/index.ts:76](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/messages/index.ts#L76) | Unresolved argument of zod#z.object |
-| 97 | `ZOD-056` | [packages/api/src/activity/index.ts:62](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/activity/index.ts#L62) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 97 | `ZOD-056` | [packages/api/src/activity/index.ts:62](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/activity/index.ts#L62) | A condition decides whether zod#z.string runs |
 | 98 | `ZOD-056` | [packages/api/src/search/index.ts:118](https://github.com/crosslink-ch/thechat/blob/41fc5fa0c9f4dec5552ef893b722434b6e7544f9/packages/api/src/search/index.ts#L118) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 
 </details>
@@ -148,7 +149,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@testing-library/react` | 16.3.2 | 0 | 2,143 | 0 | 454 |
-| `drizzle-orm` | 0.45.2 | 0 | 1,750 | 22 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 1,563 | 22 | 0 |
 | `react` | 19.2.4 | 0 | 814 | 1 | 0 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 725 | 0 | 0 |
 | `vitest` | 4.0.18 | 0 | 0 | 0 | 605 |
@@ -169,10 +170,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `better-auth` | 1.6.20 | 0 | 1 | 1 | 1 |
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **6,313** | **98** | **1,253** |
+| **Total** | | **0** | **6,126** | **98** | **1,253** |
 
 <details>
-<summary>Results by rule (148 rules)</summary>
+<summary>Results by rule (147 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -200,7 +201,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 43 | 9 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 75 | 1 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 93 | 8 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 187 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 5 | 0 | 0 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 73 |
@@ -342,7 +342,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/crosslink-ch/thechat.git

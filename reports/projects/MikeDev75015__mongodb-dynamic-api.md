@@ -6,8 +6,8 @@ The scan reported no problems. 259 of the 1,600 checks stayed open.
 |---|---|
 | Project | [MikeDev75015/mongodb-dynamic-api](https://github.com/MikeDev75015/mongodb-dynamic-api), "Auto generated CRUD API for MongoDB using NestJS" |
 | Commit | [`a08125a`](https://github.com/MikeDev75015/mongodb-dynamic-api/tree/a08125a0da26cb7698343ec1f0a248024e02fc2e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 600 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 257 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 255 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **259** | |
 
 <details>
@@ -43,7 +43,7 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `JWT-003` | [libs/dynamic-api/src/adapters/socket-adapter.ts:162](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/adapters/socket-adapter.ts#L162) | Unresolved argument of jsonwebtoken#verify |
 | 2 | `JWT-004` | [libs/dynamic-api/src/adapters/socket-adapter.ts:162](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/adapters/socket-adapter.ts#L162) | Unresolved argument of jsonwebtoken#verify |
-| 3 | `NEST-ASYNC-CONTEXT-001` | [libs/dynamic-api/src/modules/auth/mixins/auth-gateway.mixin.ts:243](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/modules/auth/mixins/auth-gateway.mixin.ts#L243) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
+| 3 | `NEST-ASYNC-CONTEXT-001` | [libs/dynamic-api/src/modules/auth/mixins/auth-gateway.mixin.ts:243](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/modules/auth/mixins/auth-gateway.mixin.ts#L243) | A condition decides whether node:async_hooks#AsyncLocalStorage runs |
 | 4 | `NEST-FILTER-001` | [libs/dynamic-api/src/gateways/dynamic-api-broadcast.gateway.ts:41](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/gateways/dynamic-api-broadcast.gateway.ts#L41) | Unproven argument context |
 | 5 | `NEST-FILTER-001` | [libs/dynamic-api/src/gateways/dynamic-api-broadcast.gateway.ts:69](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/gateways/dynamic-api-broadcast.gateway.ts#L69) | Unproven argument context |
 | 6 | `NEST-FILTER-001` | [libs/dynamic-api/src/modules/auth/auth.helper.ts:278](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/modules/auth/auth.helper.ts#L278) | Unproven argument context |
@@ -217,7 +217,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 174 | `NEST-TEST-001` | [libs/dynamic-api/src/modules/auth/strategies/jwt.strategy.spec.ts:23](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/modules/auth/strategies/jwt.strategy.spec.ts#L23) | Unresolved lookup lifetime |
 | 175 | `NEST-TEST-001` | [libs/dynamic-api/src/modules/auth/strategies/jwt.strategy.spec.ts:23](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/modules/auth/strategies/jwt.strategy.spec.ts#L23) | Unresolved lookup lifetime |
 | 176 | `NEST-TEST-002` | [libs/dynamic-api/\_\_mocks\_\_/app.mock.ts:5](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/__mocks__/app.mock.ts#L5) | Unresolved argument of @nestjs/testing#Test.createTestingModule |
-| 177 | `NEST-VALIDATE-002` | [libs/dynamic-api/src/decorators/validator-pipe.decorator.ts:12](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/decorators/validator-pipe.decorator.ts#L12) | Unresolved argument of @nestjs/common#ValidationPipe |
+| 177 | `NEST-VALIDATE-002` | [libs/dynamic-api/src/decorators/validator-pipe.decorator.ts:12](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/decorators/validator-pipe.decorator.ts#L12) | A condition decides whether @nestjs/common#ValidationPipe runs |
 | 178 | `NEST-VALIDATE-002` | [libs/dynamic-api/src/pipes/dynamic-api-validation.pipe.ts:56](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/pipes/dynamic-api-validation.pipe.ts#L56) | Unresolved argument of @nestjs/common#ValidationPipe |
 | 179 | `NEST-VALIDATE-002` | [libs/dynamic-api/src/pipes/dynamic-api-validation.pipe.ts:57](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/pipes/dynamic-api-validation.pipe.ts#L57) | Unresolved argument of @nestjs/common#ValidationPipe |
 | 180 | `NEST-WS-003` | [libs/dynamic-api/src/gateways/dynamic-api-broadcast.gateway.ts:43](https://github.com/MikeDev75015/mongodb-dynamic-api/blob/a08125a0da26cb7698343ec1f0a248024e02fc2e/libs/dynamic-api/src/gateways/dynamic-api-broadcast.gateway.ts#L43) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
@@ -407,7 +407,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MikeDev75015/mongodb-dynamic-api.git

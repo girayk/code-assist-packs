@@ -6,8 +6,8 @@ The scan reported no problems. 12 of the 12 checks stayed open.
 |---|---|
 | Project | [AntelopeJS/redis](https://github.com/AntelopeJS/redis), "Redis module for AntelopeJS, implementing the Redis and Redis Scheduler interfaces with ioredis" |
 | Commit | [`108e449`](https://github.com/AntelopeJS/redis/tree/108e4491e18b8ef83d19b724819811e9eb61a4f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 9 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **12** | |
 
 <details>
@@ -40,18 +40,18 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `IOREDIS-009` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default protocol |
-| 2 | `IOREDIS-009` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default protocol |
-| 3 | `IOREDIS-010` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default sentinels |
-| 4 | `IOREDIS-010` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default sentinels |
-| 5 | `IOREDIS-011` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default name |
-| 6 | `IOREDIS-011` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default name |
-| 7 | `IOREDIS-016` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default retryStrategy |
-| 8 | `IOREDIS-016` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default retryStrategy |
-| 9 | `IOREDIS-017` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 10 | `IOREDIS-017` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 11 | `IOREDIS-019` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default himportFieldsets |
-| 12 | `IOREDIS-019` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | Cannot verify ioredis#default himportFieldsets |
+| 1 | `IOREDIS-009` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 2 | `IOREDIS-009` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 3 | `IOREDIS-010` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 4 | `IOREDIS-010` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 5 | `IOREDIS-011` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 6 | `IOREDIS-011` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 7 | `IOREDIS-016` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 8 | `IOREDIS-016` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 9 | `IOREDIS-017` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 10 | `IOREDIS-017` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 11 | `IOREDIS-019` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
+| 12 | `IOREDIS-019` | [src/index.ts:53](https://github.com/AntelopeJS/redis/blob/108e4491e18b8ef83d19b724819811e9eb61a4f9/src/index.ts#L53) | A condition decides whether ioredis#default runs |
 
 </details>
 
@@ -91,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AntelopeJS/redis.git

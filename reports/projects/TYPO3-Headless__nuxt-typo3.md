@@ -1,13 +1,13 @@
 # TYPO3-Headless/nuxt-typo3
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [TYPO3-Headless/nuxt-typo3](https://github.com/TYPO3-Headless/nuxt-typo3) |
 | Commit | [`ee970ee`](https://github.com/TYPO3-Headless/nuxt-typo3/tree/ee970ee4bd726bdffae16bc557e4a4ba755853ab) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 63 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [TYPO3-Headless__nuxt-typo3.csv](TYPO3-Headless__nuxt-t
 | Rule | `NUXT-006` ([source](https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/src/app/error.ts#L57-L70)) |
 | Severity | Warning |
 | Library | `nuxt` 4.6.4 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** createError() reads status and statusText; statusCode and statusMessage are deprecated aliases kept only until Nuxt 5.
 
@@ -106,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TYPO3-Headless/nuxt-typo3.git

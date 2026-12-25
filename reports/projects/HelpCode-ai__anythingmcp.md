@@ -1,13 +1,13 @@
 # HelpCode-ai/anythingmcp
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp), "Turn any REST/OpenAPI, SOAP/WSDL, GraphQL, OData or SQL API into MCP tools for Claude, ChatGPT and Copilot, no code. 1018 pre-built adapters for ERP, e-commerce and more (SAP S/4HANA, SAP Business One" |
 | Commit | [`c46076a`](https://github.com/HelpCode-ai/anythingmcp/tree/c46076a003d11dff8e55a70673d6c82f9c70279b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,458 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [HelpCode-ai__anythingmcp.csv.gz](HelpCode-ai__anything
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.1 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,12 +54,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 566 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 501 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 251 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 52 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 65 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 60 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **881** | |
 
 The scan also recorded these project-wide gaps:
@@ -301,7 +300,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HelpCode-ai/anythingmcp.git

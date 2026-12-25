@@ -13,7 +13,7 @@ drizzle-orm,DRIZZLE-003,Passed,src/db/schema.ts,127,
 drizzle-orm,DRIZZLE-006,Passed,src/services/mcp-token-service.ts,82,
 drizzle-orm,DRIZZLE-006,Passed,src/services/portal-settings-service.ts,21,
 drizzle-orm,DRIZZLE-006,Passed,src/services/scm-service.ts,100,
-drizzle-orm,DRIZZLE-006,Open,src/services/scm-service.ts,275,Unresolved argument of drizzle-orm/better-sqlite3#drizzle
+drizzle-orm,DRIZZLE-006,Open,src/services/scm-service.ts,275,A condition decides whether drizzle-orm/better-sqlite3#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,src/services/scm-service.ts,348,
 drizzle-orm,DRIZZLE-006,Passed,src/services/share-service.ts,215,
 drizzle-orm,DRIZZLE-006,Passed,src/services/share-service.ts,272,
@@ -160,42 +160,19 @@ drizzle-orm,DRIZZLE-018,Passed,src/services/mcp-token-service.ts,36,
 drizzle-orm,DRIZZLE-018,Passed,src/services/portal-settings-service.ts,28,
 drizzle-orm,DRIZZLE-018,Passed,src/services/request-history-service.ts,76,
 drizzle-orm,DRIZZLE-018,Passed,src/services/scm-service.ts,44,
-drizzle-orm,DRIZZLE-018,Open,src/services/scm-service.ts,313,Unresolved argument of drizzle-orm/better-sqlite3#drizzle
+drizzle-orm,DRIZZLE-018,Open,src/services/scm-service.ts,313,A condition decides whether drizzle-orm/better-sqlite3#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,src/services/share-service.ts,177,
 drizzle-orm,DRIZZLE-018,Passed,src/services/test-profile-service.ts,110,
 drizzle-orm,DRIZZLE-018,Passed,src/services/test-runner-service.ts,105,
 drizzle-orm,DRIZZLE-018,Passed,src/services/test-suite-service.ts,70,
 drizzle-orm,DRIZZLE-018,Passed,src/services/test-suite-service.ts,95,
 drizzle-orm,DRIZZLE-018,Open,src/services/user-service.ts,58,Unresolved argument of drizzle-orm/better-sqlite3#drizzle
-drizzle-orm,DRIZZLE-019,Passed,scratch/test-share-features.ts,121,
-drizzle-orm,DRIZZLE-019,Passed,src/services/auth-service.ts,56,
-drizzle-orm,DRIZZLE-019,Passed,src/services/auth-service.ts,62,
-drizzle-orm,DRIZZLE-019,Passed,src/services/auth-service.ts,68,
-drizzle-orm,DRIZZLE-019,Passed,src/services/mcp-token-service.ts,50,
-drizzle-orm,DRIZZLE-019,Passed,src/services/mcp-token-service.ts,82,
-drizzle-orm,DRIZZLE-019,Passed,src/services/portal-settings-service.ts,21,
-drizzle-orm,DRIZZLE-019,Passed,src/services/request-history-service.ts,107,
-drizzle-orm,DRIZZLE-019,Passed,src/services/request-history-service.ts,121,
-drizzle-orm,DRIZZLE-019,Passed,src/services/scm-service.ts,74,
-drizzle-orm,DRIZZLE-019,Passed,src/services/scm-service.ts,100,
-drizzle-orm,DRIZZLE-019,Passed,src/services/scm-service.ts,275,
-drizzle-orm,DRIZZLE-019,Passed,src/services/scm-service.ts,348,
-drizzle-orm,DRIZZLE-019,Passed,src/services/share-service.ts,215,
-drizzle-orm,DRIZZLE-019,Passed,src/services/share-service.ts,272,
-drizzle-orm,DRIZZLE-019,Passed,src/services/share-service.ts,285,
-drizzle-orm,DRIZZLE-019,Passed,src/services/test-profile-service.ts,122,
-drizzle-orm,DRIZZLE-019,Passed,src/services/test-profile-service.ts,155,
-drizzle-orm,DRIZZLE-019,Passed,src/services/test-profile-service.ts,164,
-drizzle-orm,DRIZZLE-019,Passed,src/services/test-suite-service.ts,116,
-drizzle-orm,DRIZZLE-019,Passed,src/services/test-suite-service.ts,158,
-drizzle-orm,DRIZZLE-019,Passed,src/services/user-service.ts,81,
-drizzle-orm,DRIZZLE-019,Passed,src/services/user-service.ts,107,
 hono,HONO-016,Not applicable,src/routes/auth.tsx,44,
 hono,HONO-016,Not applicable,src/routes/auth.tsx,121,
 hono,HONO-016,Not applicable,src/routes/share.tsx,524,
 jose,JOSE-002,Open,src/mock/keys.ts,64,Unresolved argument of jose#importJWK
-jose,JOSE-002,Open,src/services/jose-engine.ts,829,Unresolved argument of jose#importJWK
-jose,JOSE-002,Open,src/services/jose-engine.ts,903,Unresolved argument of jose#importJWK
+jose,JOSE-002,Open,src/services/jose-engine.ts,829,A condition decides whether jose#importJWK runs
+jose,JOSE-002,Open,src/services/jose-engine.ts,903,A condition decides whether jose#importJWK runs
 jose,JOSE-002,Open,test/mock-api-test.ts,34,Unresolved argument of jose#importJWK
 jose,JOSE-003,Open,src/mock/routes/public-routes.ts,46,Unresolved argument of jose#CompactSign
 jose,JOSE-003,Open,src/services/jose-engine.ts,48,Unresolved argument of jose#CompactSign
@@ -223,14 +200,14 @@ jose,JOSE-005,Open,scratch/test-mode-both-decoupled.ts,85,Unresolved argument of
 jose,JOSE-005,Open,scratch/test-mode-both-decoupled.ts,126,Unresolved argument of jose#decodeJwt
 jose,JOSE-005,Open,scratch/test-mode-both-decoupled.ts,179,Unresolved argument of jose#decodeJwt
 jose,JOSE-005,Open,scratch/test-mode-both-decoupled.ts,217,Unresolved argument of jose#decodeJwt
-jose,JOSE-005,Open,src/mock/routes/auth-routes.ts,98,Unresolved argument of jose#decodeJwt
-jose,JOSE-005,Open,src/services/jose-engine.ts,753,Unresolved argument of jose#decodeJwt
-jose,JOSE-005,Open,src/services/jose-engine.ts,798,Unresolved argument of jose#decodeJwt
-jose,JOSE-007,Open,src/services/jose-engine.ts,716,Cannot verify jose#createRemoteJWKSet timeoutDuration
-jose,JOSE-009,Open,src/services/jose-engine.ts,716,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-005,Open,src/mock/routes/auth-routes.ts,98,A condition decides whether jose#decodeJwt runs
+jose,JOSE-005,Open,src/services/jose-engine.ts,753,A condition decides whether jose#decodeJwt runs
+jose,JOSE-005,Open,src/services/jose-engine.ts,798,A condition decides whether jose#decodeJwt runs
+jose,JOSE-007,Open,src/services/jose-engine.ts,716,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-009,Open,src/services/jose-engine.ts,716,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-010,Not applicable,src/mock/keys.ts,64,
-jose,JOSE-010,Open,src/services/jose-engine.ts,829,Cannot verify jose#importJWK alg
-jose,JOSE-010,Open,src/services/jose-engine.ts,903,Cannot verify jose#importJWK alg
+jose,JOSE-010,Open,src/services/jose-engine.ts,829,A condition decides whether jose#importJWK runs
+jose,JOSE-010,Open,src/services/jose-engine.ts,903,A condition decides whether jose#importJWK runs
 jose,JOSE-010,Not applicable,test/mock-api-test.ts,34,
 jose,JOSE-011,Passed,src/mock/routes/auth-routes.ts,35,
 jose,JOSE-012,Passed,scratch/test-mode-both-decoupled.ts,10,

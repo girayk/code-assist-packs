@@ -1,26 +1,26 @@
 # nikobojs/manuscrape_nuxt
 
-The scan reported no problems. 19 of the 162 checks stayed open.
+The scan reported no problems. 19 of the 154 checks stayed open.
 
 | | |
 |---|---|
 | Project | [nikobojs/manuscrape_nuxt](https://github.com/nikobojs/manuscrape_nuxt) |
 | Commit | [`0779224`](https://github.com/nikobojs/manuscrape_nuxt/tree/0779224f99b8fa271c899b78cdcf7b946564705c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 173 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 162 checks. A check is one rule applied to one place in the code.
+Code Assist made 154 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 138 | The code follows the rule |
+| Passed | 130 | The code follows the rule |
 | Open | 19 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 5 | The rule does not concern this place or the installed version |
-| **Total** | **162** | |
+| **Total** | **154** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **19** | |
 
 <details>
@@ -41,11 +42,11 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [scripts/cleanup-orphan-files.ts:93](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/scripts/cleanup-orphan-files.ts#L93) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 2 | `AWS-S3-004` | [scripts/cleanup-orphan-files.ts:110](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/scripts/cleanup-orphan-files.ts#L110) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
+| 2 | `AWS-S3-004` | [scripts/cleanup-orphan-files.ts:110](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/scripts/cleanup-orphan-files.ts#L110) | A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs |
 | 3 | `AWS-S3-004` | [server/utils/fileUpload.ts:74](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/server/utils/fileUpload.ts#L74) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [server/utils/fileUpload.ts:128](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/server/utils/fileUpload.ts#L128) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [server/utils/fileUpload.ts:179](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/server/utils/fileUpload.ts#L179) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
-| 6 | `AWS-S3-005` | [scripts/cleanup-orphan-files.ts:110](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/scripts/cleanup-orphan-files.ts#L110) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
+| 6 | `AWS-S3-005` | [scripts/cleanup-orphan-files.ts:110](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/scripts/cleanup-orphan-files.ts#L110) | A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs |
 | 7 | `AWS-S3-005` | [server/utils/fileUpload.ts:74](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/server/utils/fileUpload.ts#L74) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 8 | `AWS-S3-005` | [server/utils/fileUpload.ts:128](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/server/utils/fileUpload.ts#L128) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 9 | `AWS-S3-005` | [server/utils/fileUpload.ts:179](https://github.com/nikobojs/manuscrape_nuxt/blob/0779224f99b8fa271c899b78cdcf7b946564705c/server/utils/fileUpload.ts#L179) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
@@ -68,7 +69,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.4 | 0 | 116 | 3 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 108 | 3 | 0 |
 | `@aws-sdk/client-s3` | 3.1173.0 | 0 | 7 | 9 | 2 |
 | `yup` | 1.7.1 | 0 | 2 | 6 | 0 |
 | `nodemailer` | 10.6.1 | 0 | 3 | 1 | 3 |
@@ -80,10 +81,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `nuxt` | 4.6.4 | 0 | 0 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **138** | **19** | **5** |
+| **Total** | | **0** | **130** | **19** | **5** |
 
 <details>
-<summary>Results by rule (33 rules)</summary>
+<summary>Results by rule (32 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -99,7 +100,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 4 | 2 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 4 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 8 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 13 | 0 | 0 |
 | [`JOSE-011`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307) | 0 | 1 | 0 | 0 |
 | [`JOSE-012`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwt/verify.ts#L36-L40) | 0 | 1 | 0 | 0 |
@@ -137,7 +137,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nikobojs/manuscrape_nuxt.git

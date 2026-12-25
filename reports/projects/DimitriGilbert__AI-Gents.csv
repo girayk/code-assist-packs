@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
-date-fns,DATEFNS-008,Open,site/src/components/formedible/fields/date-field.tsx,107,Unresolved argument of date-fns#format
-date-fns,DATEFNS-009,Open,site/src/components/formedible/fields/date-field.tsx,50,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-008,Open,site/src/components/formedible/fields/date-field.tsx,107,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-009,Open,site/src/components/formedible/fields/date-field.tsx,50,A condition decides whether date-fns#parseISO runs
 next,NEXT-ACTION-001,Not applicable,site/eslint.config.mjs,53,
 next,NEXT-ACTION-001,Not applicable,site/next.config.js,13,
 next,NEXT-ACTION-001,Not applicable,site/postcss.config.js,1,
@@ -605,10 +605,10 @@ react,REACT-018,Passed,site/src/hooks/use-formedible.tsx,1897,
 react,REACT-018,Passed,site/src/hooks/use-formedible.tsx,1983,
 @tanstack/react-form,TQ-FORM-001,Passed,site/src/hooks/use-formedible.tsx,736,
 @tanstack/react-form,TQ-FORM-009,Open,site/src/hooks/use-formedible.tsx,736,"Cannot verify @tanstack/react-form#useForm defaultValues, onSubmitMeta, formId, defaultState, asyncAlways, asyncDebounceMs, canSubmitWhenInvalid, validators, validationLogic, listeners, onSubmit, onSubmitInvalid, transform"
-@tanstack/react-form,TQ-FORM-016,Open,site/src/hooks/use-formedible.tsx,1077,"Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners"
+@tanstack/react-form,TQ-FORM-016,Open,site/src/hooks/use-formedible.tsx,1077,A condition decides whether @tanstack/react-form#useForm runs
 zod,ZOD-027,Open,site/src/lib/cli-schema-generator.ts,184,Unresolved argument of zod#z.object
 zod,ZOD-029,Passed,site/src/env.js,10,
-zod,ZOD-029,Open,site/src/lib/cli-schema-generator.ts,167,Unresolved argument of zod#z.enum
+zod,ZOD-029,Open,site/src/lib/cli-schema-generator.ts,167,A condition decides whether zod#z.enum runs
 zod,ZOD-031,Passed,site/src/lib/cli-schema-generator.ts,163,
 zod,ZOD-056,Passed,site/src/lib/cli-schema-generator.ts,160,
 zod,ZOD-056,Passed,site/src/lib/cli-schema-generator.ts,163,

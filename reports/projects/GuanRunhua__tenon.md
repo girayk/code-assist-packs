@@ -1,47 +1,30 @@
 # GuanRunhua/tenon
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 656 of the 5,191 checks stayed open.
 
 | | |
 |---|---|
 | Project | [GuanRunhua/tenon](https://github.com/GuanRunhua/tenon) |
 | Commit | [`7ffb235`](https://github.com/GuanRunhua/tenon/tree/7ffb23550be740ebaaee517f1f8ec0bfd254fc7c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,532 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,194 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,191 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 3,876 | The code follows the rule |
-| Open | 655 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 661 | The rule does not concern this place or the installed version |
-| **Total** | **5,194** | |
+| Open | 656 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 659 | The rule does not concern this place or the installed version |
+| **Total** | **5,191** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [GuanRunhua__tenon.csv.gz](GuanRunhua__tenon.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 655 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **655** | |
+| A value cannot be read with certainty | 611 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 45 | It is added in a way that the source does not show completely. |
+| **Total** | **656** | |
 
-To see all 655 open checks, filter [GuanRunhua__tenon.csv.gz](GuanRunhua__tenon.csv.gz) by the outcome `Open`.
+To see all 656 open checks, filter [GuanRunhua__tenon.csv.gz](GuanRunhua__tenon.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -63,14 +47,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.5 | 0 | 1,004 | 25 | 0 |
 | `react` | 19.3.0 | 0 | 988 | 25 | 0 |
 | `@tanstack/react-router` | 1.170.41 | 0 | 824 | 181 | 0 |
-| `@tanstack/react-query` | 5.104.0 | 0 | 393 | 180 | 0 |
+| `@tanstack/react-query` | 5.104.0 | 0 | 393 | 179 | 0 |
 | `react-i18next` | 17.0.15 | 0 | 0 | 0 | 542 |
-| `pg` | 8.23.1 | 2 | 207 | 200 | 101 |
+| `pg` | 8.23.1 | 0 | 207 | 202 | 101 |
 | `@tanstack/react-form` | 1.33.5 | 0 | 384 | 7 | 0 |
 | `zustand` | 5.0.15 | 0 | 43 | 0 | 0 |
 | `better-auth` | 1.7.7 | 0 | 6 | 11 | 1 |
 | `date-fns` | 4.4.0 | 0 | 7 | 11 | 0 |
-| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 15 |
+| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 13 |
 | `@tanstack/react-table` | 9.2.5 | 0 | 9 | 2 | 0 |
 | `@vitejs/plugin-react` | 6.2.1 | 0 | 4 | 5 | 1 |
 | `react-dom` | 19.3.0 | 0 | 5 | 5 | 0 |
@@ -80,10 +64,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `playwright` | 1.64.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vitest` | 5.0.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **3,876** | **655** | **661** |
+| **Total** | | **0** | **3,876** | **656** | **659** |
 
 <details>
-<summary>Results by rule (118 rules)</summary>
+<summary>Results by rule (117 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -99,13 +83,12 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 6 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 1 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 0 | 2 | 0 |
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 27 | 29 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 2 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 27 | 29 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 23 | 33 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 23 | 35 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 35 | 23 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 29 | 0 | 29 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 23 | 35 | 0 |
@@ -155,7 +138,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 24 | 2 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 13 | 26 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 2 | 0 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 2 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 2 | 11 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 68 | 3 | 0 |
@@ -224,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/GuanRunhua/tenon.git

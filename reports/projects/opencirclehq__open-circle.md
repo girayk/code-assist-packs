@@ -1,13 +1,13 @@
 # opencirclehq/open-circle
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 118 of the 4,753 checks stayed open.
 
 | | |
 |---|---|
 | Project | [opencirclehq/open-circle](https://github.com/opencirclehq/open-circle), "Community GitHub profiles and repository rankings for Open Source Circle." |
 | Commit | [`46dda82`](https://github.com/opencirclehq/open-circle/tree/46dda829ee0c5195ff6bde54323581007a73da3c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 386 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 4,753 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 4,021 | The code follows the rule |
-| Open | 114 | The source does not show enough to decide, so nothing is reported |
+| Open | 118 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 614 | The rule does not concern this place or the installed version |
 | **Total** | **4,753** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [opencirclehq__open-circle.csv.gz](opencirclehq__open-circle.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 4 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,15 +33,16 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A value cannot be read with certainty | 114 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **114** | |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| **Total** | **118** | |
 
 <details>
-<summary>All 114 open checks</summary>
+<summary>All 118 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [server/event-storage.ts:38](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L38) | Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket |
-| 2 | `AWS-S3-004` | [server/event-storage.ts:42](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L42) | Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket |
+| 2 | `AWS-S3-004` | [server/event-storage.ts:42](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L42) | A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs |
 | 3 | `AWS-S3-004` | [server/event-storage.ts:50](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L50) | Cannot verify @aws-sdk/client-s3#UploadPartCommand Bucket |
 | 4 | `AWS-S3-004` | [server/event-storage.ts:68](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L68) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [server/event-storage.ts:72](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L72) | Cannot verify @aws-sdk/client-s3#ListPartsCommand Bucket |
@@ -68,7 +52,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `AWS-S3-004` | [server/event-storage.ts:94](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L94) | Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket |
 | 10 | `AWS-S3-004` | [server/event-storage.ts:99](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L99) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 11 | `AWS-S3-004` | [server/portfolio-upload.ts:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/portfolio-upload.ts#L56) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
-| 12 | `AWS-S3-005` | [server/event-storage.ts:42](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L42) | Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key |
+| 12 | `AWS-S3-005` | [server/event-storage.ts:42](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L42) | A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs |
 | 13 | `AWS-S3-005` | [server/event-storage.ts:50](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L50) | Cannot verify @aws-sdk/client-s3#UploadPartCommand Key |
 | 14 | `AWS-S3-005` | [server/event-storage.ts:68](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L68) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 15 | `AWS-S3-005` | [server/event-storage.ts:72](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/event-storage.ts#L72) | Cannot verify @aws-sdk/client-s3#ListPartsCommand Key |
@@ -89,88 +73,92 @@ The following table groups the open checks by the reason that Code Assist record
 | 30 | `PG-005` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Unresolved argument of pg#Pool |
 | 31 | `PG-005` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Unresolved argument of pg#Pool |
 | 32 | `PG-005` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Unresolved argument of pg#Pool |
-| 33 | `PG-006` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Unresolved argument of pg#Pool |
-| 34 | `PG-006` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Unresolved argument of pg#Pool |
-| 35 | `PG-006` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Unresolved argument of pg#Pool |
-| 36 | `PG-006` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Unresolved argument of pg#Pool |
-| 37 | `PG-006` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Unresolved argument of pg#Pool |
-| 38 | `PG-006` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Unresolved argument of pg#Pool |
-| 39 | `PG-008` | [tests/analytics-adapters.test.ts:40](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L40) | Cannot verify pg#Pool text |
-| 40 | `PG-008` | [tests/analytics-adapters.test.ts:47](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L47) | Cannot verify pg#Pool text |
-| 41 | `PG-008` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Cannot verify pg#Pool text |
-| 42 | `PG-008` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Cannot verify pg#Pool text |
-| 43 | `PG-008` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Cannot verify pg#Pool text |
-| 44 | `PG-008` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Cannot verify pg#Pool text |
-| 45 | `PG-008` | [tests/community-adapters.test.ts:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L56) | Cannot verify pg#Pool text |
-| 46 | `PG-008` | [tests/community-adapters.test.ts:63](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L63) | Cannot verify pg#Pool text |
-| 47 | `PG-008` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Cannot verify pg#Pool text |
-| 48 | `PG-008` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Cannot verify pg#Pool text |
-| 49 | `PG-010` | [tests/analytics-adapters.test.ts:40](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L40) | Unresolved condition argument of pg#Pool |
-| 50 | `PG-010` | [tests/analytics-adapters.test.ts:47](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L47) | Unresolved condition argument of pg#Pool |
-| 51 | `PG-010` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Unresolved argument of pg#Pool |
-| 52 | `PG-010` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Unresolved argument of pg#Pool |
-| 53 | `PG-010` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Unresolved argument of pg#Pool |
-| 54 | `PG-010` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Unresolved argument of pg#Pool |
-| 55 | `PG-010` | [tests/community-adapters.test.ts:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L56) | Unresolved condition argument of pg#Pool |
-| 56 | `PG-010` | [tests/community-adapters.test.ts:63](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L63) | Unresolved condition argument of pg#Pool |
-| 57 | `PG-010` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Unresolved argument of pg#Pool |
-| 58 | `PG-010` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Unresolved argument of pg#Pool |
-| 59 | `PG-011` | [scripts/migrate.ts:12](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/scripts/migrate.ts#L12) | Cannot verify pg#Client sslnegotiation |
-| 60 | `PG-011` | [scripts/test-postgres.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/scripts/test-postgres.ts#L24) | Cannot verify pg#Client sslnegotiation |
-| 61 | `PG-019` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Unresolved argument of pg#Pool |
-| 62 | `PG-019` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Unresolved argument of pg#Pool |
-| 63 | `PG-019` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Unresolved argument of pg#Pool |
-| 64 | `PG-019` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Unresolved argument of pg#Pool |
-| 65 | `PG-019` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Unresolved argument of pg#Pool |
-| 66 | `PG-019` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Unresolved argument of pg#Pool |
-| 67 | `REACT-001` | [server/home-image.ts:49](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/home-image.ts#L49) | Unresolved argument of react#createElement |
-| 68 | `REACT-002` | [src/components/ui/texture-button.tsx:116](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/ui/texture-button.tsx#L116) | Unresolved argument of react#cloneElement |
-| 69 | `REACT-DOM-003` | [tests/blog-embed.test.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-embed.test.tsx#L16) | Unresolved argument of react-dom#createPortal |
-| 70 | `TQ-QUERY-002` | [tests/blog-ui.test.tsx:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-ui.test.tsx#L32) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 71 | `TQ-QUERY-002` | [tests/blog-ui.test.tsx:151](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-ui.test.tsx#L151) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 72 | `TQ-QUERY-002` | [tests/community-flow.test.tsx:99](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-flow.test.tsx#L99) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 73 | `TQ-QUERY-002` | [tests/community-flow.test.tsx:130](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-flow.test.tsx#L130) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 74 | `TQ-QUERY-002` | [tests/forum-ui.test.tsx:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-ui.test.tsx#L24) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 75 | `TQ-QUERY-002` | [tests/github-community-links.test.tsx:11](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/github-community-links.test.tsx#L11) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 76 | `TQ-QUERY-002` | [tests/onboarding.test.tsx:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/onboarding.test.tsx#L56) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 77 | `TQ-QUERY-002` | [tests/ranking-periods-ui.test.tsx:36](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/ranking-periods-ui.test.tsx#L36) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 78 | `TQ-QUERY-002` | [tests/repository-stars-ui.test.tsx:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/repository-stars-ui.test.tsx#L21) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 79 | `TQ-QUERY-002` | [tests/theme-workflow.test.tsx:35](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/theme-workflow.test.tsx#L35) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 80 | `TQ-QUERY-002` | [tests/tool-moderation-pagination.test.tsx:18](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/tool-moderation-pagination.test.tsx#L18) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 81 | `TQ-QUERY-006` | [src/components/admin-bot-settings.tsx:28](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/admin-bot-settings.tsx#L28) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 82 | `TQ-QUERY-006` | [src/components/admin/component-review.tsx:37](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/admin/component-review.tsx#L37) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 83 | `TQ-QUERY-006` | [src/components/board/tool-moderation.tsx:33](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/board/tool-moderation.tsx#L33) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 84 | `TQ-QUERY-006` | [src/components/events/event-registration.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/events/event-registration.tsx#L16) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 85 | `TQ-QUERY-006` | [src/components/forum/legacy-help.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/forum/legacy-help.tsx#L16) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 86 | `TQ-QUERY-006` | [src/hooks/use-board.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-board.ts#L21) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 87 | `TQ-QUERY-006` | [src/hooks/use-community.ts:12](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-community.ts#L12) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 88 | `TQ-QUERY-006` | [src/pages/Admin.tsx:58](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L58) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 89 | `TQ-QUERY-006` | [src/pages/Admin.tsx:127](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L127) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 90 | `TQ-QUERY-006` | [src/pages/Admin.tsx:128](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L128) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 91 | `TQ-QUERY-006` | [src/pages/Admin.tsx:129](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L129) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 92 | `TQ-QUERY-006` | [src/pages/Participation.tsx:112](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Participation.tsx#L112) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 93 | `TQ-QUERY-010` | [src/components/board/tools-directory.tsx:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/board/tools-directory.tsx#L59) | Unresolved argument of @tanstack/react-query#useIsMutating |
-| 94 | `TQ-QUERY-010` | [src/components/github-account.tsx:42](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/github-account.tsx#L42) | Unresolved argument of @tanstack/react-query#useIsMutating |
-| 95 | `TQ-QUERY-010` | [src/components/github-account.tsx:43](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/github-account.tsx#L43) | Unresolved argument of @tanstack/react-query#useIsMutating |
-| 96 | `TQ-QUERY-010` | [src/hooks/use-repository-stars.ts:31](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-repository-stars.ts#L31) | Unresolved argument of @tanstack/react-query#useIsMutating |
-| 97 | `TQ-QUERY-010` | [src/hooks/use-repository-stars.ts:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-repository-stars.ts#L32) | Unresolved argument of @tanstack/react-query#useIsMutating |
-| 98 | `TQ-QUERY-012` | [src/components/blog/admin-blog.tsx:36](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/blog/admin-blog.tsx#L36) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 99 | `TQ-QUERY-012` | [src/components/board/member-progression-dialog.tsx:11](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/board/member-progression-dialog.tsx#L11) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 100 | `TQ-QUERY-012` | [src/components/community-routine.tsx:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/community-routine.tsx#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 101 | `TQ-QUERY-012` | [src/components/forum/admin-forum.tsx:23](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/forum/admin-forum.tsx#L23) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 102 | `TQ-QUERY-012` | [src/components/forum/admin-forum.tsx:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/forum/admin-forum.tsx#L24) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 103 | `TQ-QUERY-012` | [src/components/portfolio/editor-fields.tsx:35](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/portfolio/editor-fields.tsx#L35) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
-| 104 | `TQ-QUERY-012` | [src/hooks/use-bot-admin.ts:13](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-bot-admin.ts#L13) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 105 | `TQ-QUERY-012` | [src/hooks/use-repository-stars.ts:13](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-repository-stars.ts#L13) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 106 | `TQ-QUERY-012` | [src/pages/Blog.tsx:165](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Blog.tsx#L165) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 107 | `TQ-QUERY-012` | [src/pages/Community.tsx:52](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Community.tsx#L52) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 108 | `TQ-QUERY-012` | [src/pages/Community.tsx:53](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Community.tsx#L53) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 109 | `TQ-QUERY-012` | [src/pages/Events.tsx:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Events.tsx#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 110 | `TQ-QUERY-012` | [src/pages/Participation.tsx:112](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Participation.tsx#L112) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 111 | `TQ-QUERY-012` | [src/pages/Portfolio.tsx:71](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Portfolio.tsx#L71) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 112 | `TQ-QUERY-012` | [src/pages/Portfolio.tsx:182](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Portfolio.tsx#L182) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 113 | `TQ-QUERY-012` | [src/pages/PublicPortfolio.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/PublicPortfolio.tsx#L16) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 114 | `TQ-QUERY-013` | [tests/github-community-links.test.tsx:9](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/github-community-links.test.tsx#L9) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
+| 33 | `PG-006` | [tests/analytics-adapters.test.ts:40](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L40) | Unresolved argument of pg#Pool |
+| 34 | `PG-006` | [tests/analytics-adapters.test.ts:47](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L47) | Unresolved argument of pg#Pool |
+| 35 | `PG-006` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Unresolved argument of pg#Pool |
+| 36 | `PG-006` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Unresolved argument of pg#Pool |
+| 37 | `PG-006` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Unresolved argument of pg#Pool |
+| 38 | `PG-006` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Unresolved argument of pg#Pool |
+| 39 | `PG-006` | [tests/community-adapters.test.ts:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L56) | Unresolved argument of pg#Pool |
+| 40 | `PG-006` | [tests/community-adapters.test.ts:63](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L63) | Unresolved argument of pg#Pool |
+| 41 | `PG-006` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Unresolved argument of pg#Pool |
+| 42 | `PG-006` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Unresolved argument of pg#Pool |
+| 43 | `PG-008` | [tests/analytics-adapters.test.ts:40](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L40) | Cannot verify pg#Pool text |
+| 44 | `PG-008` | [tests/analytics-adapters.test.ts:47](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L47) | Cannot verify pg#Pool text |
+| 45 | `PG-008` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Cannot verify pg#Pool text |
+| 46 | `PG-008` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Cannot verify pg#Pool text |
+| 47 | `PG-008` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Cannot verify pg#Pool text |
+| 48 | `PG-008` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Cannot verify pg#Pool text |
+| 49 | `PG-008` | [tests/community-adapters.test.ts:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L56) | Cannot verify pg#Pool text |
+| 50 | `PG-008` | [tests/community-adapters.test.ts:63](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L63) | Cannot verify pg#Pool text |
+| 51 | `PG-008` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Cannot verify pg#Pool text |
+| 52 | `PG-008` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Cannot verify pg#Pool text |
+| 53 | `PG-010` | [tests/analytics-adapters.test.ts:40](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L40) | Unresolved condition argument of pg#Pool |
+| 54 | `PG-010` | [tests/analytics-adapters.test.ts:47](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/analytics-adapters.test.ts#L47) | Unresolved condition argument of pg#Pool |
+| 55 | `PG-010` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Unresolved argument of pg#Pool |
+| 56 | `PG-010` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Unresolved argument of pg#Pool |
+| 57 | `PG-010` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Unresolved argument of pg#Pool |
+| 58 | `PG-010` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Unresolved argument of pg#Pool |
+| 59 | `PG-010` | [tests/community-adapters.test.ts:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L56) | Unresolved condition argument of pg#Pool |
+| 60 | `PG-010` | [tests/community-adapters.test.ts:63](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-adapters.test.ts#L63) | Unresolved condition argument of pg#Pool |
+| 61 | `PG-010` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Unresolved argument of pg#Pool |
+| 62 | `PG-010` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Unresolved argument of pg#Pool |
+| 63 | `PG-011` | [scripts/migrate.ts:12](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/scripts/migrate.ts#L12) | Cannot verify pg#Client sslnegotiation |
+| 64 | `PG-011` | [scripts/test-postgres.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/scripts/test-postgres.ts#L24) | Cannot verify pg#Client sslnegotiation |
+| 65 | `PG-019` | [tests/blog-postgres.test.ts:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L24) | Unresolved argument of pg#Pool |
+| 66 | `PG-019` | [tests/blog-postgres.test.ts:30](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L30) | Unresolved argument of pg#Pool |
+| 67 | `PG-019` | [tests/blog-postgres.test.ts:34](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L34) | Unresolved argument of pg#Pool |
+| 68 | `PG-019` | [tests/blog-postgres.test.ts:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-postgres.test.ts#L59) | Unresolved argument of pg#Pool |
+| 69 | `PG-019` | [tests/forum-postgres.test.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L21) | Unresolved argument of pg#Pool |
+| 70 | `PG-019` | [tests/forum-postgres.test.ts:29](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-postgres.test.ts#L29) | Unresolved argument of pg#Pool |
+| 71 | `REACT-001` | [server/home-image.ts:49](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/server/home-image.ts#L49) | A condition decides whether react#createElement runs |
+| 72 | `REACT-002` | [src/components/ui/texture-button.tsx:116](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/ui/texture-button.tsx#L116) | A condition decides whether react#cloneElement runs |
+| 73 | `REACT-DOM-003` | [tests/blog-embed.test.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-embed.test.tsx#L16) | Unresolved argument of react-dom#createPortal |
+| 74 | `TQ-QUERY-002` | [tests/blog-ui.test.tsx:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-ui.test.tsx#L32) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 75 | `TQ-QUERY-002` | [tests/blog-ui.test.tsx:151](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/blog-ui.test.tsx#L151) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 76 | `TQ-QUERY-002` | [tests/community-flow.test.tsx:99](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-flow.test.tsx#L99) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 77 | `TQ-QUERY-002` | [tests/community-flow.test.tsx:130](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/community-flow.test.tsx#L130) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 78 | `TQ-QUERY-002` | [tests/forum-ui.test.tsx:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/forum-ui.test.tsx#L24) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 79 | `TQ-QUERY-002` | [tests/github-community-links.test.tsx:11](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/github-community-links.test.tsx#L11) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 80 | `TQ-QUERY-002` | [tests/onboarding.test.tsx:56](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/onboarding.test.tsx#L56) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 81 | `TQ-QUERY-002` | [tests/ranking-periods-ui.test.tsx:36](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/ranking-periods-ui.test.tsx#L36) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 82 | `TQ-QUERY-002` | [tests/repository-stars-ui.test.tsx:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/repository-stars-ui.test.tsx#L21) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 83 | `TQ-QUERY-002` | [tests/theme-workflow.test.tsx:35](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/theme-workflow.test.tsx#L35) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 84 | `TQ-QUERY-002` | [tests/tool-moderation-pagination.test.tsx:18](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/tool-moderation-pagination.test.tsx#L18) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 85 | `TQ-QUERY-006` | [src/components/admin-bot-settings.tsx:28](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/admin-bot-settings.tsx#L28) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 86 | `TQ-QUERY-006` | [src/components/admin/component-review.tsx:37](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/admin/component-review.tsx#L37) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 87 | `TQ-QUERY-006` | [src/components/board/tool-moderation.tsx:33](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/board/tool-moderation.tsx#L33) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 88 | `TQ-QUERY-006` | [src/components/events/event-registration.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/events/event-registration.tsx#L16) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 89 | `TQ-QUERY-006` | [src/components/forum/legacy-help.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/forum/legacy-help.tsx#L16) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 90 | `TQ-QUERY-006` | [src/hooks/use-board.ts:21](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-board.ts#L21) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 91 | `TQ-QUERY-006` | [src/hooks/use-community.ts:12](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-community.ts#L12) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 92 | `TQ-QUERY-006` | [src/pages/Admin.tsx:58](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L58) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 93 | `TQ-QUERY-006` | [src/pages/Admin.tsx:127](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L127) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 94 | `TQ-QUERY-006` | [src/pages/Admin.tsx:128](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L128) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 95 | `TQ-QUERY-006` | [src/pages/Admin.tsx:129](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Admin.tsx#L129) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 96 | `TQ-QUERY-006` | [src/pages/Participation.tsx:112](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Participation.tsx#L112) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 97 | `TQ-QUERY-010` | [src/components/board/tools-directory.tsx:59](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/board/tools-directory.tsx#L59) | Unresolved argument of @tanstack/react-query#useIsMutating |
+| 98 | `TQ-QUERY-010` | [src/components/github-account.tsx:42](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/github-account.tsx#L42) | Unresolved argument of @tanstack/react-query#useIsMutating |
+| 99 | `TQ-QUERY-010` | [src/components/github-account.tsx:43](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/github-account.tsx#L43) | Unresolved argument of @tanstack/react-query#useIsMutating |
+| 100 | `TQ-QUERY-010` | [src/hooks/use-repository-stars.ts:31](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-repository-stars.ts#L31) | Unresolved argument of @tanstack/react-query#useIsMutating |
+| 101 | `TQ-QUERY-010` | [src/hooks/use-repository-stars.ts:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-repository-stars.ts#L32) | Unresolved argument of @tanstack/react-query#useIsMutating |
+| 102 | `TQ-QUERY-012` | [src/components/blog/admin-blog.tsx:36](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/blog/admin-blog.tsx#L36) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 103 | `TQ-QUERY-012` | [src/components/board/member-progression-dialog.tsx:11](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/board/member-progression-dialog.tsx#L11) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 104 | `TQ-QUERY-012` | [src/components/community-routine.tsx:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/community-routine.tsx#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 105 | `TQ-QUERY-012` | [src/components/forum/admin-forum.tsx:23](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/forum/admin-forum.tsx#L23) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 106 | `TQ-QUERY-012` | [src/components/forum/admin-forum.tsx:24](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/forum/admin-forum.tsx#L24) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 107 | `TQ-QUERY-012` | [src/components/portfolio/editor-fields.tsx:35](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/components/portfolio/editor-fields.tsx#L35) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
+| 108 | `TQ-QUERY-012` | [src/hooks/use-bot-admin.ts:13](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-bot-admin.ts#L13) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 109 | `TQ-QUERY-012` | [src/hooks/use-repository-stars.ts:13](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/hooks/use-repository-stars.ts#L13) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 110 | `TQ-QUERY-012` | [src/pages/Blog.tsx:165](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Blog.tsx#L165) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 111 | `TQ-QUERY-012` | [src/pages/Community.tsx:52](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Community.tsx#L52) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 112 | `TQ-QUERY-012` | [src/pages/Community.tsx:53](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Community.tsx#L53) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 113 | `TQ-QUERY-012` | [src/pages/Events.tsx:32](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Events.tsx#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 114 | `TQ-QUERY-012` | [src/pages/Participation.tsx:112](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Participation.tsx#L112) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 115 | `TQ-QUERY-012` | [src/pages/Portfolio.tsx:71](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Portfolio.tsx#L71) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 116 | `TQ-QUERY-012` | [src/pages/Portfolio.tsx:182](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/Portfolio.tsx#L182) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 117 | `TQ-QUERY-012` | [src/pages/PublicPortfolio.tsx:16](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/src/pages/PublicPortfolio.tsx#L16) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 118 | `TQ-QUERY-013` | [tests/github-community-links.test.tsx:9](https://github.com/opencirclehq/open-circle/blob/46dda829ee0c5195ff6bde54323581007a73da3c/tests/github-community-links.test.tsx#L9) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
 
 </details>
 
@@ -185,12 +173,12 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.104.2 | 0 | 430 | 45 | 0 |
 | `vitest` | 3.2.7 | 0 | 0 | 0 | 419 |
 | `react` | 19.3.0 | 0 | 271 | 2 | 0 |
-| `pg` | 8.23.1 | 4 | 47 | 46 | 46 |
+| `pg` | 8.23.1 | 0 | 47 | 50 | 46 |
 | `@aws-sdk/client-s3` | 3.1151.0 | 0 | 6 | 20 | 2 |
 | `react-dom` | 19.3.0 | 0 | 2 | 1 | 0 |
 | `vite` | 6.4.4 | 0 | 0 | 0 | 3 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 1 |
-| **Total** | | **4** | **4,021** | **114** | **614** |
+| **Total** | | **0** | **4,021** | **118** | **614** |
 
 <details>
 <summary>Results by rule (96 rules)</summary>
@@ -208,7 +196,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 4 | 6 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 4 | 2 | 6 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 10 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 10 | 2 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 6 | 0 | 6 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 2 | 10 | 0 |
@@ -310,7 +298,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/opencirclehq/open-circle.git

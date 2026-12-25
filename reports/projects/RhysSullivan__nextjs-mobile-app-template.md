@@ -6,8 +6,8 @@ The scan reported no problems. 78 of the 646 checks stayed open.
 |---|---|
 | Project | [RhysSullivan/nextjs-mobile-app-template](https://github.com/RhysSullivan/nextjs-mobile-app-template) |
 | Commit | [`4364205`](https://github.com/RhysSullivan/nextjs-mobile-app-template/tree/43642058009a334ee130c4288a4c992ea88bd074) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 68 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **78** | |
@@ -49,12 +50,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `DATEFNS-008` | [src/components/goals/GoalsScreen.tsx:231](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/goals/GoalsScreen.tsx#L231) | Unresolved argument of date-fns#format |
 | 6 | `DATEFNS-008` | [src/components/history/HistoryScreen.tsx:77](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/history/HistoryScreen.tsx#L77) | Unresolved argument of date-fns#format |
 | 7 | `DATEFNS-008` | [src/components/history/HistoryScreen.tsx:77](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/history/HistoryScreen.tsx#L77) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [src/components/shared/WhenPicker.tsx:32](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/shared/WhenPicker.tsx#L32) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [src/components/shared/WhenPicker.tsx:33](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/shared/WhenPicker.tsx#L33) | Unresolved argument of date-fns#format |
+| 8 | `DATEFNS-008` | [src/components/shared/WhenPicker.tsx:32](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/shared/WhenPicker.tsx#L32) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [src/components/shared/WhenPicker.tsx:33](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/shared/WhenPicker.tsx#L33) | A condition decides whether date-fns#format runs |
 | 10 | `DATEFNS-008` | [src/components/today/TodayScreen.tsx:78](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/today/TodayScreen.tsx#L78) | Unresolved argument of date-fns#format |
 | 11 | `DATEFNS-008` | [src/components/today/TodayScreen.tsx:79](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/components/today/TodayScreen.tsx#L79) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [src/lib/analytics.ts:44](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/lib/analytics.ts#L44) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-009` | [src/lib/analytics.ts:42](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/lib/analytics.ts#L42) | Unresolved argument of date-fns#parseISO |
+| 12 | `DATEFNS-008` | [src/lib/analytics.ts:44](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/lib/analytics.ts#L44) | A condition decides whether date-fns#format runs |
+| 13 | `DATEFNS-009` | [src/lib/analytics.ts:42](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/lib/analytics.ts#L42) | A condition decides whether date-fns#parseISO runs |
 | 14 | `DATEFNS-012` | [src/lib/analytics.ts:131](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/lib/analytics.ts#L131) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 15 | `NEXT-HANDLER-001` | [src/app/rpc/\[\[...rest\]\]/route.ts:13](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/app/rpc/%5B%5B...rest%5D%5D/route.ts#L13) | Unresolved result flow for DELETE |
 | 16 | `NEXT-HANDLER-001` | [src/app/rpc/\[\[...rest\]\]/route.ts:13](https://github.com/RhysSullivan/nextjs-mobile-app-template/blob/43642058009a334ee130c4288a4c992ea88bd074/src/app/rpc/%5B%5B...rest%5D%5D/route.ts#L13) | Unresolved result flow for GET |
@@ -208,7 +209,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/RhysSullivan/nextjs-mobile-app-template.git

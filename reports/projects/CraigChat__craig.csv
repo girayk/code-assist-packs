@@ -127,12 +127,12 @@ ioredis,IOREDIS-019,Passed,apps/bot/src/sharding/modules/control.ts,40,
 ioredis,IOREDIS-019,Passed,apps/dashboard/src/lib/server/redis.ts,12,
 ioredis,IOREDIS-019,Passed,apps/ferret/src/lib/server/redis.ts,7,
 ioredis,IOREDIS-019,Open,apps/ferret/src/lib/server/redis.ts,9,Cannot verify ioredis#default himportFieldsets
-jose,JOSE-005,Open,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,50,Unresolved argument of jose#decodeJwt
+jose,JOSE-005,Open,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,50,A condition decides whether jose#decodeJwt runs
 jose,JOSE-011,Open,apps/dashboard/src/lib/server/jwt.ts,21,Unresolved argument of jose#SignJWT
 jose,JOSE-012,Passed,apps/dashboard/src/lib/server/jwt.ts,31,
 jose,JOSE-013,Passed,apps/dashboard/src/lib/server/jwt.ts,21,
 kysely,KYSELY-002,Passed,packages/db/src/index.ts,28,
-@sentry/node,SENTRY-NODE-007,Open,apps/bot/src/instrument.ts,69,"Cannot verify @sentry/node#init sendDefaultPii, skipOpenTelemetrySetup, enableLogs, enableMetrics"
+@sentry/node,SENTRY-NODE-007,Open,apps/bot/src/instrument.ts,69,A condition decides whether @sentry/node#init runs
 @sentry/node,SENTRY-NODE-008,Passed,apps/bot/src/sentry.ts,124,
 @sveltejs/kit,SVELTEKIT-002,Passed,apps/dashboard/src/routes/(auth)/+layout.server.ts,15,
 @sveltejs/kit,SVELTEKIT-002,Not applicable,apps/ferret/src/routes/dl/[file]/+server.ts,58,
@@ -143,12 +143,12 @@ kysely,KYSELY-002,Passed,packages/db/src/index.ts,28,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,28,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,35,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,36,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,39,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,39,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,43,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,48,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,51,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,67,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,68,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,67,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,68,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,88,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/callback/+server.ts,97,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/box/connect/+server.ts,14,
@@ -158,7 +158,7 @@ kysely,KYSELY-002,Passed,packages/db/src/index.ts,28,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,17,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,24,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,25,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,28,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,28,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,32,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,37,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/dropbox/callback/+server.ts,40,
@@ -172,7 +172,7 @@ kysely,KYSELY-002,Passed,packages/db/src/index.ts,28,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,17,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,24,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,25,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,28,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,28,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,32,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,37,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/google/callback/+server.ts,40,
@@ -187,15 +187,15 @@ kysely,KYSELY-002,Passed,packages/db/src/index.ts,28,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,31,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,38,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,39,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,42,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,42,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,46,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,51,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,54,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,75,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,78,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,79,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,82,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,88,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,75,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,78,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,79,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,82,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,88,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,105,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/callback/+server.ts,114,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/connect/+server.ts,14,
@@ -204,13 +204,13 @@ kysely,KYSELY-002,Passed,packages/db/src/index.ts,28,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/microsoft/connect/+server.ts,33,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,24,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,31,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,34,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,34,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,38,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,43,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,46,
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,63,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,72,Unresolved argument of @sveltejs/kit#redirect
-@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,84,Unresolved argument of @sveltejs/kit#redirect
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,63,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,72,A condition decides whether @sveltejs/kit#redirect runs
+@sveltejs/kit,SVELTEKIT-003,Open,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,84,A condition decides whether @sveltejs/kit#redirect runs
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/callback/+server.ts,126,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/connect/+server.ts,12,
 @sveltejs/kit,SVELTEKIT-003,Passed,apps/dashboard/src/routes/api/connections/patreon/connect/+server.ts,19,

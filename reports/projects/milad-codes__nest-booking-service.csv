@@ -1,0 +1,54 @@
+library,rule,outcome,file,line,reason
+@mikro-orm/core,MIKRO-002,Passed,package.json,1,
+@mikro-orm/core,MIKRO-012,Open,src/auth/auth.service.ts,27,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/auth/auth.service.ts,41,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/auth/auth.service.ts,97,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/bookings/bookings.service.ts,63,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/bookings/bookings.service.ts,139,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/common/idempotency/idempotency.service.ts,47,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/resources/resources.service.ts,23,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/resources/resources.service.ts,40,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/resources/resources.service.ts,55,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/resources/resources.service.ts,56,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-012,Open,src/users/users.controller.ts,23,"Cannot verify @mikro-orm/postgresql#EntityManager fields, exclude"
+@mikro-orm/core,MIKRO-014,Open,src/bookings/bookings.service.ts,94,Cannot verify @mikro-orm/postgresql#EntityManager orderBy
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,src/database/migrate.ts,7,
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,15,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,15,
+@nestjs/config,NEST-CONFIG-005,Not applicable,src/app.module.ts,15,
+@nestjs/core,NEST-INT-001,Passed,src/bookings/bookings.controller.ts,47,
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth.service.ts,125,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-003,Passed,src/auth/auth.module.ts,12,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/auth/auth.guards.ts,40,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/auth/auth.service.ts,125,
+@nestjs/jwt,NEST-JWT-005,Passed,src/auth/auth.module.ts,12,
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/openapi.ts,18,
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/auth.guards.ts,28,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/auth.guards.ts,57,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,test/e2e/helpers.ts,20,
+@nestjs/throttler,NEST-THROTTLE-002,Passed,src/app.module.ts,16,
+@nestjs/throttler,NEST-THROTTLE-003,Passed,package.json,1,
+@nestjs/throttler,NEST-THROTTLE-004,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/app.setup.ts,7,
+pg,PG-003,Passed,package.json,1,
+pino,PINO-001,Passed,test/unit/logging.spec.ts,31,
+pino,PINO-002,Not applicable,test/unit/logging.spec.ts,31,
+pino,PINO-003,Passed,test/unit/logging.spec.ts,31,
+pino,PINO-007,Not applicable,test/unit/logging.spec.ts,31,
+pino,PINO-009,Not applicable,test/unit/logging.spec.ts,31,
+pino,PINO-010,Passed,test/unit/logging.spec.ts,31,
+pino,PINO-011,Open,test/unit/logging.spec.ts,31,Cannot verify pino#pino redact.paths
+rxjs,RXJS-008,Passed,src/common/idempotency/idempotency.interceptor.ts,59,
+supertest,SUPERTEST-001,Passed,test/e2e/helpers.ts,26,
+supertest,SUPERTEST-003,Passed,package.json,1,
+vitest,VITEST-007,Not applicable,package.json,1,
+zod,ZOD-027,Passed,src/config/env.ts,8,
+zod,ZOD-029,Passed,src/config/env.ts,3,
+zod,ZOD-029,Passed,src/config/env.ts,9,
+zod,ZOD-029,Passed,src/config/env.ts,11,
+zod,ZOD-056,Passed,src/config/env.ts,12,
+zod,ZOD-056,Passed,src/config/env.ts,14,
+zod,ZOD-056,Passed,src/config/env.ts,22,

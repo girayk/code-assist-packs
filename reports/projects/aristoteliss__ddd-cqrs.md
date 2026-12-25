@@ -6,8 +6,8 @@ The scan reported no problems. 218 of the 1,868 checks stayed open.
 |---|---|
 | Project | [aristoteliss/ddd-cqrs](https://github.com/aristoteliss/ddd-cqrs), "Framework-neutral DDD, CQRS and pipeline behavior packages" |
 | Commit | [`83dd308`](https://github.com/aristoteliss/ddd-cqrs/tree/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 824 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 218 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 207 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
 | **Total** | **218** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-010` | [api/src/http/express.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/express.ts#L26) | Unresolved argument of express#default |
-| 2 | `EXPRESS-011` | [api/src/http/express.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/express.ts#L26) | Unresolved argument of express#default |
+| 1 | `EXPRESS-010` | [api/src/http/express.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/express.ts#L26) | A condition decides whether express#default runs |
+| 2 | `EXPRESS-011` | [api/src/http/express.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/express.ts#L26) | A condition decides whether express#default runs |
 | 3 | `FASTIFY-004` | [api/src/http/fastify.ts:62](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/fastify.ts#L62) | Cannot verify fastify#default handler |
 | 4 | `FASTIFY-011` | [api/src/http/fastify.ts:41](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/fastify.ts#L41) | Unresolved argument of fastify#default |
 | 5 | `FASTIFY-020` | [api/src/http/fastify.ts:62](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/fastify.ts#L62) | Cannot verify fastify#default method |
@@ -57,17 +58,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `JOSE-005` | [api/test/e2e/permissions-in-token.e2e-spec.ts:236](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/permissions-in-token.e2e-spec.ts#L236) | Unresolved argument of jose#decodeJwt |
 | 16 | `JOSE-005` | [api/test/e2e/permissions-in-token.e2e-spec.ts:253](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/permissions-in-token.e2e-spec.ts#L253) | Unresolved argument of jose#decodeJwt |
 | 17 | `JOSE-005` | [api/test/e2e/permissions-in-token.e2e-spec.ts:270](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/permissions-in-token.e2e-spec.ts#L270) | Unresolved argument of jose#decodeJwt |
-| 18 | `MIKRO-001` | [api/src/persistence/mikro-orm.store.ts:54](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L54) | Unresolved argument of @mikro-orm/core#MikroORM.init |
-| 19 | `MIKRO-001` | [api/src/persistence/tenant-orms.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L26) | Unresolved argument of @mikro-orm/core#MikroORM.init |
+| 18 | `MIKRO-001` | [api/src/persistence/mikro-orm.store.ts:54](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L54) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
+| 19 | `MIKRO-001` | [api/src/persistence/tenant-orms.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L26) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
 | 20 | `MIKRO-008` | [api/src/persistence/mikro-orm.store.ts:48](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L48) | Cannot verify @mikro-orm/core#MikroORM.init driver |
-| 21 | `MIKRO-008` | [api/src/persistence/mikro-orm.store.ts:54](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L54) | Cannot verify @mikro-orm/core#MikroORM.init driver |
+| 21 | `MIKRO-008` | [api/src/persistence/mikro-orm.store.ts:54](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L54) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
 | 22 | `MIKRO-008` | [api/src/persistence/tenant-orms.ts:25](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L25) | Cannot verify @mikro-orm/core#MikroORM.init driver |
-| 23 | `MIKRO-008` | [api/src/persistence/tenant-orms.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L26) | Cannot verify @mikro-orm/core#MikroORM.init driver |
+| 23 | `MIKRO-008` | [api/src/persistence/tenant-orms.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L26) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
 | 24 | `MIKRO-008` | [api/test/support/permission-rules-db.ts:23](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/support/permission-rules-db.ts#L23) | Cannot verify @mikro-orm/core#MikroORM.init driver |
 | 25 | `MIKRO-009` | [api/src/persistence/mikro-orm.store.ts:48](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L48) | Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl |
-| 26 | `MIKRO-009` | [api/src/persistence/mikro-orm.store.ts:54](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L54) | Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl |
+| 26 | `MIKRO-009` | [api/src/persistence/mikro-orm.store.ts:54](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.ts#L54) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
 | 27 | `MIKRO-009` | [api/src/persistence/tenant-orms.ts:25](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L25) | Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl |
-| 28 | `MIKRO-009` | [api/src/persistence/tenant-orms.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L26) | Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl |
+| 28 | `MIKRO-009` | [api/src/persistence/tenant-orms.ts:26](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/tenant-orms.ts#L26) | A condition decides whether @mikro-orm/core#MikroORM.init runs |
 | 29 | `MIKRO-009` | [api/test/support/permission-rules-db.ts:23](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/support/permission-rules-db.ts#L23) | Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl |
 | 30 | `MIKRO-010` | [api/src/persistence/mikro-orm.store.spec.ts:17](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.spec.ts#L17) | Cannot verify @mikro-orm/core#MikroORM driver |
 | 31 | `MIKRO-011` | [api/src/persistence/mikro-orm.store.spec.ts:17](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/persistence/mikro-orm.store.spec.ts#L17) | Cannot verify @mikro-orm/core#MikroORM dbName, clientUrl |
@@ -186,14 +187,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 144 | `PG-019` | [api/test/e2e/infrastructure/postgres-audit-dead-letter.e2e-spec.ts:396](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/infrastructure/postgres-audit-dead-letter.e2e-spec.ts#L396) | Unresolved argument of pg#Pool |
 | 145 | `PINO-007` | [api/src/common/logger.ts:19](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/common/logger.ts#L19) | Cannot verify pino#default transport.targets |
 | 146 | `PINO-011` | [api/src/common/logger.ts:19](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/common/logger.ts#L19) | Cannot verify pino#default redact.paths |
-| 147 | `SUPERTEST-001` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:94](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L94) | Unresolved argument of supertest#default |
-| 148 | `SUPERTEST-001` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:171](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L171) | Unresolved argument of supertest#default |
+| 147 | `SUPERTEST-001` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:94](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L94) | A condition decides whether supertest#default runs |
+| 148 | `SUPERTEST-001` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:171](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L171) | A condition decides whether supertest#default runs |
 | 149 | `SUPERTEST-007` | [api/src/http/http.spec.ts:113](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/http/http.spec.ts#L113) | Unresolved argument of supertest#default |
 | 150 | `SUPERTEST-007` | [api/src/roles/routes.spec.ts:142](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/roles/routes.spec.ts#L142) | Unresolved argument of supertest#default |
 | 151 | `SUPERTEST-007` | [api/src/roles/routes.spec.ts:189](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/roles/routes.spec.ts#L189) | Unresolved argument of supertest#default |
 | 152 | `SUPERTEST-007` | [api/src/users/routes.spec.ts:197](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/src/users/routes.spec.ts#L197) | Unresolved argument of supertest#default |
 | 153 | `SUPERTEST-007` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:94](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L94) | Unresolved argument of supertest#default |
-| 154 | `SUPERTEST-007` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:171](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L171) | Unresolved argument of supertest#default |
+| 154 | `SUPERTEST-007` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:171](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L171) | A condition decides whether supertest#default runs |
 | 155 | `SUPERTEST-007` | [api/test/e2e/cache-stale-resurrection.e2e-spec.ts:215](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/cache-stale-resurrection.e2e-spec.ts#L215) | Unresolved argument of supertest#default |
 | 156 | `SUPERTEST-007` | [api/test/e2e/casl-permission-source.e2e-spec.ts:130](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/casl-permission-source.e2e-spec.ts#L130) | Unresolved argument of supertest#default |
 | 157 | `SUPERTEST-007` | [api/test/e2e/delete-resilience-boundary.e2e-spec.ts:36](https://github.com/aristoteliss/ddd-cqrs/blob/83dd3080a5d11b6a99cfbc6c6cbbb2b0779477e1/api/test/e2e/delete-resilience-boundary.e2e-spec.ts#L36) | Unresolved argument of supertest#default |
@@ -386,7 +387,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aristoteliss/ddd-cqrs.git

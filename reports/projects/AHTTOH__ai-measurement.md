@@ -1,12 +1,12 @@
 # AHTTOH/ai-measurement
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 4 of the 263 checks stayed open.
 
 | | |
 |---|---|
 | Project | [AHTTOH/ai-measurement](https://github.com/AHTTOH/ai-measurement) |
 | Commit | [`7dbb9c5`](https://github.com/AHTTOH/ai-measurement/tree/7dbb9c55de81ad6d375fe22f434c25350d35f205) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 202 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,32 +16,15 @@ Code Assist made 263 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 249 | The code follows the rule |
-| Open | 2 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 10 | The rule does not concern this place or the installed version |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 248 | The code follows the rule |
+| Open | 4 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 11 | The rule does not concern this place or the installed version |
 | **Total** | **263** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [AHTTOH__ai-measurement.csv](AHTTOH__ai-measurement.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 2 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.3 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,16 +32,18 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **2** | |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **4** | |
 
 <details>
-<summary>All 2 open checks</summary>
+<summary>All 4 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-ROUTER-010` | [web/src/ui/mount-router.tsx:11](https://github.com/AHTTOH/ai-measurement/blob/7dbb9c55de81ad6d375fe22f434c25350d35f205/web/src/ui/mount-router.tsx#L11) | Cannot verify react-router#RouterProvider router |
-| 2 | `VITE-007` | [web/vite.config.ts:49](https://github.com/AHTTOH/ai-measurement/blob/7dbb9c55de81ad6d375fe22f434c25350d35f205/web/vite.config.ts#L49) | Unresolved argument of vite#loadEnv |
+| 1 | `DRIZZLE-008` | [infra/db/access-roles.ts:47](https://github.com/AHTTOH/ai-measurement/blob/7dbb9c55de81ad6d375fe22f434c25350d35f205/infra/db/access-roles.ts#L47) | Unresolved argument of drizzle-orm#sql.raw |
+| 2 | `DRIZZLE-008` | [infra/db/access-roles.ts:57](https://github.com/AHTTOH/ai-measurement/blob/7dbb9c55de81ad6d375fe22f434c25350d35f205/infra/db/access-roles.ts#L57) | Unresolved argument of drizzle-orm#sql.raw |
+| 3 | `REACT-ROUTER-010` | [web/src/ui/mount-router.tsx:11](https://github.com/AHTTOH/ai-measurement/blob/7dbb9c55de81ad6d375fe22f434c25350d35f205/web/src/ui/mount-router.tsx#L11) | Cannot verify react-router#RouterProvider router |
+| 4 | `VITE-007` | [web/vite.config.ts:49](https://github.com/AHTTOH/ai-measurement/blob/7dbb9c55de81ad6d375fe22f434c25350d35f205/web/vite.config.ts#L49) | Unresolved argument of vite#loadEnv |
 
 </details>
 
@@ -71,14 +56,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.5 | 0 | 133 | 0 | 0 |
 | `react` | 19.3.0 | 0 | 53 | 0 | 0 |
 | `vitest` | 5.0.2 | 0 | 32 | 0 | 0 |
-| `drizzle-orm` | 0.45.3 | 2 | 19 | 0 | 0 |
+| `drizzle-orm` | 0.45.3 | 0 | 19 | 2 | 0 |
 | `@anthropic-ai/sdk` | 0.128.0 | 0 | 0 | 0 | 8 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 0 | 2 |
 | `react-router` | 8.4.0 | 0 | 5 | 1 | 0 |
 | `vite` | 8.3.1 | 0 | 1 | 1 | 0 |
 | `hono` | 4.13.9 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
-| **Total** | | **2** | **249** | **2** | **10** |
+| **Total** | | **0** | **248** | **4** | **11** |
 
 <details>
 <summary>Results by rule (36 rules)</summary>
@@ -92,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`ANTHROPIC-005`](https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L7830-L7900) | 0 | 0 | 0 | 1 |
 | [`ANTHROPIC-006`](https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L385-L397) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 19 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 2 | 0 | 0 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 2 | 0 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 0 | 1 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 19 | 0 | 0 |
 | [`REACT-017`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53) | 0 | 2 | 0 | 0 |
@@ -107,7 +92,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 29 | 0 | 0 |
@@ -138,7 +123,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AHTTOH/ai-measurement.git

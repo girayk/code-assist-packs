@@ -2,7 +2,7 @@ library,rule,outcome,file,line,reason
 @sveltejs/kit,SVELTEKIT-002,Passed,src/hooks.server.ts,6,
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/+page.server.ts,60,
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/+page.server.ts,75,
-@sveltejs/kit,SVELTEKIT-002,Open,src/routes/(v1)/+page.server.ts,110,Unresolved argument of @sveltejs/kit#error
+@sveltejs/kit,SVELTEKIT-002,Open,src/routes/(v1)/+page.server.ts,110,A condition decides whether @sveltejs/kit#error runs
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/crud/+page.server.ts,21,
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/crud/+page.server.ts,44,
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/multiple/+page.server.ts,17,
@@ -13,7 +13,7 @@ library,rule,outcome,file,line,reason
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/tests/flash-onerror/+page.server.ts,15,
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/tests/issue-164-2/+page.server.ts,36,
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v1)/tests/issue-164-2/+page.server.ts,50,
-@sveltejs/kit,SVELTEKIT-002,Open,src/routes/(v1)/tests/multiselect-2/+page.server.ts,33,Unresolved argument of @sveltejs/kit#error
+@sveltejs/kit,SVELTEKIT-002,Open,src/routes/(v1)/tests/multiselect-2/+page.server.ts,33,A condition decides whether @sveltejs/kit#error runs
 @sveltejs/kit,SVELTEKIT-002,Passed,src/routes/(v2)/v2/app-error/+page.server.ts,23,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/routes/(v1)/crud/+page.server.ts,51,
 @sveltejs/kit,SVELTEKIT-003,Passed,src/routes/(v1)/posted/+page.server.ts,49,
@@ -27,8 +27,8 @@ library,rule,outcome,file,line,reason
 @sveltejs/kit,SVELTEKIT-010,Failed,src/routes/(v2)/v2/app-error/json/+server.ts,5,
 @sveltejs/kit,SVELTEKIT-010,Failed,src/routes/(v2)/v2/app-error/plain/+server.ts,5,
 @sveltejs/kit,SVELTEKIT-012,Failed,src/lib/client/superForm.ts,2106,
-@sveltejs/kit,SVELTEKIT-013,Open,src/lib/client/superForm.ts,1284,"Cannot verify $app/navigation#goto keepFocus, noScroll"
-@sveltejs/kit,SVELTEKIT-014,Open,src/lib/client/superForm.ts,1284,"Cannot verify $app/navigation#goto replaceState, invalidateAll"
+@sveltejs/kit,SVELTEKIT-013,Open,src/lib/client/superForm.ts,1284,A condition decides whether $app/navigation#goto runs
+@sveltejs/kit,SVELTEKIT-014,Open,src/lib/client/superForm.ts,1284,A condition decides whether $app/navigation#goto runs
 valibot,VALIBOT-006,Open,src/lib/adapters/valibot.ts,56,Cannot verify valibot#safeParseAsync ~run
 valibot,VALIBOT-007,Open,src/routes/(v2)/v2/issue-366/schema.ts,17,Cannot verify valibot#pipe ~run
 valibot,VALIBOT-007,Open,src/routes/(v2)/v2/issue-366/schema.ts,18,Cannot verify valibot#pipe ~run

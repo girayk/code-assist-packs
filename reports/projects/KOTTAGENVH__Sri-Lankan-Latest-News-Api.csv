@@ -1,0 +1,37 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,server/nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,server/src/app.module.ts,20,
+@nestjs/config,NEST-CONFIG-004,Passed,server/src/app.module.ts,20,
+@nestjs/config,NEST-CONFIG-005,Passed,server/src/app.module.ts,20,
+@nestjs/graphql,NEST-GQL-005,Open,server/src/app.module.ts,24,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot
+@nestjs/core,NEST-GUARD-001,Passed,server/src/cron_job/cron_job.controller.ts,11,
+@nestjs/core,NEST-GUARD-001,Passed,server/src/history/history.resolver.ts,8,
+@nestjs/core,NEST-GUARD-001,Passed,server/src/latest-news/latest_news.controller.ts,14,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,server/src/cron_job/cron_job.module.ts,11,
+@nestjs/mongoose,NEST-MONGOOSE-001,Passed,server/src/history/history.module.ts,9,
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,server/src/cron_job/cron_job.service.ts,27,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-002,Open,server/src/history/history.service.ts,44,Unresolved token in InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-004,Passed,server/src/app.module.ts,45,
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,server/src/cron_job/cron_job.service.ts,27,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-005,Open,server/src/history/history.service.ts,44,Unresolved argument of @nestjs/mongoose#InjectModel
+@nestjs/mongoose,NEST-MONGOOSE-006,Passed,server/src/database/mongodb/schemas/news.schema.ts,45,
+@nestjs/core,NEST-REFLECTOR-001,Open,server/src/rate_limit/rate.limit.guard.ts,104,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,server/src/rate_limit/rate.limit.guard.ts,108,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-001,Open,server/src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,server/src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,server/src/cron_job/cron_job.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,server/src/cron_job/cron_job.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Passed,server/src/cron_job/cron_job.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-001,Passed,server/src/cron_job/cron_job.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-001,Open,server/src/history/history.resolver.spec.ts,13,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,server/src/history/history.resolver.spec.ts,13,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Passed,server/src/history/history.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-001,Passed,server/src/history/history.service.spec.ts,12,
+@nestjs/testing,NEST-TEST-002,Passed,server/src/app.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,server/src/cron_job/cron_job.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,server/src/cron_job/cron_job.service.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,server/src/history/history.resolver.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,server/src/history/history.service.spec.ts,8,
+@nestjs/testing,NEST-TEST-002,Passed,server/src/latest-news/latest_news.controller.spec.ts,19,
+@nestjs/testing,NEST-TEST-002,Passed,server/src/latest-news/latest_news.service.spec.ts,11,
+@nestjs/testing,NEST-TEST-002,Passed,server/test/app.e2e-spec.ts,10,

@@ -1,26 +1,26 @@
 # MahmoudDahdouh/musdash
 
-The scan reported no problems. 2 of the 245 checks stayed open.
+The scan reported no problems. 2 of the 229 checks stayed open.
 
 | | |
 |---|---|
 | Project | [MahmoudDahdouh/musdash](https://github.com/MahmoudDahdouh/musdash) |
 | Commit | [`2979526`](https://github.com/MahmoudDahdouh/musdash/tree/297952617c80d204292ccb22aefb0720c96e617f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 144 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 245 checks. A check is one rule applied to one place in the code.
+Code Assist made 229 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 233 | The code follows the rule |
+| Passed | 217 | The code follows the rule |
 | Open | 2 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 10 | The rule does not concern this place or the installed version |
-| **Total** | **245** | |
+| **Total** | **229** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -51,14 +51,14 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.2 | 0 | 202 | 2 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 186 | 2 | 0 |
 | `zod` | 4.4.3 | 0 | 28 | 0 | 0 |
 | `pino` | 10.3.1 | 0 | 3 | 0 | 4 |
 | `elysia` | 1.4.29 | 0 | 0 | 0 | 6 |
-| **Total** | | **0** | **233** | **2** | **10** |
+| **Total** | | **0** | **217** | **2** | **10** |
 
 <details>
-<summary>Results by rule (20 rules)</summary>
+<summary>Results by rule (19 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -67,7 +67,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 3 | 2 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 149 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 15 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 16 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 2 | 0 | 0 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 6 |
 | [`PINO-001`](https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L355-L357) | 0 | 1 | 0 | 0 |
@@ -98,7 +97,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MahmoudDahdouh/musdash.git

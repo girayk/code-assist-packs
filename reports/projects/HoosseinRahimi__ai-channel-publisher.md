@@ -6,8 +6,8 @@ The scan reported no problems. 13 of the 357 checks stayed open.
 |---|---|
 | Project | [HoosseinRahimi/ai-channel-publisher](https://github.com/HoosseinRahimi/ai-channel-publisher) |
 | Commit | [`9ffc10b`](https://github.com/HoosseinRahimi/ai-channel-publisher/tree/9ffc10b929b4bc08dfe0c0faa4f0bbb5815739be) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 171 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **13** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-011` | [server/db.ts:13](https://github.com/HoosseinRahimi/ai-channel-publisher/blob/9ffc10b929b4bc08dfe0c0faa4f0bbb5815739be/server/db.ts#L13) | Cannot verify drizzle-orm/mysql2#drizzle mode |
+| 1 | `DRIZZLE-011` | [server/db.ts:13](https://github.com/HoosseinRahimi/ai-channel-publisher/blob/9ffc10b929b4bc08dfe0c0faa4f0bbb5815739be/server/db.ts#L13) | A condition decides whether drizzle-orm/mysql2#drizzle runs |
 | 2 | `EXPRESS-005` | [server/\_core/index.ts:80](https://github.com/HoosseinRahimi/ai-channel-publisher/blob/9ffc10b929b4bc08dfe0c0faa4f0bbb5815739be/server/_core/index.ts#L80) | Unresolved condition argument of express#default |
 | 3 | `EXPRESS-015` | [server/\_core/index.ts:64](https://github.com/HoosseinRahimi/ai-channel-publisher/blob/9ffc10b929b4bc08dfe0c0faa4f0bbb5815739be/server/_core/index.ts#L64) | Unresolved argument of express#default |
 | 4 | `EXPRESS-015` | [server/\_core/index.ts:66](https://github.com/HoosseinRahimi/ai-channel-publisher/blob/9ffc10b929b4bc08dfe0c0faa4f0bbb5815739be/server/_core/index.ts#L66) | Unresolved argument of express#default |
@@ -150,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HoosseinRahimi/ai-channel-publisher.git

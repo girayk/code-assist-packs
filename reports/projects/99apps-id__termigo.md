@@ -6,8 +6,8 @@ The scan reported no problems. 5 of the 2,836 checks stayed open.
 |---|---|
 | Project | [99apps-id/termigo](https://github.com/99apps-id/termigo) |
 | Commit | [`e0018a0`](https://github.com/99apps-id/termigo/tree/e0018a0855c294406240a3e8afcba8ac353b0ff5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,098 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 2,836 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,298 | The code follows the rule |
+| Passed | 2,297 | The code follows the rule |
 | Open | 5 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 533 | The rule does not concern this place or the installed version |
+| Not applicable | 534 | The rule does not concern this place or the installed version |
 | **Total** | **2,836** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **5** | |
 
 <details>
@@ -42,9 +43,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `REACT-013` | [src/modules/terminal/block/BlockWatermark.tsx:21](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/terminal/block/BlockWatermark.tsx#L21) | Unresolved argument of react#useSyncExternalStore |
 | 2 | `REACT-014` | [src/modules/terminal/block/BlockWatermark.tsx:21](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/terminal/block/BlockWatermark.tsx#L21) | Unresolved argument of react#useSyncExternalStore |
-| 3 | `REACT-DOM-003` | [src/modules/extensions/components/RightPanelHost.tsx:240](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/extensions/components/RightPanelHost.tsx#L240) | Unresolved argument of react-dom#createPortal |
-| 4 | `REACT-DOM-003` | [src/modules/git-history/GitHistoryPane.tsx:630](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/git-history/GitHistoryPane.tsx#L630) | Unresolved argument of react-dom#createPortal |
-| 5 | `REACT-DOM-003` | [src/modules/spaces/SpaceSwitcher.tsx:316](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/spaces/SpaceSwitcher.tsx#L316) | Unresolved argument of react-dom#createPortal |
+| 3 | `REACT-DOM-003` | [src/modules/extensions/components/RightPanelHost.tsx:240](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/extensions/components/RightPanelHost.tsx#L240) | A condition decides whether react-dom#createPortal runs |
+| 4 | `REACT-DOM-003` | [src/modules/git-history/GitHistoryPane.tsx:630](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/git-history/GitHistoryPane.tsx#L630) | A condition decides whether react-dom#createPortal runs |
+| 5 | `REACT-DOM-003` | [src/modules/spaces/SpaceSwitcher.tsx:316](https://github.com/99apps-id/termigo/blob/e0018a0855c294406240a3e8afcba8ac353b0ff5/src/modules/spaces/SpaceSwitcher.tsx#L316) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -60,10 +61,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `ai` | 6.0.207 | 0 | 0 | 0 | 246 |
 | `zustand` | 5.0.14 | 0 | 81 | 0 | 0 |
 | `react-dom` | 19.2.8 | 0 | 6 | 3 | 0 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 5 | 0 | 2 |
 | `vite` | 8.2.1 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,298** | **5** | **533** |
+| **Total** | | **0** | **2,297** | **5** | **534** |
 
 <details>
 <summary>Results by rule (43 rules)</summary>
@@ -93,7 +94,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 41 |
@@ -131,7 +132,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/99apps-id/termigo.git

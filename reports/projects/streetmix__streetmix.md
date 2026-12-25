@@ -1,13 +1,13 @@
 # streetmix/streetmix
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [streetmix/streetmix](https://github.com/streetmix/streetmix) |
 | Commit | [`f605490`](https://github.com/streetmix/streetmix/tree/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 584 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [streetmix__streetmix.csv](streetmix__streetmix.csv). S
 | Rule | `TLR-009` ([source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371)) |
 | Severity | Warning |
 | Library | `@testing-library/react` 16.3.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** waitFor() is re-exported from @testing-library/dom and returns a promise that rejects when the callback never stops throwing; a bare call statement discards both the result and the rejection.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 75 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 67 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **75** | |
 
 <details>
@@ -62,7 +63,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-005` | [app.ts:314](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app.ts#L314) | Unresolved argument of express#default |
+| 1 | `EXPRESS-005` | [app.ts:314](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app.ts#L314) | A condition decides whether express#default runs |
 | 2 | `EXPRESS-005` | [app.ts:322](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app.ts#L322) | Unresolved condition argument of express#default |
 | 3 | `EXPRESS-005` | [app.ts:323](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app.ts#L323) | Unresolved condition argument of express#default |
 | 4 | `EXPRESS-005` | [app.ts:326](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app.ts#L326) | Unresolved condition argument of express#default |
@@ -106,7 +107,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 42 | `EXPRESS-022` | [app/service\_routes.ts:123](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/service_routes.ts#L123) | Unresolved argument of express#Router |
 | 43 | `EXPRESS-022` | [app/service\_routes.ts:135](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/service_routes.ts#L135) | Unresolved argument of express#Router |
 | 44 | `EXPRESS-022` | [app/service\_routes.ts:163](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/service_routes.ts#L163) | Unresolved argument of express#Router |
-| 45 | `REACT-DOM-003` | [client/src/ui/FloatingPanels/FloatingPanel.tsx:142](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/ui/FloatingPanels/FloatingPanel.tsx#L142) | Unresolved argument of react-dom#createPortal |
+| 45 | `REACT-DOM-003` | [client/src/ui/FloatingPanels/FloatingPanel.tsx:142](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/ui/FloatingPanels/FloatingPanel.tsx#L142) | A condition decides whether react-dom#createPortal runs |
 | 46 | `RTK-009` | [client/src/store/slices/app.ts:28](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/store/slices/app.ts#L28) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 47 | `RTK-009` | [client/src/store/slices/coastmix.ts:13](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/store/slices/coastmix.ts#L13) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 48 | `RTK-009` | [client/src/store/slices/debug.ts:18](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/store/slices/debug.ts#L18) | Cannot verify @reduxjs/toolkit#createSlice initialState |
@@ -127,12 +128,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 63 | `RTK-009` | [client/src/store/slices/user.ts:30](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/store/slices/user.ts#L30) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 64 | `RTK-009` | [client/src/store/slices/warnings.ts:14](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/store/slices/warnings.ts#L14) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 65 | `RTK-016` | [client/src/store/services/api.ts:10](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/src/store/services/api.ts#L10) | Cannot verify @reduxjs/toolkit/query/react#createApi baseQuery |
-| 66 | `SEQUELIZE-005` | [app/db/db.ts:13](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L13) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 67 | `SEQUELIZE-005` | [app/db/db.ts:15](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L15) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 68 | `SEQUELIZE-009` | [app/db/db.ts:13](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L13) | Cannot verify sequelize#Sequelize dialect |
-| 69 | `SEQUELIZE-009` | [app/db/db.ts:15](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L15) | Cannot verify sequelize#Sequelize dialect |
-| 70 | `SEQUELIZE-010` | [app/db/db.ts:13](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L13) | Cannot verify sequelize#Sequelize timezone |
-| 71 | `SEQUELIZE-010` | [app/db/db.ts:15](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L15) | Cannot verify sequelize#Sequelize timezone |
+| 66 | `SEQUELIZE-005` | [app/db/db.ts:13](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L13) | A condition decides whether sequelize#Sequelize runs |
+| 67 | `SEQUELIZE-005` | [app/db/db.ts:15](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L15) | A condition decides whether sequelize#Sequelize runs |
+| 68 | `SEQUELIZE-009` | [app/db/db.ts:13](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L13) | A condition decides whether sequelize#Sequelize runs |
+| 69 | `SEQUELIZE-009` | [app/db/db.ts:15](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L15) | A condition decides whether sequelize#Sequelize runs |
+| 70 | `SEQUELIZE-010` | [app/db/db.ts:13](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L13) | A condition decides whether sequelize#Sequelize runs |
+| 71 | `SEQUELIZE-010` | [app/db/db.ts:15](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/db/db.ts#L15) | A condition decides whether sequelize#Sequelize runs |
 | 72 | `SUPERTEST-007` | [app/resources/v1/\_\_tests\_\_/translate.test.ts:47](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/app/resources/v1/__tests__/translate.test.ts#L47) | Unresolved argument of supertest#default |
 | 73 | `TLR-005` | [client/test/helpers/render.tsx:65](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/test/helpers/render.tsx#L65) | Cannot verify @testing-library/react#render onUncaughtError |
 | 74 | `TLR-007` | [client/test/helpers/render.tsx:65](https://github.com/streetmix/streetmix/blob/f605490c4120ff51f64fc4aa7a0f8d510b7f9aa7/client/test/helpers/render.tsx#L65) | Cannot verify @testing-library/react#render legacyRoot |
@@ -302,7 +303,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/streetmix/streetmix.git

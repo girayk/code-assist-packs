@@ -6,8 +6,8 @@ The scan reported no problems. 43 of the 756 checks stayed open.
 |---|---|
 | Project | [vaseem148/property-rental-platform-be](https://github.com/vaseem148/property-rental-platform-be), "Sakan API: Dubai property rentals with AI natural-language search (NestJS, Drizzle, PostgreSQL/PGlite, Socket.io)" |
 | Commit | [`8b5081f`](https://github.com/vaseem148/property-rental-platform-be/tree/8b5081ffb4f15dba495324ba0230f8c82e3ab441) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 116 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 8 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **43** | |
@@ -44,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DRIZZLE-008` | [src/modules/chat/chat.service.ts:166](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/modules/chat/chat.service.ts#L166) | Unresolved argument of drizzle-orm#sql.raw |
-| 2 | `DRIZZLE-010` | [src/database/open-database.ts:27](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/database/open-database.ts#L27) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 2 | `DRIZZLE-010` | [src/database/open-database.ts:27](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/database/open-database.ts#L27) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 3 | `NEST-DI-002` | [src/app.setup.ts:15](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/app.setup.ts#L15) | Unresolved lookup lifetime |
 | 4 | `NEST-DI-003` | [src/app.setup.ts:15](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/app.setup.ts#L15) | Unresolved lookup lifetime |
 | 5 | `NEST-DI-006` | [src/common/guards/access-token.guard.ts:17](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/common/guards/access-token.guard.ts#L17) | Unsupported or implicit key |
@@ -78,7 +78,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 33 | `NEST-MOD-005` | [src/modules/auth/auth.module.ts:13](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/modules/auth/auth.module.ts#L13) | Unresolved collection entry |
 | 34 | `NEST-MOD-008` | [src/modules/auth/auth.module.ts:23](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/modules/auth/auth.module.ts#L23) | Unresolved collection entry |
 | 35 | `NEST-MOD-009` | [src/modules/auth/auth.module.ts:23](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/modules/auth/auth.module.ts#L23) | Unresolved local export token |
-| 36 | `NEST-OAS-006` | [src/app.setup.ts:50](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/app.setup.ts#L50) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 36 | `NEST-OAS-006` | [src/app.setup.ts:50](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/app.setup.ts#L50) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 37 | `NEST-REFLECTOR-001` | [src/common/guards/access-token.guard.ts:24](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/common/guards/access-token.guard.ts#L24) | Unresolved argument of @nestjs/core#Reflector |
 | 38 | `NEST-REFLECTOR-001` | [src/common/guards/roles.guard.ts:18](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/common/guards/roles.guard.ts#L18) | Unresolved argument of @nestjs/core#Reflector |
 | 39 | `NEST-WS-006` | [src/modules/chat/chat.gateway.ts:78](https://github.com/vaseem148/property-rental-platform-be/blob/8b5081ffb4f15dba495324ba0230f8c82e3ab441/src/modules/chat/chat.gateway.ts#L78) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
@@ -216,7 +216,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vaseem148/property-rental-platform-be.git

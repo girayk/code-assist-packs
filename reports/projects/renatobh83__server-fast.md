@@ -1,13 +1,13 @@
 # renatobh83/server-fast
 
-The scan reported 7 warnings. Nobody has reviewed the warnings yet.
+The scan reported 7 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [renatobh83/server-fast](https://github.com/renatobh83/server-fast) |
 | Commit | [`569a573`](https://github.com/renatobh83/server-fast/tree/569a5737353f12ae96d2335433dfb474beb15513) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 384 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [renatobh83__server-fast.csv](renatobh83__server-fast.c
 | Rule | `SEQUELIZE-006` ([source](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061)) |
 | Severity | Warning |
 | Library | `sequelize` 6.37.7 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Sequelize.literal() wraps its argument in a value that is not escaped, so the string is emitted into the SQL text verbatim; interpolating runtime input into it is a SQL injection sink.
 
@@ -50,7 +50,7 @@ Every check is listed in [renatobh83__server-fast.csv](renatobh83__server-fast.c
 | Rule | `SEQUELIZE-002` ([source](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L605-L619)) |
 | Severity | Warning |
 | Library | `sequelize` 6.37.7 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** sequelize.query() sends the SQL text to the database as given: only values that arrive through options.replacements or options.bind are escaped. Runtime values interpolated into the string reach the server verbatim.
 
@@ -64,7 +64,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 31 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **57** | |
 
 <details>
@@ -72,32 +73,32 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-007` | [src/jobs/WebHooksAPI.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L59) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 2 | `AXIOS-007` | [src/jobs/WebHooksAPI.ts:63](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L63) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 3 | `AXIOS-010` | [src/jobs/WebHooksAPI.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L59) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 4 | `AXIOS-010` | [src/jobs/WebHooksAPI.ts:63](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L63) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 5 | `AXIOS-013` | [src/jobs/WebHooksAPI.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L59) | Cannot verify axios#default.post validateStatus |
-| 6 | `AXIOS-013` | [src/jobs/WebHooksAPI.ts:63](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L63) | Cannot verify axios#default.post validateStatus |
-| 7 | `DATEFNS-008` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:39](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L39) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:57](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L57) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:58](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L58) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-009` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:37](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L37) | Unresolved argument of date-fns#parseISO |
-| 11 | `DATEFNS-009` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:55](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L55) | Unresolved argument of date-fns#parseISO |
-| 12 | `DATEFNS-009` | [src/services/Statistics/ContactsReportService.ts:94](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/ContactsReportService.ts#L94) | Unresolved argument of date-fns#parseISO |
-| 13 | `DATEFNS-009` | [src/services/Statistics/ContactsReportService.ts:95](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/ContactsReportService.ts#L95) | Unresolved argument of date-fns#parseISO |
-| 14 | `DATEFNS-009` | [src/services/Statistics/TicketsQueuesService.ts:82](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/TicketsQueuesService.ts#L82) | Unresolved argument of date-fns#parseISO |
-| 15 | `DATEFNS-009` | [src/services/Statistics/TicketsQueuesService.ts:83](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/TicketsQueuesService.ts#L83) | Unresolved argument of date-fns#parseISO |
-| 16 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:53](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L53) | Unresolved argument of date-fns#parse |
-| 17 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:54](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L54) | Unresolved argument of date-fns#parse |
-| 18 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L59) | Unresolved argument of date-fns#parse |
-| 19 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:60](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L60) | Unresolved argument of date-fns#parse |
-| 20 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:54](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L54) | Unresolved argument of date-fns#parse |
-| 21 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:55](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L55) | Unresolved argument of date-fns#parse |
-| 22 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:60](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L60) | Unresolved argument of date-fns#parse |
-| 23 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:61](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L61) | Unresolved argument of date-fns#parse |
-| 24 | `JWT-001` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Unresolved argument of jsonwebtoken#sign |
+| 1 | `AXIOS-007` | [src/jobs/WebHooksAPI.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L59) | A condition decides whether axios#default.post runs |
+| 2 | `AXIOS-007` | [src/jobs/WebHooksAPI.ts:63](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L63) | A condition decides whether axios#default.post runs |
+| 3 | `AXIOS-010` | [src/jobs/WebHooksAPI.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L59) | A condition decides whether axios#default.post runs |
+| 4 | `AXIOS-010` | [src/jobs/WebHooksAPI.ts:63](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L63) | A condition decides whether axios#default.post runs |
+| 5 | `AXIOS-013` | [src/jobs/WebHooksAPI.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L59) | A condition decides whether axios#default.post runs |
+| 6 | `AXIOS-013` | [src/jobs/WebHooksAPI.ts:63](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/jobs/WebHooksAPI.ts#L63) | A condition decides whether axios#default.post runs |
+| 7 | `DATEFNS-008` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:39](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L39) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:57](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L57) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:58](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L58) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-009` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:37](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L37) | A condition decides whether date-fns#parseISO runs |
+| 11 | `DATEFNS-009` | [src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts:55](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/IntegracoesServices/NFE/PDF/gerarPdf.ts#L55) | A condition decides whether date-fns#parseISO runs |
+| 12 | `DATEFNS-009` | [src/services/Statistics/ContactsReportService.ts:94](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/ContactsReportService.ts#L94) | A condition decides whether date-fns#parseISO runs |
+| 13 | `DATEFNS-009` | [src/services/Statistics/ContactsReportService.ts:95](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/ContactsReportService.ts#L95) | A condition decides whether date-fns#parseISO runs |
+| 14 | `DATEFNS-009` | [src/services/Statistics/TicketsQueuesService.ts:82](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/TicketsQueuesService.ts#L82) | A condition decides whether date-fns#parseISO runs |
+| 15 | `DATEFNS-009` | [src/services/Statistics/TicketsQueuesService.ts:83](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/TicketsQueuesService.ts#L83) | A condition decides whether date-fns#parseISO runs |
+| 16 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:53](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L53) | A condition decides whether date-fns#parse runs |
+| 17 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:54](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L54) | A condition decides whether date-fns#parse runs |
+| 18 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:59](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L59) | A condition decides whether date-fns#parse runs |
+| 19 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHours.ts:60](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHours.ts#L60) | A condition decides whether date-fns#parse runs |
+| 20 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:54](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L54) | A condition decides whether date-fns#parse runs |
+| 21 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:55](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L55) | A condition decides whether date-fns#parse runs |
+| 22 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:60](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L60) | A condition decides whether date-fns#parse runs |
+| 23 | `DATEFNS-011` | [src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts:61](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/WbotServices/Helpers/VerifyBusinessHoursFlow.ts#L61) | A condition decides whether date-fns#parse runs |
+| 24 | `JWT-001` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
 | 25 | `JWT-002` | [src/controller/ChatClientController.ts:32](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/controller/ChatClientController.ts#L32) | Unresolved argument of jsonwebtoken#sign |
-| 26 | `JWT-002` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Unresolved argument of jsonwebtoken#sign |
+| 26 | `JWT-002` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
 | 27 | `JWT-002` | [src/services/ApiConfigServices/RenewApiConfigTokenService.ts:26](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/ApiConfigServices/RenewApiConfigTokenService.ts#L26) | Unresolved argument of jsonwebtoken#sign |
 | 28 | `JWT-002` | [src/services/UserServices/SendPasswordResetService.ts:11](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/UserServices/SendPasswordResetService.ts#L11) | Unresolved argument of jsonwebtoken#default.sign |
 | 29 | `JWT-003` | [src/routes/auxiliarRoutes.ts:35](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/routes/auxiliarRoutes.ts#L35) | Unresolved argument of jsonwebtoken#verify |
@@ -107,12 +108,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 33 | `JWT-003` | [src/utils/decodeTokenSocket.ts:48](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/utils/decodeTokenSocket.ts#L48) | Unresolved argument of jsonwebtoken#verify |
 | 34 | `JWT-004` | [src/services/AuthServices/ValidTokenResetSenha.ts:9](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/AuthServices/ValidTokenResetSenha.ts#L9) | Unresolved argument of jsonwebtoken#verify |
 | 35 | `JWT-004` | [src/utils/decodeTokenSocket.ts:48](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/utils/decodeTokenSocket.ts#L48) | Unresolved argument of jsonwebtoken#verify |
-| 36 | `JWT-006` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Cannot verify jsonwebtoken#sign expiresInSeconds |
-| 37 | `JWT-007` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Cannot verify jsonwebtoken#sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 38 | `JWT-008` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Cannot verify jsonwebtoken#sign algorithm |
-| 39 | `JWT-011` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Cannot verify jsonwebtoken#sign noTimestamp |
-| 40 | `JWT-012` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Cannot verify jsonwebtoken#sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 41 | `JWT-015` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | Cannot verify jsonwebtoken#sign header |
+| 36 | `JWT-006` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
+| 37 | `JWT-007` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
+| 38 | `JWT-008` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
+| 39 | `JWT-011` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
+| 40 | `JWT-012` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
+| 41 | `JWT-015` | [src/models/Whatsapp.ts:193](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/models/Whatsapp.ts#L193) | A condition decides whether jsonwebtoken#sign runs |
 | 42 | `SEQUELIZE-002` | [src/services/Statistics/DashTicketsAndTimes.ts:145](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/DashTicketsAndTimes.ts#L145) | Unresolved argument of sequelize#Sequelize |
 | 43 | `SEQUELIZE-002` | [src/services/Statistics/DashTicketsChannels.ts:45](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/DashTicketsChannels.ts#L45) | Unresolved argument of sequelize#Sequelize |
 | 44 | `SEQUELIZE-002` | [src/services/Statistics/DashTicketsEvolutionByPeriod.ts:68](https://github.com/renatobh83/server-fast/blob/569a5737353f12ae96d2335433dfb474beb15513/src/services/Statistics/DashTicketsEvolutionByPeriod.ts#L68) | Unresolved argument of sequelize#Sequelize |
@@ -239,7 +240,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/renatobh83/server-fast.git

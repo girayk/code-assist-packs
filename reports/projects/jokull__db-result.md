@@ -1,26 +1,26 @@
 # jokull/db-result
 
-The scan reported no problems. 8 of the 158 checks stayed open.
+The scan reported no problems. 8 of the 155 checks stayed open.
 
 | | |
 |---|---|
 | Project | [jokull/db-result](https://github.com/jokull/db-result), "Database failures as better-result tagged errors — Result&lt;T, DbError>, retry-safe, driver-agnostic." |
 | Commit | [`a4d8613`](https://github.com/jokull/db-result/tree/a4d86131bcc27de6bb7ce7953269683501c62a76) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 41 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 158 checks. A check is one rule applied to one place in the code.
+Code Assist made 155 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 63 | The code follows the rule |
 | Open | 8 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 87 | The rule does not concern this place or the installed version |
-| **Total** | **158** | |
+| Not applicable | 84 | The rule does not concern this place or the installed version |
+| **Total** | **155** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -58,14 +58,14 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 59 |
+| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 56 |
 | `mysql2` | 3.23.2 | 0 | 30 | 6 | 0 |
 | `pg` | 8.22.0 | 0 | 30 | 2 | 0 |
 | `kysely` | 0.29.4 | 0 | 3 | 0 | 28 |
-| **Total** | | **0** | **63** | **8** | **87** |
+| **Total** | | **0** | **63** | **8** | **84** |
 
 <details>
-<summary>Results by rule (23 rules)</summary>
+<summary>Results by rule (22 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -75,7 +75,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 5 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 28 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 4 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 3 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 6 |
 | [`KYSELY-001`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/package.json#L27-L29) | 0 | 1 | 0 | 0 |
 | [`KYSELY-002`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L123-L127) | 0 | 2 | 0 | 0 |
@@ -109,7 +108,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jokull/db-result.git

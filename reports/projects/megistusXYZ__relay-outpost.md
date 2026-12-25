@@ -1,26 +1,26 @@
 # megistusXYZ/relay-outpost
 
-The scan reported no problems. 22 of the 6,984 checks stayed open.
+The scan reported no problems. 22 of the 6,976 checks stayed open.
 
 | | |
 |---|---|
 | Project | [megistusXYZ/relay-outpost](https://github.com/megistusXYZ/relay-outpost), "Relay Outpost: post, chat, go live and bring your people together, all in one place that belongs to you. Free and open source." |
 | Commit | [`f2576a6`](https://github.com/megistusXYZ/relay-outpost/tree/f2576a6300fdc19d7d579524fca6c78c13f23eb7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,896 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 6,984 checks. A check is one rule applied to one place in the code.
+Code Assist made 6,976 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 224 | The code follows the rule |
+| Passed | 216 | The code follows the rule |
 | Open | 22 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6,738 | The rule does not concern this place or the installed version |
-| **Total** | **6,984** | |
+| **Total** | **6,976** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **22** | |
 
 <details>
@@ -41,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DRIZZLE-006` | [server/routes.ts:3383](https://github.com/megistusXYZ/relay-outpost/blob/f2576a6300fdc19d7d579524fca6c78c13f23eb7/server/routes.ts#L3383) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 2 | `DRIZZLE-006` | [server/scheduler.ts:165](https://github.com/megistusXYZ/relay-outpost/blob/f2576a6300fdc19d7d579524fca6c78c13f23eb7/server/scheduler.ts#L165) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 2 | `DRIZZLE-006` | [server/scheduler.ts:165](https://github.com/megistusXYZ/relay-outpost/blob/f2576a6300fdc19d7d579524fca6c78c13f23eb7/server/scheduler.ts#L165) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 3 | `DRIZZLE-009` | [server/push/push-store-db.ts:27](https://github.com/megistusXYZ/relay-outpost/blob/f2576a6300fdc19d7d579524fca6c78c13f23eb7/server/push/push-store-db.ts#L27) | Cannot verify drizzle-orm/node-postgres#drizzle target, set |
 | 4 | `DRIZZLE-018` | [server/routes.ts:1367](https://github.com/megistusXYZ/relay-outpost/blob/f2576a6300fdc19d7d579524fca6c78c13f23eb7/server/routes.ts#L1367) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
 | 5 | `DRIZZLE-020` | [server/push/push-store-db.ts:27](https://github.com/megistusXYZ/relay-outpost/blob/f2576a6300fdc19d7d579524fca6c78c13f23eb7/server/push/push-store-db.ts#L27) | Cannot verify drizzle-orm/node-postgres#drizzle set |
@@ -75,7 +76,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 344 |
 | `@tanstack/react-query` | 5.60.5 | 0 | 120 | 15 | 0 |
 | `date-fns` | 3.6.0 | 0 | 0 | 0 | 135 |
-| `drizzle-orm` | 0.45.2 | 0 | 67 | 5 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 59 | 5 | 0 |
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 40 |
 | `express` | 5.2.1 | 0 | 31 | 0 | 5 |
 | `helmet` | 8.1.0 | 0 | 0 | 0 | 15 |
@@ -87,10 +88,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.16.3 | 0 | 1 | 0 | 0 |
 | `vite` | 7.3.7 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **224** | **22** | **6,738** |
+| **Total** | | **0** | **216** | **22** | **6,738** |
 
 <details>
-<summary>Results by rule (89 rules)</summary>
+<summary>Results by rule (88 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -107,7 +108,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 49 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 2 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 8 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 0 | 1 | 0 |
 | [`EXPRESS-001`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L38-L44) | 0 | 2 | 0 | 0 |
 | [`EXPRESS-002`](https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84) | 0 | 1 | 0 | 0 |
@@ -200,7 +200,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/megistusXYZ/relay-outpost.git

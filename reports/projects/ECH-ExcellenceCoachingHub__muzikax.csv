@@ -39,7 +39,7 @@ axios,AXIOS-005,Passed,backend/src/controllers/googleAuthController.js,10,
 axios,AXIOS-005,Open,backend/test-email-notifications-and-2fa.js,52,"Cannot verify axios#default baseUrl, withXsrfToken"
 axios,AXIOS-006,Passed,backend/scripts/test-country-charts.js,70,
 axios,AXIOS-006,Passed,backend/src/controllers/paymentController.ts,173,
-axios,AXIOS-006,Open,backend/src/controllers/stemController.js,160,"Cannot verify axios#default.get baseUrl, withXsrfToken"
+axios,AXIOS-006,Open,backend/src/controllers/stemController.js,160,A condition decides whether axios#default.get runs
 axios,AXIOS-006,Passed,backend/src/controllers/trackAudioController.js,26,
 axios,AXIOS-006,Passed,backend/src/routes/audioProxyRoutes.js,26,
 axios,AXIOS-006,Passed,backend/src/routes/audioProxyRoutes.ts,21,
@@ -56,7 +56,7 @@ axios,AXIOS-008,Passed,backend/src/controllers/googleAuthController.js,10,
 axios,AXIOS-008,Open,backend/test-email-notifications-and-2fa.js,52,"Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
 axios,AXIOS-009,Not applicable,backend/scripts/test-country-charts.js,70,
 axios,AXIOS-009,Passed,backend/src/controllers/paymentController.ts,173,
-axios,AXIOS-009,Open,backend/src/controllers/stemController.js,160,"Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-009,Open,backend/src/controllers/stemController.js,160,A condition decides whether axios#default.get runs
 axios,AXIOS-009,Passed,backend/src/controllers/trackAudioController.js,26,
 axios,AXIOS-009,Passed,backend/src/routes/audioProxyRoutes.js,26,
 axios,AXIOS-009,Passed,backend/src/routes/audioProxyRoutes.ts,21,
@@ -73,7 +73,7 @@ axios,AXIOS-011,Not applicable,backend/src/controllers/googleAuthController.js,1
 axios,AXIOS-011,Open,backend/test-email-notifications-and-2fa.js,52,Cannot verify axios#default validateStatus
 axios,AXIOS-012,Not applicable,backend/scripts/test-country-charts.js,70,
 axios,AXIOS-012,Not applicable,backend/src/controllers/paymentController.ts,173,
-axios,AXIOS-012,Open,backend/src/controllers/stemController.js,160,Cannot verify axios#default.get validateStatus
+axios,AXIOS-012,Open,backend/src/controllers/stemController.js,160,A condition decides whether axios#default.get runs
 axios,AXIOS-012,Not applicable,backend/src/controllers/trackAudioController.js,26,
 axios,AXIOS-012,Not applicable,backend/src/routes/audioProxyRoutes.js,26,
 axios,AXIOS-012,Not applicable,backend/src/routes/audioProxyRoutes.ts,21,
@@ -1403,5 +1403,5 @@ react,REACT-018,Passed,frontend/src/hooks/useTracks.ts,197,
 react,REACT-018,Passed,frontend/src/hooks/useWebSocket.ts,18,
 react-dom,REACT-DOM-003,Passed,frontend/src/components/Portal.js,20,
 react-dom,REACT-DOM-003,Passed,frontend/src/components/Portal.tsx,26,
-socket.io,SOCKETIO-001,Open,backend/src/server.js,63,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,backend/src/server.js,63,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-004,Open,backend/src/server.js,32,Unresolved argument of socket.io#Server

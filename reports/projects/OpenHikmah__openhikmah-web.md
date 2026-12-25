@@ -1,70 +1,30 @@
 # OpenHikmah/openhikmah-web
 
-The scan reported 19 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 753 of the 5,698 checks stayed open.
 
 | | |
 |---|---|
 | Project | [OpenHikmah/openhikmah-web](https://github.com/OpenHikmah/openhikmah-web) |
 | Commit | [`1df65bd`](https://github.com/OpenHikmah/openhikmah-web/tree/1df65bdb0f2701a007587cf129e94c7658b92840) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 632 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,763 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,698 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 19 | Code Assist found that the code breaks the rule |
-| Passed | 2,100 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 2,054 | The code follows the rule |
 | Open | 753 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2,891 | The rule does not concern this place or the installed version |
-| **Total** | **5,763** | |
+| **Total** | **5,698** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [OpenHikmah__openhikmah-web.csv.gz](OpenHikmah__openhikmah-web.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 19 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>All 19 places</summary>
-
-- [\_\_tests\_\_/integration/admin-names-locale.integration.test.ts:30](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/admin-names-locale.integration.test.ts#L30)
-- [\_\_tests\_\_/integration/admin-names-locale.integration.test.ts:31](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/admin-names-locale.integration.test.ts#L31)
-- [\_\_tests\_\_/integration/admin-names-locale.integration.test.ts:32](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/admin-names-locale.integration.test.ts#L32)
-- [\_\_tests\_\_/integration/challenge-scoring.integration.test.ts:109](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/challenge-scoring.integration.test.ts#L109)
-- [\_\_tests\_\_/integration/connection-verify-batch.integration.test.ts:113](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/connection-verify-batch.integration.test.ts#L113)
-- [\_\_tests\_\_/integration/connection-verify-batch.integration.test.ts:114](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/connection-verify-batch.integration.test.ts#L114)
-- [\_\_tests\_\_/integration/connection-verify-batch.integration.test.ts:115](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/connection-verify-batch.integration.test.ts#L115)
-- [\_\_tests\_\_/integration/connection-verify-batch.integration.test.ts:116](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/connection-verify-batch.integration.test.ts#L116)
-- [\_\_tests\_\_/integration/graph.integration.test.ts:92](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/graph.integration.test.ts#L92)
-- [\_\_tests\_\_/integration/rate-limit-sweep.integration.test.ts:21](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/rate-limit-sweep.integration.test.ts#L21)
-- [\_\_tests\_\_/integration/translation-verify-batch.integration.test.ts:100](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/translation-verify-batch.integration.test.ts#L100)
-- [\_\_tests\_\_/integration/translation-verify-batch.integration.test.ts:101](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/translation-verify-batch.integration.test.ts#L101)
-- [\_\_tests\_\_/integration/translation-verify-batch.integration.test.ts:102](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/translation-verify-batch.integration.test.ts#L102)
-- [\_\_tests\_\_/integration/translation-verify-batch.integration.test.ts:103](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/translation-verify-batch.integration.test.ts#L103)
-- [\_\_tests\_\_/integration/verification-progress.integration.test.ts:76](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/verification-progress.integration.test.ts#L76)
-- [\_\_tests\_\_/integration/verification-progress.integration.test.ts:77](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/verification-progress.integration.test.ts#L77)
-- [\_\_tests\_\_/integration/verification-progress.integration.test.ts:78](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/verification-progress.integration.test.ts#L78)
-- [\_\_tests\_\_/integration/verification-progress.integration.test.ts:79](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/__tests__/integration/verification-progress.integration.test.ts#L79)
-- [app/api/admin/infra/route.ts:63](https://github.com/OpenHikmah/openhikmah-web/blob/1df65bdb0f2701a007587cf129e94c7658b92840/app/api/admin/infra/route.ts#L63)
-
-</details>
 
 ## Open checks
 
@@ -73,12 +33,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 396 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 183 | Another function builds it. |
+| A configuration value cannot be read | 101 | For example, a function builds the configuration. |
+| An export or result cannot be read | 89 | Another function builds it. |
 | The call cannot be followed | 87 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 22 | It depends on a condition that the source does not settle. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 17 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | **Total** | **753** | |
 
 The scan also recorded these project-wide gaps:
@@ -96,7 +57,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.4.1 | 0 | 46 | 718 | 1,624 |
 | `@testing-library/react` | 16.3.2 | 0 | 896 | 0 | 205 |
 | `vitest` | 4.1.10 | 0 | 0 | 0 | 1,054 |
-| `drizzle-orm` | 0.45.2 | 19 | 892 | 30 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 846 | 30 | 0 |
 | `react` | 19.2.4 | 0 | 250 | 0 | 0 |
 | `zustand` | 5.0.14 | 0 | 11 | 0 | 0 |
 | `@anthropic-ai/sdk` | 0.96.0 | 0 | 0 | 0 | 6 |
@@ -104,10 +65,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 6.0.0 | 0 | 0 | 5 | 1 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **19** | **2,100** | **753** | **2,891** |
+| **Total** | | **0** | **2,054** | **753** | **2,891** |
 
 <details>
-<summary>Results by rule (84 rules)</summary>
+<summary>Results by rule (83 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -124,7 +85,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 24 | 7 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 7 | 1 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 76 | 10 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 19 | 46 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 7 | 2 | 0 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 1 | 0 |
 | [`IOREDIS-010`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97) | 0 | 0 | 1 | 0 |
@@ -213,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OpenHikmah/openhikmah-web.git

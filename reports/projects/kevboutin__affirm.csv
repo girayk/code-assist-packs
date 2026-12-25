@@ -1,7 +1,7 @@
 library,rule,outcome,file,line,reason
-hono,HONO-018,Open,src/createApp.ts,59,"Cannot verify hono/jwk#jwk keys, jwks_uri"
-hono,HONO-018,Open,src/createApp.ts,65,"Cannot verify hono/jwk#jwk keys, jwks_uri"
-hono,HONO-018,Open,src/createApp.ts,71,"Cannot verify hono/jwk#jwk keys, jwks_uri"
+hono,HONO-018,Open,src/createApp.ts,59,A condition decides whether hono/jwk#jwk runs
+hono,HONO-018,Open,src/createApp.ts,65,A condition decides whether hono/jwk#jwk runs
+hono,HONO-018,Open,src/createApp.ts,71,A condition decides whether hono/jwk#jwk runs
 hono,HONO-018,Passed,src/createApp.ts,78,
 jose,JOSE-011,Open,src/jwt.ts,24,Unresolved argument of jose#SignJWT
 jose,JOSE-012,Passed,src/jwt.ts,36,
@@ -14,12 +14,12 @@ jose,JOSE-012,Passed,src/routes/auth/auth.handlers.ts,544,
 jose,JOSE-012,Passed,src/routes/auth/auth.handlers.ts,650,
 jose,JOSE-013,Passed,src/jwt.ts,24,
 mongoose,MONGOOSE-005,Passed,seedRoles.js,34,
-mongoose,MONGOOSE-005,Open,src/db/index.ts,122,Unresolved argument of mongoose#default.connect
+mongoose,MONGOOSE-005,Open,src/db/index.ts,122,A condition decides whether mongoose#default.connect runs
 mongoose,MONGOOSE-005,Passed,src/db/index.ts,138,
 mongoose,MONGOOSE-005,Passed,src/db/index.ts,154,
 mongoose,MONGOOSE-010,Passed,src/db/models/auditLog.ts,27,
 mongoose,MONGOOSE-012,Passed,seedRoles.js,34,
-mongoose,MONGOOSE-012,Open,src/db/index.ts,122,Unresolved argument of mongoose#default.connect
+mongoose,MONGOOSE-012,Open,src/db/index.ts,122,A condition decides whether mongoose#default.connect runs
 mongoose,MONGOOSE-012,Open,src/db/index.ts,138,Unresolved argument of mongoose#default.connect
 mongoose,MONGOOSE-012,Open,src/db/index.ts,154,Unresolved argument of mongoose#default.connect
 pino,PINO-001,Passed,src/middleware/pinoLogger.ts,8,

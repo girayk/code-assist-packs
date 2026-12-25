@@ -1,13 +1,13 @@
 # michael/editable
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [michael/editable](https://github.com/michael/editable) |
 | Commit | [`7e81e09`](https://github.com/michael/editable/tree/7e81e0942ac66dd58c5f700db42de8ee635e680c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 204 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [michael__editable.csv](michael__editable.csv). Some ro
 | Rule | `SVELTEKIT-010` ([source](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L153-L186)) |
 | Severity | Warning |
 | Library | `@sveltejs/kit` 3.2.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** json() and text() are deprecated in SvelteKit 3.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 53 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 19 | It is added in a way that the source does not show completely. |
 | **Total** | **53** | |
 
 <details>
@@ -62,25 +63,25 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SVELTEKIT-002` | [src/app/api.remote.ts:225](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/app/api.remote.ts#L225) | Unresolved argument of @sveltejs/kit#error |
-| 2 | `SVELTEKIT-002` | [src/app/api.remote.ts:257](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/app/api.remote.ts#L257) | Unresolved argument of @sveltejs/kit#error |
-| 3 | `SVELTEKIT-002` | [src/lib/server/auth.ts:132](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/lib/server/auth.ts#L132) | Unresolved argument of @sveltejs/kit#error |
-| 4 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:24](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L24) | Unresolved argument of @sveltejs/kit#error |
-| 5 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:38](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L38) | Unresolved argument of @sveltejs/kit#error |
-| 6 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:86](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L86) | Unresolved argument of @sveltejs/kit#error |
-| 7 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:99](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L99) | Unresolved argument of @sveltejs/kit#error |
-| 8 | `SVELTEKIT-002` | [src/routes/api/assets/\[asset\_id\]/variants/+server.ts:38](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%5Basset_id%5D/variants/%2Bserver.ts#L38) | Unresolved argument of @sveltejs/kit#error |
-| 9 | `SVELTEKIT-002` | [src/routes/api/assets/\[asset\_id\]/variants/+server.ts:42](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%5Basset_id%5D/variants/%2Bserver.ts#L42) | Unresolved argument of @sveltejs/kit#error |
-| 10 | `SVELTEKIT-002` | [src/routes/api/assets/\[asset\_id\]/variants/+server.ts:69](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%5Basset_id%5D/variants/%2Bserver.ts#L69) | Unresolved argument of @sveltejs/kit#error |
-| 11 | `SVELTEKIT-002` | [src/routes/assets/\[...path\]/+server.ts:91](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/assets/%5B...path%5D/%2Bserver.ts#L91) | Unresolved argument of @sveltejs/kit#error |
-| 12 | `SVELTEKIT-002` | [src/routes/assets/\[...path\]/+server.ts:125](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/assets/%5B...path%5D/%2Bserver.ts#L125) | Unresolved argument of @sveltejs/kit#error |
-| 13 | `SVELTEKIT-002` | [src/routes/assets/\[...path\]/+server.ts:148](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/assets/%5B...path%5D/%2Bserver.ts#L148) | Unresolved argument of @sveltejs/kit#error |
-| 14 | `SVELTEKIT-002` | [src/routes/new/+page.server.ts:24](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/new/%2Bpage.server.ts#L24) | Unresolved argument of @sveltejs/kit#error |
-| 15 | `SVELTEKIT-002` | [src/routes/static-paths.json/+server.ts:9](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/static-paths.json/%2Bserver.ts#L9) | Unresolved argument of @sveltejs/kit#error |
-| 16 | `SVELTEKIT-003` | [src/hooks.server.ts:61](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/hooks.server.ts#L61) | Unresolved argument of @sveltejs/kit#redirect |
-| 17 | `SVELTEKIT-003` | [src/hooks.server.ts:94](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/hooks.server.ts#L94) | Unresolved argument of @sveltejs/kit#redirect |
-| 18 | `SVELTEKIT-003` | [src/hooks.server.ts:105](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/hooks.server.ts#L105) | Unresolved argument of @sveltejs/kit#redirect |
-| 19 | `SVELTEKIT-003` | [src/routes/login/+page.server.ts:9](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/login/%2Bpage.server.ts#L9) | Unresolved argument of @sveltejs/kit#redirect |
+| 1 | `SVELTEKIT-002` | [src/app/api.remote.ts:225](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/app/api.remote.ts#L225) | A condition decides whether @sveltejs/kit#error runs |
+| 2 | `SVELTEKIT-002` | [src/app/api.remote.ts:257](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/app/api.remote.ts#L257) | A condition decides whether @sveltejs/kit#error runs |
+| 3 | `SVELTEKIT-002` | [src/lib/server/auth.ts:132](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/lib/server/auth.ts#L132) | A condition decides whether @sveltejs/kit#error runs |
+| 4 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:24](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L24) | A condition decides whether @sveltejs/kit#error runs |
+| 5 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:38](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L38) | A condition decides whether @sveltejs/kit#error runs |
+| 6 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:86](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L86) | A condition decides whether @sveltejs/kit#error runs |
+| 7 | `SVELTEKIT-002` | [src/routes/api/assets/+server.ts:99](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%2Bserver.ts#L99) | A condition decides whether @sveltejs/kit#error runs |
+| 8 | `SVELTEKIT-002` | [src/routes/api/assets/\[asset\_id\]/variants/+server.ts:38](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%5Basset_id%5D/variants/%2Bserver.ts#L38) | A condition decides whether @sveltejs/kit#error runs |
+| 9 | `SVELTEKIT-002` | [src/routes/api/assets/\[asset\_id\]/variants/+server.ts:42](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%5Basset_id%5D/variants/%2Bserver.ts#L42) | A condition decides whether @sveltejs/kit#error runs |
+| 10 | `SVELTEKIT-002` | [src/routes/api/assets/\[asset\_id\]/variants/+server.ts:69](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/api/assets/%5Basset_id%5D/variants/%2Bserver.ts#L69) | A condition decides whether @sveltejs/kit#error runs |
+| 11 | `SVELTEKIT-002` | [src/routes/assets/\[...path\]/+server.ts:91](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/assets/%5B...path%5D/%2Bserver.ts#L91) | A condition decides whether @sveltejs/kit#error runs |
+| 12 | `SVELTEKIT-002` | [src/routes/assets/\[...path\]/+server.ts:125](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/assets/%5B...path%5D/%2Bserver.ts#L125) | A condition decides whether @sveltejs/kit#error runs |
+| 13 | `SVELTEKIT-002` | [src/routes/assets/\[...path\]/+server.ts:148](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/assets/%5B...path%5D/%2Bserver.ts#L148) | A condition decides whether @sveltejs/kit#error runs |
+| 14 | `SVELTEKIT-002` | [src/routes/new/+page.server.ts:24](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/new/%2Bpage.server.ts#L24) | A condition decides whether @sveltejs/kit#error runs |
+| 15 | `SVELTEKIT-002` | [src/routes/static-paths.json/+server.ts:9](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/static-paths.json/%2Bserver.ts#L9) | A condition decides whether @sveltejs/kit#error runs |
+| 16 | `SVELTEKIT-003` | [src/hooks.server.ts:61](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/hooks.server.ts#L61) | A condition decides whether @sveltejs/kit#redirect runs |
+| 17 | `SVELTEKIT-003` | [src/hooks.server.ts:94](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/hooks.server.ts#L94) | A condition decides whether @sveltejs/kit#redirect runs |
+| 18 | `SVELTEKIT-003` | [src/hooks.server.ts:105](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/hooks.server.ts#L105) | A condition decides whether @sveltejs/kit#redirect runs |
+| 19 | `SVELTEKIT-003` | [src/routes/login/+page.server.ts:9](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/login/%2Bpage.server.ts#L9) | A condition decides whether @sveltejs/kit#redirect runs |
 | 20 | `VALIBOT-006` | [src/routes/mcp/+server.ts:179](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/mcp/%2Bserver.ts#L179) | Cannot verify valibot#safeParse ~run |
 | 21 | `VALIBOT-007` | [src/routes/mcp/+server.ts:73](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/mcp/%2Bserver.ts#L73) | Cannot verify valibot#pipe ~run |
 | 22 | `VALIBOT-007` | [src/routes/mcp/+server.ts:78](https://github.com/michael/editable/blob/7e81e0942ac66dd58c5f700db42de8ee635e680c/src/routes/mcp/%2Bserver.ts#L78) | Cannot verify valibot#pipe ~run |
@@ -171,7 +172,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/michael/editable.git

@@ -6,8 +6,8 @@ The scan reported no problems. 161 of the 1,287 checks stayed open.
 |---|---|
 | Project | [binx/yesiwantaplatform](https://github.com/binx/yesiwantaplatform) |
 | Commit | [`b1f3114`](https://github.com/binx/yesiwantaplatform/tree/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 176 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 161 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 158 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **161** | |
 
 <details>
@@ -51,9 +52,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `EXPRESS-005` | [server/app.ts:83](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/app.ts#L83) | Unresolved condition argument of express#default |
 | 10 | `EXPRESS-005` | [server/app.ts:89](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/app.ts#L89) | Unresolved condition argument of express#default |
 | 11 | `EXPRESS-007` | [server/app.ts:116](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/app.ts#L116) | Unresolved argument of express#default |
-| 12 | `EXPRESS-007` | [server/routes/lob-webhook.ts:63](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/routes/lob-webhook.ts#L63) | Unresolved argument of express#Router |
-| 13 | `EXPRESS-007` | [server/routes/lob-webhook.ts:76](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/routes/lob-webhook.ts#L76) | Unresolved argument of express#Router |
-| 14 | `EXPRESS-007` | [server/routes/lob-webhook.ts:83](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/routes/lob-webhook.ts#L83) | Unresolved argument of express#Router |
+| 12 | `EXPRESS-007` | [server/routes/lob-webhook.ts:63](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/routes/lob-webhook.ts#L63) | A condition decides whether express#Router runs |
+| 13 | `EXPRESS-007` | [server/routes/lob-webhook.ts:76](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/routes/lob-webhook.ts#L76) | A condition decides whether express#Router runs |
+| 14 | `EXPRESS-007` | [server/routes/lob-webhook.ts:83](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/routes/lob-webhook.ts#L83) | A condition decides whether express#Router runs |
 | 15 | `EXPRESS-010` | [server/app.ts:28](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/app.ts#L28) | Unresolved argument of express#default |
 | 16 | `EXPRESS-011` | [server/app.ts:28](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/app.ts#L28) | Unresolved argument of express#default |
 | 17 | `EXPRESS-015` | [server/routes/lob-webhook.ts:67](https://github.com/binx/yesiwantaplatform/blob/b1f3114e7545ed6116e3f2d3b4b052afb5b8618c/server/routes/lob-webhook.ts#L67) | Unresolved argument of express#Router |
@@ -355,7 +356,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/binx/yesiwantaplatform.git

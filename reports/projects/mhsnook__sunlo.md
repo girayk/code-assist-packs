@@ -6,8 +6,8 @@ The scan reported no problems. 120 of the 1,263 checks stayed open.
 |---|---|
 | Project | [mhsnook/sunlo](https://github.com/mhsnook/sunlo) |
 | Commit | [`5b8204b`](https://github.com/mhsnook/sunlo/tree/5b8204bc5172ab9d436adfac3f6e080a52ce56e6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 553 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,263 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,117 | The code follows the rule |
+| Passed | 1,116 | The code follows the rule |
 | Open | 120 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 26 | The rule does not concern this place or the installed version |
+| Not applicable | 27 | The rule does not concern this place or the installed version |
 | **Total** | **1,263** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 120 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 112 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **120** | |
 
 <details>
@@ -41,11 +42,11 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `PG-011` | [packages/state-atlas/lib/hammer.ts:111](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/packages/state-atlas/lib/hammer.ts#L111) | Cannot verify pg#default.Client sslnegotiation |
-| 2 | `PG-011` | [packages/state-atlas/lib/hammer.ts:252](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/packages/state-atlas/lib/hammer.ts#L252) | Cannot verify pg#default.Client sslnegotiation |
+| 2 | `PG-011` | [packages/state-atlas/lib/hammer.ts:252](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/packages/state-atlas/lib/hammer.ts#L252) | A condition decides whether pg#default.Client runs |
 | 3 | `PG-014` | [packages/state-atlas/lib/hammer.ts:111](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/packages/state-atlas/lib/hammer.ts#L111) | Cannot verify pg#default.Client ssl |
-| 4 | `PG-014` | [packages/state-atlas/lib/hammer.ts:252](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/packages/state-atlas/lib/hammer.ts#L252) | Cannot verify pg#default.Client ssl |
-| 5 | `REACT-002` | [src/lib/slot.tsx:18](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/lib/slot.tsx#L18) | Unresolved argument of react#cloneElement |
-| 6 | `REACT-007` | [src/routes/\_\_root.tsx:26](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/__root.tsx#L26) | Unresolved argument of react#lazy |
+| 4 | `PG-014` | [packages/state-atlas/lib/hammer.ts:252](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/packages/state-atlas/lib/hammer.ts#L252) | A condition decides whether pg#default.Client runs |
+| 5 | `REACT-002` | [src/lib/slot.tsx:18](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/lib/slot.tsx#L18) | A condition decides whether react#cloneElement runs |
+| 6 | `REACT-007` | [src/routes/\_\_root.tsx:26](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/__root.tsx#L26) | A condition decides whether react#lazy runs |
 | 7 | `REACT-DOM-003` | [src/features/coach/components/deck-stack.tsx:219](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/features/coach/components/deck-stack.tsx#L219) | Unresolved argument of react-dom#createPortal |
 | 8 | `SUPABASE-002` | [scenetest/config.ts:56](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/scenetest/config.ts#L56) | Unresolved argument of @supabase/supabase-js#createClient |
 | 9 | `SUPABASE-002` | [scenetest/scenes/admin-mutations.spec.ts:6](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/scenetest/scenes/admin-mutations.spec.ts#L6) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -93,9 +94,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 51 | `TQ-QUERY-012` | [src/hooks/use-trigram-search.ts:36](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/hooks/use-trigram-search.ts#L36) | Cannot verify @tanstack/react-query#useInfiniteQuery enabled |
 | 52 | `TQ-ROUTER-004` | [src/main.tsx:26](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/main.tsx#L26) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 53 | `TQ-ROUTER-005` | [src/routes.tsx:15](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes.tsx#L15) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 54 | `TQ-ROUTER-009` | [src/routes/\_user/browse.$lang.tsx:76](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/_user/browse.%24lang.tsx#L76) | Unresolved argument of @tanstack/react-router#notFound |
-| 55 | `TQ-ROUTER-009` | [src/routes/\_user/learn/$lang.tsx:60](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/_user/learn/%24lang.tsx#L60) | Unresolved argument of @tanstack/react-router#notFound |
-| 56 | `TQ-ROUTER-009` | [src/routes/coach.$lang.tsx:7](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/coach.%24lang.tsx#L7) | Unresolved argument of @tanstack/react-router#notFound |
+| 54 | `TQ-ROUTER-009` | [src/routes/\_user/browse.$lang.tsx:76](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/_user/browse.%24lang.tsx#L76) | A condition decides whether @tanstack/react-router#notFound runs |
+| 55 | `TQ-ROUTER-009` | [src/routes/\_user/learn/$lang.tsx:60](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/_user/learn/%24lang.tsx#L60) | A condition decides whether @tanstack/react-router#notFound runs |
+| 56 | `TQ-ROUTER-009` | [src/routes/coach.$lang.tsx:7](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/coach.%24lang.tsx#L7) | A condition decides whether @tanstack/react-router#notFound runs |
 | 57 | `TQ-ROUTER-017` | [src/components/navs/app-nav.tsx:69](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/components/navs/app-nav.tsx#L69) | Cannot verify @tanstack/react-router#Link preload |
 | 58 | `TQ-ROUTER-017` | [src/components/navs/app-nav.tsx:119](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/components/navs/app-nav.tsx#L119) | Cannot verify @tanstack/react-router#Link preload |
 | 59 | `TQ-ROUTER-017` | [src/components/navs/one-sidebar-menu.tsx:39](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/components/navs/one-sidebar-menu.tsx#L39) | Cannot verify @tanstack/react-router#Link preload |
@@ -159,7 +160,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 117 | `VALIBOT-015` | [src/features/coach/protocol.ts:173](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/features/coach/protocol.ts#L173) | Cannot verify valibot#array ~run |
 | 118 | `VALIBOT-015` | [src/features/coach/protocol.ts:177](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/features/coach/protocol.ts#L177) | Cannot verify valibot#array ~run |
 | 119 | `VITE-007` | [vite.config.ts:92](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/vite.config.ts#L92) | Unresolved argument of vite#loadEnv |
-| 120 | `ZOD-056` | [src/routes/\_user/learn/$lang.requests.$id.tsx:67](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/_user/learn/%24lang.requests.%24id.tsx#L67) | Cannot verify zod#string errorMap, invalid_type_error, required_error |
+| 120 | `ZOD-056` | [src/routes/\_user/learn/$lang.requests.$id.tsx:67](https://github.com/mhsnook/sunlo/blob/5b8204bc5172ab9d436adfac3f6e080a52ce56e6/src/routes/_user/learn/%24lang.requests.%24id.tsx#L67) | A condition decides whether zod#string runs |
 
 </details>
 
@@ -178,14 +179,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.1 | 0 | 39 | 4 | 6 |
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 18 |
 | `zustand` | 5.0.9 | 0 | 8 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.0.2 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.2 | 0 | 5 | 0 | 2 |
 | `@tanstack/react-form` | 1.29.1 | 0 | 2 | 1 | 0 |
 | `vite` | 8.4.2 | 0 | 2 | 1 | 0 |
 | `react-dom` | 19.2.3 | 0 | 1 | 1 | 0 |
 | `hono` | 4.13.23 | 0 | 0 | 0 | 1 |
 | `playwright` | 1.58.2 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,117** | **120** | **26** |
+| **Total** | | **0** | **1,116** | **120** | **27** |
 
 <details>
 <summary>Results by rule (91 rules)</summary>
@@ -262,7 +263,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 3 |
@@ -301,7 +302,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mhsnook/sunlo.git

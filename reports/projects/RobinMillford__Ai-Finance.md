@@ -1,52 +1,30 @@
 # RobinMillford/Ai-Finance
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 457 of the 2,494 checks stayed open.
 
 | | |
 |---|---|
 | Project | [RobinMillford/Ai-Finance](https://github.com/RobinMillford/Ai-Finance) |
 | Commit | [`140b546`](https://github.com/RobinMillford/Ai-Finance/tree/140b546145f16bc3da1ef0e6450bd6690bf561d2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 224 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,510 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,494 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 656 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 641 | The code follows the rule |
 | Open | 457 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,396 | The rule does not concern this place or the installed version |
-| **Total** | **2,510** | |
+| **Total** | **2,494** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [RobinMillford__Ai-Finance.csv](RobinMillford__Ai-Finance.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>The place</summary>
-
-- [lib/db/repositories/candles.ts:128](https://github.com/RobinMillford/Ai-Finance/blob/140b546145f16bc3da1ef0e6450bd6690bf561d2/lib/db/repositories/candles.ts#L128)
-
-</details>
 
 ## Open checks
 
@@ -55,12 +33,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 247 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 120 | Another function builds it. |
+| A configuration value cannot be read | 69 | For example, a function builds the configuration. |
+| An export or result cannot be read | 58 | Another function builds it. |
 | The call cannot be followed | 51 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 6 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **457** | |
 
 The scan also recorded these project-wide gaps:
@@ -77,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.6 | 0 | 89 | 444 | 1,396 |
 | `react` | 19.3.1 | 0 | 351 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 1 | 185 | 7 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 170 | 7 | 0 |
 | `zod` | 4.6.7 | 0 | 26 | 0 | 0 |
 | `next-auth` | 4.24.15 | 0 | 5 | 3 | 0 |
 | `react-hook-form` | 7.92.0 | 0 | 0 | 2 | 0 |
@@ -89,10 +68,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **656** | **457** | **1,396** |
+| **Total** | | **0** | **641** | **457** | **1,396** |
 
 <details>
-<summary>Results by rule (54 rules)</summary>
+<summary>Results by rule (53 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -104,7 +83,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 136 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 9 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 1 | 15 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 2 | 1 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 3 | 630 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 61 | 0 |
@@ -168,7 +146,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/RobinMillford/Ai-Finance.git

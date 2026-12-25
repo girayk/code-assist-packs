@@ -1,13 +1,13 @@
 # Hack4Impact-UMD/seedmoney
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 51 of the 1,694 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Hack4Impact-UMD/seedmoney](https://github.com/Hack4Impact-UMD/seedmoney) |
 | Commit | [`79d489e`](https://github.com/Hack4Impact-UMD/seedmoney/tree/79d489eacb761af890ef169444ed4cb7b9407b1b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 295 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,38 +16,15 @@ Code Assist made 1,694 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 688 | The code follows the rule |
 | Open | 51 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 953 | The rule does not concern this place or the installed version |
+| Not applicable | 955 | The rule does not concern this place or the installed version |
 | **Total** | **1,694** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Hack4Impact-UMD__seedmoney.csv](Hack4Impact-UMD__seedmoney.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 2 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.29.1 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 2 places</summary>
-
-- [src/components/application/steps/GardenStoryStep.tsx:140](https://github.com/Hack4Impact-UMD/seedmoney/blob/79d489eacb761af890ef169444ed4cb7b9407b1b/src/components/application/steps/GardenStoryStep.tsx#L140)
-- [src/components/application/steps/ReviewStep.tsx:215](https://github.com/Hack4Impact-UMD/seedmoney/blob/79d489eacb761af890ef169444ed4cb7b9407b1b/src/components/application/steps/ReviewStep.tsx#L215)
-
-</details>
 
 ## Open checks
 
@@ -131,11 +108,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.3 | 0 | 203 | 0 | 0 |
 | `@supabase/supabase-js` | 2.97.0 | 0 | 6 | 16 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 5 |
-| `@tanstack/react-form` | 1.29.1 | 2 | 2 | 0 | 0 |
+| `@tanstack/react-form` | 1.29.1 | 0 | 2 | 0 | 2 |
 | `openai` | 6.34.0 | 0 | 0 | 0 | 4 |
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **688** | **51** | **953** |
+| **Total** | | **0** | **688** | **51** | **955** |
 
 <details>
 <summary>Results by rule (59 rules)</summary>
@@ -186,7 +163,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`SUPABASE-006`](https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/supabase-js/src/lib/helpers.ts#L35-L53) | 0 | 5 | 2 | 0 |
 | [`TQ-FORM-001`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useForm.tsx#L174-L221) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-009`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L436-L583) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 2 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 2 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 43 | 0 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 26 | 0 | 0 |
@@ -219,7 +196,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Hack4Impact-UMD/seedmoney.git

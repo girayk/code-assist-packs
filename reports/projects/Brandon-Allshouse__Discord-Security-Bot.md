@@ -6,8 +6,8 @@ The scan reported no problems. 209 of the 534 checks stayed open.
 |---|---|
 | Project | [Brandon-Allshouse/Discord-Security-Bot](https://github.com/Brandon-Allshouse/Discord-Security-Bot) |
 | Commit | [`1fce227`](https://github.com/Brandon-Allshouse/Discord-Security-Bot/tree/1fce227c81c9ad093f835c0139fa936fa64aed5d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 128 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 209 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 192 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | **Total** | **209** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `BULLMQ-002` | [apps/api/src/bot-link.ts:86](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/bot-link.ts#L86) | Unresolved argument of bullmq#Queue |
+| 1 | `BULLMQ-002` | [apps/api/src/bot-link.ts:86](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/bot-link.ts#L86) | A condition decides whether bullmq#Queue runs |
 | 2 | `BULLMQ-002` | [apps/api/src/index.ts:33](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/index.ts#L33) | Unresolved argument of bullmq#Queue |
 | 3 | `BULLMQ-002` | [apps/bot/src/shard.ts:53](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/shard.ts#L53) | Unresolved argument of bullmq#Queue |
 | 4 | `BULLMQ-002` | [apps/worker/src/index.ts:31](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/index.ts#L31) | Unresolved argument of bullmq#Queue |
@@ -54,8 +55,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `BULLMQ-003` | [apps/bot/src/shard.ts:96](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/shard.ts#L96) | Unresolved argument of bullmq#Worker |
 | 13 | `BULLMQ-003` | [apps/worker/src/index.ts:72](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/index.ts#L72) | Unresolved argument of bullmq#Worker |
 | 14 | `BULLMQ-003` | [apps/worker/src/workers.ts:26](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/workers.ts#L26) | Unresolved argument of bullmq#Worker |
-| 15 | `BULLMQ-003` | [apps/worker/src/workers.ts:40](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/workers.ts#L40) | Unresolved argument of bullmq#Worker |
-| 16 | `BULLMQ-004` | [apps/api/src/bot-link.ts:87](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/bot-link.ts#L87) | Unresolved argument of bullmq#QueueEvents |
+| 15 | `BULLMQ-003` | [apps/worker/src/workers.ts:40](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/workers.ts#L40) | A condition decides whether bullmq#Worker runs |
+| 16 | `BULLMQ-004` | [apps/api/src/bot-link.ts:87](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/bot-link.ts#L87) | A condition decides whether bullmq#QueueEvents runs |
 | 17 | `BULLMQ-007` | [apps/worker/src/jobs.test.ts:422](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/jobs.test.ts#L422) | Cannot verify bullmq#Queue priority |
 | 18 | `BULLMQ-013` | [apps/worker/src/index.ts:71](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/index.ts#L71) | Cannot verify bullmq#Queue pattern, every |
 | 19 | `FASTIFY-014` | [apps/api/src/app.ts:197](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/app.ts#L197) | Cannot verify fastify#fastify handlerTimeout |
@@ -220,33 +221,33 @@ The following table groups the open checks by the reason that Code Assist record
 | 178 | `IOREDIS-019` | [apps/worker/src/jobs.test.ts:258](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/jobs.test.ts#L258) | Cannot verify ioredis#Redis himportFieldsets |
 | 179 | `IOREDIS-019` | [apps/worker/src/jobs.test.ts:298](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/jobs.test.ts#L298) | Cannot verify ioredis#Redis himportFieldsets |
 | 180 | `IOREDIS-019` | [apps/worker/src/jobs.test.ts:417](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/jobs.test.ts#L417) | Cannot verify ioredis#Redis himportFieldsets |
-| 181 | `PINO-001` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino prettyPrint |
+| 181 | `PINO-001` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 182 | `PINO-001` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino prettyPrint |
-| 183 | `PINO-001` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino prettyPrint |
+| 183 | `PINO-001` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 184 | `PINO-001` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino prettyPrint |
-| 185 | `PINO-002` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino customLevels |
+| 185 | `PINO-002` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 186 | `PINO-002` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino customLevels |
-| 187 | `PINO-002` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino customLevels |
+| 187 | `PINO-002` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 188 | `PINO-002` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino customLevels |
-| 189 | `PINO-003` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino transport |
-| 190 | `PINO-003` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino transport |
-| 191 | `PINO-007` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino transport.targets |
+| 189 | `PINO-003` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | A condition decides whether pino#pino runs |
+| 190 | `PINO-003` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | A condition decides whether pino#pino runs |
+| 191 | `PINO-007` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 192 | `PINO-007` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino transport.targets |
-| 193 | `PINO-007` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino transport.targets |
+| 193 | `PINO-007` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 194 | `PINO-007` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino transport.targets |
-| 195 | `PINO-009` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino mixin |
+| 195 | `PINO-009` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 196 | `PINO-009` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino mixin |
-| 197 | `PINO-009` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino mixin |
+| 197 | `PINO-009` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 198 | `PINO-009` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino mixin |
-| 199 | `PINO-010` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino levelComparison |
+| 199 | `PINO-010` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 200 | `PINO-010` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino levelComparison |
-| 201 | `PINO-010` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino levelComparison |
+| 201 | `PINO-010` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 202 | `PINO-010` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino levelComparison |
 | 203 | `PINO-011` | [apps/api/src/index.ts:15](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/index.ts#L15) | Cannot verify pino#pino redact.paths |
-| 204 | `PINO-011` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino redact.paths |
+| 204 | `PINO-011` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 205 | `PINO-011` | [apps/bot/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/bot/src/logger.ts#L11) | Cannot verify pino#pino redact.paths |
 | 206 | `PINO-011` | [apps/dashboard/src/index.ts:7](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/dashboard/src/index.ts#L7) | Cannot verify pino#pino redact.paths |
-| 207 | `PINO-011` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino redact.paths |
+| 207 | `PINO-011` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | A condition decides whether pino#pino runs |
 | 208 | `PINO-011` | [apps/worker/src/logger.ts:11](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/worker/src/logger.ts#L11) | Cannot verify pino#pino redact.paths |
 | 209 | `ZOD-027` | [apps/api/src/app.ts:183](https://github.com/Brandon-Allshouse/Discord-Security-Bot/blob/1fce227c81c9ad093f835c0139fa936fa64aed5d/apps/api/src/app.ts#L183) | Unresolved argument of zod#z.object |
 
@@ -336,7 +337,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Brandon-Allshouse/Discord-Security-Bot.git

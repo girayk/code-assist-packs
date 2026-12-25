@@ -6,8 +6,8 @@ The scan reported no problems. 3 of the 4 checks stayed open.
 |---|---|
 | Project | [FerriteFW/console](https://github.com/FerriteFW/console), "Ferrite Console: live view, remote keys and (next) channel programming for Ferrite on the Radtel RT-950 Pro" |
 | Commit | [`d5bc81b`](https://github.com/FerriteFW/console/tree/d5bc81b6be6cf329631c4ae65c9e86fa5944b42c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 260 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **3** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SVELTE-006` | [src/main.ts:36](https://github.com/FerriteFW/console/blob/d5bc81b6be6cf329631c4ae65c9e86fa5944b42c/src/main.ts#L36) | Cannot verify svelte#mount target, anchor, renderer |
-| 2 | `SVELTE-006` | [src/main.ts:38](https://github.com/FerriteFW/console/blob/d5bc81b6be6cf329631c4ae65c9e86fa5944b42c/src/main.ts#L38) | Cannot verify svelte#mount target, anchor, renderer |
+| 1 | `SVELTE-006` | [src/main.ts:36](https://github.com/FerriteFW/console/blob/d5bc81b6be6cf329631c4ae65c9e86fa5944b42c/src/main.ts#L36) | A condition decides whether svelte#mount runs |
+| 2 | `SVELTE-006` | [src/main.ts:38](https://github.com/FerriteFW/console/blob/d5bc81b6be6cf329631c4ae65c9e86fa5944b42c/src/main.ts#L38) | A condition decides whether svelte#mount runs |
 | 3 | `VITE-007` | [vite.config.js:142](https://github.com/FerriteFW/console/blob/d5bc81b6be6cf329631c4ae65c9e86fa5944b42c/vite.config.js#L142) | Unresolved argument of vite#loadEnv |
 
 </details>
@@ -80,7 +81,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/FerriteFW/console.git

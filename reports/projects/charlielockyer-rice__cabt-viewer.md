@@ -6,8 +6,8 @@ The scan reported no problems. 28 of the 64 checks stayed open.
 |---|---|
 | Project | [charlielockyer-rice/cabt-viewer](https://github.com/charlielockyer-rice/cabt-viewer), "Svelte viewer for CABT battle states and replays." |
 | Commit | [`5bfcc21`](https://github.com/charlielockyer-rice/cabt-viewer/tree/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 122 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **28** | |
 
 <details>
@@ -59,15 +60,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 17 | `SVELTE-006` | [src/lib/components/SearchInspector.dom.test.ts:8](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/SearchInspector.dom.test.ts#L8) | Cannot verify svelte#mount target, anchor, renderer |
 | 18 | `SVELTE-006` | [src/lib/components/prompts/ChooseCardsPrompt.dom.test.ts:49](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/prompts/ChooseCardsPrompt.dom.test.ts#L49) | Cannot verify svelte#mount target, anchor, renderer |
 | 19 | `SVELTE-006` | [src/main.ts:11](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/main.ts#L11) | Cannot verify svelte#mount target, anchor, renderer |
-| 20 | `SVELTE-008` | [src/App.clipMode.dom.test.ts:38](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.clipMode.dom.test.ts#L38) | Unresolved argument of svelte#unmount |
-| 21 | `SVELTE-008` | [src/App.dom.test.ts:33](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.dom.test.ts#L33) | Unresolved argument of svelte#unmount |
-| 22 | `SVELTE-008` | [src/App.handStability.dom.test.ts:25](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.handStability.dom.test.ts#L25) | Unresolved argument of svelte#unmount |
-| 23 | `SVELTE-008` | [src/App.stability.dom.test.ts:27](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.stability.dom.test.ts#L27) | Unresolved argument of svelte#unmount |
-| 24 | `SVELTE-008` | [src/lib/components/ClipBrowser.dom.test.ts:10](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/ClipBrowser.dom.test.ts#L10) | Unresolved argument of svelte#unmount |
-| 25 | `SVELTE-008` | [src/lib/components/ClipPanel.dom.test.ts:59](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/ClipPanel.dom.test.ts#L59) | Unresolved argument of svelte#unmount |
-| 26 | `SVELTE-008` | [src/lib/components/ImportScreen.dom.test.ts:10](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/ImportScreen.dom.test.ts#L10) | Unresolved argument of svelte#unmount |
-| 27 | `SVELTE-008` | [src/lib/components/QuickPlayScreen.dom.test.ts:10](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/QuickPlayScreen.dom.test.ts#L10) | Unresolved argument of svelte#unmount |
-| 28 | `SVELTE-008` | [src/lib/components/prompts/ChooseCardsPrompt.dom.test.ts:11](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/prompts/ChooseCardsPrompt.dom.test.ts#L11) | Unresolved argument of svelte#unmount |
+| 20 | `SVELTE-008` | [src/App.clipMode.dom.test.ts:38](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.clipMode.dom.test.ts#L38) | A condition decides whether svelte#unmount runs |
+| 21 | `SVELTE-008` | [src/App.dom.test.ts:33](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.dom.test.ts#L33) | A condition decides whether svelte#unmount runs |
+| 22 | `SVELTE-008` | [src/App.handStability.dom.test.ts:25](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.handStability.dom.test.ts#L25) | A condition decides whether svelte#unmount runs |
+| 23 | `SVELTE-008` | [src/App.stability.dom.test.ts:27](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/App.stability.dom.test.ts#L27) | A condition decides whether svelte#unmount runs |
+| 24 | `SVELTE-008` | [src/lib/components/ClipBrowser.dom.test.ts:10](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/ClipBrowser.dom.test.ts#L10) | A condition decides whether svelte#unmount runs |
+| 25 | `SVELTE-008` | [src/lib/components/ClipPanel.dom.test.ts:59](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/ClipPanel.dom.test.ts#L59) | A condition decides whether svelte#unmount runs |
+| 26 | `SVELTE-008` | [src/lib/components/ImportScreen.dom.test.ts:10](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/ImportScreen.dom.test.ts#L10) | A condition decides whether svelte#unmount runs |
+| 27 | `SVELTE-008` | [src/lib/components/QuickPlayScreen.dom.test.ts:10](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/QuickPlayScreen.dom.test.ts#L10) | A condition decides whether svelte#unmount runs |
+| 28 | `SVELTE-008` | [src/lib/components/prompts/ChooseCardsPrompt.dom.test.ts:11](https://github.com/charlielockyer-rice/cabt-viewer/blob/5bfcc21e27289cd0bb40cc3e8efcbd083b6c8b3b/src/lib/components/prompts/ChooseCardsPrompt.dom.test.ts#L11) | A condition decides whether svelte#unmount runs |
 
 </details>
 
@@ -113,7 +114,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/charlielockyer-rice/cabt-viewer.git

@@ -1,0 +1,529 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-001,Passed,packages/api/package.json,1,
+@aws-sdk/client-s3,AWS-S3-004,Open,packages/api/src/modules/storage/storage.service.ts,103,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,packages/api/src/modules/storage/storage.service.ts,131,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,packages/api/src/modules/storage/storage.service.ts,212,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,packages/api/src/modules/storage/storage.service.ts,103,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,packages/api/src/modules/storage/storage.service.ts,131,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,packages/api/src/modules/storage/storage.service.ts,212,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,packages/api/src/modules/storage/storage.service.ts,102,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,packages/api/src/modules/storage/storage.service.ts,130,
+@aws-sdk/client-s3,AWS-S3-006,Not applicable,packages/api/src/modules/storage/storage.service.ts,211,
+@aws-sdk/client-s3,AWS-S3-007,Open,packages/api/src/modules/storage/storage.service.ts,38,A condition decides whether @aws-sdk/client-s3#S3Client runs
+@aws-sdk/client-s3,AWS-S3-008,Open,packages/api/src/modules/storage/storage.service.ts,38,A condition decides whether @aws-sdk/client-s3#S3Client runs
+fastify,FASTIFY-011,Passed,packages/api/src/main.ts,17,
+fastify,FASTIFY-011,Passed,packages/web/src/server/index.ts,38,
+fastify,FASTIFY-013,Not applicable,packages/web/src/server/index.ts,94,
+fastify,FASTIFY-014,Open,packages/web/src/server/index.ts,94,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-015,Not applicable,packages/web/src/server/index.ts,94,
+fastify,FASTIFY-016,Open,packages/web/src/server/index.ts,94,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-021,Open,packages/web/src/server/index.ts,94,Cannot verify fastify#default schema.body
+graphql,GRAPHQL-001,Not applicable,packages/api/package.json,1,
+graphql,GRAPHQL-001,Not applicable,packages/web/package.json,1,
+graphql,GRAPHQL-014,Not applicable,packages/api/src/modules/auth/auth-rate-limit.service.ts,42,
+graphql,GRAPHQL-015,Not applicable,packages/api/src/modules/auth/auth-rate-limit.service.ts,42,
+@mikro-orm/core,MIKRO-002,Passed,packages/api/package.json,1,
+@mikro-orm/postgresql,MIKRO-PG-001,Passed,packages/api/src/migrate.ts,14,
+@nestjs/core,NEST-CTRL-002,Passed,packages/api/src/modules/file/file.controller.ts,27,
+@nestjs/core,NEST-CTRL-002,Passed,packages/api/src/modules/invite/invite.controller.ts,7,
+@nestjs/core,NEST-CTRL-002,Passed,packages/api/src/modules/link/link.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,packages/api/src/modules/paste/paste.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,packages/api/src/modules/thumbnail/thumbnail.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,packages/api/src/modules/user/user.controller.ts,16,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/app.resolver.ts,12,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/auth/auth.resolver.ts,26,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/auth/auth.service.ts,59,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/auth/auth.service.ts,60,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/auth/auth.service.ts,61,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/file/file.controller.ts,32,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/file/file.controller.ts,33,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/file/file.controller.ts,34,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/file/file.controller.ts,35,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/file/file.controller.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/file/file.resolver.ts,24,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/file/file.resolver.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/file/file.service.ts,33,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/file/file.service.ts,34,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/file/file.service.ts,35,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/file/file.service.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/invite/invite.controller.ts,9,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/invite/invite.resolver.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/invite/invite.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/invite/invite.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/link/link.controller.ts,9,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/link/link.controller.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/link/link.resolver.ts,18,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/link/link.resolver.ts,19,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/link/link.resolver.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/link/link.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/paste/paste.controller.ts,8,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/paste/paste.resolver.ts,21,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/paste/paste.resolver.ts,22,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/paste/paste.resolver.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/paste/paste.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/storage/storage.service.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/thumbnail/thumbnail.controller.ts,7,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/thumbnail/thumbnail.service.ts,37,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/thumbnail/thumbnail.service.ts,38,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/thumbnail/thumbnail.service.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/user/user.controller.ts,24,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/user/user.controller.ts,25,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/user/user.controller.ts,26,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/user/user.resolver.ts,33,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/user/user.resolver.ts,34,
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/user/user.resolver.ts,35,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/user/user.resolver.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,packages/api/src/modules/user/user.service.ts,44,
+@nestjs/core,NEST-DI-006,Open,packages/api/src/modules/user/user.service.ts,45,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/app.resolver.ts,12,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/auth/auth.resolver.ts,26,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/auth/auth.service.ts,59,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/auth/auth.service.ts,60,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/auth/auth.service.ts,61,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.controller.ts,32,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.controller.ts,33,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.controller.ts,34,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.controller.ts,35,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.controller.ts,36,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.resolver.ts,24,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.resolver.ts,25,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.service.ts,33,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.service.ts,34,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.service.ts,35,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/file/file.service.ts,36,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/invite/invite.controller.ts,9,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/invite/invite.resolver.ts,14,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/invite/invite.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/invite/invite.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/link/link.controller.ts,9,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/link/link.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/link/link.resolver.ts,18,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/link/link.resolver.ts,19,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/link/link.resolver.ts,20,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/link/link.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/paste/paste.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/paste/paste.resolver.ts,21,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/paste/paste.resolver.ts,22,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/paste/paste.resolver.ts,23,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/paste/paste.service.ts,12,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/storage/storage.service.ts,36,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/thumbnail/thumbnail.controller.ts,7,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/thumbnail/thumbnail.service.ts,37,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/thumbnail/thumbnail.service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/thumbnail/thumbnail.service.ts,39,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.controller.ts,24,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.controller.ts,25,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.controller.ts,26,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.resolver.ts,33,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.resolver.ts,34,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.resolver.ts,35,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.resolver.ts,36,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.service.ts,44,
+@nestjs/core,NEST-DI-009,Passed,packages/api/src/modules/user/user.service.ts,45,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/file/file.resolver.ts,61,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/file/file.resolver.ts,85,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/file/file.resolver.ts,90,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/file/file.resolver.ts,95,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/file/file.resolver.ts,100,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/file/file.resolver.ts,105,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/file/file.resolver.ts,110,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/link/link.resolver.ts,47,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/link/link.resolver.ts,52,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/paste/paste.resolver.ts,73,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/paste/paste.resolver.ts,78,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/paste/paste.resolver.ts,83,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/user/user.resolver.ts,45,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/user/user.resolver.ts,55,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/user/user.resolver.ts,78,
+@nestjs/graphql,NEST-GQL-004,Passed,packages/api/src/modules/user/user.resolver.ts,101,
+@nestjs/graphql,NEST-GQL-005,Open,packages/api/src/modules/app.module.ts,23,Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/app.resolver.ts,15,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/auth/auth.resolver.ts,63,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/auth/auth.resolver.ts,70,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/auth/auth.resolver.ts,83,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/file/file.controller.ts,49,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/file/file.resolver.ts,29,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/file/file.resolver.ts,45,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/invite/invite.controller.ts,14,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/invite/invite.resolver.ts,23,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/link/link.resolver.ts,29,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/paste/paste.resolver.ts,27,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/paste/paste.resolver.ts,49,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/user/user.resolver.ts,40,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/user/user.resolver.ts,112,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/user/user.resolver.ts,129,
+@nestjs/core,NEST-GUARD-001,Passed,packages/api/src/modules/user/user.resolver.ts,140,
+@nestjs/core,NEST-GUARD-002,Open,packages/api/src/main.ts,27,Unproven argument context
+@nestjs/jwt,NEST-JWT-001,Open,packages/api/src/modules/auth/auth.service.ts,69,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-002,Passed,packages/api/src/modules/auth/auth.module.ts,16,
+@nestjs/jwt,NEST-JWT-004,Not applicable,packages/api/src/modules/auth/auth.service.ts,69,
+@nestjs/jwt,NEST-JWT-004,Not applicable,packages/api/src/modules/auth/auth.service.ts,80,
+@nestjs/jwt,NEST-JWT-006,Open,packages/api/src/modules/auth/auth.module.ts,16,Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider
+@mikro-orm/nestjs,NEST-MIKRO-001,Open,packages/api/src/modules/app.module.ts,22,Unresolved argument of @mikro-orm/nestjs#MikroOrmModule.forRoot
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/auth/auth.resolver.ts,16,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/auth/auth.service.ts,56,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/auth/strategies/jwt.strategy.ts,20,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/file/file.controller.ts,29,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/file/file.resolver.ts,20,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/file/file.service.ts,29,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/invite/invite.resolver.ts,13,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/invite/invite.service.ts,12,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/invite/invite.service.ts,13,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/link/link.resolver.ts,15,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/link/link.service.ts,11,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/paste/paste.resolver.ts,18,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/paste/paste.service.ts,10,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/storage/storage.service.ts,29,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/thumbnail/thumbnail.service.ts,26,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/thumbnail/thumbnail.service.ts,27,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.controller.ts,18,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.controller.ts,19,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.controller.ts,20,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.controller.ts,21,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.resolver.ts,24,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.resolver.ts,25,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.resolver.ts,26,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.resolver.ts,27,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.service.ts,34,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.service.ts,35,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.service.ts,37,
+@mikro-orm/nestjs,NEST-MIKRO-002,Passed,packages/api/src/modules/user/user.service.ts,38,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/app.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/app.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/app.module.ts,31,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,32,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,33,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,34,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,35,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,36,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,37,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,38,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/app.module.ts,39,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/auth/auth.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/file/file.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/file/file.module.ts,16,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/file/file.module.ts,17,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/file/file.module.ts,18,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/file/file.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/host/host.module.ts,6,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/invite/invite.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/link/link.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/paste/paste.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/storage/storage.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/user/user.module.ts,18,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/user/user.module.ts,19,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/user/user.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,packages/api/src/modules/user/user.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,packages/api/src/modules/user/user.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/app.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/app.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/app.module.ts,31,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,32,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,33,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,34,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,35,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,36,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,37,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,38,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/app.module.ts,39,
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/auth/auth.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/file/file.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/file/file.module.ts,16,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/file/file.module.ts,17,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/file/file.module.ts,18,
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/file/file.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/host/host.module.ts,6,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/invite/invite.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/link/link.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/paste/paste.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/storage/storage.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/user/user.module.ts,18,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/user/user.module.ts,19,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/user/user.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,packages/api/src/modules/user/user.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,packages/api/src/modules/user/user.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/app.module.ts,23,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/app.module.ts,30,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/app.module.ts,31,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,32,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,33,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,34,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,35,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,36,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,37,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,38,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/app.module.ts,39,
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/auth/auth.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/file/file.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/file/file.module.ts,16,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/file/file.module.ts,17,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/file/file.module.ts,18,
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/file/file.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/host/host.module.ts,6,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/invite/invite.module.ts,13,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/link/link.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/paste/paste.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/storage/storage.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/user/user.module.ts,18,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/user/user.module.ts,19,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/user/user.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,packages/api/src/modules/user/user.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,packages/api/src/modules/user/user.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/app.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/app.module.ts,30,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/app.module.ts,31,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,32,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,33,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,34,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,35,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,36,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,37,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,38,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/app.module.ts,39,
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/auth/auth.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/file/file.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/file/file.module.ts,16,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/file/file.module.ts,17,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/file/file.module.ts,18,
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/file/file.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/host/host.module.ts,6,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/invite/invite.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/link/link.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/paste/paste.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/storage/storage.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/user/user.module.ts,18,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/user/user.module.ts,19,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/user/user.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,packages/api/src/modules/user/user.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,packages/api/src/modules/user/user.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/app.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/app.module.ts,30,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/app.module.ts,31,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,32,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,33,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,34,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,35,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,36,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,37,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,38,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/app.module.ts,39,
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/auth/auth.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/file/file.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/file/file.module.ts,16,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/file/file.module.ts,17,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/file/file.module.ts,18,
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/file/file.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/host/host.module.ts,6,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/invite/invite.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/invite/invite.module.ts,13,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/link/link.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/link/link.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/paste/paste.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/paste/paste.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/storage/storage.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/thumbnail/thumbnail.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/user/user.module.ts,18,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/user/user.module.ts,19,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/user/user.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,packages/api/src/modules/user/user.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,packages/api/src/modules/user/user.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/app.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/auth/auth.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/auth/auth.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/auth/auth.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/auth/auth.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/file/file.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/file/file.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/host/host.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/invite/invite.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/invite/invite.module.ts,14,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/link/link.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/link/link.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/paste/paste.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/paste/paste.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/storage/storage.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/user/user.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,packages/api/src/modules/user/user.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,packages/api/src/modules/file/file.module.ts,21,
+@nestjs/core,NEST-MOD-007,Passed,packages/api/src/modules/invite/invite.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,packages/api/src/modules/link/link.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,packages/api/src/modules/paste/paste.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,12,
+@nestjs/core,NEST-MOD-007,Passed,packages/api/src/modules/user/user.module.ts,24,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/file/file.module.ts,23,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/host/host.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/invite/invite.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/link/link.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/storage/storage.module.ts,8,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/thumbnail/thumbnail.module.ts,14,
+@nestjs/core,NEST-MOD-008,Passed,packages/api/src/modules/user/user.module.ts,26,
+@nestjs/core,NEST-NODE-001,Passed,packages/api/package.json,1,
+@nestjs/passport,NEST-PASSPORT-001,Open,packages/api/src/modules/auth/strategies/jwt.strategy.ts,19,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/core,NEST-PIPE-002,Open,packages/api/src/main.ts,28,Unproven argument context
+@nestjs/core,NEST-REFLECTOR-002,Open,packages/api/src/modules/auth/guards/permission.guard.ts,17,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-VALIDATE-002,Passed,packages/api/src/main.ts,29,
+nodemailer,NODEMAILER-001,Passed,packages/api/package.json,1,
+nodemailer,NODEMAILER-002,Open,packages/api/src/helpers/send-mail.helper.ts,4,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,packages/api/src/helpers/send-mail.helper.ts,4,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,packages/api/src/helpers/send-mail.helper.ts,4,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-007,Open,packages/api/src/helpers/send-mail.helper.ts,4,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,packages/api/src/helpers/send-mail.helper.ts,4,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,packages/api/src/helpers/send-mail.helper.ts,4,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,packages/api/src/helpers/send-mail.helper.ts,4,A condition decides whether nodemailer#default.createTransport runs
+passport,PASSPORT-001,Passed,packages/api/package.json,1,
+react,REACT-005,Passed,packages/web/src/components/input/container.tsx,41,
+react,REACT-016,Passed,packages/web/src/components/embed/variants/embed-text.tsx,14,
+react,REACT-016,Passed,packages/web/src/components/page-loader.tsx,7,
+react,REACT-016,Passed,packages/web/src/components/toast/toast.tsx,64,
+react,REACT-016,Passed,packages/web/src/components/toast/toast.tsx,85,
+react,REACT-016,Passed,packages/web/src/containers/file-list/cards/file-card.tsx,47,
+react,REACT-016,Passed,packages/web/src/containers/login-form.tsx,46,
+react,REACT-016,Passed,packages/web/src/hooks/useOnClickOutside.tsx,4,
+react,REACT-016,Passed,packages/web/src/hooks/useQueryState.ts,27,
+react,REACT-016,Passed,packages/web/src/hooks/useUser.tsx,51,
+react,REACT-016,Passed,packages/web/src/pages/invite/@inviteToken/+Page.tsx,42,
+react,REACT-016,Passed,packages/web/src/pages/login/+Page.tsx,8,
+react,REACT-016,Passed,packages/web/src/pages/paste/@pasteId/+Page.tsx,61,
+react,REACT-016,Passed,packages/web/src/pages/paste/@pasteId/+Page.tsx,74,
+react,REACT-016,Passed,packages/web/src/pages/upload/+Page.tsx,55,
+react,REACT-017,Passed,packages/web/src/components/avatar.tsx,14,
+react,REACT-017,Passed,packages/web/src/components/time.tsx,15,
+react,REACT-017,Passed,packages/web/src/components/warning.tsx,16,
+react,REACT-017,Passed,packages/web/src/containers/file-list/cards/file-card.tsx,34,
+react,REACT-017,Passed,packages/web/src/containers/signup-form.tsx,21,
+react,REACT-017,Passed,packages/web/src/pages/dashboard/preferences/mfa/+Page.tsx,40,
+react,REACT-017,Passed,packages/web/src/renderer/useServerClient.ts,23,
+react,REACT-018,Passed,packages/web/src/components/avatar.tsx,14,
+react,REACT-018,Passed,packages/web/src/components/embed/variants/embed-text.tsx,14,
+react,REACT-018,Passed,packages/web/src/components/page-loader.tsx,7,
+react,REACT-018,Passed,packages/web/src/components/time.tsx,15,
+react,REACT-018,Passed,packages/web/src/components/toast/toast.tsx,64,
+react,REACT-018,Passed,packages/web/src/components/toast/toast.tsx,85,
+react,REACT-018,Passed,packages/web/src/components/warning.tsx,16,
+react,REACT-018,Passed,packages/web/src/containers/file-list/cards/file-card.tsx,34,
+react,REACT-018,Passed,packages/web/src/containers/file-list/cards/file-card.tsx,47,
+react,REACT-018,Passed,packages/web/src/containers/login-form.tsx,40,
+react,REACT-018,Passed,packages/web/src/containers/login-form.tsx,46,
+react,REACT-018,Passed,packages/web/src/containers/signup-form.tsx,21,
+react,REACT-018,Passed,packages/web/src/hooks/useErrorMutation.ts,18,
+react,REACT-018,Passed,packages/web/src/hooks/useOnClickOutside.tsx,4,
+react,REACT-018,Passed,packages/web/src/hooks/useQueryState.ts,27,
+react,REACT-018,Passed,packages/web/src/hooks/useUser.tsx,51,
+react,REACT-018,Passed,packages/web/src/pages/dashboard/preferences/mfa/+Page.tsx,40,
+react,REACT-018,Passed,packages/web/src/pages/dashboard/preferences/mfa/+Page.tsx,48,
+react,REACT-018,Passed,packages/web/src/pages/dashboard/preferences/mfa/+Page.tsx,58,
+react,REACT-018,Passed,packages/web/src/pages/invite/@inviteToken/+Page.tsx,42,
+react,REACT-018,Passed,packages/web/src/pages/login/+Page.tsx,8,
+react,REACT-018,Passed,packages/web/src/pages/paste/@pasteId/+Page.tsx,61,
+react,REACT-018,Passed,packages/web/src/pages/paste/@pasteId/+Page.tsx,74,
+react,REACT-018,Passed,packages/web/src/pages/upload/+Page.tsx,55,
+react,REACT-018,Passed,packages/web/src/renderer/useServerClient.ts,23,
+vite,VITE-005,Passed,packages/web/package.json,1,
+@vitejs/plugin-react,VITE-REACT-001,Passed,packages/web/package.json,1,
+@vitejs/plugin-react,VITE-REACT-002,Passed,packages/web/vite.config.ts,17,
+@vitejs/plugin-react,VITE-REACT-003,Passed,packages/web/vite.config.ts,17,
+@vitejs/plugin-react,VITE-REACT-004,Passed,packages/web/vite.config.ts,17,
+@vitejs/plugin-react,VITE-REACT-005,Passed,packages/web/vite.config.ts,17,
+@vitejs/plugin-react,VITE-REACT-006,Passed,packages/web/vite.config.ts,17,
+@vitejs/plugin-react,VITE-REACT-007,Not applicable,packages/web/vite.config.ts,17,
+vitest,VITEST-007,Passed,packages/api/package.json,1,
+zod,ZOD-001,Passed,packages/api/src/config.ts,52,
+zod,ZOD-015,Passed,packages/api/src/config.ts,21,
+zod,ZOD-015,Passed,packages/api/src/config.ts,23,
+zod,ZOD-015,Passed,packages/api/src/config.ts,56,
+zod,ZOD-031,Passed,packages/api/src/config.ts,21,
+zod,ZOD-031,Passed,packages/api/src/config.ts,24,
+zod,ZOD-031,Passed,packages/api/src/config.ts,54,
+zod,ZOD-031,Passed,packages/api/src/config.ts,56,
+zod,ZOD-031,Passed,packages/api/src/config.ts,61,
+zod,ZOD-031,Passed,packages/api/src/config.ts,67,
+zod,ZOD-056,Passed,packages/api/src/config.ts,16,
+zod,ZOD-056,Passed,packages/api/src/config.ts,17,
+zod,ZOD-056,Passed,packages/api/src/config.ts,18,
+zod,ZOD-056,Passed,packages/api/src/config.ts,19,
+zod,ZOD-056,Passed,packages/api/src/config.ts,20,
+zod,ZOD-056,Passed,packages/api/src/config.ts,21,
+zod,ZOD-056,Passed,packages/api/src/config.ts,21,
+zod,ZOD-056,Passed,packages/api/src/config.ts,21,
+zod,ZOD-056,Passed,packages/api/src/config.ts,22,
+zod,ZOD-056,Passed,packages/api/src/config.ts,24,
+zod,ZOD-056,Passed,packages/api/src/config.ts,24,
+zod,ZOD-056,Passed,packages/api/src/config.ts,27,
+zod,ZOD-056,Passed,packages/api/src/config.ts,30,
+zod,ZOD-056,Passed,packages/api/src/config.ts,31,
+zod,ZOD-056,Passed,packages/api/src/config.ts,32,
+zod,ZOD-056,Passed,packages/api/src/config.ts,33,
+zod,ZOD-056,Passed,packages/api/src/config.ts,35,
+zod,ZOD-056,Passed,packages/api/src/config.ts,36,
+zod,ZOD-056,Passed,packages/api/src/config.ts,39,
+zod,ZOD-056,Passed,packages/api/src/config.ts,40,
+zod,ZOD-056,Passed,packages/api/src/config.ts,41,
+zod,ZOD-056,Passed,packages/api/src/config.ts,44,
+zod,ZOD-056,Passed,packages/api/src/config.ts,46,
+zod,ZOD-056,Passed,packages/api/src/config.ts,47,
+zod,ZOD-056,Passed,packages/api/src/config.ts,48,
+zod,ZOD-056,Passed,packages/api/src/config.ts,51,
+zod,ZOD-056,Passed,packages/api/src/config.ts,52,
+zod,ZOD-056,Passed,packages/api/src/config.ts,56,
+zod,ZOD-056,Passed,packages/api/src/config.ts,56,
+zod,ZOD-056,Passed,packages/api/src/config.ts,57,
+zod,ZOD-056,Passed,packages/api/src/config.ts,58,
+zod,ZOD-056,Passed,packages/api/src/config.ts,63,
+zod,ZOD-056,Passed,packages/api/src/config.ts,67,
+zod,ZOD-056,Passed,packages/api/src/config.ts,68,
+zustand,ZUSTAND-001,Passed,packages/web/package.json,1,
+zustand,ZUSTAND-003,Passed,packages/web/src/components/toast/store.ts,25,
+zustand,ZUSTAND-004,Passed,packages/web/src/components/toast/store.ts,25,

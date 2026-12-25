@@ -15,7 +15,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,85,Cannot verify @aws-sdk/client-s3#PutBucketVersioningCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,148,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,165,Cannot verify @aws-sdk/client-s3#ListObjectVersionsCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,168,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,168,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-aws-localstack.integration.test.mjs,172,Cannot verify @aws-sdk/client-s3#DeleteBucketCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-composition.e2e.integration.test.mjs,70,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,tests/shared-event-audit-aws-composition.e2e.integration.test.mjs,73,Cannot verify @aws-sdk/client-s3#PutBucketVersioningCommand Bucket
@@ -33,7 +33,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3Service.ts,128,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/Shared/Aws/AwsS3Service.ts,149,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Passed,tests/shared-aws-localstack.integration.test.mjs,148,
-@aws-sdk/client-s3,AWS-S3-005,Open,tests/shared-aws-localstack.integration.test.mjs,168,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,tests/shared-aws-localstack.integration.test.mjs,168,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-007,Open,src/Shared/Aws/AwsClientFactory.ts,27,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
 @aws-sdk/client-s3,AWS-S3-007,Passed,src/Shared/Aws/AwsTenantObjectStorageFactory.ts,80,
 @aws-sdk/client-s3,AWS-S3-008,Open,src/Shared/Aws/AwsClientFactory.ts,27,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
@@ -1385,19 +1385,19 @@ mongoose,MONGOOSE-012,Passed,tests/shared-event-inbox-cutover.integration.test.m
 @nestjs/websockets,NEST-WS-006,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,28,
 @nestjs/websockets,NEST-WS-006,Passed,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,71,
 nodemailer,NODEMAILER-002,Passed,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
-nodemailer,NODEMAILER-002,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Unresolved argument of nodemailer#default.createTransport
+nodemailer,NODEMAILER-002,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-003,Not applicable,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
-nodemailer,NODEMAILER-003,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport SES.ses
+nodemailer,NODEMAILER-003,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-004,Not applicable,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
-nodemailer,NODEMAILER-004,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-004,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-007,Passed,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
-nodemailer,NODEMAILER-007,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport pool
+nodemailer,NODEMAILER-007,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-008,Not applicable,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
-nodemailer,NODEMAILER-008,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-008,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-009,Open,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-009,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-009,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-010,Passed,src/Modules/Notification/Infrastructure/Providers/SmtpNotificationProvider.ts,25,
-nodemailer,NODEMAILER-010,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,Cannot verify nodemailer#default.createTransport tls
+nodemailer,NODEMAILER-010,Open,src/Shared/Monitoring/InfrastructureStatus.service.ts,346,A condition decides whether nodemailer#default.createTransport runs
 rxjs,RXJS-011,Failed,src/Shared/Interceptors/Transform.interceptor.ts,3,
 socket.io,SOCKETIO-001,Open,src/Modules/Support/Infrastructure/Gateways/Support.gateway.ts,90,Unresolved argument of socket.io#Server
 zod,ZOD-001,Passed,src/Shared/EventAudit/Contracts/AuditRecord.ts,26,

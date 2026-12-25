@@ -29,7 +29,8 @@
         "id": "BETTER-AUTH-001",
         "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473",
         "requirement": "The in-core oidcProvider plugin was removed from better-auth/plugins in 1.7 (absent from src/plugins/index.ts); it must be replaced with oauthProvider from @better-auth/oauth-provider.",
-        "fix": "Remove the better-auth/plugins oidcProvider import and configure oauthProvider() from @better-auth/oauth-provider instead."
+        "fix": "Remove the better-auth/plugins oidcProvider import and configure oauthProvider() from @better-auth/oauth-provider instead.",
+        "since": "1.7.0"
       }
     },
     {
@@ -45,7 +46,8 @@
         "id": "BETTER-AUTH-002",
         "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481",
         "requirement": "The in-core mcp plugin moved from better-auth to @better-auth/mcp in 1.7 (absent from src/plugins/index.ts).",
-        "fix": "Install @better-auth/mcp and import the MCP helpers from @better-auth/mcp alongside @better-auth/oauth-provider."
+        "fix": "Install @better-auth/mcp and import the MCP helpers from @better-auth/mcp alongside @better-auth/oauth-provider.",
+        "since": "1.7.0"
       }
     },
     {
@@ -137,7 +139,8 @@
         "id": "BETTER-AUTH-006",
         "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219",
         "requirement": "genericOAuthClient() was removed from better-auth/client/plugins in 1.7 (absent from src/client/plugins/index.ts); use the standard social client APIs instead.",
-        "fix": "Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial()."
+        "fix": "Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial().",
+        "since": "1.7.0"
       }
     },
     {

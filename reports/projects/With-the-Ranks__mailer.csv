@@ -3,7 +3,7 @@ ai,AI-SDK-001,Not applicable,package.json,1,
 bullmq,BULLMQ-001,Not applicable,package.json,1,
 bullmq,BULLMQ-002,Not applicable,lib/queue/email-queue.ts,59,
 bullmq,BULLMQ-003,Not applicable,lib/queue/email-queue.ts,331,
-date-fns,DATEFNS-010,Open,lib/actions/invitation.ts,73,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-010,Open,lib/actions/invitation.ts,73,A condition decides whether date-fns#addDays runs
 ioredis,IOREDIS-004,Not applicable,package.json,1,
 ioredis,IOREDIS-009,Not applicable,lib/queue/email-queue.ts,54,
 ioredis,IOREDIS-009,Not applicable,lib/queue/email-queue.ts,326,
@@ -1717,17 +1717,17 @@ next,NEXT-RENDER-001,Open,app/[domain]/[slug]/page.tsx,42,Unresolved return for 
 next,NEXT-RENDER-001,Open,app/[domain]/page.tsx,10,Unresolved return for generateStaticParams
 next,NEXT-RENDER-001,Open,app/docs/[...slug]/page.tsx,39,Unresolved return for generateStaticParams
 next,NEXT-REVALIDATE-001,Passed,lib/actions/index.ts,372,
-next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,377,Unresolved argument of next/cache#revalidateTag
+next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,377,A condition decides whether next/cache#revalidateTag runs
 next,NEXT-REVALIDATE-001,Passed,lib/actions/index.ts,403,
-next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,408,Unresolved argument of next/cache#revalidateTag
+next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,408,A condition decides whether next/cache#revalidateTag runs
 next,NEXT-REVALIDATE-001,Passed,lib/actions/index.ts,533,
 next,NEXT-REVALIDATE-001,Passed,lib/actions/index.ts,537,
-next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,542,Unresolved argument of next/cache#revalidateTag
-next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,543,Unresolved argument of next/cache#revalidateTag
+next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,542,A condition decides whether next/cache#revalidateTag runs
+next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,543,A condition decides whether next/cache#revalidateTag runs
 next,NEXT-REVALIDATE-001,Passed,lib/actions/index.ts,594,
 next,NEXT-REVALIDATE-001,Passed,lib/actions/index.ts,598,
-next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,605,Unresolved argument of next/cache#revalidateTag
-next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,606,Unresolved argument of next/cache#revalidateTag
+next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,605,A condition decides whether next/cache#revalidateTag runs
+next,NEXT-REVALIDATE-001,Open,lib/actions/index.ts,606,A condition decides whether next/cache#revalidateTag runs
 next,NEXT-RSC-001,Open,app/[domain]/[slug]/not-found.tsx,1,
 next,NEXT-RSC-001,Open,app/[domain]/[slug]/opengraph-image.tsx,1,
 next,NEXT-RSC-001,Open,app/[domain]/[slug]/page.tsx,1,Unresolved nested view calls
@@ -1933,93 +1933,93 @@ next,NEXT-RUNTIME-001,Not applicable,app/api/unsubscribe/route.ts,15,
 next,NEXT-RUNTIME-001,Not applicable,app/api/unsubscribe/route.ts,80,
 next,NEXT-RUNTIME-001,Open,app/api/upload/route.ts,24,Unresolved entry mode
 next,NEXT-RUNTIME-001,Not applicable,app/api/verify-email/route.ts,7,
-next,NEXT-RUNTIME-002,Open,app/[domain]/[slug]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[domain]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/[domain]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/2fa/disable/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/2fa/setup/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/2fa/status/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/2fa/verify/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/analytics-details/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/audience-list/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/auth/[...nextauth]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/auto-signin/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/check-pending-invite/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/contacts/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/contacts/bulk-delete/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/contacts/bulk-import/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/contacts/by-segment/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/contacts/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/cron/email-queue/route.ts,8,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/custom-fields/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/custom-fields/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/dashboard-stats/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/domain/[slug]/verify/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/email-events/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/email-stats/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/email/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/email/[id]/unschedule/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/emails/preview/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/migrate/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/onboarding-state/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/organization/switch/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/password/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/queue-stats/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/resend-verification/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/resend-webhook/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/search/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/segments/[id]/count/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/segments/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/segments/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/ses-stats/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/ses-webhook/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/signup-forms/[id]/fields/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/signup-forms/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/signup-forms/[id]/submit/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/signup-forms/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/suppression/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/unsubscribe/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/upload/route.ts,6,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/api/verify-email/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(auth)/accept-invite/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(auth)/auto-signin/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(auth)/forgot-password/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(auth)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(auth)/login/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(auth)/register/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/audience/[id]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/audience/[id]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/[id]/analytics/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/[id]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/[id]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/create/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/analytics/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/audience/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/audience/suppression/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/segments/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/domains/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/members/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/queue/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/signup-forms/[formId]/edit/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/signup-forms/edit/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/signup-forms/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/segments/[id]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/segments/[id]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/settings/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/signup-forms/[slug]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/app/unsubscribe/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/docs/[...slug]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/docs/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/docs/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/home/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,app/unsubscribe/page.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,app/[domain]/[slug]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[domain]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/[domain]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/2fa/disable/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/2fa/setup/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/2fa/status/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/2fa/verify/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/analytics-details/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/audience-list/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/auth/[...nextauth]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/auto-signin/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/check-pending-invite/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/contacts/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/contacts/bulk-delete/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/contacts/bulk-import/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/contacts/by-segment/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/contacts/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/cron/email-queue/route.ts,8,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/custom-fields/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/custom-fields/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/dashboard-stats/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/domain/[slug]/verify/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/email-events/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/email-stats/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/email/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/email/[id]/unschedule/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/emails/preview/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/migrate/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/onboarding-state/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/organization/switch/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/password/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/queue-stats/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/resend-verification/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/resend-webhook/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/search/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/segments/[id]/count/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/segments/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/segments/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/ses-stats/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/ses-webhook/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/signup-forms/[id]/fields/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/signup-forms/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/signup-forms/[id]/submit/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/signup-forms/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/suppression/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/unsubscribe/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/upload/route.ts,6,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/api/verify-email/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(auth)/accept-invite/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(auth)/auto-signin/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(auth)/forgot-password/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(auth)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(auth)/login/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(auth)/register/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/audience/[id]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/audience/[id]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/[id]/analytics/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/[id]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/[id]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/email/create/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/analytics/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/audience/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/audience/suppression/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/segments/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/domains/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/members/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/settings/queue/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/signup-forms/[formId]/edit/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/signup-forms/edit/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/organization/[id]/signup-forms/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/segments/[id]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/segments/[id]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/(dashboard)/settings/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/signup-forms/[slug]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/app/unsubscribe/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/docs/[...slug]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/docs/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/docs/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/home/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,app/unsubscribe/page.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,app/[domain]/[slug]/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/[domain]/layout.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/[domain]/page.tsx,1,
@@ -2083,15 +2083,15 @@ pg,PG-003,Passed,package.json,1,
 @prisma/client,PRISMA-001,Passed,app/api/signup-forms/[id]/fields/route.ts,105,
 @prisma/client,PRISMA-001,Passed,lib/actions/audience-list.ts,177,
 @prisma/client,PRISMA-006,Passed,package.json,1,
-@prisma/client,PRISMA-011,Open,lib/prisma.ts,17,Unresolved argument of @prisma/client#PrismaClient
-@prisma/client,PRISMA-012,Open,lib/prisma.ts,17,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
-@prisma/client,PRISMA-015,Open,lib/prisma.ts,17,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
-@prisma/client,PRISMA-016,Open,lib/prisma.ts,17,Cannot verify @prisma/client#PrismaClient comments
-@prisma/client,PRISMA-017,Open,lib/prisma.ts,17,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
-@prisma/client,PRISMA-018,Open,lib/prisma.ts,17,Cannot verify @prisma/client#PrismaClient accelerateUrl
-@prisma/client,PRISMA-019,Open,lib/prisma.ts,17,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-011,Open,lib/prisma.ts,17,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-012,Open,lib/prisma.ts,17,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-015,Open,lib/prisma.ts,17,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-016,Open,lib/prisma.ts,17,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-017,Open,lib/prisma.ts,17,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-018,Open,lib/prisma.ts,17,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-019,Open,lib/prisma.ts,17,A condition decides whether @prisma/client#PrismaClient runs
 react,REACT-001,Passed,lib/actions/auth.ts,71,
-react,REACT-001,Open,lib/actions/invitation.ts,96,Unresolved argument of react#default.createElement
+react,REACT-001,Open,lib/actions/invitation.ts,96,A condition decides whether react#default.createElement runs
 react,REACT-001,Passed,lib/auth.ts,208,
 react,REACT-001,Passed,lib/auth.ts,242,
 react,REACT-005,Passed,components/email-wizard/wizard-context.tsx,196,
@@ -2407,11 +2407,11 @@ react,REACT-018,Passed,lib/hooks/use-window-size.ts,12,
 resend,RESEND-001,Passed,package.json,1,
 resend,RESEND-002,Passed,lib/actions/send-email.ts,229,
 resend,RESEND-002,Not applicable,lib/email-providers/resend.ts,66,
-resend,RESEND-004,Open,lib/actions/index.ts,146,Unresolved argument of resend#Resend
+resend,RESEND-004,Open,lib/actions/index.ts,146,A condition decides whether resend#Resend runs
 resend,RESEND-004,Open,lib/actions/send-email.ts,219,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,lib/actions/send-email.ts,670,Unresolved argument of resend#Resend
 resend,RESEND-004,Open,lib/email-providers/resend.ts,26,Unresolved argument of resend#Resend
-resend,RESEND-005,Open,lib/actions/send-email.ts,229,Cannot verify resend#Resend idempotencyKey
+resend,RESEND-005,Open,lib/actions/send-email.ts,229,A condition decides whether resend#Resend runs
 resend,RESEND-005,Open,lib/email-providers/resend.ts,66,Cannot verify resend#Resend idempotencyKey
 react-hook-form,RHF-004,Passed,package.json,1,
 react-hook-form,RHF-005,Passed,components/public-signup-form.tsx,147,

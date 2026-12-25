@@ -5,7 +5,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,scripts/adversarial-rehearsal/rehearse.ts,1031,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,scripts/adversarial-rehearsal/rehearse.ts,1063,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,scripts/adversarial-rehearsal/rehearse.ts,1124,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,scripts/adversarial-rehearsal/rehearse.ts,1719,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,scripts/adversarial-rehearsal/rehearse.ts,1719,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,scripts/operations-rehearsal/stack.ts,1150,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/file-assets/services/quarantine-storage.service.ts,102,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/file-assets/services/quarantine-storage.service.ts,190,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
@@ -20,7 +20,7 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/adversarial-rehearsal/rehearse.ts,1031,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/adversarial-rehearsal/rehearse.ts,1063,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/adversarial-rehearsal/rehearse.ts,1124,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,scripts/adversarial-rehearsal/rehearse.ts,1719,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,scripts/adversarial-rehearsal/rehearse.ts,1719,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/file-assets/services/quarantine-storage.service.ts,102,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/fleet/chat/transcripts/chat-export-storage.service.ts,57,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/shared/utilities/bucket-object.utility.ts,30,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
@@ -205,9 +205,9 @@ jsonwebtoken,JWT-001,Passed,scripts/load-rehearsal/rehearse.ts,631,
 jsonwebtoken,JWT-001,Passed,src/auth/jwt.strategy.spec.ts,75,
 jsonwebtoken,JWT-002,Open,scripts/load-rehearsal/rehearse.ts,631,Unresolved argument of jsonwebtoken#default.sign
 jsonwebtoken,JWT-002,Open,src/auth/jwt.strategy.spec.ts,75,Unresolved argument of jsonwebtoken#sign
-jsonwebtoken,JWT-003,Open,src/auth/user-id.middleware.ts,92,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-003,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-003,Open,src/user-refresh-token/user-refresh-token.service.ts,56,Unresolved argument of jsonwebtoken#verify
-jsonwebtoken,JWT-004,Open,src/auth/user-id.middleware.ts,92,Unresolved argument of jsonwebtoken#verify
+jsonwebtoken,JWT-004,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-004,Not applicable,src/user-refresh-token/user-refresh-token.service.ts,56,
 jsonwebtoken,JWT-005,Passed,package.json,1,
 jsonwebtoken,JWT-006,Passed,scripts/load-rehearsal/rehearse.ts,631,
@@ -216,23 +216,23 @@ jsonwebtoken,JWT-007,Passed,scripts/load-rehearsal/rehearse.ts,631,
 jsonwebtoken,JWT-007,Passed,src/auth/jwt.strategy.spec.ts,75,
 jsonwebtoken,JWT-008,Passed,scripts/load-rehearsal/rehearse.ts,631,
 jsonwebtoken,JWT-008,Passed,src/auth/jwt.strategy.spec.ts,75,
-jsonwebtoken,JWT-009,Open,src/auth/user-id.middleware.ts,92,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-009,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-009,Passed,src/user-refresh-token/user-refresh-token.service.ts,56,
-jsonwebtoken,JWT-010,Open,src/auth/user-id.middleware.ts,92,Cannot verify jsonwebtoken#verify nonce
+jsonwebtoken,JWT-010,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-010,Not applicable,src/user-refresh-token/user-refresh-token.service.ts,56,
 jsonwebtoken,JWT-011,Passed,scripts/load-rehearsal/rehearse.ts,631,
 jsonwebtoken,JWT-011,Passed,src/auth/jwt.strategy.spec.ts,75,
 jsonwebtoken,JWT-012,Passed,scripts/load-rehearsal/rehearse.ts,631,
 jsonwebtoken,JWT-012,Passed,src/auth/jwt.strategy.spec.ts,75,
-jsonwebtoken,JWT-013,Open,src/auth/user-id.middleware.ts,92,Cannot verify jsonwebtoken#verify clockTimestamp
+jsonwebtoken,JWT-013,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-013,Passed,src/user-refresh-token/user-refresh-token.service.ts,56,
-jsonwebtoken,JWT-014,Open,src/auth/user-id.middleware.ts,92,Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes
+jsonwebtoken,JWT-014,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-014,Passed,src/user-refresh-token/user-refresh-token.service.ts,56,
 jsonwebtoken,JWT-015,Passed,scripts/load-rehearsal/rehearse.ts,631,
 jsonwebtoken,JWT-015,Passed,src/auth/jwt.strategy.spec.ts,75,
-jsonwebtoken,JWT-016,Open,src/auth/user-id.middleware.ts,92,Cannot verify jsonwebtoken#verify algorithms
+jsonwebtoken,JWT-016,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-016,Passed,src/user-refresh-token/user-refresh-token.service.ts,56,
-jsonwebtoken,JWT-017,Open,src/auth/user-id.middleware.ts,92,"Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore"
+jsonwebtoken,JWT-017,Open,src/auth/user-id.middleware.ts,92,A condition decides whether jsonwebtoken#verify runs
 jsonwebtoken,JWT-017,Passed,src/user-refresh-token/user-refresh-token.service.ts,56,
 multer,MULTER-001,Passed,package.json,1,
 @nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
@@ -616,11 +616,11 @@ multer,MULTER-001,Passed,package.json,1,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-assets/estate/image-inventory.service.ts,102,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-assets/publication/publication-pause.service.ts,87,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-assets/services/asset-publication-queue.service.ts,42,
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/file-scanning/rescan/rescan-campaign.service.ts,131,"Unproven registration of ""file-rescan"" in RescanCampaignService"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-scanning/rescan/rescan-campaign.service.ts,131,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-scanning/services/scan-diagnostics.service.ts,97,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-scanning/services/scan-request-producer.service.ts,107,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-scanning/services/scan-requeue.service.ts,93,
-@nestjs/bullmq,NEST-QUEUE-004,Open,src/file-scanning/services/scan-requeue.service.ts,94,"Unproven registration of ""file-scan-verdict"" in ScanRequeueService"
+@nestjs/bullmq,NEST-QUEUE-004,Passed,src/file-scanning/services/scan-requeue.service.ts,94,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/fleet/chat/transcripts/chat-transcript.service.ts,129,
 @nestjs/bullmq,NEST-QUEUE-004,Passed,src/fleet/projection/services/roster-replay-queue.service.ts,49,
 @nestjs/bullmq,NEST-QUEUE-005,Passed,scripts/replay-fleet-rosters.ts,52,
@@ -2028,8 +2028,32 @@ typeorm,TYPEORM-010,Open,src/notification/email/notification-email-outbox.utilit
 typeorm,TYPEORM-010,Open,src/notification/email/notification-email.service.ts,250,Unresolved argument of typeorm#EntityManager
 typeorm,TYPEORM-010,Open,src/notification/email/notification-email.service.ts,362,Unresolved argument of typeorm#EntityManager
 typeorm,TYPEORM-010,Open,src/storytime/social/storytime-reaction.service.ts,224,Unresolved argument of typeorm#EntityManager
-typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,371,Unresolved argument of typeorm#DataSource
-typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,436,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,config/typeorm.datasource.ts,64,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,365,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,371,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,380,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,384,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,390,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,394,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,401,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,405,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,409,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,414,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,436,A condition decides whether typeorm#DataSource runs
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,461,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,557,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,584,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,908,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,912,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,916,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,919,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,923,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,927,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,931,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,936,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,947,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,953,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,scripts/chat-socket-rehearsal/rehearse.ts,957,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-011,Open,scripts/e2e-actors.ts,175,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-011,Open,scripts/e2e-actors.ts,314,Unresolved argument of typeorm#DataSource
 typeorm,TYPEORM-011,Open,scripts/e2e-actors.ts,333,Unresolved argument of typeorm#DataSource
@@ -2138,27 +2162,3 @@ typeorm,TYPEORM-013,Open,config/typeorm.datasource.ts,73,Unresolved argument of 
 typeorm,TYPEORM-013,Passed,scripts/chat-socket-rehearsal/rehearse.ts,327,
 typeorm,TYPEORM-013,Passed,scripts/e2e-fleet-support.ts,125,
 typeorm,TYPEORM-013,Passed,scripts/operations-rehearsal/stack.ts,508,
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld
-typeorm,TYPEORM-011,Failed,,,location withheld

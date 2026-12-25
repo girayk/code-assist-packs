@@ -1,13 +1,13 @@
 # w3nest/webpm-externals
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported 5 warnings. The review gave each of them a verdict: 1 right, 4 unclear.
 
 | | |
 |---|---|
 | Project | [w3nest/webpm-externals](https://github.com/w3nest/webpm-externals) |
 | Commit | [`9072586`](https://github.com/w3nest/webpm-externals/tree/90725861e2edca2ab26be32ad44cc163eda898bc) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 314 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [w3nest__webpm-externals.csv](w3nest__webpm-externals.c
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.5.6, 7.8.1, 7.8.2 |
-| Review | Not reviewed |
+| Review | Unclear: 4, Confirmed by a script: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -44,11 +44,11 @@ Every check is listed in [w3nest__webpm-externals.csv](w3nest__webpm-externals.c
 <details>
 <summary>All 5 places</summary>
 
-- [rxjs/7.5.6/src/index.ts:2](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.5.6/src/index.ts#L2)
-- [rxjs/7.5.6/src/index.ts:4](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.5.6/src/index.ts#L4)
-- [rxjs/7.8.1/src/index.ts:7](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.8.1/src/index.ts#L7)
-- [rxjs/7.8.1/src/tests/common.ts:10](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.8.1/src/tests/common.ts#L10)
-- [rxjs/7.8.2/src/operators.ts:1](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.8.2/src/operators.ts#L1)
+- [rxjs/7.5.6/src/index.ts:2](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.5.6/src/index.ts#L2): unclear. The whole module is re-exported or loaded as a namespace on purpose.
+- [rxjs/7.5.6/src/index.ts:4](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.5.6/src/index.ts#L4): unclear. The whole module is re-exported or loaded as a namespace on purpose.
+- [rxjs/7.8.1/src/index.ts:7](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.8.1/src/index.ts#L7): unclear. The whole module is re-exported or loaded as a namespace on purpose.
+- [rxjs/7.8.1/src/tests/common.ts:10](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.8.1/src/tests/common.ts#L10): right
+- [rxjs/7.8.2/src/operators.ts:1](https://github.com/w3nest/webpm-externals/blob/90725861e2edca2ab26be32ad44cc163eda898bc/rxjs/7.8.2/src/operators.ts#L1): unclear. The whole module is re-exported or loaded as a namespace on purpose.
 
 </details>
 
@@ -87,7 +87,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/w3nest/webpm-externals.git

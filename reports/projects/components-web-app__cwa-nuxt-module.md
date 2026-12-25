@@ -6,8 +6,8 @@ The scan reported no problems. 76 of the 4,296 checks stayed open.
 |---|---|
 | Project | [components-web-app/cwa-nuxt-module](https://github.com/components-web-app/cwa-nuxt-module), "Components Web Apps Nuxt Module. UI for creating component-driven web apps with the API Components Bundle" |
 | Commit | [`bcf6255`](https://github.com/components-web-app/cwa-nuxt-module/tree/bcf625552eafb0e558d9ecfc19e61d330680195d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,078 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 76 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 64 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **76** | |
 
 <details>
@@ -71,20 +72,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 29 | `VUE-008` | [src/runtime/admin/resource-stack-manager.ts:74](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/admin/resource-stack-manager.ts#L74) | Unresolved argument of vue#watch |
 | 30 | `VUE-008` | [src/runtime/admin/resource-stack-manager.ts:75](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/admin/resource-stack-manager.ts#L75) | Unresolved argument of vue#watch |
 | 31 | `VUE-008` | [src/runtime/admin/resource-stack-manager.ts:76](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/admin/resource-stack-manager.ts#L76) | Unresolved argument of vue#watch |
-| 32 | `VUE-008` | [src/runtime/api/mercure/mercure-client.ts:324](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/api/mercure/mercure-client.ts#L324) | Unresolved argument of vue#watch |
-| 33 | `VUE-008` | [src/runtime/composables/cwa-collection-plugin.ts:92](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/composables/cwa-collection-plugin.ts#L92) | Unresolved argument of vue#watch |
-| 34 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:414](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L414) | Unresolved argument of vue#computed |
-| 35 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:417](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L417) | Unresolved argument of vue#computed |
-| 36 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:430](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L430) | Unresolved argument of vue#computed |
-| 37 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:437](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L437) | Unresolved argument of vue#computed |
-| 38 | `VUE-009` | [src/layer/\_composables/useSiteSettingsForm.ts:184](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useSiteSettingsForm.ts#L184) | Unresolved argument of vue#computed |
-| 39 | `VUE-009` | [src/layer/\_composables/useSiteSettingsForm.ts:192](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useSiteSettingsForm.ts#L192) | Unresolved argument of vue#computed |
-| 40 | `VUE-009` | [src/layer/\_composables/useSiteSettingsForm.ts:196](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useSiteSettingsForm.ts#L196) | Unresolved argument of vue#computed |
-| 41 | `VUE-009` | [src/runtime/composables/cwa-resource-model.ts:460](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/composables/cwa-resource-model.ts#L460) | Unresolved argument of vue#computed |
-| 42 | `VUE-009` | [src/runtime/composables/cwa-resource-model.ts:468](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/composables/cwa-resource-model.ts#L468) | Unresolved argument of vue#computed |
+| 32 | `VUE-008` | [src/runtime/api/mercure/mercure-client.ts:324](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/api/mercure/mercure-client.ts#L324) | A condition decides whether vue#watch runs |
+| 33 | `VUE-008` | [src/runtime/composables/cwa-collection-plugin.ts:92](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/composables/cwa-collection-plugin.ts#L92) | A condition decides whether vue#watch runs |
+| 34 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:414](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L414) | A condition decides whether vue#computed runs |
+| 35 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:417](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L417) | A condition decides whether vue#computed runs |
+| 36 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:430](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L430) | A condition decides whether vue#computed runs |
+| 37 | `VUE-009` | [src/layer/\_composables/useItemPage.ts:437](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.ts#L437) | A condition decides whether vue#computed runs |
+| 38 | `VUE-009` | [src/layer/\_composables/useSiteSettingsForm.ts:184](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useSiteSettingsForm.ts#L184) | A condition decides whether vue#computed runs |
+| 39 | `VUE-009` | [src/layer/\_composables/useSiteSettingsForm.ts:192](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useSiteSettingsForm.ts#L192) | A condition decides whether vue#computed runs |
+| 40 | `VUE-009` | [src/layer/\_composables/useSiteSettingsForm.ts:196](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useSiteSettingsForm.ts#L196) | A condition decides whether vue#computed runs |
+| 41 | `VUE-009` | [src/runtime/composables/cwa-resource-model.ts:460](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/composables/cwa-resource-model.ts#L460) | A condition decides whether vue#computed runs |
+| 42 | `VUE-009` | [src/runtime/composables/cwa-resource-model.ts:468](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/composables/cwa-resource-model.ts#L468) | A condition decides whether vue#computed runs |
 | 43 | `VUE-009` | [src/runtime/composables/cwa-resource-upload.spec.ts:211](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/composables/cwa-resource-upload.spec.ts#L211) | Unresolved argument of vue#computed |
 | 44 | `VUE-009` | [src/runtime/templates/components/main/\_parts/component-group-positions.spec.ts:348](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/templates/components/main/_parts/component-group-positions.spec.ts#L348) | Unresolved argument of vue#computed |
-| 45 | `VUE-009` | [src/runtime/templates/components/main/admin/resource-manager/\_parts/ComponentFocus.spec.ts:88](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/templates/components/main/admin/resource-manager/_parts/ComponentFocus.spec.ts#L88) | Unresolved argument of vue#computed |
+| 45 | `VUE-009` | [src/runtime/templates/components/main/admin/resource-manager/\_parts/ComponentFocus.spec.ts:88](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/templates/components/main/admin/resource-manager/_parts/ComponentFocus.spec.ts#L88) | A condition decides whether vue#computed runs |
 | 46 | `VUE-010` | [src/layer/\_composables/useItemPage.spec.ts:737](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/layer/_composables/useItemPage.spec.ts#L737) | Unresolved argument of vue#reactive |
 | 47 | `VUE-010` | [src/runtime/admin/clone/clone-mode.ts:123](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/admin/clone/clone-mode.ts#L123) | Unresolved argument of vue#shallowReadonly |
 | 48 | `VUE-010` | [src/runtime/admin/clone/clone-mode.ts:124](https://github.com/components-web-app/cwa-nuxt-module/blob/bcf625552eafb0e558d9ecfc19e61d330680195d/src/runtime/admin/clone/clone-mode.ts#L124) | Unresolved argument of vue#shallowReadonly |
@@ -173,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/components-web-app/cwa-nuxt-module.git

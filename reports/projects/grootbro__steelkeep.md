@@ -1,12 +1,12 @@
 # grootbro/steelkeep
 
-The scan reported 16 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [grootbro/steelkeep](https://github.com/grootbro/steelkeep) |
 | Commit | [`b93e7b3`](https://github.com/grootbro/steelkeep/tree/b93e7b31ee10ef6d54b2983d78dee875b8c9ab10) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 242 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 3,963 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 16 | Code Assist found that the code breaks the rule |
-| Passed | 2,866 | The code follows the rule |
-| Open | 863 | The source does not show enough to decide, so nothing is reported |
+| Failed | 3 | Code Assist found that the code breaks the rule |
+| Passed | 2,867 | The code follows the rule |
+| Open | 875 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 218 | The rule does not concern this place or the installed version |
 | **Total** | **3,963** | |
 
@@ -28,29 +28,14 @@ Every check is listed in [grootbro__steelkeep.csv.gz](grootbro__steelkeep.csv.gz
 
 ## Findings
 
-### 1. Warning: `PG-006`, 11 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `MYSQL2-004`, 5 places
+### 1. Warning: `MYSQL2-004`, 3 places
 
 | | |
 |---|---|
 | Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
 | Severity | Warning |
 | Library | `mysql2` 3.26.6 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
 
@@ -64,10 +49,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 863 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **863** | |
+| A value cannot be read with certainty | 659 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 216 | It is added in a way that the source does not show completely. |
+| **Total** | **875** | |
 
-To see all 863 open checks, filter [grootbro__steelkeep.csv.gz](grootbro__steelkeep.csv.gz) by the outcome `Open`.
+To see all 875 open checks, filter [grootbro__steelkeep.csv.gz](grootbro__steelkeep.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -75,12 +61,12 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 11 | 1,149 | 677 | 173 |
+| `pg` | 8.23.1 | 0 | 1,150 | 687 | 173 |
 | `kysely` | 0.29.9 | 0 | 564 | 8 | 0 |
 | `zod` | 4.6.7 | 0 | 570 | 0 | 0 |
 | `@tanstack/react-query` | 5.108.7 | 0 | 279 | 22 | 0 |
 | `@aws-sdk/client-s3` | 3.1188.0 | 0 | 125 | 119 | 22 |
-| `mysql2` | 3.26.6 | 5 | 63 | 21 | 0 |
+| `mysql2` | 3.26.6 | 3 | 63 | 23 | 0 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 42 | 1 | 0 |
 | `react` | 19.3.1 | 0 | 43 | 0 | 0 |
 | `redis` | 6.4.0 | 0 | 12 | 15 | 8 |
@@ -91,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `nodemailer` | 10.6.6 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **16** | **2,866** | **863** | **218** |
+| **Total** | | **3** | **2,867** | **875** | **218** |
 
 <details>
 <summary>Results by rule (77 rules)</summary>
@@ -110,11 +96,11 @@ The following table lists the libraries in this project that have a rule pack.
 | [`KYSELY-006`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L1056-L1081) | 0 | 4 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 6 | 2 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 6 | 2 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 5 | 11 | 17 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 3 | 11 | 19 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 40 | 0 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 142 | 118 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 126 | 134 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 11 | 126 | 123 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 127 | 133 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 134 | 126 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 260 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 126 | 134 | 0 |
@@ -192,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/grootbro/steelkeep.git

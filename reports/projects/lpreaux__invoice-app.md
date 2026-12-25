@@ -6,8 +6,8 @@ The scan reported no problems. 18 of the 362 checks stayed open.
 |---|---|
 | Project | [lpreaux/invoice-app](https://github.com/lpreaux/invoice-app) |
 | Commit | [`f3753c4`](https://github.com/lpreaux/invoice-app/tree/f3753c40b1e06cac06983395e6fc01fce7879465) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 31 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 2 | Another function builds it. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **18** | |
 
 <details>
@@ -41,24 +42,24 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `MYSQL2-002` | [src/server/db/index.ts:17](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/db/index.ts#L17) | Cannot verify mysql2#createPool ssl |
-| 2 | `MYSQL2-003` | [src/server/db/index.ts:17](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/db/index.ts#L17) | Cannot verify mysql2#createPool maxPreparedStatements |
+| 1 | `MYSQL2-002` | [src/server/db/index.ts:17](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/db/index.ts#L17) | A condition decides whether mysql2#createPool runs |
+| 2 | `MYSQL2-003` | [src/server/db/index.ts:17](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/db/index.ts#L17) | A condition decides whether mysql2#createPool runs |
 | 3 | `NEXT-HANDLER-001` | [src/app/api/trpc/\[trpc\]/route.ts:19](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/app/api/trpc/%5Btrpc%5D/route.ts#L19) | Unresolved result for GET |
 | 4 | `NEXT-HANDLER-001` | [src/app/api/trpc/\[trpc\]/route.ts:19](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/app/api/trpc/%5Btrpc%5D/route.ts#L19) | Unresolved result for POST |
 | 5 | `TQ-QUERY-002` | [src/trpc/react.tsx:65](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/trpc/react.tsx#L65) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 6 | `TRPC-009` | [src/server/api/trpc.ts:41](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/trpc.ts#L41) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 7 | `TRPC-010` | [src/server/api/routers/invoices.ts:164](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L164) | Cannot verify @trpc/server#TRPCError code |
-| 8 | `TRPC-010` | [src/server/api/routers/invoices.ts:288](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L288) | Cannot verify @trpc/server#TRPCError code |
-| 9 | `TRPC-010` | [src/server/api/routers/invoices.ts:332](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L332) | Cannot verify @trpc/server#TRPCError code |
-| 10 | `TRPC-010` | [src/server/api/routers/invoices.ts:367](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L367) | Cannot verify @trpc/server#TRPCError code |
-| 11 | `TRPC-011` | [src/server/api/routers/invoices.ts:164](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L164) | Cannot verify @trpc/server#TRPCError code |
-| 12 | `TRPC-011` | [src/server/api/routers/invoices.ts:288](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L288) | Cannot verify @trpc/server#TRPCError code |
-| 13 | `TRPC-011` | [src/server/api/routers/invoices.ts:332](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L332) | Cannot verify @trpc/server#TRPCError code |
-| 14 | `TRPC-011` | [src/server/api/routers/invoices.ts:367](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L367) | Cannot verify @trpc/server#TRPCError code |
-| 15 | `TRPC-012` | [src/server/api/routers/invoices.ts:164](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L164) | Unresolved argument of @trpc/server#TRPCError |
-| 16 | `TRPC-012` | [src/server/api/routers/invoices.ts:288](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L288) | Unresolved argument of @trpc/server#TRPCError |
-| 17 | `TRPC-012` | [src/server/api/routers/invoices.ts:332](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L332) | Unresolved argument of @trpc/server#TRPCError |
-| 18 | `TRPC-012` | [src/server/api/routers/invoices.ts:367](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L367) | Unresolved argument of @trpc/server#TRPCError |
+| 7 | `TRPC-010` | [src/server/api/routers/invoices.ts:164](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L164) | A condition decides whether @trpc/server#TRPCError runs |
+| 8 | `TRPC-010` | [src/server/api/routers/invoices.ts:288](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L288) | A condition decides whether @trpc/server#TRPCError runs |
+| 9 | `TRPC-010` | [src/server/api/routers/invoices.ts:332](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L332) | A condition decides whether @trpc/server#TRPCError runs |
+| 10 | `TRPC-010` | [src/server/api/routers/invoices.ts:367](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L367) | A condition decides whether @trpc/server#TRPCError runs |
+| 11 | `TRPC-011` | [src/server/api/routers/invoices.ts:164](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L164) | A condition decides whether @trpc/server#TRPCError runs |
+| 12 | `TRPC-011` | [src/server/api/routers/invoices.ts:288](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L288) | A condition decides whether @trpc/server#TRPCError runs |
+| 13 | `TRPC-011` | [src/server/api/routers/invoices.ts:332](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L332) | A condition decides whether @trpc/server#TRPCError runs |
+| 14 | `TRPC-011` | [src/server/api/routers/invoices.ts:367](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L367) | A condition decides whether @trpc/server#TRPCError runs |
+| 15 | `TRPC-012` | [src/server/api/routers/invoices.ts:164](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L164) | A condition decides whether @trpc/server#TRPCError runs |
+| 16 | `TRPC-012` | [src/server/api/routers/invoices.ts:288](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L288) | A condition decides whether @trpc/server#TRPCError runs |
+| 17 | `TRPC-012` | [src/server/api/routers/invoices.ts:332](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L332) | A condition decides whether @trpc/server#TRPCError runs |
+| 18 | `TRPC-012` | [src/server/api/routers/invoices.ts:367](https://github.com/lpreaux/invoice-app/blob/f3753c40b1e06cac06983395e6fc01fce7879465/src/server/api/routers/invoices.ts#L367) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -148,7 +149,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/lpreaux/invoice-app.git

@@ -6,8 +6,8 @@ The scan reported no problems. 3 of the 71 checks stayed open.
 |---|---|
 | Project | [t3r/mpmap.js](https://github.com/t3r/mpmap.js), "FlightGear Multiplayer Map - the Node.js way" |
 | Commit | [`4825c50`](https://github.com/t3r/mpmap.js/tree/4825c5006cf583071caadd9afaa2e59ef25b7aad) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 30 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **3** | |
 
 <details>
@@ -41,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-005` | [app.ts:141](https://github.com/t3r/mpmap.js/blob/4825c5006cf583071caadd9afaa2e59ef25b7aad/app.ts#L141) | Unresolved condition argument of express#default |
-| 2 | `EXPRESS-005` | [app.ts:195](https://github.com/t3r/mpmap.js/blob/4825c5006cf583071caadd9afaa2e59ef25b7aad/app.ts#L195) | Unresolved argument of express#default |
+| 2 | `EXPRESS-005` | [app.ts:195](https://github.com/t3r/mpmap.js/blob/4825c5006cf583071caadd9afaa2e59ef25b7aad/app.ts#L195) | A condition decides whether express#default runs |
 | 3 | `EXPRESS-022` | [app.ts:194](https://github.com/t3r/mpmap.js/blob/4825c5006cf583071caadd9afaa2e59ef25b7aad/app.ts#L194) | Unresolved argument of express#default |
 
 </details>
@@ -104,7 +105,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/t3r/mpmap.js.git

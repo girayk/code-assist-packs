@@ -1,26 +1,26 @@
 # videoq-jp/videoq
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [videoq-jp/videoq](https://github.com/videoq-jp/videoq) |
 | Commit | [`0550016`](https://github.com/videoq-jp/videoq/tree/055001604d3f25ada62412ecd54ae32bf31b6027) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 2,683 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 14,435 checks. A check is one rule applied to one place in the code.
+Code Assist made 14,207 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
-| Passed | 10,870 | The code follows the rule |
-| Open | 2,474 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,086 | The rule does not concern this place or the installed version |
-| **Total** | **14,435** | |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 10,641 | The code follows the rule |
+| Open | 2,478 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 1,087 | The rule does not concern this place or the installed version |
+| **Total** | **14,207** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,14 +28,14 @@ Every check is listed in [videoq-jp__videoq.csv.gz](videoq-jp__videoq.csv.gz). S
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 5 places
+### 1. Warning: `DRIZZLE-008`, 1 place
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -49,10 +49,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,474 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **2,474** | |
+| A value cannot be read with certainty | 2,401 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 77 | It is added in a way that the source does not show completely. |
+| **Total** | **2,478** | |
 
-To see all 2,474 open checks, filter [videoq-jp__videoq.csv.gz](videoq-jp__videoq.csv.gz) by the outcome `Open`.
+To see all 2,478 open checks, filter [videoq-jp__videoq.csv.gz](videoq-jp__videoq.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -62,8 +63,8 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@testing-library/react` | 16.3.3 | 0 | 4,039 | 0 | 921 |
 | `pg` | 8.23.1 | 0 | 792 | 1,847 | 158 |
-| `drizzle-orm` | 0.45.4 | 5 | 2,240 | 37 | 0 |
-| `zod` | 4.6.7 | 0 | 1,672 | 19 | 0 |
+| `drizzle-orm` | 0.45.4 | 1 | 2,024 | 41 | 0 |
+| `zod` | 4.6.7 | 0 | 1,671 | 19 | 1 |
 | `vitest` | 5.0.5 | 0 | 1,126 | 1 | 0 |
 | `@tanstack/react-query` | 5.108.6 | 0 | 128 | 493 | 0 |
 | `react` | 19.3.1 | 0 | 389 | 13 | 0 |
@@ -72,8 +73,8 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.14 | 0 | 103 | 0 | 0 |
 | `@trpc/server` | 11.36.15 | 0 | 48 | 21 | 0 |
 | `playwright` | 1.64.0, 1.65.2 | 0 | 36 | 1 | 3 |
-| `i18next` | 27.2.11 | 0 | 20 | 0 | 0 |
 | `stripe` | 23.2.0 | 0 | 7 | 8 | 1 |
+| `i18next` | 27.2.11 | 0 | 8 | 0 | 0 |
 | `openai` | 7.62.0 | 0 | 3 | 2 | 0 |
 | `better-auth` | 1.7.11, 1.7.30 | 0 | 1 | 1 | 1 |
 | `react-dom` | 19.3.1 | 0 | 0 | 3 | 0 |
@@ -81,10 +82,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 4.13.26 | 0 | 0 | 0 | 1 |
 | `react-router` | 8.5.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **10,870** | **2,474** | **1,086** |
+| **Total** | | **1** | **10,641** | **2,478** | **1,087** |
 
 <details>
-<summary>Results by rule (143 rules)</summary>
+<summary>Results by rule (141 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -96,16 +97,14 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 6 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 92 | 23 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 5 | 5 | 2 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 5 | 6 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 25 | 3 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 1,735 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 16 | 3 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 216 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 2 | 0 | 0 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 6 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 12 | 0 | 0 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 1 | 0 | 0 |
 | [`JOSE-002`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/key/import.ts#L309-L311) | 0 | 0 | 1 | 0 |
 | [`JOSE-005`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/util/decode_jwt.ts#L50-L58) | 0 | 0 | 9 | 0 |
@@ -222,7 +221,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITEST-003`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L632-L635) | 0 | 69 | 0 | 0 |
 | [`VITEST-004`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L637-L691) | 0 | 234 | 0 | 0 |
 | [`VITEST-008`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/mock/timers.ts#L164-L193) | 0 | 12 | 0 | 0 |
-| [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 19 | 1 | 0 |
+| [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 18 | 1 | 1 |
 | [`ZOD-015`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794) | 0 | 11 | 0 | 0 |
 | [`ZOD-017`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1923-L1946) | 0 | 15 | 0 | 0 |
 | [`ZOD-019`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857) | 0 | 9 | 0 | 0 |
@@ -249,7 +248,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/videoq-jp/videoq.git

@@ -1,26 +1,26 @@
 # chengdongqing/mishop-next
 
-The scan reported no problems. 419 of the 1,845 checks stayed open.
+The scan reported no problems. 419 of the 1,825 checks stayed open.
 
 | | |
 |---|---|
 | Project | [chengdongqing/mishop-next](https://github.com/chengdongqing/mishop-next) |
 | Commit | [`caf4365`](https://github.com/chengdongqing/mishop-next/tree/caf4365a30e632817ed5165d5a0d3a5f8dc983dd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 237 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,845 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,825 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 549 | The code follows the rule |
+| Passed | 529 | The code follows the rule |
 | Open | 419 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 877 | The rule does not concern this place or the installed version |
-| **Total** | **1,845** | |
+| **Total** | **1,825** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,11 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 246 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 62 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 43 | Another function builds it. |
+| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 44 | For example, a function builds the configuration. |
 | The code may not run | 28 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 28 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 6 | Another function builds it. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **419** | |
 
@@ -54,7 +55,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.9 | 0 | 63 | 405 | 854 |
-| `drizzle-orm` | 0.45.2 | 0 | 278 | 7 | 2 |
+| `drizzle-orm` | 0.45.2 | 0 | 258 | 7 | 2 |
 | `react` | 19.2.4 | 0 | 176 | 5 | 0 |
 | `zod` | 4.4.3 | 0 | 26 | 0 | 0 |
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 12 |
@@ -64,10 +65,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `socket.io` | 4.8.3 | 0 | 1 | 1 | 0 |
 | `next-auth` | 5.0.0-beta.31 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **549** | **419** | **877** |
+| **Total** | | **0** | **529** | **419** | **877** |
 
 <details>
-<summary>Results by rule (72 rules)</summary>
+<summary>Results by rule (71 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -86,7 +87,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-016`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 14 | 2 | 0 |
 | [`DRIZZLE-017`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488) | 0 | 4 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 18 | 5 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 20 | 0 | 0 |
 | [`DRIZZLE-023`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 6 | 0 | 0 |
 | [`DRIZZLE-024`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 6 | 0 | 0 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 30 | 0 | 0 |
@@ -161,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/chengdongqing/mishop-next.git

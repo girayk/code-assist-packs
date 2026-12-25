@@ -6,8 +6,8 @@ The scan reported no problems. 71 of the 115 checks stayed open.
 |---|---|
 | Project | [ckt1031/obsidian-wordwise-plugin](https://github.com/ckt1031/obsidian-wordwise-plugin), "Writing companion for AI content generation." |
 | Commit | [`a377e22`](https://github.com/ckt1031/obsidian-wordwise-plugin/tree/a377e22afe040b234a4632e5474990af22b05456) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 62 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 71 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **71** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AI-SDK-009` | [src/provider/base.ts:83](https://github.com/ckt1031/obsidian-wordwise-plugin/blob/a377e22afe040b234a4632e5474990af22b05456/src/provider/base.ts#L83) | Cannot verify ai#streamText prompt, messages |
+| 1 | `AI-SDK-009` | [src/provider/base.ts:83](https://github.com/ckt1031/obsidian-wordwise-plugin/blob/a377e22afe040b234a4632e5474990af22b05456/src/provider/base.ts#L83) | A condition decides whether ai#streamText runs |
 | 2 | `AI-SDK-009` | [src/provider/base.ts:95](https://github.com/ckt1031/obsidian-wordwise-plugin/blob/a377e22afe040b234a4632e5474990af22b05456/src/provider/base.ts#L95) | Cannot verify ai#generateText prompt, messages |
 | 3 | `VALIBOT-006` | [src/main.ts:273](https://github.com/ckt1031/obsidian-wordwise-plugin/blob/a377e22afe040b234a4632e5474990af22b05456/src/main.ts#L273) | Cannot verify valibot#safeParseAsync ~run |
 | 4 | `VALIBOT-006` | [src/prompt.ts:126](https://github.com/ckt1031/obsidian-wordwise-plugin/blob/a377e22afe040b234a4632e5474990af22b05456/src/prompt.ts#L126) | Cannot verify valibot#safeParse ~run |
@@ -160,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ckt1031/obsidian-wordwise-plugin.git

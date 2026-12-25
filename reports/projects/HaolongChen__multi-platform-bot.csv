@@ -1,0 +1,110 @@
+library,rule,outcome,file,line,reason
+@nestjs/core,NEST-CIRC-002,Open,src/platform/wechat/wechat.module.ts,10,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-002,Open,src/platform/wechat/wechat.module.ts,16,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,src/platform/wechat/wechat.module.ts,10,Unresolved factory cycle
+@nestjs/core,NEST-CIRC-003,Open,src/platform/wechat/wechat.module.ts,16,Unresolved factory cycle
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,11,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,11,
+@nestjs/config,NEST-CONFIG-005,Open,src/app.module.ts,11,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,4,
+@nestjs/core,NEST-DI-001,Open,src/platform/wechat/wechat.module.ts,14,unavailable value ConfigService at src/platform/wechat/wechat.module.ts:14
+@nestjs/core,NEST-DI-001,Open,src/platform/wechat/wechat.module.ts,20,unavailable value ConfigService at src/platform/wechat/wechat.module.ts:20
+@nestjs/core,NEST-DI-006,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-006,Open,src/platform/wechat/wechat.adapter.ts,7,Unresolved registration path string:WECHAT_SOCKET
+@nestjs/core,NEST-DI-006,Open,src/platform/wechat/wechat.module.ts,14,unavailable value ConfigService at src/platform/wechat/wechat.module.ts:14
+@nestjs/core,NEST-DI-006,Open,src/platform/wechat/wechat.module.ts,20,unavailable value ConfigService at src/platform/wechat/wechat.module.ts:20
+@nestjs/core,NEST-DI-006,Passed,src/platform/wechat/wechat.service.ts,16,
+@nestjs/core,NEST-DI-006,Passed,src/platform/wechat/wechat.service.ts,17,
+@nestjs/core,NEST-DI-006,Passed,src/platform/wechat/wechat.service.ts,18,
+@nestjs/core,NEST-DI-006,Open,src/platform/wechat/wechat.service.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/app.controller.ts,6,
+@nestjs/core,NEST-DI-009,Passed,src/platform/wechat/wechat.adapter.ts,7,
+@nestjs/core,NEST-DI-009,Open,src/platform/wechat/wechat.module.ts,14,unavailable value ConfigService at src/platform/wechat/wechat.module.ts:14
+@nestjs/core,NEST-DI-009,Open,src/platform/wechat/wechat.module.ts,20,unavailable value ConfigService at src/platform/wechat/wechat.module.ts:20
+@nestjs/core,NEST-DI-009,Passed,src/platform/wechat/wechat.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,src/platform/wechat/wechat.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/platform/wechat/wechat.service.ts,18,
+@nestjs/core,NEST-DI-009,Open,src/platform/wechat/wechat.service.ts,19,Unsupported or implicit key
+@nestjs/event-emitter,NEST-EVENT-001,Passed,src/platform/wechat/wechat.service.ts,292,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,13,
+@nestjs/core,NEST-MOD-001,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-001,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,13,
+@nestjs/core,NEST-MOD-002,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-002,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,11,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,13,
+@nestjs/core,NEST-MOD-003,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-003,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,13,
+@nestjs/core,NEST-MOD-004,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-004,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,11,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,13,
+@nestjs/core,NEST-MOD-005,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-005,Passed,src/platform/platform.module.ts,15,
+@nestjs/core,NEST-MOD-006,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-MOD-006,Passed,src/platform/imessage/imessage.module.ts,5,
+@nestjs/core,NEST-MOD-006,Passed,src/platform/platform.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/platform/platform.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/platform/wechat/wechat.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/platform/wechat/wechat.module.ts,9,
+@nestjs/core,NEST-MOD-006,Passed,src/platform/wechat/wechat.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/platform/wechat/wechat.module.ts,16,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,15,
+@nestjs/core,NEST-MOD-008,Passed,src/platform/wechat/wechat.module.ts,23,
+@nestjs/core,NEST-PRV-001,Passed,src/platform/platform.module.ts,13,
+@nestjs/core,NEST-PRV-001,Passed,src/platform/wechat/wechat.module.ts,9,
+@nestjs/core,NEST-PRV-001,Passed,src/platform/wechat/wechat.module.ts,10,
+@nestjs/core,NEST-PRV-001,Passed,src/platform/wechat/wechat.module.ts,16,
+@nestjs/core,NEST-RESP-001,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-RESP-002,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-001,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/core,NEST-ROUTE-002,Open,src/app.controller.ts,8,Unresolved application route settings
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-001,Open,src/app.controller.spec.ts,14,Unresolved lookup lifetime
+@nestjs/testing,NEST-TEST-002,Passed,src/app.controller.spec.ts,9,
+@nestjs/testing,NEST-TEST-002,Passed,src/platform/wechat/wechat.service.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,test/app.e2e-spec.ts,11,
+supertest,SUPERTEST-001,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-004,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-007,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+supertest,SUPERTEST-009,Passed,test/app.e2e-spec.ts,20,
+zod,ZOD-027,Passed,src/config/env.schema.ts,3,
+zod,ZOD-027,Passed,src/platform/chat/chat.schema.ts,3,
+zod,ZOD-027,Passed,src/platform/user/user.entity.ts,3,
+zod,ZOD-029,Passed,src/platform/user/user.entity.ts,5,
+zod,ZOD-056,Passed,src/config/env.schema.ts,4,
+zod,ZOD-056,Passed,src/config/env.schema.ts,5,
+zod,ZOD-056,Passed,src/config/env.schema.ts,6,
+zod,ZOD-056,Passed,src/config/env.schema.ts,7,
+zod,ZOD-056,Passed,src/config/env.schema.ts,9,
+zod,ZOD-056,Passed,src/config/env.schema.ts,10,
+zod,ZOD-056,Passed,src/platform/chat/chat.schema.ts,4,

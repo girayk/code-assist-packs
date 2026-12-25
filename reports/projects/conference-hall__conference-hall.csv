@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,31,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,39,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,39,A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,55,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,67,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,app/shared/storage/storage.server.ts,86,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
@@ -17,7 +17,7 @@ library,rule,outcome,file,line,reason
 better-auth,BETTER-AUTH-003,Passed,app/shared/authentication/auth.server.ts,19,
 better-auth,BETTER-AUTH-004,Passed,app/shared/authentication/auth.server.ts,19,
 better-auth,BETTER-AUTH-005,Not applicable,app/shared/authentication/auth.server.ts,19,
-bullmq,BULLMQ-002,Open,app/shared/jobs/job.ts,30,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,app/shared/jobs/job.ts,30,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-003,Open,app/shared/jobs/worker.ts,35,Unresolved argument of bullmq#Worker
 date-fns,DATEFNS-010,Passed,app/shared/datetimes/datetimes.ts,159,
 date-fns,DATEFNS-011,Passed,app/shared/datetimes/timezone.ts,68,
@@ -37,27 +37,27 @@ nodemailer,NODEMAILER-007,Passed,app/shared/emails/providers/mailpit-provider.ts
 nodemailer,NODEMAILER-008,Not applicable,app/shared/emails/providers/mailpit-provider.ts,10,
 nodemailer,NODEMAILER-009,Passed,app/shared/emails/providers/mailpit-provider.ts,10,
 nodemailer,NODEMAILER-010,Passed,app/shared/emails/providers/mailpit-provider.ts,10,
-pino,PINO-001,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino prettyPrint
-pino,PINO-001,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino prettyPrint
-pino,PINO-001,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino prettyPrint
-pino,PINO-002,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino customLevels
-pino,PINO-002,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino customLevels
-pino,PINO-002,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino customLevels
-pino,PINO-003,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino transport
-pino,PINO-003,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport
-pino,PINO-003,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport
-pino,PINO-007,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino transport.targets
-pino,PINO-007,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport.targets
-pino,PINO-007,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino transport.targets
-pino,PINO-009,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino mixin
-pino,PINO-009,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino mixin
-pino,PINO-009,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino mixin
-pino,PINO-010,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino levelComparison
-pino,PINO-010,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino levelComparison
-pino,PINO-010,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino levelComparison
-pino,PINO-011,Open,app/shared/logger/logger.server.ts,28,Cannot verify pino#pino redact.paths
-pino,PINO-011,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino redact.paths
-pino,PINO-011,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino redact.paths
+pino,PINO-001,Open,app/shared/logger/logger.server.ts,28,A condition decides whether pino#pino runs
+pino,PINO-001,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-001,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-002,Open,app/shared/logger/logger.server.ts,28,A condition decides whether pino#pino runs
+pino,PINO-002,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-002,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-003,Open,app/shared/logger/logger.server.ts,28,A condition decides whether pino#pino runs
+pino,PINO-003,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-003,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-007,Open,app/shared/logger/logger.server.ts,28,A condition decides whether pino#pino runs
+pino,PINO-007,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-007,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-009,Open,app/shared/logger/logger.server.ts,28,A condition decides whether pino#pino runs
+pino,PINO-009,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-009,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-010,Open,app/shared/logger/logger.server.ts,28,A condition decides whether pino#pino runs
+pino,PINO-010,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-010,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-011,Open,app/shared/logger/logger.server.ts,28,A condition decides whether pino#pino runs
+pino,PINO-011,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
+pino,PINO-011,Open,app/shared/logger/logger.server.ts,31,A condition decides whether pino#pino runs
 @prisma/client,PRISMA-001,Open,app/features/conversations/services/conversation-service.server.ts,86,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-001,Open,app/features/event-management/proposals/services/proposal-management.server.ts,34,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-001,Open,app/features/event-management/schedule/services/autofill.server.ts,36,Unresolved argument of @prisma/client#PrismaClient
@@ -132,7 +132,7 @@ pino,PINO-011,Open,app/shared/logger/logger.server.ts,31,Cannot verify pino#pino
 @prisma/client,PRISMA-017,Passed,prisma/db.server.ts,34,
 @prisma/client,PRISMA-018,Passed,prisma/db.server.ts,34,
 @prisma/client,PRISMA-019,Passed,prisma/db.server.ts,34,
-react,REACT-002,Open,app/design-system/join.tsx,24,Unresolved argument of react#cloneElement
+react,REACT-002,Open,app/design-system/join.tsx,24,A condition decides whether react#cloneElement runs
 react,REACT-003,Passed,app/app-platform/components/global-loading.tsx,45,
 react,REACT-003,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,16,
 react,REACT-003,Passed,app/features/event-management/schedule/components/grid/day-grid.tsx,139,
@@ -721,15 +721,15 @@ react-router,REACT-ROUTER-008,Passed,app/features/auth/signin.tsx,23,
 react-router,REACT-ROUTER-008,Passed,app/features/auth/signup.tsx,22,
 react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/2-event-step.tsx,35,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/3-details-step.tsx,35,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/4-cfp-step.tsx,24,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/4-cfp-step.tsx,24,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/features/event-management/creation/4-cfp-step.tsx,36,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/event-management/layout.tsx,41,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/layout.tsx,41,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/features/event-management/proposals/new-proposal.tsx,69,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/event-management/proposals/proposals.tsx,33,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule-export/json.tsx,10,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/new.tsx,22,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/proposals/proposals.tsx,33,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule-export/json.tsx,10,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/new.tsx,22,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/new.tsx,34,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/schedule.tsx,35,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-management/schedule/schedule.tsx,35,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/features/event-management/settings/general.tsx,35,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/event-management/settings/general.tsx,56,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/event-management/speakers/edit-speaker.tsx,39,Unresolved argument of react-router#redirect
@@ -742,12 +742,12 @@ react-router,REACT-ROUTER-008,Open,app/features/event-participation/cfp-submissi
 react-router,REACT-ROUTER-008,Open,app/features/event-participation/event-page/event-page.legacy.tsx,8,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/event-participation/proposal-invitation/proposal-invitation.tsx,30,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/event-participation/speaker-proposals/speaker-proposal.tsx,55,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/event-participation/submission-pass/submission-pass.tsx,26,Unresolved argument of react-router#redirect
+react-router,REACT-ROUTER-008,Open,app/features/event-participation/submission-pass/submission-pass.tsx,26,A condition decides whether react-router#redirect runs
 react-router,REACT-ROUTER-008,Open,app/features/event-participation/submission-pass/submission-pass.tsx,33,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Passed,app/features/speaker/settings/settings.account.tsx,41,
 react-router,REACT-ROUTER-008,Open,app/features/speaker/talk-invitation/talk-invitation.tsx,28,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/speaker/talk-library/talks.new.tsx,32,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/features/team-management/creation/activate-access.tsx,17,Unresolved argument of react-router#replace
+react-router,REACT-ROUTER-008,Open,app/features/team-management/creation/activate-access.tsx,17,A condition decides whether react-router#replace runs
 react-router,REACT-ROUTER-008,Open,app/features/team-management/creation/activate-access.tsx,23,Unresolved argument of react-router#replace
 react-router,REACT-ROUTER-008,Passed,app/features/team-management/creation/activate-access.tsx,28,
 react-router,REACT-ROUTER-008,Passed,app/features/team-management/creation/new.tsx,19,
@@ -756,10 +756,10 @@ react-router,REACT-ROUTER-008,Open,app/features/team-management/settings/setting
 react-router,REACT-ROUTER-008,Open,app/features/team-management/settings/settings.general.tsx,38,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/team-management/settings/settings.general.tsx,43,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-008,Open,app/features/team-management/team-invitation/team-invitation.tsx,26,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/shared/authentication/auth.middleware.ts,21,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-008,Open,app/shared/authentication/auth.middleware.ts,34,Unresolved argument of react-router#redirect
-react-router,REACT-ROUTER-009,Open,app/app-platform/locales.ts,17,Unresolved argument of react-router#data
-react-router,REACT-ROUTER-009,Open,app/app-platform/locales.ts,23,Unresolved argument of react-router#data
+react-router,REACT-ROUTER-008,Open,app/shared/authentication/auth.middleware.ts,21,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-008,Open,app/shared/authentication/auth.middleware.ts,34,A condition decides whether react-router#redirect runs
+react-router,REACT-ROUTER-009,Open,app/app-platform/locales.ts,17,A condition decides whether react-router#data runs
+react-router,REACT-ROUTER-009,Open,app/app-platform/locales.ts,23,A condition decides whether react-router#data runs
 react-router,REACT-ROUTER-009,Passed,app/app-platform/locales.ts,35,
 react-router,REACT-ROUTER-009,Passed,app/features/event-management/settings/submission-passes.tsx,42,
 react-router,REACT-ROUTER-009,Passed,app/features/speaker/settings/settings.preferences.tsx,29,

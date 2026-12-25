@@ -6,8 +6,8 @@ The scan reported no problems. 4 of the 380 checks stayed open.
 |---|---|
 | Project | [KingCosmic/BardsBallad](https://github.com/KingCosmic/BardsBallad) |
 | Commit | [`6db460c`](https://github.com/KingCosmic/BardsBallad/tree/6db460ca1d01b281b8f35809ce8655c40d413425) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 303 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **4** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [src/components/sidebars/system-editor/editor.tsx:168](https://github.com/KingCosmic/BardsBallad/blob/6db460ca1d01b281b8f35809ce8655c40d413425/src/components/sidebars/system-editor/editor.tsx#L168) | Unresolved argument of react#default.createElement |
+| 1 | `REACT-001` | [src/components/sidebars/system-editor/editor.tsx:168](https://github.com/KingCosmic/BardsBallad/blob/6db460ca1d01b281b8f35809ce8655c40d413425/src/components/sidebars/system-editor/editor.tsx#L168) | A condition decides whether react#default.createElement runs |
 | 2 | `REACT-020` | [src/components/ui/sidebar.tsx:191](https://github.com/KingCosmic/BardsBallad/blob/6db460ca1d01b281b8f35809ce8655c40d413425/src/components/ui/sidebar.tsx#L191) | Unresolved argument of react#Children.map |
 | 3 | `TQ-FORM-006` | [src/hooks/useForm.ts:7](https://github.com/KingCosmic/BardsBallad/blob/6db460ca1d01b281b8f35809ce8655c40d413425/src/hooks/useForm.ts#L7) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 | 4 | `TQ-QUERY-012` | [src/routes/marketplace/info/index.tsx:32](https://github.com/KingCosmic/BardsBallad/blob/6db460ca1d01b281b8f35809ce8655c40d413425/src/routes/marketplace/info/index.tsx#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
@@ -127,7 +128,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KingCosmic/BardsBallad.git

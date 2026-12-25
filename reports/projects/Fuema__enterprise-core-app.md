@@ -6,8 +6,8 @@ The scan reported no problems. 291 of the 746 checks stayed open.
 |---|---|
 | Project | [Fuema/enterprise-core-app](https://github.com/Fuema/enterprise-core-app) |
 | Commit | [`ad2380e`](https://github.com/Fuema/enterprise-core-app/tree/ad2380e267ae8fef142c4c2d4a45d920373aa9d4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 179 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 291 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 283 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **291** | |
 
 <details>
@@ -313,14 +314,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 271 | `TQ-QUERY-019` | [src/routes/\_authenticated/users/index.tsx:41](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/users/index.tsx#L41) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 272 | `TQ-ROUTER-004` | [src/lib/router.ts:12](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/lib/router.ts#L12) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 273 | `TQ-ROUTER-005` | [src/App.tsx:12](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/App.tsx#L12) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 274 | `TQ-ROUTER-008` | [src/features/auth/guards.ts:15](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/features/auth/guards.ts#L15) | Unresolved argument of @tanstack/react-router#redirect |
-| 275 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/__root.tsx#L20) | Unresolved argument of @tanstack/react-router#redirect |
-| 276 | `TQ-ROUTER-009` | [src/routes/\_authenticated/cities/$cityId.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/cities/%24cityId.tsx#L20) | Unresolved argument of @tanstack/react-router#notFound |
-| 277 | `TQ-ROUTER-009` | [src/routes/\_authenticated/countries/$countryId.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/countries/%24countryId.tsx#L20) | Unresolved argument of @tanstack/react-router#notFound |
-| 278 | `TQ-ROUTER-009` | [src/routes/\_authenticated/employees/$employeeId.tsx:21](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/employees/%24employeeId.tsx#L21) | Unresolved argument of @tanstack/react-router#notFound |
-| 279 | `TQ-ROUTER-009` | [src/routes/\_authenticated/roles/$roleId.tsx:24](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/roles/%24roleId.tsx#L24) | Unresolved argument of @tanstack/react-router#notFound |
-| 280 | `TQ-ROUTER-009` | [src/routes/\_authenticated/states/$stateId.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/states/%24stateId.tsx#L20) | Unresolved argument of @tanstack/react-router#notFound |
-| 281 | `TQ-ROUTER-009` | [src/routes/\_authenticated/users/$userId.tsx:23](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/users/%24userId.tsx#L23) | Unresolved argument of @tanstack/react-router#notFound |
+| 274 | `TQ-ROUTER-008` | [src/features/auth/guards.ts:15](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/features/auth/guards.ts#L15) | A condition decides whether @tanstack/react-router#redirect runs |
+| 275 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/__root.tsx#L20) | A condition decides whether @tanstack/react-router#redirect runs |
+| 276 | `TQ-ROUTER-009` | [src/routes/\_authenticated/cities/$cityId.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/cities/%24cityId.tsx#L20) | A condition decides whether @tanstack/react-router#notFound runs |
+| 277 | `TQ-ROUTER-009` | [src/routes/\_authenticated/countries/$countryId.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/countries/%24countryId.tsx#L20) | A condition decides whether @tanstack/react-router#notFound runs |
+| 278 | `TQ-ROUTER-009` | [src/routes/\_authenticated/employees/$employeeId.tsx:21](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/employees/%24employeeId.tsx#L21) | A condition decides whether @tanstack/react-router#notFound runs |
+| 279 | `TQ-ROUTER-009` | [src/routes/\_authenticated/roles/$roleId.tsx:24](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/roles/%24roleId.tsx#L24) | A condition decides whether @tanstack/react-router#notFound runs |
+| 280 | `TQ-ROUTER-009` | [src/routes/\_authenticated/states/$stateId.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/states/%24stateId.tsx#L20) | A condition decides whether @tanstack/react-router#notFound runs |
+| 281 | `TQ-ROUTER-009` | [src/routes/\_authenticated/users/$userId.tsx:23](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/users/%24userId.tsx#L23) | A condition decides whether @tanstack/react-router#notFound runs |
 | 282 | `TQ-ROUTER-015` | [src/routes/\_authenticated/audit/index.tsx:20](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/audit/index.tsx#L20) | Unresolved argument of @tanstack/react-router#stripSearchParams |
 | 283 | `TQ-ROUTER-015` | [src/routes/\_authenticated/cities/index.tsx:21](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/cities/index.tsx#L21) | Unresolved argument of @tanstack/react-router#stripSearchParams |
 | 284 | `TQ-ROUTER-015` | [src/routes/\_authenticated/countries/index.tsx:19](https://github.com/Fuema/enterprise-core-app/blob/ad2380e267ae8fef142c4c2d4a45d920373aa9d4/src/routes/_authenticated/countries/index.tsx#L19) | Unresolved argument of @tanstack/react-router#stripSearchParams |
@@ -449,7 +450,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Fuema/enterprise-core-app.git

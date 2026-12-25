@@ -1,13 +1,13 @@
 # The-AIE/Conference-OS
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [The-AIE/Conference-OS](https://github.com/The-AIE/Conference-OS) |
 | Commit | [`193b565`](https://github.com/The-AIE/Conference-OS/tree/193b5658d770bb28b46b451fba42c2e005f1d776) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,359 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [The-AIE__Conference-OS.csv.gz](The-AIE__Conference-OS.
 | Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
 | Severity | Warning |
 | Library | `@clerk/nextjs` 7.15.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
 
@@ -50,12 +50,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 2,072 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 395 | Another function builds it. |
 | The rendered output cannot be read | 314 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 181 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 281 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 129 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 121 | Another function builds it. |
 | The call cannot be followed | 109 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 52 | It is added in a way that the source does not show completely. |
 | The code may not run | 26 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | **Total** | **3,104** | |
 
 The scan also recorded these project-wide gaps:
@@ -210,7 +211,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/The-AIE/Conference-OS.git

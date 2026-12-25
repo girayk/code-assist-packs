@@ -1,0 +1,189 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/shared/infrastructure/configuration/configuration.module.ts,7,
+@nestjs/config,NEST-CONFIG-004,Passed,src/shared/infrastructure/configuration/configuration.module.ts,7,
+@nestjs/config,NEST-CONFIG-005,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/core,NEST-CTRL-002,Passed,src/find-closest-store/infrastructure/adapters/in/http/findClosestStoreController.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/shared/infrastructure/adapters/in/health/healthController.ts,4,
+@nestjs/core,NEST-DI-006,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,26,
+@nestjs/core,NEST-DI-006,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,28,
+@nestjs/core,NEST-DI-006,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,30,
+@nestjs/core,NEST-DI-006,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,32,
+@nestjs/core,NEST-DI-006,Open,src/find-closest-store/domain/service/findClosestStoreService.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/find-closest-store/infrastructure/adapters/in/http/findClosestStoreController.ts,15,
+@nestjs/core,NEST-DI-006,Open,src/find-closest-store/infrastructure/adapters/out/persistence/storeRepositoryAdapter.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/find-closest-store/infrastructure/adapters/out/queue/bullStoreSearchRequestPublisher.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/find-closest-store/infrastructure/adapters/out/queue/bullStoreSearchRequestPublisher.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shared/infrastructure/adapters/in/health/healthController.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shared/infrastructure/adapters/in/health/healthController.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/shared/infrastructure/adapters/out/MetricsAdapter.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/store-search-request/domain/service/storeSearchRequestService.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/store-search-request/infrastructure/adapters/in/storeSearchRequestListener.ts,19,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/store-search-request/infrastructure/adapters/in/storeSearchRequestListener.ts,20,
+@nestjs/core,NEST-DI-006,Open,src/store-search-request/infrastructure/adapters/in/storeSearchRequestListener.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/store-search-request/infrastructure/adapters/out/persistence/storeSearchRequestRepositoryAdapter.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,26,
+@nestjs/core,NEST-DI-009,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,28,
+@nestjs/core,NEST-DI-009,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,30,
+@nestjs/core,NEST-DI-009,Passed,src/find-closest-store/domain/service/findClosestStoreService.ts,32,
+@nestjs/core,NEST-DI-009,Open,src/find-closest-store/domain/service/findClosestStoreService.ts,34,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/find-closest-store/infrastructure/adapters/in/http/findClosestStoreController.ts,15,
+@nestjs/core,NEST-DI-009,Open,src/find-closest-store/infrastructure/adapters/out/persistence/storeRepositoryAdapter.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/find-closest-store/infrastructure/adapters/out/queue/bullStoreSearchRequestPublisher.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/find-closest-store/infrastructure/adapters/out/queue/bullStoreSearchRequestPublisher.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/shared/infrastructure/adapters/in/health/healthController.ts,7,
+@nestjs/core,NEST-DI-009,Passed,src/shared/infrastructure/adapters/in/health/healthController.ts,8,
+@nestjs/core,NEST-DI-009,Open,src/shared/infrastructure/adapters/out/MetricsAdapter.ts,7,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/store-search-request/domain/service/storeSearchRequestService.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/store-search-request/infrastructure/adapters/in/storeSearchRequestListener.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/store-search-request/infrastructure/adapters/in/storeSearchRequestListener.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/store-search-request/infrastructure/adapters/in/storeSearchRequestListener.ts,22,
+@nestjs/core,NEST-DI-009,Open,src/store-search-request/infrastructure/adapters/out/persistence/storeSearchRequestRepositoryAdapter.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-FILTER-001,Open,src/find-closest-store/infrastructure/adapters/in/http/findClosestStoreController.ts,12,Unproven argument context
+@nestjs/core,NEST-LIFE-001,Passed,src/main.ts,17,
+@nestjs/core,NEST-LIFE-001,Passed,src/worker.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,src/find-closest-store/findClosestStore.module.ts,16,
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/store-search-request/storeSearchRequest.module.ts,10,
+@nestjs/core,NEST-MOD-001,Open,src/worker.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-001,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,src/find-closest-store/findClosestStore.module.ts,16,
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/store-search-request/storeSearchRequest.module.ts,10,
+@nestjs/core,NEST-MOD-002,Open,src/worker.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-002,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,12,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,src/find-closest-store/findClosestStore.module.ts,16,
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/store-search-request/storeSearchRequest.module.ts,10,
+@nestjs/core,NEST-MOD-003,Open,src/worker.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-003,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,src/find-closest-store/findClosestStore.module.ts,16,
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/store-search-request/storeSearchRequest.module.ts,10,
+@nestjs/core,NEST-MOD-004,Open,src/worker.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-004,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,12,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,20,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,src/find-closest-store/findClosestStore.module.ts,16,
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/configuration/configuration.module.ts,7,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/configuration/database.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/queue/queue.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/shared/infrastructure/queue/queue.module.ts,18,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/store-search-request/storeSearchRequest.module.ts,10,
+@nestjs/core,NEST-MOD-005,Open,src/worker.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-005,Passed,src/worker.module.ts,8,
+@nestjs/core,NEST-MOD-006,Passed,src/find-closest-store/findClosestStore.module.ts,19,
+@nestjs/core,NEST-MOD-006,Passed,src/find-closest-store/findClosestStore.module.ts,20,
+@nestjs/core,NEST-MOD-006,Passed,src/find-closest-store/findClosestStore.module.ts,21,
+@nestjs/core,NEST-MOD-006,Passed,src/find-closest-store/findClosestStore.module.ts,22,
+@nestjs/core,NEST-MOD-006,Passed,src/find-closest-store/findClosestStore.module.ts,23,
+@nestjs/core,NEST-MOD-006,Passed,src/store-search-request/storeSearchRequest.module.ts,12,
+@nestjs/core,NEST-MOD-006,Passed,src/store-search-request/storeSearchRequest.module.ts,13,
+@nestjs/core,NEST-MOD-006,Passed,src/store-search-request/storeSearchRequest.module.ts,14,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,src/find-closest-store/findClosestStore.module.ts,17,
+@nestjs/core,NEST-MOD-008,Open,src/shared/infrastructure/configuration/configuration.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,src/shared/infrastructure/configuration/configuration.module.ts,23,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,src/shared/infrastructure/configuration/database.module.ts,29,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,src/shared/infrastructure/configuration/database.module.ts,29,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,src/shared/infrastructure/queue/queue.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-008,Open,src/shared/infrastructure/queue/queue.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-009,Open,src/shared/infrastructure/configuration/configuration.module.ts,23,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/shared/infrastructure/configuration/configuration.module.ts,23,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/shared/infrastructure/configuration/database.module.ts,29,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/shared/infrastructure/configuration/database.module.ts,29,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/shared/infrastructure/queue/queue.module.ts,28,Unresolved local export token
+@nestjs/core,NEST-MOD-009,Open,src/shared/infrastructure/queue/queue.module.ts,28,Unresolved local export token
+@nestjs/core,NEST-NODE-001,Passed,package.json,1,
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,19,Unproven argument context
+@nestjs/core,NEST-PRV-001,Passed,src/find-closest-store/findClosestStore.module.ts,19,
+@nestjs/core,NEST-PRV-001,Passed,src/find-closest-store/findClosestStore.module.ts,20,
+@nestjs/core,NEST-PRV-001,Passed,src/find-closest-store/findClosestStore.module.ts,21,
+@nestjs/core,NEST-PRV-001,Passed,src/find-closest-store/findClosestStore.module.ts,22,
+@nestjs/core,NEST-PRV-001,Passed,src/find-closest-store/findClosestStore.module.ts,23,
+@nestjs/core,NEST-PRV-001,Passed,src/store-search-request/storeSearchRequest.module.ts,13,
+@nestjs/core,NEST-PRV-001,Passed,src/store-search-request/storeSearchRequest.module.ts,14,
+@nestjs/testing,NEST-TEST-002,Passed,src/find-closest-store/infrastructure/adapters/in/http/findClosestStoreController.spec.ts,128,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/shared/infrastructure/configuration/database.module.ts,10,
+@nestjs/core,NEST-VALIDATE-001,Passed,src/find-closest-store/infrastructure/adapters/in/http/findClosestStoreController.spec.ts,146,
+@nestjs/core,NEST-VALIDATE-001,Passed,src/main.ts,19,
+pg,PG-003,Passed,package.json,1,
+typeorm,TYPEORM-001,Passed,package.json,1,
+typeorm,TYPEORM-011,Open,src/find-closest-store/infrastructure/adapters/out/persistence/storeRepositoryAdapter.ts,18,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-011,Open,src/store-search-request/infrastructure/adapters/out/persistence/storeSearchRequestRepositoryAdapter.ts,12,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,src/shared/infrastructure/configuration/dataSource.ts,3,
+zod,ZOD-027,Passed,src/find-closest-store/infrastructure/adapters/in/http/dto/findClosestStoreQuery.ts,6,
+zod,ZOD-027,Open,src/shared/infrastructure/configuration/configuration.module.ts,9,Unresolved argument of zod#default.object
+zod,ZOD-056,Passed,src/find-closest-store/infrastructure/adapters/in/http/dto/findClosestStoreQuery.ts,4,
+zod,ZOD-056,Open,src/shared/infrastructure/configuration/configuration.module.ts,16,"Cannot verify zod#default.string errorMap, invalid_type_error, required_error"

@@ -6,8 +6,8 @@ The scan reported no problems. 146 of the 2,423 checks stayed open.
 |---|---|
 | Project | [bengmathew/tpaw](https://github.com/bengmathew/tpaw) |
 | Commit | [`cd1614f`](https://github.com/bengmathew/tpaw/tree/cd1614fb74e744a52d4a5304168da557e544ae17) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 551 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,11 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 48 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 24 | Another function builds it. |
+| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 32 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 24 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **146** | |
 
 The scan also recorded these project-wide gaps:
@@ -51,11 +50,11 @@ The scan also recorded these project-wide gaps:
 |---:|---|---|---|
 | 1 | `APOLLO-008` | [packages/server/src/gql/serve.ts:89](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/src/gql/serve.ts#L89) | Cannot verify @apollo/server#ApolloServer schema, typeDefs, gateway |
 | 2 | `DATEFNS-013` | [packages/web/src/Pages/PlanRoot/PlanServerImpl/PlanServerImplSyncState.tsx:115](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/PlanRoot/PlanServerImpl/PlanServerImplSyncState.tsx#L115) | Cannot verify date-fns#intervalToDuration start, end |
-| 3 | `EXPRESS-005` | [packages/printserver/src/HTTP/serve.ts:26](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/printserver/src/HTTP/serve.ts#L26) | Unresolved argument of express#default |
-| 4 | `EXPRESS-005` | [packages/server/src/gql/serve.ts:43](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/src/gql/serve.ts#L43) | Unresolved argument of express#default |
+| 3 | `EXPRESS-005` | [packages/printserver/src/HTTP/serve.ts:26](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/printserver/src/HTTP/serve.ts#L26) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-005` | [packages/server/src/gql/serve.ts:43](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/src/gql/serve.ts#L43) | A condition decides whether express#default runs |
 | 5 | `EXPRESS-005` | [packages/server/src/gql/serve.ts:45](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/src/gql/serve.ts#L45) | Unresolved condition argument of express#default |
-| 6 | `EXPRESS-007` | [packages/printserver/src/HTTP/serve.ts:72](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/printserver/src/HTTP/serve.ts#L72) | Unresolved argument of express#default |
-| 7 | `EXPRESS-007` | [packages/server/src/gql/serve.ts:104](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/src/gql/serve.ts#L104) | Unresolved argument of express#default |
+| 6 | `EXPRESS-007` | [packages/printserver/src/HTTP/serve.ts:72](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/printserver/src/HTTP/serve.ts#L72) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-007` | [packages/server/src/gql/serve.ts:104](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/src/gql/serve.ts#L104) | A condition decides whether express#default runs |
 | 8 | `EXPRESS-015` | [packages/printserver/src/HTTP/serve.ts:68](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/printserver/src/HTTP/serve.ts#L68) | Unresolved argument of express#default |
 | 9 | `EXPRESS-022` | [packages/printserver/src/HTTP/serve.ts:66](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/printserver/src/HTTP/serve.ts#L66) | Unresolved argument of express#default |
 | 10 | `GRAPHQL-023` | [packages/server/test/gql.test.mjs:91](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/test/gql.test.mjs#L91) | Cannot verify graphql#graphql schema, source |
@@ -82,31 +81,31 @@ The scan also recorded these project-wide gaps:
 | 31 | `NEXT-DYN-003` | [packages/web/pages/link/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/link/%5B%5B...section%5D%5D.tsx#L1) | - |
 | 32 | `NEXT-DYN-003` | [packages/web/pages/plan/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/plan/%5B%5B...section%5D%5D.tsx#L1) | - |
 | 33 | `NEXT-EXPORT-001` | [packages/web/next.config.js:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/next.config.js#L1) | Unresolved configuration combination |
-| 34 | `NEXT-EXPORT-API` | [packages/web/pages/api/hello.ts:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/api/hello.ts#L1) | Unresolved file contract |
-| 35 | `NEXT-EXPORT-SSR` | [packages/web/pages/about.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/about.tsx#L1) | Unresolved file contract |
-| 36 | `NEXT-EXPORT-SSR` | [packages/web/pages/account.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/account.tsx#L1) | Unresolved file contract |
-| 37 | `NEXT-EXPORT-SSR` | [packages/web/pages/alt-plan/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/alt-plan/%5B%5B...section%5D%5D.tsx#L1) | Unresolved file contract |
-| 38 | `NEXT-EXPORT-SSR` | [packages/web/pages/auth/email.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/auth/email.tsx#L1) | Unresolved file contract |
-| 39 | `NEXT-EXPORT-SSR` | [packages/web/pages/convert-long-links.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/convert-long-links.tsx#L1) | Unresolved file contract |
-| 40 | `NEXT-EXPORT-SSR` | [packages/web/pages/crash-on-click.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/crash-on-click.tsx#L1) | Unresolved file contract |
-| 41 | `NEXT-EXPORT-SSR` | [packages/web/pages/crash.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/crash.tsx#L1) | Unresolved file contract |
-| 42 | `NEXT-EXPORT-SSR` | [packages/web/pages/disclaimer.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/disclaimer.tsx#L1) | Unresolved file contract |
-| 43 | `NEXT-EXPORT-SSR` | [packages/web/pages/file/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/file/%5B%5B...section%5D%5D.tsx#L1) | Unresolved file contract |
-| 44 | `NEXT-EXPORT-SSR` | [packages/web/pages/guest/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/guest/%5B%5B...section%5D%5D.tsx#L1) | Unresolved file contract |
-| 45 | `NEXT-EXPORT-SSR` | [packages/web/pages/index.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/index.tsx#L1) | Unresolved file contract |
-| 46 | `NEXT-EXPORT-SSR` | [packages/web/pages/learn/\[\[...slug\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/learn/%5B%5B...slug%5D%5D.tsx#L1) | Unresolved file contract |
-| 47 | `NEXT-EXPORT-SSR` | [packages/web/pages/license.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/license.tsx#L1) | Unresolved file contract |
-| 48 | `NEXT-EXPORT-SSR` | [packages/web/pages/link/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/link/%5B%5B...section%5D%5D.tsx#L1) | Unresolved file contract |
-| 49 | `NEXT-EXPORT-SSR` | [packages/web/pages/login.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/login.tsx#L1) | Unresolved file contract |
-| 50 | `NEXT-EXPORT-SSR` | [packages/web/pages/logout.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/logout.tsx#L1) | Unresolved file contract |
-| 51 | `NEXT-EXPORT-SSR` | [packages/web/pages/pdf-report.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/pdf-report.tsx#L1) | Unresolved file contract |
-| 52 | `NEXT-EXPORT-SSR` | [packages/web/pages/plan/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/plan/%5B%5B...section%5D%5D.tsx#L1) | Unresolved file contract |
-| 53 | `NEXT-EXPORT-SSR` | [packages/web/pages/plans.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/plans.tsx#L1) | Unresolved file contract |
-| 54 | `NEXT-EXPORT-SSR` | [packages/web/pages/privacy.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/privacy.tsx#L1) | Unresolved file contract |
-| 55 | `NEXT-EXPORT-SSR` | [packages/web/pages/relaytest.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/relaytest.tsx#L1) | Unresolved file contract |
-| 56 | `NEXT-EXPORT-SSR` | [packages/web/pages/scratch.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/scratch.tsx#L1) | Unresolved file contract |
-| 57 | `NEXT-EXPORT-SSR` | [packages/web/pages/server-side-print.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/server-side-print.tsx#L1) | Unresolved file contract |
-| 58 | `NEXT-INSTRUMENT-001` | [packages/web/instrumentation.ts:3](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/instrumentation.ts#L3) | Unresolved optional hook register |
+| 34 | `NEXT-EXPORT-API` | [packages/web/pages/api/hello.ts:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/api/hello.ts#L1) | Unresolved configuration field output |
+| 35 | `NEXT-EXPORT-SSR` | [packages/web/pages/about.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/about.tsx#L1) | Unresolved configuration field output |
+| 36 | `NEXT-EXPORT-SSR` | [packages/web/pages/account.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/account.tsx#L1) | Unresolved configuration field output |
+| 37 | `NEXT-EXPORT-SSR` | [packages/web/pages/alt-plan/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/alt-plan/%5B%5B...section%5D%5D.tsx#L1) | Unresolved configuration field output |
+| 38 | `NEXT-EXPORT-SSR` | [packages/web/pages/auth/email.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/auth/email.tsx#L1) | Unresolved configuration field output |
+| 39 | `NEXT-EXPORT-SSR` | [packages/web/pages/convert-long-links.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/convert-long-links.tsx#L1) | Unresolved configuration field output |
+| 40 | `NEXT-EXPORT-SSR` | [packages/web/pages/crash-on-click.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/crash-on-click.tsx#L1) | Unresolved configuration field output |
+| 41 | `NEXT-EXPORT-SSR` | [packages/web/pages/crash.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/crash.tsx#L1) | Unresolved configuration field output |
+| 42 | `NEXT-EXPORT-SSR` | [packages/web/pages/disclaimer.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/disclaimer.tsx#L1) | Unresolved configuration field output |
+| 43 | `NEXT-EXPORT-SSR` | [packages/web/pages/file/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/file/%5B%5B...section%5D%5D.tsx#L1) | Unresolved configuration field output |
+| 44 | `NEXT-EXPORT-SSR` | [packages/web/pages/guest/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/guest/%5B%5B...section%5D%5D.tsx#L1) | Unresolved configuration field output |
+| 45 | `NEXT-EXPORT-SSR` | [packages/web/pages/index.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/index.tsx#L1) | Unresolved configuration field output |
+| 46 | `NEXT-EXPORT-SSR` | [packages/web/pages/learn/\[\[...slug\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/learn/%5B%5B...slug%5D%5D.tsx#L1) | Unresolved configuration field output |
+| 47 | `NEXT-EXPORT-SSR` | [packages/web/pages/license.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/license.tsx#L1) | Unresolved configuration field output |
+| 48 | `NEXT-EXPORT-SSR` | [packages/web/pages/link/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/link/%5B%5B...section%5D%5D.tsx#L1) | Unresolved configuration field output |
+| 49 | `NEXT-EXPORT-SSR` | [packages/web/pages/login.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/login.tsx#L1) | Unresolved configuration field output |
+| 50 | `NEXT-EXPORT-SSR` | [packages/web/pages/logout.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/logout.tsx#L1) | Unresolved configuration field output |
+| 51 | `NEXT-EXPORT-SSR` | [packages/web/pages/pdf-report.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/pdf-report.tsx#L1) | Unresolved configuration field output |
+| 52 | `NEXT-EXPORT-SSR` | [packages/web/pages/plan/\[\[...section\]\].tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/plan/%5B%5B...section%5D%5D.tsx#L1) | Unresolved configuration field output |
+| 53 | `NEXT-EXPORT-SSR` | [packages/web/pages/plans.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/plans.tsx#L1) | Unresolved configuration field output |
+| 54 | `NEXT-EXPORT-SSR` | [packages/web/pages/privacy.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/privacy.tsx#L1) | Unresolved configuration field output |
+| 55 | `NEXT-EXPORT-SSR` | [packages/web/pages/relaytest.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/relaytest.tsx#L1) | Unresolved configuration field output |
+| 56 | `NEXT-EXPORT-SSR` | [packages/web/pages/scratch.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/scratch.tsx#L1) | Unresolved configuration field output |
+| 57 | `NEXT-EXPORT-SSR` | [packages/web/pages/server-side-print.tsx:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/pages/server-side-print.tsx#L1) | Unresolved configuration field output |
+| 58 | `NEXT-INSTRUMENT-001` | [packages/web/instrumentation.ts:3](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/instrumentation.ts#L3) | Unresolved configuration field output |
 | 59 | `NEXT-LINK-001` | [packages/web/src/Pages/Account/Account.tsx:44](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/Account/Account.tsx#L44) | Cannot verify next/link#default href, as |
 | 60 | `NEXT-LINK-001` | [packages/web/src/Pages/App/GlobalErrorBoundary.tsx:345](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/App/GlobalErrorBoundary.tsx#L345) | Cannot verify next/link#default href, as |
 | 61 | `NEXT-LINK-001` | [packages/web/src/Pages/App/Header.tsx:94](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/App/Header.tsx#L94) | Cannot verify next/link#default href, as |
@@ -188,11 +187,11 @@ The scan also recorded these project-wide gaps:
 | 137 | `NEXT-TARGET-001` | [packages/web/next.config.js:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/next.config.js#L1) | Unresolved configuration field target |
 | 138 | `NEXT-WORKSPACE-001` | [packages/web/next.config.js:1](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/next.config.js#L1) | Unresolved configuration field transpilePackages |
 | 139 | `PRISMA-011` | [packages/server/src/Clients.ts:13](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/server/src/Clients.ts#L13) | Unresolved argument of @prisma/client#PrismaClient |
-| 140 | `REACT-002` | [packages/web/src/Utils/Contentful.tsx:424](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Utils/Contentful.tsx#L424) | Unresolved argument of react#cloneElement |
+| 140 | `REACT-002` | [packages/web/src/Utils/Contentful.tsx:424](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Utils/Contentful.tsx#L424) | A condition decides whether react#cloneElement runs |
 | 141 | `REACT-016` | [packages/web/src/Pages/PlanRoot/PlanRootServer/PlanRootServer.tsx:71](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/PlanRoot/PlanRootServer/PlanRootServer.tsx#L71) | Unresolved argument of react#useEffect |
-| 142 | `REACT-DOM-003` | [packages/web/src/Pages/App/Header.tsx:38](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/App/Header.tsx#L38) | Unresolved argument of react-dom#default.createPortal |
+| 142 | `REACT-DOM-003` | [packages/web/src/Pages/App/Header.tsx:38](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/App/Header.tsx#L38) | A condition decides whether react-dom#default.createPortal runs |
 | 143 | `REACT-DOM-003` | [packages/web/src/Pages/App/Header.tsx:56](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/App/Header.tsx#L56) | Unresolved argument of react-dom#default.createPortal |
-| 144 | `REACT-DOM-003` | [packages/web/src/Pages/Common/Inputs/AmountInput.tsx:39](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/Common/Inputs/AmountInput.tsx#L39) | Unresolved argument of react-dom#default.createPortal |
+| 144 | `REACT-DOM-003` | [packages/web/src/Pages/Common/Inputs/AmountInput.tsx:39](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/Common/Inputs/AmountInput.tsx#L39) | A condition decides whether react-dom#default.createPortal runs |
 | 145 | `REACT-DOM-003` | [packages/web/src/Pages/Common/Modal/ContextModal.tsx:106](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/Common/Modal/ContextModal.tsx#L106) | Unresolved argument of react-dom#default.createPortal |
 | 146 | `REACT-DOM-003` | [packages/web/src/Pages/Common/Modal/ModalListbox.tsx:146](https://github.com/bengmathew/tpaw/blob/cd1614fb74e744a52d4a5304168da557e544ae17/packages/web/src/Pages/Common/Modal/ModalListbox.tsx#L146) | Unresolved argument of react-dom#default.createPortal |
 
@@ -316,7 +315,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bengmathew/tpaw.git

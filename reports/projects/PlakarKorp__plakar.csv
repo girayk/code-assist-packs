@@ -1,18 +1,18 @@
 library,rule,outcome,file,line,reason
-date-fns,DATEFNS-008,Open,ui/web/src/packages/common/api/enrich/date.ts,49,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,ui/web/src/packages/common/api/enrich/date.ts,53,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,ui/web/src/packages/common/api/enrich/date.ts,65,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,ui/web/src/packages/common/api/enrich/date.ts,49,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,ui/web/src/packages/common/api/enrich/date.ts,53,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,ui/web/src/packages/common/api/enrich/date.ts,65,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Passed,ui/web/src/packages/common/api/enrich/date.ts,69,
 date-fns,DATEFNS-008,Passed,ui/web/src/packages/common/api/enrich/date.ts,75,
 date-fns,DATEFNS-008,Open,ui/web/src/packages/common/api/enrich/date.ts,78,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,ui/web/src/packages/common/components/kloset/snapshot-browser/mail-list.tsx,16,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,ui/web/src/packages/common/components/kloset/snapshot-browser/mail-list.tsx,17,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,ui/web/src/packages/common/components/kloset/snapshot-browser/mail-list.tsx,16,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,ui/web/src/packages/common/components/kloset/snapshot-browser/mail-list.tsx,17,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Passed,ui/web/src/packages/common/components/kloset/snapshot-browser/mail-list.tsx,18,
 date-fns,DATEFNS-013,Open,ui/web/src/packages/common/api/enrich/duration.ts,5,"Cannot verify date-fns#intervalToDuration start, end"
 date-fns,DATEFNS-015,Passed,ui/web/src/packages/common/api/enrich/date.ts,20,
-date-fns,DATEFNS-015,Open,ui/web/src/packages/common/api/enrich/date.ts,60,Unresolved argument of date-fns#formatDistanceToNow
-react,REACT-002,Open,ui/web/src/packages/common/layouts/navigation/content.tsx,211,Unresolved argument of react#cloneElement
-react,REACT-002,Open,ui/web/src/packages/common/layouts/navigation/content.tsx,232,Unresolved argument of react#cloneElement
+date-fns,DATEFNS-015,Open,ui/web/src/packages/common/api/enrich/date.ts,60,A condition decides whether date-fns#formatDistanceToNow runs
+react,REACT-002,Open,ui/web/src/packages/common/layouts/navigation/content.tsx,211,A condition decides whether react#cloneElement runs
+react,REACT-002,Open,ui/web/src/packages/common/layouts/navigation/content.tsx,232,A condition decides whether react#cloneElement runs
 react,REACT-002,Open,ui/web/src/packages/ui/components/popover/popover.tsx,84,Unresolved argument of react#cloneElement
 react,REACT-003,Passed,ui/web/src/apps/oss/src/components/assistant/answer-markdown.tsx,99,
 react,REACT-003,Passed,ui/web/src/packages/common/components/paginated-table/paginated-table.tsx,426,
@@ -361,12 +361,9 @@ react-dom,REACT-DOM-001,Passed,ui/web/src/apps/oss/src/main.tsx,111,
 @tanstack/react-query,TQ-QUERY-006,Open,ui/web/src/packages/common/components/mount/details-panel.tsx,36,Cannot verify @tanstack/react-query#useQuery queryKey
 @tanstack/react-query,TQ-QUERY-006,Passed,ui/web/src/packages/common/components/paginated-table/paginated-table.stories.tsx,33,
 @tanstack/react-query,TQ-QUERY-007,Open,ui/web/src/packages/common/components/integration-card/use-integration-counts.ts,25,Cannot verify @tanstack/react-query#useQueries queries
-@tanstack/react-query,TQ-QUERY-008,Passed,ui/web/src/apps/oss/src/api/account/queries.ts,23,
 @tanstack/react-query,TQ-QUERY-008,Open,ui/web/src/apps/oss/src/components/notifications/icon.tsx,16,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,ui/web/src/apps/oss/src/components/notifications/notifications.tsx,39,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,ui/web/src/apps/oss/src/hooks/use-notification-toast.tsx,12,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
-@tanstack/react-query,TQ-QUERY-008,Passed,ui/web/src/packages/common/api/kloset/queries.ts,437,
-@tanstack/react-query,TQ-QUERY-008,Passed,ui/web/src/packages/common/components/integration-card/integration-catalog.ts,86,
 @tanstack/react-query,TQ-QUERY-008,Open,ui/web/src/packages/common/components/integration-card/integration-shelf.tsx,52,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,ui/web/src/packages/common/components/kloset/snapshot-browser/details-panel.tsx,109,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,ui/web/src/packages/common/components/kloset/snapshot-browser/details.tsx,155,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
@@ -822,10 +819,10 @@ react-dom,REACT-DOM-001,Passed,ui/web/src/apps/oss/src/main.tsx,111,
 @tanstack/react-router,TQ-ROUTER-005,Open,ui/web/src/apps/oss/src/main.tsx,114,Cannot verify @tanstack/react-router#RouterProvider router
 @tanstack/react-router,TQ-ROUTER-005,Open,ui/web/src/apps/plakar-storybook/.storybook/preview.tsx,42,Cannot verify @tanstack/react-router#RouterProvider router
 @tanstack/react-router,TQ-ROUTER-007,Passed,ui/web/src/packages/common/components/breadcrumbs/breadcrumbs.tsx,52,
-@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.browse.tsx,68,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.browse.tsx,95,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.errors.tsx,54,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.errors.tsx,80,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.browse.tsx,68,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.browse.tsx,95,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.errors.tsx,54,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,ui/web/src/apps/oss/src/routes/_layout/snapshots.$snapshotId.$source.errors.tsx,80,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-010,Passed,ui/web/src/apps/oss/src/main.tsx,74,
 @tanstack/react-router,TQ-ROUTER-010,Open,ui/web/src/apps/plakar-storybook/.storybook/preview.tsx,43,Unresolved argument of @tanstack/react-router#createRouter
 @tanstack/react-router,TQ-ROUTER-016,Passed,ui/web/src/apps/oss/src/main.tsx,74,

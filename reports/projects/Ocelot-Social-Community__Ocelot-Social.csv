@@ -21,7 +21,7 @@ library,rule,outcome,file,line,reason
 @apollo/server,APOLLO-027,Not applicable,backend/src/server.ts,160,
 @aws-sdk/client-s3,AWS-S3-001,Passed,backend/package.json,1,
 @aws-sdk/client-s3,AWS-S3-004,Open,backend/src/uploads/emptyBucket.ts,37,Cannot verify @aws-sdk/client-s3#ListObjectVersionsCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,backend/src/uploads/emptyBucket.ts,44,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,backend/src/uploads/emptyBucket.ts,44,A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,backend/src/uploads/s3Service.ts,78,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-005,Open,backend/src/uploads/s3Service.ts,78,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-006,Passed,backend/src/uploads/emptyBucket.ts,36,

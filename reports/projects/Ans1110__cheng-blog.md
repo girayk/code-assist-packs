@@ -1,26 +1,26 @@
 # Ans1110/cheng-blog
 
-The scan reported no problems. 75 of the 2,174 checks stayed open.
+The scan reported no problems. 75 of the 2,151 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Ans1110/cheng-blog](https://github.com/Ans1110/cheng-blog) |
 | Commit | [`7d8783d`](https://github.com/Ans1110/cheng-blog/tree/7d8783d011ad36bd39314aa003dd220192df6129) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 205 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,174 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,151 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,074 | The code follows the rule |
+| Passed | 1,051 | The code follows the rule |
 | Open | 75 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,025 | The rule does not concern this place or the installed version |
-| **Total** | **2,174** | |
+| **Total** | **2,151** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 64 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 11 | Another function builds it. |
 | **Total** | **75** | |
 
@@ -41,36 +42,36 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [app/(public)/record/kpop/board/page.tsx:149](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/%28public%29/record/kpop/board/page.tsx#L149) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [app/(public)/record/kpop/board/page.tsx:149](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/%28public%29/record/kpop/board/page.tsx#L149) | A condition decides whether date-fns#format runs |
 | 2 | `DATEFNS-008` | [app/admin/board/page.tsx:91](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/admin/board/page.tsx#L91) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [app/admin/daily/page.tsx:93](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/admin/daily/page.tsx#L93) | Unresolved argument of date-fns#format |
 | 4 | `DATEFNS-008` | [app/admin/posts/page.tsx:106](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/admin/posts/page.tsx#L106) | Unresolved argument of date-fns#format |
 | 5 | `DATEFNS-008` | [app/admin/projects/page.tsx:124](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/admin/projects/page.tsx#L124) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [components/admin/CreatedAtField.tsx:9](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/admin/CreatedAtField.tsx#L9) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [components/admin/NoteEditor.tsx:471](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/admin/NoteEditor.tsx#L471) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [components/admin/NotesPanel.tsx:195](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/admin/NotesPanel.tsx#L195) | Unresolved argument of date-fns#format |
+| 6 | `DATEFNS-008` | [components/admin/CreatedAtField.tsx:9](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/admin/CreatedAtField.tsx#L9) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [components/admin/NoteEditor.tsx:471](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/admin/NoteEditor.tsx#L471) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [components/admin/NotesPanel.tsx:195](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/admin/NotesPanel.tsx#L195) | A condition decides whether date-fns#format runs |
 | 9 | `DATEFNS-008` | [components/admin/RecentItemsList.tsx:64](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/admin/RecentItemsList.tsx#L64) | Unresolved argument of date-fns#format |
 | 10 | `DATEFNS-008` | [components/notes/NotesPageClient.tsx:262](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/notes/NotesPageClient.tsx#L262) | Unresolved argument of date-fns#format |
 | 11 | `DATEFNS-008` | [components/record/DailyPostCard.tsx:43](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/DailyPostCard.tsx#L43) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [components/record/DailyPostModal.tsx:74](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/DailyPostModal.tsx#L74) | Unresolved argument of date-fns#format |
+| 12 | `DATEFNS-008` | [components/record/DailyPostModal.tsx:74](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/DailyPostModal.tsx#L74) | A condition decides whether date-fns#format runs |
 | 13 | `DATEFNS-008` | [components/record/board/Constellation.tsx:285](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/board/Constellation.tsx#L285) | Unresolved argument of date-fns#format |
 | 14 | `DATEFNS-008` | [components/record/board/Constellation.tsx:294](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/board/Constellation.tsx#L294) | Unresolved argument of date-fns#format |
-| 15 | `DATEFNS-008` | [components/record/film/FilmModal.tsx:42](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/film/FilmModal.tsx#L42) | Unresolved argument of date-fns#format |
-| 16 | `DATEFNS-008` | [components/record/ive/PlacementFields.tsx:102](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/ive/PlacementFields.tsx#L102) | Unresolved argument of date-fns#format |
-| 17 | `DATEFNS-008` | [components/ui/date-picker.tsx:54](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L54) | Unresolved argument of date-fns#format |
-| 18 | `DATEFNS-008` | [components/ui/date-picker.tsx:98](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L98) | Unresolved argument of date-fns#format |
-| 19 | `DATEFNS-008` | [components/ui/date-picker.tsx:99](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L99) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [components/ui/date-picker.tsx:109](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L109) | Unresolved argument of date-fns#format |
-| 21 | `DATEFNS-008` | [components/ui/date-picker.tsx:121](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L121) | Unresolved argument of date-fns#format |
-| 22 | `DATEFNS-008` | [components/ui/date-picker.tsx:134](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L134) | Unresolved argument of date-fns#format |
-| 23 | `DATEFNS-011` | [components/ui/date-picker.tsx:17](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L17) | Unresolved argument of date-fns#parse |
+| 15 | `DATEFNS-008` | [components/record/film/FilmModal.tsx:42](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/film/FilmModal.tsx#L42) | A condition decides whether date-fns#format runs |
+| 16 | `DATEFNS-008` | [components/record/ive/PlacementFields.tsx:102](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/record/ive/PlacementFields.tsx#L102) | A condition decides whether date-fns#format runs |
+| 17 | `DATEFNS-008` | [components/ui/date-picker.tsx:54](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L54) | A condition decides whether date-fns#format runs |
+| 18 | `DATEFNS-008` | [components/ui/date-picker.tsx:98](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L98) | A condition decides whether date-fns#format runs |
+| 19 | `DATEFNS-008` | [components/ui/date-picker.tsx:99](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L99) | A condition decides whether date-fns#format runs |
+| 20 | `DATEFNS-008` | [components/ui/date-picker.tsx:109](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L109) | A condition decides whether date-fns#format runs |
+| 21 | `DATEFNS-008` | [components/ui/date-picker.tsx:121](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L121) | A condition decides whether date-fns#format runs |
+| 22 | `DATEFNS-008` | [components/ui/date-picker.tsx:134](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L134) | A condition decides whether date-fns#format runs |
+| 23 | `DATEFNS-011` | [components/ui/date-picker.tsx:17](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/date-picker.tsx#L17) | A condition decides whether date-fns#parse runs |
 | 24 | `DRIZZLE-011` | [db/index.ts:20](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/db/index.ts#L20) | Cannot verify drizzle-orm/mysql2#drizzle mode |
-| 25 | `DRIZZLE-016` | [api/board.ts:127](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/board.ts#L127) | Unresolved argument of drizzle-orm/mysql2#drizzle |
+| 25 | `DRIZZLE-016` | [api/board.ts:127](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/board.ts#L127) | A condition decides whether drizzle-orm/mysql2#drizzle runs |
 | 26 | `DRIZZLE-016` | [api/learning.ts:113](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/learning.ts#L113) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 27 | `DRIZZLE-016` | [api/notes.ts:245](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/notes.ts#L245) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 28 | `DRIZZLE-016` | [api/post.ts:218](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/post.ts#L218) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 29 | `DRIZZLE-016` | [api/project.ts:206](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/project.ts#L206) | Unresolved argument of drizzle-orm/mysql2#drizzle |
-| 30 | `DRIZZLE-018` | [api/auth.ts:61](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/auth.ts#L61) | Unresolved argument of drizzle-orm/mysql2#drizzle |
+| 30 | `DRIZZLE-018` | [api/auth.ts:61](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/auth.ts#L61) | A condition decides whether drizzle-orm/mysql2#drizzle runs |
 | 31 | `DRIZZLE-018` | [api/daily.ts:59](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/api/daily.ts#L59) | Unresolved argument of drizzle-orm/mysql2#drizzle |
 | 32 | `NEXT-HANDLER-001` | [app/api/\[...path\]/route.ts:6](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/api/%5B...path%5D/route.ts#L6) | Unresolved entry GET |
 | 33 | `NEXT-HANDLER-001` | [app/api/\[...path\]/route.ts:7](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/api/%5B...path%5D/route.ts#L7) | Unresolved entry POST |
@@ -100,7 +101,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 57 | `NEXT-LINK-001` | [components/ui/project-card.tsx:68](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/project-card.tsx#L68) | Cannot verify next/link#default href, as |
 | 58 | `NEXT-LINK-001` | [components/ui/section-header.tsx:35](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/section-header.tsx#L35) | Cannot verify next/link#default href, as |
 | 59 | `NEXT-RENDER-001` | [app/(public)/record/kpop/archive/chant/\[slug\]/page.tsx:13](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/app/%28public%29/record/kpop/archive/chant/%5Bslug%5D/page.tsx#L13) | Unresolved return for generateStaticParams |
-| 60 | `REACT-DOM-003` | [components/layout/Header.tsx:262](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/layout/Header.tsx#L262) | Unresolved argument of react-dom#createPortal |
+| 60 | `REACT-DOM-003` | [components/layout/Header.tsx:262](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/layout/Header.tsx#L262) | A condition decides whether react-dom#createPortal runs |
 | 61 | `RHF-010` | [components/ui/controlled-input.tsx:31](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/controlled-input.tsx#L31) | Cannot verify react-hook-form#Controller name |
 | 62 | `RHF-010` | [components/ui/controlled-select.tsx:47](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/controlled-select.tsx#L47) | Cannot verify react-hook-form#Controller name |
 | 63 | `RHF-010` | [components/ui/controlled-switch.tsx:24](https://github.com/Ans1110/cheng-blog/blob/7d8783d011ad36bd39314aa003dd220192df6129/components/ui/controlled-switch.tsx#L24) | Cannot verify react-hook-form#Controller name |
@@ -127,7 +128,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.1.0 | 0 | 271 | 28 | 1,024 |
 | `@tanstack/react-query` | 5.90.12 | 0 | 255 | 11 | 0 |
-| `drizzle-orm` | 0.45.1 | 0 | 235 | 8 | 0 |
+| `drizzle-orm` | 0.45.1 | 0 | 212 | 8 | 0 |
 | `zod` | 4.2.1 | 0 | 138 | 0 | 0 |
 | `react` | 19.2.3 | 0 | 131 | 0 | 0 |
 | `react-hook-form` | 7.69.0 | 0 | 34 | 4 | 0 |
@@ -137,10 +138,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 4.11.1 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.3 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,074** | **75** | **1,025** |
+| **Total** | | **0** | **1,051** | **75** | **1,025** |
 
 <details>
-<summary>Results by rule (74 rules)</summary>
+<summary>Results by rule (73 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -152,7 +153,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-016`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 4 | 5 | 0 |
 | [`DRIZZLE-017`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488) | 0 | 4 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 11 | 2 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 23 | 0 | 0 |
 | [`DRIZZLE-021`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-023`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-024`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 3 | 0 | 0 |
@@ -236,7 +236,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ans1110/cheng-blog.git

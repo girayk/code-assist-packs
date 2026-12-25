@@ -6,8 +6,8 @@ The scan reported no problems. 23 of the 128 checks stayed open.
 |---|---|
 | Project | [Katty020/AMS](https://github.com/Katty020/AMS) |
 | Commit | [`360d486`](https://github.com/Katty020/AMS/tree/360d48696d8763aa677fe78cfc534336500da769) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 22 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 22 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 1 | It comes from other components or from a condition. |
 | **Total** | **23** | |
 
@@ -41,28 +41,28 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [pages/admin/dashboard.tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/admin/dashboard.tsx#L12) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-006` | [pages/student/\[id\].tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/student/%5Bid%5D.tsx#L12) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 3 | `AXIOS-009` | [pages/admin/dashboard.tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/admin/dashboard.tsx#L12) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 4 | `AXIOS-009` | [pages/student/\[id\].tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/student/%5Bid%5D.tsx#L12) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 5 | `AXIOS-012` | [pages/admin/dashboard.tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/admin/dashboard.tsx#L12) | Cannot verify axios#default.get validateStatus |
-| 6 | `AXIOS-012` | [pages/student/\[id\].tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/student/%5Bid%5D.tsx#L12) | Cannot verify axios#default.get validateStatus |
-| 7 | `JWT-001` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Unresolved argument of jsonwebtoken#default.sign |
-| 8 | `JWT-001` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Unresolved argument of jsonwebtoken#default.sign |
-| 9 | `JWT-002` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Unresolved argument of jsonwebtoken#default.sign |
-| 10 | `JWT-002` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Unresolved argument of jsonwebtoken#default.sign |
-| 11 | `JWT-006` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 12 | `JWT-006` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 13 | `JWT-007` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 14 | `JWT-007` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 15 | `JWT-008` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 16 | `JWT-008` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 17 | `JWT-011` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 18 | `JWT-011` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 19 | `JWT-012` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 20 | `JWT-012` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 21 | `JWT-015` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | Cannot verify jsonwebtoken#default.sign header |
-| 22 | `JWT-015` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | Cannot verify jsonwebtoken#default.sign header |
+| 1 | `AXIOS-006` | [pages/admin/dashboard.tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/admin/dashboard.tsx#L12) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-006` | [pages/student/\[id\].tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/student/%5Bid%5D.tsx#L12) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-009` | [pages/admin/dashboard.tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/admin/dashboard.tsx#L12) | A condition decides whether axios#default.get runs |
+| 4 | `AXIOS-009` | [pages/student/\[id\].tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/student/%5Bid%5D.tsx#L12) | A condition decides whether axios#default.get runs |
+| 5 | `AXIOS-012` | [pages/admin/dashboard.tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/admin/dashboard.tsx#L12) | A condition decides whether axios#default.get runs |
+| 6 | `AXIOS-012` | [pages/student/\[id\].tsx:12](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/student/%5Bid%5D.tsx#L12) | A condition decides whether axios#default.get runs |
+| 7 | `JWT-001` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 8 | `JWT-001` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 9 | `JWT-002` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 10 | `JWT-002` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 11 | `JWT-006` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 12 | `JWT-006` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 13 | `JWT-007` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 14 | `JWT-007` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 15 | `JWT-008` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 16 | `JWT-008` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 17 | `JWT-011` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 18 | `JWT-011` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 19 | `JWT-012` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 20 | `JWT-012` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 21 | `JWT-015` | [pages/api/login.ts:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/api/login.ts#L23) | A condition decides whether jsonwebtoken#default.sign runs |
+| 22 | `JWT-015` | [pages/login.tsx:23](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L23) | A condition decides whether jsonwebtoken#default.sign runs |
 | 23 | `NEXT-SCRIPT-001` | [pages/login.tsx:1](https://github.com/Katty020/AMS/blob/360d48696d8763aa677fe78cfc534336500da769/pages/login.tsx#L1) | Unsupported view flow |
 
 </details>
@@ -150,7 +150,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Katty020/AMS.git

@@ -9,35 +9,35 @@ axios,AXIOS-003,Passed,src/routes/ai.routes.ts,55,
 axios,AXIOS-003,Passed,src/routes/ai.routes.ts,65,
 axios,AXIOS-003,Passed,src/utils/moderation.ts,63,
 axios,AXIOS-003,Passed,src/utils/moderation.ts,94,
-axios,AXIOS-006,Open,src/modules/chat/chat.socket.ts,248,"Cannot verify axios#default.get baseUrl, withXsrfToken"
+axios,AXIOS-006,Open,src/modules/chat/chat.socket.ts,248,A condition decides whether axios#default.get runs
 axios,AXIOS-006,Passed,src/routes/ai.routes.ts,44,
 axios,AXIOS-006,Passed,src/routes/ai.routes.ts,55,
 axios,AXIOS-007,Passed,src/ai/shared/llm.service.ts,44,
-axios,AXIOS-007,Open,src/modules/chat/chat.socket.ts,259,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,src/modules/chat/chat.socket.ts,259,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,src/routes/ai.routes.ts,24,
 axios,AXIOS-007,Passed,src/routes/ai.routes.ts,33,
 axios,AXIOS-007,Passed,src/routes/ai.routes.ts,65,
-axios,AXIOS-007,Open,src/utils/moderation.ts,63,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,src/utils/moderation.ts,63,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,src/utils/moderation.ts,94,
-axios,AXIOS-009,Open,src/modules/chat/chat.socket.ts,248,"Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-009,Open,src/modules/chat/chat.socket.ts,248,A condition decides whether axios#default.get runs
 axios,AXIOS-009,Not applicable,src/routes/ai.routes.ts,44,
 axios,AXIOS-009,Not applicable,src/routes/ai.routes.ts,55,
 axios,AXIOS-010,Passed,src/ai/shared/llm.service.ts,44,
-axios,AXIOS-010,Open,src/modules/chat/chat.socket.ts,259,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,src/modules/chat/chat.socket.ts,259,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Not applicable,src/routes/ai.routes.ts,24,
 axios,AXIOS-010,Not applicable,src/routes/ai.routes.ts,33,
 axios,AXIOS-010,Not applicable,src/routes/ai.routes.ts,65,
-axios,AXIOS-010,Open,src/utils/moderation.ts,63,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,src/utils/moderation.ts,63,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Passed,src/utils/moderation.ts,94,
-axios,AXIOS-012,Open,src/modules/chat/chat.socket.ts,248,Cannot verify axios#default.get validateStatus
+axios,AXIOS-012,Open,src/modules/chat/chat.socket.ts,248,A condition decides whether axios#default.get runs
 axios,AXIOS-012,Not applicable,src/routes/ai.routes.ts,44,
 axios,AXIOS-012,Not applicable,src/routes/ai.routes.ts,55,
 axios,AXIOS-013,Not applicable,src/ai/shared/llm.service.ts,44,
-axios,AXIOS-013,Open,src/modules/chat/chat.socket.ts,259,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,src/modules/chat/chat.socket.ts,259,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,src/routes/ai.routes.ts,24,
 axios,AXIOS-013,Not applicable,src/routes/ai.routes.ts,33,
 axios,AXIOS-013,Not applicable,src/routes/ai.routes.ts,65,
-axios,AXIOS-013,Open,src/utils/moderation.ts,63,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,src/utils/moderation.ts,63,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,src/utils/moderation.ts,94,
 cors,CORS-002,Passed,src/app.ts,49,
 cors,CORS-003,Passed,src/app.ts,49,
@@ -501,18 +501,18 @@ redis,REDIS-010,Not applicable,src/utils/redis.ts,135,
 redis,REDIS-010,Not applicable,src/utils/redis.ts,147,
 socket.io,SOCKETIO-001,Passed,src/modules/chat/chat.socket.ts,130,
 socket.io,SOCKETIO-001,Passed,src/modules/chat/chat.socket.ts,213,
-socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,233,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,277,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,233,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,277,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-001,Passed,src/modules/chat/chat.socket.ts,330,
-socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,354,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,354,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-001,Passed,src/modules/chat/chat.socket.ts,364,
-socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,389,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-001,Open,src/modules/chat/chat.socket.ts,389,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,src/modules/chat/chat.socket.ts,94,
-socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,160,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,160,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,src/modules/chat/chat.socket.ts,168,
-socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,177,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,197,Unresolved argument of socket.io#Server
-socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,201,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,177,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,197,A condition decides whether socket.io#Server runs
+socket.io,SOCKETIO-002,Open,src/modules/chat/chat.socket.ts,201,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-002,Passed,src/modules/chat/chat.socket.ts,306,
 socket.io,SOCKETIO-002,Passed,src/modules/chat/chat.socket.ts,316,
 socket.io,SOCKETIO-002,Passed,src/modules/chat/chat.socket.ts,322,

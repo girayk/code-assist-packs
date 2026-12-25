@@ -6,8 +6,8 @@ The scan reported no problems. 32 of the 439 checks stayed open.
 |---|---|
 | Project | [nuxt/ui](https://github.com/nuxt/ui), "A UI Library for Modern Web Apps, powered by Vue & Tailwind CSS." |
 | Commit | [`e44cb12`](https://github.com/nuxt/ui/tree/e44cb12dea772aed56485c5538cb8c8c6236c463) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 659 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 32 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **32** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `NUXT-003` | [src/runtime/composables/useResizable.ts:115](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useResizable.ts#L115) | Cannot verify #imports#useCookie secure |
-| 2 | `NUXT-012` | [src/runtime/composables/useResizable.ts:115](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useResizable.ts#L115) | Unresolved argument of #imports#useCookie |
+| 1 | `NUXT-003` | [src/runtime/composables/useResizable.ts:115](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useResizable.ts#L115) | A condition decides whether #imports#useCookie runs |
+| 2 | `NUXT-012` | [src/runtime/composables/useResizable.ts:115](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useResizable.ts#L115) | A condition decides whether #imports#useCookie runs |
 | 3 | `VALIBOT-007` | [test/components/Form.spec.ts:69](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Form.spec.ts#L69) | Cannot verify valibot#pipe ~run |
 | 4 | `VALIBOT-007` | [test/components/Form.spec.ts:766](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Form.spec.ts#L766) | Cannot verify valibot#pipe ~run |
 | 5 | `VALIBOT-008` | [test/components/Form.spec.ts:69](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Form.spec.ts#L69) | Unresolved argument of valibot#pipe |
@@ -57,21 +58,21 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `VUE-007` | [test/bundle/vue-detection/src/main.ts:14](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/bundle/vue-detection/src/main.ts#L14) | Unresolved argument of vue#createApp |
 | 16 | `VUE-007` | [test/bundle/vue/src/main.ts:13](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/bundle/vue/src/main.ts#L13) | Unresolved argument of vue#createApp |
 | 17 | `VUE-007` | [test/bundle/vue/src/main.ts:14](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/bundle/vue/src/main.ts#L14) | Unresolved argument of vue#createApp |
-| 18 | `VUE-008` | [src/runtime/composables/useEditorMenu.ts:361](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useEditorMenu.ts#L361) | Unresolved argument of vue#watch |
-| 19 | `VUE-008` | [src/runtime/composables/useResizable.ts:308](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useResizable.ts#L308) | Unresolved argument of vue#watch |
-| 20 | `VUE-008` | [src/runtime/composables/useSpotlight.ts:75](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useSpotlight.ts#L75) | Unresolved argument of vue#watch |
+| 18 | `VUE-008` | [src/runtime/composables/useEditorMenu.ts:361](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useEditorMenu.ts#L361) | A condition decides whether vue#watch runs |
+| 19 | `VUE-008` | [src/runtime/composables/useResizable.ts:308](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useResizable.ts#L308) | A condition decides whether vue#watch runs |
+| 20 | `VUE-008` | [src/runtime/composables/useSpotlight.ts:75](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/composables/useSpotlight.ts#L75) | A condition decides whether vue#watch runs |
 | 21 | `VUE-008` | [test/components/Form.spec.ts:376](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Form.spec.ts#L376) | Unresolved argument of vue#watch |
 | 22 | `VUE-008` | [test/components/Form.spec.ts:387](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Form.spec.ts#L387) | Unresolved argument of vue#watch |
 | 23 | `VUE-008` | [test/components/Form.spec.ts:398](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Form.spec.ts#L398) | Unresolved argument of vue#watch |
 | 24 | `VUE-008` | [test/components/Form.spec.ts:408](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Form.spec.ts#L408) | Unresolved argument of vue#watch |
-| 25 | `VUE-009` | [test/composables/useFormField.spec.ts:59](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/composables/useFormField.spec.ts#L59) | Unresolved argument of vue#computed |
-| 26 | `VUE-009` | [test/composables/useFormField.spec.ts:62](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/composables/useFormField.spec.ts#L62) | Unresolved argument of vue#computed |
+| 25 | `VUE-009` | [test/composables/useFormField.spec.ts:59](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/composables/useFormField.spec.ts#L59) | A condition decides whether vue#computed runs |
+| 26 | `VUE-009` | [test/composables/useFormField.spec.ts:62](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/composables/useFormField.spec.ts#L62) | A condition decides whether vue#computed runs |
 | 27 | `VUE-010` | [src/runtime/vue/composables/useAppConfig.ts:4](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/vue/composables/useAppConfig.ts#L4) | Unresolved argument of vue#reactive |
 | 28 | `VUE-010` | [test/components/Table.spec.ts:674](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/test/components/Table.spec.ts#L674) | Unresolved argument of vue#readonly |
 | 29 | `VUE-011` | [src/runtime/utils/lazy-overlay.ts:10](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/utils/lazy-overlay.ts#L10) | Unresolved argument of vue#defineAsyncComponent |
 | 30 | `VUE-011` | [src/runtime/utils/lazy-overlay.ts:11](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/utils/lazy-overlay.ts#L11) | Unresolved argument of vue#defineAsyncComponent |
 | 31 | `VUE-011` | [src/runtime/utils/lazy-overlay.ts:12](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/src/runtime/utils/lazy-overlay.ts#L12) | Unresolved argument of vue#defineAsyncComponent |
-| 32 | `ZOD-027` | [docs/server/api/ai.post.ts:32](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/docs/server/api/ai.post.ts#L32) | Unresolved argument of zod#z.object |
+| 32 | `ZOD-027` | [docs/server/api/ai.post.ts:32](https://github.com/nuxt/ui/blob/e44cb12dea772aed56485c5538cb8c8c6236c463/docs/server/api/ai.post.ts#L32) | A condition decides whether zod#z.object runs |
 
 </details>
 
@@ -150,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nuxt/ui.git

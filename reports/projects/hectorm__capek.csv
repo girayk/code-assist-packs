@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
-jose,JOSE-007,Open,features/core/server/lib/authn/oidc.ts,399,Cannot verify jose#createRemoteJWKSet timeoutDuration
-jose,JOSE-009,Open,features/core/server/lib/authn/oidc.ts,399,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-007,Open,features/core/server/lib/authn/oidc.ts,399,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-009,Open,features/core/server/lib/authn/oidc.ts,399,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-011,Passed,features/core/tests/unit/api.test.ts,205,
 jose,JOSE-012,Passed,features/core/server/lib/authn/oidc.ts,403,
 jose,JOSE-012,Passed,features/core/tests/unit/api.test.ts,24,
@@ -15,10 +15,10 @@ kysely,KYSELY-003,Open,features/connectors/server/lib/connections.ts,43,Unresolv
 kysely,KYSELY-003,Open,features/connectors/server/trpc/routers/connection.ts,37,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,features/core/server/lib/authz/resources.ts,94,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,features/core/server/lib/authz/resources.ts,109,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,features/core/server/lib/database/pagination.ts,43,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,features/core/server/lib/database/schema.ts,12,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,features/core/server/lib/database/schema.ts,12,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,features/core/server/lib/database/security.ts,640,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,features/core/server/lib/database/pagination.ts,43,A condition decides whether kysely#sql.raw runs
+kysely,KYSELY-003,Open,features/core/server/lib/database/schema.ts,12,A condition decides whether kysely#sql.raw runs
+kysely,KYSELY-003,Open,features/core/server/lib/database/schema.ts,12,A condition decides whether kysely#sql.raw runs
+kysely,KYSELY-003,Open,features/core/server/lib/database/security.ts,640,A condition decides whether kysely#sql.raw runs
 kysely,KYSELY-003,Open,features/core/server/lib/database/security.ts,670,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,features/core/tests/unit/rls.test.ts,215,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,features/core/tests/unit/rls.test.ts,219,Unresolved argument of kysely#sql.raw
@@ -32,9 +32,9 @@ nuxt,NUXT-007,Passed,features/core/nuxt.config.ts,6,
 nuxt,NUXT-007,Passed,nuxt.config.ts,15,
 nuxt,NUXT-012,Open,features/core/app/composables/collection-layout.ts,9,Unresolved argument of nuxt/app#useCookie
 pg,PG-001,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,53,
-pg,PG-001,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,Unresolved argument of pg#default.Client
+pg,PG-001,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,A condition decides whether pg#default.Client runs
 pg,PG-001,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,90,
-pg,PG-001,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,Unresolved argument of pg#default.Client
+pg,PG-001,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,A condition decides whether pg#default.Client runs
 pg,PG-001,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,104,
 pg,PG-001,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,128,
 pg,PG-001,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,135,
@@ -43,9 +43,9 @@ pg,PG-002,Passed,features/core/tests/unit/helpers/postgres.ts,38,
 pg,PG-002,Passed,features/core/tests/unit/helpers/postgres.ts,39,
 pg,PG-003,Passed,package.json,1,
 pg,PG-004,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,53,
-pg,PG-004,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,Unresolved argument of pg#default.Client
+pg,PG-004,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,A condition decides whether pg#default.Client runs
 pg,PG-004,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,90,
-pg,PG-004,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,Unresolved argument of pg#default.Client
+pg,PG-004,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,A condition decides whether pg#default.Client runs
 pg,PG-004,Open,features/connectors/server/lib/sql/drivers/postgres.ts,104,Unresolved condition argument of pg#default.Client
 pg,PG-004,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,128,
 pg,PG-004,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,135,
@@ -53,17 +53,19 @@ pg,PG-005,Open,features/core/tests/unit/helpers/postgres.ts,27,Unresolved argume
 pg,PG-005,Passed,features/core/tests/unit/helpers/postgres.ts,38,
 pg,PG-005,Passed,features/core/tests/unit/helpers/postgres.ts,39,
 pg,PG-006,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,53,
-pg,PG-006,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,Unresolved argument of pg#default.Client
+pg,PG-006,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,A condition decides whether pg#default.Client runs
 pg,PG-006,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,90,
-pg,PG-006,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,Unresolved argument of pg#default.Client
+pg,PG-006,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,A condition decides whether pg#default.Client runs
 pg,PG-006,Open,features/connectors/server/lib/sql/drivers/postgres.ts,104,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,128,
 pg,PG-006,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,135,
 pg,PG-006,Open,features/core/tests/unit/helpers/postgres.ts,27,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,features/core/tests/unit/helpers/postgres.ts,38,Unresolved argument of pg#default.Pool
+pg,PG-006,Open,features/core/tests/unit/helpers/postgres.ts,39,Unresolved argument of pg#default.Pool
 pg,PG-008,Not applicable,features/connectors/server/lib/sql/drivers/postgres.ts,53,
-pg,PG-008,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,Cannot verify pg#default.Client text
+pg,PG-008,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,A condition decides whether pg#default.Client runs
 pg,PG-008,Not applicable,features/connectors/server/lib/sql/drivers/postgres.ts,90,
-pg,PG-008,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,Cannot verify pg#default.Client text
+pg,PG-008,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,A condition decides whether pg#default.Client runs
 pg,PG-008,Open,features/connectors/server/lib/sql/drivers/postgres.ts,104,Cannot verify pg#default.Client text
 pg,PG-008,Not applicable,features/connectors/server/lib/sql/drivers/postgres.ts,128,
 pg,PG-008,Not applicable,features/connectors/server/lib/sql/drivers/postgres.ts,135,
@@ -81,9 +83,9 @@ pg,PG-009,Passed,features/core/tests/unit/helpers/postgres.ts,27,
 pg,PG-009,Passed,features/core/tests/unit/helpers/postgres.ts,38,
 pg,PG-009,Passed,features/core/tests/unit/helpers/postgres.ts,39,
 pg,PG-010,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,53,
-pg,PG-010,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,Unresolved argument of pg#default.Client
+pg,PG-010,Open,features/connectors/server/lib/sql/drivers/postgres.ts,87,A condition decides whether pg#default.Client runs
 pg,PG-010,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,90,
-pg,PG-010,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,Unresolved argument of pg#default.Client
+pg,PG-010,Open,features/connectors/server/lib/sql/drivers/postgres.ts,92,A condition decides whether pg#default.Client runs
 pg,PG-010,Open,features/connectors/server/lib/sql/drivers/postgres.ts,104,Unresolved condition argument of pg#default.Client
 pg,PG-010,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,128,
 pg,PG-010,Passed,features/connectors/server/lib/sql/drivers/postgres.ts,135,
@@ -123,16 +125,16 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-005,Passed,features/core/server/trpc/init.ts,24,
 @trpc/server,TRPC-007,Passed,features/core/server/trpc/init.ts,24,
 @trpc/server,TRPC-009,Open,features/core/server/trpc/init.ts,24,Cannot verify @trpc/server#initTRPC.context transformer
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,47,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,47,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,57,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,82,
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,107,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,139,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,107,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,139,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,210,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,372,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,378,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,385,
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,479,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/agent.ts,479,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,500,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,506,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/agent.ts,513,
@@ -146,15 +148,15 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/chat-message.ts,86,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/chat-session.ts,37,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/chat-session.ts,130,
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/chat-session.ts,172,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/chat-session.ts,172,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/chat-session.ts,182,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/chat-session.ts,218,
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/chat-session.ts,297,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/chat-session.ts,297,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/chat-session.ts,324,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/chat-table.ts,20,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/llm-provider.ts,63,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/llm-provider.ts,157,
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/llm-provider.ts,210,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/llm-provider.ts,210,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/llm-provider.ts,222,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/llm-provider.ts,229,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/llm-provider.ts,252,
@@ -175,20 +177,20 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/mcp-server.ts,429,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/mcp-server.ts,436,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/skill.ts,39,
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,109,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,117,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,109,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,117,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/skill.ts,160,
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,197,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,205,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,235,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,197,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,205,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,features/ai/server/trpc/routers/skill.ts,235,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/skill.ts,247,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/skill.ts,254,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/skill.ts,277,
 @trpc/server,TRPC-010,Passed,features/ai/server/trpc/routers/skill.ts,286,
 @trpc/server,TRPC-010,Passed,features/connectors/server/lib/query-connections.ts,66,
-@trpc/server,TRPC-010,Open,features/connectors/server/lib/sql/index.ts,53,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,features/connectors/server/lib/sql/index.ts,60,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,features/connectors/server/trpc/routers/connection.ts,49,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/connectors/server/lib/sql/index.ts,53,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,features/connectors/server/lib/sql/index.ts,60,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,features/connectors/server/trpc/routers/connection.ts,49,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/connectors/server/trpc/routers/connection.ts,78,
 @trpc/server,TRPC-010,Passed,features/connectors/server/trpc/routers/connection.ts,102,
 @trpc/server,TRPC-010,Passed,features/connectors/server/trpc/routers/connection.ts,205,
@@ -203,41 +205,41 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/access.ts,37,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/access.ts,43,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/access.ts,49,
-@trpc/server,TRPC-010,Open,features/core/server/trpc/access.ts,90,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/core/server/trpc/access.ts,90,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/init.ts,49,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/init.ts,68,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/init.ts,76,
-@trpc/server,TRPC-010,Open,features/core/server/trpc/init.ts,94,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/core/server/trpc/init.ts,94,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/group.ts,63,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/group.ts,160,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/group.ts,167,
-@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/group.ts,210,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/group.ts,210,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/group.ts,227,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/group.ts,234,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/group.ts,257,
-@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/group.ts,266,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/group.ts,266,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/group.ts,273,
-@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/settings.ts,103,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/settings.ts,103,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,106,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,237,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,244,
-@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/user.ts,292,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/user.ts,292,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,316,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,326,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,345,
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,357,
-@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/user.ts,366,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,features/core/server/trpc/routers/user.ts,366,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,features/core/server/trpc/routers/user.ts,373,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,47,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,47,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,57,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,82,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,107,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,139,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,107,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,139,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,210,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,372,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,378,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,385,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,479,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/agent.ts,479,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,500,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,506,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/agent.ts,513,
@@ -251,15 +253,15 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/chat-message.ts,86,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/chat-session.ts,37,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/chat-session.ts,130,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/chat-session.ts,172,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/chat-session.ts,172,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/chat-session.ts,182,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/chat-session.ts,218,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/chat-session.ts,297,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/chat-session.ts,297,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/chat-session.ts,324,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/chat-table.ts,20,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/llm-provider.ts,63,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/llm-provider.ts,157,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/llm-provider.ts,210,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/llm-provider.ts,210,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/llm-provider.ts,222,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/llm-provider.ts,229,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/llm-provider.ts,252,
@@ -280,20 +282,20 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/mcp-server.ts,429,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/mcp-server.ts,436,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/skill.ts,39,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,109,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,117,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,109,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,117,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/skill.ts,160,
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,197,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,205,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,235,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,197,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,205,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,features/ai/server/trpc/routers/skill.ts,235,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/skill.ts,247,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/skill.ts,254,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/skill.ts,277,
 @trpc/server,TRPC-011,Passed,features/ai/server/trpc/routers/skill.ts,286,
 @trpc/server,TRPC-011,Passed,features/connectors/server/lib/query-connections.ts,66,
-@trpc/server,TRPC-011,Open,features/connectors/server/lib/sql/index.ts,53,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,features/connectors/server/lib/sql/index.ts,60,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,features/connectors/server/trpc/routers/connection.ts,49,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/connectors/server/lib/sql/index.ts,53,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,features/connectors/server/lib/sql/index.ts,60,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,features/connectors/server/trpc/routers/connection.ts,49,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/connectors/server/trpc/routers/connection.ts,78,
 @trpc/server,TRPC-011,Passed,features/connectors/server/trpc/routers/connection.ts,102,
 @trpc/server,TRPC-011,Passed,features/connectors/server/trpc/routers/connection.ts,205,
@@ -308,41 +310,41 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/access.ts,37,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/access.ts,43,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/access.ts,49,
-@trpc/server,TRPC-011,Open,features/core/server/trpc/access.ts,90,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/core/server/trpc/access.ts,90,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/init.ts,49,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/init.ts,68,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/init.ts,76,
-@trpc/server,TRPC-011,Open,features/core/server/trpc/init.ts,94,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/core/server/trpc/init.ts,94,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/group.ts,63,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/group.ts,160,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/group.ts,167,
-@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/group.ts,210,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/group.ts,210,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/group.ts,227,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/group.ts,234,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/group.ts,257,
-@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/group.ts,266,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/group.ts,266,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/group.ts,273,
-@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/settings.ts,103,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/settings.ts,103,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,106,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,237,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,244,
-@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/user.ts,292,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/user.ts,292,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,316,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,326,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,345,
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,357,
-@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/user.ts,366,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,features/core/server/trpc/routers/user.ts,366,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,features/core/server/trpc/routers/user.ts,373,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,47,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,47,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,57,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,82,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,107,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,139,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,107,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,139,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,210,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,372,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,378,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,385,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,479,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/agent.ts,479,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,500,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,506,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/agent.ts,513,
@@ -356,15 +358,15 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/chat-message.ts,86,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/chat-session.ts,37,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/chat-session.ts,130,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/chat-session.ts,172,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/chat-session.ts,172,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/chat-session.ts,182,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/chat-session.ts,218,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/chat-session.ts,297,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/chat-session.ts,297,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/chat-session.ts,324,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/chat-table.ts,20,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/llm-provider.ts,63,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/llm-provider.ts,157,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/llm-provider.ts,210,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/llm-provider.ts,210,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/llm-provider.ts,222,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/llm-provider.ts,229,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/llm-provider.ts,252,
@@ -385,20 +387,20 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/mcp-server.ts,429,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/mcp-server.ts,436,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/skill.ts,39,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,109,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,117,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,109,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,117,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/skill.ts,160,
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,197,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,205,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,235,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,197,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,205,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,features/ai/server/trpc/routers/skill.ts,235,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/skill.ts,247,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/skill.ts,254,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/skill.ts,277,
 @trpc/server,TRPC-012,Passed,features/ai/server/trpc/routers/skill.ts,286,
 @trpc/server,TRPC-012,Passed,features/connectors/server/lib/query-connections.ts,66,
-@trpc/server,TRPC-012,Open,features/connectors/server/lib/sql/index.ts,53,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,features/connectors/server/lib/sql/index.ts,60,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,features/connectors/server/trpc/routers/connection.ts,49,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/connectors/server/lib/sql/index.ts,53,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,features/connectors/server/lib/sql/index.ts,60,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,features/connectors/server/trpc/routers/connection.ts,49,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/connectors/server/trpc/routers/connection.ts,78,
 @trpc/server,TRPC-012,Passed,features/connectors/server/trpc/routers/connection.ts,102,
 @trpc/server,TRPC-012,Passed,features/connectors/server/trpc/routers/connection.ts,205,
@@ -413,30 +415,30 @@ pino,PINO-011,Open,features/core/server/lib/logger.ts,13,Cannot verify pino#defa
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/access.ts,37,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/access.ts,43,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/access.ts,49,
-@trpc/server,TRPC-012,Open,features/core/server/trpc/access.ts,90,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/core/server/trpc/access.ts,90,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/init.ts,49,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/init.ts,68,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/init.ts,76,
-@trpc/server,TRPC-012,Open,features/core/server/trpc/init.ts,94,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/core/server/trpc/init.ts,94,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/group.ts,63,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/group.ts,160,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/group.ts,167,
-@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/group.ts,210,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/group.ts,210,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/group.ts,227,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/group.ts,234,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/group.ts,257,
-@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/group.ts,266,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/group.ts,266,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/group.ts,273,
-@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/settings.ts,103,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/settings.ts,103,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,106,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,237,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,244,
-@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/user.ts,292,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/user.ts,292,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,316,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,326,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,345,
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,357,
-@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/user.ts,366,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,features/core/server/trpc/routers/user.ts,366,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,features/core/server/trpc/routers/user.ts,373,
 vite,VITE-005,Passed,package.json,1,
 vitest,VITEST-001,Passed,features/ai/tests/unit/api.test.ts,77,
@@ -779,9 +781,9 @@ zod,ZOD-028,Passed,features/core/server/lib/seed.ts,12,
 zod,ZOD-028,Passed,features/core/server/lib/seed.ts,17,
 zod,ZOD-028,Passed,features/core/server/seed.ts,5,
 zod,ZOD-028,Passed,features/core/server/seed.ts,13,
-zod,ZOD-028,Open,features/core/server/tasks/database/seed.ts,136,Unresolved argument of zod/v4#z.object
+zod,ZOD-028,Open,features/core/server/tasks/database/seed.ts,136,A condition decides whether zod/v4#z.object runs
 zod,ZOD-028,Open,features/core/server/tasks/database/seed.ts,156,Unresolved argument of zod/v4#z.object
-zod,ZOD-028,Open,features/core/server/tasks/database/seed.ts,173,Unresolved argument of zod/v4#z.object
+zod,ZOD-028,Open,features/core/server/tasks/database/seed.ts,173,A condition decides whether zod/v4#z.object runs
 zod,ZOD-028,Passed,features/core/server/trpc/access.ts,78,
 zod,ZOD-028,Passed,features/core/server/trpc/routers/group.ts,53,
 zod,ZOD-028,Passed,features/core/server/trpc/routers/group.ts,76,
@@ -1288,5 +1290,3 @@ zod,ZOD-056,Passed,features/core/shared/http.ts,12,
 zod,ZOD-056,Passed,features/core/tests/unit/seed.test.ts,39,
 zod,ZOD-056,Passed,features/core/tests/unit/seed.test.ts,47,
 zod,ZOD-056,Passed,nuxt.config.ts,24,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

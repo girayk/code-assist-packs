@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 211 checks stayed open.
 |---|---|
 | Project | [EvanTrow/cloudflare-dns](https://github.com/EvanTrow/cloudflare-dns) |
 | Commit | [`7b9c3da`](https://github.com/EvanTrow/cloudflare-dns/tree/7b9c3dac2283dccb129dd13d74bb0f2228f95e85) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 24 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **6** | |
 
 <details>
@@ -40,12 +40,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [web-app/src/lib/useRecords.tsx:17](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/web-app/src/lib/useRecords.tsx#L17) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-007` | [index.ts:118](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/index.ts#L118) | Cannot verify axios#default.put baseUrl, withXsrfToken |
-| 3 | `AXIOS-009` | [web-app/src/lib/useRecords.tsx:17](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/web-app/src/lib/useRecords.tsx#L17) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 4 | `AXIOS-010` | [index.ts:118](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/index.ts#L118) | Cannot verify axios#default.put transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 5 | `AXIOS-012` | [web-app/src/lib/useRecords.tsx:17](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/web-app/src/lib/useRecords.tsx#L17) | Cannot verify axios#default.get validateStatus |
-| 6 | `AXIOS-013` | [index.ts:118](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/index.ts#L118) | Cannot verify axios#default.put validateStatus |
+| 1 | `AXIOS-006` | [web-app/src/lib/useRecords.tsx:17](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/web-app/src/lib/useRecords.tsx#L17) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-007` | [index.ts:118](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/index.ts#L118) | A condition decides whether axios#default.put runs |
+| 3 | `AXIOS-009` | [web-app/src/lib/useRecords.tsx:17](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/web-app/src/lib/useRecords.tsx#L17) | A condition decides whether axios#default.get runs |
+| 4 | `AXIOS-010` | [index.ts:118](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/index.ts#L118) | A condition decides whether axios#default.put runs |
+| 5 | `AXIOS-012` | [web-app/src/lib/useRecords.tsx:17](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/web-app/src/lib/useRecords.tsx#L17) | A condition decides whether axios#default.get runs |
+| 6 | `AXIOS-013` | [index.ts:118](https://github.com/EvanTrow/cloudflare-dns/blob/7b9c3dac2283dccb129dd13d74bb0f2228f95e85/index.ts#L118) | A condition decides whether axios#default.put runs |
 
 </details>
 
@@ -122,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EvanTrow/cloudflare-dns.git

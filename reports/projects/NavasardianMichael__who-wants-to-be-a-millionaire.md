@@ -6,8 +6,8 @@ The scan reported no problems. 248 of the 1,940 checks stayed open.
 |---|---|
 | Project | [NavasardianMichael/who-wants-to-be-a-millionaire](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire) |
 | Commit | [`07dfb41`](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/tree/07dfb41422ae4d0f4b78fe727446c4f9290052fe) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 353 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,9 +34,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 142 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The rendered output cannot be read | 36 | It comes from other components or from a condition. |
-| An export or result cannot be read | 32 | Another function builds it. |
+| A configuration value cannot be read | 33 | For example, a function builds the configuration. |
 | A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 6 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **248** | |
 
@@ -269,32 +269,32 @@ The scan also recorded these project-wide gaps:
 | 218 | `NEXT-RSC-001` | [src/proxy.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/proxy.ts#L1) | - |
 | 219 | `NEXT-RSC-001` | [src/styles/fonts.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/styles/fonts.ts#L1) | - |
 | 220 | `NEXT-RSC-001` | [src/styles/tokens.ts:16](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/styles/tokens.ts#L16) | - |
-| 221 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/about/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/about/page.tsx#L1) | Unresolved file contract |
-| 222 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/badges/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/badges/page.tsx#L1) | Unresolved file contract |
-| 223 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/categories/\[slug\]/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/categories/%5Bslug%5D/page.tsx#L1) | Unresolved file contract |
-| 224 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/categories/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/categories/page.tsx#L1) | Unresolved file contract |
-| 225 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/contact/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/contact/page.tsx#L1) | Unresolved file contract |
-| 226 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/forgot-password/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/forgot-password/page.tsx#L1) | Unresolved file contract |
-| 227 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/layout.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/layout.tsx#L1) | Unresolved file contract |
-| 228 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/leaderboard/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/leaderboard/page.tsx#L1) | Unresolved file contract |
-| 229 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/manifest.webmanifest/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/manifest.webmanifest/route.ts#L1) | Unresolved file contract |
-| 230 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/marathon/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/marathon/page.tsx#L1) | Unresolved file contract |
-| 231 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/page.tsx#L1) | Unresolved file contract |
-| 232 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/play/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/play/page.tsx#L1) | Unresolved file contract |
-| 233 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/privacy/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/privacy/page.tsx#L1) | Unresolved file contract |
-| 234 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/profile/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/profile/page.tsx#L1) | Unresolved file contract |
-| 235 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/reset-password/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/reset-password/page.tsx#L1) | Unresolved file contract |
-| 236 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/rules/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/rules/page.tsx#L1) | Unresolved file contract |
-| 237 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/settings/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/settings/page.tsx#L1) | Unresolved file contract |
-| 238 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/sign-in/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/sign-in/page.tsx#L1) | Unresolved file contract |
-| 239 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/sign-up/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/sign-up/page.tsx#L1) | Unresolved file contract |
-| 240 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/terms/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/terms/page.tsx#L1) | Unresolved file contract |
-| 241 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/time-attack/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/time-attack/page.tsx#L1) | Unresolved file contract |
-| 242 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/verify-email/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/verify-email/page.tsx#L1) | Unresolved file contract |
-| 243 | `NEXT-RUNTIME-002` | [src/app/ads.txt/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/ads.txt/route.ts#L1) | Unresolved file contract |
-| 244 | `NEXT-RUNTIME-002` | [src/app/icon-maskable/route.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/icon-maskable/route.tsx#L1) | Unresolved file contract |
-| 245 | `NEXT-RUNTIME-002` | [src/app/llms.txt/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/llms.txt/route.ts#L1) | Unresolved file contract |
-| 246 | `NEXT-RUNTIME-002` | [src/app/sw.js/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/sw.js/route.ts#L1) | Unresolved file contract |
+| 221 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/about/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/about/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 222 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/badges/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/badges/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 223 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/categories/\[slug\]/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/categories/%5Bslug%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 224 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/categories/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/categories/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 225 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/contact/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/contact/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 226 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/forgot-password/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/forgot-password/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 227 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/layout.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 228 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/leaderboard/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/leaderboard/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 229 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/manifest.webmanifest/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/manifest.webmanifest/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 230 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/marathon/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/marathon/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 231 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 232 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/play/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/play/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 233 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/privacy/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/privacy/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 234 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/profile/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/profile/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 235 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/reset-password/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/reset-password/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 236 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/rules/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/rules/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 237 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/settings/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/settings/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 238 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/sign-in/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/sign-in/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 239 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/sign-up/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/sign-up/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 240 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/terms/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/terms/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 241 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/time-attack/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/time-attack/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 242 | `NEXT-RUNTIME-002` | [src/app/\[lang\]/verify-email/page.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/%5Blang%5D/verify-email/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 243 | `NEXT-RUNTIME-002` | [src/app/ads.txt/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/ads.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 244 | `NEXT-RUNTIME-002` | [src/app/icon-maskable/route.tsx:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/icon-maskable/route.tsx#L1) | Unresolved configuration field cacheComponents |
+| 245 | `NEXT-RUNTIME-002` | [src/app/llms.txt/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/llms.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 246 | `NEXT-RUNTIME-002` | [src/app/sw.js/route.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/src/app/sw.js/route.ts#L1) | Unresolved configuration field cacheComponents |
 | 247 | `NEXT-TARGET-001` | [next.config.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/next.config.ts#L1) | Unresolved configuration field target |
 | 248 | `NEXT-WORKSPACE-001` | [next.config.ts:1](https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire/blob/07dfb41422ae4d0f4b78fe727446c4f9290052fe/next.config.ts#L1) | Unresolved configuration field transpilePackages |
 
@@ -441,7 +441,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NavasardianMichael/who-wants-to-be-a-millionaire.git

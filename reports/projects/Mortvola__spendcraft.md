@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 157 checks stayed open.
 |---|---|
 | Project | [Mortvola/spendcraft](https://github.com/Mortvola/spendcraft), "The fullstack application boilerplate for Adonisjs" |
 | Commit | [`084d3ad`](https://github.com/Mortvola/spendcraft/tree/084d3ad81bb879d68436d23f2520353657014f0f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 677 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **19** | |
 
 <details>
@@ -46,18 +47,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `JOSE-002` | [app/Controllers/Http/WebhookController.ts:313](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/WebhookController.ts#L313) | Unresolved argument of jose#importJWK |
 | 5 | `JOSE-010` | [app/Controllers/Http/WebhookController.ts:313](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/WebhookController.ts#L313) | Cannot verify jose#importJWK alg |
 | 6 | `JWT-002` | [app/Models/User.ts:129](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Models/User.ts#L129) | Unresolved argument of jsonwebtoken#default.sign |
-| 7 | `JWT-003` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Unresolved argument of jsonwebtoken#default.verify |
-| 8 | `JWT-004` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Unresolved argument of jsonwebtoken#default.verify |
-| 9 | `JWT-009` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 10 | `JWT-010` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Cannot verify jsonwebtoken#default.verify nonce |
-| 11 | `JWT-013` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 12 | `JWT-014` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 13 | `JWT-016` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 14 | `JWT-017` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 15 | `REACT-DOM-001` | [client-src/App.tsx:141](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/client-src/App.tsx#L141) | Unresolved argument of react-dom/client#createRoot |
+| 7 | `JWT-003` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 8 | `JWT-004` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 9 | `JWT-009` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 10 | `JWT-010` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 11 | `JWT-013` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 12 | `JWT-014` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 13 | `JWT-016` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 14 | `JWT-017` | [app/Controllers/Http/AuthController.ts:36](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/app/Controllers/Http/AuthController.ts#L36) | A condition decides whether jsonwebtoken#default.verify runs |
+| 15 | `REACT-DOM-001` | [client-src/App.tsx:141](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/client-src/App.tsx#L141) | A condition decides whether react-dom/client#createRoot runs |
 | 16 | `REACT-DOM-003` | [client-src/App.tsx:122](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/client-src/App.tsx#L122) | Unresolved argument of react-dom#createPortal |
-| 17 | `REACT-DOM-003` | [client-src/CategoryInput/CategoryInput.tsx:412](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/client-src/CategoryInput/CategoryInput.tsx#L412) | Unresolved argument of react-dom#default.createPortal |
-| 18 | `REACT-DOM-003` | [client-src/TabView/TabViewMenu.tsx:78](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/client-src/TabView/TabViewMenu.tsx#L78) | Unresolved argument of react-dom#createPortal |
+| 17 | `REACT-DOM-003` | [client-src/CategoryInput/CategoryInput.tsx:412](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/client-src/CategoryInput/CategoryInput.tsx#L412) | A condition decides whether react-dom#default.createPortal runs |
+| 18 | `REACT-DOM-003` | [client-src/TabView/TabViewMenu.tsx:78](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/client-src/TabView/TabViewMenu.tsx#L78) | A condition decides whether react-dom#createPortal runs |
 | 19 | `VITE-007` | [vite.config.ts:8](https://github.com/Mortvola/spendcraft/blob/084d3ad81bb879d68436d23f2520353657014f0f/vite.config.ts#L8) | Unresolved argument of vite#loadEnv |
 
 </details>
@@ -142,7 +143,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Mortvola/spendcraft.git

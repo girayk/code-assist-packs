@@ -6,8 +6,8 @@ The scan reported no problems. 55 of the 4,637 checks stayed open.
 |---|---|
 | Project | [MyRSI-org/open-myrsi-org](https://github.com/MyRSI-org/open-myrsi-org) |
 | Commit | [`9a92582`](https://github.com/MyRSI-org/open-myrsi-org/tree/9a92582b6e738045169dca9d7f83807ac3416910) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,044 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 55 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
 | **Total** | **55** | |
 
 <details>
@@ -41,24 +42,24 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-005` | [server.ts:540](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L540) | Unresolved condition argument of express#default |
-| 2 | `EXPRESS-007` | [server.ts:571](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L571) | Unresolved argument of express#default |
-| 3 | `EXPRESS-007` | [server.ts:625](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L625) | Unresolved argument of express#default |
-| 4 | `EXPRESS-007` | [server.ts:658](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L658) | Unresolved argument of express#default |
-| 5 | `EXPRESS-007` | [server.ts:762](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L762) | Unresolved argument of express#default |
-| 6 | `EXPRESS-007` | [server.ts:768](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L768) | Unresolved argument of express#default |
-| 7 | `EXPRESS-007` | [server.ts:774](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L774) | Unresolved argument of express#default |
-| 8 | `EXPRESS-007` | [server.ts:782](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L782) | Unresolved argument of express#default |
-| 9 | `EXPRESS-007` | [server.ts:797](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L797) | Unresolved argument of express#default |
-| 10 | `EXPRESS-007` | [server.ts:814](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L814) | Unresolved argument of express#default |
-| 11 | `EXPRESS-007` | [server.ts:884](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L884) | Unresolved argument of express#default |
-| 12 | `EXPRESS-007` | [server.ts:913](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L913) | Unresolved argument of express#default |
-| 13 | `EXPRESS-007` | [server.ts:946](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L946) | Unresolved argument of express#default |
-| 14 | `EXPRESS-007` | [server.ts:950](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L950) | Unresolved argument of express#default |
-| 15 | `EXPRESS-007` | [server.ts:970](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L970) | Unresolved argument of express#default |
-| 16 | `EXPRESS-007` | [server.ts:1000](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1000) | Unresolved argument of express#default |
+| 2 | `EXPRESS-007` | [server.ts:571](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L571) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-007` | [server.ts:625](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L625) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-007` | [server.ts:658](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L658) | A condition decides whether express#default runs |
+| 5 | `EXPRESS-007` | [server.ts:762](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L762) | A condition decides whether express#default runs |
+| 6 | `EXPRESS-007` | [server.ts:768](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L768) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-007` | [server.ts:774](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L774) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-007` | [server.ts:782](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L782) | A condition decides whether express#default runs |
+| 9 | `EXPRESS-007` | [server.ts:797](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L797) | A condition decides whether express#default runs |
+| 10 | `EXPRESS-007` | [server.ts:814](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L814) | A condition decides whether express#default runs |
+| 11 | `EXPRESS-007` | [server.ts:884](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L884) | A condition decides whether express#default runs |
+| 12 | `EXPRESS-007` | [server.ts:913](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L913) | A condition decides whether express#default runs |
+| 13 | `EXPRESS-007` | [server.ts:946](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L946) | A condition decides whether express#default runs |
+| 14 | `EXPRESS-007` | [server.ts:950](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L950) | A condition decides whether express#default runs |
+| 15 | `EXPRESS-007` | [server.ts:970](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L970) | A condition decides whether express#default runs |
+| 16 | `EXPRESS-007` | [server.ts:1000](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1000) | A condition decides whether express#default runs |
 | 17 | `EXPRESS-007` | [server.ts:1219](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1219) | Unresolved argument of express#default |
-| 18 | `EXPRESS-007` | [server.ts:1222](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1222) | Unresolved argument of express#default |
-| 19 | `EXPRESS-007` | [server.ts:1251](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1251) | Unresolved argument of express#default |
+| 18 | `EXPRESS-007` | [server.ts:1222](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1222) | A condition decides whether express#default runs |
+| 19 | `EXPRESS-007` | [server.ts:1251](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1251) | A condition decides whether express#default runs |
 | 20 | `EXPRESS-014` | [server.ts:1274](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1274) | Unresolved argument of express#default |
 | 21 | `EXPRESS-021` | [server.ts:1274](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1274) | Unresolved argument of express#default |
 | 22 | `EXPRESS-022` | [server.ts:566](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L566) | Unresolved argument of express#default |
@@ -77,9 +78,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `EXPRESS-022` | [server.ts:1107](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1107) | Unresolved argument of express#default |
 | 36 | `EXPRESS-022` | [server.ts:1118](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1118) | Unresolved argument of express#default |
 | 37 | `EXPRESS-022` | [server.ts:1208](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/server.ts#L1208) | Unresolved argument of express#default |
-| 38 | `REACT-DOM-003` | [components/views/admin/IntelligenceManagementTab.tsx:478](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/components/views/admin/IntelligenceManagementTab.tsx#L478) | Unresolved argument of react-dom#createPortal |
-| 39 | `REACT-DOM-003` | [components/views/operations/DashboardView.tsx:410](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/components/views/operations/DashboardView.tsx#L410) | Unresolved argument of react-dom#createPortal |
-| 40 | `REACT-DOM-003` | [components/views/operations/OperationDetailView.tsx:779](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/components/views/operations/OperationDetailView.tsx#L779) | Unresolved argument of react-dom#createPortal |
+| 38 | `REACT-DOM-003` | [components/views/admin/IntelligenceManagementTab.tsx:478](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/components/views/admin/IntelligenceManagementTab.tsx#L478) | A condition decides whether react-dom#createPortal runs |
+| 39 | `REACT-DOM-003` | [components/views/operations/DashboardView.tsx:410](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/components/views/operations/DashboardView.tsx#L410) | A condition decides whether react-dom#createPortal runs |
+| 40 | `REACT-DOM-003` | [components/views/operations/OperationDetailView.tsx:779](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/components/views/operations/OperationDetailView.tsx#L779) | A condition decides whether react-dom#createPortal runs |
 | 41 | `SUPABASE-002` | [api/index.ts:33](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/api/index.ts#L33) | Unresolved argument of @supabase/supabase-js#createClient |
 | 42 | `SUPABASE-002` | [api/sw.ts:7](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/api/sw.ts#L7) | Unresolved argument of @supabase/supabase-js#createClient |
 | 43 | `SUPABASE-002` | [lib/supabaseClient.ts:9](https://github.com/MyRSI-org/open-myrsi-org/blob/9a92582b6e738045169dca9d7f83807ac3416910/lib/supabaseClient.ts#L9) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -190,7 +191,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MyRSI-org/open-myrsi-org.git

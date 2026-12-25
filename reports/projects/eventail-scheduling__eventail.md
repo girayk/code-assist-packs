@@ -1,13 +1,13 @@
 # eventail-scheduling/eventail
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 657 of the 2,279 checks stayed open.
 
 | | |
 |---|---|
 | Project | [eventail-scheduling/eventail](https://github.com/eventail-scheduling/eventail) |
 | Commit | [`b1ecfab`](https://github.com/eventail-scheduling/eventail/tree/b1ecfabfe00e27d17b0a9f1efe05d941940a8ab3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 618 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 2,279 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 1,616 | The code follows the rule |
-| Open | 655 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 6 | The rule does not concern this place or the installed version |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,615 | The code follows the rule |
+| Open | 657 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 7 | The rule does not concern this place or the installed version |
 | **Total** | **2,279** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [eventail-scheduling__eventail.csv](eventail-scheduling__eventail.csv).
-
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 655 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **655** | |
+| A value cannot be read with certainty | 651 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| **Total** | **657** | |
 
-To see all 655 open checks, filter [eventail-scheduling__eventail.csv](eventail-scheduling__eventail.csv) by the outcome `Open`.
+To see all 657 open checks, filter [eventail-scheduling__eventail.csv](eventail-scheduling__eventail.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -67,16 +51,16 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.5 | 0 | 167 | 1 | 0 |
 | `vitest` | 5.0.3 | 0 | 123 | 0 | 0 |
 | `@tanstack/react-router` | 1.170.41 | 0 | 31 | 13 | 0 |
-| `pg` | 8.23.1 | 2 | 25 | 10 | 3 |
+| `pg` | 8.23.1 | 0 | 25 | 12 | 3 |
 | `nodemailer` | 10.0.13 | 0 | 3 | 6 | 1 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `@aws-sdk/client-s3` | 3.1143.0 | 0 | 1 | 4 | 0 |
 | `@mikro-orm/postgresql` | 7.2.3 | 0 | 2 | 0 | 0 |
 | `jose` | 6.2.12 | 0 | 1 | 0 | 1 |
 | `playwright` | 1.63.0 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.1 | 0 | 1 | 0 | 0 |
-| **Total** | | **2** | **1,616** | **655** | **6** |
+| **Total** | | **0** | **1,615** | **657** | **7** |
 
 <details>
 <summary>Results by rule (104 rules)</summary>
@@ -109,7 +93,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 3 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 1 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 1 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 3 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 1 | 2 | 0 |
@@ -171,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 19 | 0 | 0 |
@@ -203,7 +187,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/eventail-scheduling/eventail.git

@@ -1,26 +1,26 @@
 # albetrios/magnozy-be
 
-The scan reported 29 warnings. Nobody has reviewed the warnings yet.
+The scan reported 15 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [albetrios/magnozy-be](https://github.com/albetrios/magnozy-be), "Node.js API with Fastify, Drizzle ORM, and BullMQ" |
 | Commit | [`4019354`](https://github.com/albetrios/magnozy-be/tree/4019354697d5efae963e201138c708dff94da718) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 3,557 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 7,371 checks. A check is one rule applied to one place in the code.
+Code Assist made 7,315 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 29 | Code Assist found that the code breaks the rule |
-| Passed | 6,437 | The code follows the rule |
-| Open | 646 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 259 | The rule does not concern this place or the installed version |
-| **Total** | **7,371** | |
+| Failed | 15 | Code Assist found that the code breaks the rule |
+| Passed | 6,386 | The code follows the rule |
+| Open | 650 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 264 | The rule does not concern this place or the installed version |
+| **Total** | **7,315** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,14 +28,14 @@ Every check is listed in [albetrios__magnozy-be.csv.gz](albetrios__magnozy-be.cs
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 29 places
+### 1. Warning: `DRIZZLE-008`, 15 places
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -49,10 +49,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 646 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **646** | |
+| A value cannot be read with certainty | 641 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
+| **Total** | **650** | |
 
-To see all 646 open checks, filter [albetrios__magnozy-be.csv.gz](albetrios__magnozy-be.csv.gz) by the outcome `Open`.
+To see all 650 open checks, filter [albetrios__magnozy-be.csv.gz](albetrios__magnozy-be.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -61,8 +62,8 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `vitest` | 5.1.2 | 0 | 3,740 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 29 | 1,042 | 67 | 0 |
 | `zod` | 4.6.7 | 0 | 1,122 | 1 | 0 |
+| `drizzle-orm` | 0.45.4 | 15 | 991 | 71 | 5 |
 | `fastify` | 5.12.9 | 0 | 212 | 278 | 205 |
 | `bullmq` | 6.7.14 | 0 | 148 | 143 | 31 |
 | `pg` | 8.23.1 | 0 | 56 | 106 | 9 |
@@ -74,10 +75,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `stripe` | 23.3.0 | 0 | 2 | 4 | 0 |
 | `@sentry/node` | 11.27.0 | 0 | 3 | 0 | 0 |
 | `resend` | 6.44.0 | 0 | 1 | 2 | 0 |
-| **Total** | | **29** | **6,437** | **646** | **259** |
+| **Total** | | **15** | **6,386** | **650** | **264** |
 
 <details>
-<summary>Results by rule (101 rules)</summary>
+<summary>Results by rule (100 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -103,11 +104,10 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 4 | 34 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 49 | 0 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 39 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 29 | 12 | 28 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 15 | 17 | 32 | 5 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 18 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 726 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 137 | 5 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 56 | 0 | 0 |
 | [`FASTIFY-003`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L817-L822) | 0 | 1 | 0 | 0 |
 | [`FASTIFY-005`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L64-L70) | 0 | 9 | 2 | 0 |
 | [`FASTIFY-006`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L619-L621) | 0 | 9 | 2 | 0 |
@@ -198,7 +198,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/albetrios/magnozy-be.git

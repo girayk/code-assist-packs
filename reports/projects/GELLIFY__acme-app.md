@@ -1,13 +1,13 @@
 # GELLIFY/acme-app
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 140 of the 1,573 checks stayed open.
 
 | | |
 |---|---|
 | Project | [GELLIFY/acme-app](https://github.com/GELLIFY/acme-app) |
 | Commit | [`c0dda1d`](https://github.com/GELLIFY/acme-app/tree/c0dda1d27a7ac96fee8e1b6413223540ff6b259f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 207 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 1,573 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 521 | The code follows the rule |
-| Open | 138 | The source does not show enough to decide, so nothing is reported |
+| Open | 140 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 912 | The rule does not concern this place or the installed version |
 | **Total** | **1,573** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [GELLIFY__acme-app.csv](GELLIFY__acme-app.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -54,16 +37,17 @@ The following table groups the open checks by the reason that Code Assist record
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
 | The code may not run | 4 | It depends on a condition that the source does not settle. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **138** | |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| **Total** | **140** | |
 
 <details>
-<summary>All 138 open checks</summary>
+<summary>All 140 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/components/auth/account/api-key-management.tsx:298](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/api-key-management.tsx#L298) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [src/components/auth/admin/columns.tsx:118](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/admin/columns.tsx#L118) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-015` | [src/components/auth/account/api-key-management.tsx:305](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/api-key-management.tsx#L305) | Unresolved argument of date-fns#formatDistanceToNow |
+| 3 | `DATEFNS-015` | [src/components/auth/account/api-key-management.tsx:305](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/api-key-management.tsx#L305) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 4 | `NEXT-ACTION-001` | [src/shared/locales/en.ts:1](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/shared/locales/en.ts#L1) | Conditional module reachability |
 | 5 | `NEXT-ACTION-001` | [src/shared/locales/it.ts:1](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/shared/locales/it.ts#L1) | Conditional module reachability |
 | 6 | `NEXT-CACHE-001` | [src/shared/locales/en.ts:1](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/shared/locales/en.ts#L1) | Conditional module reachability |
@@ -107,98 +91,100 @@ The following table groups the open checks by the reason that Code Assist record
 | 44 | `NEXT-RSC-001` | [src/app/\[locale\]/(public)/(auth)/reset-password/page.tsx:1](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28auth%29/reset-password/page.tsx#L1) | Unresolved nested view calls |
 | 45 | `NEXT-RSC-001` | [src/app/\[locale\]/(public)/(auth)/sign-in/\[\[...sign-in\]\]/page.tsx:1](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28auth%29/sign-in/%5B%5B...sign-in%5D%5D/page.tsx#L1) | Unresolved nested view calls |
 | 46 | `NEXT-RSC-001` | [src/app/\[locale\]/(public)/(auth)/sign-up/\[\[...sign-up\]\]/page.tsx:1](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28auth%29/sign-up/%5B%5B...sign-up%5D%5D/page.tsx#L1) | Unresolved nested view calls |
-| 47 | `PG-008` | [scripts/provision-db.ts:40](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L40) | Cannot verify pg#Pool text |
-| 48 | `PG-008` | [scripts/provision-db.ts:53](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L53) | Cannot verify pg#Pool text |
-| 49 | `PG-010` | [scripts/provision-db.ts:40](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L40) | Unresolved condition argument of pg#Pool |
-| 50 | `PG-010` | [scripts/provision-db.ts:53](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L53) | Unresolved condition argument of pg#Pool |
-| 51 | `PINO-011` | [src/libs/logger/pino-logger.ts:78](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/libs/logger/pino-logger.ts#L78) | Cannot verify pino#default redact.paths |
-| 52 | `RESEND-004` | [src/libs/resend/index.ts:6](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/libs/resend/index.ts#L6) | Unresolved argument of resend#Resend |
-| 53 | `TLR-005` | [src/tests/test-utils.tsx:58](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/tests/test-utils.tsx#L58) | Cannot verify @testing-library/react#render onUncaughtError |
-| 54 | `TLR-007` | [src/tests/test-utils.tsx:58](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/tests/test-utils.tsx#L58) | Cannot verify @testing-library/react#render legacyRoot |
-| 55 | `TLR-014` | [src/tests/test-utils.tsx:58](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/tests/test-utils.tsx#L58) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
-| 56 | `TQ-QUERY-001` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Unresolved argument of @tanstack/react-query#useQuery |
-| 57 | `TQ-QUERY-001` | [src/components/auth/account/delete-account.tsx:38](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/delete-account.tsx#L38) | Unresolved argument of @tanstack/react-query#useMutation |
-| 58 | `TQ-QUERY-001` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Unresolved argument of @tanstack/react-query#useQuery |
-| 59 | `TQ-QUERY-001` | [src/components/auth/account/update-password.tsx:48](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/update-password.tsx#L48) | Unresolved argument of @tanstack/react-query#useMutation |
-| 60 | `TQ-QUERY-001` | [src/components/auth/account/user-avatar.tsx:31](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/user-avatar.tsx#L31) | Unresolved argument of @tanstack/react-query#useMutation |
-| 61 | `TQ-QUERY-001` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Unresolved argument of @tanstack/react-query#useQuery |
-| 62 | `TQ-QUERY-001` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Unresolved argument of @tanstack/react-query#useQuery |
-| 63 | `TQ-QUERY-001` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Unresolved argument of @tanstack/react-query#useQuery |
-| 64 | `TQ-QUERY-001` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Unresolved argument of @tanstack/react-query#useQuery |
-| 65 | `TQ-QUERY-001` | [src/components/todo/create-todo-form.tsx:39](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/create-todo-form.tsx#L39) | Unresolved argument of @tanstack/react-query#useMutation |
-| 66 | `TQ-QUERY-001` | [src/components/todo/todo-list.tsx:84](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L84) | Unresolved argument of @tanstack/react-query#useMutation |
-| 67 | `TQ-QUERY-001` | [src/components/todo/todo-list.tsx:95](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L95) | Unresolved argument of @tanstack/react-query#useMutation |
-| 68 | `TQ-QUERY-002` | [src/libs/trpc/client.tsx:70](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/libs/trpc/client.tsx#L70) | Cannot verify @tanstack/react-query#QueryClientProvider client |
-| 69 | `TQ-QUERY-003` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
-| 70 | `TQ-QUERY-003` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
-| 71 | `TQ-QUERY-003` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
-| 72 | `TQ-QUERY-006` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 73 | `TQ-QUERY-006` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 74 | `TQ-QUERY-006` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 75 | `TQ-QUERY-006` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 76 | `TQ-QUERY-006` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 77 | `TQ-QUERY-006` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 78 | `TQ-QUERY-006` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery queryKey |
-| 79 | `TQ-QUERY-006` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery queryKey |
-| 80 | `TQ-QUERY-006` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery queryKey |
-| 81 | `TQ-QUERY-012` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 82 | `TQ-QUERY-012` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 83 | `TQ-QUERY-012` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 84 | `TQ-QUERY-012` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 85 | `TQ-QUERY-012` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 86 | `TQ-QUERY-012` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 87 | `TQ-QUERY-014` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 88 | `TQ-QUERY-014` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 89 | `TQ-QUERY-014` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 90 | `TQ-QUERY-014` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 91 | `TQ-QUERY-014` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 92 | `TQ-QUERY-014` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 93 | `TQ-QUERY-014` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled |
-| 94 | `TQ-QUERY-014` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled |
-| 95 | `TQ-QUERY-014` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled |
-| 96 | `TQ-QUERY-015` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 97 | `TQ-QUERY-015` | [src/components/auth/account/delete-account.tsx:38](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/delete-account.tsx#L38) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
-| 98 | `TQ-QUERY-015` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 99 | `TQ-QUERY-015` | [src/components/auth/account/update-password.tsx:48](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/update-password.tsx#L48) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
-| 100 | `TQ-QUERY-015` | [src/components/auth/account/user-avatar.tsx:31](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/user-avatar.tsx#L31) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
-| 101 | `TQ-QUERY-015` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 102 | `TQ-QUERY-015` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 103 | `TQ-QUERY-015` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 104 | `TQ-QUERY-015` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 105 | `TQ-QUERY-015` | [src/components/todo/create-todo-form.tsx:39](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/create-todo-form.tsx#L39) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
-| 106 | `TQ-QUERY-015` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary |
-| 107 | `TQ-QUERY-015` | [src/components/todo/todo-list.tsx:84](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L84) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
-| 108 | `TQ-QUERY-015` | [src/components/todo/todo-list.tsx:95](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L95) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
-| 109 | `TQ-QUERY-015` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary |
-| 110 | `TQ-QUERY-015` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary |
-| 111 | `TQ-QUERY-016` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 112 | `TQ-QUERY-016` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 113 | `TQ-QUERY-016` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 114 | `TQ-QUERY-016` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 115 | `TQ-QUERY-016` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 116 | `TQ-QUERY-016` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 117 | `TQ-QUERY-016` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime |
-| 118 | `TQ-QUERY-016` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime |
-| 119 | `TQ-QUERY-016` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime |
-| 120 | `TQ-QUERY-017` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 121 | `TQ-QUERY-017` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 122 | `TQ-QUERY-017` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 123 | `TQ-QUERY-017` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 124 | `TQ-QUERY-017` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 125 | `TQ-QUERY-017` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 126 | `TQ-QUERY-017` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
-| 127 | `TQ-QUERY-017` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
-| 128 | `TQ-QUERY-017` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
-| 129 | `TQ-QUERY-019` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 130 | `TQ-QUERY-019` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 131 | `TQ-QUERY-019` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 132 | `TQ-QUERY-019` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 133 | `TQ-QUERY-019` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 134 | `TQ-QUERY-019` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 135 | `TQ-TABLE-002` | [src/components/auth/admin/data-table.tsx:32](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/admin/data-table.tsx#L32) | Cannot verify @tanstack/react-table#useTable features |
-| 136 | `TQ-TABLE-002` | [src/components/auth/organization/members/data-table.tsx:35](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/data-table.tsx#L35) | Cannot verify @tanstack/react-table#useTable features |
-| 137 | `TRPC-009` | [src/server/api/trpc/init.ts:51](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/server/api/trpc/init.ts#L51) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 138 | `ZOD-056` | [src/components/auth/organization/create-organization-form.tsx:204](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/create-organization-form.tsx#L204) | Cannot verify zod#string errorMap, invalid_type_error, required_error |
+| 47 | `PG-006` | [scripts/provision-db.ts:40](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L40) | Unresolved argument of pg#Pool |
+| 48 | `PG-006` | [scripts/provision-db.ts:53](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L53) | Unresolved argument of pg#Pool |
+| 49 | `PG-008` | [scripts/provision-db.ts:40](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L40) | Cannot verify pg#Pool text |
+| 50 | `PG-008` | [scripts/provision-db.ts:53](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L53) | Cannot verify pg#Pool text |
+| 51 | `PG-010` | [scripts/provision-db.ts:40](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L40) | Unresolved condition argument of pg#Pool |
+| 52 | `PG-010` | [scripts/provision-db.ts:53](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/scripts/provision-db.ts#L53) | Unresolved condition argument of pg#Pool |
+| 53 | `PINO-011` | [src/libs/logger/pino-logger.ts:78](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/libs/logger/pino-logger.ts#L78) | Cannot verify pino#default redact.paths |
+| 54 | `RESEND-004` | [src/libs/resend/index.ts:6](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/libs/resend/index.ts#L6) | Unresolved argument of resend#Resend |
+| 55 | `TLR-005` | [src/tests/test-utils.tsx:58](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/tests/test-utils.tsx#L58) | Cannot verify @testing-library/react#render onUncaughtError |
+| 56 | `TLR-007` | [src/tests/test-utils.tsx:58](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/tests/test-utils.tsx#L58) | Cannot verify @testing-library/react#render legacyRoot |
+| 57 | `TLR-014` | [src/tests/test-utils.tsx:58](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/tests/test-utils.tsx#L58) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
+| 58 | `TQ-QUERY-001` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Unresolved argument of @tanstack/react-query#useQuery |
+| 59 | `TQ-QUERY-001` | [src/components/auth/account/delete-account.tsx:38](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/delete-account.tsx#L38) | Unresolved argument of @tanstack/react-query#useMutation |
+| 60 | `TQ-QUERY-001` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Unresolved argument of @tanstack/react-query#useQuery |
+| 61 | `TQ-QUERY-001` | [src/components/auth/account/update-password.tsx:48](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/update-password.tsx#L48) | Unresolved argument of @tanstack/react-query#useMutation |
+| 62 | `TQ-QUERY-001` | [src/components/auth/account/user-avatar.tsx:31](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/user-avatar.tsx#L31) | Unresolved argument of @tanstack/react-query#useMutation |
+| 63 | `TQ-QUERY-001` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Unresolved argument of @tanstack/react-query#useQuery |
+| 64 | `TQ-QUERY-001` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Unresolved argument of @tanstack/react-query#useQuery |
+| 65 | `TQ-QUERY-001` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Unresolved argument of @tanstack/react-query#useQuery |
+| 66 | `TQ-QUERY-001` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Unresolved argument of @tanstack/react-query#useQuery |
+| 67 | `TQ-QUERY-001` | [src/components/todo/create-todo-form.tsx:39](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/create-todo-form.tsx#L39) | Unresolved argument of @tanstack/react-query#useMutation |
+| 68 | `TQ-QUERY-001` | [src/components/todo/todo-list.tsx:84](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L84) | Unresolved argument of @tanstack/react-query#useMutation |
+| 69 | `TQ-QUERY-001` | [src/components/todo/todo-list.tsx:95](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L95) | Unresolved argument of @tanstack/react-query#useMutation |
+| 70 | `TQ-QUERY-002` | [src/libs/trpc/client.tsx:70](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/libs/trpc/client.tsx#L70) | Cannot verify @tanstack/react-query#QueryClientProvider client |
+| 71 | `TQ-QUERY-003` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
+| 72 | `TQ-QUERY-003` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
+| 73 | `TQ-QUERY-003` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Unresolved argument of @tanstack/react-query#useSuspenseQuery |
+| 74 | `TQ-QUERY-006` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 75 | `TQ-QUERY-006` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 76 | `TQ-QUERY-006` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 77 | `TQ-QUERY-006` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 78 | `TQ-QUERY-006` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 79 | `TQ-QUERY-006` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 80 | `TQ-QUERY-006` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery queryKey |
+| 81 | `TQ-QUERY-006` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery queryKey |
+| 82 | `TQ-QUERY-006` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery queryKey |
+| 83 | `TQ-QUERY-012` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 84 | `TQ-QUERY-012` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 85 | `TQ-QUERY-012` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 86 | `TQ-QUERY-012` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 87 | `TQ-QUERY-012` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 88 | `TQ-QUERY-012` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 89 | `TQ-QUERY-014` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 90 | `TQ-QUERY-014` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 91 | `TQ-QUERY-014` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 92 | `TQ-QUERY-014` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 93 | `TQ-QUERY-014` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 94 | `TQ-QUERY-014` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 95 | `TQ-QUERY-014` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled |
+| 96 | `TQ-QUERY-014` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled |
+| 97 | `TQ-QUERY-014` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery onSuccess, onError, onSettled |
+| 98 | `TQ-QUERY-015` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 99 | `TQ-QUERY-015` | [src/components/auth/account/delete-account.tsx:38](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/delete-account.tsx#L38) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 100 | `TQ-QUERY-015` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 101 | `TQ-QUERY-015` | [src/components/auth/account/update-password.tsx:48](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/update-password.tsx#L48) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 102 | `TQ-QUERY-015` | [src/components/auth/account/user-avatar.tsx:31](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/user-avatar.tsx#L31) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 103 | `TQ-QUERY-015` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 104 | `TQ-QUERY-015` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 105 | `TQ-QUERY-015` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 106 | `TQ-QUERY-015` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 107 | `TQ-QUERY-015` | [src/components/todo/create-todo-form.tsx:39](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/create-todo-form.tsx#L39) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 108 | `TQ-QUERY-015` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary |
+| 109 | `TQ-QUERY-015` | [src/components/todo/todo-list.tsx:84](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L84) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 110 | `TQ-QUERY-015` | [src/components/todo/todo-list.tsx:95](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L95) | Cannot verify @tanstack/react-query#useMutation useErrorBoundary |
+| 111 | `TQ-QUERY-015` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary |
+| 112 | `TQ-QUERY-015` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery useErrorBoundary |
+| 113 | `TQ-QUERY-016` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 114 | `TQ-QUERY-016` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 115 | `TQ-QUERY-016` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 116 | `TQ-QUERY-016` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 117 | `TQ-QUERY-016` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 118 | `TQ-QUERY-016` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 119 | `TQ-QUERY-016` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime |
+| 120 | `TQ-QUERY-016` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime |
+| 121 | `TQ-QUERY-016` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery cacheTime |
+| 122 | `TQ-QUERY-017` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 123 | `TQ-QUERY-017` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 124 | `TQ-QUERY-017` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 125 | `TQ-QUERY-017` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 126 | `TQ-QUERY-017` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 127 | `TQ-QUERY-017` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 128 | `TQ-QUERY-017` | [src/components/todo/todo-list.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/todo/todo-list.tsx#L25) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
+| 129 | `TQ-QUERY-017` | [src/hooks/use-organization.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-organization.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
+| 130 | `TQ-QUERY-017` | [src/hooks/use-user.ts:8](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/hooks/use-user.ts#L8) | Cannot verify @tanstack/react-query#useSuspenseQuery keepPreviousData |
+| 131 | `TQ-QUERY-019` | [src/app/\[locale\]/(public)/(home)/page.tsx:13](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/app/%5Blocale%5D/%28public%29/%28home%29/page.tsx#L13) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 132 | `TQ-QUERY-019` | [src/components/auth/account/two-factor.tsx:315](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/account/two-factor.tsx#L315) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 133 | `TQ-QUERY-019` | [src/components/auth/organization/members/organization-invites.tsx:76](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-invites.tsx#L76) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 134 | `TQ-QUERY-019` | [src/components/auth/organization/members/organization-members.tsx:25](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/organization-members.tsx#L25) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 135 | `TQ-QUERY-019` | [src/components/auth/organization/organization-switcher.tsx:54](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L54) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 136 | `TQ-QUERY-019` | [src/components/auth/organization/organization-switcher.tsx:57](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/organization-switcher.tsx#L57) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 137 | `TQ-TABLE-002` | [src/components/auth/admin/data-table.tsx:32](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/admin/data-table.tsx#L32) | Cannot verify @tanstack/react-table#useTable features |
+| 138 | `TQ-TABLE-002` | [src/components/auth/organization/members/data-table.tsx:35](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/members/data-table.tsx#L35) | Cannot verify @tanstack/react-table#useTable features |
+| 139 | `TRPC-009` | [src/server/api/trpc/init.ts:51](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/server/api/trpc/init.ts#L51) | Cannot verify @trpc/server#initTRPC.context transformer |
+| 140 | `ZOD-056` | [src/components/auth/organization/create-organization-form.tsx:204](https://github.com/GELLIFY/acme-app/blob/c0dda1d27a7ac96fee8e1b6413223540ff6b259f/src/components/auth/organization/create-organization-form.tsx#L204) | A condition decides whether zod#string runs |
 
 </details>
 
@@ -212,7 +198,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-hook-form` | 7.94.0 | 0 | 161 | 0 | 0 |
 | `@tanstack/react-query` | 5.108.9 | 0 | 30 | 79 | 0 |
 | `zod` | 4.6.7 | 0 | 72 | 1 | 0 |
-| `pg` | 8.23.1 | 2 | 22 | 4 | 1 |
+| `pg` | 8.23.1 | 0 | 22 | 6 | 1 |
 | `@trpc/server` | 11.37.2 | 0 | 19 | 1 | 4 |
 | `drizzle-orm` | 0.45.4 | 0 | 23 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 21 | 0 | 0 |
@@ -226,7 +212,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 5.0.5 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **521** | **138** | **912** |
+| **Total** | | **0** | **521** | **140** | **912** |
 
 <details>
 <summary>Results by rule (109 rules)</summary>
@@ -273,7 +259,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 3 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 3 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 1 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 1 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 3 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 1 | 2 | 0 |
@@ -359,7 +345,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/GELLIFY/acme-app.git

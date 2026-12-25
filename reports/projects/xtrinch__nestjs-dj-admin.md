@@ -1,13 +1,13 @@
 # xtrinch/nestjs-dj-admin
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 47 of the 1,616 checks stayed open.
 
 | | |
 |---|---|
 | Project | [xtrinch/nestjs-dj-admin](https://github.com/xtrinch/nestjs-dj-admin), "NestJS-native admin framework inspired by Django admin" |
 | Commit | [`9596ac6`](https://github.com/xtrinch/nestjs-dj-admin/tree/9596ac6a18accdd07e3d88a409833441254e4933) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 230 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 1,616 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 192 | The code follows the rule |
-| Open | 42 | The source does not show enough to decide, so nothing is reported |
+| Open | 47 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,377 | The rule does not concern this place or the installed version |
 | **Total** | **1,616** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [xtrinch__nestjs-dj-admin.csv](xtrinch__nestjs-dj-admin.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 5 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.16.3 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,10 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **42** | |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| **Total** | **47** | |
 
 <details>
-<summary>All 42 open checks</summary>
+<summary>All 47 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -66,39 +50,44 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `MIKRO-012` | [examples/mikroorm-demo-app/src/database/demo-data.service.ts:135](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/examples/mikroorm-demo-app/src/database/demo-data.service.ts#L135) | Cannot verify @mikro-orm/postgresql#MikroORM fields, exclude |
 | 8 | `MIKRO-012` | [examples/mikroorm-demo-app/src/database/demo-data.service.ts:142](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/examples/mikroorm-demo-app/src/database/demo-data.service.ts#L142) | Cannot verify @mikro-orm/postgresql#MikroORM fields, exclude |
 | 9 | `MIKRO-012` | [src/admin/adapters/mikroorm.adapter.ts:253](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/src/admin/adapters/mikroorm.adapter.ts#L253) | Cannot verify @mikro-orm/core#EntityManager fields, exclude |
-| 10 | `PG-001` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | Unresolved argument of pg#Client |
-| 11 | `PG-004` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | Unresolved argument of pg#Client |
+| 10 | `PG-001` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | A condition decides whether pg#Client runs |
+| 11 | `PG-004` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | A condition decides whether pg#Client runs |
 | 12 | `PG-004` | [tests/adapter-contract.test.ts:708](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L708) | Unresolved condition argument of pg#Client |
 | 13 | `PG-004` | [tests/adapter-contract.test.ts:718](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L718) | Unresolved condition argument of pg#Client |
 | 14 | `PG-004` | [tests/adapter-contract.test.ts:729](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L729) | Unresolved condition argument of pg#Client |
 | 15 | `PG-004` | [tests/adapter-contract.test.ts:750](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L750) | Unresolved condition argument of pg#Client |
 | 16 | `PG-004` | [tests/adapter-contract.test.ts:767](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L767) | Unresolved condition argument of pg#Client |
-| 17 | `PG-006` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | Unresolved argument of pg#Client |
-| 18 | `PG-008` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | Cannot verify pg#Client text |
-| 19 | `PG-008` | [tests/adapter-contract.test.ts:708](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L708) | Cannot verify pg#Client text |
-| 20 | `PG-008` | [tests/adapter-contract.test.ts:718](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L718) | Cannot verify pg#Client text |
-| 21 | `PG-008` | [tests/adapter-contract.test.ts:729](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L729) | Cannot verify pg#Client text |
-| 22 | `PG-008` | [tests/adapter-contract.test.ts:750](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L750) | Cannot verify pg#Client text |
-| 23 | `PG-008` | [tests/adapter-contract.test.ts:767](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L767) | Cannot verify pg#Client text |
-| 24 | `PG-010` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | Unresolved argument of pg#Client |
-| 25 | `PG-010` | [tests/adapter-contract.test.ts:708](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L708) | Unresolved condition argument of pg#Client |
-| 26 | `PG-010` | [tests/adapter-contract.test.ts:718](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L718) | Unresolved condition argument of pg#Client |
-| 27 | `PG-010` | [tests/adapter-contract.test.ts:729](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L729) | Unresolved condition argument of pg#Client |
-| 28 | `PG-010` | [tests/adapter-contract.test.ts:750](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L750) | Unresolved condition argument of pg#Client |
-| 29 | `PG-010` | [tests/adapter-contract.test.ts:767](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L767) | Unresolved condition argument of pg#Client |
-| 30 | `PG-011` | [scripts/setup-prisma-example.mjs:16](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L16) | Cannot verify pg#Client sslnegotiation |
-| 31 | `PG-011` | [tests/adapter-contract.test.ts:705](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L705) | Cannot verify pg#Client sslnegotiation |
-| 32 | `PG-011` | [tests/adapter-contract.test.ts:715](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L715) | Cannot verify pg#Client sslnegotiation |
-| 33 | `PG-011` | [tests/adapter-contract.test.ts:725](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L725) | Cannot verify pg#Client sslnegotiation |
-| 34 | `PG-011` | [tests/adapter-contract.test.ts:744](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L744) | Cannot verify pg#Client sslnegotiation |
-| 35 | `PG-011` | [tests/adapter-contract.test.ts:757](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L757) | Cannot verify pg#Client sslnegotiation |
-| 36 | `PG-014` | [tests/adapter-contract.test.ts:705](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L705) | Cannot verify pg#Client ssl |
-| 37 | `PG-014` | [tests/adapter-contract.test.ts:715](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L715) | Cannot verify pg#Client ssl |
-| 38 | `PG-014` | [tests/adapter-contract.test.ts:725](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L725) | Cannot verify pg#Client ssl |
-| 39 | `PG-014` | [tests/adapter-contract.test.ts:744](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L744) | Cannot verify pg#Client ssl |
-| 40 | `PG-014` | [tests/adapter-contract.test.ts:757](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L757) | Cannot verify pg#Client ssl |
-| 41 | `PRISMA-005` | [examples/prisma-demo-app/src/database/demo-data.service.ts:16](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/examples/prisma-demo-app/src/database/demo-data.service.ts#L16) | Unresolved argument of @prisma/client#PrismaClient |
-| 42 | `PRISMA-010` | [examples/prisma-demo-app/src/database/demo-data.service.ts:16](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/examples/prisma-demo-app/src/database/demo-data.service.ts#L16) | Unresolved argument of @prisma/client#PrismaClient |
+| 17 | `PG-006` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | A condition decides whether pg#Client runs |
+| 18 | `PG-006` | [tests/adapter-contract.test.ts:708](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L708) | Unresolved argument of pg#Client |
+| 19 | `PG-006` | [tests/adapter-contract.test.ts:718](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L718) | Unresolved argument of pg#Client |
+| 20 | `PG-006` | [tests/adapter-contract.test.ts:729](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L729) | Unresolved argument of pg#Client |
+| 21 | `PG-006` | [tests/adapter-contract.test.ts:750](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L750) | Unresolved argument of pg#Client |
+| 22 | `PG-006` | [tests/adapter-contract.test.ts:767](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L767) | Unresolved argument of pg#Client |
+| 23 | `PG-008` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | A condition decides whether pg#Client runs |
+| 24 | `PG-008` | [tests/adapter-contract.test.ts:708](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L708) | Cannot verify pg#Client text |
+| 25 | `PG-008` | [tests/adapter-contract.test.ts:718](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L718) | Cannot verify pg#Client text |
+| 26 | `PG-008` | [tests/adapter-contract.test.ts:729](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L729) | Cannot verify pg#Client text |
+| 27 | `PG-008` | [tests/adapter-contract.test.ts:750](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L750) | Cannot verify pg#Client text |
+| 28 | `PG-008` | [tests/adapter-contract.test.ts:767](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L767) | Cannot verify pg#Client text |
+| 29 | `PG-010` | [scripts/setup-prisma-example.mjs:25](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L25) | A condition decides whether pg#Client runs |
+| 30 | `PG-010` | [tests/adapter-contract.test.ts:708](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L708) | Unresolved condition argument of pg#Client |
+| 31 | `PG-010` | [tests/adapter-contract.test.ts:718](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L718) | Unresolved condition argument of pg#Client |
+| 32 | `PG-010` | [tests/adapter-contract.test.ts:729](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L729) | Unresolved condition argument of pg#Client |
+| 33 | `PG-010` | [tests/adapter-contract.test.ts:750](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L750) | Unresolved condition argument of pg#Client |
+| 34 | `PG-010` | [tests/adapter-contract.test.ts:767](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L767) | Unresolved condition argument of pg#Client |
+| 35 | `PG-011` | [scripts/setup-prisma-example.mjs:16](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/scripts/setup-prisma-example.mjs#L16) | Cannot verify pg#Client sslnegotiation |
+| 36 | `PG-011` | [tests/adapter-contract.test.ts:705](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L705) | Cannot verify pg#Client sslnegotiation |
+| 37 | `PG-011` | [tests/adapter-contract.test.ts:715](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L715) | Cannot verify pg#Client sslnegotiation |
+| 38 | `PG-011` | [tests/adapter-contract.test.ts:725](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L725) | Cannot verify pg#Client sslnegotiation |
+| 39 | `PG-011` | [tests/adapter-contract.test.ts:744](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L744) | Cannot verify pg#Client sslnegotiation |
+| 40 | `PG-011` | [tests/adapter-contract.test.ts:757](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L757) | Cannot verify pg#Client sslnegotiation |
+| 41 | `PG-014` | [tests/adapter-contract.test.ts:705](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L705) | Cannot verify pg#Client ssl |
+| 42 | `PG-014` | [tests/adapter-contract.test.ts:715](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L715) | Cannot verify pg#Client ssl |
+| 43 | `PG-014` | [tests/adapter-contract.test.ts:725](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L725) | Cannot verify pg#Client ssl |
+| 44 | `PG-014` | [tests/adapter-contract.test.ts:744](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L744) | Cannot verify pg#Client ssl |
+| 45 | `PG-014` | [tests/adapter-contract.test.ts:757](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/tests/adapter-contract.test.ts#L757) | Cannot verify pg#Client ssl |
+| 46 | `PRISMA-005` | [examples/prisma-demo-app/src/database/demo-data.service.ts:16](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/examples/prisma-demo-app/src/database/demo-data.service.ts#L16) | Unresolved argument of @prisma/client#PrismaClient |
+| 47 | `PRISMA-010` | [examples/prisma-demo-app/src/database/demo-data.service.ts:16](https://github.com/xtrinch/nestjs-dj-admin/blob/9596ac6a18accdd07e3d88a409833441254e4933/examples/prisma-demo-app/src/database/demo-data.service.ts#L16) | Unresolved argument of @prisma/client#PrismaClient |
 
 </details>
 
@@ -109,7 +98,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 11.1.6 | 0 | 0 | 0 | 1,346 |
-| `pg` | 8.16.3 | 5 | 44 | 31 | 4 |
+| `pg` | 8.16.3 | 0 | 44 | 36 | 4 |
 | `react` | 19.2.0 | 0 | 76 | 0 | 0 |
 | `zod` | 4.3.6 | 0 | 41 | 0 | 0 |
 | `@prisma/client` | 7.7.0 | 0 | 14 | 2 | 1 |
@@ -125,7 +114,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `mysql2` | 3.15.2 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `vite` | 7.1.10 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **192** | **42** | **1,377** |
+| **Total** | | **0** | **192** | **47** | **1,377** |
 
 <details>
 <summary>Results by rule (75 rules)</summary>
@@ -168,7 +157,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-VALIDATE-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/validation.pipe.ts) | 0 | 0 | 0 | 7 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 7 | 1 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 6 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 5 | 2 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 6 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 6 | 2 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 8 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 2 | 6 | 0 |
@@ -225,7 +214,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/xtrinch/nestjs-dj-admin.git

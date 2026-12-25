@@ -1,7 +1,6 @@
 library,rule,outcome,file,line,reason
 i18next,I18NEXT-001,Passed,src/app/core/i18n/i18n.ts,22,
 i18next,I18NEXT-006,Passed,package.json,1,
-i18next,I18NEXT-008,Passed,src/app/core/i18n/language-store.ts,7,
 i18next,I18NEXT-009,Passed,src/app/core/i18n/load-namespace.ts,9,
 i18next,I18NEXT-015,Passed,src/app/shared/testing/test-i18n.ts,6,
 i18next,I18NEXT-016,Passed,src/app/core/i18n/i18n.ts,20,
@@ -34,7 +33,7 @@ react-i18next,REACT-I18NEXT-007,Passed,src/app/features/users/list/delete-dialog
 react-i18next,REACT-I18NEXT-007,Passed,src/app/features/users/list/user-list-page.tsx,13,
 react-router,REACT-ROUTER-001,Passed,package.json,1,
 react-router,REACT-ROUTER-005,Passed,src/app/core/i18n/page-title.spec.tsx,46,
-react-router,REACT-ROUTER-005,Open,src/app/testing/render-with-providers.tsx,30,Unresolved argument of react-router#createMemoryRouter
+react-router,REACT-ROUTER-005,Open,src/app/testing/render-with-providers.tsx,30,A condition decides whether react-router#createMemoryRouter runs
 react-router,REACT-ROUTER-005,Passed,src/main.tsx,23,
 react-router,REACT-ROUTER-008,Open,src/app/features/users/users-access-guard.ts,11,Unresolved argument of react-router#redirect
 react-router,REACT-ROUTER-010,Open,src/app/core/i18n/page-title.spec.tsx,49,Cannot verify react-router#RouterProvider router
@@ -45,7 +44,7 @@ react-router,REACT-ROUTER-011,Passed,src/app/testing/render-with-providers.tsx,3
 react-router,REACT-ROUTER-011,Passed,src/main.tsx,28,
 react-router,REACT-ROUTER-012,Passed,src/main.tsx,23,
 react-router,REACT-ROUTER-013,Passed,src/app/core/i18n/page-title.spec.tsx,46,
-react-router,REACT-ROUTER-013,Open,src/app/testing/render-with-providers.tsx,30,"Cannot verify react-router#createMemoryRouter basename, getContext, future, hydrationData, initialEntries, initialIndex, instrumentations, dataStrategy, patchRoutesOnNavigation"
+react-router,REACT-ROUTER-013,Open,src/app/testing/render-with-providers.tsx,30,A condition decides whether react-router#createMemoryRouter runs
 react-hook-form,RHF-004,Passed,package.json,1,
 react-hook-form,RHF-005,Passed,src/app/features/users/create/use-user-create.ts,19,
 react-hook-form,RHF-006,Passed,src/app/features/users/create/use-user-create.ts,19,
@@ -54,7 +53,7 @@ react-hook-form,RHF-008,Passed,src/app/features/users/create/use-user-create.ts,
 react-hook-form,RHF-009,Passed,src/app/features/users/create/use-user-create.ts,19,
 @testing-library/react,TLR-001,Open,src/app/app-root-route.spec.tsx,13,Unresolved argument of @testing-library/react#render
 @testing-library/react,TLR-001,Passed,src/app/core/i18n/page-title.spec.tsx,47,
-@testing-library/react,TLR-001,Open,src/app/testing/render-with-providers.tsx,34,Unresolved argument of @testing-library/react#render
+@testing-library/react,TLR-001,Open,src/app/testing/render-with-providers.tsx,34,A condition decides whether @testing-library/react#render runs
 @testing-library/react,TLR-001,Passed,src/app/testing/render-with-providers.tsx,37,
 @testing-library/react,TLR-002,Passed,src/app/core/i18n/language-store.spec.ts,28,
 @testing-library/react,TLR-002,Passed,src/app/features/users/create/use-user-create.spec.ts,23,
@@ -76,7 +75,7 @@ react-hook-form,RHF-009,Passed,src/app/features/users/create/use-user-create.ts,
 @testing-library/react,TLR-004,Passed,package.json,1,
 @testing-library/react,TLR-005,Passed,src/app/app-root-route.spec.tsx,13,
 @testing-library/react,TLR-005,Passed,src/app/core/i18n/page-title.spec.tsx,47,
-@testing-library/react,TLR-005,Open,src/app/testing/render-with-providers.tsx,34,Cannot verify @testing-library/react#render onUncaughtError
+@testing-library/react,TLR-005,Open,src/app/testing/render-with-providers.tsx,34,A condition decides whether @testing-library/react#render runs
 @testing-library/react,TLR-005,Passed,src/app/testing/render-with-providers.tsx,37,
 @testing-library/react,TLR-006,Passed,src/app/core/i18n/language-store.spec.ts,28,
 @testing-library/react,TLR-006,Passed,src/app/features/users/create/use-user-create.spec.ts,23,
@@ -97,7 +96,7 @@ react-hook-form,RHF-009,Passed,src/app/features/users/create/use-user-create.ts,
 @testing-library/react,TLR-006,Passed,src/app/features/users/list/use-user-list.spec.ts,83,
 @testing-library/react,TLR-007,Not applicable,src/app/app-root-route.spec.tsx,13,
 @testing-library/react,TLR-007,Not applicable,src/app/core/i18n/page-title.spec.tsx,47,
-@testing-library/react,TLR-007,Open,src/app/testing/render-with-providers.tsx,34,Cannot verify @testing-library/react#render legacyRoot
+@testing-library/react,TLR-007,Open,src/app/testing/render-with-providers.tsx,34,A condition decides whether @testing-library/react#render runs
 @testing-library/react,TLR-007,Not applicable,src/app/testing/render-with-providers.tsx,37,
 @testing-library/react,TLR-008,Not applicable,src/app/core/i18n/language-store.spec.ts,28,
 @testing-library/react,TLR-008,Passed,src/app/features/users/create/use-user-create.spec.ts,23,
@@ -174,7 +173,7 @@ react-hook-form,RHF-009,Passed,src/app/features/users/create/use-user-create.ts,
 @testing-library/react,TLR-011,Passed,src/app/features/users/users-routes.spec.tsx,72,
 @testing-library/react,TLR-014,Passed,src/app/app-root-route.spec.tsx,13,
 @testing-library/react,TLR-014,Passed,src/app/core/i18n/page-title.spec.tsx,47,
-@testing-library/react,TLR-014,Open,src/app/testing/render-with-providers.tsx,34,"Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, reactStrictMode"
+@testing-library/react,TLR-014,Open,src/app/testing/render-with-providers.tsx,34,A condition decides whether @testing-library/react#render runs
 @testing-library/react,TLR-014,Passed,src/app/testing/render-with-providers.tsx,37,
 @testing-library/react,TLR-015,Passed,src/app/core/i18n/language-store.spec.ts,28,
 @testing-library/react,TLR-015,Passed,src/app/features/users/create/use-user-create.spec.ts,23,

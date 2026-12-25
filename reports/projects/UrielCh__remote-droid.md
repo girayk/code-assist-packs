@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 198 checks stayed open.
 |---|---|
 | Project | [UrielCh/remote-droid](https://github.com/UrielCh/remote-droid), "OpenAPI to control your android devices" |
 | Commit | [`ac83d5a`](https://github.com/UrielCh/remote-droid/tree/ac83d5adf48772924f906b1493f0d378d4f8e81b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 118 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **19** | |
 
 <details>
@@ -43,22 +44,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `NEST-JWT-006` | [src/auth/auth.module.ts:8](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/auth/auth.module.ts#L8) | Cannot verify @nestjs/jwt#JwtModule.register secretOrKeyProvider |
 | 2 | `NEST-PASSPORT-001` | [src/auth/strategy/jwt.strategy.ts:9](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/auth/strategy/jwt.strategy.ts#L9) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 3 | `NEST-PIPE-002` | [src/main.ts:42](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/main.ts#L42) | Unproven argument context |
-| 4 | `SUPERTEST-007` | [src/app.spec.ts:208](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L208) | Unresolved argument of supertest#default |
-| 5 | `SUPERTEST-007` | [src/app.spec.ts:214](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L214) | Unresolved argument of supertest#default |
-| 6 | `SUPERTEST-007` | [src/app.spec.ts:215](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L215) | Unresolved argument of supertest#default |
-| 7 | `SUPERTEST-007` | [src/app.spec.ts:216](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L216) | Unresolved argument of supertest#default |
-| 8 | `SUPERTEST-007` | [src/app.spec.ts:217](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L217) | Unresolved argument of supertest#default |
-| 9 | `SUPERTEST-007` | [src/app.spec.ts:219](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L219) | Unresolved argument of supertest#default |
-| 10 | `SUPERTEST-007` | [src/app.spec.ts:223](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L223) | Unresolved argument of supertest#default |
-| 11 | `SUPERTEST-007` | [src/app.spec.ts:226](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L226) | Unresolved argument of supertest#default |
-| 12 | `SUPERTEST-009` | [src/app.spec.ts:208](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L208) | Unresolved argument of supertest#default |
-| 13 | `SUPERTEST-009` | [src/app.spec.ts:214](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L214) | Unresolved argument of supertest#default |
-| 14 | `SUPERTEST-009` | [src/app.spec.ts:215](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L215) | Unresolved argument of supertest#default |
-| 15 | `SUPERTEST-009` | [src/app.spec.ts:216](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L216) | Unresolved argument of supertest#default |
-| 16 | `SUPERTEST-009` | [src/app.spec.ts:217](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L217) | Unresolved argument of supertest#default |
-| 17 | `SUPERTEST-009` | [src/app.spec.ts:219](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L219) | Unresolved argument of supertest#default |
-| 18 | `SUPERTEST-009` | [src/app.spec.ts:223](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L223) | Unresolved argument of supertest#default |
-| 19 | `SUPERTEST-009` | [src/app.spec.ts:226](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L226) | Unresolved argument of supertest#default |
+| 4 | `SUPERTEST-007` | [src/app.spec.ts:208](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L208) | A condition decides whether supertest#default runs |
+| 5 | `SUPERTEST-007` | [src/app.spec.ts:214](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L214) | A condition decides whether supertest#default runs |
+| 6 | `SUPERTEST-007` | [src/app.spec.ts:215](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L215) | A condition decides whether supertest#default runs |
+| 7 | `SUPERTEST-007` | [src/app.spec.ts:216](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L216) | A condition decides whether supertest#default runs |
+| 8 | `SUPERTEST-007` | [src/app.spec.ts:217](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L217) | A condition decides whether supertest#default runs |
+| 9 | `SUPERTEST-007` | [src/app.spec.ts:219](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L219) | A condition decides whether supertest#default runs |
+| 10 | `SUPERTEST-007` | [src/app.spec.ts:223](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L223) | A condition decides whether supertest#default runs |
+| 11 | `SUPERTEST-007` | [src/app.spec.ts:226](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L226) | A condition decides whether supertest#default runs |
+| 12 | `SUPERTEST-009` | [src/app.spec.ts:208](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L208) | A condition decides whether supertest#default runs |
+| 13 | `SUPERTEST-009` | [src/app.spec.ts:214](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L214) | A condition decides whether supertest#default runs |
+| 14 | `SUPERTEST-009` | [src/app.spec.ts:215](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L215) | A condition decides whether supertest#default runs |
+| 15 | `SUPERTEST-009` | [src/app.spec.ts:216](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L216) | A condition decides whether supertest#default runs |
+| 16 | `SUPERTEST-009` | [src/app.spec.ts:217](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L217) | A condition decides whether supertest#default runs |
+| 17 | `SUPERTEST-009` | [src/app.spec.ts:219](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L219) | A condition decides whether supertest#default runs |
+| 18 | `SUPERTEST-009` | [src/app.spec.ts:223](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L223) | A condition decides whether supertest#default runs |
+| 19 | `SUPERTEST-009` | [src/app.spec.ts:226](https://github.com/UrielCh/remote-droid/blob/ac83d5adf48772924f906b1493f0d378d4f8e81b/src/app.spec.ts#L226) | A condition decides whether supertest#default runs |
 
 </details>
 
@@ -140,7 +141,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/UrielCh/remote-droid.git

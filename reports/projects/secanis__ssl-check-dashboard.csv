@@ -1,0 +1,110 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,server/nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,server/src/app.module.ts,17,
+@nestjs/config,NEST-CONFIG-004,Passed,server/src/app.module.ts,17,
+@nestjs/config,NEST-CONFIG-005,Passed,server/src/app.module.ts,17,
+@nestjs/core,NEST-CTRL-002,Passed,server/src/app.controller.ts,3,
+@nestjs/core,NEST-CTRL-002,Passed,server/src/auth/auth.controller.ts,6,
+@nestjs/core,NEST-CTRL-002,Passed,server/src/controllers/health/health.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,server/src/data/data.controller.ts,9,
+@nestjs/core,NEST-DI-006,Open,server/src/auth/auth.controller.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/auth/auth.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/auth/auth.service.ts,13,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/auth/jwt.strategy.ts,8,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/auth/local.strategy.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/data/data.controller.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/data/data.controller.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/data/data.gateway.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/data/data.gateway.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,server/src/users/users.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,server/src/auth/auth.controller.ts,10,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,server/src/auth/auth.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,server/src/auth/auth.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,server/src/auth/jwt.strategy.ts,8,
+@nestjs/core,NEST-DI-009,Open,server/src/auth/local.strategy.ts,9,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,server/src/data/data.controller.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,server/src/data/data.controller.ts,16,
+@nestjs/core,NEST-DI-009,Open,server/src/data/data.gateway.ts,23,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,server/src/data/data.gateway.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,server/src/users/users.service.ts,12,
+@nestjs/core,NEST-GUARD-001,Passed,server/src/auth/auth.controller.ts,12,
+@nestjs/core,NEST-GUARD-001,Passed,server/src/data/data.controller.ts,9,
+@nestjs/jwt,NEST-JWT-001,Not applicable,server/src/auth/auth.service.ts,30,
+@nestjs/jwt,NEST-JWT-003,Passed,server/src/auth/auth.module.ts,16,
+@nestjs/jwt,NEST-JWT-005,Passed,server/src/auth/auth.module.ts,16,
+@nestjs/core,NEST-MOD-001,Open,server/src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,server/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,server/src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,server/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-001,Passed,server/src/app.module.ts,26,
+@nestjs/core,NEST-MOD-001,Passed,server/src/app.module.ts,27,
+@nestjs/core,NEST-MOD-001,Passed,server/src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-001,Open,server/src/auth/auth.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,server/src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,server/src/data/data.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,server/src/data/data.module.ts,10,
+@nestjs/core,NEST-MOD-002,Open,server/src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,server/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,server/src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,server/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-002,Passed,server/src/app.module.ts,26,
+@nestjs/core,NEST-MOD-002,Passed,server/src/app.module.ts,27,
+@nestjs/core,NEST-MOD-002,Passed,server/src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-002,Open,server/src/auth/auth.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,server/src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,server/src/data/data.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,server/src/data/data.module.ts,10,
+@nestjs/core,NEST-MOD-003,Open,server/src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,server/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,server/src/app.module.ts,24,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,server/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-003,Passed,server/src/app.module.ts,26,
+@nestjs/core,NEST-MOD-003,Passed,server/src/app.module.ts,27,
+@nestjs/core,NEST-MOD-003,Passed,server/src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-003,Open,server/src/auth/auth.module.ts,15,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,server/src/auth/auth.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,server/src/data/data.module.ts,10,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,server/src/data/data.module.ts,10,
+@nestjs/core,NEST-MOD-004,Open,server/src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,server/src/app.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,server/src/app.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,server/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-004,Passed,server/src/app.module.ts,26,
+@nestjs/core,NEST-MOD-004,Passed,server/src/app.module.ts,27,
+@nestjs/core,NEST-MOD-004,Passed,server/src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-004,Open,server/src/auth/auth.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,server/src/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,server/src/data/data.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,server/src/data/data.module.ts,10,
+@nestjs/core,NEST-MOD-005,Open,server/src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,server/src/app.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,server/src/app.module.ts,24,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,server/src/app.module.ts,25,
+@nestjs/core,NEST-MOD-005,Passed,server/src/app.module.ts,26,
+@nestjs/core,NEST-MOD-005,Passed,server/src/app.module.ts,27,
+@nestjs/core,NEST-MOD-005,Passed,server/src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-005,Open,server/src/auth/auth.module.ts,15,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,server/src/auth/auth.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,server/src/data/data.module.ts,10,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,server/src/data/data.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,server/src/app.module.ts,30,
+@nestjs/core,NEST-MOD-006,Passed,server/src/auth/auth.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,server/src/auth/auth.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,server/src/auth/auth.module.ts,24,
+@nestjs/core,NEST-MOD-006,Passed,server/src/data/data.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,server/src/data/data.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,server/src/users/users.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,server/src/app.module.ts,29,
+@nestjs/core,NEST-MOD-007,Passed,server/src/app.module.ts,29,
+@nestjs/core,NEST-MOD-007,Passed,server/src/auth/auth.module.ts,25,
+@nestjs/core,NEST-MOD-007,Passed,server/src/data/data.module.ts,12,
+@nestjs/core,NEST-MOD-008,Passed,server/src/app.module.ts,31,
+@nestjs/core,NEST-MOD-008,Passed,server/src/auth/auth.module.ts,26,
+@nestjs/core,NEST-MOD-008,Passed,server/src/users/users.module.ts,7,
+@nestjs/passport,NEST-PASSPORT-001,Open,server/src/auth/jwt.strategy.ts,7,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/passport,NEST-PASSPORT-001,Open,server/src/auth/local.strategy.ts,8,Unresolved argument of @nestjs/passport#PassportStrategy
+@nestjs/serve-static,NEST-STATIC-002,Open,server/src/app.module.ts,21,Unresolved argument of @nestjs/serve-static#ServeStaticModule.forRoot
+@nestjs/websockets,NEST-WS-003,Passed,server/src/data/data.gateway.ts,46,
+@nestjs/websockets,NEST-WS-004,Passed,server/src/data/data.gateway.ts,17,
+@nestjs/websockets,NEST-WS-005,Passed,server/src/data/data.gateway.ts,17,
+@nestjs/websockets,NEST-WS-006,Passed,server/src/data/data.gateway.ts,46,

@@ -6,8 +6,8 @@ The scan reported no problems. 12 of the 104 checks stayed open.
 |---|---|
 | Project | [HassanMalik-AI/Civic-Pulse](https://github.com/HassanMalik-AI/Civic-Pulse) |
 | Commit | [`7f743d7`](https://github.com/HassanMalik-AI/Civic-Pulse/tree/7f743d72fab75830326788d6c5e90c9d3cd5f74b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 18 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **12** | |
 
 <details>
@@ -41,17 +42,17 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `RESEND-004` | [server.ts:13](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L13) | Unresolved argument of resend#Resend |
-| 2 | `RESEND-005` | [server.ts:82](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L82) | Cannot verify resend#Resend idempotencyKey |
-| 3 | `RESEND-005` | [server.ts:117](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L117) | Cannot verify resend#Resend idempotencyKey |
-| 4 | `RESEND-005` | [server.ts:150](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L150) | Cannot verify resend#Resend idempotencyKey |
+| 2 | `RESEND-005` | [server.ts:82](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L82) | A condition decides whether resend#Resend runs |
+| 3 | `RESEND-005` | [server.ts:117](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L117) | A condition decides whether resend#Resend runs |
+| 4 | `RESEND-005` | [server.ts:150](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L150) | A condition decides whether resend#Resend runs |
 | 5 | `SUPABASE-002` | [server.ts:21](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L21) | Unresolved argument of @supabase/supabase-js#createClient |
-| 6 | `SUPABASE-002` | [src/lib/supabase.ts:12](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L12) | Unresolved argument of @supabase/supabase-js#createClient |
-| 7 | `SUPABASE-002` | [src/lib/supabase.ts:13](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L13) | Unresolved argument of @supabase/supabase-js#createClient |
+| 6 | `SUPABASE-002` | [src/lib/supabase.ts:12](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L12) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 7 | `SUPABASE-002` | [src/lib/supabase.ts:13](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L13) | A condition decides whether @supabase/supabase-js#createClient runs |
 | 8 | `SUPABASE-003` | [server.ts:21](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/server.ts#L21) | Unresolved argument of @supabase/supabase-js#createClient |
-| 9 | `SUPABASE-003` | [src/lib/supabase.ts:12](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L12) | Unresolved argument of @supabase/supabase-js#createClient |
-| 10 | `SUPABASE-003` | [src/lib/supabase.ts:13](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L13) | Unresolved argument of @supabase/supabase-js#createClient |
-| 11 | `SUPABASE-006` | [src/lib/supabase.ts:12](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L12) | Cannot verify @supabase/supabase-js#createClient schema |
-| 12 | `SUPABASE-006` | [src/lib/supabase.ts:13](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L13) | Cannot verify @supabase/supabase-js#createClient schema |
+| 9 | `SUPABASE-003` | [src/lib/supabase.ts:12](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L12) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 10 | `SUPABASE-003` | [src/lib/supabase.ts:13](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L13) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 11 | `SUPABASE-006` | [src/lib/supabase.ts:12](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L12) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 12 | `SUPABASE-006` | [src/lib/supabase.ts:13](https://github.com/HassanMalik-AI/Civic-Pulse/blob/7f743d72fab75830326788d6c5e90c9d3cd5f74b/src/lib/supabase.ts#L13) | A condition decides whether @supabase/supabase-js#createClient runs |
 
 </details>
 
@@ -123,7 +124,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/HassanMalik-AI/Civic-Pulse.git

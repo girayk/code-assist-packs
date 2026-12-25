@@ -6,8 +6,8 @@ The scan reported no problems. 14 of the 62 checks stayed open.
 |---|---|
 | Project | [aortem/dartstream](https://github.com/aortem/dartstream) |
 | Commit | [`81f043e`](https://github.com/aortem/dartstream/tree/81f043ec008490a70a50205bfa42f309022f688f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 84 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **14** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `NUXT-003` | [dartstream/example/nuxt/plugins/00-promotekit.client.ts:19](https://github.com/aortem/dartstream/blob/81f043ec008490a70a50205bfa42f309022f688f/dartstream/example/nuxt/plugins/00-promotekit.client.ts#L19) | Cannot verify nuxt/app#useCookie secure |
-| 2 | `NUXT-012` | [dartstream/example/nuxt/plugins/00-promotekit.client.ts:19](https://github.com/aortem/dartstream/blob/81f043ec008490a70a50205bfa42f309022f688f/dartstream/example/nuxt/plugins/00-promotekit.client.ts#L19) | Unresolved argument of nuxt/app#useCookie |
+| 1 | `NUXT-003` | [dartstream/example/nuxt/plugins/00-promotekit.client.ts:19](https://github.com/aortem/dartstream/blob/81f043ec008490a70a50205bfa42f309022f688f/dartstream/example/nuxt/plugins/00-promotekit.client.ts#L19) | A condition decides whether nuxt/app#useCookie runs |
+| 2 | `NUXT-012` | [dartstream/example/nuxt/plugins/00-promotekit.client.ts:19](https://github.com/aortem/dartstream/blob/81f043ec008490a70a50205bfa42f309022f688f/dartstream/example/nuxt/plugins/00-promotekit.client.ts#L19) | A condition decides whether nuxt/app#useCookie runs |
 | 3 | `VUE-005` | [dartstream/backend/packages/standard/standard\_extensions/auth/providers/auth0/example/auth0-vue-test/src/main.js:6](https://github.com/aortem/dartstream/blob/81f043ec008490a70a50205bfa42f309022f688f/dartstream/backend/packages/standard/standard_extensions/auth/providers/auth0/example/auth0-vue-test/src/main.js#L6) | Unresolved argument of vue#createApp |
 | 4 | `VUE-005` | [dartstream/backend/packages/standard/standard\_extensions/auth/providers/auth0/example/auth0-vue/src/main.ts:10](https://github.com/aortem/dartstream/blob/81f043ec008490a70a50205bfa42f309022f688f/dartstream/backend/packages/standard/standard_extensions/auth/providers/auth0/example/auth0-vue/src/main.ts#L10) | Unresolved argument of vue#createApp |
 | 5 | `VUE-005` | [dartstream/backend/packages/standard/standard\_extensions/auth/providers/entraid/example/entraid-vue-test/src/main.js:7](https://github.com/aortem/dartstream/blob/81f043ec008490a70a50205bfa42f309022f688f/dartstream/backend/packages/standard/standard_extensions/auth/providers/entraid/example/entraid-vue-test/src/main.js#L7) | Unresolved argument of vue#createApp |
@@ -116,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aortem/dartstream.git

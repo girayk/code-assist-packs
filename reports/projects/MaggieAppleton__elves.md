@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 1,913 checks stayed open.
 |---|---|
 | Project | [MaggieAppleton/elves](https://github.com/MaggieAppleton/elves) |
 | Commit | [`081a45b`](https://github.com/MaggieAppleton/elves/tree/081a45bcc7060e506e21b6c8e9ee5cd688f570fb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 267 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **6** | |
 
 <details>
@@ -40,10 +41,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `SUPERTEST-001` | [tests/server/changeset.test.ts:83](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/changeset.test.ts#L83) | Unresolved argument of supertest#default |
+| 1 | `SUPERTEST-001` | [tests/server/changeset.test.ts:83](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/changeset.test.ts#L83) | A condition decides whether supertest#default runs |
 | 2 | `SUPERTEST-001` | [tests/server/changeset.test.ts:650](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/changeset.test.ts#L650) | Unresolved argument of supertest#default |
 | 3 | `SUPERTEST-001` | [tests/server/reviewRun.test.ts:480](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/reviewRun.test.ts#L480) | Unresolved argument of supertest#default |
-| 4 | `SUPERTEST-007` | [tests/server/changeset.test.ts:83](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/changeset.test.ts#L83) | Unresolved argument of supertest#default |
+| 4 | `SUPERTEST-007` | [tests/server/changeset.test.ts:83](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/changeset.test.ts#L83) | A condition decides whether supertest#default runs |
 | 5 | `SUPERTEST-007` | [tests/server/changeset.test.ts:650](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/changeset.test.ts#L650) | Unresolved argument of supertest#default |
 | 6 | `SUPERTEST-007` | [tests/server/reviewRun.test.ts:480](https://github.com/MaggieAppleton/elves/blob/081a45bcc7060e506e21b6c8e9ee5cd688f570fb/tests/server/reviewRun.test.ts#L480) | Unresolved argument of supertest#default |
 
@@ -119,7 +120,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MaggieAppleton/elves.git

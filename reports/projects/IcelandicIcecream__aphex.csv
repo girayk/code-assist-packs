@@ -60,7 +60,10 @@ drizzle-orm,DRIZZLE-005,Open,packages/postgresql-adapter/src/filter-parser.ts,29
 drizzle-orm,DRIZZLE-005,Open,packages/postgresql-adapter/src/filter-parser.ts,304,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-005,Open,packages/sqlite-adapter/src/filter-parser.ts,280,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-005,Open,packages/sqlite-adapter/src/filter-parser.ts,291,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-008,Open,apps/studio/scripts/debug-hierarchy.ts,119,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,apps/studio/scripts/debug-hierarchy.ts,119,A condition decides whether drizzle-orm#sql.raw runs
+drizzle-orm,DRIZZLE-008,Passed,packages/postgresql-adapter/src/index.ts,816,
+drizzle-orm,DRIZZLE-008,Passed,packages/postgresql-adapter/src/index.ts,817,
+drizzle-orm,DRIZZLE-008,Passed,packages/postgresql-adapter/src/index.ts,819,
 drizzle-orm,DRIZZLE-008,Passed,packages/postgresql-adapter/src/index.ts,875,
 drizzle-orm,DRIZZLE-008,Passed,packages/postgresql-adapter/src/index.ts,878,
 drizzle-orm,DRIZZLE-008,Passed,packages/postgresql-adapter/src/index.ts,919,
@@ -81,11 +84,10 @@ drizzle-orm,DRIZZLE-012,Passed,apps/studio/scripts/seed-versions.ts,247,
 drizzle-orm,DRIZZLE-012,Passed,apps/studio/scripts/seed-versions.ts,287,
 drizzle-orm,DRIZZLE-012,Passed,apps/studio/scripts/seed-versions.ts,287,
 drizzle-orm,DRIZZLE-012,Passed,apps/studio/scripts/seed-versions.ts,313,
-drizzle-orm,DRIZZLE-014,Open,apps/studio/scripts/backfill-refs.ts,111,Unresolved argument of drizzle-orm/postgres-js#drizzle
-drizzle-orm,DRIZZLE-015,Open,apps/studio/scripts/debug-hierarchy.ts,118,Unresolved argument of drizzle-orm/postgres-js#drizzle
+drizzle-orm,DRIZZLE-014,Open,apps/studio/scripts/backfill-refs.ts,111,A condition decides whether drizzle-orm/postgres-js#drizzle runs
+drizzle-orm,DRIZZLE-015,Open,apps/studio/scripts/debug-hierarchy.ts,118,A condition decides whether drizzle-orm/postgres-js#drizzle runs
 drizzle-orm,DRIZZLE-018,Open,apps/studio/scripts/seed-versions.ts,287,Unresolved argument of drizzle-orm/postgres-js#drizzle
 drizzle-orm,DRIZZLE-018,Open,apps/studio/scripts/seed-versions.ts,313,Unresolved argument of drizzle-orm/postgres-js#drizzle
-drizzle-orm,DRIZZLE-019,Passed,apps/studio/scripts/backfill-refs.ts,111,
 graphql,GRAPHQL-001,Not applicable,templates/base/package.json,1,
 graphql,GRAPHQL-001,Not applicable,templates/website/package.json,1,
 graphql,GRAPHQL-014,Not applicable,packages/cms-core/src/lib/graphql/depth-limit.ts,55,
@@ -296,15 +298,15 @@ next,NEXT-RUNTIME-001,Not applicable,docs/aphex-docs/src/app/llms-full.txt/route
 next,NEXT-RUNTIME-001,Not applicable,docs/aphex-docs/src/app/llms.mdx/[...slug]/route.ts,5,
 next,NEXT-RUNTIME-001,Not applicable,docs/aphex-docs/src/app/llms.txt/route.ts,5,
 next,NEXT-RUNTIME-001,Not applicable,docs/aphex-docs/src/app/og/docs/[...slug]/route.tsx,25,
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/(docs)/[[...slug]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/(docs)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/api/chat/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/api/search/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/llms-full.txt/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/llms.mdx/[...slug]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/llms.txt/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/og/docs/[...slug]/route.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/(docs)/[[...slug]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/(docs)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/api/chat/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/api/search/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/llms-full.txt/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/llms.mdx/[...slug]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/llms.txt/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,docs/aphex-docs/src/app/og/docs/[...slug]/route.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,docs/aphex-docs/src/app/(docs)/[[...slug]]/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,docs/aphex-docs/src/app/(docs)/layout.tsx,1,
 next,NEXT-TARGET-001,Open,docs/aphex-docs/next.config.mjs,1,Unresolved configuration field target
@@ -1055,6 +1057,3 @@ zod,ZOD-056,Passed,plugins/plugin-forms/src/lib/submit.ts,53,
 zod,ZOD-056,Passed,plugins/plugin-forms/src/lib/submit.ts,54,
 zod,ZOD-056,Passed,plugins/plugin-forms/src/lib/submit.ts,57,
 zod,ZOD-056,Passed,plugins/plugin-forms/src/lib/submit.ts,63,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld

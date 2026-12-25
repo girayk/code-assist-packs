@@ -1,13 +1,13 @@
 # Gnathonic/mokuro-reader
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Gnathonic/mokuro-reader](https://github.com/Gnathonic/mokuro-reader) |
 | Commit | [`01685b0`](https://github.com/Gnathonic/mokuro-reader/tree/01685b0e4a81d4147b5474e0746f7caab225fe27) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 962 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Gnathonic__mokuro-reader.csv](Gnathonic__mokuro-reader
 | Rule | `SVELTEKIT-010` ([source](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L153-L186)) |
 | Severity | Warning |
 | Library | `@sveltejs/kit` 3.5.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** json() and text() are deprecated in SvelteKit 3.
 
@@ -119,7 +119,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Gnathonic/mokuro-reader.git

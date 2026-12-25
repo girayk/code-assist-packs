@@ -1,26 +1,26 @@
 # OneMana-Soft/OneCamp-fe
 
-The scan reported no problems. 541 of the 56,390 checks stayed open.
+The scan reported no problems. 541 of the 56,383 checks stayed open.
 
 | | |
 |---|---|
 | Project | [OneMana-Soft/OneCamp-fe](https://github.com/OneMana-Soft/OneCamp-fe) |
 | Commit | [`fd372a3`](https://github.com/OneMana-Soft/OneCamp-fe/tree/fd372a33d6b55a2cd3c20b5449241649580e285a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 7,232 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 56,390 checks. A check is one rule applied to one place in the code.
+Code Assist made 56,383 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 38,111 | The code follows the rule |
 | Open | 541 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 17,738 | The rule does not concern this place or the installed version |
-| **Total** | **56,390** | |
+| Not applicable | 17,731 | The rule does not concern this place or the installed version |
+| **Total** | **56,383** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 541 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 376 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 165 | It is added in a way that the source does not show completely. |
 | **Total** | **541** | |
 
 To see all 541 open checks, filter [OneMana-Soft__OneCamp-fe.csv.gz](OneMana-Soft__OneCamp-fe.csv.gz) by the outcome `Open`.
@@ -53,13 +54,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 3.25.76 | 0 | 0 | 0 | 54 |
 | `react-dom` | 19.2.0 | 0 | 14 | 25 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 21 |
-| `i18next` | 25.10.10 | 0 | 0 | 0 | 16 |
+| `i18next` | 25.10.10 | 0 | 0 | 0 | 9 |
 | `@vitejs/plugin-react` | 4.7.0 | 0 | 0 | 0 | 7 |
 | `tailwindcss` | 4.1.16 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **38,111** | **541** | **17,738** |
+| **Total** | | **0** | **38,111** | **541** | **17,731** |
 
 <details>
-<summary>Results by rule (94 rules)</summary>
+<summary>Results by rule (93 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -82,7 +83,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 0 | 3 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 7 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 0 | 0 | 1 |
@@ -176,7 +176,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OneMana-Soft/OneCamp-fe.git

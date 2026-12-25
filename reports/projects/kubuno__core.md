@@ -1,26 +1,26 @@
 # kubuno/core
 
-The scan reported no problems. 43 of the 1,180 checks stayed open.
+The scan reported no problems. 43 of the 1,170 checks stayed open.
 
 | | |
 |---|---|
 | Project | [kubuno/core](https://github.com/kubuno/core) |
 | Commit | [`eb00df4`](https://github.com/kubuno/core/tree/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,187 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,180 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,170 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 915 | The code follows the rule |
+| Passed | 910 | The code follows the rule |
 | Open | 43 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 222 | The rule does not concern this place or the installed version |
-| **Total** | **1,180** | |
+| Not applicable | 217 | The rule does not concern this place or the installed version |
+| **Total** | **1,170** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **43** | |
 
 <details>
@@ -40,29 +41,29 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [web/src/gallery/main.tsx:56](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L56) | Unresolved argument of react#createElement |
-| 2 | `REACT-001` | [web/src/gallery/main.tsx:62](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L62) | Unresolved argument of react#createElement |
-| 3 | `REACT-001` | [web/src/gallery/main.tsx:62](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L62) | Unresolved argument of react#createElement |
-| 4 | `REACT-001` | [web/src/views/controls.tsx:177](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/controls.tsx#L177) | Unresolved argument of react#createElement |
-| 5 | `REACT-001` | [web/src/views/design/placeholder.tsx:30](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/placeholder.tsx#L30) | Unresolved argument of react#createElement |
-| 6 | `REACT-001` | [web/src/views/design/placeholder.tsx:33](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/placeholder.tsx#L33) | Unresolved argument of react#createElement |
-| 7 | `REACT-001` | [web/src/views/design/surface.tsx:159](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/surface.tsx#L159) | Unresolved argument of react#createElement |
-| 8 | `REACT-001` | [web/src/views/design/surface.tsx:592](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/surface.tsx#L592) | Unresolved argument of react#createElement |
-| 9 | `REACT-001` | [web/src/views/design/surface.tsx:593](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/surface.tsx#L593) | Unresolved argument of react#createElement |
-| 10 | `REACT-001` | [web/src/views/layout.tsx:375](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/layout.tsx#L375) | Unresolved argument of react#createElement |
-| 11 | `REACT-001` | [web/src/views/render.tsx:157](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L157) | Unresolved argument of react#createElement |
-| 12 | `REACT-001` | [web/src/views/render.tsx:423](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L423) | Unresolved argument of react#createElement |
-| 13 | `REACT-001` | [web/src/views/render.tsx:446](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L446) | Unresolved argument of react#createElement |
-| 14 | `REACT-001` | [web/src/views/render.tsx:692](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L692) | Unresolved argument of react#createElement |
-| 15 | `REACT-001` | [web/src/views/render.tsx:694](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L694) | Unresolved argument of react#createElement |
-| 16 | `REACT-001` | [web/src/views/render.tsx:700](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L700) | Unresolved argument of react#createElement |
-| 17 | `REACT-001` | [web/src/views/render.tsx:702](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L702) | Unresolved argument of react#createElement |
-| 18 | `REACT-001` | [web/src/views/render.tsx:704](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L704) | Unresolved argument of react#createElement |
-| 19 | `REACT-001` | [web/src/views/render.tsx:714](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L714) | Unresolved argument of react#createElement |
-| 20 | `REACT-001` | [web/src/views/render.tsx:793](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L793) | Unresolved argument of react#createElement |
-| 21 | `REACT-001` | [web/src/views/render.tsx:963](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L963) | Unresolved argument of react#createElement |
-| 22 | `REACT-001` | [web/src/views/render.tsx:977](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L977) | Unresolved argument of react#createElement |
-| 23 | `REACT-007` | [web/src/gallery/main.tsx:53](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L53) | Unresolved argument of react#lazy |
+| 1 | `REACT-001` | [web/src/gallery/main.tsx:56](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L56) | A condition decides whether react#createElement runs |
+| 2 | `REACT-001` | [web/src/gallery/main.tsx:62](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L62) | A condition decides whether react#createElement runs |
+| 3 | `REACT-001` | [web/src/gallery/main.tsx:62](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L62) | A condition decides whether react#createElement runs |
+| 4 | `REACT-001` | [web/src/views/controls.tsx:177](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/controls.tsx#L177) | A condition decides whether react#createElement runs |
+| 5 | `REACT-001` | [web/src/views/design/placeholder.tsx:30](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/placeholder.tsx#L30) | A condition decides whether react#createElement runs |
+| 6 | `REACT-001` | [web/src/views/design/placeholder.tsx:33](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/placeholder.tsx#L33) | A condition decides whether react#createElement runs |
+| 7 | `REACT-001` | [web/src/views/design/surface.tsx:159](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/surface.tsx#L159) | A condition decides whether react#createElement runs |
+| 8 | `REACT-001` | [web/src/views/design/surface.tsx:592](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/surface.tsx#L592) | A condition decides whether react#createElement runs |
+| 9 | `REACT-001` | [web/src/views/design/surface.tsx:593](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/design/surface.tsx#L593) | A condition decides whether react#createElement runs |
+| 10 | `REACT-001` | [web/src/views/layout.tsx:375](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/layout.tsx#L375) | A condition decides whether react#createElement runs |
+| 11 | `REACT-001` | [web/src/views/render.tsx:157](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L157) | A condition decides whether react#createElement runs |
+| 12 | `REACT-001` | [web/src/views/render.tsx:423](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L423) | A condition decides whether react#createElement runs |
+| 13 | `REACT-001` | [web/src/views/render.tsx:446](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L446) | A condition decides whether react#createElement runs |
+| 14 | `REACT-001` | [web/src/views/render.tsx:692](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L692) | A condition decides whether react#createElement runs |
+| 15 | `REACT-001` | [web/src/views/render.tsx:694](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L694) | A condition decides whether react#createElement runs |
+| 16 | `REACT-001` | [web/src/views/render.tsx:700](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L700) | A condition decides whether react#createElement runs |
+| 17 | `REACT-001` | [web/src/views/render.tsx:702](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L702) | A condition decides whether react#createElement runs |
+| 18 | `REACT-001` | [web/src/views/render.tsx:704](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L704) | A condition decides whether react#createElement runs |
+| 19 | `REACT-001` | [web/src/views/render.tsx:714](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L714) | A condition decides whether react#createElement runs |
+| 20 | `REACT-001` | [web/src/views/render.tsx:793](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L793) | A condition decides whether react#createElement runs |
+| 21 | `REACT-001` | [web/src/views/render.tsx:963](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L963) | A condition decides whether react#createElement runs |
+| 22 | `REACT-001` | [web/src/views/render.tsx:977](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/render.tsx#L977) | A condition decides whether react#createElement runs |
+| 23 | `REACT-007` | [web/src/gallery/main.tsx:53](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/gallery/main.tsx#L53) | A condition decides whether react#lazy runs |
 | 24 | `REACT-013` | [web/src/core/components/ImagePickerDialog.tsx:116](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/components/ImagePickerDialog.tsx#L116) | Unresolved argument of react#useSyncExternalStore |
 | 25 | `REACT-013` | [web/src/core/components/ShareDialog.tsx:60](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/components/ShareDialog.tsx#L60) | Unresolved argument of react#useSyncExternalStore |
 | 26 | `REACT-013` | [web/src/core/components/ShareDialog.tsx:61](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/components/ShareDialog.tsx#L61) | Unresolved argument of react#useSyncExternalStore |
@@ -71,7 +72,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 29 | `REACT-014` | [web/src/core/components/ImagePickerDialog.tsx:116](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/components/ImagePickerDialog.tsx#L116) | Unresolved argument of react#useSyncExternalStore |
 | 30 | `REACT-014` | [web/src/core/components/ShareDialog.tsx:60](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/components/ShareDialog.tsx#L60) | Unresolved argument of react#useSyncExternalStore |
 | 31 | `REACT-014` | [web/src/core/components/ShareDialog.tsx:61](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/components/ShareDialog.tsx#L61) | Unresolved argument of react#useSyncExternalStore |
-| 32 | `REACT-DOM-003` | [web/src/core/shell/menus/AccountButton.tsx:243](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/shell/menus/AccountButton.tsx#L243) | Unresolved argument of react-dom#createPortal |
+| 32 | `REACT-DOM-003` | [web/src/core/shell/menus/AccountButton.tsx:243](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/shell/menus/AccountButton.tsx#L243) | A condition decides whether react-dom#createPortal runs |
 | 33 | `TQ-QUERY-006` | [web/src/core/devices/useDevices.ts:97](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/devices/useDevices.ts#L97) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 34 | `TQ-QUERY-006` | [web/src/core/settings/sections/my-data/api.ts:106](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/core/settings/sections/my-data/api.ts#L106) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 35 | `TQ-QUERY-006` | [web/src/views/controls.tsx:75](https://github.com/kubuno/core/blob/eb00df4de08cf7701a6bebe1385d8f0fd4e3a3ff/web/src/views/controls.tsx#L75) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -98,18 +99,18 @@ The following table lists the libraries in this project that have a rule pack.
 | `axios` | 1.17.0 | 0 | 104 | 0 | 23 |
 | `react-i18next` | 17.0.8 | 0 | 0 | 0 | 104 |
 | `zustand` | 5.0.14 | 0 | 50 | 0 | 0 |
-| `i18next` | 26.3.1 | 0 | 0 | 0 | 35 |
-| `@vitejs/plugin-react` | 6.0.2 | 0 | 25 | 0 | 5 |
+| `@vitejs/plugin-react` | 6.0.2 | 0 | 20 | 0 | 10 |
+| `i18next` | 26.3.1 | 0 | 0 | 0 | 25 |
 | `vitest` | 4.1.8 | 0 | 0 | 0 | 22 |
 | `react-dom` | 19.2.7 | 0 | 5 | 1 | 0 |
 | `playwright` | 1.60.0 | 0 | 2 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.16 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **915** | **43** | **222** |
+| **Total** | | **0** | **910** | **43** | **217** |
 
 <details>
-<summary>Results by rule (67 rules)</summary>
+<summary>Results by rule (66 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -127,11 +128,10 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 0 | 3 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 0 | 0 | 2 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 7 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 0 | 0 | 2 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 12 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 9 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 4 |
 | [`PLAYWRIGHT-008`](https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/types/types.d.ts#L17748-L17748) | 0 | 1 | 0 | 0 |
 | [`PLAYWRIGHT-009`](https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/types/types.d.ts#L11323-L11323) | 0 | 1 | 0 | 0 |
@@ -171,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 5 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 5 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 5 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 5 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 5 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 5 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 5 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 1 |
@@ -199,7 +199,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/kubuno/core.git

@@ -6,8 +6,8 @@ The scan reported no problems. 8 of the 207 checks stayed open.
 |---|---|
 | Project | [rizznme/midone-ui](https://github.com/rizznme/midone-ui) |
 | Commit | [`9f0283b`](https://github.com/rizznme/midone-ui/tree/9f0283be8da78fbe8307d99ae6c40f32538f94c9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 257 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **8** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-DOM-003` | [registry/react/command.tsx:223](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/command.tsx#L223) | Unresolved argument of react-dom#createPortal |
-| 2 | `REACT-DOM-003` | [registry/react/dialog.tsx:84](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/dialog.tsx#L84) | Unresolved argument of react-dom#createPortal |
-| 3 | `REACT-DOM-003` | [registry/react/floating-panel.tsx:173](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/floating-panel.tsx#L173) | Unresolved argument of react-dom#createPortal |
-| 4 | `REACT-DOM-003` | [registry/react/sheet.tsx:90](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/sheet.tsx#L90) | Unresolved argument of react-dom#createPortal |
+| 1 | `REACT-DOM-003` | [registry/react/command.tsx:223](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/command.tsx#L223) | A condition decides whether react-dom#createPortal runs |
+| 2 | `REACT-DOM-003` | [registry/react/dialog.tsx:84](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/dialog.tsx#L84) | A condition decides whether react-dom#createPortal runs |
+| 3 | `REACT-DOM-003` | [registry/react/floating-panel.tsx:173](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/floating-panel.tsx#L173) | A condition decides whether react-dom#createPortal runs |
+| 4 | `REACT-DOM-003` | [registry/react/sheet.tsx:90](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/registry/react/sheet.tsx#L90) | A condition decides whether react-dom#createPortal runs |
 | 5 | `SVELTE-006` | [playground/demos/svelte.ts:69](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/playground/demos/svelte.ts#L69) | Cannot verify svelte#mount target, anchor, renderer |
-| 6 | `SVELTE-008` | [playground/demos/svelte.ts:76](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/playground/demos/svelte.ts#L76) | Unresolved argument of svelte#unmount |
+| 6 | `SVELTE-008` | [playground/demos/svelte.ts:76](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/playground/demos/svelte.ts#L76) | A condition decides whether svelte#unmount runs |
 | 7 | `VUE-005` | [playground/demos/vue.ts:69](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/playground/demos/vue.ts#L69) | Unresolved argument of vue#createApp |
 | 8 | `VUE-005` | [playground/demos/vue.ts:79](https://github.com/rizznme/midone-ui/blob/9f0283be8da78fbe8307d99ae6c40f32538f94c9/playground/demos/vue.ts#L79) | Unresolved argument of vue#createApp |
 
@@ -113,7 +114,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/rizznme/midone-ui.git

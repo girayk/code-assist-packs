@@ -1,7 +1,7 @@
 library,rule,outcome,file,line,reason
 nuxt,NUXT-001,Passed,package.json,1,
 nuxt,NUXT-001,Passed,packages/script/package.json,1,
-nuxt,NUXT-006,Open,packages/script/src/runtime/utils.ts,85,"Cannot verify nuxt/app#createError statusCode, statusMessage"
+nuxt,NUXT-006,Open,packages/script/src/runtime/utils.ts,85,A condition decides whether nuxt/app#createError runs
 nuxt,NUXT-007,Passed,test/fixtures/ahrefs-analytics-cdn/nuxt.config.ts,7,
 nuxt,NUXT-007,Passed,test/fixtures/ahrefs-analytics/nuxt.config.ts,6,
 nuxt,NUXT-007,Passed,test/fixtures/bundled-validation/nuxt.config.ts,3,
@@ -22,7 +22,7 @@ nuxt,NUXT-007,Passed,test/fixtures/statable-analytics/nuxt.config.ts,3,
 nuxt,NUXT-007,Passed,test/fixtures/tiktok-pixel/nuxt.config.ts,4,
 nuxt,NUXT-007,Passed,test/fixtures/usercentrics/nuxt.config.ts,5,
 nuxt,NUXT-007,Passed,test/fixtures/vite-server/nuxt.config.ts,3,
-valibot,VALIBOT-006,Open,packages/script/src/runtime/utils.ts,35,Cannot verify valibot#parse ~run
+valibot,VALIBOT-006,Open,packages/script/src/runtime/utils.ts,35,A condition decides whether valibot#parse runs
 valibot,VALIBOT-007,Open,packages/script/src/runtime/registry/schemas.ts,56,Cannot verify valibot#pipe ~run
 valibot,VALIBOT-007,Open,packages/script/src/runtime/registry/schemas.ts,82,Cannot verify valibot#pipe ~run
 valibot,VALIBOT-007,Open,packages/script/src/runtime/registry/schemas.ts,97,Cannot verify valibot#pipe ~run

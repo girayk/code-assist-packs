@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
-date-fns,DATEFNS-008,Open,src/app/(frontend)/(public)/blog/[slug]/blog-header.tsx,34,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/app/(frontend)/(public)/blog/blog-posts.tsx,72,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/app/(frontend)/(public)/blog/[slug]/blog-header.tsx,34,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/app/(frontend)/(public)/blog/blog-posts.tsx,72,A condition decides whether date-fns#format runs
 graphql,GRAPHQL-001,Not applicable,package.json,1,
 next,NEXT-ACTION-001,Not applicable,extra/blocks/form/Checkbox/index.tsx,13,
 next,NEXT-ACTION-001,Not applicable,extra/blocks/form/Country/index.tsx,14,
@@ -997,11 +997,11 @@ next,NEXT-MIG-001,Passed,package.json,1,
 next,NEXT-RENDER-001,Open,src/app/(frontend)/(public)/(auth)/[authView]/page.tsx,25,Unresolved return for generateStaticParams
 next,NEXT-RENDER-001,Open,src/app/(frontend)/(public)/(auth)/account/[accountView]/page.tsx,12,Unresolved return for generateStaticParams
 next,NEXT-RENDER-001,Open,src/app/(frontend)/(public)/blog/[slug]/page.tsx,18,Unresolved return for generateStaticParams
-next,NEXT-REVALIDATE-001,Open,src/collections/blog/hooks/revalidate-post.ts,18,Unresolved argument of next/cache#revalidateTag
+next,NEXT-REVALIDATE-001,Open,src/collections/blog/hooks/revalidate-post.ts,18,A condition decides whether next/cache#revalidateTag runs
 next,NEXT-REVALIDATE-001,Passed,src/collections/blog/hooks/revalidate-post.ts,19,
-next,NEXT-REVALIDATE-001,Open,src/collections/blog/hooks/revalidate-post.ts,29,Unresolved argument of next/cache#revalidateTag
+next,NEXT-REVALIDATE-001,Open,src/collections/blog/hooks/revalidate-post.ts,29,A condition decides whether next/cache#revalidateTag runs
 next,NEXT-REVALIDATE-001,Passed,src/collections/blog/hooks/revalidate-post.ts,30,
-next,NEXT-REVALIDATE-001,Open,src/collections/blog/hooks/revalidate-post.ts,44,Unresolved argument of next/cache#revalidateTag
+next,NEXT-REVALIDATE-001,Open,src/collections/blog/hooks/revalidate-post.ts,44,A condition decides whether next/cache#revalidateTag runs
 next,NEXT-REVALIDATE-001,Passed,src/collections/blog/hooks/revalidate-post.ts,45,
 next,NEXT-REVALIDATE-001,Passed,src/collections/global/hooks/revalidate-global.ts,25,
 next,NEXT-RSC-001,Open,src/access/authenticated-or-published.ts,1,
@@ -1126,26 +1126,26 @@ next,NEXT-RUNTIME-001,Not applicable,src/app/(payload)/api/graphql/route.ts,6,
 next,NEXT-RUNTIME-001,Not applicable,src/app/(payload)/api/graphql/route.ts,8,
 next,NEXT-RUNTIME-001,Not applicable,src/app/api/auth/[...all]/route.ts,7,
 next,NEXT-RUNTIME-001,Not applicable,src/app/api/auth/[...all]/route.ts,7,
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(auth)/[authView]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(auth)/account/[accountView]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(aux)/privacy/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(aux)/terms/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/about/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/blog/[slug]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/blog/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/blog/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/features/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/dashboard/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/dashboard/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(frontend)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(payload)/admin/[[...segments]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(payload)/api/[...slug]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(payload)/api/graphql-playground/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(payload)/api/graphql/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/(payload)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/api/auth/[...all]/route.ts,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(auth)/[authView]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(auth)/account/[accountView]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(aux)/privacy/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/(aux)/terms/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/about/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/blog/[slug]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/blog/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/blog/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/features/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/(public)/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/dashboard/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/dashboard/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(frontend)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(payload)/admin/[[...segments]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(payload)/api/[...slug]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(payload)/api/graphql-playground/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(payload)/api/graphql/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/(payload)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/api/auth/[...all]/route.ts,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,src/app/(frontend)/(public)/(auth)/[authView]/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,src/app/(frontend)/(public)/(auth)/account/[accountView]/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,src/app/(frontend)/(public)/(aux)/privacy/page.tsx,1,

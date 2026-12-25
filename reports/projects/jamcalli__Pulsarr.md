@@ -1,13 +1,13 @@
 # jamcalli/Pulsarr
 
-The scan reported 67 warnings. Nobody has reviewed the warnings yet.
+The scan reported 67 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [jamcalli/Pulsarr](https://github.com/jamcalli/Pulsarr), "Plex watchlist tracker and notification center that integrates with the Arr stack" |
 | Commit | [`e8b307f`](https://github.com/jamcalli/Pulsarr/tree/e8b307feb18fa4dfc95852af8cea1f1eee0e885a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,011 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [jamcalli__Pulsarr.csv.gz](jamcalli__Pulsarr.csv.gz). S
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.6 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 66, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -105,12 +105,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 76 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 74 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 35 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 14 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 16 | For example, a function builds the configuration. |
+| An export or result cannot be read | 5 | Another function builds it. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **140** | |
 
 The scan also recorded these project-wide gaps:
@@ -122,8 +123,8 @@ The scan also recorded these project-wide gaps:
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `FASTIFY-005` | [test/helpers/app.ts:29](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/test/helpers/app.ts#L29) | Unresolved argument of fastify#default |
-| 2 | `FASTIFY-006` | [test/helpers/app.ts:29](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/test/helpers/app.ts#L29) | Unresolved argument of fastify#default |
+| 1 | `FASTIFY-005` | [test/helpers/app.ts:29](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/test/helpers/app.ts#L29) | A condition decides whether fastify#default runs |
+| 2 | `FASTIFY-006` | [test/helpers/app.ts:29](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/test/helpers/app.ts#L29) | A condition decides whether fastify#default runs |
 | 3 | `NEXT-APP-001` | [docs/app/(docs)/\[\[...slug\]\]/page.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/%28docs%29/%5B%5B...slug%5D%5D/page.tsx#L1) | - |
 | 4 | `NEXT-APP-001` | [docs/app/api/search/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/api/search/route.ts#L1) | - |
 | 5 | `NEXT-APP-001` | [docs/app/docs/\[...slug\]/page.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/docs/%5B...slug%5D/page.tsx#L1) | - |
@@ -178,15 +179,15 @@ The scan also recorded these project-wide gaps:
 | 54 | `NEXT-RSC-001` | [docs/lib/openapi.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/lib/openapi.ts#L1) | - |
 | 55 | `NEXT-RSC-001` | [docs/lib/shared.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/lib/shared.ts#L1) | - |
 | 56 | `NEXT-RSC-001` | [docs/lib/source.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/lib/source.ts#L1) | - |
-| 57 | `NEXT-RUNTIME-002` | [docs/app/(docs)/\[\[...slug\]\]/page.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/%28docs%29/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 58 | `NEXT-RUNTIME-002` | [docs/app/(docs)/layout.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/%28docs%29/layout.tsx#L1) | Unresolved file contract |
-| 59 | `NEXT-RUNTIME-002` | [docs/app/api/search/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/api/search/route.ts#L1) | Unresolved file contract |
-| 60 | `NEXT-RUNTIME-002` | [docs/app/docs/\[...slug\]/page.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/docs/%5B...slug%5D/page.tsx#L1) | Unresolved file contract |
-| 61 | `NEXT-RUNTIME-002` | [docs/app/layout.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/layout.tsx#L1) | Unresolved file contract |
-| 62 | `NEXT-RUNTIME-002` | [docs/app/llms-full.txt/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/llms-full.txt/route.ts#L1) | Unresolved file contract |
-| 63 | `NEXT-RUNTIME-002` | [docs/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved file contract |
-| 64 | `NEXT-RUNTIME-002` | [docs/app/llms.txt/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/llms.txt/route.ts#L1) | Unresolved file contract |
-| 65 | `NEXT-RUNTIME-002` | [docs/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved file contract |
+| 57 | `NEXT-RUNTIME-002` | [docs/app/(docs)/\[\[...slug\]\]/page.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/%28docs%29/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 58 | `NEXT-RUNTIME-002` | [docs/app/(docs)/layout.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/%28docs%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 59 | `NEXT-RUNTIME-002` | [docs/app/api/search/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/api/search/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 60 | `NEXT-RUNTIME-002` | [docs/app/docs/\[...slug\]/page.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/docs/%5B...slug%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 61 | `NEXT-RUNTIME-002` | [docs/app/layout.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 62 | `NEXT-RUNTIME-002` | [docs/app/llms-full.txt/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/llms-full.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 63 | `NEXT-RUNTIME-002` | [docs/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 64 | `NEXT-RUNTIME-002` | [docs/app/llms.txt/route.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/llms.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 65 | `NEXT-RUNTIME-002` | [docs/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved configuration field cacheComponents |
 | 66 | `NEXT-TARGET-001` | [docs/next.config.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/next.config.ts#L1) | Unresolved configuration field target |
 | 67 | `NEXT-WORKSPACE-001` | [docs/next.config.ts:1](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/docs/next.config.ts#L1) | Unresolved configuration field transpilePackages |
 | 68 | `OPENAPI-FETCH-009` | [src/client/hooks/useSessionExpiryRedirect.ts:28](https://github.com/jamcalli/Pulsarr/blob/e8b307feb18fa4dfc95852af8cea1f1eee0e885a/src/client/hooks/useSessionExpiryRedirect.ts#L28) | Cannot verify openapi-fetch#default onRequest, onResponse, onError |
@@ -439,7 +440,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jamcalli/Pulsarr.git

@@ -6,8 +6,8 @@ The scan reported no problems. 171 of the 587 checks stayed open.
 |---|---|
 | Project | [DanielMaranhao/conrod-backend](https://github.com/DanielMaranhao/conrod-backend) |
 | Commit | [`a561098`](https://github.com/DanielMaranhao/conrod-backend/tree/a561098a82ee6a92851007b2fc8db052b476aca8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 200 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 85 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 86 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 38 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **171** | |
@@ -211,7 +211,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 166 | `NEST-TYPEORM-005` | [test/domain/users.e2e-spec.ts:48](https://github.com/DanielMaranhao/conrod-backend/blob/a561098a82ee6a92851007b2fc8db052b476aca8/test/domain/users.e2e-spec.ts#L48) | Unresolved argument of @nestjs/typeorm#TypeOrmModule.forRootAsync |
 | 167 | `NEST-VALIDATE-002` | [src/common/common.module.ts:13](https://github.com/DanielMaranhao/conrod-backend/blob/a561098a82ee6a92851007b2fc8db052b476aca8/src/common/common.module.ts#L13) | Unresolved argument of @nestjs/common#ValidationPipe |
 | 168 | `NEST-VALIDATE-002` | [test/domain/users.e2e-spec.ts:53](https://github.com/DanielMaranhao/conrod-backend/blob/a561098a82ee6a92851007b2fc8db052b476aca8/test/domain/users.e2e-spec.ts#L53) | Unresolved argument of @nestjs/common#ValidationPipe |
-| 169 | `RXJS-007` | [src/auth/guards/local-auth/local-auth.guard.ts:14](https://github.com/DanielMaranhao/conrod-backend/blob/a561098a82ee6a92851007b2fc8db052b476aca8/src/auth/guards/local-auth/local-auth.guard.ts#L14) | Unresolved argument of rxjs#lastValueFrom |
+| 169 | `RXJS-007` | [src/auth/guards/local-auth/local-auth.guard.ts:14](https://github.com/DanielMaranhao/conrod-backend/blob/a561098a82ee6a92851007b2fc8db052b476aca8/src/auth/guards/local-auth/local-auth.guard.ts#L14) | A condition decides whether rxjs#lastValueFrom runs |
 | 170 | `TYPEORM-007` | [src/auth/auth.service.ts:28](https://github.com/DanielMaranhao/conrod-backend/blob/a561098a82ee6a92851007b2fc8db052b476aca8/src/auth/auth.service.ts#L28) | Cannot verify typeorm#Repository where |
 | 171 | `TYPEORM-007` | [src/domain/users/users.service.ts:71](https://github.com/DanielMaranhao/conrod-backend/blob/a561098a82ee6a92851007b2fc8db052b476aca8/src/domain/users/users.service.ts#L71) | Cannot verify typeorm#Repository where |
 
@@ -336,7 +336,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DanielMaranhao/conrod-backend.git

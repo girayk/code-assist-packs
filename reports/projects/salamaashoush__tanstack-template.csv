@@ -1,5 +1,5 @@
 library,rule,outcome,file,line,reason
-react,REACT-007,Open,src/routes/__root.tsx,31,Unresolved argument of react#lazy
+react,REACT-007,Open,src/routes/__root.tsx,31,A condition decides whether react#lazy runs
 react,REACT-016,Passed,src/routes/__root.tsx,39,
 react,REACT-016,Passed,src/routes/_authed/dashboard/activity.tsx,44,
 react,REACT-017,Passed,src/components/ui/field.tsx,182,
@@ -117,7 +117,6 @@ react,REACT-018,Passed,src/routes/_authed/dashboard/members/index.tsx,92,
 @tanstack/react-query,TQ-QUERY-006,Open,src/routes/_authed/dashboard/index.tsx,37,Cannot verify @tanstack/react-query#useInfiniteQuery queryKey
 @tanstack/react-query,TQ-QUERY-006,Open,src/routes/_authed/dashboard/members/$memberId.tsx,50,Cannot verify @tanstack/react-query#useSuspenseQuery queryKey
 @tanstack/react-query,TQ-QUERY-006,Open,src/routes/_authed/dashboard/members/index.tsx,44,Cannot verify @tanstack/react-query#useQuery queryKey
-@tanstack/react-query,TQ-QUERY-008,Passed,src/queries/activity.ts,5,
 @tanstack/react-query,TQ-QUERY-008,Open,src/routes/_authed/dashboard/activity.tsx,22,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-008,Open,src/routes/_authed/dashboard/index.tsx,37,Cannot verify @tanstack/react-query#useInfiniteQuery getNextPageParam
 @tanstack/react-query,TQ-QUERY-012,Open,src/hooks/useUserProfile.ts,6,Cannot verify @tanstack/react-query#useQuery enabled
@@ -179,7 +178,7 @@ react,REACT-018,Passed,src/routes/_authed/dashboard/members/index.tsx,92,
 @tanstack/react-query,TQ-QUERY-019,Open,src/routes/_authed/dashboard/members/index.tsx,44,Cannot verify @tanstack/react-query#useQuery isDataEqual
 @tanstack/react-router,TQ-ROUTER-004,Open,src/router.tsx,19,Cannot verify @tanstack/react-router#createRouter routeTree
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_auth.tsx,8,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_authed.tsx,9,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/_authed.tsx,9,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/index.tsx,6,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/index.tsx,10,
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/server/members.ts,33,
@@ -257,8 +256,8 @@ valibot,VALIBOT-016,Passed,src/server/members.ts,26,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vitest.config.ts,9,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,22,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vitest.config.ts,9,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,22,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vitest.config.ts,9,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,22,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vitest.config.ts,9,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,22,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vitest.config.ts,9,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,22,

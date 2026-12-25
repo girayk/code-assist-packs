@@ -6,8 +6,8 @@ The scan reported no problems. 275 of the 1,633 checks stayed open.
 |---|---|
 | Project | [commercefull/platform](https://github.com/commercefull/platform) |
 | Commit | [`89e5213`](https://github.com/commercefull/platform/tree/89e5213368a90c972e878ec26e2c0d578b14e020) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,695 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 275 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 247 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 28 | It is added in a way that the source does not show completely. |
 | **Total** | **275** | |
 
 <details>
@@ -53,14 +54,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `AWS-S3-005` | [modules/media/infrastructure/services/S3StorageService.ts:115](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/modules/media/infrastructure/services/S3StorageService.ts#L115) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 12 | `AWS-S3-005` | [modules/media/infrastructure/services/S3StorageService.ts:131](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/modules/media/infrastructure/services/S3StorageService.ts#L131) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 13 | `CORS-002` | [boot/createApp.ts:270](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/createApp.ts#L270) | Cannot verify cors#default origin |
-| 14 | `EXPRESS-001` | [boot/routes.ts:212](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/routes.ts#L212) | Unresolved argument of express#default.static |
-| 15 | `EXPRESS-001` | [boot/staticFiles.ts:52](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/staticFiles.ts#L52) | Unresolved argument of express#default.static |
+| 14 | `EXPRESS-001` | [boot/routes.ts:212](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/routes.ts#L212) | A condition decides whether express#default.static runs |
+| 15 | `EXPRESS-001` | [boot/staticFiles.ts:52](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/staticFiles.ts#L52) | A condition decides whether express#default.static runs |
 | 16 | `EXPRESS-005` | [boot/createApp.ts:323](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/createApp.ts#L323) | Unresolved condition argument of express#default |
-| 17 | `EXPRESS-005` | [boot/createApp.ts:327](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/createApp.ts#L327) | Unresolved argument of express#default |
+| 17 | `EXPRESS-005` | [boot/createApp.ts:327](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/createApp.ts#L327) | A condition decides whether express#default runs |
 | 18 | `EXPRESS-017` | [libs/http/expressAdapter.ts:9](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/http/expressAdapter.ts#L9) | Cannot verify express#default.raw verify |
-| 19 | `EXPRESS-019` | [boot/routes.ts:212](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/routes.ts#L212) | Cannot verify express#default.static setHeaders |
-| 20 | `EXPRESS-019` | [boot/staticFiles.ts:52](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/staticFiles.ts#L52) | Cannot verify express#default.static setHeaders |
-| 21 | `EXPRESS-022` | [boot/createApp.ts:292](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/createApp.ts#L292) | Unresolved argument of express#default |
+| 19 | `EXPRESS-019` | [boot/routes.ts:212](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/routes.ts#L212) | A condition decides whether express#default.static runs |
+| 20 | `EXPRESS-019` | [boot/staticFiles.ts:52](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/staticFiles.ts#L52) | A condition decides whether express#default.static runs |
+| 21 | `EXPRESS-022` | [boot/createApp.ts:292](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/boot/createApp.ts#L292) | A condition decides whether express#default runs |
 | 22 | `EXPRESS-022` | [libs/search/searchRouter.ts:28](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/search/searchRouter.ts#L28) | Unresolved argument of express#default.Router |
 | 23 | `EXPRESS-022` | [libs/search/searchRouter.ts:29](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/search/searchRouter.ts#L29) | Unresolved argument of express#default.Router |
 | 24 | `EXPRESS-022` | [modules/audit/interface/controllers/auditAdminRouter.ts:19](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/modules/audit/interface/controllers/auditAdminRouter.ts#L19) | Unresolved argument of express#default.Router |
@@ -272,29 +273,29 @@ The following table groups the open checks by the reason that Code Assist record
 | 230 | `EXPRESS-022` | [modules/store/interface/http/StoreRouter.ts:70](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/modules/store/interface/http/StoreRouter.ts#L70) | Unresolved argument of express#default.Router |
 | 231 | `EXPRESS-022` | [modules/store/interface/http/StoreRouter.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/modules/store/interface/http/StoreRouter.ts#L73) | Unresolved argument of express#default.Router |
 | 232 | `EXPRESS-022` | [modules/store/interface/http/StoreRouter.ts:76](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/modules/store/interface/http/StoreRouter.ts#L76) | Unresolved argument of express#default.Router |
-| 233 | `GRAPHQL-014` | [libs/graphqlSecurity.ts:100](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L100) | Unresolved argument of graphql#GraphQLError |
-| 234 | `GRAPHQL-014` | [libs/graphqlSecurity.ts:182](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L182) | Unresolved argument of graphql#GraphQLError |
-| 235 | `GRAPHQL-015` | [libs/graphqlSecurity.ts:100](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L100) | Cannot verify graphql#GraphQLError originalError |
-| 236 | `GRAPHQL-015` | [libs/graphqlSecurity.ts:182](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L182) | Cannot verify graphql#GraphQLError originalError |
+| 233 | `GRAPHQL-014` | [libs/graphqlSecurity.ts:100](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L100) | A condition decides whether graphql#GraphQLError runs |
+| 234 | `GRAPHQL-014` | [libs/graphqlSecurity.ts:182](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L182) | A condition decides whether graphql#GraphQLError runs |
+| 235 | `GRAPHQL-015` | [libs/graphqlSecurity.ts:100](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L100) | A condition decides whether graphql#GraphQLError runs |
+| 236 | `GRAPHQL-015` | [libs/graphqlSecurity.ts:182](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.ts#L182) | A condition decides whether graphql#GraphQLError runs |
 | 237 | `GRAPHQL-020` | [libs/graphqlSecurity.test.ts:47](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/graphqlSecurity.test.ts#L47) | Unresolved argument of graphql#validate |
-| 238 | `IOREDIS-009` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | Cannot verify ioredis#default protocol |
-| 239 | `IOREDIS-009` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | Cannot verify ioredis#default protocol |
-| 240 | `IOREDIS-009` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | Cannot verify ioredis#default protocol |
-| 241 | `IOREDIS-010` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | Cannot verify ioredis#default sentinels |
-| 242 | `IOREDIS-010` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | Cannot verify ioredis#default sentinels |
-| 243 | `IOREDIS-010` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | Cannot verify ioredis#default sentinels |
-| 244 | `IOREDIS-011` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | Cannot verify ioredis#default name |
-| 245 | `IOREDIS-011` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | Cannot verify ioredis#default name |
-| 246 | `IOREDIS-011` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | Cannot verify ioredis#default name |
-| 247 | `IOREDIS-016` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | Cannot verify ioredis#default retryStrategy |
-| 248 | `IOREDIS-016` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | Cannot verify ioredis#default retryStrategy |
-| 249 | `IOREDIS-016` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | Cannot verify ioredis#default retryStrategy |
-| 250 | `IOREDIS-017` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 251 | `IOREDIS-017` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 252 | `IOREDIS-017` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 253 | `IOREDIS-019` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | Cannot verify ioredis#default himportFieldsets |
-| 254 | `IOREDIS-019` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | Cannot verify ioredis#default himportFieldsets |
-| 255 | `IOREDIS-019` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | Cannot verify ioredis#default himportFieldsets |
+| 238 | `IOREDIS-009` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | A condition decides whether ioredis#default runs |
+| 239 | `IOREDIS-009` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | A condition decides whether ioredis#default runs |
+| 240 | `IOREDIS-009` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | A condition decides whether ioredis#default runs |
+| 241 | `IOREDIS-010` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | A condition decides whether ioredis#default runs |
+| 242 | `IOREDIS-010` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | A condition decides whether ioredis#default runs |
+| 243 | `IOREDIS-010` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | A condition decides whether ioredis#default runs |
+| 244 | `IOREDIS-011` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | A condition decides whether ioredis#default runs |
+| 245 | `IOREDIS-011` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | A condition decides whether ioredis#default runs |
+| 246 | `IOREDIS-011` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | A condition decides whether ioredis#default runs |
+| 247 | `IOREDIS-016` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | A condition decides whether ioredis#default runs |
+| 248 | `IOREDIS-016` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | A condition decides whether ioredis#default runs |
+| 249 | `IOREDIS-016` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | A condition decides whether ioredis#default runs |
+| 250 | `IOREDIS-017` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | A condition decides whether ioredis#default runs |
+| 251 | `IOREDIS-017` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | A condition decides whether ioredis#default runs |
+| 252 | `IOREDIS-017` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | A condition decides whether ioredis#default runs |
+| 253 | `IOREDIS-019` | [libs/redisClient.ts:66](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L66) | A condition decides whether ioredis#default runs |
+| 254 | `IOREDIS-019` | [libs/redisClient.ts:68](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L68) | A condition decides whether ioredis#default runs |
+| 255 | `IOREDIS-019` | [libs/redisClient.ts:73](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/redisClient.ts#L73) | A condition decides whether ioredis#default runs |
 | 256 | `JWT-002` | [libs/jwt.ts:43](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/jwt.ts#L43) | Unresolved condition argument of jsonwebtoken#default.sign |
 | 257 | `JWT-003` | [libs/jwt.ts:47](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/jwt.ts#L47) | Unresolved argument of jsonwebtoken#default.verify |
 | 258 | `JWT-004` | [libs/jwt.ts:47](https://github.com/commercefull/platform/blob/89e5213368a90c972e878ec26e2c0d578b14e020/libs/jwt.ts#L47) | Unresolved condition argument of jsonwebtoken#default.verify |
@@ -462,7 +463,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/commercefull/platform.git

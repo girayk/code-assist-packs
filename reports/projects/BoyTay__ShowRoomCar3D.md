@@ -6,8 +6,8 @@ The scan reported no problems. 471 of the 1,829 checks stayed open.
 |---|---|
 | Project | [BoyTay/ShowRoomCar3D](https://github.com/BoyTay/ShowRoomCar3D) |
 | Commit | [`b8712ba`](https://github.com/BoyTay/ShowRoomCar3D/tree/b8712bab7b0c5836da3f63c41d83c06ee58f05f5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 359 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,12 +34,12 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 196 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The code may not run | 166 | It depends on a condition that the source does not settle. |
-| An export or result cannot be read | 41 | Another function builds it. |
+| A configuration value cannot be read | 39 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 30 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 9 | Another function builds it. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 6 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **471** | |
 
 The scan also recorded these project-wide gaps:
@@ -150,7 +150,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BoyTay/ShowRoomCar3D.git

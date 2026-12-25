@@ -1,13 +1,13 @@
 # cristiandrei1234/google-ads-mcp
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 15 of the 1,265 checks stayed open.
 
 | | |
 |---|---|
 | Project | [cristiandrei1234/google-ads-mcp](https://github.com/cristiandrei1234/google-ads-mcp), "MCP server for the Google Ads API: read and manage campaigns, keywords, budgets, conversions, audiences, assets and Shopping from an AI assistant." |
 | Commit | [`703bbb6`](https://github.com/cristiandrei1234/google-ads-mcp/tree/703bbb679541169c3a1bd036358068e92f6a55da) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 181 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,37 +16,15 @@ Code Assist made 1,265 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 901 | The code follows the rule |
 | Open | 15 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 348 | The rule does not concern this place or the installed version |
+| Not applicable | 349 | The rule does not concern this place or the installed version |
 | **Total** | **1,265** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [cristiandrei1234__google-ads-mcp.csv](cristiandrei1234__google-ads-mcp.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `BETTER-AUTH-002`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-002` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.6.30 |
-| Review | Not reviewed |
-
-**Problem.** The in-core mcp plugin moved from better-auth to @better-auth/mcp in 1.7 (absent from src/plugins/index.ts).
-
-**Fix.** Install @better-auth/mcp and import the MCP helpers from @better-auth/mcp alongside @better-auth/oauth-provider.
-
-<details>
-<summary>The place</summary>
-
-- [src/auth/betterAuth.ts:119](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/auth/betterAuth.ts#L119)
-
-</details>
 
 ## Open checks
 
@@ -54,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **15** | |
 
 <details>
@@ -66,17 +45,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `CORS-002` | [src/server/http.ts:78](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L78) | Cannot verify cors#default origin |
 | 3 | `EXPRESS-005` | [src/server/http.ts:391](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L391) | Unresolved condition argument of express#default |
 | 4 | `EXPRESS-007` | [src/server/http.ts:117](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L117) | Unresolved argument of express#default |
-| 5 | `EXPRESS-007` | [src/server/http.ts:130](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L130) | Unresolved argument of express#default |
-| 6 | `EXPRESS-007` | [src/server/http.ts:134](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L134) | Unresolved argument of express#default |
-| 7 | `EXPRESS-007` | [src/server/http.ts:155](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L155) | Unresolved argument of express#default |
-| 8 | `EXPRESS-007` | [src/server/http.ts:187](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L187) | Unresolved argument of express#default |
-| 9 | `EXPRESS-007` | [src/server/http.ts:325](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L325) | Unresolved argument of express#default |
-| 10 | `EXPRESS-007` | [src/server/http.ts:355](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L355) | Unresolved argument of express#default |
-| 11 | `EXPRESS-007` | [src/server/http.ts:359](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L359) | Unresolved argument of express#default |
-| 12 | `EXPRESS-007` | [src/server/http.ts:377](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L377) | Unresolved argument of express#default |
+| 5 | `EXPRESS-007` | [src/server/http.ts:130](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L130) | A condition decides whether express#default runs |
+| 6 | `EXPRESS-007` | [src/server/http.ts:134](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L134) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-007` | [src/server/http.ts:155](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L155) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-007` | [src/server/http.ts:187](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L187) | A condition decides whether express#default runs |
+| 9 | `EXPRESS-007` | [src/server/http.ts:325](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L325) | A condition decides whether express#default runs |
+| 10 | `EXPRESS-007` | [src/server/http.ts:355](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L355) | A condition decides whether express#default runs |
+| 11 | `EXPRESS-007` | [src/server/http.ts:359](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L359) | A condition decides whether express#default runs |
+| 12 | `EXPRESS-007` | [src/server/http.ts:377](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L377) | A condition decides whether express#default runs |
 | 13 | `EXPRESS-022` | [src/server/http.ts:103](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/server/http.ts#L103) | Unresolved argument of express#default |
-| 14 | `RESEND-004` | [src/services/email.ts:13](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/services/email.ts#L13) | Unresolved argument of resend#Resend |
-| 15 | `ZOD-056` | [src/createServer.ts:404](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/createServer.ts#L404) | Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error |
+| 14 | `RESEND-004` | [src/services/email.ts:13](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/services/email.ts#L13) | A condition decides whether resend#Resend runs |
+| 15 | `ZOD-056` | [src/createServer.ts:404](https://github.com/cristiandrei1234/google-ads-mcp/blob/703bbb679541169c3a1bd036358068e92f6a55da/src/createServer.ts#L404) | A condition decides whether zod#z.boolean runs |
 
 </details>
 
@@ -95,13 +74,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.7, 19.2.8 | 0 | 14 | 0 | 0 |
 | `pino` | 10.3.1 | 0 | 4 | 0 | 3 |
 | `axios` | 1.19.0 | 0 | 2 | 0 | 2 |
-| `better-auth` | 1.6.19, 1.6.30 | 1 | 1 | 1 | 1 |
+| `better-auth` | 1.6.19, 1.6.30 | 0 | 1 | 1 | 2 |
 | `cors` | 2.8.6 | 0 | 3 | 1 | 0 |
 | `resend` | 6.20.0 | 0 | 2 | 1 | 0 |
 | `cookie-parser` | 1.4.7 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.2.7, 19.2.8 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **901** | **15** | **348** |
+| **Total** | | **0** | **901** | **15** | **349** |
 
 <details>
 <summary>Results by rule (87 rules)</summary>
@@ -112,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AXIOS-007`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L187-L194) | 0 | 1 | 0 | 0 |
 | [`AXIOS-010`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L142-L156) | 0 | 0 | 0 | 1 |
 | [`AXIOS-013`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26) | 0 | 0 | 0 | 1 |
-| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 0 | 0 | 0 | 1 |
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 1 | 0 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 0 | 1 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
@@ -213,7 +192,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cristiandrei1234/google-ads-mcp.git

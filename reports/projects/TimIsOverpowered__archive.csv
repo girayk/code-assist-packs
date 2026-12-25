@@ -373,20 +373,20 @@ pg,PG-022,Open,scripts/migrate-streamer.ts,1018,pg#default.Pool.end may run afte
 pg,PG-023,Passed,scripts/create-tenant.ts,163,
 pg,PG-023,Passed,scripts/migrate-streamer.ts,817,
 pg,PG-023,Open,scripts/migrate-streamer.ts,822,pg#default.Pool.release may run after the instance was ended
-pino,PINO-001,Open,src/utils/logger.ts,66,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,src/utils/logger.ts,66,A condition decides whether pino#default runs
 pino,PINO-001,Open,src/utils/logger.ts,79,Cannot verify pino#default prettyPrint
-pino,PINO-002,Open,src/utils/logger.ts,66,Cannot verify pino#default customLevels
+pino,PINO-002,Open,src/utils/logger.ts,66,A condition decides whether pino#default runs
 pino,PINO-002,Open,src/utils/logger.ts,79,Cannot verify pino#default customLevels
-pino,PINO-003,Open,src/utils/logger.ts,66,Cannot verify pino#default transport
+pino,PINO-003,Open,src/utils/logger.ts,66,A condition decides whether pino#default runs
 pino,PINO-003,Open,src/utils/logger.ts,79,Cannot verify pino#default transport
 pino,PINO-006,Passed,src/utils/logger.ts,69,
-pino,PINO-007,Open,src/utils/logger.ts,66,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,src/utils/logger.ts,66,A condition decides whether pino#default runs
 pino,PINO-007,Open,src/utils/logger.ts,79,Cannot verify pino#default transport.targets
-pino,PINO-009,Open,src/utils/logger.ts,66,Cannot verify pino#default mixin
+pino,PINO-009,Open,src/utils/logger.ts,66,A condition decides whether pino#default runs
 pino,PINO-009,Open,src/utils/logger.ts,79,Cannot verify pino#default mixin
-pino,PINO-010,Open,src/utils/logger.ts,66,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,src/utils/logger.ts,66,A condition decides whether pino#default runs
 pino,PINO-010,Open,src/utils/logger.ts,79,Cannot verify pino#default levelComparison
-pino,PINO-011,Open,src/utils/logger.ts,66,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,src/utils/logger.ts,66,A condition decides whether pino#default runs
 pino,PINO-011,Open,src/utils/logger.ts,79,Cannot verify pino#default redact.paths
 zod,ZOD-023,Passed,src/config/env.ts,16,
 zod,ZOD-025,Passed,src/config/env.ts,16,

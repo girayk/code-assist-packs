@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 739 checks stayed open.
 |---|---|
 | Project | [danielraab/time-data-tracker](https://github.com/danielraab/time-data-tracker) |
 | Commit | [`ce881d3`](https://github.com/danielraab/time-data-tracker/tree/ce881d39ad364aa2a7f3f6b6040f90b73bfabf53) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 103 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 8 | Another function builds it. |
 | The call cannot be followed | 8 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **20** | |
 
 <details>
@@ -43,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [lib/auth.ts:23](https://github.com/danielraab/time-data-tracker/blob/ce881d39ad364aa2a7f3f6b6040f90b73bfabf53/lib/auth.ts#L23) | Cannot verify better-auth#betterAuth secret |
-| 2 | `DATEFNS-010` | [components/timeline/timeline.tsx:110](https://github.com/danielraab/time-data-tracker/blob/ce881d39ad364aa2a7f3f6b6040f90b73bfabf53/components/timeline/timeline.tsx#L110) | Unresolved argument of date-fns#addDays |
+| 2 | `DATEFNS-010` | [components/timeline/timeline.tsx:110](https://github.com/danielraab/time-data-tracker/blob/ce881d39ad364aa2a7f3f6b6040f90b73bfabf53/components/timeline/timeline.tsx#L110) | A condition decides whether date-fns#addDays runs |
 | 3 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:12](https://github.com/danielraab/time-data-tracker/blob/ce881d39ad364aa2a7f3f6b6040f90b73bfabf53/app/api/auth/%5B...all%5D/route.ts#L12) | Unresolved result for GET |
 | 4 | `NEXT-HANDLER-001` | [app/api/auth/\[...all\]/route.ts:16](https://github.com/danielraab/time-data-tracker/blob/ce881d39ad364aa2a7f3f6b6040f90b73bfabf53/app/api/auth/%5B...all%5D/route.ts#L16) | Unresolved result for POST |
 | 5 | `NEXT-HANDLER-001` | [app/api/doc/\[id\]/route.ts:18](https://github.com/danielraab/time-data-tracker/blob/ce881d39ad364aa2a7f3f6b6040f90b73bfabf53/app/api/doc/%5Bid%5D/route.ts#L18) | Unresolved result flow for GET |
@@ -155,7 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/danielraab/time-data-tracker.git

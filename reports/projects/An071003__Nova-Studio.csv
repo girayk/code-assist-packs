@@ -1,7 +1,7 @@
 library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/assets/assets.service.ts,187,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/assets/assets.service.ts,216,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/assets/assets.service.ts,313,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/assets/assets.service.ts,313,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/assets/assets.service.ts,358,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/assets/assets.service.ts,413,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/assets/assets.service.ts,431,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
@@ -14,25 +14,25 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,659,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,707,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,766,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1024,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1048,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1055,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1064,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1024,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1048,A condition decides whether @aws-sdk/client-s3#HeadObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1055,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1064,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1194,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/asset-worker.ts,39,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/asset-worker.ts,49,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/asset-worker.ts,49,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/asset-worker.ts,60,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/export-worker.ts,199,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/export-worker.ts,219,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/export-worker.ts,233,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/gen3d-worker.ts,498,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/export-worker.ts,233,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/gen3d-worker.ts,498,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/gen3d-worker.ts,521,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/render3d-worker.ts,348,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/render3d-worker.ts,368,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/render3d-worker.ts,390,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/render3d-worker.ts,348,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/render3d-worker.ts,368,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,apps/worker/src/render3d-worker.ts,390,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/api/src/assets/assets.service.ts,187,
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/assets/assets.service.ts,216,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/assets/assets.service.ts,313,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/assets/assets.service.ts,313,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/api/src/assets/assets.service.ts,358,
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/assets/assets.service.ts,413,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/assets/assets.service.ts,431,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
@@ -44,22 +44,22 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/api/src/studio3d/studio3d-tools.service.ts,659,
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/api/src/studio3d/studio3d-tools.service.ts,707,
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/api/src/studio3d/studio3d-tools.service.ts,766,
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1024,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1048,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1055,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1064,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1024,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1048,A condition decides whether @aws-sdk/client-s3#HeadObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1055,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/api/src/studio3d/studio3d-tools.service.ts,1064,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/api/src/studio3d/studio3d-tools.service.ts,1194,
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/asset-worker.ts,39,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/asset-worker.ts,49,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/asset-worker.ts,49,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Passed,apps/worker/src/asset-worker.ts,60,
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/export-worker.ts,199,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/export-worker.ts,219,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/export-worker.ts,233,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/gen3d-worker.ts,498,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/export-worker.ts,233,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/gen3d-worker.ts,498,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/gen3d-worker.ts,521,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/render3d-worker.ts,348,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/render3d-worker.ts,368,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/render3d-worker.ts,390,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/render3d-worker.ts,348,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/render3d-worker.ts,368,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,apps/worker/src/render3d-worker.ts,390,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-006,Not applicable,apps/api/src/assets/assets.service.ts,215,
 @aws-sdk/client-s3,AWS-S3-006,Not applicable,apps/api/src/assets/assets.service.ts,312,
 @aws-sdk/client-s3,AWS-S3-006,Not applicable,apps/api/src/assets/assets.service.ts,357,

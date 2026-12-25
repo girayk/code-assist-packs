@@ -1,13 +1,13 @@
 # tejastn10/ember
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [tejastn10/ember](https://github.com/tejastn10/ember) |
 | Commit | [`0173720`](https://github.com/tejastn10/ember/tree/0173720e00be62333011e9f02fe34ffe8dfcf3e4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 50 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [tejastn10__ember.csv](tejastn10__ember.csv). Some rows
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,8 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **18** | |
 
 <details>
@@ -63,8 +63,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `MONGOOSE-005` | [src/database/database.connection.ts:30](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/database/database.connection.ts#L30) | Unresolved argument of mongoose#default.connect |
-| 2 | `MONGOOSE-012` | [src/database/database.connection.ts:30](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/database/database.connection.ts#L30) | Unresolved argument of mongoose#default.connect |
+| 1 | `MONGOOSE-005` | [src/database/database.connection.ts:30](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/database/database.connection.ts#L30) | A condition decides whether mongoose#default.connect runs |
+| 2 | `MONGOOSE-012` | [src/database/database.connection.ts:30](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/database/database.connection.ts#L30) | A condition decides whether mongoose#default.connect runs |
 | 3 | `NEST-HEALTH-002` | [src/app.controller.ts:64](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/app.controller.ts#L64) | Unresolved unit value |
 | 4 | `NEST-HEALTH-004` | [src/app.controller.ts:66](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/app.controller.ts#L66) | Unresolved argument of @nestjs/terminus#DiskHealthIndicator |
 | 5 | `NEST-INT-002` | [src/main.ts:62](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/main.ts#L62) | Unproven argument context |
@@ -73,14 +73,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `NEST-PIPE-001` | [src/core/v1/controllers/core.controller.ts:26](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/core/v1/controllers/core.controller.ts#L26) | Unproven argument context |
 | 9 | `NEST-PIPE-001` | [src/crux/v1/controllers/crux.controller.ts:26](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/crux/v1/controllers/crux.controller.ts#L26) | Unproven argument context |
 | 10 | `NEST-PIPE-002` | [src/main.ts:61](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/main.ts#L61) | Unproven argument context |
-| 11 | `NEST-UPLOAD-003` | [src/main.ts:31](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/main.ts#L31) | Unresolved argument of @nestjs/platform-fastify#FastifyAdapter |
+| 11 | `NEST-UPLOAD-003` | [src/main.ts:31](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/main.ts#L31) | A condition decides whether @nestjs/platform-fastify#FastifyAdapter runs |
 | 12 | `NEST-VALIDATE-002` | [src/core/v1/controllers/core.controller.ts:26](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/core/v1/controllers/core.controller.ts#L26) | Unresolved argument of @nestjs/common#ValidationPipe |
 | 13 | `NEST-VALIDATE-002` | [src/crux/v1/controllers/crux.controller.ts:26](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/crux/v1/controllers/crux.controller.ts#L26) | Unresolved argument of @nestjs/common#ValidationPipe |
-| 14 | `RXJS-008` | [src/interceptors/exception.interceptor.ts:41](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/interceptors/exception.interceptor.ts#L41) | Unresolved argument of rxjs#throwError |
+| 14 | `RXJS-008` | [src/interceptors/exception.interceptor.ts:41](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/interceptors/exception.interceptor.ts#L41) | A condition decides whether rxjs#throwError runs |
 | 15 | `TYPEORM-007` | [src/core/v1/services/core.service.ts:72](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/core/v1/services/core.service.ts#L72) | Cannot verify typeorm#Repository where |
 | 16 | `TYPEORM-007` | [src/core/v1/services/core.service.ts:105](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/core/v1/services/core.service.ts#L105) | Cannot verify typeorm#Repository where |
 | 17 | `TYPEORM-007` | [src/core/v1/services/core.service.ts:140](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/core/v1/services/core.service.ts#L140) | Cannot verify typeorm#Repository where |
-| 18 | `TYPEORM-013` | [src/database/database.connection.ts:15](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/database/database.connection.ts#L15) | Unresolved argument of typeorm#DataSource |
+| 18 | `TYPEORM-013` | [src/database/database.connection.ts:15](https://github.com/tejastn10/ember/blob/0173720e00be62333011e9f02fe34ffe8dfcf3e4/src/database/database.connection.ts#L15) | A condition decides whether typeorm#DataSource runs |
 
 </details>
 
@@ -173,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/tejastn10/ember.git

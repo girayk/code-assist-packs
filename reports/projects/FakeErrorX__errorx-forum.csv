@@ -1,8 +1,8 @@
 library,rule,outcome,file,line,reason
-date-fns,DATEFNS-008,Open,components/content/content-scheduler.tsx,174,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,components/content/content-scheduler.tsx,190,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,components/content/content-scheduler.tsx,174,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,components/content/content-scheduler.tsx,190,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,components/content/content-templates.tsx,211,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,components/ui/profile-editor.tsx,310,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,components/ui/profile-editor.tsx,310,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-015,Open,components/notifications/notification-dropdown.tsx,246,Unresolved argument of date-fns#formatDistanceToNow
 next,NEXT-ACTION-001,Not applicable,app/admin/analytics/page.tsx,19,
 next,NEXT-ACTION-001,Not applicable,app/admin/content/page.tsx,122,
@@ -2590,7 +2590,7 @@ next,NEXT-WORKSPACE-001,Not applicable,next.config.ts,1,
 next-auth,NEXTAUTH-002,Open,app/api/auth/[...nextauth]/route.ts,4,Cannot verify next-auth#default providers
 next-auth,NEXTAUTH-003,Open,app/api/admin/trophies/route.ts,21,Cannot verify next-auth/jwt#getToken req
 next-auth,NEXTAUTH-003,Open,app/api/admin/trophies/route.ts,97,Cannot verify next-auth/jwt#getToken req
-next-auth,NEXTAUTH-003,Open,proxy.ts,68,Cannot verify next-auth/jwt#getToken req
+next-auth,NEXTAUTH-003,Open,proxy.ts,68,A condition decides whether next-auth/jwt#getToken runs
 next-auth,NEXTAUTH-004,Passed,app/api/admin/trophies/route.ts,21,
 next-auth,NEXTAUTH-004,Passed,app/api/admin/trophies/route.ts,97,
 next-auth,NEXTAUTH-004,Passed,proxy.ts,68,
@@ -2740,19 +2740,19 @@ next-auth,NEXTAUTH-005,Passed,lib/auth-middleware.ts,147,
 next-auth,NEXTAUTH-005,Passed,lib/auth-middleware.ts,288,
 @prisma/client,PRISMA-001,Passed,app/api/admin/nodes/route.ts,445,
 @prisma/client,PRISMA-001,Passed,app/api/posts/[id]/poll/route.ts,95,
-@prisma/client,PRISMA-011,Open,lib/prisma.ts,13,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,lib/prisma.ts,13,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-011,Passed,prisma/seed.ts,4,
-@prisma/client,PRISMA-012,Open,lib/prisma.ts,13,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
+@prisma/client,PRISMA-012,Open,lib/prisma.ts,13,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-012,Passed,prisma/seed.ts,4,
-@prisma/client,PRISMA-015,Open,lib/prisma.ts,13,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
+@prisma/client,PRISMA-015,Open,lib/prisma.ts,13,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-015,Passed,prisma/seed.ts,4,
-@prisma/client,PRISMA-016,Open,lib/prisma.ts,13,Cannot verify @prisma/client#PrismaClient comments
+@prisma/client,PRISMA-016,Open,lib/prisma.ts,13,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-016,Passed,prisma/seed.ts,4,
-@prisma/client,PRISMA-017,Open,lib/prisma.ts,13,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
+@prisma/client,PRISMA-017,Open,lib/prisma.ts,13,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-017,Passed,prisma/seed.ts,4,
-@prisma/client,PRISMA-018,Open,lib/prisma.ts,13,Cannot verify @prisma/client#PrismaClient accelerateUrl
+@prisma/client,PRISMA-018,Open,lib/prisma.ts,13,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-018,Passed,prisma/seed.ts,4,
-@prisma/client,PRISMA-019,Open,lib/prisma.ts,13,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-019,Open,lib/prisma.ts,13,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-019,Passed,prisma/seed.ts,4,
 react,REACT-005,Passed,components/notifications/notification-provider.tsx,47,
 react,REACT-005,Passed,components/ui/carousel.tsx,36,

@@ -1,52 +1,30 @@
 # niraj-khatiwada/ultimate-nestjs-client
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 28 of the 194 checks stayed open.
 
 | | |
 |---|---|
 | Project | [niraj-khatiwada/ultimate-nestjs-client](https://github.com/niraj-khatiwada/ultimate-nestjs-client) |
 | Commit | [`938273d`](https://github.com/niraj-khatiwada/ultimate-nestjs-client/tree/938273d0e48d48030c934679a52b3d1ffebfb80d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 82 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 195 checks. A check is one rule applied to one place in the code.
+Code Assist made 194 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 101 | The code follows the rule |
 | Open | 28 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 65 | The rule does not concern this place or the installed version |
-| **Total** | **195** | |
+| **Total** | **194** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [niraj-khatiwada__ultimate-nestjs-client.csv](niraj-khatiwada__ultimate-nestjs-client.csv).
-
-## Findings
-
-### 1. Warning: `TQ-QUERY-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `TQ-QUERY-008` ([source](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377)) |
-| Severity | Warning |
-| Library | `@tanstack/react-query` 5.75.2 |
-| Review | Not reviewed |
-
-**Problem.** @tanstack/react-query#infiniteQueryOptions requires getNextPageParam.
-
-**Fix.** Supply a callback that returns the next page parameter or null or undefined at the end.
-
-<details>
-<summary>The place</summary>
-
-- [src/api/gen/@tanstack/react-query.gen.ts:205](https://github.com/niraj-khatiwada/ultimate-nestjs-client/blob/938273d0e48d48030c934679a52b3d1ffebfb80d/src/api/gen/%40tanstack/react-query.gen.ts#L205)
-
-</details>
 
 ## Open checks
 
@@ -99,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.75.2 | 1 | 68 | 25 | 0 |
+| `@tanstack/react-query` | 5.75.2 | 0 | 68 | 25 | 0 |
 | `zod` | 3.24.3 | 0 | 0 | 0 | 36 |
 | `@tanstack/react-form` | 1.9.0 | 0 | 23 | 0 | 0 |
 | `react` | 18.3.1 | 0 | 0 | 0 | 22 |
@@ -110,10 +88,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `better-auth` | 1.2.7 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.3 | 0 | 0 | 0 | 0 |
 | `vite` | 6.0.11 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **101** | **28** | **65** |
+| **Total** | | **0** | **101** | **28** | **65** |
 
 <details>
-<summary>Results by rule (41 rules)</summary>
+<summary>Results by rule (40 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -131,7 +109,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 9 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 2 | 11 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 1 | 0 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 2 | 2 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 11 | 2 | 0 |
@@ -176,7 +153,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/niraj-khatiwada/ultimate-nestjs-client.git

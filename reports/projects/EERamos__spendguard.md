@@ -6,8 +6,8 @@ The scan reported no problems. 57 of the 230 checks stayed open.
 |---|---|
 | Project | [EERamos/spendguard](https://github.com/EERamos/spendguard), "Capa de políticas de gasto para agentes de IA sobre el Agentic module de Reap" |
 | Commit | [`e9b17ee`](https://github.com/EERamos/spendguard/tree/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 35 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **57** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `FASTIFY-013` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | Cannot verify fastify#default handlerTimeout |
-| 2 | `FASTIFY-013` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | Cannot verify fastify#default handlerTimeout |
+| 1 | `FASTIFY-013` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | A condition decides whether fastify#default runs |
+| 2 | `FASTIFY-013` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | A condition decides whether fastify#default runs |
 | 3 | `FASTIFY-013` | [src/app.ts:426](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L426) | Cannot verify fastify#default handlerTimeout |
 | 4 | `FASTIFY-014` | [src/app.ts:234](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L234) | Cannot verify fastify#default handlerTimeout |
 | 5 | `FASTIFY-014` | [src/app.ts:242](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L242) | Cannot verify fastify#default handlerTimeout |
@@ -60,11 +61,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `FASTIFY-014` | [src/app.ts:351](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L351) | Cannot verify fastify#default handlerTimeout |
 | 19 | `FASTIFY-014` | [src/app.ts:360](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L360) | Cannot verify fastify#default handlerTimeout |
 | 20 | `FASTIFY-014` | [src/app.ts:366](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L366) | Cannot verify fastify#default handlerTimeout |
-| 21 | `FASTIFY-014` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | Cannot verify fastify#default handlerTimeout |
-| 22 | `FASTIFY-014` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | Cannot verify fastify#default handlerTimeout |
+| 21 | `FASTIFY-014` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | A condition decides whether fastify#default runs |
+| 22 | `FASTIFY-014` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | A condition decides whether fastify#default runs |
 | 23 | `FASTIFY-014` | [src/app.ts:426](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L426) | Cannot verify fastify#default handlerTimeout |
-| 24 | `FASTIFY-015` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | Cannot verify fastify#default bodyLimit |
-| 25 | `FASTIFY-015` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | Cannot verify fastify#default bodyLimit |
+| 24 | `FASTIFY-015` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | A condition decides whether fastify#default runs |
+| 25 | `FASTIFY-015` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | A condition decides whether fastify#default runs |
 | 26 | `FASTIFY-015` | [src/app.ts:426](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L426) | Cannot verify fastify#default bodyLimit |
 | 27 | `FASTIFY-016` | [src/app.ts:234](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L234) | Cannot verify fastify#default bodyLimit |
 | 28 | `FASTIFY-016` | [src/app.ts:242](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L242) | Cannot verify fastify#default bodyLimit |
@@ -83,8 +84,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 41 | `FASTIFY-016` | [src/app.ts:351](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L351) | Cannot verify fastify#default bodyLimit |
 | 42 | `FASTIFY-016` | [src/app.ts:360](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L360) | Cannot verify fastify#default bodyLimit |
 | 43 | `FASTIFY-016` | [src/app.ts:366](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L366) | Cannot verify fastify#default bodyLimit |
-| 44 | `FASTIFY-016` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | Cannot verify fastify#default bodyLimit |
-| 45 | `FASTIFY-016` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | Cannot verify fastify#default bodyLimit |
+| 44 | `FASTIFY-016` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | A condition decides whether fastify#default runs |
+| 45 | `FASTIFY-016` | [src/app.ts:394](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L394) | A condition decides whether fastify#default runs |
 | 46 | `FASTIFY-016` | [src/app.ts:426](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L426) | Cannot verify fastify#default bodyLimit |
 | 47 | `FASTIFY-021` | [src/app.ts:234](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L234) | Cannot verify fastify#default schema.body |
 | 48 | `FASTIFY-021` | [src/app.ts:242](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L242) | Cannot verify fastify#default schema.body |
@@ -95,7 +96,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 53 | `FASTIFY-021` | [src/app.ts:351](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L351) | Cannot verify fastify#default schema.body |
 | 54 | `FASTIFY-021` | [src/app.ts:360](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L360) | Cannot verify fastify#default schema.body |
 | 55 | `FASTIFY-021` | [src/app.ts:366](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L366) | Cannot verify fastify#default schema.body |
-| 56 | `FASTIFY-021` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | Cannot verify fastify#default schema.body |
+| 56 | `FASTIFY-021` | [src/app.ts:382](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L382) | A condition decides whether fastify#default runs |
 | 57 | `FASTIFY-021` | [src/app.ts:426](https://github.com/EERamos/spendguard/blob/e9b17eea1facaec98fc06fb2d6ba3dc5c921498c/src/app.ts#L426) | Cannot verify fastify#default schema.body |
 
 </details>
@@ -153,7 +154,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EERamos/spendguard.git

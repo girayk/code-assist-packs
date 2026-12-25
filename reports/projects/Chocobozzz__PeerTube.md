@@ -1,13 +1,13 @@
 # Chocobozzz/PeerTube
 
-The scan reported 104 warnings. Nobody has reviewed the warnings yet.
+The scan reported 104 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Chocobozzz/PeerTube](https://github.com/Chocobozzz/PeerTube), "PeerTube, an ActivityPub-federated video streaming platform using P2P directly in your web browser." |
 | Commit | [`0f75cdc`](https://github.com/Chocobozzz/PeerTube/tree/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,075 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Chocobozzz__PeerTube.csv](Chocobozzz__PeerTube.csv). S
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -105,7 +105,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **10** | |
 
 <details>
@@ -114,15 +115,15 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `PINO-003` | [apps/peertube-runner/src/shared/logger.ts:4](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/apps/peertube-runner/src/shared/logger.ts#L4) | Cannot verify pino#pino transport |
-| 2 | `RXJS-006` | [client/src/app/shared/shared-custom-markup/dynamic-element.service.ts:37](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-custom-markup/dynamic-element.service.ts#L37) | Unresolved argument of rxjs#firstValueFrom |
-| 3 | `RXJS-008` | [client/src/app/core/confirm/password-confirmation.service.ts:71](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/core/confirm/password-confirmation.service.ts#L71) | Unresolved argument of rxjs#throwError |
-| 4 | `RXJS-008` | [client/src/app/shared/shared-custom-markup/peertube-custom-tags/videos-list-markup.component.ts:167](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-custom-markup/peertube-custom-tags/videos-list-markup.component.ts#L167) | Unresolved argument of rxjs#throwError |
-| 5 | `RXJS-008` | [client/src/app/shared/shared-main/http/auth-interceptor.service.ts:57](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-main/http/auth-interceptor.service.ts#L57) | Unresolved argument of rxjs#throwError |
-| 6 | `RXJS-008` | [client/src/app/shared/shared-main/video/video-force-run.ts:39](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-main/video/video-force-run.ts#L39) | Unresolved argument of rxjs#throwError |
-| 7 | `SUPERTEST-001` | [packages/server-commands/src/requests/requests.ts:133](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L133) | Unresolved argument of supertest#default |
-| 8 | `SUPERTEST-001` | [packages/server-commands/src/requests/requests.ts:134](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L134) | Unresolved argument of supertest#default |
-| 9 | `SUPERTEST-007` | [packages/server-commands/src/requests/requests.ts:133](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L133) | Unresolved argument of supertest#default |
-| 10 | `SUPERTEST-007` | [packages/server-commands/src/requests/requests.ts:134](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L134) | Unresolved argument of supertest#default |
+| 2 | `RXJS-006` | [client/src/app/shared/shared-custom-markup/dynamic-element.service.ts:37](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-custom-markup/dynamic-element.service.ts#L37) | A condition decides whether rxjs#firstValueFrom runs |
+| 3 | `RXJS-008` | [client/src/app/core/confirm/password-confirmation.service.ts:71](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/core/confirm/password-confirmation.service.ts#L71) | A condition decides whether rxjs#throwError runs |
+| 4 | `RXJS-008` | [client/src/app/shared/shared-custom-markup/peertube-custom-tags/videos-list-markup.component.ts:167](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-custom-markup/peertube-custom-tags/videos-list-markup.component.ts#L167) | A condition decides whether rxjs#throwError runs |
+| 5 | `RXJS-008` | [client/src/app/shared/shared-main/http/auth-interceptor.service.ts:57](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-main/http/auth-interceptor.service.ts#L57) | A condition decides whether rxjs#throwError runs |
+| 6 | `RXJS-008` | [client/src/app/shared/shared-main/video/video-force-run.ts:39](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/client/src/app/shared/shared-main/video/video-force-run.ts#L39) | A condition decides whether rxjs#throwError runs |
+| 7 | `SUPERTEST-001` | [packages/server-commands/src/requests/requests.ts:133](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L133) | A condition decides whether supertest#default runs |
+| 8 | `SUPERTEST-001` | [packages/server-commands/src/requests/requests.ts:134](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L134) | A condition decides whether supertest#default runs |
+| 9 | `SUPERTEST-007` | [packages/server-commands/src/requests/requests.ts:133](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L133) | A condition decides whether supertest#default runs |
+| 10 | `SUPERTEST-007` | [packages/server-commands/src/requests/requests.ts:134](https://github.com/Chocobozzz/PeerTube/blob/0f75cdc2c9a540837c2c8a7c808e1c2dc5022703/packages/server-commands/src/requests/requests.ts#L134) | A condition decides whether supertest#default runs |
 
 </details>
 
@@ -204,7 +205,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Chocobozzz/PeerTube.git

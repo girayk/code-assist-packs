@@ -6,8 +6,8 @@ The scan reported no problems. 23 of the 613 checks stayed open.
 |---|---|
 | Project | [CalebKiragu/tulivu-backend](https://github.com/CalebKiragu/tulivu-backend) |
 | Commit | [`146d074`](https://github.com/CalebKiragu/tulivu-backend/tree/146d0746abfcbaacae68769b8144242860a7c7ce) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 64 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **23** | |
 
 <details>
@@ -40,29 +41,29 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-010` | [server/db/client.ts:42](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L42) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 2 | `FASTIFY-005` | [server/app.ts:226](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L226) | Unresolved argument of fastify#default |
-| 3 | `FASTIFY-005` | [server/app.ts:227](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L227) | Unresolved argument of fastify#default |
-| 4 | `FASTIFY-005` | [server/app.ts:243](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L243) | Unresolved argument of fastify#default |
-| 5 | `FASTIFY-005` | [server/app.ts:244](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L244) | Unresolved argument of fastify#default |
-| 6 | `FASTIFY-005` | [server/app.ts:251](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L251) | Unresolved argument of fastify#default |
-| 7 | `FASTIFY-006` | [server/app.ts:226](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L226) | Unresolved argument of fastify#default |
-| 8 | `FASTIFY-006` | [server/app.ts:227](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L227) | Unresolved argument of fastify#default |
-| 9 | `FASTIFY-006` | [server/app.ts:243](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L243) | Unresolved argument of fastify#default |
-| 10 | `FASTIFY-006` | [server/app.ts:244](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L244) | Unresolved argument of fastify#default |
-| 11 | `FASTIFY-006` | [server/app.ts:251](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L251) | Unresolved argument of fastify#default |
+| 1 | `DRIZZLE-010` | [server/db/client.ts:42](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L42) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 2 | `FASTIFY-005` | [server/app.ts:226](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L226) | A condition decides whether fastify#default runs |
+| 3 | `FASTIFY-005` | [server/app.ts:227](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L227) | A condition decides whether fastify#default runs |
+| 4 | `FASTIFY-005` | [server/app.ts:243](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L243) | A condition decides whether fastify#default runs |
+| 5 | `FASTIFY-005` | [server/app.ts:244](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L244) | A condition decides whether fastify#default runs |
+| 6 | `FASTIFY-005` | [server/app.ts:251](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L251) | A condition decides whether fastify#default runs |
+| 7 | `FASTIFY-006` | [server/app.ts:226](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L226) | A condition decides whether fastify#default runs |
+| 8 | `FASTIFY-006` | [server/app.ts:227](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L227) | A condition decides whether fastify#default runs |
+| 9 | `FASTIFY-006` | [server/app.ts:243](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L243) | A condition decides whether fastify#default runs |
+| 10 | `FASTIFY-006` | [server/app.ts:244](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L244) | A condition decides whether fastify#default runs |
+| 11 | `FASTIFY-006` | [server/app.ts:251](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L251) | A condition decides whether fastify#default runs |
 | 12 | `FASTIFY-014` | [server/app.ts:349](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L349) | Cannot verify fastify#default handlerTimeout |
 | 13 | `FASTIFY-014` | [server/app.ts:361](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L361) | Cannot verify fastify#default handlerTimeout |
 | 14 | `FASTIFY-016` | [server/app.ts:349](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L349) | Cannot verify fastify#default bodyLimit |
 | 15 | `FASTIFY-016` | [server/app.ts:361](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L361) | Cannot verify fastify#default bodyLimit |
 | 16 | `FASTIFY-021` | [server/app.ts:349](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L349) | Cannot verify fastify#default schema.body |
 | 17 | `FASTIFY-021` | [server/app.ts:361](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/app.ts#L361) | Cannot verify fastify#default schema.body |
-| 18 | `PG-002` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | Unresolved argument of pg#Pool |
-| 19 | `PG-005` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | Unresolved argument of pg#Pool |
-| 20 | `PG-006` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | Unresolved argument of pg#Pool |
-| 21 | `PG-008` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | Cannot verify pg#Pool text |
-| 22 | `PG-010` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | Unresolved argument of pg#Pool |
-| 23 | `PG-019` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | Unresolved argument of pg#Pool |
+| 18 | `PG-002` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | A condition decides whether pg#Pool runs |
+| 19 | `PG-005` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | A condition decides whether pg#Pool runs |
+| 20 | `PG-006` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | A condition decides whether pg#Pool runs |
+| 21 | `PG-008` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | A condition decides whether pg#Pool runs |
+| 22 | `PG-010` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | A condition decides whether pg#Pool runs |
+| 23 | `PG-019` | [server/db/client.ts:44](https://github.com/CalebKiragu/tulivu-backend/blob/146d0746abfcbaacae68769b8144242860a7c7ce/server/db/client.ts#L44) | A condition decides whether pg#Pool runs |
 
 </details>
 
@@ -147,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CalebKiragu/tulivu-backend.git

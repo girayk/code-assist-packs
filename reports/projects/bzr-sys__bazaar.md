@@ -6,8 +6,8 @@ The scan reported no problems. 160 of the 1,964 checks stayed open.
 |---|---|
 | Project | [bzr-sys/bazaar](https://github.com/bzr-sys/bazaar) |
 | Commit | [`988bd1a`](https://github.com/bzr-sys/bazaar/tree/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 484 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 160 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 151 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **160** | |
 
 <details>
@@ -60,12 +61,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `EXPRESS-005` | [server/server.ts:237](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L237) | Unresolved condition argument of express#default |
 | 19 | `EXPRESS-005` | [server/server.ts:238](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L238) | Unresolved condition argument of express#default |
 | 20 | `EXPRESS-005` | [server/server.ts:239](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L239) | Unresolved condition argument of express#default |
-| 21 | `EXPRESS-007` | [mock/src/market.ts:136](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/mock/src/market.ts#L136) | Unresolved argument of express#default.Router |
-| 22 | `EXPRESS-007` | [mock/src/market.ts:145](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/mock/src/market.ts#L145) | Unresolved argument of express#default.Router |
-| 23 | `EXPRESS-007` | [mock/src/market.ts:178](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/mock/src/market.ts#L178) | Unresolved argument of express#default.Router |
-| 24 | `EXPRESS-007` | [server/routes/mcp.ts:82](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/mcp.ts#L82) | Unresolved argument of express#default.Router |
-| 25 | `EXPRESS-010` | [server/server.ts:120](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L120) | Unresolved argument of express#default |
-| 26 | `EXPRESS-011` | [server/server.ts:120](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L120) | Unresolved argument of express#default |
+| 21 | `EXPRESS-007` | [mock/src/market.ts:136](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/mock/src/market.ts#L136) | A condition decides whether express#default.Router runs |
+| 22 | `EXPRESS-007` | [mock/src/market.ts:145](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/mock/src/market.ts#L145) | A condition decides whether express#default.Router runs |
+| 23 | `EXPRESS-007` | [mock/src/market.ts:178](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/mock/src/market.ts#L178) | A condition decides whether express#default.Router runs |
+| 24 | `EXPRESS-007` | [server/routes/mcp.ts:82](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/mcp.ts#L82) | A condition decides whether express#default.Router runs |
+| 25 | `EXPRESS-010` | [server/server.ts:120](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L120) | A condition decides whether express#default runs |
+| 26 | `EXPRESS-011` | [server/server.ts:120](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L120) | A condition decides whether express#default runs |
 | 27 | `EXPRESS-013` | [server/metrics.ts:44](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/metrics.ts#L44) | Unresolved argument of express#default |
 | 28 | `EXPRESS-022` | [server/middleware/csp.ts:49](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/middleware/csp.ts#L49) | Unresolved argument of express#default.Router |
 | 29 | `EXPRESS-022` | [server/routes/app\_authorizations.ts:15](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/app_authorizations.ts#L15) | Unresolved argument of express#default.Router |
@@ -156,12 +157,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 114 | `EXPRESS-022` | [server/routes/users.ts:26](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/users.ts#L26) | Unresolved argument of express#default.Router |
 | 115 | `EXPRESS-022` | [server/routes/users.ts:27](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/users.ts#L27) | Unresolved argument of express#default.Router |
 | 116 | `EXPRESS-022` | [server/routes/users.ts:28](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/users.ts#L28) | Unresolved argument of express#default.Router |
-| 117 | `EXPRESS-022` | [server/routes/workos-auth.ts:28](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L28) | Unresolved argument of express#default.Router |
-| 118 | `EXPRESS-022` | [server/routes/workos-auth.ts:29](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L29) | Unresolved argument of express#default.Router |
+| 117 | `EXPRESS-022` | [server/routes/workos-auth.ts:28](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L28) | A condition decides whether express#default.Router runs |
+| 118 | `EXPRESS-022` | [server/routes/workos-auth.ts:29](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L29) | A condition decides whether express#default.Router runs |
 | 119 | `EXPRESS-022` | [server/routes/workos-auth.ts:33](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L33) | Unresolved argument of express#default.Router |
 | 120 | `EXPRESS-022` | [server/routes/workos-auth.ts:38](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L38) | Unresolved argument of express#default.Router |
 | 121 | `EXPRESS-022` | [server/routes/workos-auth.ts:39](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L39) | Unresolved argument of express#default.Router |
-| 122 | `EXPRESS-022` | [server/routes/workos-auth.ts:47](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L47) | Unresolved argument of express#default.Router |
+| 122 | `EXPRESS-022` | [server/routes/workos-auth.ts:47](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/routes/workos-auth.ts#L47) | A condition decides whether express#default.Router runs |
 | 123 | `EXPRESS-022` | [server/server.ts:184](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L184) | Unresolved argument of express#default |
 | 124 | `EXPRESS-022` | [server/server.ts:190](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/server.ts#L190) | Unresolved argument of express#default |
 | 125 | `JWT-002` | [server/tests/files-url.test.ts:340](https://github.com/bzr-sys/bazaar/blob/988bd1a2ee2791ae9be1aebdb744e9ae466bf1f9/server/tests/files-url.test.ts#L340) | Unresolved argument of jsonwebtoken#default.sign |
@@ -353,7 +354,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bzr-sys/bazaar.git

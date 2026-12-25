@@ -1,26 +1,26 @@
 # jln13x/ui.jln.dev
 
-The scan reported no problems. 143 of the 2,357 checks stayed open.
+The scan reported no problems. 143 of the 2,350 checks stayed open.
 
 | | |
 |---|---|
 | Project | [jln13x/ui.jln.dev](https://github.com/jln13x/ui.jln.dev) |
 | Commit | [`eeb859f`](https://github.com/jln13x/ui.jln.dev/tree/eeb859fe511f8f3893108e6079cc9097eb7a07dd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 292 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,357 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,350 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 364 | The code follows the rule |
+| Passed | 357 | The code follows the rule |
 | Open | 143 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,850 | The rule does not concern this place or the installed version |
-| **Total** | **2,357** | |
+| **Total** | **2,350** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,10 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 94 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 21 | Another function builds it. |
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 21 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| An export or result cannot be read | 7 | Another function builds it. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **143** | |
 
 The scan also recorded these project-wide gaps:
@@ -166,20 +167,20 @@ The scan also recorded these project-wide gaps:
 | 116 | `NEXT-RSC-001` | [src/shared/theme-css.ts:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/shared/theme-css.ts#L1) | - |
 | 117 | `NEXT-RSC-001` | [src/shared/theme-insights.ts:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/shared/theme-insights.ts#L1) | - |
 | 118 | `NEXT-RSC-001` | [src/trpc/server.ts:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/trpc/server.ts#L1) | - |
-| 119 | `NEXT-RUNTIME-002` | [src/app/(auth)/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28auth%29/layout.tsx#L1) | Unresolved file contract |
-| 120 | `NEXT-RUNTIME-002` | [src/app/(auth)/signin/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28auth%29/signin/page.tsx#L1) | Unresolved file contract |
-| 121 | `NEXT-RUNTIME-002` | [src/app/(protected)/account/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28protected%29/account/page.tsx#L1) | Unresolved file contract |
-| 122 | `NEXT-RUNTIME-002` | [src/app/(protected)/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28protected%29/layout.tsx#L1) | Unresolved file contract |
-| 123 | `NEXT-RUNTIME-002` | [src/app/(theme)/(home)/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28theme%29/%28home%29/page.tsx#L1) | Unresolved file contract |
-| 124 | `NEXT-RUNTIME-002` | [src/app/(theme)/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28theme%29/layout.tsx#L1) | Unresolved file contract |
-| 125 | `NEXT-RUNTIME-002` | [src/app/(theme)/theme/\[id\]/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28theme%29/theme/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 126 | `NEXT-RUNTIME-002` | [src/app/api/auth/\[...nextauth\]/route.ts:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/api/auth/%5B...nextauth%5D/route.ts#L1) | Unresolved file contract |
-| 127 | `NEXT-RUNTIME-002` | [src/app/api/trpc/\[trpc\]/route.ts:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/api/trpc/%5Btrpc%5D/route.ts#L1) | Unresolved file contract |
-| 128 | `NEXT-RUNTIME-002` | [src/app/feedback-colors-generator-for-shadcn-ui/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/feedback-colors-generator-for-shadcn-ui/page.tsx#L1) | Unresolved file contract |
-| 129 | `NEXT-RUNTIME-002` | [src/app/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/layout.tsx#L1) | Unresolved file contract |
-| 130 | `NEXT-RUNTIME-002` | [src/app/legal/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/legal/layout.tsx#L1) | Unresolved file contract |
-| 131 | `NEXT-RUNTIME-002` | [src/app/legal/privacy-policy/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/legal/privacy-policy/page.tsx#L1) | Unresolved file contract |
-| 132 | `NEXT-RUNTIME-002` | [src/app/legal/terms/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/legal/terms/page.tsx#L1) | Unresolved file contract |
+| 119 | `NEXT-RUNTIME-002` | [src/app/(auth)/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28auth%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 120 | `NEXT-RUNTIME-002` | [src/app/(auth)/signin/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28auth%29/signin/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 121 | `NEXT-RUNTIME-002` | [src/app/(protected)/account/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28protected%29/account/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 122 | `NEXT-RUNTIME-002` | [src/app/(protected)/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28protected%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 123 | `NEXT-RUNTIME-002` | [src/app/(theme)/(home)/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28theme%29/%28home%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 124 | `NEXT-RUNTIME-002` | [src/app/(theme)/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28theme%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 125 | `NEXT-RUNTIME-002` | [src/app/(theme)/theme/\[id\]/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/%28theme%29/theme/%5Bid%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 126 | `NEXT-RUNTIME-002` | [src/app/api/auth/\[...nextauth\]/route.ts:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/api/auth/%5B...nextauth%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 127 | `NEXT-RUNTIME-002` | [src/app/api/trpc/\[trpc\]/route.ts:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/api/trpc/%5Btrpc%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 128 | `NEXT-RUNTIME-002` | [src/app/feedback-colors-generator-for-shadcn-ui/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/feedback-colors-generator-for-shadcn-ui/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 129 | `NEXT-RUNTIME-002` | [src/app/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 130 | `NEXT-RUNTIME-002` | [src/app/legal/layout.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/legal/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 131 | `NEXT-RUNTIME-002` | [src/app/legal/privacy-policy/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/legal/privacy-policy/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 132 | `NEXT-RUNTIME-002` | [src/app/legal/terms/page.tsx:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/app/legal/terms/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 133 | `NEXT-TARGET-001` | [next.config.js:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/next.config.js#L1) | Unresolved configuration field target |
 | 134 | `NEXT-WORKSPACE-001` | [next.config.js:1](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/next.config.js#L1) | Unresolved configuration field transpilePackages |
 | 135 | `RHF-001` | [src/client/components/customizable/form.tsx:38](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/client/components/customizable/form.tsx#L38) | Cannot verify react-hook-form#Controller render |
@@ -188,9 +189,9 @@ The scan also recorded these project-wide gaps:
 | 138 | `RHF-010` | [src/client/components/ui/form.tsx:38](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/client/components/ui/form.tsx#L38) | Cannot verify react-hook-form#Controller name |
 | 139 | `TQ-QUERY-002` | [src/trpc/react.tsx:40](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/trpc/react.tsx#L40) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 140 | `TRPC-009` | [src/server/api/trpc.ts:18](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/server/api/trpc.ts#L18) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 141 | `TRPC-010` | [src/server/api/routers/theme.router.ts:316](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/server/api/routers/theme.router.ts#L316) | Cannot verify @trpc/server#TRPCError code |
-| 142 | `TRPC-011` | [src/server/api/routers/theme.router.ts:316](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/server/api/routers/theme.router.ts#L316) | Cannot verify @trpc/server#TRPCError code |
-| 143 | `TRPC-012` | [src/server/api/routers/theme.router.ts:316](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/server/api/routers/theme.router.ts#L316) | Unresolved argument of @trpc/server#TRPCError |
+| 141 | `TRPC-010` | [src/server/api/routers/theme.router.ts:316](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/server/api/routers/theme.router.ts#L316) | A condition decides whether @trpc/server#TRPCError runs |
+| 142 | `TRPC-011` | [src/server/api/routers/theme.router.ts:316](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/server/api/routers/theme.router.ts#L316) | A condition decides whether @trpc/server#TRPCError runs |
+| 143 | `TRPC-012` | [src/server/api/routers/theme.router.ts:316](https://github.com/jln13x/ui.jln.dev/blob/eeb859fe511f8f3893108e6079cc9097eb7a07dd/src/server/api/routers/theme.router.ts#L316) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -202,8 +203,8 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.3.1 | 0 | 10 | 134 | 1,797 |
 | `react` | 19.2.3 | 0 | 281 | 0 | 0 |
-| `drizzle-orm` | 0.45.2 | 0 | 57 | 0 | 0 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 52 |
+| `drizzle-orm` | 0.45.2 | 0 | 50 | 0 | 0 |
 | `@trpc/server` | 11.0.0 | 0 | 14 | 4 | 0 |
 | `react-hook-form` | 7.68.0 | 0 | 0 | 4 | 0 |
 | `@tanstack/react-query` | 5.90.12 | 0 | 2 | 1 | 0 |
@@ -213,10 +214,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `stripe` | 14.25.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **364** | **143** | **1,850** |
+| **Total** | | **0** | **357** | **143** | **1,850** |
 
 <details>
-<summary>Results by rule (54 rules)</summary>
+<summary>Results by rule (53 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -225,7 +226,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 40 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 7 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 878 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 9 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -292,7 +292,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jln13x/ui.jln.dev.git

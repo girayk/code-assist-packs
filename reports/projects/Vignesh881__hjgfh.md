@@ -1,13 +1,13 @@
 # Vignesh881/hjgfh
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 17 of the 387 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Vignesh881/hjgfh](https://github.com/Vignesh881/hjgfh) |
 | Commit | [`37ac3ac`](https://github.com/Vignesh881/hjgfh/tree/37ac3ac89f8872be0285ea27a55c52f9d018a756) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 83 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 387 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 88 | The code follows the rule |
-| Open | 16 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 90 | The code follows the rule |
+| Open | 17 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 280 | The rule does not concern this place or the installed version |
 | **Total** | **387** | |
 
@@ -26,53 +26,38 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Vignesh881__hjgfh.csv](Vignesh881__hjgfh.csv).
 
-## Findings
-
-### 1. Warning: `MYSQL2-004`, 3 places
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.16.1 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **16** | |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| **Total** | **17** | |
 
 <details>
-<summary>All 16 open checks</summary>
+<summary>All 17 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-022` | [sever/server.js:21](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/sever/server.js#L21) | Unresolved argument of express#default |
-| 2 | `MYSQL2-002` | [server/db.js:76](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/db.js#L76) | Cannot verify mysql2/promise#default.createPool ssl |
+| 2 | `MYSQL2-002` | [server/db.js:76](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/db.js#L76) | A condition decides whether mysql2/promise#default.createPool runs |
 | 3 | `MYSQL2-002` | [server/mysqlAdapter.js:39](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/mysqlAdapter.js#L39) | Cannot verify mysql2/promise#default.createConnection ssl |
 | 4 | `MYSQL2-002` | [src/lib/mysqlAdapter.js:30](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/src/lib/mysqlAdapter.js#L30) | Cannot verify mysql2/promise#default.createPool ssl |
 | 5 | `MYSQL2-002` | [test-planetscale.js:55](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/test-planetscale.js#L55) | Cannot verify mysql2/promise#default.createConnection ssl |
-| 6 | `MYSQL2-003` | [server/db.js:76](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/db.js#L76) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
+| 6 | `MYSQL2-003` | [server/db.js:76](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/db.js#L76) | A condition decides whether mysql2/promise#default.createPool runs |
 | 7 | `MYSQL2-003` | [src/lib/mysqlAdapter.js:30](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/src/lib/mysqlAdapter.js#L30) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 8 | `MYSQL2-003` | [test-planetscale.js:55](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/test-planetscale.js#L55) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 9 | `MYSQL2-004` | [server/server.js:1264](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1264) | Unresolved argument of mysql2/promise#default.createPool |
-| 10 | `MYSQL2-004` | [server/server.js:1455](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1455) | Unresolved argument of mysql2/promise#default.createPool |
-| 11 | `MYSQL2-004` | [server/server.js:1458](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1458) | Unresolved argument of mysql2/promise#default.createPool |
-| 12 | `MYSQL2-004` | [server/server.js:1537](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1537) | Unresolved argument of mysql2/promise#default.createPool |
-| 13 | `MYSQL2-004` | [server/server.js:1767](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1767) | Unresolved argument of mysql2/promise#default.createPool |
-| 14 | `MYSQL2-004` | [server/server.js:1898](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1898) | Unresolved argument of mysql2/promise#default.createPool |
-| 15 | `MYSQL2-004` | [server/server.js:2055](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L2055) | Unresolved argument of mysql2/promise#default.createPool |
-| 16 | `MYSQL2-004` | [server/server.js:2089](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L2089) | Unresolved argument of mysql2/promise#default.createPool |
+| 10 | `MYSQL2-004` | [server/server.js:1341](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1341) | Unresolved argument of mysql2/promise#default.createPool |
+| 11 | `MYSQL2-004` | [server/server.js:1455](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1455) | Unresolved argument of mysql2/promise#default.createPool |
+| 12 | `MYSQL2-004` | [server/server.js:1458](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1458) | Unresolved argument of mysql2/promise#default.createPool |
+| 13 | `MYSQL2-004` | [server/server.js:1537](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1537) | Unresolved argument of mysql2/promise#default.createPool |
+| 14 | `MYSQL2-004` | [server/server.js:1767](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1767) | Unresolved argument of mysql2/promise#default.createPool |
+| 15 | `MYSQL2-004` | [server/server.js:1898](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L1898) | Unresolved argument of mysql2/promise#default.createPool |
+| 16 | `MYSQL2-004` | [server/server.js:2055](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L2055) | Unresolved argument of mysql2/promise#default.createPool |
+| 17 | `MYSQL2-004` | [server/server.js:2089](https://github.com/Vignesh881/hjgfh/blob/37ac3ac89f8872be0285ea27a55c52f9d018a756/server/server.js#L2089) | Unresolved argument of mysql2/promise#default.createPool |
 
 </details>
 
@@ -83,14 +68,14 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `react` | 18.3.1 | 0 | 0 | 0 | 184 |
-| `mysql2` | 3.15.2, 3.15.3, 3.16.1 | 3 | 77 | 15 | 0 |
+| `mysql2` | 3.15.2, 3.15.3, 3.16.1 | 0 | 79 | 16 | 0 |
 | `express` | 4.22.1, 5.1.0 | 0 | 3 | 1 | 85 |
 | `multer` | 2.0.2 | 0 | 8 | 0 | 0 |
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 7 |
 | `cors` | 2.8.5 | 0 | 0 | 0 | 4 |
 | `pg` | 8.18.0 | 0 | 0 | 0 | 0 |
 | `zustand` | 4.5.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **88** | **16** | **280** |
+| **Total** | | **0** | **90** | **17** | **280** |
 
 <details>
 <summary>Results by rule (29 rules)</summary>
@@ -118,7 +103,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MULTER-009`](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L99-L99) | 0 | 1 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 4 | 4 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 5 | 3 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 3 | 24 | 8 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 26 | 9 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 38 | 0 | 0 |
 | [`MYSQL2-007`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21) | 0 | 6 | 0 | 0 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 0 | 0 | 4 |
@@ -145,7 +130,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Vignesh881/hjgfh.git

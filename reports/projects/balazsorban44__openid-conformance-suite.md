@@ -6,8 +6,8 @@ The scan reported no problems. 54 of the 729 checks stayed open.
 |---|---|
 | Project | [balazsorban44/openid-conformance-suite](https://github.com/balazsorban44/openid-conformance-suite), "TypeScript port of the OpenID Foundation conformance suite (OpenID Connect Core OP and RP tests), driven by Playwright, runnable in GitHub Actions." |
 | Commit | [`71b7dad`](https://github.com/balazsorban44/openid-conformance-suite/tree/71b7daddd46d6aa52d492509bb20d5edb4b55f16) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 217 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 14 | It comes from other components or from a condition. |
 | An export or result cannot be read | 6 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **54** | |
 
 <details>
@@ -56,9 +57,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `JOSE-005` | [src/rp/op.test.ts:127](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/src/rp/op.test.ts#L127) | Unresolved argument of jose#decodeJwt |
 | 12 | `JOSE-005` | [src/rp/op.test.ts:150](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/src/rp/op.test.ts#L150) | Unresolved argument of jose#decodeJwt |
 | 13 | `JOSE-005` | [targets/openid-client-rp/server.ts:204](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L204) | Unresolved argument of jose#decodeJwt |
-| 14 | `JOSE-005` | [targets/openid-client-rp/server.ts:996](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L996) | Unresolved argument of jose#decodeJwt |
-| 15 | `JOSE-005` | [targets/openid-client-rp/server.ts:1026](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L1026) | Unresolved argument of jose#decodeJwt |
-| 16 | `JOSE-005` | [targets/openid-client-rp/server.ts:1036](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L1036) | Unresolved argument of jose#decodeJwt |
+| 14 | `JOSE-005` | [targets/openid-client-rp/server.ts:996](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L996) | A condition decides whether jose#decodeJwt runs |
+| 15 | `JOSE-005` | [targets/openid-client-rp/server.ts:1026](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L1026) | A condition decides whether jose#decodeJwt runs |
+| 16 | `JOSE-005` | [targets/openid-client-rp/server.ts:1036](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L1036) | A condition decides whether jose#decodeJwt runs |
 | 17 | `JOSE-005` | [targets/openid-client-rp/server.ts:1569](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/targets/openid-client-rp/server.ts#L1569) | Unresolved argument of jose#decodeJwt |
 | 18 | `JOSE-006` | [src/rp/jarm.test.ts:34](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/src/rp/jarm.test.ts#L34) | Cannot verify jose#createLocalJWKSet keys |
 | 19 | `JOSE-006` | [src/rp/op.test.ts:88](https://github.com/balazsorban44/openid-conformance-suite/blob/71b7daddd46d6aa52d492509bb20d5edb4b55f16/src/rp/op.test.ts#L88) | Cannot verify jose#createLocalJWKSet keys |
@@ -177,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/balazsorban44/openid-conformance-suite.git

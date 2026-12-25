@@ -1,13 +1,13 @@
 # MonadIAM/identity-service
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [MonadIAM/identity-service](https://github.com/MonadIAM/identity-service), "IAM \| Identity & AuthN: account lifecycle, OAuth 2.0/OIDC, federated login, sessions and token rotation, 2FA, account recovery and reauthentication." |
 | Commit | [`4b77845`](https://github.com/MonadIAM/identity-service/tree/4b778453ca222dcfc669f1067b52b4fd8c6f5e90) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 687 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [MonadIAM__identity-service.csv](MonadIAM__identity-ser
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 69 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 67 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **69** | |
 
 <details>
@@ -126,11 +127,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 62 | `JOSE-006` | [src/common/services/jwt.service.ts:132](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.ts#L132) | Cannot verify jose#createLocalJWKSet keys |
 | 63 | `JOSE-006` | [src/common/services/jwt.service.ts:156](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.ts#L156) | Cannot verify jose#createLocalJWKSet keys |
 | 64 | `JOSE-006` | [src/common/services/jwt.service.unit.spec.ts:104](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.unit.spec.ts#L104) | Cannot verify jose#createLocalJWKSet keys |
-| 65 | `JOSE-008` | [src/common/services/jwt.service.ts:271](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.ts#L271) | Unresolved argument of jose#calculateJwkThumbprint |
+| 65 | `JOSE-008` | [src/common/services/jwt.service.ts:271](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.ts#L271) | A condition decides whether jose#calculateJwkThumbprint runs |
 | 66 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:128](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.unit.spec.ts#L128) | Unresolved argument of jose#SignJWT |
 | 67 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:166](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.unit.spec.ts#L166) | Unresolved argument of jose#SignJWT |
 | 68 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:232](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/common/services/jwt.service.unit.spec.ts#L232) | Unresolved argument of jose#SignJWT |
-| 69 | `RXJS-007` | [src/infrastructure/kafka/server.ts:84](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/infrastructure/kafka/server.ts#L84) | Unresolved argument of rxjs#lastValueFrom |
+| 69 | `RXJS-007` | [src/infrastructure/kafka/server.ts:84](https://github.com/MonadIAM/identity-service/blob/4b778453ca222dcfc669f1067b52b4fd8c6f5e90/src/infrastructure/kafka/server.ts#L84) | A condition decides whether rxjs#lastValueFrom runs |
 
 </details>
 
@@ -261,7 +262,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MonadIAM/identity-service.git

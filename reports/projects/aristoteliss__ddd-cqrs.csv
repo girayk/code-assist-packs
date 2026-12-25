@@ -15,8 +15,8 @@ express,EXPRESS-005,Passed,api/src/http/express.ts,28,
 express,EXPRESS-005,Passed,api/src/http/express.ts,29,
 express,EXPRESS-005,Passed,api/src/http/express.ts,55,
 express,EXPRESS-005,Passed,api/src/http/express.ts,58,
-express,EXPRESS-010,Open,api/src/http/express.ts,26,Unresolved argument of express#default
-express,EXPRESS-011,Open,api/src/http/express.ts,26,Unresolved argument of express#default
+express,EXPRESS-010,Open,api/src/http/express.ts,26,A condition decides whether express#default runs
+express,EXPRESS-011,Open,api/src/http/express.ts,26,A condition decides whether express#default runs
 express,EXPRESS-017,Not applicable,api/src/http/express.ts,27,
 fastify,FASTIFY-003,Passed,api/src/http/fastify.ts,72,
 fastify,FASTIFY-004,Open,api/src/http/fastify.ts,62,Cannot verify fastify#default handler
@@ -87,9 +87,9 @@ jose,JOSE-013,Passed,api/src/auths/services/jwt-authenticator.spec.ts,253,
 jose,JOSE-013,Passed,api/src/auths/services/jwt-authenticator.spec.ts,269,
 jose,JOSE-013,Passed,api/test/support/e2e-app.ts,106,
 @mikro-orm/core,MIKRO-001,Passed,api/src/persistence/mikro-orm.store.ts,48,
-@mikro-orm/core,MIKRO-001,Open,api/src/persistence/mikro-orm.store.ts,54,Unresolved argument of @mikro-orm/core#MikroORM.init
+@mikro-orm/core,MIKRO-001,Open,api/src/persistence/mikro-orm.store.ts,54,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-001,Passed,api/src/persistence/tenant-orms.ts,25,
-@mikro-orm/core,MIKRO-001,Open,api/src/persistence/tenant-orms.ts,26,Unresolved argument of @mikro-orm/core#MikroORM.init
+@mikro-orm/core,MIKRO-001,Open,api/src/persistence/tenant-orms.ts,26,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-001,Passed,api/test/support/permission-rules-db.ts,23,
 @mikro-orm/core,MIKRO-002,Passed,packages/mikro-orm/package.json,1,
 @mikro-orm/core,MIKRO-004,Passed,api/src/persistence/store-context.spec.ts,168,
@@ -107,14 +107,14 @@ jose,JOSE-013,Passed,api/test/support/e2e-app.ts,106,
 @mikro-orm/core,MIKRO-006,Passed,packages/mikro-orm/src/cache/cache-entry.ts,71,
 @mikro-orm/core,MIKRO-006,Passed,packages/mikro-orm/src/mapping/root-entity.properties.spec.ts,58,
 @mikro-orm/core,MIKRO-008,Open,api/src/persistence/mikro-orm.store.ts,48,Cannot verify @mikro-orm/core#MikroORM.init driver
-@mikro-orm/core,MIKRO-008,Open,api/src/persistence/mikro-orm.store.ts,54,Cannot verify @mikro-orm/core#MikroORM.init driver
+@mikro-orm/core,MIKRO-008,Open,api/src/persistence/mikro-orm.store.ts,54,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-008,Open,api/src/persistence/tenant-orms.ts,25,Cannot verify @mikro-orm/core#MikroORM.init driver
-@mikro-orm/core,MIKRO-008,Open,api/src/persistence/tenant-orms.ts,26,Cannot verify @mikro-orm/core#MikroORM.init driver
+@mikro-orm/core,MIKRO-008,Open,api/src/persistence/tenant-orms.ts,26,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-008,Open,api/test/support/permission-rules-db.ts,23,Cannot verify @mikro-orm/core#MikroORM.init driver
 @mikro-orm/core,MIKRO-009,Open,api/src/persistence/mikro-orm.store.ts,48,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
-@mikro-orm/core,MIKRO-009,Open,api/src/persistence/mikro-orm.store.ts,54,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
+@mikro-orm/core,MIKRO-009,Open,api/src/persistence/mikro-orm.store.ts,54,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-009,Open,api/src/persistence/tenant-orms.ts,25,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
-@mikro-orm/core,MIKRO-009,Open,api/src/persistence/tenant-orms.ts,26,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
+@mikro-orm/core,MIKRO-009,Open,api/src/persistence/tenant-orms.ts,26,A condition decides whether @mikro-orm/core#MikroORM.init runs
 @mikro-orm/core,MIKRO-009,Open,api/test/support/permission-rules-db.ts,23,"Cannot verify @mikro-orm/core#MikroORM.init dbName, clientUrl"
 @mikro-orm/core,MIKRO-010,Open,api/src/persistence/mikro-orm.store.spec.ts,17,Cannot verify @mikro-orm/core#MikroORM driver
 @mikro-orm/core,MIKRO-011,Open,api/src/persistence/mikro-orm.store.spec.ts,17,"Cannot verify @mikro-orm/core#MikroORM dbName, clientUrl"
@@ -412,11 +412,11 @@ supertest,SUPERTEST-001,Passed,api/test/e2e/bullmq-deadletter.e2e-spec.ts,43,
 supertest,SUPERTEST-001,Passed,api/test/e2e/bullmq-deadletter.e2e-spec.ts,90,
 supertest,SUPERTEST-001,Passed,api/test/e2e/bullmq-deadletter.e2e-spec.ts,145,
 supertest,SUPERTEST-001,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,52,
-supertest,SUPERTEST-001,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,94,Unresolved argument of supertest#default
+supertest,SUPERTEST-001,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,94,A condition decides whether supertest#default runs
 supertest,SUPERTEST-001,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,104,
 supertest,SUPERTEST-001,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,120,
 supertest,SUPERTEST-001,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,130,
-supertest,SUPERTEST-001,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,171,Unresolved argument of supertest#default
+supertest,SUPERTEST-001,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,171,A condition decides whether supertest#default runs
 supertest,SUPERTEST-001,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,181,
 supertest,SUPERTEST-001,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,203,
 supertest,SUPERTEST-001,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,215,
@@ -1093,7 +1093,7 @@ supertest,SUPERTEST-007,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,9
 supertest,SUPERTEST-007,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,104,
 supertest,SUPERTEST-007,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,120,
 supertest,SUPERTEST-007,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,130,
-supertest,SUPERTEST-007,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,171,Unresolved argument of supertest#default
+supertest,SUPERTEST-007,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,171,A condition decides whether supertest#default runs
 supertest,SUPERTEST-007,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,181,
 supertest,SUPERTEST-007,Passed,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,203,
 supertest,SUPERTEST-007,Open,api/test/e2e/cache-stale-resurrection.e2e-spec.ts,215,Unresolved argument of supertest#default

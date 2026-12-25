@@ -1,26 +1,26 @@
 # micaelcf/clinipay
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [micaelcf/clinipay](https://github.com/micaelcf/clinipay) |
 | Commit | [`40d941f`](https://github.com/micaelcf/clinipay/tree/40d941f917379a8f7ba9c13e4aa1859cccfdbae6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 308 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 284 checks. A check is one rule applied to one place in the code.
+Code Assist made 282 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 155 | The code follows the rule |
-| Open | 27 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 99 | The rule does not concern this place or the installed version |
-| **Total** | **284** | |
+| Open | 29 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 97 | The rule does not concern this place or the installed version |
+| **Total** | **282** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,29 +28,14 @@ Every check is listed in [micaelcf__clinipay.csv](micaelcf__clinipay.csv). Some 
 
 ## Findings
 
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `TQ-FORM-014`, 1 place
+### 1. Warning: `TQ-FORM-014`, 1 place
 
 | | |
 |---|---|
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.5 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -69,41 +54,44 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **27** | |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| **Total** | **29** | |
 
 <details>
-<summary>All 27 open checks</summary>
+<summary>All 29 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `PG-004` | [test/integration/consultation/consultation.privacy.int.test.ts:320](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L320) | Unresolved condition argument of pg#Client |
 | 2 | `PG-004` | [test/integration/setup/file-db.setup.ts:20](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L20) | Unresolved condition argument of pg#Client |
-| 3 | `PG-008` | [test/integration/consultation/consultation.privacy.int.test.ts:320](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L320) | Cannot verify pg#Client text |
-| 4 | `PG-008` | [test/integration/setup/file-db.setup.ts:20](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L20) | Cannot verify pg#Client text |
-| 5 | `PG-010` | [test/integration/consultation/consultation.privacy.int.test.ts:320](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L320) | Unresolved condition argument of pg#Client |
-| 6 | `PG-010` | [test/integration/setup/file-db.setup.ts:20](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L20) | Unresolved condition argument of pg#Client |
-| 7 | `PG-011` | [scripts/ops/doctor.ts:128](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/scripts/ops/doctor.ts#L128) | Cannot verify pg#Client sslnegotiation |
-| 8 | `PG-011` | [src/server/infra/realtime/consultation-events.ts:56](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/server/infra/realtime/consultation-events.ts#L56) | Cannot verify pg#Client sslnegotiation |
-| 9 | `PG-011` | [test/integration/consultation/consultation.privacy.int.test.ts:274](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L274) | Cannot verify pg#Client sslnegotiation |
-| 10 | `PG-011` | [test/integration/consultation/consultation.privacy.int.test.ts:295](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L295) | Cannot verify pg#Client sslnegotiation |
-| 11 | `PG-011` | [test/integration/infra/migrate.int.test.ts:8](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/infra/migrate.int.test.ts#L8) | Cannot verify pg#Client sslnegotiation |
-| 12 | `PG-011` | [test/integration/setup/file-db.setup.ts:17](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L17) | Cannot verify pg#Client sslnegotiation |
-| 13 | `PG-011` | [test/integration/setup/global-setup.ts:42](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/global-setup.ts#L42) | Cannot verify pg#Client sslnegotiation |
-| 14 | `REACT-006` | [src/components/modules/error/ErrorPage.tsx:32](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/error/ErrorPage.tsx#L32) | Unresolved argument of react#use |
-| 15 | `REACT-022` | [src/hooks/use-cep-lookup.ts:32](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/hooks/use-cep-lookup.ts#L32) | Unresolved argument of react#useEffectEvent |
-| 16 | `TQ-FORM-006` | [src/components/modules/signup/signup-form.ts:263](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/signup/signup-form.ts#L263) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
-| 17 | `TQ-ROUTER-004` | [src/router.tsx:8](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/router.tsx#L8) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 18 | `TQ-ROUTER-008` | [src/api/backoffice.ts:110](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/api/backoffice.ts#L110) | Unresolved argument of @tanstack/react-router#redirect |
-| 19 | `TQ-ROUTER-008` | [src/routes/backoffice/route.tsx:15](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/routes/backoffice/route.tsx#L15) | Unresolved argument of @tanstack/react-router#redirect |
-| 20 | `TQ-TABLE-002` | [src/components/modules/backoffice/DataTable.tsx:161](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/backoffice/DataTable.tsx#L161) | Cannot verify @tanstack/react-table#useTable features |
-| 21 | `TQ-TABLE-011` | [src/components/modules/backoffice/DataTable.tsx:161](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/backoffice/DataTable.tsx#L161) | Cannot verify @tanstack/react-table#useTable getRowId, getSubRows, getRowCanExpand, getIsRowExpanded |
-| 22 | `VITE-REACT-002` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | Cannot verify @vitejs/plugin-react#default babel |
-| 23 | `VITE-REACT-003` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure |
-| 24 | `VITE-REACT-004` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | Cannot verify @vitejs/plugin-react#default disableOxcRecommendation |
-| 25 | `VITE-REACT-005` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics |
-| 26 | `VITE-REACT-006` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | Cannot verify @vitejs/plugin-react#default compiler |
-| 27 | `VITE-REACT-007` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | Cannot verify @vitejs/plugin-react#default jsxImportSource |
+| 3 | `PG-006` | [test/integration/consultation/consultation.privacy.int.test.ts:320](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L320) | Unresolved argument of pg#Client |
+| 4 | `PG-006` | [test/integration/setup/file-db.setup.ts:20](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L20) | Unresolved argument of pg#Client |
+| 5 | `PG-008` | [test/integration/consultation/consultation.privacy.int.test.ts:320](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L320) | Cannot verify pg#Client text |
+| 6 | `PG-008` | [test/integration/setup/file-db.setup.ts:20](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L20) | Cannot verify pg#Client text |
+| 7 | `PG-010` | [test/integration/consultation/consultation.privacy.int.test.ts:320](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L320) | Unresolved condition argument of pg#Client |
+| 8 | `PG-010` | [test/integration/setup/file-db.setup.ts:20](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L20) | Unresolved condition argument of pg#Client |
+| 9 | `PG-011` | [scripts/ops/doctor.ts:128](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/scripts/ops/doctor.ts#L128) | Cannot verify pg#Client sslnegotiation |
+| 10 | `PG-011` | [src/server/infra/realtime/consultation-events.ts:56](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/server/infra/realtime/consultation-events.ts#L56) | Cannot verify pg#Client sslnegotiation |
+| 11 | `PG-011` | [test/integration/consultation/consultation.privacy.int.test.ts:274](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L274) | Cannot verify pg#Client sslnegotiation |
+| 12 | `PG-011` | [test/integration/consultation/consultation.privacy.int.test.ts:295](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/consultation/consultation.privacy.int.test.ts#L295) | Cannot verify pg#Client sslnegotiation |
+| 13 | `PG-011` | [test/integration/infra/migrate.int.test.ts:8](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/infra/migrate.int.test.ts#L8) | Cannot verify pg#Client sslnegotiation |
+| 14 | `PG-011` | [test/integration/setup/file-db.setup.ts:17](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/file-db.setup.ts#L17) | Cannot verify pg#Client sslnegotiation |
+| 15 | `PG-011` | [test/integration/setup/global-setup.ts:42](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/test/integration/setup/global-setup.ts#L42) | Cannot verify pg#Client sslnegotiation |
+| 16 | `REACT-006` | [src/components/modules/error/ErrorPage.tsx:32](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/error/ErrorPage.tsx#L32) | Unresolved argument of react#use |
+| 17 | `REACT-022` | [src/hooks/use-cep-lookup.ts:32](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/hooks/use-cep-lookup.ts#L32) | Unresolved argument of react#useEffectEvent |
+| 18 | `TQ-FORM-006` | [src/components/modules/signup/signup-form.ts:263](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/signup/signup-form.ts#L263) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
+| 19 | `TQ-ROUTER-004` | [src/router.tsx:8](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/router.tsx#L8) | Cannot verify @tanstack/react-router#createRouter routeTree |
+| 20 | `TQ-ROUTER-008` | [src/api/backoffice.ts:110](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/api/backoffice.ts#L110) | A condition decides whether @tanstack/react-router#redirect runs |
+| 21 | `TQ-ROUTER-008` | [src/routes/backoffice/route.tsx:15](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/routes/backoffice/route.tsx#L15) | A condition decides whether @tanstack/react-router#redirect runs |
+| 22 | `TQ-TABLE-002` | [src/components/modules/backoffice/DataTable.tsx:161](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/backoffice/DataTable.tsx#L161) | Cannot verify @tanstack/react-table#useTable features |
+| 23 | `TQ-TABLE-011` | [src/components/modules/backoffice/DataTable.tsx:161](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/src/components/modules/backoffice/DataTable.tsx#L161) | Cannot verify @tanstack/react-table#useTable getRowId, getSubRows, getRowCanExpand, getIsRowExpanded |
+| 24 | `VITE-REACT-002` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | A condition decides whether @vitejs/plugin-react#default runs |
+| 25 | `VITE-REACT-003` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | A condition decides whether @vitejs/plugin-react#default runs |
+| 26 | `VITE-REACT-004` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | A condition decides whether @vitejs/plugin-react#default runs |
+| 27 | `VITE-REACT-005` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | A condition decides whether @vitejs/plugin-react#default runs |
+| 28 | `VITE-REACT-006` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | A condition decides whether @vitejs/plugin-react#default runs |
+| 29 | `VITE-REACT-007` | [vite.config.ts:124](https://github.com/micaelcf/clinipay/blob/40d941f917379a8f7ba9c13e4aa1859cccfdbae6/vite.config.ts#L124) | A condition decides whether @vitejs/plugin-react#default runs |
 
 </details>
 
@@ -113,8 +101,8 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 2 | 59 | 13 | 15 |
-| `drizzle-orm` | 1.0.0-rc.5 | 0 | 0 | 0 | 60 |
+| `pg` | 8.23.1 | 0 | 59 | 15 | 15 |
+| `drizzle-orm` | 1.0.0-rc.5 | 0 | 0 | 0 | 58 |
 | `react` | 19.3.1 | 0 | 54 | 2 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 21 | 3 | 0 |
 | `elysia` | 2.0.0-rc.0 | 0 | 0 | 0 | 24 |
@@ -125,10 +113,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **155** | **27** | **99** |
+| **Total** | | **1** | **155** | **29** | **97** |
 
 <details>
-<summary>Results by rule (64 rules)</summary>
+<summary>Results by rule (63 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -139,13 +127,12 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 37 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 1 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 1 |
 | [`ELYSIA-002`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1271-L1276) | 0 | 0 | 0 | 3 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 21 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 8 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 6 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 6 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 6 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 6 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 8 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 6 | 2 | 0 |
@@ -215,7 +202,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/micaelcf/clinipay.git

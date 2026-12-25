@@ -1,13 +1,13 @@
 # pikkujs/pikku
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review found that it is wrong: the code is fine.
 
 | | |
 |---|---|
 | Project | [pikkujs/pikku](https://github.com/pikkujs/pikku), "The pikku monorepo" |
 | Commit | [`339bd8a`](https://github.com/pikkujs/pikku/tree/339bd8ac8cdcaa6c574b526a35554b54cf44c753) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5,154 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 5,097 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
 | Passed | 4,236 | The code follows the rule |
-| Open | 390 | The source does not show enough to decide, so nothing is reported |
+| Open | 391 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 469 | The rule does not concern this place or the installed version |
 | **Total** | **5,097** | |
 
@@ -28,14 +28,14 @@ Every check is listed in [pikkujs__pikku.csv.gz](pikkujs__pikku.csv.gz). Some ro
 
 ## Findings
 
-### 1. Warning: `KYSELY-003`, 2 places
+### 1. Warning: `KYSELY-003`, 1 place
 
 | | |
 |---|---|
 | Rule | `KYSELY-003` ([source](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441)) |
 | Severity | Warning |
 | Library | `kysely` 0.29.10 |
-| Review | Not reviewed |
+| Review | Wrong finding |
 
 **Problem.** sql.raw() inserts its text as is, and sql.lit() writes the value into the SQL text as a literal, so interpolated runtime values are not bound as parameters.
 
@@ -49,11 +49,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 299 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 152 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 148 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 50 | Another function builds it. |
 | No separate reason recorded | 37 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
-| **Total** | **390** | |
+| **Total** | **391** | |
 
 The scan also recorded these project-wide gaps:
 
@@ -69,7 +70,7 @@ The scan also recorded these project-wide gaps:
 - Syntax error TS1005 ([packages/cli/examples/workflows/workflow.ts:35](https://github.com/pikkujs/pikku/blob/339bd8ac8cdcaa6c574b526a35554b54cf44c753/packages/cli/examples/workflows/workflow.ts#L35))
 - and 73 more
 
-To see all 390 open checks, filter [pikkujs__pikku.csv.gz](pikkujs__pikku.csv.gz) by the outcome `Open`.
+To see all 391 open checks, filter [pikkujs__pikku.csv.gz](pikkujs__pikku.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -78,7 +79,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.6.7 | 0 | 3,472 | 37 | 0 |
-| `kysely` | 0.29.10 | 2 | 438 | 51 | 211 |
+| `kysely` | 0.29.10 | 1 | 438 | 52 | 211 |
 | `next` | 16.5.3 | 0 | 27 | 54 | 162 |
 | `ioredis` | 6.2.0 | 0 | 19 | 159 | 28 |
 | `react` | 19.3.1 | 0 | 98 | 1 | 0 |
@@ -103,7 +104,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.2 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **4,236** | **390** | **469** |
+| **Total** | | **1** | **4,236** | **391** | **469** |
 
 <details>
 <summary>Results by rule (136 rules)</summary>
@@ -168,7 +169,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`JOSE-013`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwt/sign.ts#L106-L117) | 0 | 7 | 0 | 0 |
 | [`KYSELY-001`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/package.json#L27-L29) | 0 | 2 | 0 | 2 |
 | [`KYSELY-002`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L123-L127) | 0 | 93 | 10 | 0 |
-| [`KYSELY-003`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441) | 2 | 17 | 41 | 0 |
+| [`KYSELY-003`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441) | 1 | 17 | 42 | 0 |
 | [`KYSELY-004`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/site/docs/execution.mdx#L39-L42) | 0 | 323 | 0 | 209 |
 | [`KYSELY-006`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L1056-L1081) | 0 | 3 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 51 |
@@ -264,7 +265,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/pikkujs/pikku.git

@@ -6,8 +6,8 @@ The scan reported no problems. 47 of the 214 checks stayed open.
 |---|---|
 | Project | [BarSoapAng/resume-reviewer](https://github.com/BarSoapAng/resume-reviewer) |
 | Commit | [`5a28c04`](https://github.com/BarSoapAng/resume-reviewer/tree/5a28c04fcca514754ba0a70cbad3ae17d8f78246) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 103 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **47** | |
 
 <details>
@@ -77,16 +78,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `FASTIFY-021` | [services/api/src/app.ts:123](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/app.ts#L123) | Cannot verify fastify#default schema.body |
 | 36 | `FASTIFY-021` | [services/api/src/app.ts:166](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/app.ts#L166) | Cannot verify fastify#default schema.body |
 | 37 | `FASTIFY-021` | [services/api/src/app.ts:217](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/app.ts#L217) | Cannot verify fastify#default schema.body |
-| 38 | `REACT-DOM-003` | [src/components/workspace/WorkspaceHeader.tsx:63](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/components/workspace/WorkspaceHeader.tsx#L63) | Unresolved argument of react-dom#createPortal |
+| 38 | `REACT-DOM-003` | [src/components/workspace/WorkspaceHeader.tsx:63](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/components/workspace/WorkspaceHeader.tsx#L63) | A condition decides whether react-dom#createPortal runs |
 | 39 | `STRIPE-002` | [services/api/src/stripe.ts:6](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/stripe.ts#L6) | Unresolved argument of stripe#default |
 | 40 | `STRIPE-011` | [services/api/src/stripe.ts:26](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/stripe.ts#L26) | Unresolved argument of stripe#default |
 | 41 | `STRIPE-012` | [services/api/src/stripe.ts:26](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/stripe.ts#L26) | Unresolved argument of stripe#default |
 | 42 | `STRIPE-013` | [services/api/src/stripe.ts:26](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/stripe.ts#L26) | Unresolved argument of stripe#default |
 | 43 | `SUPABASE-002` | [services/api/src/auth.ts:5](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/auth.ts#L5) | Unresolved argument of @supabase/supabase-js#createClient |
-| 44 | `SUPABASE-002` | [src/lib/supabase.ts:7](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/lib/supabase.ts#L7) | Unresolved argument of @supabase/supabase-js#createClient |
+| 44 | `SUPABASE-002` | [src/lib/supabase.ts:7](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/lib/supabase.ts#L7) | A condition decides whether @supabase/supabase-js#createClient runs |
 | 45 | `SUPABASE-003` | [services/api/src/auth.ts:5](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/services/api/src/auth.ts#L5) | Unresolved argument of @supabase/supabase-js#createClient |
-| 46 | `SUPABASE-003` | [src/lib/supabase.ts:7](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/lib/supabase.ts#L7) | Unresolved argument of @supabase/supabase-js#createClient |
-| 47 | `SUPABASE-006` | [src/lib/supabase.ts:7](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/lib/supabase.ts#L7) | Cannot verify @supabase/supabase-js#createClient schema |
+| 46 | `SUPABASE-003` | [src/lib/supabase.ts:7](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/lib/supabase.ts#L7) | A condition decides whether @supabase/supabase-js#createClient runs |
+| 47 | `SUPABASE-006` | [src/lib/supabase.ts:7](https://github.com/BarSoapAng/resume-reviewer/blob/5a28c04fcca514754ba0a70cbad3ae17d8f78246/src/lib/supabase.ts#L7) | A condition decides whether @supabase/supabase-js#createClient runs |
 
 </details>
 
@@ -170,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BarSoapAng/resume-reviewer.git

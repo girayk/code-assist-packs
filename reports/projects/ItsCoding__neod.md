@@ -1,52 +1,30 @@
 # ItsCoding/neod
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 984 of the 40,122 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ItsCoding/neod](https://github.com/ItsCoding/neod) |
 | Commit | [`4e5aeb8`](https://github.com/ItsCoding/neod/tree/4e5aeb88878f0acdcf496c70c934e8c7b485515e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,801 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 40,126 checks. A check is one rule applied to one place in the code.
+Code Assist made 40,122 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 38,171 | The code follows the rule |
-| Open | 986 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 38,170 | The code follows the rule |
+| Open | 984 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 968 | The rule does not concern this place or the installed version |
-| **Total** | **40,126** | |
+| **Total** | **40,122** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [ItsCoding__neod.csv.gz](ItsCoding__neod.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>The place</summary>
-
-- [apps/server/src/lan/store.test.ts:145](https://github.com/ItsCoding/neod/blob/4e5aeb88878f0acdcf496c70c934e8c7b485515e/apps/server/src/lan/store.test.ts#L145)
-
-</details>
 
 ## Open checks
 
@@ -54,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 984 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
-| **Total** | **986** | |
+| A value cannot be read with certainty | 761 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 223 | It is added in a way that the source does not show completely. |
+| **Total** | **984** | |
 
-To see all 986 open checks, filter [ItsCoding__neod.csv.gz](ItsCoding__neod.csv.gz) by the outcome `Open`.
+To see all 984 open checks, filter [ItsCoding__neod.csv.gz](ItsCoding__neod.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -74,7 +52,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 1,445 | 21 | 0 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 522 | 194 | 0 |
 | `fastify` | 5.12.9 | 0 | 183 | 261 | 52 |
-| `drizzle-orm` | 0.45.4 | 1 | 268 | 6 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 267 | 4 | 0 |
 | `@trpc/server` | 11.36.14 | 0 | 45 | 9 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 22 | 0 | 4 |
 | `jose` | 6.3.1 | 0 | 8 | 6 | 2 |
@@ -83,10 +61,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 5.0.2 | 0 | 2 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 2 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **38,171** | **986** | **968** |
+| **Total** | | **0** | **38,170** | **984** | **968** |
 
 <details>
-<summary>Results by rule (144 rules)</summary>
+<summary>Results by rule (143 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -97,7 +75,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 2 | 2 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 112 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 34 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 1 | 1 | 2 | 0 |
 | [`FASTIFY-003`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L817-L822) | 0 | 7 | 0 | 0 |
 | [`FASTIFY-005`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L64-L70) | 0 | 61 | 90 | 0 |
 | [`FASTIFY-006`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L619-L621) | 0 | 61 | 90 | 0 |
@@ -251,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ItsCoding/neod.git

@@ -1,26 +1,26 @@
 # FranciscoMoretti/chat-js
 
-The scan reported no problems. 1,249 of the 14,254 checks stayed open.
+The scan reported no problems. 1,249 of the 14,251 checks stayed open.
 
 | | |
 |---|---|
 | Project | [FranciscoMoretti/chat-js](https://github.com/FranciscoMoretti/chat-js) |
 | Commit | [`461e3f8`](https://github.com/FranciscoMoretti/chat-js/tree/461e3f83fb02a33ea8e059a8b4e7bbca77ef986e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,850 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 14,254 checks. A check is one rule applied to one place in the code.
+Code Assist made 14,251 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 3,498 | The code follows the rule |
+| Passed | 3,495 | The code follows the rule |
 | Open | 1,249 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 9,507 | The rule does not concern this place or the installed version |
-| **Total** | **14,254** | |
+| **Total** | **14,251** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,14 +32,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 586 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 527 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 482 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 79 | Another function builds it. |
+| A configuration value cannot be read | 59 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 59 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 42 | It comes from other components or from a condition. |
+| An export or result cannot be read | 35 | Another function builds it. |
 | The call cannot be followed | 29 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The code may not run | 16 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 14 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **1,249** | |
 
 The scan also recorded these project-wide gaps:
@@ -61,7 +61,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.3 | 0 | 731 | 40 | 0 |
 | `@tanstack/react-query` | 5.104.1 | 0 | 229 | 439 | 0 |
 | `@trpc/server` | 11.16.0 | 0 | 159 | 30 | 1 |
-| `drizzle-orm` | 0.45.2 | 0 | 85 | 5 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 82 | 5 | 0 |
 | `playwright` | 1.59.1 | 0 | 29 | 2 | 19 |
 | `react-dom` | 19.2.3 | 0 | 38 | 3 | 0 |
 | `react-hook-form` | 7.72.1 | 0 | 39 | 0 | 0 |
@@ -73,10 +73,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.1.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.1.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **3,498** | **1,249** | **9,507** |
+| **Total** | | **0** | **3,495** | **1,249** | **9,507** |
 
 <details>
-<summary>Results by rule (144 rules)</summary>
+<summary>Results by rule (143 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -99,7 +99,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 19 | 0 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 6 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 3 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 10 | 4,226 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 9 | 41 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -243,7 +242,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/FranciscoMoretti/chat-js.git

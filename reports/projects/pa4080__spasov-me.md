@@ -6,8 +6,8 @@ The scan reported no problems. 228 of the 2,050 checks stayed open.
 |---|---|
 | Project | [pa4080/spasov-me](https://github.com/pa4080/spasov-me) |
 | Commit | [`7f9dfbf`](https://github.com/pa4080/spasov-me/tree/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 339 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,11 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The code may not run | 98 | It depends on a condition that the source does not settle. |
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 52 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 29 | Another function builds it. |
 | The call cannot be followed | 22 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 10 | It comes from other components or from a condition. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **228** | |
 
 <details>
@@ -59,37 +59,37 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `AWS-S3-005` | [scripts/aws/obj-download-to-fs.ts:40](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-download-to-fs.ts#L40) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 13 | `AWS-S3-005` | [scripts/aws/obj-upload-from-fs-promise.all.ts:40](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs-promise.all.ts#L40) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 14 | `AWS-S3-005` | [scripts/aws/obj-upload-from-fs.ts:43](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs.ts#L43) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 15 | `AWS-S3-007` | [lib/aws/obj-delete.ts:25](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-delete.ts#L25) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 15 | `AWS-S3-007` | [lib/aws/obj-delete.ts:25](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-delete.ts#L25) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 16 | `AWS-S3-007` | [lib/aws/obj-delete.ts:25](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-delete.ts#L25) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 17 | `AWS-S3-007` | [lib/aws/obj-get.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-get.ts#L29) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 17 | `AWS-S3-007` | [lib/aws/obj-get.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-get.ts#L29) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 18 | `AWS-S3-007` | [lib/aws/obj-get.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-get.ts#L29) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 19 | `AWS-S3-007` | [lib/aws/obj-list.ts:19](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-list.ts#L19) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 19 | `AWS-S3-007` | [lib/aws/obj-list.ts:19](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-list.ts#L19) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 20 | `AWS-S3-007` | [lib/aws/obj-list.ts:19](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-list.ts#L19) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 21 | `AWS-S3-007` | [lib/aws/obj-update.ts:26](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-update.ts#L26) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 21 | `AWS-S3-007` | [lib/aws/obj-update.ts:26](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-update.ts#L26) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 22 | `AWS-S3-007` | [lib/aws/obj-update.ts:26](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-update.ts#L26) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 23 | `AWS-S3-007` | [lib/aws/obj-upload.ts:22](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-upload.ts#L22) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 23 | `AWS-S3-007` | [lib/aws/obj-upload.ts:22](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-upload.ts#L22) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 24 | `AWS-S3-007` | [lib/aws/obj-upload.ts:22](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-upload.ts#L22) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 25 | `AWS-S3-007` | [scripts/aws/obj-download-to-fs.ts:37](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-download-to-fs.ts#L37) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 25 | `AWS-S3-007` | [scripts/aws/obj-download-to-fs.ts:37](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-download-to-fs.ts#L37) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 26 | `AWS-S3-007` | [scripts/aws/obj-download-to-fs.ts:37](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-download-to-fs.ts#L37) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 27 | `AWS-S3-007` | [scripts/aws/obj-upload-from-fs-promise.all.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs-promise.all.ts#L29) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 27 | `AWS-S3-007` | [scripts/aws/obj-upload-from-fs-promise.all.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs-promise.all.ts#L29) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 28 | `AWS-S3-007` | [scripts/aws/obj-upload-from-fs-promise.all.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs-promise.all.ts#L29) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 29 | `AWS-S3-007` | [scripts/aws/obj-upload-from-fs.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs.ts#L29) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
+| 29 | `AWS-S3-007` | [scripts/aws/obj-upload-from-fs.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs.ts#L29) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 30 | `AWS-S3-007` | [scripts/aws/obj-upload-from-fs.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs.ts#L29) | Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, |
-| 31 | `AWS-S3-008` | [lib/aws/obj-delete.ts:25](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-delete.ts#L25) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 31 | `AWS-S3-008` | [lib/aws/obj-delete.ts:25](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-delete.ts#L25) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 32 | `AWS-S3-008` | [lib/aws/obj-delete.ts:25](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-delete.ts#L25) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 33 | `AWS-S3-008` | [lib/aws/obj-get.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-get.ts#L29) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 33 | `AWS-S3-008` | [lib/aws/obj-get.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-get.ts#L29) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 34 | `AWS-S3-008` | [lib/aws/obj-get.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-get.ts#L29) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 35 | `AWS-S3-008` | [lib/aws/obj-list.ts:19](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-list.ts#L19) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 35 | `AWS-S3-008` | [lib/aws/obj-list.ts:19](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-list.ts#L19) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 36 | `AWS-S3-008` | [lib/aws/obj-list.ts:19](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-list.ts#L19) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 37 | `AWS-S3-008` | [lib/aws/obj-update.ts:26](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-update.ts#L26) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 37 | `AWS-S3-008` | [lib/aws/obj-update.ts:26](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-update.ts#L26) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 38 | `AWS-S3-008` | [lib/aws/obj-update.ts:26](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-update.ts#L26) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 39 | `AWS-S3-008` | [lib/aws/obj-upload.ts:22](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-upload.ts#L22) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 39 | `AWS-S3-008` | [lib/aws/obj-upload.ts:22](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-upload.ts#L22) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 40 | `AWS-S3-008` | [lib/aws/obj-upload.ts:22](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/lib/aws/obj-upload.ts#L22) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 41 | `AWS-S3-008` | [scripts/aws/obj-download-to-fs.ts:37](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-download-to-fs.ts#L37) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 41 | `AWS-S3-008` | [scripts/aws/obj-download-to-fs.ts:37](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-download-to-fs.ts#L37) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 42 | `AWS-S3-008` | [scripts/aws/obj-download-to-fs.ts:37](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-download-to-fs.ts#L37) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 43 | `AWS-S3-008` | [scripts/aws/obj-upload-from-fs-promise.all.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs-promise.all.ts#L29) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 43 | `AWS-S3-008` | [scripts/aws/obj-upload-from-fs-promise.all.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs-promise.all.ts#L29) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 44 | `AWS-S3-008` | [scripts/aws/obj-upload-from-fs-promise.all.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs-promise.all.ts#L29) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
-| 45 | `AWS-S3-008` | [scripts/aws/obj-upload-from-fs.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs.ts#L29) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 45 | `AWS-S3-008` | [scripts/aws/obj-upload-from-fs.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs.ts#L29) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 46 | `AWS-S3-008` | [scripts/aws/obj-upload-from-fs.ts:29](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/scripts/aws/obj-upload-from-fs.ts#L29) | Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode |
 | 47 | `NEXT-ACTION-001` | [components/about/admin/Form/index.tsx:409](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/components/about/admin/Form/index.tsx#L409) | Conditional module reachability |
 | 48 | `NEXT-ACTION-001` | [components/about/admin/Form/schema.ts:5](https://github.com/pa4080/spasov-me/blob/7f9dfbf9d6e4f46eb08a1d1189bb4a5be2e5ea0c/components/about/admin/Form/schema.ts#L5) | Conditional module reachability |
@@ -379,7 +379,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/pa4080/spasov-me.git

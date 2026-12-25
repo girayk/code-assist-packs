@@ -6,8 +6,8 @@ The scan reported no problems. 27 of the 277 checks stayed open.
 |---|---|
 | Project | [ayesh156/senari-chinese-hotel-backend](https://github.com/ayesh156/senari-chinese-hotel-backend), "Backend API for Senari Restaurant" |
 | Commit | [`56685cd`](https://github.com/ayesh156/senari-chinese-hotel-backend/tree/56685cd3f8a9f74b0aaf793786fbf915a9a21211) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 60 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **27** | |
 
 <details>
@@ -53,18 +54,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `EXPRESS-022` | [src/routes/user.routes.ts:29](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/routes/user.routes.ts#L29) | Unresolved argument of express#Router |
 | 12 | `JWT-002` | [src/services/auth.service.ts:44](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/services/auth.service.ts#L44) | Unresolved argument of jsonwebtoken#default.sign |
 | 13 | `JWT-002` | [src/services/auth.service.ts:50](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/services/auth.service.ts#L50) | Unresolved argument of jsonwebtoken#default.sign |
-| 14 | `JWT-003` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Unresolved argument of jsonwebtoken#default.verify |
+| 14 | `JWT-003` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
 | 15 | `JWT-003` | [src/middlewares/auth.middleware.ts:71](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/middlewares/auth.middleware.ts#L71) | Unresolved argument of jsonwebtoken#default.verify |
 | 16 | `JWT-003` | [src/services/auth.service.ts:135](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/services/auth.service.ts#L135) | Unresolved argument of jsonwebtoken#default.verify |
-| 17 | `JWT-004` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Unresolved argument of jsonwebtoken#default.verify |
+| 17 | `JWT-004` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
 | 18 | `JWT-004` | [src/middlewares/auth.middleware.ts:71](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/middlewares/auth.middleware.ts#L71) | Unresolved argument of jsonwebtoken#default.verify |
 | 19 | `JWT-004` | [src/services/auth.service.ts:135](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/services/auth.service.ts#L135) | Unresolved argument of jsonwebtoken#default.verify |
-| 20 | `JWT-009` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 21 | `JWT-010` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Cannot verify jsonwebtoken#default.verify nonce |
-| 22 | `JWT-013` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 23 | `JWT-014` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 24 | `JWT-016` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 25 | `JWT-017` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 20 | `JWT-009` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
+| 21 | `JWT-010` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
+| 22 | `JWT-013` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
+| 23 | `JWT-014` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
+| 24 | `JWT-016` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
+| 25 | `JWT-017` | [src/gateways/orderLiveSync.gateway.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/gateways/orderLiveSync.gateway.ts#L25) | A condition decides whether jsonwebtoken#default.verify runs |
 | 26 | `MULTER-004` | [src/middlewares/upload.middleware.ts:36](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/middlewares/upload.middleware.ts#L36) | Cannot verify multer#default limits.fileSize |
 | 27 | `MULTER-004` | [src/middlewares/uploadCustomer.middleware.ts:25](https://github.com/ayesh156/senari-chinese-hotel-backend/blob/56685cd3f8a9f74b0aaf793786fbf915a9a21211/src/middlewares/uploadCustomer.middleware.ts#L25) | Cannot verify multer#default limits.fileSize |
 
@@ -170,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ayesh156/senari-chinese-hotel-backend.git

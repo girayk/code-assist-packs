@@ -19,15 +19,17 @@ graphql,GRAPHQL-022,Passed,src/core/graphql.ts,127,
 graphql,GRAPHQL-027,Failed,src/core/graphql.ts,27,
 mysql2,MYSQL2-001,Passed,package.json,1,
 mysql2,MYSQL2-002,Open,tests/setup.ts,31,Cannot verify mysql2/promise#default.createConnection ssl
-mysql2,MYSQL2-002,Open,tests/upgrade.test.ts,36,Cannot verify mysql2/promise#default.createConnection ssl
+mysql2,MYSQL2-002,Open,tests/upgrade.test.ts,36,A condition decides whether mysql2/promise#default.createConnection runs
 mysql2,MYSQL2-003,Open,tests/setup.ts,31,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
-mysql2,MYSQL2-003,Open,tests/upgrade.test.ts,36,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
+mysql2,MYSQL2-003,Open,tests/upgrade.test.ts,36,A condition decides whether mysql2/promise#default.createConnection runs
 mysql2,MYSQL2-004,Passed,tests/setup.ts,33,
 mysql2,MYSQL2-004,Passed,tests/setup.ts,34,
-mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,37,Unresolved argument of mysql2/promise#default.createConnection
-mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,38,Unresolved argument of mysql2/promise#default.createConnection
-mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,39,Unresolved argument of mysql2/promise#default.createConnection
-mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,40,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,tests/setup.ts,35,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,tests/setup.ts,36,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,37,A condition decides whether mysql2/promise#default.createConnection runs
+mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,38,A condition decides whether mysql2/promise#default.createConnection runs
+mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,39,A condition decides whether mysql2/promise#default.createConnection runs
+mysql2,MYSQL2-004,Open,tests/upgrade.test.ts,40,A condition decides whether mysql2/promise#default.createConnection runs
 mysql2,MYSQL2-006,Passed,tests/setup.ts,33,
 mysql2,MYSQL2-006,Passed,tests/setup.ts,34,
 mysql2,MYSQL2-006,Passed,tests/setup.ts,35,
@@ -66,6 +68,9 @@ pg,PG-004,Open,tests/setup.ts,22,Unresolved condition argument of pg#default.Cli
 pg,PG-004,Open,tests/upgrade.test.ts,44,Unresolved condition argument of pg#default.Client
 pg,PG-004,Open,tests/upgrade.test.ts,45,Unresolved condition argument of pg#default.Client
 pg,PG-004,Open,tests/upgrade.test.ts,49,Unresolved condition argument of pg#default.Client
+pg,PG-006,Open,tests/setup.ts,22,Unresolved argument of pg#default.Client
+pg,PG-006,Open,tests/upgrade.test.ts,44,Unresolved argument of pg#default.Client
+pg,PG-006,Open,tests/upgrade.test.ts,45,Unresolved argument of pg#default.Client
 pg,PG-006,Open,tests/upgrade.test.ts,49,Unresolved argument of pg#default.Client
 pg,PG-008,Open,tests/setup.ts,22,Cannot verify pg#default.Client text
 pg,PG-008,Open,tests/upgrade.test.ts,44,Cannot verify pg#default.Client text
@@ -332,8 +337,3 @@ vitest,VITEST-008,Not applicable,tests/kits.test.ts,165,
 vitest,VITEST-008,Not applicable,tests/library.test.ts,77,
 vitest,VITEST-008,Not applicable,tests/shield.test.ts,100,
 vitest,VITEST-008,Not applicable,tests/speed.test.ts,83,
-mysql2,MYSQL2-004,Failed,,,location withheld
-mysql2,MYSQL2-004,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

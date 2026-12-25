@@ -1,12 +1,12 @@
 # CitizensFoundation/policy-synth
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [CitizensFoundation/policy-synth](https://github.com/CitizensFoundation/policy-synth) |
 | Commit | [`54a4db4`](https://github.com/CitizensFoundation/policy-synth/tree/54a4db4d035bee94aa81778eec718fd94840b371) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 914 JavaScript and TypeScript files, not counting type declarations |
 
@@ -35,7 +35,7 @@ Every check is listed in [CitizensFoundation__policy-synth.csv](CitizensFoundati
 | Rule | `SEQUELIZE-006` ([source](https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061)) |
 | Severity | Warning |
 | Library | `sequelize` 6.37.5 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Sequelize.literal() wraps its argument in a value that is not escaped, so the string is emitted into the SQL text verbatim; interpolating runtime input into it is a SQL injection sink.
 
@@ -49,7 +49,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 62 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 38 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **62** | |
 
 <details>
@@ -57,25 +58,25 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `ANTHROPIC-001` | [agents/src/aiModels/claudeChat.ts:380](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/claudeChat.ts#L380) | Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile |
-| 2 | `ANTHROPIC-002` | [agents/src/aiModels/claudeChat.ts:380](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/claudeChat.ts#L380) | Cannot verify @anthropic-ai/sdk#default maxRetries |
-| 3 | `AXIOS-007` | [agents/src/connectors/collaboration/yourPrioritiesConnector.ts:220](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/connectors/collaboration/yourPrioritiesConnector.ts#L220) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 4 | `AXIOS-010` | [agents/src/connectors/collaboration/yourPrioritiesConnector.ts:220](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/connectors/collaboration/yourPrioritiesConnector.ts#L220) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 5 | `AXIOS-013` | [agents/src/connectors/collaboration/yourPrioritiesConnector.ts:220](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/connectors/collaboration/yourPrioritiesConnector.ts#L220) | Cannot verify axios#default.post validateStatus |
-| 6 | `IOREDIS-009` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | Cannot verify ioredis#default protocol |
+| 1 | `ANTHROPIC-001` | [agents/src/aiModels/claudeChat.ts:380](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/claudeChat.ts#L380) | A condition decides whether @anthropic-ai/sdk#default runs |
+| 2 | `ANTHROPIC-002` | [agents/src/aiModels/claudeChat.ts:380](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/claudeChat.ts#L380) | A condition decides whether @anthropic-ai/sdk#default runs |
+| 3 | `AXIOS-007` | [agents/src/connectors/collaboration/yourPrioritiesConnector.ts:220](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/connectors/collaboration/yourPrioritiesConnector.ts#L220) | A condition decides whether axios#default.post runs |
+| 4 | `AXIOS-010` | [agents/src/connectors/collaboration/yourPrioritiesConnector.ts:220](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/connectors/collaboration/yourPrioritiesConnector.ts#L220) | A condition decides whether axios#default.post runs |
+| 5 | `AXIOS-013` | [agents/src/connectors/collaboration/yourPrioritiesConnector.ts:220](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/connectors/collaboration/yourPrioritiesConnector.ts#L220) | A condition decides whether axios#default.post runs |
+| 6 | `IOREDIS-009` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | A condition decides whether ioredis#default runs |
 | 7 | `IOREDIS-009` | [agents/src/base/redisClient.ts:2](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/redisClient.ts#L2) | Cannot verify ioredis#default protocol |
 | 8 | `IOREDIS-009` | [agents/src/base/simpleAgent.ts:17](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/simpleAgent.ts#L17) | Cannot verify ioredis#default protocol |
-| 9 | `IOREDIS-010` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | Cannot verify ioredis#default sentinels |
+| 9 | `IOREDIS-010` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | A condition decides whether ioredis#default runs |
 | 10 | `IOREDIS-010` | [agents/src/base/redisClient.ts:2](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/redisClient.ts#L2) | Cannot verify ioredis#default sentinels |
 | 11 | `IOREDIS-010` | [agents/src/base/simpleAgent.ts:17](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/simpleAgent.ts#L17) | Cannot verify ioredis#default sentinels |
-| 12 | `IOREDIS-011` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | Cannot verify ioredis#default name |
-| 13 | `IOREDIS-016` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | Cannot verify ioredis#default retryStrategy |
+| 12 | `IOREDIS-011` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | A condition decides whether ioredis#default runs |
+| 13 | `IOREDIS-016` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | A condition decides whether ioredis#default runs |
 | 14 | `IOREDIS-016` | [agents/src/base/redisClient.ts:2](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/redisClient.ts#L2) | Cannot verify ioredis#default retryStrategy |
 | 15 | `IOREDIS-016` | [agents/src/base/simpleAgent.ts:17](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/simpleAgent.ts#L17) | Cannot verify ioredis#default retryStrategy |
-| 16 | `IOREDIS-017` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | Cannot verify ioredis#default maxRetriesPerRequest |
+| 16 | `IOREDIS-017` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | A condition decides whether ioredis#default runs |
 | 17 | `IOREDIS-017` | [agents/src/base/redisClient.ts:2](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/redisClient.ts#L2) | Cannot verify ioredis#default maxRetriesPerRequest |
 | 18 | `IOREDIS-017` | [agents/src/base/simpleAgent.ts:17](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/simpleAgent.ts#L17) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 19 | `IOREDIS-019` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | Cannot verify ioredis#default himportFieldsets |
+| 19 | `IOREDIS-019` | [agents/src/aiModels/openAiResponsesCleanup.ts:969](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponsesCleanup.ts#L969) | A condition decides whether ioredis#default runs |
 | 20 | `IOREDIS-019` | [agents/src/base/redisClient.ts:2](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/redisClient.ts#L2) | Cannot verify ioredis#default himportFieldsets |
 | 21 | `IOREDIS-019` | [agents/src/base/simpleAgent.ts:17](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/base/simpleAgent.ts#L17) | Cannot verify ioredis#default himportFieldsets |
 | 22 | `JWT-002` | [projects/ecasEric/webApi/dist/src/services/authService.js:32](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/services/authService.js#L32) | Unresolved argument of jsonwebtoken#default.sign |
@@ -84,13 +85,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 25 | `JWT-003` | [projects/ecasEric/webApi/src/middlewares/authMiddleware.ts:40](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/middlewares/authMiddleware.ts#L40) | Unresolved argument of jsonwebtoken#default.verify |
 | 26 | `JWT-004` | [projects/ecasEric/webApi/dist/src/middlewares/authMiddleware.js:10](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/middlewares/authMiddleware.js#L10) | Unresolved argument of jsonwebtoken#default.verify |
 | 27 | `JWT-004` | [projects/ecasEric/webApi/src/middlewares/authMiddleware.ts:40](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/middlewares/authMiddleware.ts#L40) | Unresolved argument of jsonwebtoken#default.verify |
-| 28 | `OPENAI-002` | [agents/src/aiModels/openAiResponses.ts:410](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L410) | Unresolved argument of openai#default |
-| 29 | `OPENAI-002` | [agents/src/aiModels/openAiResponses.ts:458](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L458) | Unresolved argument of openai#default |
-| 30 | `OPENAI-002` | [agents/src/aiModels/openAiResponses.ts:493](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L493) | Unresolved argument of openai#default |
+| 28 | `OPENAI-002` | [agents/src/aiModels/openAiResponses.ts:410](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L410) | A condition decides whether openai#default runs |
+| 29 | `OPENAI-002` | [agents/src/aiModels/openAiResponses.ts:458](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L458) | A condition decides whether openai#default runs |
+| 30 | `OPENAI-002` | [agents/src/aiModels/openAiResponses.ts:493](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L493) | A condition decides whether openai#default runs |
 | 31 | `OPENAI-002` | [agents/src/tools/generateDocumentation.ts:111](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/tools/generateDocumentation.ts#L111) | Unresolved argument of openai#OpenAI |
-| 32 | `OPENAI-003` | [agents/src/aiModels/openAiResponses.ts:410](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L410) | Cannot verify openai#default httpAgent |
-| 33 | `OPENAI-003` | [agents/src/aiModels/openAiResponses.ts:458](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L458) | Cannot verify openai#default httpAgent |
-| 34 | `OPENAI-003` | [agents/src/aiModels/openAiResponses.ts:493](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L493) | Cannot verify openai#default httpAgent |
+| 32 | `OPENAI-003` | [agents/src/aiModels/openAiResponses.ts:410](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L410) | A condition decides whether openai#default runs |
+| 33 | `OPENAI-003` | [agents/src/aiModels/openAiResponses.ts:458](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L458) | A condition decides whether openai#default runs |
+| 34 | `OPENAI-003` | [agents/src/aiModels/openAiResponses.ts:493](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L493) | A condition decides whether openai#default runs |
 | 35 | `OPENAI-003` | [agents/src/tools/generateDocumentation.ts:111](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/tools/generateDocumentation.ts#L111) | Cannot verify openai#OpenAI httpAgent |
 | 36 | `OPENAI-006` | [agents/src/aiModels/openAiChat.ts:377](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiChat.ts#L377) | Cannot verify openai#default timeout |
 | 37 | `OPENAI-006` | [agents/src/aiModels/openAiResponses.ts:1766](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L1766) | Cannot verify openai#default timeout |
@@ -98,27 +99,27 @@ The following table groups the open checks by the reason that Code Assist record
 | 39 | `OPENAI-006` | [agents/src/aiModels/openAiResponses.ts:2121](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L2121) | Cannot verify openai#default timeout |
 | 40 | `OPENAI-006` | [agents/src/aiModels/openAiResponses.ts:2232](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L2232) | Cannot verify openai#default timeout |
 | 41 | `OPENAI-011` | [agents/src/aiModels/openAiResponses.ts:2168](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/aiModels/openAiResponses.ts#L2168) | Cannot verify openai#default include, include_obfuscation, starting_after, stream, betas, after, before, limit, order |
-| 42 | `SEQUELIZE-005` | [agents/src/dbModels/sequelize.ts:48](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L48) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 43 | `SEQUELIZE-005` | [agents/src/dbModels/sequelize.ts:56](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L56) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 44 | `SEQUELIZE-005` | [agents/src/dbModels/sequelize.ts:85](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L85) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 45 | `SEQUELIZE-005` | [projects/ecasEric/webApi/dist/src/models/index.js:14](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L14) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 46 | `SEQUELIZE-005` | [projects/ecasEric/webApi/dist/src/models/index.js:21](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L21) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 47 | `SEQUELIZE-005` | [projects/ecasEric/webApi/src/models/index.ts:18](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L18) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 48 | `SEQUELIZE-005` | [projects/ecasEric/webApi/src/models/index.ts:24](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L24) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 49 | `SEQUELIZE-009` | [agents/src/dbModels/sequelize.ts:48](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L48) | Cannot verify sequelize#Sequelize dialect |
-| 50 | `SEQUELIZE-009` | [agents/src/dbModels/sequelize.ts:56](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L56) | Cannot verify sequelize#Sequelize dialect |
-| 51 | `SEQUELIZE-009` | [agents/src/dbModels/sequelize.ts:85](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L85) | Cannot verify sequelize#Sequelize dialect |
-| 52 | `SEQUELIZE-009` | [projects/ecasEric/webApi/dist/src/models/index.js:14](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L14) | Cannot verify sequelize#Sequelize dialect |
-| 53 | `SEQUELIZE-009` | [projects/ecasEric/webApi/dist/src/models/index.js:21](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L21) | Cannot verify sequelize#Sequelize dialect |
-| 54 | `SEQUELIZE-009` | [projects/ecasEric/webApi/src/models/index.ts:18](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L18) | Cannot verify sequelize#Sequelize dialect |
-| 55 | `SEQUELIZE-009` | [projects/ecasEric/webApi/src/models/index.ts:24](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L24) | Cannot verify sequelize#Sequelize dialect |
-| 56 | `SEQUELIZE-010` | [agents/src/dbModels/sequelize.ts:48](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L48) | Cannot verify sequelize#Sequelize timezone |
-| 57 | `SEQUELIZE-010` | [agents/src/dbModels/sequelize.ts:56](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L56) | Cannot verify sequelize#Sequelize timezone |
-| 58 | `SEQUELIZE-010` | [agents/src/dbModels/sequelize.ts:85](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L85) | Cannot verify sequelize#Sequelize timezone |
-| 59 | `SEQUELIZE-010` | [projects/ecasEric/webApi/dist/src/models/index.js:14](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L14) | Cannot verify sequelize#Sequelize timezone |
-| 60 | `SEQUELIZE-010` | [projects/ecasEric/webApi/dist/src/models/index.js:21](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L21) | Cannot verify sequelize#Sequelize timezone |
-| 61 | `SEQUELIZE-010` | [projects/ecasEric/webApi/src/models/index.ts:18](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L18) | Cannot verify sequelize#Sequelize timezone |
-| 62 | `SEQUELIZE-010` | [projects/ecasEric/webApi/src/models/index.ts:24](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L24) | Cannot verify sequelize#Sequelize timezone |
+| 42 | `SEQUELIZE-005` | [agents/src/dbModels/sequelize.ts:48](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L48) | A condition decides whether sequelize#Sequelize runs |
+| 43 | `SEQUELIZE-005` | [agents/src/dbModels/sequelize.ts:56](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L56) | A condition decides whether sequelize#Sequelize runs |
+| 44 | `SEQUELIZE-005` | [agents/src/dbModels/sequelize.ts:85](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L85) | A condition decides whether sequelize#Sequelize runs |
+| 45 | `SEQUELIZE-005` | [projects/ecasEric/webApi/dist/src/models/index.js:14](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L14) | A condition decides whether sequelize#Sequelize runs |
+| 46 | `SEQUELIZE-005` | [projects/ecasEric/webApi/dist/src/models/index.js:21](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L21) | A condition decides whether sequelize#Sequelize runs |
+| 47 | `SEQUELIZE-005` | [projects/ecasEric/webApi/src/models/index.ts:18](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L18) | A condition decides whether sequelize#Sequelize runs |
+| 48 | `SEQUELIZE-005` | [projects/ecasEric/webApi/src/models/index.ts:24](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L24) | A condition decides whether sequelize#Sequelize runs |
+| 49 | `SEQUELIZE-009` | [agents/src/dbModels/sequelize.ts:48](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L48) | A condition decides whether sequelize#Sequelize runs |
+| 50 | `SEQUELIZE-009` | [agents/src/dbModels/sequelize.ts:56](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L56) | A condition decides whether sequelize#Sequelize runs |
+| 51 | `SEQUELIZE-009` | [agents/src/dbModels/sequelize.ts:85](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L85) | A condition decides whether sequelize#Sequelize runs |
+| 52 | `SEQUELIZE-009` | [projects/ecasEric/webApi/dist/src/models/index.js:14](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L14) | A condition decides whether sequelize#Sequelize runs |
+| 53 | `SEQUELIZE-009` | [projects/ecasEric/webApi/dist/src/models/index.js:21](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L21) | A condition decides whether sequelize#Sequelize runs |
+| 54 | `SEQUELIZE-009` | [projects/ecasEric/webApi/src/models/index.ts:18](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L18) | A condition decides whether sequelize#Sequelize runs |
+| 55 | `SEQUELIZE-009` | [projects/ecasEric/webApi/src/models/index.ts:24](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L24) | A condition decides whether sequelize#Sequelize runs |
+| 56 | `SEQUELIZE-010` | [agents/src/dbModels/sequelize.ts:48](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L48) | A condition decides whether sequelize#Sequelize runs |
+| 57 | `SEQUELIZE-010` | [agents/src/dbModels/sequelize.ts:56](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L56) | A condition decides whether sequelize#Sequelize runs |
+| 58 | `SEQUELIZE-010` | [agents/src/dbModels/sequelize.ts:85](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/agents/src/dbModels/sequelize.ts#L85) | A condition decides whether sequelize#Sequelize runs |
+| 59 | `SEQUELIZE-010` | [projects/ecasEric/webApi/dist/src/models/index.js:14](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L14) | A condition decides whether sequelize#Sequelize runs |
+| 60 | `SEQUELIZE-010` | [projects/ecasEric/webApi/dist/src/models/index.js:21](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/dist/src/models/index.js#L21) | A condition decides whether sequelize#Sequelize runs |
+| 61 | `SEQUELIZE-010` | [projects/ecasEric/webApi/src/models/index.ts:18](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L18) | A condition decides whether sequelize#Sequelize runs |
+| 62 | `SEQUELIZE-010` | [projects/ecasEric/webApi/src/models/index.ts:24](https://github.com/CitizensFoundation/policy-synth/blob/54a4db4d035bee94aa81778eec718fd94840b371/projects/ecasEric/webApi/src/models/index.ts#L24) | A condition decides whether sequelize#Sequelize runs |
 
 </details>
 
@@ -239,7 +240,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CitizensFoundation/policy-synth.git

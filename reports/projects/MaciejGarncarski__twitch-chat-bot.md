@@ -6,8 +6,8 @@ The scan reported no problems. 55 of the 357 checks stayed open.
 |---|---|
 | Project | [MaciejGarncarski/twitch-chat-bot](https://github.com/MaciejGarncarski/twitch-chat-bot) |
 | Commit | [`d6ac73e`](https://github.com/MaciejGarncarski/twitch-chat-bot/tree/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 185 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 55 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | **Total** | **55** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-DOM-001` | [frontend/src/main.tsx:32](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/main.tsx#L32) | Unresolved argument of react-dom/client#default.createRoot |
+| 1 | `REACT-DOM-001` | [frontend/src/main.tsx:32](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/main.tsx#L32) | A condition decides whether react-dom/client#default.createRoot runs |
 | 2 | `TQ-QUERY-001` | [frontend/src/features/auth/hooks/use-auth.ts:21](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/features/auth/hooks/use-auth.ts#L21) | Unresolved argument of @tanstack/react-query#useQuery |
 | 3 | `TQ-QUERY-001` | [frontend/src/features/backup-playlist/hooks/use-backup-playlist.ts:44](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/features/backup-playlist/hooks/use-backup-playlist.ts#L44) | Unresolved argument of @tanstack/react-query#useQuery |
 | 4 | `TQ-QUERY-001` | [frontend/src/features/player/hooks/use-chat-connection.ts:14](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/features/player/hooks/use-chat-connection.ts#L14) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -83,18 +84,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 41 | `TQ-QUERY-019` | [frontend/src/features/queue/hooks/use-queue.ts:14](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/features/queue/hooks/use-queue.ts#L14) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
 | 42 | `TQ-ROUTER-004` | [frontend/src/main.tsx:13](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/main.tsx#L13) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 43 | `TQ-ROUTER-005` | [frontend/src/main.tsx:36](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/frontend/src/main.tsx#L36) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 44 | `ZOD-031` | [backend/src/config/env.ts:16](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L16) | Unresolved argument of zod#z.array |
-| 45 | `ZOD-031` | [backend/src/config/env.ts:20](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L20) | Unresolved argument of zod#z.array |
-| 46 | `ZOD-056` | [backend/src/config/env.ts:9](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L9) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 47 | `ZOD-056` | [backend/src/config/env.ts:9](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L9) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 48 | `ZOD-056` | [backend/src/config/env.ts:12](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L12) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 49 | `ZOD-056` | [backend/src/config/env.ts:17](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L17) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 50 | `ZOD-056` | [backend/src/config/env.ts:21](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L21) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 51 | `ZOD-056` | [backend/src/config/env.ts:21](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L21) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 52 | `ZOD-056` | [backend/src/config/env.ts:22](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L22) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 53 | `ZOD-056` | [backend/src/config/env.ts:22](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L22) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 54 | `ZOD-056` | [backend/src/config/env.ts:31](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L31) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 55 | `ZOD-056` | [backend/src/config/env.ts:31](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L31) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 44 | `ZOD-031` | [backend/src/config/env.ts:16](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L16) | A condition decides whether zod#z.array runs |
+| 45 | `ZOD-031` | [backend/src/config/env.ts:20](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L20) | A condition decides whether zod#z.array runs |
+| 46 | `ZOD-056` | [backend/src/config/env.ts:9](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L9) | A condition decides whether zod#z.string runs |
+| 47 | `ZOD-056` | [backend/src/config/env.ts:9](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L9) | A condition decides whether zod#z.string runs |
+| 48 | `ZOD-056` | [backend/src/config/env.ts:12](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L12) | A condition decides whether zod#z.string runs |
+| 49 | `ZOD-056` | [backend/src/config/env.ts:17](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L17) | A condition decides whether zod#z.string runs |
+| 50 | `ZOD-056` | [backend/src/config/env.ts:21](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L21) | A condition decides whether zod#z.string runs |
+| 51 | `ZOD-056` | [backend/src/config/env.ts:21](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L21) | A condition decides whether zod#z.string runs |
+| 52 | `ZOD-056` | [backend/src/config/env.ts:22](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L22) | A condition decides whether zod#z.string runs |
+| 53 | `ZOD-056` | [backend/src/config/env.ts:22](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L22) | A condition decides whether zod#z.string runs |
+| 54 | `ZOD-056` | [backend/src/config/env.ts:31](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L31) | A condition decides whether zod#z.string runs |
+| 55 | `ZOD-056` | [backend/src/config/env.ts:31](https://github.com/MaciejGarncarski/twitch-chat-bot/blob/d6ac73e56a2133a84b35ea37f64a4b2ab1ad5d3c/backend/src/config/env.ts#L31) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -188,7 +189,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MaciejGarncarski/twitch-chat-bot.git

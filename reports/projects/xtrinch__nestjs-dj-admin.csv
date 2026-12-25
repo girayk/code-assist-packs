@@ -1369,7 +1369,7 @@ express,EXPRESS-019,Passed,src/admin/services/admin-ui.service.ts,38,
 @nestjs/core,NEST-VALIDATE-002,Not applicable,examples/typeorm-demo-app/src/main.ts,17,
 @nestjs/core,NEST-VALIDATE-002,Not applicable,tests/fixtures/admin-e2e-app.ts,686,
 pg,PG-001,Passed,scripts/setup-prisma-example.mjs,22,
-pg,PG-001,Open,scripts/setup-prisma-example.mjs,25,Unresolved argument of pg#Client
+pg,PG-001,Open,scripts/setup-prisma-example.mjs,25,A condition decides whether pg#Client runs
 pg,PG-001,Passed,tests/adapter-contract.test.ts,708,
 pg,PG-001,Passed,tests/adapter-contract.test.ts,718,
 pg,PG-001,Passed,tests/adapter-contract.test.ts,729,
@@ -1377,7 +1377,7 @@ pg,PG-001,Passed,tests/adapter-contract.test.ts,750,
 pg,PG-001,Passed,tests/adapter-contract.test.ts,763,
 pg,PG-001,Passed,tests/adapter-contract.test.ts,767,
 pg,PG-004,Passed,scripts/setup-prisma-example.mjs,22,
-pg,PG-004,Open,scripts/setup-prisma-example.mjs,25,Unresolved argument of pg#Client
+pg,PG-004,Open,scripts/setup-prisma-example.mjs,25,A condition decides whether pg#Client runs
 pg,PG-004,Open,tests/adapter-contract.test.ts,708,Unresolved condition argument of pg#Client
 pg,PG-004,Open,tests/adapter-contract.test.ts,718,Unresolved condition argument of pg#Client
 pg,PG-004,Open,tests/adapter-contract.test.ts,729,Unresolved condition argument of pg#Client
@@ -1385,10 +1385,15 @@ pg,PG-004,Open,tests/adapter-contract.test.ts,750,Unresolved condition argument 
 pg,PG-004,Passed,tests/adapter-contract.test.ts,763,
 pg,PG-004,Open,tests/adapter-contract.test.ts,767,Unresolved condition argument of pg#Client
 pg,PG-006,Passed,scripts/setup-prisma-example.mjs,22,
-pg,PG-006,Open,scripts/setup-prisma-example.mjs,25,Unresolved argument of pg#Client
+pg,PG-006,Open,scripts/setup-prisma-example.mjs,25,A condition decides whether pg#Client runs
+pg,PG-006,Open,tests/adapter-contract.test.ts,708,Unresolved argument of pg#Client
+pg,PG-006,Open,tests/adapter-contract.test.ts,718,Unresolved argument of pg#Client
+pg,PG-006,Open,tests/adapter-contract.test.ts,729,Unresolved argument of pg#Client
+pg,PG-006,Open,tests/adapter-contract.test.ts,750,Unresolved argument of pg#Client
 pg,PG-006,Passed,tests/adapter-contract.test.ts,763,
+pg,PG-006,Open,tests/adapter-contract.test.ts,767,Unresolved argument of pg#Client
 pg,PG-008,Not applicable,scripts/setup-prisma-example.mjs,22,
-pg,PG-008,Open,scripts/setup-prisma-example.mjs,25,Cannot verify pg#Client text
+pg,PG-008,Open,scripts/setup-prisma-example.mjs,25,A condition decides whether pg#Client runs
 pg,PG-008,Open,tests/adapter-contract.test.ts,708,Cannot verify pg#Client text
 pg,PG-008,Open,tests/adapter-contract.test.ts,718,Cannot verify pg#Client text
 pg,PG-008,Open,tests/adapter-contract.test.ts,729,Cannot verify pg#Client text
@@ -1404,7 +1409,7 @@ pg,PG-009,Passed,tests/adapter-contract.test.ts,750,
 pg,PG-009,Passed,tests/adapter-contract.test.ts,763,
 pg,PG-009,Passed,tests/adapter-contract.test.ts,767,
 pg,PG-010,Passed,scripts/setup-prisma-example.mjs,22,
-pg,PG-010,Open,scripts/setup-prisma-example.mjs,25,Unresolved argument of pg#Client
+pg,PG-010,Open,scripts/setup-prisma-example.mjs,25,A condition decides whether pg#Client runs
 pg,PG-010,Open,tests/adapter-contract.test.ts,708,Unresolved condition argument of pg#Client
 pg,PG-010,Open,tests/adapter-contract.test.ts,718,Unresolved condition argument of pg#Client
 pg,PG-010,Open,tests/adapter-contract.test.ts,729,Unresolved condition argument of pg#Client
@@ -1610,8 +1615,3 @@ zod,ZOD-056,Passed,tests/zod-schema-provider.test.ts,19,
 zod,ZOD-056,Passed,tests/zod-schema-provider.test.ts,25,
 zod,ZOD-056,Passed,tests/zod-schema-provider.test.ts,155,
 zod,ZOD-056,Passed,tests/zod-schema-provider.test.ts,160,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

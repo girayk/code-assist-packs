@@ -1,26 +1,26 @@
 # KoZsombat/money-management-app
 
-The scan reported no problems. 108 of the 559 checks stayed open.
+The scan reported no problems. 108 of the 557 checks stayed open.
 
 | | |
 |---|---|
 | Project | [KoZsombat/money-management-app](https://github.com/KoZsombat/money-management-app) |
 | Commit | [`d32c11c`](https://github.com/KoZsombat/money-management-app/tree/d32c11ce8a0b9a51dde287203c9e54f01f5c6763) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 121 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 559 checks. A check is one rule applied to one place in the code.
+Code Assist made 557 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 434 | The code follows the rule |
+| Passed | 432 | The code follows the rule |
 | Open | 108 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 17 | The rule does not concern this place or the installed version |
-| **Total** | **559** | |
+| **Total** | **557** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -167,9 +167,9 @@ The following table lists the libraries in this project that have a rule pack.
 | `drizzle-orm` | 0.45.4 | 0 | 14 | 4 | 0 |
 | `helmet` | 8.3.0 | 0 | 0 | 0 | 14 |
 | `@vitejs/plugin-react` | 6.3.0 | 0 | 5 | 0 | 1 |
-| `i18next` | 27.2.10 | 0 | 4 | 1 | 0 |
 | `@nestjs/config` | 12.1.1 | 0 | 2 | 0 | 1 |
 | `better-auth` | 1.7.29 | 0 | 0 | 3 | 0 |
+| `i18next` | 27.2.10 | 0 | 2 | 1 | 0 |
 | `pg` | 8.23.1 | 0 | 1 | 0 | 1 |
 | `vite` | 8.4.0 | 0 | 1 | 1 | 0 |
 | `@nestjs/cli` | 12.0.15 | 0 | 1 | 0 | 0 |
@@ -177,10 +177,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pino` | 10.4.0 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **434** | **108** | **17** |
+| **Total** | | **0** | **432** | **108** | **17** |
 
 <details>
-<summary>Results by rule (75 rules)</summary>
+<summary>Results by rule (74 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -206,7 +206,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 1 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 2 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 1 | 0 | 0 |
 | [`NEST-CIRC-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L226-L235) | 0 | 2 | 3 | 0 |
 | [`NEST-CIRC-003`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L226-L235) | 0 | 2 | 3 | 0 |
@@ -277,7 +276,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KoZsombat/money-management-app.git

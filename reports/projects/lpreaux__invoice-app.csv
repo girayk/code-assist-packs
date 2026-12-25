@@ -3,8 +3,8 @@ drizzle-orm,DRIZZLE-004,Passed,src/server/db/schema.ts,92,
 drizzle-orm,DRIZZLE-004,Passed,src/server/db/schema.ts,97,
 drizzle-orm,DRIZZLE-004,Passed,src/server/db/schema.ts,111,
 drizzle-orm,DRIZZLE-013,Passed,src/server/db/schema.ts,53,
-mysql2,MYSQL2-002,Open,src/server/db/index.ts,17,Cannot verify mysql2#createPool ssl
-mysql2,MYSQL2-003,Open,src/server/db/index.ts,17,Cannot verify mysql2#createPool maxPreparedStatements
+mysql2,MYSQL2-002,Open,src/server/db/index.ts,17,A condition decides whether mysql2#createPool runs
+mysql2,MYSQL2-003,Open,src/server/db/index.ts,17,A condition decides whether mysql2#createPool runs
 next,NEXT-ACTION-001,Not applicable,drizzle.config.ts,5,
 next,NEXT-ACTION-001,Not applicable,eslint.config.js,10,
 next,NEXT-ACTION-001,Not applicable,next.config.js,18,
@@ -275,21 +275,21 @@ react,REACT-018,Passed,src/hooks/use-mobile.ts,8,
 @trpc/server,TRPC-005,Passed,src/server/api/trpc.ts,41,
 @trpc/server,TRPC-007,Passed,src/server/api/trpc.ts,41,
 @trpc/server,TRPC-009,Open,src/server/api/trpc.ts,41,Cannot verify @trpc/server#initTRPC.context transformer
-@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,164,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,164,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,src/server/api/routers/invoices.ts,211,
-@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,288,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,332,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,367,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,164,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,288,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,332,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/invoices.ts,367,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,164,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,src/server/api/routers/invoices.ts,211,
-@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,288,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,332,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,367,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,164,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,288,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,332,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/invoices.ts,367,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,164,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,src/server/api/routers/invoices.ts,211,
-@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,288,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,332,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,367,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,288,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,332,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/invoices.ts,367,A condition decides whether @trpc/server#TRPCError runs
 zod,ZOD-027,Not applicable,src/server/api/routers/invoices.ts,45,
 zod,ZOD-027,Not applicable,src/server/api/routers/invoices.ts,52,
 zod,ZOD-027,Not applicable,src/server/api/routers/invoices.ts,59,

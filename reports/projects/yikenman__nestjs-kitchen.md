@@ -1,13 +1,13 @@
 # yikenman/nestjs-kitchen
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [yikenman/nestjs-kitchen](https://github.com/yikenman/nestjs-kitchen), "Convenient tools to serve your NextJS application" |
 | Commit | [`a4e6ba9`](https://github.com/yikenman/nestjs-kitchen/tree/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 272 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [yikenman__nestjs-kitchen.csv](yikenman__nestjs-kitchen
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 64 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
 | **Total** | **64** | |
 
 <details>
@@ -62,17 +63,17 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:22](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L22) | Unresolved argument of cookie-parser#default.JSONCookies |
-| 2 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:26](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L26) | Unresolved argument of cookie-parser#default.JSONCookies |
-| 3 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:41](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L41) | Unresolved argument of cookie-parser#default.JSONCookies |
-| 4 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:45](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L45) | Unresolved argument of cookie-parser#default.JSONCookies |
-| 5 | `COOKIE-PARSER-002` | [packages/authz/src/utils/cookie-parsers.ts:23](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L23) | Unresolved argument of cookie-parser#default.signedCookies |
-| 6 | `COOKIE-PARSER-002` | [packages/authz/src/utils/cookie-parsers.ts:42](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L42) | Unresolved argument of cookie-parser#default.signedCookies |
-| 7 | `COOKIE-PARSER-005` | [packages/authz/src/utils/cookie-parsers.ts:23](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L23) | Unresolved argument of cookie-parser#default.signedCookies |
-| 8 | `COOKIE-PARSER-005` | [packages/authz/src/utils/cookie-parsers.ts:42](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L42) | Unresolved argument of cookie-parser#default.signedCookies |
-| 9 | `JWT-001` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Unresolved argument of jsonwebtoken#default.sign |
+| 1 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:22](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L22) | A condition decides whether cookie-parser#default.JSONCookies runs |
+| 2 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:26](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L26) | A condition decides whether cookie-parser#default.JSONCookies runs |
+| 3 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:41](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L41) | A condition decides whether cookie-parser#default.JSONCookies runs |
+| 4 | `COOKIE-PARSER-001` | [packages/authz/src/utils/cookie-parsers.ts:45](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L45) | A condition decides whether cookie-parser#default.JSONCookies runs |
+| 5 | `COOKIE-PARSER-002` | [packages/authz/src/utils/cookie-parsers.ts:23](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L23) | A condition decides whether cookie-parser#default.signedCookies runs |
+| 6 | `COOKIE-PARSER-002` | [packages/authz/src/utils/cookie-parsers.ts:42](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L42) | A condition decides whether cookie-parser#default.signedCookies runs |
+| 7 | `COOKIE-PARSER-005` | [packages/authz/src/utils/cookie-parsers.ts:23](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L23) | A condition decides whether cookie-parser#default.signedCookies runs |
+| 8 | `COOKIE-PARSER-005` | [packages/authz/src/utils/cookie-parsers.ts:42](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/utils/cookie-parsers.ts#L42) | A condition decides whether cookie-parser#default.signedCookies runs |
+| 9 | `JWT-001` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 10 | `JWT-002` | [packages/authz/src/jwt/jwt-authz.service.ts:48](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L48) | Unresolved condition argument of jsonwebtoken#default.sign |
-| 11 | `JWT-002` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Unresolved argument of jsonwebtoken#default.sign |
+| 11 | `JWT-002` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 12 | `JWT-002` | [packages/authz/src/jwt/jwt-authz.service.ts:102](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L102) | Unresolved condition argument of jsonwebtoken#default.sign |
 | 13 | `JWT-003` | [packages/authz/src/jwt/jwt-authz.guard.ts:148](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L148) | Unresolved argument of jsonwebtoken#default.verify |
 | 14 | `JWT-003` | [packages/authz/src/jwt/jwt-authz.guard.ts:227](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L227) | Unresolved argument of jsonwebtoken#default.verify |
@@ -97,30 +98,30 @@ The following table groups the open checks by the reason that Code Assist record
 | 33 | `JWT-004` | [packages/authz/src/jwt/jwt-authz.guard.ts:148](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L148) | Unresolved condition argument of jsonwebtoken#default.verify |
 | 34 | `JWT-004` | [packages/authz/src/jwt/jwt-authz.guard.ts:227](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L227) | Unresolved condition argument of jsonwebtoken#default.verify |
 | 35 | `JWT-006` | [packages/authz/src/jwt/jwt-authz.service.ts:48](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L48) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 36 | `JWT-006` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
+| 36 | `JWT-006` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 37 | `JWT-006` | [packages/authz/src/jwt/jwt-authz.service.ts:102](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L102) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
 | 38 | `JWT-007` | [packages/authz/src/jwt/jwt-authz.service.ts:48](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L48) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 39 | `JWT-007` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
+| 39 | `JWT-007` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 40 | `JWT-007` | [packages/authz/src/jwt/jwt-authz.service.ts:102](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L102) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
 | 41 | `JWT-008` | [packages/authz/src/jwt/jwt-authz.service.ts:48](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L48) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 42 | `JWT-008` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Cannot verify jsonwebtoken#default.sign algorithm |
+| 42 | `JWT-008` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 43 | `JWT-008` | [packages/authz/src/jwt/jwt-authz.service.ts:102](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L102) | Cannot verify jsonwebtoken#default.sign algorithm |
 | 44 | `JWT-009` | [packages/authz/src/jwt/jwt-authz.guard.ts:148](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L148) | Cannot verify jsonwebtoken#default.verify algorithms |
 | 45 | `JWT-009` | [packages/authz/src/jwt/jwt-authz.guard.ts:227](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L227) | Cannot verify jsonwebtoken#default.verify algorithms |
 | 46 | `JWT-010` | [packages/authz/src/jwt/jwt-authz.guard.ts:148](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L148) | Cannot verify jsonwebtoken#default.verify nonce |
 | 47 | `JWT-010` | [packages/authz/src/jwt/jwt-authz.guard.ts:227](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L227) | Cannot verify jsonwebtoken#default.verify nonce |
 | 48 | `JWT-011` | [packages/authz/src/jwt/jwt-authz.service.ts:48](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L48) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 49 | `JWT-011` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Cannot verify jsonwebtoken#default.sign noTimestamp |
+| 49 | `JWT-011` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 50 | `JWT-011` | [packages/authz/src/jwt/jwt-authz.service.ts:102](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L102) | Cannot verify jsonwebtoken#default.sign noTimestamp |
 | 51 | `JWT-012` | [packages/authz/src/jwt/jwt-authz.service.ts:48](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L48) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 52 | `JWT-012` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
+| 52 | `JWT-012` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 53 | `JWT-012` | [packages/authz/src/jwt/jwt-authz.service.ts:102](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L102) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
 | 54 | `JWT-013` | [packages/authz/src/jwt/jwt-authz.guard.ts:148](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L148) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
 | 55 | `JWT-013` | [packages/authz/src/jwt/jwt-authz.guard.ts:227](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L227) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
 | 56 | `JWT-014` | [packages/authz/src/jwt/jwt-authz.guard.ts:148](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L148) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
 | 57 | `JWT-014` | [packages/authz/src/jwt/jwt-authz.guard.ts:227](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L227) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
 | 58 | `JWT-015` | [packages/authz/src/jwt/jwt-authz.service.ts:48](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L48) | Cannot verify jsonwebtoken#default.sign header |
-| 59 | `JWT-015` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | Cannot verify jsonwebtoken#default.sign header |
+| 59 | `JWT-015` | [packages/authz/src/jwt/jwt-authz.service.ts:51](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L51) | A condition decides whether jsonwebtoken#default.sign runs |
 | 60 | `JWT-015` | [packages/authz/src/jwt/jwt-authz.service.ts:102](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.service.ts#L102) | Cannot verify jsonwebtoken#default.sign header |
 | 61 | `JWT-016` | [packages/authz/src/jwt/jwt-authz.guard.ts:148](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L148) | Cannot verify jsonwebtoken#default.verify algorithms |
 | 62 | `JWT-016` | [packages/authz/src/jwt/jwt-authz.guard.ts:227](https://github.com/yikenman/nestjs-kitchen/blob/a4e6ba92b1a25ebc6fffb7a02cdcf3600c1bc2b8/packages/authz/src/jwt/jwt-authz.guard.ts#L227) | Cannot verify jsonwebtoken#default.verify algorithms |
@@ -208,7 +209,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/yikenman/nestjs-kitchen.git

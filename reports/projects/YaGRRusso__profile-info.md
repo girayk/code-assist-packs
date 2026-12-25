@@ -6,8 +6,8 @@ The scan reported no problems. 107 of the 1,813 checks stayed open.
 |---|---|
 | Project | [YaGRRusso/profile-info](https://github.com/YaGRRusso/profile-info) |
 | Commit | [`62a8f58`](https://github.com/YaGRRusso/profile-info/tree/62a8f584299a99eb07c78f4cf3200d13ba56b148) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 611 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 1,813 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 661 | The code follows the rule |
+| Passed | 660 | The code follows the rule |
 | Open | 107 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,045 | The rule does not concern this place or the installed version |
+| Not applicable | 1,046 | The rule does not concern this place or the installed version |
 | **Total** | **1,813** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 95 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 93 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **107** | |
 
 <details>
@@ -55,8 +55,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `NEST-THROTTLE-001` | [apps/api/src/app.module.ts:43](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/api/src/app.module.ts#L43) | Unresolved numeric registration |
 | 13 | `REACT-013` | [apps/admin/src/hooks/custom/use-media-query.ts:18](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/hooks/custom/use-media-query.ts#L18) | Unresolved argument of react#useSyncExternalStore |
 | 14 | `REACT-014` | [apps/admin/src/hooks/custom/use-media-query.ts:18](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/hooks/custom/use-media-query.ts#L18) | Unresolved argument of react#useSyncExternalStore |
-| 15 | `REACT-DOM-001` | [apps/admin/src/main.tsx:69](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/main.tsx#L69) | Unresolved argument of react-dom/client#default.createRoot |
-| 16 | `TQ-FORM-016` | [apps/admin/src/forms/organization.tsx:243](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/forms/organization.tsx#L243) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
+| 15 | `REACT-DOM-001` | [apps/admin/src/main.tsx:69](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/main.tsx#L69) | A condition decides whether react-dom/client#default.createRoot runs |
+| 16 | `TQ-FORM-016` | [apps/admin/src/forms/organization.tsx:243](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/forms/organization.tsx#L243) | A condition decides whether @tanstack/react-form#useForm runs |
 | 17 | `TQ-QUERY-002` | [apps/admin/src/main.tsx:72](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/main.tsx#L72) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 18 | `TQ-QUERY-006` | [apps/admin/src/hooks/queries/api-tokens.ts:60](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/hooks/queries/api-tokens.ts#L60) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
 | 19 | `TQ-QUERY-006` | [apps/admin/src/hooks/queries/auth.ts:50](https://github.com/YaGRRusso/profile-info/blob/62a8f584299a99eb07c78f4cf3200d13ba56b148/apps/admin/src/hooks/queries/auth.ts#L50) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -171,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/event-emitter` | 3.1.0 | 0 | 0 | 0 | 17 |
 | `@nestjs/throttler` | 6.5.0 | 0 | 3 | 12 | 0 |
 | `@tanstack/react-router` | 1.170.18 | 0 | 9 | 3 | 0 |
-| `@vitejs/plugin-react` | 6.0.4 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.4 | 0 | 5 | 0 | 2 |
 | `zustand` | 5.0.14 | 0 | 7 | 0 | 0 |
 | `@nestjs/config` | 4.0.4 | 0 | 0 | 0 | 6 |
 | `@nestjs/cache-manager` | 3.1.3 | 0 | 0 | 0 | 4 |
@@ -189,7 +189,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/terminus` | 11.1.1 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **661** | **107** | **1,045** |
+| **Total** | | **0** | **660** | **107** | **1,046** |
 
 <details>
 <summary>Results by rule (110 rules)</summary>
@@ -295,7 +295,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZOD-015`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794) | 0 | 6 | 0 | 0 |
@@ -324,7 +324,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/YaGRRusso/profile-info.git

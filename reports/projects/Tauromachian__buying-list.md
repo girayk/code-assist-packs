@@ -1,26 +1,26 @@
 # Tauromachian/buying-list
 
-The scan reported no problems. 59 of the 601 checks stayed open.
+The scan reported no problems. 59 of the 591 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Tauromachian/buying-list](https://github.com/Tauromachian/buying-list) |
 | Commit | [`be6f22f`](https://github.com/Tauromachian/buying-list/tree/be6f22f776504b592934670632288361a672919d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 61 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 601 checks. A check is one rule applied to one place in the code.
+Code Assist made 591 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 173 | The code follows the rule |
 | Open | 59 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 369 | The rule does not concern this place or the installed version |
-| **Total** | **601** | |
+| Not applicable | 359 | The rule does not concern this place or the installed version |
+| **Total** | **591** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -34,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 20 | Another function builds it. |
 | The call cannot be followed | 20 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
 | **Total** | **59** | |
 
 <details>
@@ -45,18 +46,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `JWT-002` | [utils/jwt.ts:26](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/utils/jwt.ts#L26) | Unresolved argument of jsonwebtoken#default.sign |
 | 2 | `JWT-003` | [app/api/auth/logout/route.ts:21](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/app/api/auth/logout/route.ts#L21) | Unresolved argument of jsonwebtoken#default.verify |
 | 3 | `JWT-003` | [app/api/auth/refresh/route.tsx:29](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/app/api/auth/refresh/route.tsx#L29) | Unresolved argument of jsonwebtoken#default.verify |
-| 4 | `JWT-003` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Unresolved argument of jsonwebtoken#verify |
+| 4 | `JWT-003` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
 | 5 | `JWT-003` | [utils/jwt.ts:49](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/utils/jwt.ts#L49) | Unresolved argument of jsonwebtoken#default.verify |
 | 6 | `JWT-004` | [app/api/auth/logout/route.ts:21](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/app/api/auth/logout/route.ts#L21) | Unresolved argument of jsonwebtoken#default.verify |
 | 7 | `JWT-004` | [app/api/auth/refresh/route.tsx:29](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/app/api/auth/refresh/route.tsx#L29) | Unresolved argument of jsonwebtoken#default.verify |
-| 8 | `JWT-004` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Unresolved argument of jsonwebtoken#verify |
+| 8 | `JWT-004` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
 | 9 | `JWT-004` | [utils/jwt.ts:49](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/utils/jwt.ts#L49) | Unresolved argument of jsonwebtoken#default.verify |
-| 10 | `JWT-009` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Cannot verify jsonwebtoken#verify algorithms |
-| 11 | `JWT-010` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Cannot verify jsonwebtoken#verify nonce |
-| 12 | `JWT-013` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Cannot verify jsonwebtoken#verify clockTimestamp |
-| 13 | `JWT-014` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes |
-| 14 | `JWT-016` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Cannot verify jsonwebtoken#verify algorithms |
-| 15 | `JWT-017` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore |
+| 10 | `JWT-009` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
+| 11 | `JWT-010` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
+| 12 | `JWT-013` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
+| 13 | `JWT-014` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
+| 14 | `JWT-016` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
+| 15 | `JWT-017` | [proxy.ts:30](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/proxy.ts#L30) | A condition decides whether jsonwebtoken#verify runs |
 | 16 | `NEXT-HANDLER-001` | [app/api/auth/login/route.ts:21](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/app/api/auth/login/route.ts#L21) | Unresolved result flow for POST |
 | 17 | `NEXT-HANDLER-001` | [app/api/auth/logout/route.ts:14](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/app/api/auth/logout/route.ts#L14) | Unresolved result flow for POST |
 | 18 | `NEXT-HANDLER-001` | [app/api/auth/refresh/route.tsx:21](https://github.com/Tauromachian/buying-list/blob/be6f22f776504b592934670632288361a672919d/app/api/auth/refresh/route.tsx#L21) | Unresolved result flow for POST |
@@ -111,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.3.8 | 0 | 74 | 42 | 271 |
-| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 83 |
+| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 73 |
 | `@tanstack/react-query` | 5.107.1 | 0 | 40 | 1 | 0 |
 | `jsonwebtoken` | 9.0.3 | 0 | 10 | 15 | 15 |
 | `zod` | 4.6.7 | 0 | 25 | 0 | 0 |
@@ -120,10 +121,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.8 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **173** | **59** | **369** |
+| **Total** | | **0** | **173** | **59** | **359** |
 
 <details>
-<summary>Results by rule (67 rules)</summary>
+<summary>Results by rule (66 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -132,7 +133,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 57 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 5 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 10 |
 | [`JWT-001`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141) | 0 | 1 | 0 | 0 |
 | [`JWT-002`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112) | 0 | 0 | 1 | 0 |
 | [`JWT-003`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65) | 0 | 0 | 4 | 0 |
@@ -212,7 +212,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Tauromachian/buying-list.git

@@ -1,13 +1,13 @@
 # grayhex/cola
 
-The scan reported 11 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 2,384 of the 16,290 checks stayed open.
 
 | | |
 |---|---|
 | Project | [grayhex/cola](https://github.com/grayhex/cola) |
 | Commit | [`0c8774d`](https://github.com/grayhex/cola/tree/0c8774d4ec5e187ae408dbdfb6ef40a7e91fdfd2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,207 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 16,290 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 11 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 6,102 | The code follows the rule |
-| Open | 2,373 | The source does not show enough to decide, so nothing is reported |
+| Open | 2,384 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 7,804 | The rule does not concern this place or the installed version |
 | **Total** | **16,290** | |
 
@@ -26,37 +26,21 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [grayhex__cola.csv.gz](grayhex__cola.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 11 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 993 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 827 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 624 | Another function builds it. |
 | The call cannot be followed | 554 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 177 | It is added in a way that the source does not show completely. |
 | The code may not run | 152 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 50 | It comes from other components or from a condition. |
-| **Total** | **2,373** | |
+| **Total** | **2,384** | |
 
-To see all 2,373 open checks, filter [grayhex__cola.csv.gz](grayhex__cola.csv.gz) by the outcome `Open`.
+To see all 2,384 open checks, filter [grayhex__cola.csv.gz](grayhex__cola.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -65,7 +49,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.3.6 | 0 | 900 | 1,447 | 7,209 |
-| `pg` | 8.23.0 | 11 | 3,121 | 863 | 464 |
+| `pg` | 8.23.0 | 0 | 3,121 | 874 | 464 |
 | `zod` | 4.6.5 | 0 | 1,348 | 11 | 0 |
 | `react` | 19.3.0 | 0 | 645 | 5 | 0 |
 | `pino` | 10.3.1 | 0 | 67 | 7 | 101 |
@@ -73,7 +57,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.0.2 | 0 | 14 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 5 | 0 |
 | `nodemailer` | 10.0.12 | 0 | 1 | 0 | 0 |
-| **Total** | | **11** | **6,102** | **2,373** | **7,804** |
+| **Total** | | **0** | **6,102** | **2,384** | **7,804** |
 
 <details>
 <summary>Results by rule (96 rules)</summary>
@@ -123,7 +107,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 2 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 168 | 71 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 214 | 71 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 11 | 379 | 134 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 379 | 145 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 145 | 379 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 524 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 379 | 145 | 0 |
@@ -192,7 +176,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/grayhex/cola.git

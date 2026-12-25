@@ -1,13 +1,13 @@
 # timgit/pg-boss
 
-The scan reported 22 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 803 of the 3,406 checks stayed open.
 
 | | |
 |---|---|
 | Project | [timgit/pg-boss](https://github.com/timgit/pg-boss), "Queueing jobs in Postgres from Node.js like a boss" |
 | Commit | [`6d6e49e`](https://github.com/timgit/pg-boss/tree/6d6e49e54470d79cdcad552fc68b75478821dd02) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 446 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 3,406 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 22 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 2,303 | The code follows the rule |
-| Open | 781 | The source does not show enough to decide, so nothing is reported |
+| Open | 803 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 300 | The rule does not concern this place or the installed version |
 | **Total** | **3,406** | |
 
@@ -26,33 +26,17 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [timgit__pg-boss.csv.gz](timgit__pg-boss.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 22 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 781 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **781** | |
+| A value cannot be read with certainty | 794 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
+| **Total** | **803** | |
 
-To see all 781 open checks, filter [timgit__pg-boss.csv.gz](timgit__pg-boss.csv.gz) by the outcome `Open`.
+To see all 803 open checks, filter [timgit__pg-boss.csv.gz](timgit__pg-boss.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -60,7 +44,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 22 | 495 | 762 | 50 |
+| `pg` | 8.23.1 | 0 | 495 | 784 | 50 |
 | `@testing-library/react` | 16.3.3 | 0 | 662 | 0 | 216 |
 | `zod` | 4.6.7 | 0 | 417 | 0 | 0 |
 | `@testing-library/user-event` | 14.6.15 | 0 | 340 | 0 | 0 |
@@ -76,7 +60,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.4.4 | 0 | 2 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **22** | **2,303** | **781** | **300** |
+| **Total** | | **0** | **2,303** | **803** | **300** |
 
 <details>
 <summary>Results by rule (98 rules)</summary>
@@ -96,7 +80,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 2 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 132 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 9 | 10 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 22 | 2 | 129 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 151 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 151 | 2 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 149 | 0 | 4 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 2 | 151 | 0 |
@@ -199,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/timgit/pg-boss.git

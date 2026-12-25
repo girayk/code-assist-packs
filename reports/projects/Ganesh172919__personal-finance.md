@@ -6,8 +6,8 @@ The scan reported no problems. 332 of the 12,990 checks stayed open.
 |---|---|
 | Project | [Ganesh172919/personal-finance](https://github.com/Ganesh172919/personal-finance) |
 | Commit | [`07a9ea0`](https://github.com/Ganesh172919/personal-finance/tree/07a9ea0705a61a8b320ff010e82805520947836b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 798 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 332 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 303 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 29 | It is added in a way that the source does not show completely. |
 | **Total** | **332** | |
 
 To see all 332 open checks, filter [Ganesh172919__personal-finance.csv.gz](Ganesh172919__personal-finance.csv.gz) by the outcome `Open`.
@@ -278,7 +279,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Ganesh172919/personal-finance.git

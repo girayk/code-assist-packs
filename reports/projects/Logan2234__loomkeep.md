@@ -6,8 +6,8 @@ The scan reported no problems. 234 of the 9,396 checks stayed open.
 |---|---|
 | Project | [Logan2234/loomkeep](https://github.com/Logan2234/loomkeep), "Personal tracker for everything you watch, play, read and listen to — series, movies, anime, games, books and albums, with more on the way — hosted or self-hosted, open-core." |
 | Commit | [`e879160`](https://github.com/Logan2234/loomkeep/tree/e879160f6d80868fcbefe3c94f05f293c9ccd8f2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,431 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 187 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 32 | It is added in a way that the source does not show completely. |
-| An export or result cannot be read | 14 | Another function builds it. |
+| A value cannot be read with certainty | 177 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 41 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 15 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **234** | |
 
@@ -203,19 +203,19 @@ The following table groups the open checks by the reason that Code Assist record
 | 158 | `NEST-WS-006` | [apps/api/src/events/events.gateway.ts:266](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/events/events.gateway.ts#L266) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
 | 159 | `NEST-WS-006` | [apps/api/src/events/events.gateway.ts:280](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/events/events.gateway.ts#L280) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
 | 160 | `NEST-WS-006` | [apps/api/src/events/events.gateway.ts:290](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/events/events.gateway.ts#L290) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
-| 161 | `NODEMAILER-002` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | Unresolved argument of nodemailer#default.createTransport |
+| 161 | `NODEMAILER-002` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | A condition decides whether nodemailer#default.createTransport runs |
 | 162 | `NODEMAILER-003` | [apps/api/src/mail/mail.service.ts:143](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L143) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 163 | `NODEMAILER-003` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | Cannot verify nodemailer#default.createTransport SES.ses |
+| 163 | `NODEMAILER-003` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | A condition decides whether nodemailer#default.createTransport runs |
 | 164 | `NODEMAILER-004` | [apps/api/src/mail/mail.service.ts:143](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L143) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 165 | `NODEMAILER-004` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | Cannot verify nodemailer#default.createTransport SES.sesClient |
+| 165 | `NODEMAILER-004` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | A condition decides whether nodemailer#default.createTransport runs |
 | 166 | `NODEMAILER-007` | [apps/api/src/mail/mail.service.ts:143](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L143) | Cannot verify nodemailer#default.createTransport pool |
-| 167 | `NODEMAILER-007` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | Cannot verify nodemailer#default.createTransport pool |
+| 167 | `NODEMAILER-007` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | A condition decides whether nodemailer#default.createTransport runs |
 | 168 | `NODEMAILER-008` | [apps/api/src/mail/mail.service.ts:143](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L143) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 169 | `NODEMAILER-008` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
+| 169 | `NODEMAILER-008` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | A condition decides whether nodemailer#default.createTransport runs |
 | 170 | `NODEMAILER-009` | [apps/api/src/mail/mail.service.ts:143](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L143) | Cannot verify nodemailer#default.createTransport secure |
-| 171 | `NODEMAILER-009` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | Cannot verify nodemailer#default.createTransport secure |
+| 171 | `NODEMAILER-009` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | A condition decides whether nodemailer#default.createTransport runs |
 | 172 | `NODEMAILER-010` | [apps/api/src/mail/mail.service.ts:143](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L143) | Cannot verify nodemailer#default.createTransport tls |
-| 173 | `NODEMAILER-010` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | Cannot verify nodemailer#default.createTransport tls |
+| 173 | `NODEMAILER-010` | [apps/api/src/mail/mail.service.ts:366](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/mail/mail.service.ts#L366) | A condition decides whether nodemailer#default.createTransport runs |
 | 174 | `PG-002` | [apps/api/src/music/providers/local-musicbrainz.catalog.ts:92](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/music/providers/local-musicbrainz.catalog.ts#L92) | Unresolved argument of pg#Pool |
 | 175 | `PG-002` | [apps/api/src/music/providers/local-musicbrainz.catalog.ts:118](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/music/providers/local-musicbrainz.catalog.ts#L118) | Unresolved argument of pg#Pool |
 | 176 | `PG-002` | [apps/api/src/music/providers/local-musicbrainz.catalog.ts:135](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/music/providers/local-musicbrainz.catalog.ts#L135) | Unresolved argument of pg#Pool |
@@ -270,9 +270,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 225 | `PG-019` | [apps/api/src/music/providers/local-musicbrainz.catalog.ts:230](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/music/providers/local-musicbrainz.catalog.ts#L230) | Unresolved argument of pg#Pool |
 | 226 | `PG-019` | [apps/api/src/music/providers/local-musicbrainz.catalog.ts:285](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/music/providers/local-musicbrainz.catalog.ts#L285) | Unresolved argument of pg#Pool |
 | 227 | `PG-019` | [apps/api/src/music/providers/local-musicbrainz.catalog.ts:331](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/music/providers/local-musicbrainz.catalog.ts#L331) | Unresolved argument of pg#Pool |
-| 228 | `SENTRY-NODE-007` | [apps/api/src/instrument.ts:13](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/instrument.ts#L13) | Cannot verify @sentry/node#init sendDefaultPii, skipOpenTelemetrySetup, enableLogs, enableMetrics |
-| 229 | `SVELTEKIT-013` | [apps/web/src/lib/profile/scan-profile.ts:34](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/web/src/lib/profile/scan-profile.ts#L34) | Cannot verify $app/navigation#goto keepFocus, noScroll |
-| 230 | `SVELTEKIT-014` | [apps/web/src/lib/profile/scan-profile.ts:34](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/web/src/lib/profile/scan-profile.ts#L34) | Cannot verify $app/navigation#goto replaceState, invalidateAll |
+| 228 | `SENTRY-NODE-007` | [apps/api/src/instrument.ts:13](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/api/src/instrument.ts#L13) | A condition decides whether @sentry/node#init runs |
+| 229 | `SVELTEKIT-013` | [apps/web/src/lib/profile/scan-profile.ts:34](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/web/src/lib/profile/scan-profile.ts#L34) | A condition decides whether $app/navigation#goto runs |
+| 230 | `SVELTEKIT-014` | [apps/web/src/lib/profile/scan-profile.ts:34](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/web/src/lib/profile/scan-profile.ts#L34) | A condition decides whether $app/navigation#goto runs |
 | 231 | `TLUE-027` | [apps/web/src/lib/library/LibraryBrowser.svelte.spec.ts:145](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/web/src/lib/library/LibraryBrowser.svelte.spec.ts#L145) | Cannot verify @testing-library/user-event#default.setup skipPointerEventsCheck |
 | 232 | `TLUE-027` | [apps/web/src/routes/(auth)/login/page.svelte.spec.ts:77](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/web/src/routes/%28auth%29/login/page.svelte.spec.ts#L77) | Cannot verify @testing-library/user-event#default.setup skipPointerEventsCheck |
 | 233 | `TLUE-028` | [apps/web/src/lib/library/LibraryBrowser.svelte.spec.ts:145](https://github.com/Logan2234/loomkeep/blob/e879160f6d80868fcbefe3c94f05f293c9ccd8f2/apps/web/src/lib/library/LibraryBrowser.svelte.spec.ts#L145) | Unresolved argument of @testing-library/user-event#default.setup |
@@ -449,7 +449,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Logan2234/loomkeep.git

@@ -6,8 +6,8 @@ The scan reported no problems. 65 of the 513 checks stayed open.
 |---|---|
 | Project | [fidlabs/fpv-indexer](https://github.com/fidlabs/fpv-indexer) |
 | Commit | [`4d17a23`](https://github.com/fidlabs/fpv-indexer/tree/4d17a230fc3cf918b2271a905650e32cd077866c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 51 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 18 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 19 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 12 | Another function builds it. |
 | **Total** | **65** | |
 
@@ -42,7 +42,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `KYSELY-006` | [src/services/indexer-orchestrator.service.ts:374](https://github.com/fidlabs/fpv-indexer/blob/4d17a230fc3cf918b2271a905650e32cd077866c/src/services/indexer-orchestrator.service.ts#L374) | Unresolved argument of kysely#Kysely.transaction |
+| 1 | `KYSELY-006` | [src/services/indexer-orchestrator.service.ts:374](https://github.com/fidlabs/fpv-indexer/blob/4d17a230fc3cf918b2271a905650e32cd077866c/src/services/indexer-orchestrator.service.ts#L374) | A condition decides whether kysely#Kysely.transaction runs |
 | 2 | `NEST-ASYNC-CONTEXT-001` | [src/services/rpc-metrics-context.service.ts:10](https://github.com/fidlabs/fpv-indexer/blob/4d17a230fc3cf918b2271a905650e32cd077866c/src/services/rpc-metrics-context.service.ts#L10) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
 | 3 | `NEST-DI-001` | [src/lib/filecoin-client.ts:122](https://github.com/fidlabs/fpv-indexer/blob/4d17a230fc3cf918b2271a905650e32cd077866c/src/lib/filecoin-client.ts#L122) | unavailable value ConfigService at src/lib/filecoin-client.ts:122 |
 | 4 | `NEST-DI-001` | [src/lib/filecoin-client.ts:139](https://github.com/fidlabs/fpv-indexer/blob/4d17a230fc3cf918b2271a905650e32cd077866c/src/lib/filecoin-client.ts#L139) | unavailable value ConfigService at src/lib/filecoin-client.ts:139 |
@@ -194,7 +194,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fidlabs/fpv-indexer.git

@@ -1,13 +1,13 @@
 # InahJoer/DataNexus
 
-The scan reported 24 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 224 of the 1,897 checks stayed open.
 
 | | |
 |---|---|
 | Project | [InahJoer/DataNexus](https://github.com/InahJoer/DataNexus) |
 | Commit | [`d506cd9`](https://github.com/InahJoer/DataNexus/tree/d506cd9c5f7031504acf4309a83a3e97e863278b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 370 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 1,897 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 24 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,088 | The code follows the rule |
-| Open | 200 | The source does not show enough to decide, so nothing is reported |
+| Open | 224 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 585 | The rule does not concern this place or the installed version |
 | **Total** | **1,897** | |
 
@@ -26,37 +26,20 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [InahJoer__DataNexus.csv](InahJoer__DataNexus.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 24 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 136 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 38 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 153 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 45 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 22 | Another function builds it. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **200** | |
+| **Total** | **224** | |
 
 <details>
-<summary>All 200 open checks</summary>
+<summary>All 224 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -155,13 +138,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 93 | `NEXT-LINK-001` | [components/app-shell/app-sidebar.tsx:64](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/components/app-shell/app-sidebar.tsx#L64) | Cannot verify next/link#default href, as |
 | 94 | `NEXT-LINK-001` | [components/app-shell/notifications-menu.tsx:83](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/components/app-shell/notifications-menu.tsx#L83) | Cannot verify next/link#default href, as |
 | 95 | `NEXT-LINK-001` | [components/app-shell/status-view.tsx:22](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/components/app-shell/status-view.tsx#L22) | Cannot verify next/link#default href, as |
-| 96 | `NODEMAILER-002` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | Unresolved argument of nodemailer#default.createTransport |
-| 97 | `NODEMAILER-003` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 98 | `NODEMAILER-004` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 99 | `NODEMAILER-007` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | Cannot verify nodemailer#default.createTransport pool |
-| 100 | `NODEMAILER-008` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 101 | `NODEMAILER-009` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | Cannot verify nodemailer#default.createTransport secure |
-| 102 | `NODEMAILER-010` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | Cannot verify nodemailer#default.createTransport tls |
+| 96 | `NODEMAILER-002` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | A condition decides whether nodemailer#default.createTransport runs |
+| 97 | `NODEMAILER-003` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | A condition decides whether nodemailer#default.createTransport runs |
+| 98 | `NODEMAILER-004` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | A condition decides whether nodemailer#default.createTransport runs |
+| 99 | `NODEMAILER-007` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | A condition decides whether nodemailer#default.createTransport runs |
+| 100 | `NODEMAILER-008` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | A condition decides whether nodemailer#default.createTransport runs |
+| 101 | `NODEMAILER-009` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | A condition decides whether nodemailer#default.createTransport runs |
+| 102 | `NODEMAILER-010` | [backend/src/mailer/mail.service.ts:39](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/mailer/mail.service.ts#L39) | A condition decides whether nodemailer#default.createTransport runs |
 | 103 | `PG-001` | [backend/src/connections/testing/postgres-connection-tester.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L32) | Unresolved argument of pg#Client |
 | 104 | `PG-002` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
 | 105 | `PG-002` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
@@ -193,73 +176,97 @@ The following table groups the open checks by the reason that Code Assist record
 | 131 | `PG-005` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
 | 132 | `PG-005` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
 | 133 | `PG-006` | [backend/src/connections/testing/postgres-connection-tester.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L32) | Unresolved argument of pg#Client |
-| 134 | `PG-006` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
-| 135 | `PG-006` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
-| 136 | `PG-008` | [backend/src/connections/testing/postgres-connection-tester.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L32) | Cannot verify pg#Client text |
-| 137 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:77](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L77) | Cannot verify pg#Client text |
-| 138 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:81](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L81) | Cannot verify pg#Client text |
-| 139 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:98](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L98) | Cannot verify pg#Client text |
-| 140 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:115](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L115) | Cannot verify pg#Client text |
-| 141 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L32) | Cannot verify pg#Client text |
-| 142 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:33](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L33) | Cannot verify pg#Client text |
-| 143 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L36) | Cannot verify pg#Client text |
-| 144 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L37) | Cannot verify pg#Client text |
-| 145 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L40) | Cannot verify pg#Client text |
-| 146 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:45](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L45) | Cannot verify pg#Client text |
-| 147 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:100](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L100) | Cannot verify pg#Client text |
-| 148 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:144](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L144) | Cannot verify pg#Client text |
-| 149 | `PG-008` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:31](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L31) | Cannot verify pg#Client text |
-| 150 | `PG-008` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:34](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L34) | Cannot verify pg#Client text |
-| 151 | `PG-008` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L53) | Cannot verify pg#Client text |
-| 152 | `PG-008` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Cannot verify pg#Pool text |
-| 153 | `PG-008` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Cannot verify pg#Pool text |
-| 154 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:35](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L35) | Cannot verify pg#default.Client text |
-| 155 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L36) | Cannot verify pg#default.Client text |
-| 156 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L37) | Cannot verify pg#default.Client text |
-| 157 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L40) | Cannot verify pg#default.Client text |
-| 158 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:49](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L49) | Cannot verify pg#default.Client text |
-| 159 | `PG-008` | [backend/test/e2e/setup.ts:54](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/e2e/setup.ts#L54) | Cannot verify pg#default.Client text |
-| 160 | `PG-008` | [backend/test/excel.e2e-spec.ts:46](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L46) | Cannot verify pg#default.Client text |
-| 161 | `PG-008` | [backend/test/excel.e2e-spec.ts:47](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L47) | Cannot verify pg#default.Client text |
-| 162 | `PG-008` | [backend/test/excel.e2e-spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L53) | Cannot verify pg#default.Client text |
-| 163 | `PG-010` | [backend/src/connections/testing/postgres-connection-tester.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L32) | Unresolved argument of pg#Client |
-| 164 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:77](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L77) | Unresolved condition argument of pg#Client |
-| 165 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:81](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L81) | Unresolved condition argument of pg#Client |
-| 166 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:98](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L98) | Unresolved condition argument of pg#Client |
-| 167 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:115](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L115) | Unresolved condition argument of pg#Client |
-| 168 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L32) | Unresolved condition argument of pg#Client |
-| 169 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:33](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L33) | Unresolved condition argument of pg#Client |
-| 170 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L36) | Unresolved condition argument of pg#Client |
-| 171 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L37) | Unresolved condition argument of pg#Client |
-| 172 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L40) | Unresolved condition argument of pg#Client |
-| 173 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:45](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L45) | Unresolved condition argument of pg#Client |
-| 174 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:100](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L100) | Unresolved condition argument of pg#Client |
-| 175 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:144](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L144) | Unresolved condition argument of pg#Client |
-| 176 | `PG-010` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:31](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L31) | Unresolved condition argument of pg#Client |
-| 177 | `PG-010` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:34](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L34) | Unresolved condition argument of pg#Client |
-| 178 | `PG-010` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L53) | Unresolved condition argument of pg#Client |
-| 179 | `PG-010` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
-| 180 | `PG-010` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
-| 181 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:35](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L35) | Unresolved condition argument of pg#default.Client |
-| 182 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L36) | Unresolved condition argument of pg#default.Client |
-| 183 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L37) | Unresolved condition argument of pg#default.Client |
-| 184 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L40) | Unresolved condition argument of pg#default.Client |
-| 185 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:49](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L49) | Unresolved condition argument of pg#default.Client |
-| 186 | `PG-010` | [backend/test/e2e/setup.ts:54](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/e2e/setup.ts#L54) | Unresolved condition argument of pg#default.Client |
-| 187 | `PG-010` | [backend/test/excel.e2e-spec.ts:46](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L46) | Unresolved condition argument of pg#default.Client |
-| 188 | `PG-010` | [backend/test/excel.e2e-spec.ts:47](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L47) | Unresolved condition argument of pg#default.Client |
-| 189 | `PG-010` | [backend/test/excel.e2e-spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L53) | Unresolved condition argument of pg#default.Client |
-| 190 | `PG-011` | [backend/src/connections/testing/postgres-connection-tester.ts:24](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L24) | Cannot verify pg#Client sslnegotiation |
-| 191 | `PG-011` | [backend/src/data-engine/advanced-filters.integration.spec.ts:66](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L66) | Cannot verify pg#Client sslnegotiation |
-| 192 | `PG-011` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:25](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L25) | Cannot verify pg#Client sslnegotiation |
-| 193 | `PG-011` | [backend/src/data-engine/pool/data-source-pool.integration.spec.ts:21](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pool/data-source-pool.integration.spec.ts#L21) | Cannot verify pg#Client sslnegotiation |
-| 194 | `PG-011` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:20](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L20) | Cannot verify pg#Client sslnegotiation |
-| 195 | `PG-011` | [backend/test/data-flows.e2e-spec.ts:22](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L22) | Cannot verify pg#default.Client sslnegotiation |
-| 196 | `PG-011` | [backend/test/e2e/setup.ts:51](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/e2e/setup.ts#L51) | Cannot verify pg#default.Client sslnegotiation |
-| 197 | `PG-011` | [backend/test/excel.e2e-spec.ts:17](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L17) | Cannot verify pg#default.Client sslnegotiation |
-| 198 | `PG-014` | [backend/src/connections/testing/postgres-connection-tester.ts:24](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L24) | Cannot verify pg#Client ssl |
-| 199 | `PG-019` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
-| 200 | `PG-019` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
+| 134 | `PG-006` | [backend/src/data-engine/advanced-filters.integration.spec.ts:77](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L77) | Unresolved argument of pg#Client |
+| 135 | `PG-006` | [backend/src/data-engine/advanced-filters.integration.spec.ts:81](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L81) | Unresolved argument of pg#Client |
+| 136 | `PG-006` | [backend/src/data-engine/advanced-filters.integration.spec.ts:98](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L98) | Unresolved argument of pg#Client |
+| 137 | `PG-006` | [backend/src/data-engine/advanced-filters.integration.spec.ts:115](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L115) | Unresolved argument of pg#Client |
+| 138 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L32) | Unresolved argument of pg#Client |
+| 139 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:33](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L33) | Unresolved argument of pg#Client |
+| 140 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L36) | Unresolved argument of pg#Client |
+| 141 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L37) | Unresolved argument of pg#Client |
+| 142 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L40) | Unresolved argument of pg#Client |
+| 143 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:45](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L45) | Unresolved argument of pg#Client |
+| 144 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:100](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L100) | Unresolved argument of pg#Client |
+| 145 | `PG-006` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:144](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L144) | Unresolved argument of pg#Client |
+| 146 | `PG-006` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:31](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L31) | Unresolved argument of pg#Client |
+| 147 | `PG-006` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:34](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L34) | Unresolved argument of pg#Client |
+| 148 | `PG-006` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L53) | Unresolved argument of pg#Client |
+| 149 | `PG-006` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
+| 150 | `PG-006` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
+| 151 | `PG-006` | [backend/test/data-flows.e2e-spec.ts:35](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L35) | Unresolved argument of pg#default.Client |
+| 152 | `PG-006` | [backend/test/data-flows.e2e-spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L36) | Unresolved argument of pg#default.Client |
+| 153 | `PG-006` | [backend/test/data-flows.e2e-spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L37) | Unresolved argument of pg#default.Client |
+| 154 | `PG-006` | [backend/test/data-flows.e2e-spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L40) | Unresolved argument of pg#default.Client |
+| 155 | `PG-006` | [backend/test/data-flows.e2e-spec.ts:49](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L49) | Unresolved argument of pg#default.Client |
+| 156 | `PG-006` | [backend/test/e2e/setup.ts:54](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/e2e/setup.ts#L54) | Unresolved argument of pg#default.Client |
+| 157 | `PG-006` | [backend/test/excel.e2e-spec.ts:46](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L46) | Unresolved argument of pg#default.Client |
+| 158 | `PG-006` | [backend/test/excel.e2e-spec.ts:47](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L47) | Unresolved argument of pg#default.Client |
+| 159 | `PG-006` | [backend/test/excel.e2e-spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L53) | Unresolved argument of pg#default.Client |
+| 160 | `PG-008` | [backend/src/connections/testing/postgres-connection-tester.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L32) | Cannot verify pg#Client text |
+| 161 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:77](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L77) | Cannot verify pg#Client text |
+| 162 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:81](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L81) | Cannot verify pg#Client text |
+| 163 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:98](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L98) | Cannot verify pg#Client text |
+| 164 | `PG-008` | [backend/src/data-engine/advanced-filters.integration.spec.ts:115](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L115) | Cannot verify pg#Client text |
+| 165 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L32) | Cannot verify pg#Client text |
+| 166 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:33](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L33) | Cannot verify pg#Client text |
+| 167 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L36) | Cannot verify pg#Client text |
+| 168 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L37) | Cannot verify pg#Client text |
+| 169 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L40) | Cannot verify pg#Client text |
+| 170 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:45](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L45) | Cannot verify pg#Client text |
+| 171 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:100](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L100) | Cannot verify pg#Client text |
+| 172 | `PG-008` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:144](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L144) | Cannot verify pg#Client text |
+| 173 | `PG-008` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:31](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L31) | Cannot verify pg#Client text |
+| 174 | `PG-008` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:34](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L34) | Cannot verify pg#Client text |
+| 175 | `PG-008` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L53) | Cannot verify pg#Client text |
+| 176 | `PG-008` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Cannot verify pg#Pool text |
+| 177 | `PG-008` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Cannot verify pg#Pool text |
+| 178 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:35](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L35) | Cannot verify pg#default.Client text |
+| 179 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L36) | Cannot verify pg#default.Client text |
+| 180 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L37) | Cannot verify pg#default.Client text |
+| 181 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L40) | Cannot verify pg#default.Client text |
+| 182 | `PG-008` | [backend/test/data-flows.e2e-spec.ts:49](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L49) | Cannot verify pg#default.Client text |
+| 183 | `PG-008` | [backend/test/e2e/setup.ts:54](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/e2e/setup.ts#L54) | Cannot verify pg#default.Client text |
+| 184 | `PG-008` | [backend/test/excel.e2e-spec.ts:46](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L46) | Cannot verify pg#default.Client text |
+| 185 | `PG-008` | [backend/test/excel.e2e-spec.ts:47](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L47) | Cannot verify pg#default.Client text |
+| 186 | `PG-008` | [backend/test/excel.e2e-spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L53) | Cannot verify pg#default.Client text |
+| 187 | `PG-010` | [backend/src/connections/testing/postgres-connection-tester.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L32) | Unresolved argument of pg#Client |
+| 188 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:77](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L77) | Unresolved condition argument of pg#Client |
+| 189 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:81](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L81) | Unresolved condition argument of pg#Client |
+| 190 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:98](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L98) | Unresolved condition argument of pg#Client |
+| 191 | `PG-010` | [backend/src/data-engine/advanced-filters.integration.spec.ts:115](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L115) | Unresolved condition argument of pg#Client |
+| 192 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:32](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L32) | Unresolved condition argument of pg#Client |
+| 193 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:33](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L33) | Unresolved condition argument of pg#Client |
+| 194 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L36) | Unresolved condition argument of pg#Client |
+| 195 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L37) | Unresolved condition argument of pg#Client |
+| 196 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L40) | Unresolved condition argument of pg#Client |
+| 197 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:45](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L45) | Unresolved condition argument of pg#Client |
+| 198 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:100](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L100) | Unresolved condition argument of pg#Client |
+| 199 | `PG-010` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:144](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L144) | Unresolved condition argument of pg#Client |
+| 200 | `PG-010` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:31](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L31) | Unresolved condition argument of pg#Client |
+| 201 | `PG-010` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:34](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L34) | Unresolved condition argument of pg#Client |
+| 202 | `PG-010` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L53) | Unresolved condition argument of pg#Client |
+| 203 | `PG-010` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
+| 204 | `PG-010` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
+| 205 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:35](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L35) | Unresolved condition argument of pg#default.Client |
+| 206 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:36](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L36) | Unresolved condition argument of pg#default.Client |
+| 207 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:37](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L37) | Unresolved condition argument of pg#default.Client |
+| 208 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:40](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L40) | Unresolved condition argument of pg#default.Client |
+| 209 | `PG-010` | [backend/test/data-flows.e2e-spec.ts:49](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L49) | Unresolved condition argument of pg#default.Client |
+| 210 | `PG-010` | [backend/test/e2e/setup.ts:54](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/e2e/setup.ts#L54) | Unresolved condition argument of pg#default.Client |
+| 211 | `PG-010` | [backend/test/excel.e2e-spec.ts:46](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L46) | Unresolved condition argument of pg#default.Client |
+| 212 | `PG-010` | [backend/test/excel.e2e-spec.ts:47](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L47) | Unresolved condition argument of pg#default.Client |
+| 213 | `PG-010` | [backend/test/excel.e2e-spec.ts:53](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L53) | Unresolved condition argument of pg#default.Client |
+| 214 | `PG-011` | [backend/src/connections/testing/postgres-connection-tester.ts:24](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L24) | Cannot verify pg#Client sslnegotiation |
+| 215 | `PG-011` | [backend/src/data-engine/advanced-filters.integration.spec.ts:66](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/advanced-filters.integration.spec.ts#L66) | Cannot verify pg#Client sslnegotiation |
+| 216 | `PG-011` | [backend/src/data-engine/pagination/pagination.integration.spec.ts:25](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pagination/pagination.integration.spec.ts#L25) | Cannot verify pg#Client sslnegotiation |
+| 217 | `PG-011` | [backend/src/data-engine/pool/data-source-pool.integration.spec.ts:21](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/pool/data-source-pool.integration.spec.ts#L21) | Cannot verify pg#Client sslnegotiation |
+| 218 | `PG-011` | [backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts:20](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts#L20) | Cannot verify pg#Client sslnegotiation |
+| 219 | `PG-011` | [backend/test/data-flows.e2e-spec.ts:22](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/data-flows.e2e-spec.ts#L22) | Cannot verify pg#default.Client sslnegotiation |
+| 220 | `PG-011` | [backend/test/e2e/setup.ts:51](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/e2e/setup.ts#L51) | Cannot verify pg#default.Client sslnegotiation |
+| 221 | `PG-011` | [backend/test/excel.e2e-spec.ts:17](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/test/excel.e2e-spec.ts#L17) | Cannot verify pg#default.Client sslnegotiation |
+| 222 | `PG-014` | [backend/src/connections/testing/postgres-connection-tester.ts:24](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/connections/testing/postgres-connection-tester.ts#L24) | Cannot verify pg#Client ssl |
+| 223 | `PG-019` | [backend/src/excel-sources/excel-table-store.ts:328](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L328) | Unresolved argument of pg#Pool |
+| 224 | `PG-019` | [backend/src/excel-sources/excel-table-store.ts:347](https://github.com/InahJoer/DataNexus/blob/d506cd9c5f7031504acf4309a83a3e97e863278b/backend/src/excel-sources/excel-table-store.ts#L347) | Unresolved argument of pg#Pool |
 
 </details>
 
@@ -271,7 +278,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 12.4.2 | 0 | 649 | 82 | 0 |
 | `next` | 16.4.3 | 0 | 130 | 3 | 405 |
-| `pg` | 8.23.1 | 24 | 92 | 98 | 20 |
+| `pg` | 8.23.1 | 0 | 92 | 122 | 20 |
 | `react` | 19.3.1 | 0 | 160 | 0 | 0 |
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 116 |
 | `@nestjs/throttler` | 6.7.1 | 0 | 30 | 2 | 0 |
@@ -293,7 +300,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `passport` | 0.7.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **24** | **1,088** | **200** | **585** |
+| **Total** | | **0** | **1,088** | **224** | **585** |
 
 <details>
 <summary>Results by rule (133 rules)</summary>
@@ -402,7 +409,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 0 | 2 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 25 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 0 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 24 | 1 | 3 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 27 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 27 | 1 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 25 | 0 | 3 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 1 | 27 | 0 |
@@ -451,7 +458,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/InahJoer/DataNexus.git

@@ -6,8 +6,8 @@ The scan reported no problems. 44 of the 145 checks stayed open.
 |---|---|
 | Project | [Azure/azure-webpubsub](https://github.com/Azure/azure-webpubsub) |
 | Commit | [`b4a8c27`](https://github.com/Azure/azure-webpubsub/tree/b4a8c272ab285b859d0a796d9afb946d484df938) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 527 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 44 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **44** | |
 
 <details>
@@ -40,31 +41,31 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `JWT-001` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Unresolved argument of jsonwebtoken#default.sign |
-| 2 | `JWT-001` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Unresolved argument of jsonwebtoken#default.sign |
-| 3 | `JWT-001` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Unresolved argument of jsonwebtoken#default.sign |
-| 4 | `JWT-002` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Unresolved argument of jsonwebtoken#default.sign |
-| 5 | `JWT-002` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Unresolved argument of jsonwebtoken#default.sign |
+| 1 | `JWT-001` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 2 | `JWT-001` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
+| 3 | `JWT-001` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
+| 4 | `JWT-002` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 5 | `JWT-002` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
 | 6 | `JWT-002` | [sdk/server-proxies/src/tunnels/WebPubSubTunnelClient.ts:169](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/tunnels/WebPubSubTunnelClient.ts#L169) | Unresolved argument of jsonwebtoken#default.sign |
-| 7 | `JWT-002` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Unresolved argument of jsonwebtoken#default.sign |
-| 8 | `JWT-006` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 9 | `JWT-006` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 10 | `JWT-006` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 11 | `JWT-007` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 12 | `JWT-007` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 13 | `JWT-007` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 14 | `JWT-008` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 15 | `JWT-008` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 16 | `JWT-008` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 17 | `JWT-011` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 18 | `JWT-011` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 19 | `JWT-011` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 20 | `JWT-012` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 21 | `JWT-012` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 22 | `JWT-012` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 23 | `JWT-015` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | Cannot verify jsonwebtoken#default.sign header |
-| 24 | `JWT-015` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | Cannot verify jsonwebtoken#default.sign header |
-| 25 | `JWT-015` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | Cannot verify jsonwebtoken#default.sign header |
+| 7 | `JWT-002` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
+| 8 | `JWT-006` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 9 | `JWT-006` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
+| 10 | `JWT-006` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
+| 11 | `JWT-007` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 12 | `JWT-007` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
+| 13 | `JWT-007` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
+| 14 | `JWT-008` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 15 | `JWT-008` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
+| 16 | `JWT-008` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
+| 17 | `JWT-011` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 18 | `JWT-011` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
+| 19 | `JWT-011` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
+| 20 | `JWT-012` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 21 | `JWT-012` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
+| 22 | `JWT-012` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
+| 23 | `JWT-015` | [sdk/server-proxies/src/HttpServerProxy.ts:59](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L59) | A condition decides whether jsonwebtoken#default.sign runs |
+| 24 | `JWT-015` | [sdk/server-proxies/src/HttpServerProxy.ts:71](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/server-proxies/src/HttpServerProxy.ts#L71) | A condition decides whether jsonwebtoken#default.sign runs |
+| 25 | `JWT-015` | [sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts:101](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/src/common/rest-service-client.ts#L101) | A condition decides whether jsonwebtoken#default.sign runs |
 | 26 | `SOCKETIO-001` | [sdk/webpubsub-socketio-extension/test/SIO/support/util.ts:220](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/test/SIO/support/util.ts#L220) | Unresolved argument of socket.io#Server |
 | 27 | `SOCKETIO-004` | [sdk/webpubsub-socketio-extension/test/ack-lifecycle.ts:27](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/test/ack-lifecycle.ts#L27) | Unresolved argument of socket.io#Server |
 | 28 | `SOCKETIO-004` | [sdk/webpubsub-socketio-extension/test/ack-lifecycle.ts:57](https://github.com/Azure/azure-webpubsub/blob/b4a8c272ab285b859d0a796d9afb946d484df938/sdk/webpubsub-socketio-extension/test/ack-lifecycle.ts#L57) | Unresolved argument of socket.io#Server |
@@ -169,7 +170,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Azure/azure-webpubsub.git

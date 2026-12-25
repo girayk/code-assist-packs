@@ -6,8 +6,8 @@ The scan reported no problems. 2 of the 39 checks stayed open.
 |---|---|
 | Project | [kwy404/Raiko.js](https://github.com/kwy404/Raiko.js), "The full stack TypeScript framework: Next.js style app router, server components, typed API, WebSockets with encryption, auth, admin and email. Runs on Bun, Node, Deno, Cloudflare Workers and Vercel." |
 | Commit | [`efbb18f`](https://github.com/kwy404/Raiko.js/tree/efbb18fc437339d1507356ed888c7e5d11bd627c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 107 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -107,7 +107,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/kwy404/Raiko.js.git

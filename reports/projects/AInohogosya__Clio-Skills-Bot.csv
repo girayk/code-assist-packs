@@ -2,9 +2,9 @@ library,rule,outcome,file,line,reason
 axios,AXIOS-005,Passed,server/_core/sdk.ts,79,
 axios,AXIOS-008,Passed,server/_core/sdk.ts,79,
 axios,AXIOS-011,Not applicable,server/_core/sdk.ts,79,
-date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,485,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,508,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,530,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,485,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,508,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,530,A condition decides whether date-fns#format runs
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,8,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,51,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,69,
@@ -13,7 +13,7 @@ drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,87,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,95,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,103,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,111,
-drizzle-orm,DRIZZLE-011,Open,server/db.ts,12,Cannot verify drizzle-orm/mysql2#drizzle mode
+drizzle-orm,DRIZZLE-011,Open,server/db.ts,12,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-023,Passed,drizzle/schema.ts,19,
 drizzle-orm,DRIZZLE-023,Passed,drizzle/schema.ts,63,
 drizzle-orm,DRIZZLE-023,Passed,drizzle/schema.ts,98,
@@ -238,47 +238,47 @@ react-hook-form,RHF-010,Open,client/src/components/ui/form.tsx,40,Cannot verify 
 @trpc/server,TRPC-005,Passed,server/_core/trpc.ts,6,
 @trpc/server,TRPC-007,Passed,server/_core/trpc.ts,6,
 @trpc/server,TRPC-009,Open,server/_core/trpc.ts,6,Cannot verify @trpc/server#initTRPC.context transformer
-@trpc/server,TRPC-010,Open,server/_core/heartbeat.ts,47,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/heartbeat.ts,53,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/_core/heartbeat.ts,47,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/heartbeat.ts,53,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/_core/heartbeat.ts,89,
 @trpc/server,TRPC-010,Open,server/_core/heartbeat.ts,115,Cannot verify @trpc/server#TRPCError code
 @trpc/server,TRPC-010,Passed,server/_core/heartbeat.ts,129,
 @trpc/server,TRPC-010,Passed,server/_core/notification.ts,28,
 @trpc/server,TRPC-010,Passed,server/_core/notification.ts,34,
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,44,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,51,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,72,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,79,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,44,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,51,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,79,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-010,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-010,Passed,server/routers.ts,18,
 @trpc/server,TRPC-010,Passed,server/routers.ts,94,
-@trpc/server,TRPC-011,Open,server/_core/heartbeat.ts,47,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/heartbeat.ts,53,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/_core/heartbeat.ts,47,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/heartbeat.ts,53,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/_core/heartbeat.ts,89,
 @trpc/server,TRPC-011,Open,server/_core/heartbeat.ts,115,Cannot verify @trpc/server#TRPCError code
 @trpc/server,TRPC-011,Passed,server/_core/heartbeat.ts,129,
 @trpc/server,TRPC-011,Passed,server/_core/notification.ts,28,
 @trpc/server,TRPC-011,Passed,server/_core/notification.ts,34,
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,44,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,51,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,72,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,79,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,44,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,51,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,79,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-011,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-011,Passed,server/routers.ts,18,
 @trpc/server,TRPC-011,Passed,server/routers.ts,94,
-@trpc/server,TRPC-012,Open,server/_core/heartbeat.ts,47,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/heartbeat.ts,53,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/_core/heartbeat.ts,47,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/heartbeat.ts,53,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/_core/heartbeat.ts,89,
 @trpc/server,TRPC-012,Passed,server/_core/heartbeat.ts,115,
 @trpc/server,TRPC-012,Passed,server/_core/heartbeat.ts,129,
 @trpc/server,TRPC-012,Passed,server/_core/notification.ts,28,
 @trpc/server,TRPC-012,Passed,server/_core/notification.ts,34,
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,44,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,51,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,72,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,79,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,44,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,51,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,79,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-012,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-012,Passed,server/routers.ts,18,

@@ -534,7 +534,7 @@ next,NEXT-WORKSPACE-001,Not applicable,webview/apps/webapp/next.config.ts,1,
 openai,OPENAI-002,Not applicable,webview/packages/shared/src/tools/sendMCPMessage.ts,184,
 openai,OPENAI-003,Not applicable,webview/packages/shared/src/tools/sendMCPMessage.ts,184,
 react,REACT-008,Passed,webview/apps/webapp/src/components/workspace/NotebookView.tsx,53,
-react,REACT-009,Open,webview/apps/webapp/src/hooks/useChat.tsx,158,Unresolved argument of react#startTransition
+react,REACT-009,Open,webview/apps/webapp/src/hooks/useChat.tsx,158,A condition decides whether react#startTransition runs
 react,REACT-009,Passed,webview/apps/webapp/src/hooks/useChat.tsx,210,
 react,REACT-015,Passed,webview/apps/webapp/src/components/workspace/NotebookView.tsx,125,
 react,REACT-016,Passed,webview/apps/webapp/src/app/page.tsx,9,
@@ -717,12 +717,12 @@ react-dom,REACT-DOM-003,Passed,webview/apps/webapp/src/components/chat/CitationP
 @trpc/server,TRPC-005,Passed,webview/apps/webapp/src/lib/trpc/init.ts,12,
 @trpc/server,TRPC-007,Passed,webview/apps/webapp/src/lib/trpc/init.ts,12,
 @trpc/server,TRPC-009,Open,webview/apps/webapp/src/lib/trpc/init.ts,12,Cannot verify @trpc/server#initTRPC.context transformer
-@trpc/server,TRPC-010,Open,webview/apps/webapp/src/lib/trpc/routes/chat.ts,69,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,webview/apps/webapp/src/lib/trpc/routes/ingestion.ts,27,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,webview/apps/webapp/src/lib/trpc/routes/chat.ts,69,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,webview/apps/webapp/src/lib/trpc/routes/ingestion.ts,27,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-012,Open,webview/apps/webapp/src/lib/trpc/routes/chat.ts,69,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,webview/apps/webapp/src/lib/trpc/routes/ingestion.ts,27,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-010,Open,webview/apps/webapp/src/lib/trpc/routes/chat.ts,69,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,webview/apps/webapp/src/lib/trpc/routes/ingestion.ts,27,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,webview/apps/webapp/src/lib/trpc/routes/chat.ts,69,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,webview/apps/webapp/src/lib/trpc/routes/ingestion.ts,27,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,webview/apps/webapp/src/lib/trpc/routes/chat.ts,69,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,webview/apps/webapp/src/lib/trpc/routes/ingestion.ts,27,A condition decides whether @trpc/server#TRPCError runs
 zod,ZOD-027,Not applicable,webview/apps/webapp/src/app/api/ingestion/start/route.ts,5,
 zod,ZOD-027,Not applicable,webview/apps/webapp/src/app/api/ingestion/start/route.ts,7,
 zod,ZOD-027,Not applicable,webview/apps/webapp/src/app/api/ingestion/start/route.ts,8,

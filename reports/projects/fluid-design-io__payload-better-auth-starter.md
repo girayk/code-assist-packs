@@ -1,13 +1,13 @@
 # fluid-design-io/payload-better-auth-starter
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [fluid-design-io/payload-better-auth-starter](https://github.com/fluid-design-io/payload-better-auth-starter), "A blank template to get started with Payload 3.0" |
 | Commit | [`94d5165`](https://github.com/fluid-design-io/payload-better-auth-starter/tree/94d51654849060800d65909e626bba611b590463) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 206 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [fluid-design-io__payload-better-auth-starter.csv](flui
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.5 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -55,10 +55,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 164 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 45 | Another function builds it. |
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 27 | For example, a function builds the configuration. |
+| An export or result cannot be read | 25 | Another function builds it. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | **Total** | **240** | |
 
@@ -71,8 +71,8 @@ The scan also recorded these project-wide gaps:
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/app/(frontend)/(public)/blog/\[slug\]/blog-header.tsx:34](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/%5Bslug%5D/blog-header.tsx#L34) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/app/(frontend)/(public)/blog/blog-posts.tsx:72](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/blog-posts.tsx#L72) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/app/(frontend)/(public)/blog/\[slug\]/blog-header.tsx:34](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/%5Bslug%5D/blog-header.tsx#L34) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/app/(frontend)/(public)/blog/blog-posts.tsx:72](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/blog-posts.tsx#L72) | A condition decides whether date-fns#format runs |
 | 3 | `NEXT-ACTION-001` | [src/collections/blog/hooks/populate-authors.ts:10](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/collections/blog/hooks/populate-authors.ts#L10) | - |
 | 4 | `NEXT-APP-001` | [src/app/(frontend)/(public)/(auth)/\[authView\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/%5BauthView%5D/page.tsx#L1) | - |
 | 5 | `NEXT-APP-001` | [src/app/(frontend)/(public)/(auth)/account/\[accountView\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/account/%5BaccountView%5D/page.tsx#L1) | - |
@@ -173,9 +173,9 @@ The scan also recorded these project-wide gaps:
 | 100 | `NEXT-RENDER-001` | [src/app/(frontend)/(public)/(auth)/\[authView\]/page.tsx:25](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/%5BauthView%5D/page.tsx#L25) | Unresolved return for generateStaticParams |
 | 101 | `NEXT-RENDER-001` | [src/app/(frontend)/(public)/(auth)/account/\[accountView\]/page.tsx:12](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/account/%5BaccountView%5D/page.tsx#L12) | Unresolved return for generateStaticParams |
 | 102 | `NEXT-RENDER-001` | [src/app/(frontend)/(public)/blog/\[slug\]/page.tsx:18](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/%5Bslug%5D/page.tsx#L18) | Unresolved return for generateStaticParams |
-| 103 | `NEXT-REVALIDATE-001` | [src/collections/blog/hooks/revalidate-post.ts:18](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/collections/blog/hooks/revalidate-post.ts#L18) | Unresolved argument of next/cache#revalidateTag |
-| 104 | `NEXT-REVALIDATE-001` | [src/collections/blog/hooks/revalidate-post.ts:29](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/collections/blog/hooks/revalidate-post.ts#L29) | Unresolved argument of next/cache#revalidateTag |
-| 105 | `NEXT-REVALIDATE-001` | [src/collections/blog/hooks/revalidate-post.ts:44](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/collections/blog/hooks/revalidate-post.ts#L44) | Unresolved argument of next/cache#revalidateTag |
+| 103 | `NEXT-REVALIDATE-001` | [src/collections/blog/hooks/revalidate-post.ts:18](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/collections/blog/hooks/revalidate-post.ts#L18) | A condition decides whether next/cache#revalidateTag runs |
+| 104 | `NEXT-REVALIDATE-001` | [src/collections/blog/hooks/revalidate-post.ts:29](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/collections/blog/hooks/revalidate-post.ts#L29) | A condition decides whether next/cache#revalidateTag runs |
+| 105 | `NEXT-REVALIDATE-001` | [src/collections/blog/hooks/revalidate-post.ts:44](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/collections/blog/hooks/revalidate-post.ts#L44) | A condition decides whether next/cache#revalidateTag runs |
 | 106 | `NEXT-RSC-001` | [src/access/authenticated-or-published.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/access/authenticated-or-published.ts#L1) | - |
 | 107 | `NEXT-RSC-001` | [src/access/authenticated.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/access/authenticated.ts#L1) | - |
 | 108 | `NEXT-RSC-001` | [src/app/(frontend)/(public)/(auth)/\[authView\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/%5BauthView%5D/page.tsx#L1) | - |
@@ -287,26 +287,26 @@ The scan also recorded these project-wide gaps:
 | 214 | `NEXT-RSC-001` | [src/plugins/index.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/plugins/index.ts#L1) | - |
 | 215 | `NEXT-RSC-001` | [src/plugins/s3-storage-plugin.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/plugins/s3-storage-plugin.ts#L1) | - |
 | 216 | `NEXT-RSC-001` | [src/plugins/seo-plugin.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/plugins/seo-plugin.ts#L1) | - |
-| 217 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(auth)/\[authView\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/%5BauthView%5D/page.tsx#L1) | Unresolved file contract |
-| 218 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(auth)/account/\[accountView\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/account/%5BaccountView%5D/page.tsx#L1) | Unresolved file contract |
-| 219 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(aux)/privacy/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28aux%29/privacy/page.tsx#L1) | Unresolved file contract |
-| 220 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(aux)/terms/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28aux%29/terms/page.tsx#L1) | Unresolved file contract |
-| 221 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/about/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/about/page.tsx#L1) | Unresolved file contract |
-| 222 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/blog/\[slug\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/%5Bslug%5D/page.tsx#L1) | Unresolved file contract |
-| 223 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/blog/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/layout.tsx#L1) | Unresolved file contract |
-| 224 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/blog/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/page.tsx#L1) | Unresolved file contract |
-| 225 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/features/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/features/page.tsx#L1) | Unresolved file contract |
-| 226 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/layout.tsx#L1) | Unresolved file contract |
-| 227 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/page.tsx#L1) | Unresolved file contract |
-| 228 | `NEXT-RUNTIME-002` | [src/app/(frontend)/dashboard/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/dashboard/layout.tsx#L1) | Unresolved file contract |
-| 229 | `NEXT-RUNTIME-002` | [src/app/(frontend)/dashboard/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/dashboard/page.tsx#L1) | Unresolved file contract |
-| 230 | `NEXT-RUNTIME-002` | [src/app/(frontend)/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/layout.tsx#L1) | Unresolved file contract |
-| 231 | `NEXT-RUNTIME-002` | [src/app/(payload)/admin/\[\[...segments\]\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/admin/%5B%5B...segments%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 232 | `NEXT-RUNTIME-002` | [src/app/(payload)/api/\[...slug\]/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/api/%5B...slug%5D/route.ts#L1) | Unresolved file contract |
-| 233 | `NEXT-RUNTIME-002` | [src/app/(payload)/api/graphql-playground/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/api/graphql-playground/route.ts#L1) | Unresolved file contract |
-| 234 | `NEXT-RUNTIME-002` | [src/app/(payload)/api/graphql/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/api/graphql/route.ts#L1) | Unresolved file contract |
-| 235 | `NEXT-RUNTIME-002` | [src/app/(payload)/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/layout.tsx#L1) | Unresolved file contract |
-| 236 | `NEXT-RUNTIME-002` | [src/app/api/auth/\[...all\]/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/api/auth/%5B...all%5D/route.ts#L1) | Unresolved file contract |
+| 217 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(auth)/\[authView\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/%5BauthView%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 218 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(auth)/account/\[accountView\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28auth%29/account/%5BaccountView%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 219 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(aux)/privacy/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28aux%29/privacy/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 220 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/(aux)/terms/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/%28aux%29/terms/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 221 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/about/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/about/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 222 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/blog/\[slug\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/%5Bslug%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 223 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/blog/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 224 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/blog/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/blog/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 225 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/features/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/features/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 226 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 227 | `NEXT-RUNTIME-002` | [src/app/(frontend)/(public)/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/%28public%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 228 | `NEXT-RUNTIME-002` | [src/app/(frontend)/dashboard/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/dashboard/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 229 | `NEXT-RUNTIME-002` | [src/app/(frontend)/dashboard/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/dashboard/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 230 | `NEXT-RUNTIME-002` | [src/app/(frontend)/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28frontend%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 231 | `NEXT-RUNTIME-002` | [src/app/(payload)/admin/\[\[...segments\]\]/page.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/admin/%5B%5B...segments%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 232 | `NEXT-RUNTIME-002` | [src/app/(payload)/api/\[...slug\]/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/api/%5B...slug%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 233 | `NEXT-RUNTIME-002` | [src/app/(payload)/api/graphql-playground/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/api/graphql-playground/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 234 | `NEXT-RUNTIME-002` | [src/app/(payload)/api/graphql/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/api/graphql/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 235 | `NEXT-RUNTIME-002` | [src/app/(payload)/layout.tsx:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/%28payload%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 236 | `NEXT-RUNTIME-002` | [src/app/api/auth/\[...all\]/route.ts:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/src/app/api/auth/%5B...all%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
 | 237 | `NEXT-TARGET-001` | [next.config.mjs:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/next.config.mjs#L1) | Unresolved configuration field target |
 | 238 | `NEXT-WORKSPACE-001` | [next.config.mjs:1](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
 | 239 | `TQ-FORM-006` | [extra/blocks/form/index.tsx:36](https://github.com/fluid-design-io/payload-better-auth-starter/blob/94d51654849060800d65909e626bba611b590463/extra/blocks/form/index.tsx#L36) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
@@ -394,7 +394,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fluid-design-io/payload-better-auth-starter.git

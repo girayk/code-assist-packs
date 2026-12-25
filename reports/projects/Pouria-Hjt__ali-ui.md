@@ -6,8 +6,8 @@ The scan reported no problems. 3 of the 18 checks stayed open.
 |---|---|
 | Project | [Pouria-Hjt/ali-ui](https://github.com/Pouria-Hjt/ali-ui) |
 | Commit | [`b2a5889`](https://github.com/Pouria-Hjt/ali-ui/tree/b2a5889ac8d984f08ac9880dd872361c723a3513) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 15 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **3** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-DOM-001` | [src/main.tsx:22](https://github.com/Pouria-Hjt/ali-ui/blob/b2a5889ac8d984f08ac9880dd872361c723a3513/src/main.tsx#L22) | Unresolved argument of react-dom/client#default.createRoot |
+| 1 | `REACT-DOM-001` | [src/main.tsx:22](https://github.com/Pouria-Hjt/ali-ui/blob/b2a5889ac8d984f08ac9880dd872361c723a3513/src/main.tsx#L22) | A condition decides whether react-dom/client#default.createRoot runs |
 | 2 | `TQ-ROUTER-004` | [src/main.tsx:7](https://github.com/Pouria-Hjt/ali-ui/blob/b2a5889ac8d984f08ac9880dd872361c723a3513/src/main.tsx#L7) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 3 | `TQ-ROUTER-005` | [src/main.tsx:23](https://github.com/Pouria-Hjt/ali-ui/blob/b2a5889ac8d984f08ac9880dd872361c723a3513/src/main.tsx#L23) | Cannot verify @tanstack/react-router#RouterProvider router |
 
@@ -104,7 +105,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Pouria-Hjt/ali-ui.git

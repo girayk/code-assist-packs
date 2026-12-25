@@ -702,13 +702,13 @@ mysql2,MYSQL2-001,Passed,api/package.json,1,
 @nestjs/typeorm,NEST-TYPEORM-005,Not applicable,api/src/app.module.ts,102,
 @nestjs/core,NEST-VALIDATE-002,Not applicable,api/src/app.module.ts,232,
 nodemailer,NODEMAILER-001,Passed,api/package.json,1,
-nodemailer,NODEMAILER-002,Open,api/src/services/mail.service.ts,49,Unresolved argument of nodemailer#createTransport
-nodemailer,NODEMAILER-003,Open,api/src/services/mail.service.ts,49,Cannot verify nodemailer#createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,api/src/services/mail.service.ts,49,Cannot verify nodemailer#createTransport SES.sesClient
-nodemailer,NODEMAILER-007,Open,api/src/services/mail.service.ts,49,Cannot verify nodemailer#createTransport pool
-nodemailer,NODEMAILER-008,Open,api/src/services/mail.service.ts,49,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,api/src/services/mail.service.ts,49,Cannot verify nodemailer#createTransport secure
-nodemailer,NODEMAILER-010,Open,api/src/services/mail.service.ts,49,Cannot verify nodemailer#createTransport tls
+nodemailer,NODEMAILER-002,Open,api/src/services/mail.service.ts,49,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-003,Open,api/src/services/mail.service.ts,49,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-004,Open,api/src/services/mail.service.ts,49,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-007,Open,api/src/services/mail.service.ts,49,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-008,Open,api/src/services/mail.service.ts,49,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-009,Open,api/src/services/mail.service.ts,49,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-010,Open,api/src/services/mail.service.ts,49,A condition decides whether nodemailer#createTransport runs
 passport,PASSPORT-001,Passed,api/package.json,1,
 pg,PG-003,Passed,api/package.json,1,
 react,REACT-003,Passed,docs-website/src/theme/Footer/index.tsx,108,
@@ -744,9 +744,9 @@ rxjs,RXJS-005,Passed,webapp/src/app/organizations/services/saas-mode.service.ts,
 rxjs,RXJS-005,Passed,webapp/src/app/projects/components/terms-list/terms-list.component.ts,43,
 rxjs,RXJS-006,Passed,api/src/services/oidc-provider.service.ts,717,
 rxjs,RXJS-006,Passed,api/src/services/oidc-provider.service.ts,730,
-rxjs,RXJS-006,Open,webapp/src/app/auth/guards/account-ready.guard.spec.ts,17,Unresolved argument of rxjs#firstValueFrom
-rxjs,RXJS-006,Open,webapp/src/app/auth/guards/no-auth.guard.spec.ts,17,Unresolved argument of rxjs#firstValueFrom
-rxjs,RXJS-006,Open,webapp/src/app/operator/guards/operator.guard.spec.ts,19,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,webapp/src/app/auth/guards/account-ready.guard.spec.ts,17,A condition decides whether rxjs#firstValueFrom runs
+rxjs,RXJS-006,Open,webapp/src/app/auth/guards/no-auth.guard.spec.ts,17,A condition decides whether rxjs#firstValueFrom runs
+rxjs,RXJS-006,Open,webapp/src/app/operator/guards/operator.guard.spec.ts,19,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,webapp/src/app/operator/services/operator.service.spec.ts,22,
 rxjs,RXJS-006,Passed,webapp/src/app/operator/services/operator.service.spec.ts,29,
 rxjs,RXJS-006,Passed,webapp/src/app/operator/services/operator.service.spec.ts,36,
@@ -755,7 +755,7 @@ rxjs,RXJS-006,Passed,webapp/src/app/operator/services/operator.service.spec.ts,6
 rxjs,RXJS-006,Passed,webapp/src/app/operator/services/operator.service.spec.ts,68,
 rxjs,RXJS-006,Passed,webapp/src/app/operator/services/operator.service.spec.ts,73,
 rxjs,RXJS-006,Passed,webapp/src/app/operator/services/operator.service.spec.ts,80,
-rxjs,RXJS-006,Open,webapp/src/app/organizations/guards/organization.guards.spec.ts,18,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,webapp/src/app/organizations/guards/organization.guards.spec.ts,18,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,webapp/src/app/shared/directives/can.pipe.spec.ts,39,
 rxjs,RXJS-006,Passed,webapp/src/app/shared/directives/can.pipe.spec.ts,40,
 rxjs,RXJS-006,Passed,webapp/src/app/shared/directives/can.pipe.spec.ts,45,
@@ -778,8 +778,8 @@ rxjs,RXJS-008,Open,webapp/src/app/auth/stores/auth.state.ts,569,Unresolved argum
 rxjs,RXJS-008,Open,webapp/src/app/auth/stores/auth.state.ts,584,Unresolved argument of rxjs#throwError
 rxjs,RXJS-008,Open,webapp/src/app/auth/stores/auth.state.ts,596,Unresolved argument of rxjs#throwError
 rxjs,RXJS-008,Open,webapp/src/app/auth/stores/auth.state.ts,629,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,webapp/src/app/ever-platform/services/ever-platform.service.ts,197,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,webapp/src/app/organizations/services/organization-ever-connect.service.ts,55,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,webapp/src/app/ever-platform/services/ever-platform.service.ts,197,A condition decides whether rxjs#throwError runs
+rxjs,RXJS-008,Open,webapp/src/app/organizations/services/organization-ever-connect.service.ts,55,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,webapp/src/app/organizations/services/organizations.service.ts,55,
 rxjs,RXJS-008,Passed,webapp/src/app/organizations/stores/organizations.state.ts,162,
 rxjs,RXJS-008,Passed,webapp/src/app/organizations/stores/organizations.state.ts,189,
@@ -829,7 +829,7 @@ rxjs,RXJS-008,Open,webapp/src/app/projects/stores/translations.state.ts,154,Unre
 rxjs,RXJS-008,Open,webapp/src/app/projects/stores/translations.state.ts,173,Unresolved argument of rxjs#throwError
 rxjs,RXJS-008,Open,webapp/src/app/projects/stores/translations.state.ts,193,Unresolved argument of rxjs#throwError
 rxjs,RXJS-008,Open,webapp/src/app/projects/stores/translations.state.ts,237,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,webapp/src/app/shared/guards/can.guard.spec.ts,32,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,webapp/src/app/shared/guards/can.guard.spec.ts,32,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-011,Failed,webapp/src/app/app.component.ts,4,
 rxjs,RXJS-011,Failed,webapp/src/app/auth/components/accept-terms/accept-terms.component.ts,6,
 rxjs,RXJS-011,Failed,webapp/src/app/auth/components/account-deletion/account-deletion.component.ts,6,

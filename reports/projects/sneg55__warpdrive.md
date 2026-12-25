@@ -1,13 +1,13 @@
 # sneg55/warpdrive
 
-The scan reported 15 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [sneg55/warpdrive](https://github.com/sneg55/warpdrive), "An open-source, self-hosted CRM for a company business-development team." |
 | Commit | [`19a3725`](https://github.com/sneg55/warpdrive/tree/19a37253f2570b4cf01610bc213c68a1abb5e98b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,736 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,10 +16,10 @@ Code Assist made 30,133 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 15 | Code Assist found that the code breaks the rule |
-| Passed | 13,610 | The code follows the rule |
-| Open | 1,697 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 14,811 | The rule does not concern this place or the installed version |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 13,616 | The code follows the rule |
+| Open | 1,704 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 14,812 | The rule does not concern this place or the installed version |
 | **Total** | **30,133** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -28,14 +28,14 @@ Every check is listed in [sneg55__warpdrive.csv.gz](sneg55__warpdrive.csv.gz). S
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 15 places
+### 1. Warning: `DRIZZLE-008`, 1 place
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -50,20 +50,20 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 1,229 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 173 | Another function builds it. |
-| A value cannot be read with certainty | 134 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 112 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 110 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 86 | It comes from other components or from a condition. |
+| An export or result cannot be read | 69 | Another function builds it. |
 | The call cannot be followed | 47 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 31 | It is added in a way that the source does not show completely. |
 | The code may not run | 20 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **1,697** | |
+| **Total** | **1,704** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([next.config.ts:1](https://github.com/sneg55/warpdrive/blob/19a37253f2570b4cf01610bc213c68a1abb5e98b/next.config.ts#L1))
 
-To see all 1,697 open checks, filter [sneg55__warpdrive.csv.gz](sneg55__warpdrive.csv.gz) by the outcome `Open`.
+To see all 1,704 open checks, filter [sneg55__warpdrive.csv.gz](sneg55__warpdrive.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -77,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.1 | 0 | 2,834 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 1,697 | 5 | 0 |
 | `react` | 19.2.7 | 0 | 441 | 1 | 0 |
-| `drizzle-orm` | 0.45.2 | 15 | 120 | 43 | 0 |
+| `drizzle-orm` | 0.45.2 | 1 | 127 | 50 | 0 |
 | `pg` | 8.22.0 | 0 | 75 | 21 | 17 |
 | `@tanstack/react-query` | 5.101.2 | 0 | 92 | 16 | 0 |
 | `@trpc/server` | 11.18.0 | 0 | 30 | 21 | 0 |
@@ -85,12 +85,12 @@ The following table lists the libraries in this project that have a rule pack.
 | `@aws-sdk/client-s3` | 3.1175.0 | 0 | 4 | 10 | 6 |
 | `nodemailer` | 10.6.3 | 0 | 7 | 7 | 3 |
 | `pg-boss` | 12.23.1 | 0 | 10 | 3 | 0 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 5 | 0 | 2 |
 | `tailwindcss` | 4.3.2 | 0 | 4 | 0 | 0 |
 | `zustand` | 5.0.14 | 0 | 3 | 0 | 0 |
 | `react-dom` | 19.2.7 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.8 | 0 | 1 | 0 | 0 |
-| **Total** | | **15** | **13,610** | **1,697** | **14,811** |
+| **Total** | | **1** | **13,616** | **1,704** | **14,812** |
 
 <details>
 <summary>Results by rule (170 rules)</summary>
@@ -105,7 +105,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AWS-S3-008`](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L504-L506) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 89 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 2 | 23 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 15 | 9 | 20 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 16 | 27 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 7 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 13 | 0 | 0 |
 | [`JOSE-006`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/local.ts#L165-L176) | 0 | 2 | 0 | 0 |
@@ -244,7 +244,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 118 |
@@ -284,7 +284,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sneg55/warpdrive.git

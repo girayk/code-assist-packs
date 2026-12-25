@@ -1,13 +1,13 @@
 library,rule,outcome,file,line,reason
-express,EXPRESS-001,Open,server/app.ts,71,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,server/app.ts,71,A condition decides whether express#default.static runs
 express,EXPRESS-002,Passed,package.json,1,
-express,EXPRESS-005,Open,server/app.ts,71,Unresolved argument of express#default
-express,EXPRESS-014,Open,server/app.ts,72,Unresolved argument of express#default
-express,EXPRESS-019,Open,server/app.ts,71,Cannot verify express#default.static setHeaders
-express,EXPRESS-021,Open,server/app.ts,72,Unresolved argument of express#default
+express,EXPRESS-005,Open,server/app.ts,71,A condition decides whether express#default runs
+express,EXPRESS-014,Open,server/app.ts,72,A condition decides whether express#default runs
+express,EXPRESS-019,Open,server/app.ts,71,A condition decides whether express#default.static runs
+express,EXPRESS-021,Open,server/app.ts,72,A condition decides whether express#default runs
 express,EXPRESS-022,Passed,server/app.ts,61,
 express,EXPRESS-022,Passed,server/app.ts,64,
-express,EXPRESS-022,Open,server/app.ts,72,Unresolved argument of express#default
+express,EXPRESS-022,Open,server/app.ts,72,A condition decides whether express#default runs
 react,REACT-016,Passed,src/App.tsx,38,
 react,REACT-016,Passed,src/App.tsx,60,
 react,REACT-016,Passed,src/App.tsx,61,
@@ -125,8 +125,8 @@ react,REACT-018,Passed,src/soloGame.ts,120,
 react,REACT-018,Passed,src/soloGame.ts,121,
 react,REACT-018,Passed,src/soloGame.ts,122,
 react,REACT-018,Passed,src/soloGame.ts,123,
-react-dom,REACT-DOM-001,Open,src/main.tsx,17,Unresolved argument of react-dom/client#createRoot
-socket.io,SOCKETIO-001,Open,server/app.ts,45,Unresolved argument of socket.io#Server
+react-dom,REACT-DOM-001,Open,src/main.tsx,17,A condition decides whether react-dom/client#createRoot runs
+socket.io,SOCKETIO-001,Open,server/app.ts,45,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-001,Passed,server/app.ts,52,
 socket.io,SOCKETIO-004,Open,server/app.ts,37,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-010,Passed,package.json,1,
@@ -135,7 +135,7 @@ vite,VITE-005,Passed,package.json,1,
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,5,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,5,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,5,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,5,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,5,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,5,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,5,
 vitest,VITEST-002,Passed,tests/rooms.test.ts,64,

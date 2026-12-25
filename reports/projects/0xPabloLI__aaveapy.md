@@ -6,8 +6,8 @@ The scan reported no problems. 89 of the 3,503 checks stayed open.
 |---|---|
 | Project | [0xPabloLI/aaveapy](https://github.com/0xPabloLI/aaveapy), "Aave yield dashboard & simulator — compare supply/borrow APY, capped incentives, and spread across every V3 + V4 pool on 21 chains. Simulate portfolio positions with Merit, Merkl, and Brevis incentive" |
 | Commit | [`f87c3ba`](https://github.com/0xPabloLI/aaveapy/tree/f87c3baaa48419b515376f471100c58d34ddca6e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 612 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 89 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 86 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **89** | |
 
 <details>
@@ -40,9 +41,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-DOM-003` | [src/components/dashboard/AssetActionMenu.tsx:266](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/components/dashboard/AssetActionMenu.tsx#L266) | Unresolved argument of react-dom#createPortal |
-| 2 | `REACT-DOM-003` | [src/components/dashboard/IncentiveTooltip.tsx:1169](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/components/dashboard/IncentiveTooltip.tsx#L1169) | Unresolved argument of react-dom#createPortal |
-| 3 | `REACT-DOM-003` | [src/components/dashboard/IncentiveTooltip.tsx:1259](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/components/dashboard/IncentiveTooltip.tsx#L1259) | Unresolved argument of react-dom#createPortal |
+| 1 | `REACT-DOM-003` | [src/components/dashboard/AssetActionMenu.tsx:266](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/components/dashboard/AssetActionMenu.tsx#L266) | A condition decides whether react-dom#createPortal runs |
+| 2 | `REACT-DOM-003` | [src/components/dashboard/IncentiveTooltip.tsx:1169](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/components/dashboard/IncentiveTooltip.tsx#L1169) | A condition decides whether react-dom#createPortal runs |
+| 3 | `REACT-DOM-003` | [src/components/dashboard/IncentiveTooltip.tsx:1259](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/components/dashboard/IncentiveTooltip.tsx#L1259) | A condition decides whether react-dom#createPortal runs |
 | 4 | `TQ-QUERY-006` | [src/hooks/useSeoData.ts:20](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/hooks/useSeoData.ts#L20) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 5 | `TQ-QUERY-006` | [src/hooks/useSeoData.ts:29](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/hooks/useSeoData.ts#L29) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 6 | `TQ-QUERY-006` | [src/hooks/useSideDataMeta.ts:124](https://github.com/0xPabloLI/aaveapy/blob/f87c3baaa48419b515376f471100c58d34ddca6e/src/hooks/useSideDataMeta.ts#L124) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -236,7 +237,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/0xPabloLI/aaveapy.git

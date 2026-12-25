@@ -1,13 +1,13 @@
 # cisagov/crossfeed
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [cisagov/crossfeed](https://github.com/cisagov/crossfeed) |
 | Commit | [`7da8691`](https://github.com/cisagov/crossfeed/tree/7da8691c302267015bb45a9ad4485dd87e554fab) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 363 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 505 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 2 | Code Assist found that the code breaks the rule |
 | Passed | 75 | The code follows the rule |
-| Open | 24 | The source does not show enough to decide, so nothing is reported |
+| Open | 25 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 403 | The rule does not concern this place or the installed version |
 | **Total** | **505** | |
 
@@ -28,29 +28,14 @@ Every check is listed in [cisagov__crossfeed.csv](cisagov__crossfeed.csv).
 
 ## Findings
 
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.11.3 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `PG-015`, 1 place
+### 1. Warning: `PG-015`, 1 place
 
 | | |
 |---|---|
 | Rule | `PG-015` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L232-L247)) |
 | Severity | Warning |
 | Library | `pg` 8.11.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** client.connect() returns a promise when no callback is passed; a bare statement leaves connection failures as unhandled rejections.
 
@@ -63,14 +48,14 @@ Every check is listed in [cisagov__crossfeed.csv](cisagov__crossfeed.csv).
 
 </details>
 
-### 3. Warning: `PG-016`, 1 place
+### 2. Warning: `PG-016`, 1 place
 
 | | |
 |---|---|
 | Rule | `PG-016` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L799-L836)) |
 | Severity | Warning |
 | Library | `pg` 8.11.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** client.end() returns a promise when no callback is passed; a bare statement leaves the shutdown unobserved.
 
@@ -89,38 +74,40 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **24** | |
+| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| **Total** | **25** | |
 
 <details>
-<summary>All 24 open checks</summary>
+<summary>All 25 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `JWT-002` | [backend/src/api/auth.ts:175](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L175) | Unresolved argument of jsonwebtoken#sign |
 | 2 | `JWT-002` | [backend/test/util.ts:8](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/test/util.ts#L8) | Unresolved argument of jsonwebtoken#sign |
 | 3 | `JWT-003` | [backend/src/api/auth.ts:108](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L108) | Unresolved argument of jsonwebtoken#verify |
-| 4 | `JWT-003` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Unresolved argument of jsonwebtoken#verify |
-| 5 | `JWT-004` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Unresolved argument of jsonwebtoken#verify |
+| 4 | `JWT-003` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
+| 5 | `JWT-004` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
 | 6 | `JWT-009` | [backend/src/api/auth.ts:108](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L108) | Cannot verify jsonwebtoken#verify algorithms |
-| 7 | `JWT-009` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Cannot verify jsonwebtoken#verify algorithms |
+| 7 | `JWT-009` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
 | 8 | `JWT-010` | [backend/src/api/auth.ts:108](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L108) | Cannot verify jsonwebtoken#verify nonce |
-| 9 | `JWT-010` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Cannot verify jsonwebtoken#verify nonce |
+| 9 | `JWT-010` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
 | 10 | `JWT-013` | [backend/src/api/auth.ts:108](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L108) | Cannot verify jsonwebtoken#verify clockTimestamp |
-| 11 | `JWT-013` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Cannot verify jsonwebtoken#verify clockTimestamp |
+| 11 | `JWT-013` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
 | 12 | `JWT-014` | [backend/src/api/auth.ts:108](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L108) | Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes |
-| 13 | `JWT-014` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes |
+| 13 | `JWT-014` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
 | 14 | `JWT-016` | [backend/src/api/auth.ts:108](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L108) | Cannot verify jsonwebtoken#verify algorithms |
-| 15 | `JWT-016` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Cannot verify jsonwebtoken#verify algorithms |
+| 15 | `JWT-016` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
 | 16 | `JWT-017` | [backend/src/api/auth.ts:108](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L108) | Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore |
-| 17 | `JWT-017` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore |
+| 17 | `JWT-017` | [backend/src/api/auth.ts:208](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/api/auth.ts#L208) | A condition decides whether jsonwebtoken#verify runs |
 | 18 | `PG-004` | [backend/src/tasks/pesyncdb.ts:6632](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6632) | Unresolved condition argument of pg#Client |
 | 19 | `PG-004` | [backend/src/tasks/pesyncdb.ts:6638](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6638) | Unresolved condition argument of pg#Client |
-| 20 | `PG-006` | [backend/src/tasks/pesyncdb.ts:6638](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6638) | Unresolved argument of pg#Client |
-| 21 | `PG-008` | [backend/src/tasks/pesyncdb.ts:6632](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6632) | Cannot verify pg#Client text |
-| 22 | `PG-008` | [backend/src/tasks/pesyncdb.ts:6638](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6638) | Cannot verify pg#Client text |
-| 23 | `PG-010` | [backend/src/tasks/pesyncdb.ts:6632](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6632) | Unresolved condition argument of pg#Client |
-| 24 | `PG-010` | [backend/src/tasks/pesyncdb.ts:6638](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6638) | Unresolved condition argument of pg#Client |
+| 20 | `PG-006` | [backend/src/tasks/pesyncdb.ts:6632](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6632) | Unresolved argument of pg#Client |
+| 21 | `PG-006` | [backend/src/tasks/pesyncdb.ts:6638](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6638) | Unresolved argument of pg#Client |
+| 22 | `PG-008` | [backend/src/tasks/pesyncdb.ts:6632](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6632) | Cannot verify pg#Client text |
+| 23 | `PG-008` | [backend/src/tasks/pesyncdb.ts:6638](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6638) | Cannot verify pg#Client text |
+| 24 | `PG-010` | [backend/src/tasks/pesyncdb.ts:6632](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6632) | Unresolved condition argument of pg#Client |
+| 25 | `PG-010` | [backend/src/tasks/pesyncdb.ts:6638](https://github.com/cisagov/crossfeed/blob/7da8691c302267015bb45a9ad4485dd87e554fab/backend/src/tasks/pesyncdb.ts#L6638) | Unresolved condition argument of pg#Client |
 
 </details>
 
@@ -138,14 +125,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `jsonwebtoken` | 9.0.2 | 0 | 16 | 17 | 0 |
 | `helmet` | 4.6.0, 7.0.0 | 0 | 0 | 0 | 30 |
 | `@testing-library/react` | 14.0.0 | 0 | 0 | 0 | 20 |
-| `pg` | 8.11.3 | 3 | 8 | 7 | 1 |
+| `pg` | 8.11.3 | 2 | 8 | 8 | 1 |
 | `cors` | 2.8.5 | 0 | 4 | 0 | 2 |
 | `typeorm` | 0.2.45 | 0 | 0 | 0 | 3 |
 | `@testing-library/user-event` | 13.5.0 | 0 | 0 | 0 | 1 |
 | `cookie-parser` | 1.4.6 | 0 | 1 | 0 | 0 |
 | `react-dom` | 18.2.0 | 0 | 0 | 0 | 1 |
 | `supertest` | 6.3.3 | 0 | 0 | 0 | 1 |
-| **Total** | | **3** | **75** | **24** | **403** |
+| **Total** | | **2** | **75** | **25** | **403** |
 
 <details>
 <summary>Results by rule (95 rules)</summary>
@@ -219,7 +206,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 2 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 0 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 2 | 0 |
@@ -264,7 +251,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cisagov/crossfeed.git

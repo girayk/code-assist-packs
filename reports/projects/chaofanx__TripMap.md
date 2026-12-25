@@ -6,8 +6,8 @@ The scan reported no problems. 10 of the 691 checks stayed open.
 |---|---|
 | Project | [chaofanx/TripMap](https://github.com/chaofanx/TripMap), "Visual travel itinerary planner for multi-city trips in China with Amap, AI route planning, hotel comparison, and PNG export" |
 | Commit | [`3620e02`](https://github.com/chaofanx/TripMap/tree/3620e02f6fdc1cff82fe48e40ddf677c34438410) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 146 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **10** | |
 
 <details>
@@ -41,13 +42,13 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [server/betterAuth.ts:46](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/betterAuth.ts#L46) | Cannot verify better-auth#betterAuth secret |
-| 2 | `PRISMA-011` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | Unresolved argument of @prisma/client#PrismaClient |
-| 3 | `PRISMA-012` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 4 | `PRISMA-015` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 5 | `PRISMA-016` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | Cannot verify @prisma/client#PrismaClient comments |
-| 6 | `PRISMA-017` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 7 | `PRISMA-018` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 8 | `PRISMA-019` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | Cannot verify @prisma/client#PrismaClient omit |
+| 2 | `PRISMA-011` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | A condition decides whether @prisma/client#PrismaClient runs |
+| 3 | `PRISMA-012` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | A condition decides whether @prisma/client#PrismaClient runs |
+| 4 | `PRISMA-015` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | A condition decides whether @prisma/client#PrismaClient runs |
+| 5 | `PRISMA-016` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | A condition decides whether @prisma/client#PrismaClient runs |
+| 6 | `PRISMA-017` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | A condition decides whether @prisma/client#PrismaClient runs |
+| 7 | `PRISMA-018` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | A condition decides whether @prisma/client#PrismaClient runs |
+| 8 | `PRISMA-019` | [server/prismaClient.ts:37](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/server/prismaClient.ts#L37) | A condition decides whether @prisma/client#PrismaClient runs |
 | 9 | `REACT-DOM-003` | [src/components/ExportItineraryModal.tsx:1925](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/src/components/ExportItineraryModal.tsx#L1925) | Unresolved argument of react-dom#createPortal |
 | 10 | `VITE-007` | [vite.config.ts:10](https://github.com/chaofanx/TripMap/blob/3620e02f6fdc1cff82fe48e40ddf677c34438410/vite.config.ts#L10) | Unresolved argument of vite#loadEnv |
 
@@ -138,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/chaofanx/TripMap.git

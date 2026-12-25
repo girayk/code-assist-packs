@@ -1,13 +1,13 @@
 # buildnbuzz/buzzform
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 140 of the 2,474 checks stayed open.
 
 | | |
 |---|---|
 | Project | [buildnbuzz/buzzform](https://github.com/buildnbuzz/buzzform) |
 | Commit | [`dd172be`](https://github.com/buildnbuzz/buzzform/tree/dd172be2b241df4d50f3a77e81c8239ef0819105) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 547 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,38 +16,15 @@ Code Assist made 2,474 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 777 | The code follows the rule |
 | Open | 140 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,555 | The rule does not concern this place or the installed version |
+| Not applicable | 1,557 | The rule does not concern this place or the installed version |
 | **Total** | **2,474** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [buildnbuzz__buzzform.csv](buildnbuzz__buzzform.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 2 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.32.0 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 2 places</summary>
-
-- [packages/form-react/src/contexts/hooks/use-nested-error-count.ts:91](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/packages/form-react/src/contexts/hooks/use-nested-error-count.ts#L91)
-- [packages/form-react/src/use-watch.ts:16](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/packages/form-react/src/use-watch.ts#L16)
-
-</details>
 
 ## Open checks
 
@@ -56,11 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 75 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 18 | Another function builds it. |
+| A configuration value cannot be read | 21 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | The code may not run | 12 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
+| An export or result cannot be read | 4 | Another function builds it. |
 | **Total** | **140** | |
 
 The scan also recorded these project-wide gaps:
@@ -76,20 +54,20 @@ The scan also recorded these project-wide gaps:
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:112](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L112) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:127](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L127) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:262](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L262) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:266](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L266) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:276](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L276) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:290](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L290) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:291](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L291) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:163](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L163) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:172](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L172) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:248](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L248) | Unresolved argument of date-fns#format |
-| 11 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:252](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L252) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:257](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L257) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:263](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L263) | Unresolved argument of date-fns#format |
-| 14 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:264](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L264) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:112](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L112) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:127](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L127) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:262](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L262) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:266](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L266) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:276](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L276) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:290](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L290) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [apps/web/registry/base/fields/date.tsx:291](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/date.tsx#L291) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:163](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L163) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:172](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L172) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:248](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L248) | A condition decides whether date-fns#format runs |
+| 11 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:252](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L252) | A condition decides whether date-fns#format runs |
+| 12 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:257](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L257) | A condition decides whether date-fns#format runs |
+| 13 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:263](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L263) | A condition decides whether date-fns#format runs |
+| 14 | `DATEFNS-008` | [apps/web/registry/shadcn/fields/date.tsx:264](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/shadcn/fields/date.tsx#L264) | A condition decides whether date-fns#format runs |
 | 15 | `NEXT-ACTION-001` | [apps/web/app/(builder)/lib/actions.ts:5](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/%28builder%29/lib/actions.ts#L5) | - |
 | 16 | `NEXT-ACTION-001` | [apps/web/registry/icons/create-icon-loader.tsx:22](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/icons/create-icon-loader.tsx#L22) | Conditional module reachability |
 | 17 | `NEXT-ACTION-001` | [apps/web/registry/icons/hugeicons.ts:3](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/icons/hugeicons.ts#L3) | Conditional module reachability |
@@ -192,24 +170,24 @@ The scan also recorded these project-wide gaps:
 | 114 | `NEXT-RSC-001` | [apps/web/lib/layout.shared.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/lib/layout.shared.tsx#L1) | - |
 | 115 | `NEXT-RSC-001` | [apps/web/lib/source.ts:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/lib/source.ts#L1) | - |
 | 116 | `NEXT-RSC-001` | [apps/web/lib/utils.ts:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/lib/utils.ts#L1) | - |
-| 117 | `NEXT-RUNTIME-002` | [apps/web/app/(builder)/(pages)/builder/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/%28builder%29/%28pages%29/builder/page.tsx#L1) | Unresolved file contract |
-| 118 | `NEXT-RUNTIME-002` | [apps/web/app/(builder)/(pages)/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/%28builder%29/%28pages%29/layout.tsx#L1) | Unresolved file contract |
-| 119 | `NEXT-RUNTIME-002` | [apps/web/app/api/search/route.ts:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/api/search/route.ts#L1) | Unresolved file contract |
-| 120 | `NEXT-RUNTIME-002` | [apps/web/app/builder/v2/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/builder/v2/page.tsx#L1) | Unresolved file contract |
-| 121 | `NEXT-RUNTIME-002` | [apps/web/app/cookies/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/cookies/page.tsx#L1) | Unresolved file contract |
-| 122 | `NEXT-RUNTIME-002` | [apps/web/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 123 | `NEXT-RUNTIME-002` | [apps/web/app/docs/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/docs/layout.tsx#L1) | Unresolved file contract |
-| 124 | `NEXT-RUNTIME-002` | [apps/web/app/examples/\[slug\]/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/examples/%5Bslug%5D/page.tsx#L1) | Unresolved file contract |
-| 125 | `NEXT-RUNTIME-002` | [apps/web/app/examples/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/examples/layout.tsx#L1) | Unresolved file contract |
-| 126 | `NEXT-RUNTIME-002` | [apps/web/app/examples/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/examples/page.tsx#L1) | Unresolved file contract |
-| 127 | `NEXT-RUNTIME-002` | [apps/web/app/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/layout.tsx#L1) | Unresolved file contract |
-| 128 | `NEXT-RUNTIME-002` | [apps/web/app/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/page.tsx#L1) | Unresolved file contract |
-| 129 | `NEXT-RUNTIME-002` | [apps/web/app/privacy/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/privacy/page.tsx#L1) | Unresolved file contract |
-| 130 | `NEXT-RUNTIME-002` | [apps/web/app/terms/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/terms/page.tsx#L1) | Unresolved file contract |
+| 117 | `NEXT-RUNTIME-002` | [apps/web/app/(builder)/(pages)/builder/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/%28builder%29/%28pages%29/builder/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 118 | `NEXT-RUNTIME-002` | [apps/web/app/(builder)/(pages)/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/%28builder%29/%28pages%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 119 | `NEXT-RUNTIME-002` | [apps/web/app/api/search/route.ts:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/api/search/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 120 | `NEXT-RUNTIME-002` | [apps/web/app/builder/v2/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/builder/v2/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 121 | `NEXT-RUNTIME-002` | [apps/web/app/cookies/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/cookies/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 122 | `NEXT-RUNTIME-002` | [apps/web/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 123 | `NEXT-RUNTIME-002` | [apps/web/app/docs/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/docs/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 124 | `NEXT-RUNTIME-002` | [apps/web/app/examples/\[slug\]/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/examples/%5Bslug%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 125 | `NEXT-RUNTIME-002` | [apps/web/app/examples/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/examples/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 126 | `NEXT-RUNTIME-002` | [apps/web/app/examples/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/examples/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 127 | `NEXT-RUNTIME-002` | [apps/web/app/layout.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 128 | `NEXT-RUNTIME-002` | [apps/web/app/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 129 | `NEXT-RUNTIME-002` | [apps/web/app/privacy/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/privacy/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 130 | `NEXT-RUNTIME-002` | [apps/web/app/terms/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/terms/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 131 | `NEXT-SCRIPT-001` | [apps/web/app/examples/page.tsx:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/app/examples/page.tsx#L1) | - |
 | 132 | `NEXT-TARGET-001` | [apps/web/next.config.mjs:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/next.config.mjs#L1) | Unresolved configuration field target |
 | 133 | `NEXT-WORKSPACE-001` | [apps/web/next.config.mjs:1](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
-| 134 | `REACT-001` | [apps/web/registry/base/fields/render.tsx:336](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/render.tsx#L336) | Unresolved argument of react#createElement |
+| 134 | `REACT-001` | [apps/web/registry/base/fields/render.tsx:336](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/apps/web/registry/base/fields/render.tsx#L336) | A condition decides whether react#createElement runs |
 | 135 | `RHF-005` | [packages/buzzform/src/adapters/rhf.ts:109](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/packages/buzzform/src/adapters/rhf.ts#L109) | Cannot verify react-hook-form#useForm mode |
 | 136 | `RHF-006` | [packages/buzzform/src/adapters/rhf.ts:109](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/packages/buzzform/src/adapters/rhf.ts#L109) | Cannot verify react-hook-form#useForm reValidateMode |
 | 137 | `RHF-007` | [packages/buzzform/src/adapters/rhf.ts:109](https://github.com/buildnbuzz/buzzform/blob/dd172be2b241df4d50f3a77e81c8239ef0819105/packages/buzzform/src/adapters/rhf.ts#L109) | Cannot verify react-hook-form#useForm criteriaMode |
@@ -233,10 +211,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.1.0 | 0 | 5 | 14 | 0 |
 | `zustand` | 5.0.10 | 0 | 9 | 0 | 0 |
 | `react-hook-form` | 7.69.0 | 0 | 1 | 4 | 0 |
-| `@tanstack/react-form` | 1.32.0 | 2 | 1 | 1 | 0 |
+| `@tanstack/react-form` | 1.32.0 | 0 | 1 | 1 | 2 |
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **777** | **140** | **1,555** |
+| **Total** | | **0** | **777** | **140** | **1,557** |
 
 <details>
 <summary>Results by rule (76 rules)</summary>
@@ -300,7 +278,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TLR-015`](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L341) | 0 | 53 | 0 | 0 |
 | [`TQ-FORM-001`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useForm.tsx#L174-L221) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-009`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L436-L583) | 0 | 0 | 1 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 2 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 2 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 15 |
 | [`VITEST-004`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L637-L691) | 0 | 0 | 0 | 7 |
@@ -338,7 +316,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/buildnbuzz/buzzform.git

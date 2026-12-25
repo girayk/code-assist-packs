@@ -2030,10 +2030,10 @@ next-auth,NEXTAUTH-005,Passed,unorganized_features/3.9 Rider Dashboard (App_Web)
 @prisma/client,PRISMA-001,Passed,app/api/onboarding/rider/bank-details/route.ts,69,
 @prisma/client,PRISMA-001,Passed,app/api/onboarding/rider/documents/route.ts,47,
 @prisma/client,PRISMA-001,Passed,app/api/payments/tip/route.ts,14,
-@prisma/client,PRISMA-001,Open,app/api/payments/webhook/mpesa-b2c/route.ts,40,Unresolved argument of @prisma/client#PrismaClient
-@prisma/client,PRISMA-001,Open,app/api/payments/webhook/mpesa-stk/route.ts,32,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,app/api/payments/webhook/mpesa-b2c/route.ts,40,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-001,Open,app/api/payments/webhook/mpesa-stk/route.ts,32,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-001,Passed,app/api/trips/route.ts,104,
-@prisma/client,PRISMA-001,Open,jobs/document-expiry-check.ts,99,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,jobs/document-expiry-check.ts,99,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-001,Passed,lib/payments/wallet.ts,52,
 @prisma/client,PRISMA-001,Passed,lib/payments/wallet.ts,100,
 @prisma/client,PRISMA-001,Passed,lib/services/onboarding.service.ts,198,
@@ -2051,21 +2051,22 @@ next-auth,NEXTAUTH-005,Passed,unorganized_features/3.9 Rider Dashboard (App_Web)
 @prisma/client,PRISMA-001,Passed,unorganized_features/3.9 Rider Dashboard (App_Web)/mnt/user-data/outputs/pikii-rider-dashboard/app/api/rider/payouts/route.ts,53,
 @prisma/client,PRISMA-004,Passed,"unorganized_features/3.14 Search, History & Receipts/trip-history.ts",174,
 @prisma/client,PRISMA-004,Passed,"unorganized_features/3.14 Search, History & Receipts/trip-history.ts",175,
-@prisma/client,PRISMA-011,Open,lib/prisma.ts,16,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Open,"unorganized_features/3.14 Search, History & Receipts/trip-history.ts",175,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,lib/prisma.ts,16,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-011,Failed,unorganized_features/3.16 Monetization (SaaS Revenue Streams)/monetization.seed.ts,7,
-@prisma/client,PRISMA-012,Open,lib/prisma.ts,16,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
+@prisma/client,PRISMA-012,Open,lib/prisma.ts,16,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-012,Passed,unorganized_features/3.16 Monetization (SaaS Revenue Streams)/monetization.seed.ts,7,
 @prisma/client,PRISMA-014,Passed,"unorganized_features/3.14 Search, History & Receipts/trip-history.ts",174,
 @prisma/client,PRISMA-014,Passed,"unorganized_features/3.14 Search, History & Receipts/trip-history.ts",175,
-@prisma/client,PRISMA-015,Open,lib/prisma.ts,16,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
+@prisma/client,PRISMA-015,Open,lib/prisma.ts,16,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-015,Passed,unorganized_features/3.16 Monetization (SaaS Revenue Streams)/monetization.seed.ts,7,
-@prisma/client,PRISMA-016,Open,lib/prisma.ts,16,Cannot verify @prisma/client#PrismaClient comments
+@prisma/client,PRISMA-016,Open,lib/prisma.ts,16,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-016,Passed,unorganized_features/3.16 Monetization (SaaS Revenue Streams)/monetization.seed.ts,7,
-@prisma/client,PRISMA-017,Open,lib/prisma.ts,16,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
+@prisma/client,PRISMA-017,Open,lib/prisma.ts,16,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-017,Passed,unorganized_features/3.16 Monetization (SaaS Revenue Streams)/monetization.seed.ts,7,
-@prisma/client,PRISMA-018,Open,lib/prisma.ts,16,Cannot verify @prisma/client#PrismaClient accelerateUrl
+@prisma/client,PRISMA-018,Open,lib/prisma.ts,16,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-018,Passed,unorganized_features/3.16 Monetization (SaaS Revenue Streams)/monetization.seed.ts,7,
-@prisma/client,PRISMA-019,Open,lib/prisma.ts,16,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-019,Open,lib/prisma.ts,16,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-019,Passed,unorganized_features/3.16 Monetization (SaaS Revenue Streams)/monetization.seed.ts,7,
 react,REACT-016,Passed,app/(app)/notifications/page.tsx,9,
 react,REACT-016,Passed,app/(app)/notifications/preferences/page.tsx,12,
@@ -2483,5 +2484,4 @@ zustand,ZUSTAND-004,Passed,unorganized_features/3.17 Compliance & Localization/u
 zustand,ZUSTAND-004,Passed,unorganized_features/3.2 Real-TimeLocation/useLocationStore.ts,47,
 zustand,ZUSTAND-004,Passed,unorganized_features/3.2 Real-TimeLocation/useTripStore.ts,80,
 zustand,ZUSTAND-004,Passed,unorganized_features/3.3 Ride & Delivery Types/useTripStore.ts,177,
-@prisma/client,PRISMA-009,Failed,,,location withheld
 @prisma/client,PRISMA-009,Failed,,,location withheld

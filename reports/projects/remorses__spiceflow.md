@@ -6,8 +6,8 @@ The scan reported no problems. 38 of the 660 checks stayed open.
 |---|---|
 | Project | [remorses/spiceflow](https://github.com/remorses/spiceflow) |
 | Commit | [`3750f2d`](https://github.com/remorses/spiceflow/tree/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 332 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 660 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 507 | The code follows the rule |
+| Passed | 495 | The code follows the rule |
 | Open | 38 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 115 | The rule does not concern this place or the installed version |
+| Not applicable | 127 | The rule does not concern this place or the installed version |
 | **Total** | **660** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 31 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 21 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 7 | Another function builds it. |
 | **Total** | **38** | |
 
@@ -48,14 +49,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `NEXT-HANDLER-001` | [example-inside-next/src/app/docs/\[\[...slug\]\]/route.ts:8](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/example-inside-next/src/app/docs/%5B%5B...slug%5D%5D/route.ts#L8) | Unresolved result for PATCH |
 | 6 | `NEXT-HANDLER-001` | [example-inside-next/src/app/docs/\[\[...slug\]\]/route.ts:8](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/example-inside-next/src/app/docs/%5B%5B...slug%5D%5D/route.ts#L8) | Unresolved result for POST |
 | 7 | `NEXT-HANDLER-001` | [example-inside-next/src/app/docs/\[\[...slug\]\]/route.ts:8](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/example-inside-next/src/app/docs/%5B%5B...slug%5D%5D/route.ts#L8) | Unresolved result for PUT |
-| 8 | `REACT-001` | [spiceflow/src/react/components.tsx:39](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/components.tsx#L39) | Unresolved argument of react#default.createElement |
-| 9 | `REACT-001` | [spiceflow/src/react/components.tsx:48](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/components.tsx#L48) | Unresolved argument of react#default.createElement |
-| 10 | `REACT-001` | [spiceflow/src/react/federated-payload.ts:723](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L723) | Unresolved argument of react#default.createElement |
-| 11 | `REACT-001` | [spiceflow/src/react/head.tsx:122](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/head.tsx#L122) | Unresolved argument of react#default.createElement |
-| 12 | `REACT-001` | [spiceflow/src/spiceflow.tsx:2090](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L2090) | Unresolved argument of react#createElement |
-| 13 | `REACT-001` | [spiceflow/src/spiceflow.tsx:3996](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L3996) | Unresolved argument of react#default.createElement |
-| 14 | `REACT-002` | [spiceflow/src/spiceflow.tsx:4035](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L4035) | Unresolved argument of react#default.cloneElement |
-| 15 | `REACT-002` | [spiceflow/src/spiceflow.tsx:4040](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L4040) | Unresolved argument of react#default.cloneElement |
+| 8 | `REACT-001` | [spiceflow/src/react/components.tsx:39](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/components.tsx#L39) | A condition decides whether react#default.createElement runs |
+| 9 | `REACT-001` | [spiceflow/src/react/components.tsx:48](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/components.tsx#L48) | A condition decides whether react#default.createElement runs |
+| 10 | `REACT-001` | [spiceflow/src/react/federated-payload.ts:723](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L723) | A condition decides whether react#default.createElement runs |
+| 11 | `REACT-001` | [spiceflow/src/react/head.tsx:122](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/head.tsx#L122) | A condition decides whether react#default.createElement runs |
+| 12 | `REACT-001` | [spiceflow/src/spiceflow.tsx:2090](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L2090) | A condition decides whether react#createElement runs |
+| 13 | `REACT-001` | [spiceflow/src/spiceflow.tsx:3996](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L3996) | A condition decides whether react#default.createElement runs |
+| 14 | `REACT-002` | [spiceflow/src/spiceflow.tsx:4035](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L4035) | A condition decides whether react#default.cloneElement runs |
+| 15 | `REACT-002` | [spiceflow/src/spiceflow.tsx:4040](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/spiceflow.tsx#L4040) | A condition decides whether react#default.cloneElement runs |
 | 16 | `REACT-005` | [spiceflow/src/react/router.tsx:499](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/router.tsx#L499) | Unresolved argument of react#useContext |
 | 17 | `REACT-012` | [integration-tests/src/app/action-form-test.tsx:24](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/integration-tests/src/app/action-form-test.tsx#L24) | Unresolved argument of react#useActionState |
 | 18 | `REACT-012` | [integration-tests/src/app/client.tsx:206](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/integration-tests/src/app/client.tsx#L206) | Unresolved argument of react#useActionState |
@@ -63,21 +64,21 @@ The following table groups the open checks by the reason that Code Assist record
 | 20 | `REACT-013` | [integration-tests/src/app/client.tsx:49](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/integration-tests/src/app/client.tsx#L49) | Unresolved argument of react#default.useSyncExternalStore |
 | 21 | `REACT-013` | [spiceflow/src/react/progress.tsx:199](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/progress.tsx#L199) | Unresolved argument of react#useSyncExternalStore |
 | 22 | `REACT-014` | [spiceflow/src/react/progress.tsx:199](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/progress.tsx#L199) | Unresolved argument of react#useSyncExternalStore |
-| 23 | `REACT-DOM-001` | [example-federation/standalone/src/chat-widget.tsx:196](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/example-federation/standalone/src/chat-widget.tsx#L196) | Unresolved argument of react-dom/client#createRoot |
-| 24 | `REACT-DOM-001` | [spiceflow/src/react/entry.client.tsx:660](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/entry.client.tsx#L660) | Unresolved argument of react-dom/client#default.createRoot |
-| 25 | `REACT-DOM-001` | [spiceflow/src/react/remote-island.tsx:248](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L248) | Unresolved argument of react-dom/client#createRoot |
-| 26 | `REACT-DOM-001` | [spiceflow/src/react/remote-island.tsx:282](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L282) | Unresolved argument of react-dom/client#createRoot |
-| 27 | `REACT-DOM-002` | [spiceflow/src/react/entry.client.tsx:662](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/entry.client.tsx#L662) | Unresolved argument of react-dom/client#default.hydrateRoot |
-| 28 | `REACT-DOM-002` | [spiceflow/src/react/remote-island.tsx:243](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L243) | Unresolved argument of react-dom/client#hydrateRoot |
-| 29 | `REACT-DOM-002` | [spiceflow/src/react/remote-island.tsx:277](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L277) | Unresolved argument of react-dom/client#hydrateRoot |
+| 23 | `REACT-DOM-001` | [example-federation/standalone/src/chat-widget.tsx:196](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/example-federation/standalone/src/chat-widget.tsx#L196) | A condition decides whether react-dom/client#createRoot runs |
+| 24 | `REACT-DOM-001` | [spiceflow/src/react/entry.client.tsx:660](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/entry.client.tsx#L660) | A condition decides whether react-dom/client#default.createRoot runs |
+| 25 | `REACT-DOM-001` | [spiceflow/src/react/remote-island.tsx:248](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L248) | A condition decides whether react-dom/client#createRoot runs |
+| 26 | `REACT-DOM-001` | [spiceflow/src/react/remote-island.tsx:282](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L282) | A condition decides whether react-dom/client#createRoot runs |
+| 27 | `REACT-DOM-002` | [spiceflow/src/react/entry.client.tsx:662](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/entry.client.tsx#L662) | A condition decides whether react-dom/client#default.hydrateRoot runs |
+| 28 | `REACT-DOM-002` | [spiceflow/src/react/remote-island.tsx:243](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L243) | A condition decides whether react-dom/client#hydrateRoot runs |
+| 29 | `REACT-DOM-002` | [spiceflow/src/react/remote-island.tsx:277](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/remote-island.tsx#L277) | A condition decides whether react-dom/client#hydrateRoot runs |
 | 30 | `REACT-DOM-013` | [spiceflow/src/react/esm-island.tsx:54](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/esm-island.tsx#L54) | Unresolved argument of react-dom#prefetchDNS |
 | 31 | `REACT-DOM-014` | [spiceflow/src/react/esm-island.tsx:55](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/esm-island.tsx#L55) | Unresolved argument of react-dom#preconnect |
-| 32 | `REACT-DOM-015` | [spiceflow/src/react/federated-payload.ts:732](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L732) | Unresolved argument of react-dom#default.preload |
-| 33 | `REACT-DOM-016` | [spiceflow/src/react/federated-payload.ts:732](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L732) | Unresolved argument of react-dom#default.preload |
-| 34 | `REACT-DOM-018` | [spiceflow/src/react/federated-payload.ts:738](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L738) | Unresolved argument of react-dom#default.preinit |
-| 35 | `REACT-DOM-019` | [spiceflow/src/react/federated-payload.ts:738](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L738) | Unresolved argument of react-dom#default.preinit |
-| 36 | `REACT-DOM-025` | [spiceflow/src/react/federated-payload.ts:732](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L732) | Cannot verify react-dom#default.preload as |
-| 37 | `REACT-DOM-026` | [spiceflow/src/react/federated-payload.ts:738](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L738) | Cannot verify react-dom#default.preinit as |
+| 32 | `REACT-DOM-015` | [spiceflow/src/react/federated-payload.ts:732](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L732) | A condition decides whether react-dom#default.preload runs |
+| 33 | `REACT-DOM-016` | [spiceflow/src/react/federated-payload.ts:732](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L732) | A condition decides whether react-dom#default.preload runs |
+| 34 | `REACT-DOM-018` | [spiceflow/src/react/federated-payload.ts:738](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L738) | A condition decides whether react-dom#default.preinit runs |
+| 35 | `REACT-DOM-019` | [spiceflow/src/react/federated-payload.ts:738](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L738) | A condition decides whether react-dom#default.preinit runs |
+| 36 | `REACT-DOM-025` | [spiceflow/src/react/federated-payload.ts:732](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L732) | A condition decides whether react-dom#default.preload runs |
+| 37 | `REACT-DOM-026` | [spiceflow/src/react/federated-payload.ts:738](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/react/federated-payload.ts#L738) | A condition decides whether react-dom#default.preinit runs |
 | 38 | `ZOD-027` | [spiceflow/src/openapi.ts:161](https://github.com/remorses/spiceflow/blob/3750f2df2a29693a92a6ac4f5819baa9ed74cd9d/spiceflow/src/openapi.ts#L161) | Unresolved argument of zod#z.object |
 
 </details>
@@ -91,7 +92,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 3.25.76, 4.6.7 | 0 | 346 | 1 | 9 |
 | `next` | 15.5.25 | 0 | 21 | 7 | 75 |
 | `react` | 19.3.1 | 0 | 71 | 15 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 60 | 0 | 12 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 48 | 0 | 24 |
 | `react-dom` | 19.3.1 | 0 | 1 | 15 | 0 |
 | `drizzle-orm` | 1.0.0-beta.22 | 0 | 0 | 0 | 6 |
 | `vite` | 8.2.2 | 0 | 6 | 0 | 0 |
@@ -101,7 +102,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `ai` | 4.3.19, 5.0.253 | 0 | 0 | 0 | 2 |
 | `hono` | 4.13.9 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.0.6, 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **507** | **38** | **115** |
+| **Total** | | **0** | **495** | **38** | **127** |
 
 <details>
 <summary>Results by rule (69 rules)</summary>
@@ -168,7 +169,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 12 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 12 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 12 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 12 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 12 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 12 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 12 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 5 |
@@ -196,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/remorses/spiceflow.git

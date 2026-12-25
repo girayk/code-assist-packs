@@ -6,8 +6,8 @@ The scan reported no problems. 2 of the 14 checks stayed open.
 |---|---|
 | Project | [Musenxi/Astro-Theme-Mori](https://github.com/Musenxi/Astro-Theme-Mori), "MORI — a quiet, editorial Astro blog theme with vertical text and travel journals." |
 | Commit | [`f8a7c80`](https://github.com/Musenxi/Astro-Theme-Mori/tree/f8a7c80c8ccbb43e7f9ea0cb1e543da5fd643ec5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 88 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -83,7 +83,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Musenxi/Astro-Theme-Mori.git

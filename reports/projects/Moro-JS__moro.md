@@ -6,8 +6,8 @@ The scan reported no problems. 82 of the 557 checks stayed open.
 |---|---|
 | Project | [Moro-JS/moro](https://github.com/Moro-JS/moro), "High-performance Node.js framework with intelligent routing, automatic middleware ordering, enterprise authentication (Better Auth), type-safe validation, and functional architecture" |
 | Commit | [`d0fa578`](https://github.com/Moro-JS/moro/tree/d0fa5784d60cb38df9f3ebb047ed6ed78be9d6f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 499 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 557 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 475 | The code follows the rule |
+| Passed | 474 | The code follows the rule |
 | Open | 82 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 0 | The rule does not concern this place or the installed version |
+| Not applicable | 1 | The rule does not concern this place or the installed version |
 | **Total** | **557** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -133,9 +133,9 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `supertest` | 7.2.2 | 0 | 406 | 82 | 0 |
 | `zod` | 4.6.7 | 0 | 64 | 0 | 0 |
-| `graphql` | 17.0.2 | 0 | 4 | 0 | 0 |
+| `graphql` | 17.0.2 | 0 | 3 | 0 | 1 |
 | `socket.io` | 4.8.3 | 0 | 1 | 0 | 0 |
-| **Total** | | **0** | **475** | **82** | **0** |
+| **Total** | | **0** | **474** | **82** | **1** |
 
 <details>
 <summary>Results by rule (15 rules)</summary>
@@ -143,7 +143,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`GRAPHQL-001`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30) | 0 | 1 | 0 | 0 |
-| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 0 | 1 | 0 | 0 |
+| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 0 | 0 | 0 | 1 |
 | [`GRAPHQL-017`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L1861-L1867) | 0 | 1 | 0 | 0 |
 | [`GRAPHQL-018`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L142-L156) | 0 | 1 | 0 | 0 |
 | [`SOCKETIO-010`](https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/package.json#L81-L83) | 0 | 1 | 0 | 0 |
@@ -174,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Moro-JS/moro.git

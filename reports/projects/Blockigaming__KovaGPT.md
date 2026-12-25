@@ -6,8 +6,8 @@ The scan reported no problems. 89 of the 3,139 checks stayed open.
 |---|---|
 | Project | [Blockigaming/KovaGPT](https://github.com/Blockigaming/KovaGPT) |
 | Commit | [`8c005c9`](https://github.com/Blockigaming/KovaGPT/tree/8c005c9cc7d5032e4c987e79b8467f45de687a94) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,621 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 89 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 76 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | **Total** | **89** | |
 
 <details>
@@ -40,9 +41,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [tests/unit/composer-controls-rendering.test.mjs:162](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/composer-controls-rendering.test.mjs#L162) | Unresolved argument of react#default.createElement |
-| 2 | `REACT-002` | [src/components/auth/ClerkSafe.tsx:1206](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/components/auth/ClerkSafe.tsx#L1206) | Unresolved argument of react#cloneElement |
-| 3 | `REACT-007` | [src/components/PlatformRuntime.tsx:16](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/components/PlatformRuntime.tsx#L16) | Unresolved argument of react#lazy |
+| 1 | `REACT-001` | [tests/unit/composer-controls-rendering.test.mjs:162](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/composer-controls-rendering.test.mjs#L162) | A condition decides whether react#default.createElement runs |
+| 2 | `REACT-002` | [src/components/auth/ClerkSafe.tsx:1206](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/components/auth/ClerkSafe.tsx#L1206) | A condition decides whether react#cloneElement runs |
+| 3 | `REACT-007` | [src/components/PlatformRuntime.tsx:16](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/components/PlatformRuntime.tsx#L16) | A condition decides whether react#lazy runs |
 | 4 | `REACT-013` | [src/components/SyncRuntimeLoader.tsx:18](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/components/SyncRuntimeLoader.tsx#L18) | Unresolved argument of react#useSyncExternalStore |
 | 5 | `REACT-013` | [src/components/ui/attachment-preview-dock.ts:15](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/components/ui/attachment-preview-dock.ts#L15) | Unresolved argument of react#useSyncExternalStore |
 | 6 | `REACT-013` | [src/hooks/use-time-format-preference.ts:49](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/hooks/use-time-format-preference.ts#L49) | Unresolved argument of react#useSyncExternalStore |
@@ -57,7 +58,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `SUPABASE-002` | [src/integrations/supabase/client.ts:257](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/integrations/supabase/client.ts#L257) | Unresolved argument of @supabase/supabase-js#createClient |
 | 16 | `SUPABASE-002` | [src/lib/ai/accounting.server.ts:24](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/ai/accounting.server.ts#L24) | Unresolved argument of @supabase/supabase-js#createClient |
 | 17 | `SUPABASE-002` | [src/lib/api-auth.server.ts:110](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L110) | Unresolved argument of @supabase/supabase-js#createClient |
-| 18 | `SUPABASE-002` | [src/lib/api-auth.server.ts:127](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L127) | Unresolved argument of @supabase/supabase-js#createClient |
+| 18 | `SUPABASE-002` | [src/lib/api-auth.server.ts:127](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L127) | A condition decides whether @supabase/supabase-js#createClient runs |
 | 19 | `SUPABASE-002` | [src/lib/api-auth.server.ts:172](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L172) | Unresolved argument of @supabase/supabase-js#createClient |
 | 20 | `SUPABASE-002` | [src/lib/google-oauth.server.ts:59](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/google-oauth.server.ts#L59) | Unresolved argument of @supabase/supabase-js#createClient |
 | 21 | `SUPABASE-002` | [src/lib/google-tools.server.ts:779](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/google-tools.server.ts#L779) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -83,7 +84,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 41 | `SUPABASE-003` | [src/integrations/supabase/client.ts:257](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/integrations/supabase/client.ts#L257) | Unresolved argument of @supabase/supabase-js#createClient |
 | 42 | `SUPABASE-003` | [src/lib/ai/accounting.server.ts:24](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/ai/accounting.server.ts#L24) | Unresolved argument of @supabase/supabase-js#createClient |
 | 43 | `SUPABASE-003` | [src/lib/api-auth.server.ts:110](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L110) | Unresolved argument of @supabase/supabase-js#createClient |
-| 44 | `SUPABASE-003` | [src/lib/api-auth.server.ts:127](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L127) | Unresolved argument of @supabase/supabase-js#createClient |
+| 44 | `SUPABASE-003` | [src/lib/api-auth.server.ts:127](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L127) | A condition decides whether @supabase/supabase-js#createClient runs |
 | 45 | `SUPABASE-003` | [src/lib/api-auth.server.ts:172](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L172) | Unresolved argument of @supabase/supabase-js#createClient |
 | 46 | `SUPABASE-003` | [src/lib/google-oauth.server.ts:59](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/google-oauth.server.ts#L59) | Unresolved argument of @supabase/supabase-js#createClient |
 | 47 | `SUPABASE-003` | [src/lib/google-tools.server.ts:779](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/google-tools.server.ts#L779) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -102,7 +103,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 60 | `SUPABASE-003` | [tests/unit/generation-token-headroom.test.mjs:33](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/generation-token-headroom.test.mjs#L33) | Unresolved argument of @supabase/supabase-js#createClient |
 | 61 | `SUPABASE-003` | [tests/unit/hosted-native-oauth-sdk.test.mjs:184](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/hosted-native-oauth-sdk.test.mjs#L184) | Unresolved argument of @supabase/supabase-js#createClient |
 | 62 | `SUPABASE-003` | [tests/unit/hosted-session-write-fence.test.mjs:124](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/hosted-session-write-fence.test.mjs#L124) | Unresolved argument of @supabase/supabase-js#createClient |
-| 63 | `SUPABASE-006` | [src/lib/api-auth.server.ts:127](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L127) | Cannot verify @supabase/supabase-js#createClient schema |
+| 63 | `SUPABASE-006` | [src/lib/api-auth.server.ts:127](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/api-auth.server.ts#L127) | A condition decides whether @supabase/supabase-js#createClient runs |
 | 64 | `SUPABASE-006` | [tests/api/hosted-auth-memory-boundary.test.mjs:81](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/api/hosted-auth-memory-boundary.test.mjs#L81) | Cannot verify @supabase/supabase-js#createClient schema |
 | 65 | `SUPABASE-006` | [tests/unit/generation-token-headroom.test.mjs:33](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/generation-token-headroom.test.mjs#L33) | Cannot verify @supabase/supabase-js#createClient schema |
 | 66 | `SUPABASE-006` | [tests/unit/hosted-native-oauth-sdk.test.mjs:184](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/hosted-native-oauth-sdk.test.mjs#L184) | Cannot verify @supabase/supabase-js#createClient schema |
@@ -122,13 +123,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 80 | `TQ-ROUTER-004` | [tests/unit/public-loading-policy.test.mjs:20](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/unit/public-loading-policy.test.mjs#L20) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 81 | `TQ-ROUTER-005` | [tests/ui-foundations/fixture/main.tsx:262](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/ui-foundations/fixture/main.tsx#L262) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 82 | `TQ-ROUTER-005` | [tests/ui-foundations/fixture/palette.tsx:50](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/tests/ui-foundations/fixture/palette.tsx#L50) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 83 | `TQ-ROUTER-008` | [src/routes/$section.$articleSlug.tsx:33](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/%24section.%24articleSlug.tsx#L33) | Unresolved argument of @tanstack/react-router#redirect |
-| 84 | `TQ-ROUTER-008` | [src/routes/$section.$category.$articleSlug.tsx:11](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/%24section.%24category.%24articleSlug.tsx#L11) | Unresolved argument of @tanstack/react-router#redirect |
-| 85 | `TQ-ROUTER-008` | [src/routes/$slug.tsx:99](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/%24slug.tsx#L99) | Unresolved argument of @tanstack/react-router#redirect |
-| 86 | `TQ-ROUTER-008` | [src/routes/assistants.$assistantSlug.tsx:11](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/assistants.%24assistantSlug.tsx#L11) | Unresolved argument of @tanstack/react-router#redirect |
-| 87 | `ZOD-056` | [src/lib/connector-submissions.functions.ts:224](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/connector-submissions.functions.ts#L224) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 88 | `ZOD-056` | [src/lib/inbox.server.ts:424](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/inbox.server.ts#L424) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 89 | `ZOD-056` | [src/lib/library-images.functions.ts:251](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/library-images.functions.ts#L251) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 83 | `TQ-ROUTER-008` | [src/routes/$section.$articleSlug.tsx:33](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/%24section.%24articleSlug.tsx#L33) | A condition decides whether @tanstack/react-router#redirect runs |
+| 84 | `TQ-ROUTER-008` | [src/routes/$section.$category.$articleSlug.tsx:11](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/%24section.%24category.%24articleSlug.tsx#L11) | A condition decides whether @tanstack/react-router#redirect runs |
+| 85 | `TQ-ROUTER-008` | [src/routes/$slug.tsx:99](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/%24slug.tsx#L99) | A condition decides whether @tanstack/react-router#redirect runs |
+| 86 | `TQ-ROUTER-008` | [src/routes/assistants.$assistantSlug.tsx:11](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/routes/assistants.%24assistantSlug.tsx#L11) | A condition decides whether @tanstack/react-router#redirect runs |
+| 87 | `ZOD-056` | [src/lib/connector-submissions.functions.ts:224](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/connector-submissions.functions.ts#L224) | A condition decides whether zod#z.string runs |
+| 88 | `ZOD-056` | [src/lib/inbox.server.ts:424](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/inbox.server.ts#L424) | A condition decides whether zod#z.string runs |
+| 89 | `ZOD-056` | [src/lib/library-images.functions.ts:251](https://github.com/Blockigaming/KovaGPT/blob/8c005c9cc7d5032e4c987e79b8467f45de687a94/src/lib/library-images.functions.ts#L251) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -247,7 +248,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Blockigaming/KovaGPT.git

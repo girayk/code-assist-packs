@@ -1,47 +1,30 @@
 # lastshotlabs/slingshot
 
-The scan reported 11 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 552 of the 5,700 checks stayed open.
 
 | | |
 |---|---|
 | Project | [lastshotlabs/slingshot](https://github.com/lastshotlabs/slingshot), "Config-driven TypeScript backend framework for typed APIs, entities, events, workflows, and production operations." |
 | Commit | [`3450068`](https://github.com/lastshotlabs/slingshot/tree/34500689a805f999581cd9384511162456789f0d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,856 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,721 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,700 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 11 | Code Assist found that the code breaks the rule |
-| Passed | 4,853 | The code follows the rule |
-| Open | 541 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 4,832 | The code follows the rule |
+| Open | 552 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 316 | The rule does not concern this place or the installed version |
-| **Total** | **5,721** | |
+| **Total** | **5,700** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [lastshotlabs__slingshot.csv.gz](lastshotlabs__slingshot.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 11 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.20.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 536 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
-| **Total** | **541** | |
+| A value cannot be read with certainty | 541 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
+| **Total** | **552** | |
 
-To see all 541 open checks, filter [lastshotlabs__slingshot.csv.gz](lastshotlabs__slingshot.csv.gz) by the outcome `Open`.
+To see all 552 open checks, filter [lastshotlabs__slingshot.csv.gz](lastshotlabs__slingshot.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -62,8 +45,8 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `zod` | 4.3.6, 4.4.3 | 0 | 4,456 | 10 | 0 |
-| `pg` | 8.20.0 | 11 | 176 | 487 | 190 |
-| `drizzle-orm` | 0.45.2 | 0 | 162 | 1 | 0 |
+| `pg` | 8.20.0 | 0 | 176 | 498 | 190 |
+| `drizzle-orm` | 0.45.2 | 0 | 141 | 1 | 0 |
 | `ioredis` | 5.10.0 | 0 | 0 | 0 | 54 |
 | `bullmq` | 6.0.0 | 0 | 6 | 37 | 0 |
 | `hono` | 4.12.32 | 0 | 0 | 0 | 33 |
@@ -78,10 +61,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@anthropic-ai/sdk` | 0.112.1 | 0 | 0 | 0 | 0 |
 | `react` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **11** | **4,853** | **541** | **316** |
+| **Total** | | **0** | **4,832** | **552** | **316** |
 
 <details>
-<summary>Results by rule (85 rules)</summary>
+<summary>Results by rule (84 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -111,7 +94,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 107 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 7 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 21 | 0 | 0 |
 | [`HONO-001`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375) | 0 | 0 | 0 | 29 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 0 | 4 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 0 | 0 | 10 |
@@ -131,7 +113,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 22 | 75 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 12 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 22 | 75 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 11 | 6 | 80 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 6 | 91 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 91 | 6 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 23 | 0 | 74 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 6 | 91 | 0 |
@@ -188,7 +170,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/lastshotlabs/slingshot.git

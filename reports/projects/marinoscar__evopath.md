@@ -1,13 +1,13 @@
 # marinoscar/evopath
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [marinoscar/evopath](https://github.com/marinoscar/evopath) |
 | Commit | [`2996c6d`](https://github.com/marinoscar/evopath/tree/2996c6d5651ee0d5655027ff8c382bd0a322e366) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,366 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 35,831 checks. A check is one rule applied to one place in the 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 29,841 | The code follows the rule |
+| Passed | 29,838 | The code follows the rule |
 | Open | 300 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 5,688 | The rule does not concern this place or the installed version |
+| Not applicable | 5,691 | The rule does not concern this place or the installed version |
 | **Total** | **35,831** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -35,7 +35,7 @@ Every check is listed in [marinoscar__evopath.csv.gz](marinoscar__evopath.csv.gz
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -55,7 +55,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 300 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 295 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **300** | |
 
 <details>
@@ -83,9 +84,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `AWS-S3-004` | [apps/api/src/storage/providers/s3/s3-storage.provider.ts:723](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/providers/s3/s3-storage.provider.ts#L723) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 19 | `AWS-S3-004` | [apps/api/src/storage/purge/storage-purge.main.ts:194](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/purge/storage-purge.main.ts#L194) | Cannot verify @aws-sdk/client-s3#GetBucketVersioningCommand Bucket |
 | 20 | `AWS-S3-004` | [apps/api/src/storage/purge/storage-purge.main.ts:216](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/purge/storage-purge.main.ts#L216) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 21 | `AWS-S3-004` | [apps/api/src/storage/purge/storage-purge.main.ts:227](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/purge/storage-purge.main.ts#L227) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 21 | `AWS-S3-004` | [apps/api/src/storage/purge/storage-purge.main.ts:227](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/purge/storage-purge.main.ts#L227) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 22 | `AWS-S3-004` | [apps/api/src/storage/purge/storage-purge.main.ts:255](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/purge/storage-purge.main.ts#L255) | Cannot verify @aws-sdk/client-s3#ListObjectVersionsCommand Bucket |
-| 23 | `AWS-S3-004` | [apps/api/src/storage/purge/storage-purge.main.ts:280](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/purge/storage-purge.main.ts#L280) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 23 | `AWS-S3-004` | [apps/api/src/storage/purge/storage-purge.main.ts:280](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/purge/storage-purge.main.ts#L280) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 24 | `AWS-S3-005` | [apps/api/src/storage/config/storage-connection-test.service.ts:580](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/config/storage-connection-test.service.ts#L580) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 25 | `AWS-S3-005` | [apps/api/src/storage/config/storage-connection-test.service.ts:665](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/config/storage-connection-test.service.ts#L665) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 26 | `AWS-S3-005` | [apps/api/src/storage/config/storage-connection-test.service.ts:688](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/storage/config/storage-connection-test.service.ts#L688) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
@@ -115,13 +116,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 50 | `OPENAI-003` | [apps/api/src/ai/providers/openai/openai-client.factory.ts:87](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/ai/providers/openai/openai-client.factory.ts#L87) | Cannot verify openai#OpenAI httpAgent |
 | 51 | `OPENAI-004` | [apps/api/src/ai/providers/azure-openai/azure-openai-client.factory.ts:72](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/ai/providers/azure-openai/azure-openai-client.factory.ts#L72) | Unresolved argument of openai#AzureOpenAI |
 | 52 | `OPENAI-005` | [apps/api/src/ai/providers/azure-openai/azure-openai-client.factory.ts:72](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/ai/providers/azure-openai/azure-openai-client.factory.ts#L72) | Unresolved argument of openai#AzureOpenAI |
-| 53 | `OPENAI-009` | [apps/api/src/ai/providers/openai/openai-audio.mapper.ts:130](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/ai/providers/openai/openai-audio.mapper.ts#L130) | Unresolved argument of openai#toStreamingFile |
+| 53 | `OPENAI-009` | [apps/api/src/ai/providers/openai/openai-audio.mapper.ts:130](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/ai/providers/openai/openai-audio.mapper.ts#L130) | A condition decides whether openai#toStreamingFile runs |
 | 54 | `PG-011` | [apps/api/scripts/test-db-connection.js:77](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/scripts/test-db-connection.js#L77) | Cannot verify pg#Client sslnegotiation |
 | 55 | `PG-011` | [apps/api/src/db-backup/pg-version.util.ts:255](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/db-backup/pg-version.util.ts#L255) | Cannot verify pg#Client sslnegotiation |
 | 56 | `PINO-007` | [apps/api/src/common/logger/pino.config.ts:29](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/src/common/logger/pino.config.ts#L29) | Cannot verify pino#default transport.targets |
-| 57 | `REACT-001` | [apps/web/src/components/datatable/desktop/columnAdapter.ts:137](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/web/src/components/datatable/desktop/columnAdapter.ts#L137) | Unresolved argument of react#createElement |
+| 57 | `REACT-001` | [apps/web/src/components/datatable/desktop/columnAdapter.ts:137](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/web/src/components/datatable/desktop/columnAdapter.ts#L137) | A condition decides whether react#createElement runs |
 | 58 | `REACT-005` | [apps/web/src/hooks/useOnboarding.ts:235](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/web/src/hooks/useOnboarding.ts#L235) | Unresolved argument of react#useContext |
-| 59 | `REACT-007` | [apps/web/src/App.tsx:189](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/web/src/App.tsx#L189) | Unresolved argument of react#lazy |
+| 59 | `REACT-007` | [apps/web/src/App.tsx:189](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/web/src/App.tsx#L189) | A condition decides whether react#lazy runs |
 | 60 | `SUPERTEST-001` | [apps/api/test/activity/goals.integration.spec.ts:190](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/test/activity/goals.integration.spec.ts#L190) | Unresolved argument of supertest#default |
 | 61 | `SUPERTEST-001` | [apps/api/test/activity/goals.integration.spec.ts:197](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/test/activity/goals.integration.spec.ts#L197) | Unresolved argument of supertest#default |
 | 62 | `SUPERTEST-001` | [apps/api/test/activity/goals.integration.spec.ts:589](https://github.com/marinoscar/evopath/blob/2996c6d5651ee0d5655027ff8c382bd0a322e366/apps/api/test/activity/goals.integration.spec.ts#L589) | Unresolved argument of supertest#default |
@@ -385,7 +386,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.0 | 0 | 19 | 2 | 6 |
 | `@nestjs/event-emitter` | 3.1.0 | 0 | 0 | 0 | 26 |
 | `@nestjs/schedule` | 6.1.3 | 0 | 0 | 0 | 19 |
-| `@vitejs/plugin-react` | 6.0.5 | 0 | 16 | 0 | 3 |
+| `@vitejs/plugin-react` | 6.0.5 | 0 | 13 | 0 | 6 |
 | `@nestjs/jwt` | 11.0.2 | 0 | 0 | 0 | 13 |
 | `@nestjs/config` | 4.0.4 | 0 | 0 | 0 | 9 |
 | `openai` | 7.23.0 | 0 | 1 | 8 | 0 |
@@ -401,7 +402,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.2.1 | 0 | 1 | 0 | 0 |
 | `@nestjs/platform-fastify` | 11.2.1 | 0 | 0 | 0 | 0 |
 | `@nestjs/terminus` | 11.1.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **29,841** | **300** | **5,688** |
+| **Total** | | **2** | **29,838** | **300** | **5,691** |
 
 <details>
 <summary>Results by rule (165 rules)</summary>
@@ -554,7 +555,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 3 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 3 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 3 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 3 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 3 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 131 |
@@ -590,7 +591,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/marinoscar/evopath.git

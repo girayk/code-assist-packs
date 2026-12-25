@@ -1,56 +1,30 @@
 # AgentBull/open-ankole
 
-The scan reported 5 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 1,069 of the 2,822 checks stayed open.
 
 | | |
 |---|---|
 | Project | [AgentBull/open-ankole](https://github.com/AgentBull/open-ankole) |
 | Commit | [`0c9f6bc`](https://github.com/AgentBull/open-ankole/tree/0c9f6bc37af89567bda60c459b3e1988fb082a5b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,602 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,829 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,822 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 5 | Code Assist found that the code breaks the rule |
-| Passed | 1,747 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,745 | The code follows the rule |
 | Open | 1,069 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 8 | The rule does not concern this place or the installed version |
-| **Total** | **2,829** | |
+| **Total** | **2,822** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [AgentBull__open-ankole.csv.gz](AgentBull__open-ankole.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `TQ-QUERY-008`, 5 places
-
-| | |
-|---|---|
-| Rule | `TQ-QUERY-008` ([source](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377)) |
-| Severity | Warning |
-| Library | `@tanstack/react-query` 5.108.0 |
-| Review | Not reviewed |
-
-**Problem.** @tanstack/react-query#infiniteQueryOptions requires getNextPageParam.
-
-**Fix.** Supply a callback that returns the next page parameter or null or undefined at the end.
-
-<details>
-<summary>All 5 places</summary>
-
-- [app/webapps/console/api/generated/@tanstack/react-query.gen.ts:1939](https://github.com/AgentBull/open-ankole/blob/0c9f6bc37af89567bda60c459b3e1988fb082a5b/app/webapps/console/api/generated/%40tanstack/react-query.gen.ts#L1939)
-- [app/webapps/console/api/generated/@tanstack/react-query.gen.ts:2231](https://github.com/AgentBull/open-ankole/blob/0c9f6bc37af89567bda60c459b3e1988fb082a5b/app/webapps/console/api/generated/%40tanstack/react-query.gen.ts#L2231)
-- [app/webapps/console/api/generated/@tanstack/react-query.gen.ts:2821](https://github.com/AgentBull/open-ankole/blob/0c9f6bc37af89567bda60c459b3e1988fb082a5b/app/webapps/console/api/generated/%40tanstack/react-query.gen.ts#L2821)
-- [app/webapps/console/api/generated/@tanstack/react-query.gen.ts:4196](https://github.com/AgentBull/open-ankole/blob/0c9f6bc37af89567bda60c459b3e1988fb082a5b/app/webapps/console/api/generated/%40tanstack/react-query.gen.ts#L4196)
-- [app/webapps/console/api/generated/@tanstack/react-query.gen.ts:5305](https://github.com/AgentBull/open-ankole/blob/0c9f6bc37af89567bda60c459b3e1988fb082a5b/app/webapps/console/api/generated/%40tanstack/react-query.gen.ts#L5305)
-
-</details>
 
 ## Open checks
 
@@ -58,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,069 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,057 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **1,069** | |
 
 To see all 1,069 open checks, filter [AgentBull__open-ankole.csv.gz](AgentBull__open-ankole.csv.gz) by the outcome `Open`.
@@ -69,7 +44,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.108.0 | 5 | 659 | 1,017 | 0 |
+| `@tanstack/react-query` | 5.108.0 | 0 | 659 | 1,017 | 0 |
 | `zod` | 4.6.7 | 0 | 550 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 295 | 8 | 0 |
 | `react-i18next` | 18.0.2 | 0 | 203 | 1 | 0 |
@@ -79,14 +54,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-router` | 8.4.0 | 0 | 8 | 2 | 0 |
 | `astro` | 7.4.14 | 0 | 9 | 0 | 0 |
 | `@vitejs/plugin-react` | 6.3.0 | 0 | 5 | 0 | 1 |
-| `i18next` | 27.2.1 | 0 | 2 | 2 | 0 |
+| `i18next` | 27.2.1 | 0 | 0 | 2 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **5** | **1,747** | **1,069** | **8** |
+| **Total** | | **0** | **1,745** | **1,069** | **8** |
 
 <details>
-<summary>Results by rule (71 rules)</summary>
+<summary>Results by rule (69 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -96,7 +71,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`ASTRO-010`](https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L882-L892) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 1 | 0 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 1 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 2 | 0 | 0 |
 | [`OPENAI-002`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L637-L638) | 0 | 5 | 0 | 0 |
 | [`OPENAI-003`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L247-L279) | 0 | 5 | 0 | 0 |
 | [`OPENAI-006`](https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L2487-L2489) | 0 | 0 | 0 | 6 |
@@ -132,7 +106,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 4 | 3 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 78 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 6 | 188 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 5 | 0 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 6 | 110 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 6 | 2 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 85 | 109 | 0 |
@@ -178,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AgentBull/open-ankole.git

@@ -6,8 +6,8 @@ The scan reported no problems. 52 of the 1,360 checks stayed open.
 |---|---|
 | Project | [SatvikPraveen/Nextjs-Ecommerce](https://github.com/SatvikPraveen/Nextjs-Ecommerce), "Demo e-commerce platform built with Next.js 15, TypeScript, and Prisma. Features admin dashboard, Stripe payments, newsletter subscriptions, custom 404, Docker deployment, and comprehensive testing. E" |
 | Commit | [`5784eff`](https://github.com/SatvikPraveen/Nextjs-Ecommerce/tree/5784eff28b60280ad6e711efe306e38eb8ded277) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 102 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
 | An export or result cannot be read | 10 | Another function builds it. |
 | The call cannot be followed | 6 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **52** | |
 
 <details>
@@ -49,8 +50,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `AWS-S3-005` | [lib/uploader.ts:103](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/lib/uploader.ts#L103) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 5 | `AWS-S3-005` | [lib/uploader.ts:122](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/lib/uploader.ts#L122) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 6 | `AWS-S3-005` | [lib/uploader.ts:195](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/lib/uploader.ts#L195) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
-| 7 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:34](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/components/ui/date-range-picker.tsx#L34) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:52](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/components/ui/date-range-picker.tsx#L52) | Unresolved argument of date-fns#format |
+| 7 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:34](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/components/ui/date-range-picker.tsx#L34) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [components/ui/date-range-picker.tsx:52](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/components/ui/date-range-picker.tsx#L52) | A condition decides whether date-fns#format runs |
 | 9 | `NEXT-FETCH-001` | [app/(account)/orders/\[id\]/page.tsx:1](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/%28account%29/orders/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
 | 10 | `NEXT-FETCH-001` | [app/(account)/orders/\[id\]/success/page.tsx:1](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/%28account%29/orders/%5Bid%5D/success/page.tsx#L1) | Unresolved nested view calls |
 | 11 | `NEXT-FETCH-001` | [app/(account)/orders/page.tsx:1](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/%28account%29/orders/page.tsx#L1) | Unresolved nested view calls |
@@ -82,8 +83,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 37 | `NEXT-LINK-001` | [components/admin-nav.tsx:30](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/components/admin-nav.tsx#L30) | Cannot verify next/link#default href, as |
 | 38 | `NEXT-LINK-001` | [components/header.tsx:35](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/components/header.tsx#L35) | Cannot verify next/link#default href, as |
 | 39 | `NEXT-LINK-001` | [components/header.tsx:91](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/components/header.tsx#L91) | Cannot verify next/link#default href, as |
-| 40 | `NEXT-REVALIDATE-001` | [app/api/revalidate/route.ts:32](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/api/revalidate/route.ts#L32) | Unresolved argument of next/cache#revalidateTag |
-| 41 | `NEXT-REVALIDATE-001` | [app/api/revalidate/route.ts:78](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/api/revalidate/route.ts#L78) | Unresolved argument of next/cache#revalidateTag |
+| 40 | `NEXT-REVALIDATE-001` | [app/api/revalidate/route.ts:32](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/api/revalidate/route.ts#L32) | A condition decides whether next/cache#revalidateTag runs |
+| 41 | `NEXT-REVALIDATE-001` | [app/api/revalidate/route.ts:78](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/api/revalidate/route.ts#L78) | A condition decides whether next/cache#revalidateTag runs |
 | 42 | `NEXT-RSC-001` | [app/(account)/orders/\[id\]/page.tsx:1](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/%28account%29/orders/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
 | 43 | `NEXT-RSC-001` | [app/(account)/orders/\[id\]/success/page.tsx:1](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/%28account%29/orders/%5Bid%5D/success/page.tsx#L1) | Unresolved nested view calls |
 | 44 | `NEXT-RSC-001` | [app/(account)/orders/page.tsx:1](https://github.com/SatvikPraveen/Nextjs-Ecommerce/blob/5784eff28b60280ad6e711efe306e38eb8ded277/app/%28account%29/orders/page.tsx#L1) | Unresolved nested view calls |
@@ -221,7 +222,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/SatvikPraveen/Nextjs-Ecommerce.git

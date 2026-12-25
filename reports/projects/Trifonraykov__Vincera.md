@@ -1,13 +1,13 @@
 # Trifonraykov/Vincera
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 1,253 of the 9,259 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Trifonraykov/Vincera](https://github.com/Trifonraykov/Vincera) |
 | Commit | [`02b626f`](https://github.com/Trifonraykov/Vincera/tree/02b626f196de894180f4effa63c5f3905866d620) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 955 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,47 +16,15 @@ Code Assist made 9,259 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
-| Passed | 1,887 | The code follows the rule |
-| Open | 1,250 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,888 | The code follows the rule |
+| Open | 1,253 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6,118 | The rule does not concern this place or the installed version |
 | **Total** | **9,259** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Trifonraykov__Vincera.csv.gz](Trifonraykov__Vincera.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 3 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.3 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -65,20 +33,20 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 719 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 208 | Another function builds it. |
 | A value cannot be read with certainty | 156 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 118 | It comes from other components or from a condition. |
+| An export or result cannot be read | 109 | Another function builds it. |
+| A configuration value cannot be read | 107 | For example, a function builds the configuration. |
 | The call cannot be followed | 35 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The code may not run | 6 | It depends on a condition that the source does not settle. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **1,250** | |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| **Total** | **1,253** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([next.config.ts:1](https://github.com/Trifonraykov/Vincera/blob/02b626f196de894180f4effa63c5f3905866d620/next.config.ts#L1))
 
-To see all 1,250 open checks, filter [Trifonraykov__Vincera.csv.gz](Trifonraykov__Vincera.csv.gz) by the outcome `Open`.
+To see all 1,253 open checks, filter [Trifonraykov__Vincera.csv.gz](Trifonraykov__Vincera.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -88,10 +56,10 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 14.2.35, 16.3.8 | 0 | 101 | 1,149 | 5,927 |
 | `zod` | 4.6.5 | 0 | 909 | 0 | 0 |
-| `pg` | 8.23.1 | 3 | 260 | 57 | 58 |
+| `pg` | 8.23.1 | 0 | 260 | 60 | 58 |
 | `vitest` | 5.0.3 | 0 | 323 | 0 | 0 |
 | `react` | 18.3.1, 19.3.0 | 0 | 175 | 2 | 122 |
-| `drizzle-orm` | 0.45.3 | 1 | 96 | 11 | 0 |
+| `drizzle-orm` | 0.45.3 | 0 | 97 | 11 | 0 |
 | `stripe` | 23.0.0 | 0 | 13 | 14 | 3 |
 | `@aws-sdk/client-s3` | 3.1146.0 | 0 | 7 | 14 | 1 |
 | `@anthropic-ai/sdk` | 0.131.0 | 0 | 0 | 0 | 4 |
@@ -103,7 +71,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 18.3.1, 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19, 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **1,887** | **1,250** | **6,118** |
+| **Total** | | **0** | **1,888** | **1,253** | **6,118** |
 
 <details>
 <summary>Results by rule (105 rules)</summary>
@@ -121,7 +89,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 45 | 0 | 0 |
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 43 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 4 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 6 | 7 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 7 | 7 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 2 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 79 | 2,721 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 85 | 13 |
@@ -159,7 +127,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 38 | 10 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 2 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 3 | 38 | 9 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 38 | 12 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 12 | 38 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 42 | 0 | 8 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 38 | 12 | 0 |
@@ -233,7 +201,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Trifonraykov/Vincera.git

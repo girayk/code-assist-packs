@@ -6,8 +6,8 @@ The scan reported no problems. 277 of the 14,628 checks stayed open.
 |---|---|
 | Project | [AFK-surf/Comma](https://github.com/AFK-surf/Comma) |
 | Commit | [`26ef70a`](https://github.com/AFK-surf/Comma/tree/26ef70a2eae6130b9cadcc924d052d839fbb5dad) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,766 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 14,628 checks. A check is one rule applied to one place in the 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 14,287 | The code follows the rule |
+| Passed | 14,283 | The code follows the rule |
 | Open | 277 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 64 | The rule does not concern this place or the installed version |
+| Not applicable | 68 | The rule does not concern this place or the installed version |
 | **Total** | **14,628** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 277 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 263 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **277** | |
 
 <details>
@@ -40,8 +41,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [clients/packages/app/src/components/chat/composer/mentionProjection.ts:138](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/composer/mentionProjection.ts#L138) | Unresolved argument of react#createElement |
-| 2 | `REACT-001` | [clients/packages/app/src/components/chat/dynamic-ui/cardHost.tsx:134](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/dynamic-ui/cardHost.tsx#L134) | Unresolved argument of react#createElement |
+| 1 | `REACT-001` | [clients/packages/app/src/components/chat/composer/mentionProjection.ts:138](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/composer/mentionProjection.ts#L138) | A condition decides whether react#createElement runs |
+| 2 | `REACT-001` | [clients/packages/app/src/components/chat/dynamic-ui/cardHost.tsx:134](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/dynamic-ui/cardHost.tsx#L134) | A condition decides whether react#createElement runs |
 | 3 | `REACT-002` | [clients/packages/app/src/components/chat/tasks/MessageTaskCards.tsx:365](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/tasks/MessageTaskCards.tsx#L365) | Unresolved argument of react#cloneElement |
 | 4 | `REACT-002` | [clients/packages/app/src/components/chat/thread/activity/ActivityLine.tsx:627](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/thread/activity/ActivityLine.tsx#L627) | Unresolved argument of react#cloneElement |
 | 5 | `REACT-005` | [clients/apps/bft/src/DataPolicyPage.tsx:44](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/DataPolicyPage.tsx#L44) | Unresolved argument of react#useContext |
@@ -132,9 +133,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 90 | `REACT-016` | [clients/packages/ui/src/components/ai-input/prompt/usePromptValue.ts:95](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/ui/src/components/ai-input/prompt/usePromptValue.ts#L95) | Unresolved argument of react#useLayoutEffect |
 | 91 | `REACT-017` | [clients/packages/app/src/components/chat/thread/activity/useActivityFocus.ts:100](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/thread/activity/useActivityFocus.ts#L100) | Unresolved argument of react#useMemo |
 | 92 | `REACT-018` | [clients/packages/app/src/components/chat/thread/activity/useActivityFocus.ts:100](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/components/chat/thread/activity/useActivityFocus.ts#L100) | Unresolved argument of react#useMemo |
-| 93 | `REACT-DOM-001` | [clients/apps/electron/src/renderer/src/renderComma.tsx:107](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/electron/src/renderer/src/renderComma.tsx#L107) | Unresolved argument of react-dom/client#createRoot |
-| 94 | `REACT-DOM-001` | [clients/apps/electron/src/renderer/src/renderComma.tsx:138](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/electron/src/renderer/src/renderComma.tsx#L138) | Unresolved argument of react-dom/client#createRoot |
-| 95 | `REACT-DOM-003` | [clients/packages/ui/src/components/chat-panel/ChatPanelImageGroup.tsx:1096](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/ui/src/components/chat-panel/ChatPanelImageGroup.tsx#L1096) | Unresolved argument of react-dom#createPortal |
+| 93 | `REACT-DOM-001` | [clients/apps/electron/src/renderer/src/renderComma.tsx:107](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/electron/src/renderer/src/renderComma.tsx#L107) | A condition decides whether react-dom/client#createRoot runs |
+| 94 | `REACT-DOM-001` | [clients/apps/electron/src/renderer/src/renderComma.tsx:138](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/electron/src/renderer/src/renderComma.tsx#L138) | A condition decides whether react-dom/client#createRoot runs |
+| 95 | `REACT-DOM-003` | [clients/packages/ui/src/components/chat-panel/ChatPanelImageGroup.tsx:1096](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/ui/src/components/chat-panel/ChatPanelImageGroup.tsx#L1096) | A condition decides whether react-dom#createPortal runs |
 | 96 | `REACT-DOM-003` | [clients/packages/ui/src/components/chat-panel/ChatPanelMedia.tsx:695](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/ui/src/components/chat-panel/ChatPanelMedia.tsx#L695) | Unresolved argument of react-dom#createPortal |
 | 97 | `REACT-DOM-003` | [clients/packages/ui/src/components/right-sidebar/RightSidebar.tsx:1041](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/ui/src/components/right-sidebar/RightSidebar.tsx#L1041) | Unresolved argument of react-dom#createPortal |
 | 98 | `REACT-DOM-003` | [clients/packages/ui/src/components/right-sidebar/RightSidebar.tsx:1050](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/ui/src/components/right-sidebar/RightSidebar.tsx#L1050) | Unresolved argument of react-dom#createPortal |
@@ -289,32 +290,32 @@ The following table groups the open checks by the reason that Code Assist record
 | 247 | `TQ-ROUTER-018` | [clients/packages/app/src/test/ModelSettings.test.tsx:200](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/app/src/test/ModelSettings.test.tsx#L200) | Cannot verify @tanstack/react-router#createRouter parseSearch, stringifySearch |
 | 248 | `ZOD-015` | [clients/packages/core/src/tasks.ts:703](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/tasks.ts#L703) | Unresolved argument of zod#z.union |
 | 249 | `ZOD-027` | [clients/apps/bft/src/api.ts:2592](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/api.ts#L2592) | Unresolved argument of zod#z.object |
-| 250 | `ZOD-027` | [clients/apps/bft/src/api.ts:4675](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/api.ts#L4675) | Unresolved argument of zod#z.object |
+| 250 | `ZOD-027` | [clients/apps/bft/src/api.ts:4675](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/api.ts#L4675) | A condition decides whether zod#z.object runs |
 | 251 | `ZOD-027` | [clients/apps/electron/src/main/modules/client-control/index.ts:192](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/electron/src/main/modules/client-control/index.ts#L192) | Unresolved argument of zod#z.object |
 | 252 | `ZOD-027` | [clients/packages/core/src/collaborations.ts:592](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/collaborations.ts#L592) | Unresolved argument of zod#z.object |
 | 253 | `ZOD-027` | [clients/packages/core/src/collaborations.ts:664](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/collaborations.ts#L664) | Unresolved argument of zod#z.object |
-| 254 | `ZOD-027` | [clients/packages/core/src/connector-credentials.ts:246](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/connector-credentials.ts#L246) | Unresolved argument of zod#z.object |
+| 254 | `ZOD-027` | [clients/packages/core/src/connector-credentials.ts:246](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/connector-credentials.ts#L246) | A condition decides whether zod#z.object runs |
 | 255 | `ZOD-027` | [clients/packages/core/src/search.ts:147](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/search.ts#L147) | Unresolved argument of zod#z.object |
 | 256 | `ZOD-027` | [clients/packages/core/src/search.ts:148](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/search.ts#L148) | Unresolved argument of zod#z.object |
 | 257 | `ZOD-027` | [clients/packages/core/src/search.ts:196](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/search.ts#L196) | Unresolved argument of zod#z.object |
 | 258 | `ZOD-027` | [clients/packages/core/src/stations/skills.ts:38](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/stations/skills.ts#L38) | Unresolved argument of zod#z.object |
-| 259 | `ZOD-027` | [clients/packages/core/src/task-requests.ts:1341](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/task-requests.ts#L1341) | Unresolved argument of zod#z.object |
+| 259 | `ZOD-027` | [clients/packages/core/src/task-requests.ts:1341](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/task-requests.ts#L1341) | A condition decides whether zod#z.object runs |
 | 260 | `ZOD-027` | [clients/packages/native-bridge/src/capability-leaves.ts:7898](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/native-bridge/src/capability-leaves.ts#L7898) | Unresolved argument of zod#z.object |
 | 261 | `ZOD-027` | [clients/packages/native-bridge/src/capability-leaves.ts:7948](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/native-bridge/src/capability-leaves.ts#L7948) | Unresolved argument of zod#z.object |
 | 262 | `ZOD-031` | [clients/packages/core/src/collaborations.ts:592](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/collaborations.ts#L592) | Unresolved argument of zod#z.array |
 | 263 | `ZOD-031` | [clients/packages/core/src/collaborations.ts:664](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/collaborations.ts#L664) | Unresolved argument of zod#z.array |
-| 264 | `ZOD-031` | [clients/packages/core/src/connector-credentials.ts:330](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/connector-credentials.ts#L330) | Unresolved argument of zod#z.array |
+| 264 | `ZOD-031` | [clients/packages/core/src/connector-credentials.ts:330](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/connector-credentials.ts#L330) | A condition decides whether zod#z.array runs |
 | 265 | `ZOD-031` | [clients/packages/core/src/device-setup/controller.ts:151](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/device-setup/controller.ts#L151) | Unresolved argument of zod#z.array |
 | 266 | `ZOD-031` | [clients/packages/core/src/device-setup/controller.ts:347](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/device-setup/controller.ts#L347) | Unresolved argument of zod#z.array |
-| 267 | `ZOD-031` | [clients/packages/core/src/router-keys.ts:221](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/router-keys.ts#L221) | Unresolved argument of zod#z.array |
+| 267 | `ZOD-031` | [clients/packages/core/src/router-keys.ts:221](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/router-keys.ts#L221) | A condition decides whether zod#z.array runs |
 | 268 | `ZOD-031` | [clients/packages/core/src/search.ts:148](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/search.ts#L148) | Unresolved argument of zod#z.array |
 | 269 | `ZOD-031` | [clients/packages/core/src/search.ts:196](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/search.ts#L196) | Unresolved argument of zod#z.array |
 | 270 | `ZOD-031` | [clients/packages/core/src/stations/skills.ts:38](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/stations/skills.ts#L38) | Unresolved argument of zod#z.array |
-| 271 | `ZOD-031` | [clients/packages/core/src/task-requests.ts:1308](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/task-requests.ts#L1308) | Unresolved argument of zod#z.array |
-| 272 | `ZOD-031` | [clients/packages/core/src/task-requests.ts:1341](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/task-requests.ts#L1341) | Unresolved argument of zod#z.array |
+| 271 | `ZOD-031` | [clients/packages/core/src/task-requests.ts:1308](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/task-requests.ts#L1308) | A condition decides whether zod#z.array runs |
+| 272 | `ZOD-031` | [clients/packages/core/src/task-requests.ts:1341](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/task-requests.ts#L1341) | A condition decides whether zod#z.array runs |
 | 273 | `ZOD-031` | [clients/packages/core/src/voice.ts:402](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/voice.ts#L402) | Unresolved argument of zod#z.array |
-| 274 | `ZOD-056` | [clients/apps/bft/src/api.ts:4676](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/api.ts#L4676) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 275 | `ZOD-056` | [clients/apps/bft/src/api.ts:4676](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/api.ts#L4676) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 274 | `ZOD-056` | [clients/apps/bft/src/api.ts:4676](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/api.ts#L4676) | A condition decides whether zod#z.string runs |
+| 275 | `ZOD-056` | [clients/apps/bft/src/api.ts:4676](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/bft/src/api.ts#L4676) | A condition decides whether zod#z.string runs |
 | 276 | `ZOD-056` | [clients/apps/electron/src/main/modules/compute-node/local-operator.ts:461](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/apps/electron/src/main/modules/compute-node/local-operator.ts#L461) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 | 277 | `ZOD-056` | [clients/packages/core/src/search.ts:148](https://github.com/AFK-surf/Comma/blob/26ef70a2eae6130b9cadcc924d052d839fbb5dad/clients/packages/core/src/search.ts#L148) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 
@@ -330,13 +331,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.2.7, 19.3.1 | 0 | 5,336 | 92 | 0 |
 | `@tanstack/react-router` | 1.170.16 | 0 | 716 | 149 | 0 |
 | `vitest` | 4.1.10, 4.1.11, 4.1.9 | 0 | 0 | 0 | 56 |
-| `@vitejs/plugin-react` | 6.0.2, 6.0.5, 6.1.2 | 0 | 25 | 0 | 5 |
+| `@vitejs/plugin-react` | 6.0.2, 6.0.5, 6.1.2 | 0 | 21 | 0 | 9 |
 | `react-dom` | 19.2.7, 19.3.1 | 0 | 11 | 6 | 0 |
 | `@testing-library/react` | 16.3.2, 16.3.3 | 0 | 9 | 0 | 3 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.1, 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.16, 8.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **14,287** | **277** | **64** |
+| **Total** | | **0** | **14,283** | **277** | **68** |
 
 <details>
 <summary>Results by rule (57 rules)</summary>
@@ -380,7 +381,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 5 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 5 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 5 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 5 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 4 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 5 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 5 |
 | [`VITEST-002`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203) | 0 | 0 | 0 | 47 |
@@ -418,7 +419,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AFK-surf/Comma.git

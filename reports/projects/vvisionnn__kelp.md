@@ -1,26 +1,26 @@
 # vvisionnn/kelp
 
-The scan reported no problems. 754 of the 2,709 checks stayed open.
+The scan reported no problems. 754 of the 2,708 checks stayed open.
 
 | | |
 |---|---|
 | Project | [vvisionnn/kelp](https://github.com/vvisionnn/kelp), "A modern, motion-rich console for SeaweedFS" |
 | Commit | [`fef24b4`](https://github.com/vvisionnn/kelp/tree/fef24b4f691f977210f831a55824f3e515d3ead6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 399 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,709 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,708 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,864 | The code follows the rule |
+| Passed | 1,863 | The code follows the rule |
 | Open | 754 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 91 | The rule does not concern this place or the installed version |
-| **Total** | **2,709** | |
+| **Total** | **2,708** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 754 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 751 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **754** | |
 
 To see all 754 open checks, filter [vvisionnn__kelp.csv.gz](vvisionnn__kelp.csv.gz) by the outcome `Open`.
@@ -44,7 +45,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `@testing-library/react` | 16.3.3 | 0 | 989 | 0 | 89 |
-| `@tanstack/react-query` | 5.105.3 | 0 | 278 | 743 | 0 |
+| `@tanstack/react-query` | 5.105.3 | 0 | 277 | 743 | 0 |
 | `react` | 19.3.1 | 0 | 387 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 144 | 0 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 56 | 6 | 0 |
@@ -56,7 +57,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.8 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.4 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,864** | **754** | **91** |
+| **Total** | | **0** | **1,863** | **754** | **91** |
 
 <details>
 <summary>Results by rule (63 rules)</summary>
@@ -90,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 41 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 36 | 98 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 2 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 1 | 1 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-010`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L23-L26) | 0 | 1 | 1 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 1 | 92 | 0 |
@@ -144,7 +145,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vvisionnn/kelp.git

@@ -4,13 +4,13 @@ axios,AXIOS-003,Passed,routes/flags.ts,64,
 axios,AXIOS-003,Passed,routes/send_mail.ts,78,
 axios,AXIOS-006,Passed,routes/autoupdate_tools/api.ts,5,
 axios,AXIOS-006,Passed,routes/flags.ts,64,
-axios,AXIOS-007,Open,routes/send_mail.ts,78,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,routes/send_mail.ts,78,A condition decides whether axios#default.post runs
 axios,AXIOS-009,Passed,routes/autoupdate_tools/api.ts,5,
 axios,AXIOS-009,Passed,routes/flags.ts,64,
-axios,AXIOS-010,Open,routes/send_mail.ts,78,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,routes/send_mail.ts,78,A condition decides whether axios#default.post runs
 axios,AXIOS-012,Not applicable,routes/autoupdate_tools/api.ts,5,
 axios,AXIOS-012,Not applicable,routes/flags.ts,64,
-axios,AXIOS-013,Open,routes/send_mail.ts,78,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,routes/send_mail.ts,78,A condition decides whether axios#default.post runs
 express,EXPRESS-001,Passed,app.ts,98,
 express,EXPRESS-001,Passed,app.ts,99,
 express,EXPRESS-001,Passed,app.ts,100,
@@ -19,8 +19,8 @@ express,EXPRESS-005,Passed,app.ts,97,
 express,EXPRESS-005,Open,app.ts,98,Unresolved condition argument of express#default
 express,EXPRESS-005,Passed,app.ts,99,
 express,EXPRESS-005,Passed,app.ts,100,
-express,EXPRESS-005,Open,app.ts,104,Unresolved argument of express#default
-express,EXPRESS-005,Open,app.ts,106,Unresolved argument of express#default
+express,EXPRESS-005,Open,app.ts,104,A condition decides whether express#default runs
+express,EXPRESS-005,Open,app.ts,106,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,app.ts,109,
 express,EXPRESS-005,Passed,app.ts,129,
 express,EXPRESS-005,Passed,app.ts,134,
@@ -29,7 +29,7 @@ express,EXPRESS-005,Passed,app.ts,136,
 express,EXPRESS-005,Passed,app.ts,137,
 express,EXPRESS-005,Passed,app.ts,150,
 express,EXPRESS-005,Passed,app.ts,163,
-express,EXPRESS-005,Open,app.ts,167,Unresolved argument of express#default
+express,EXPRESS-005,Open,app.ts,167,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,app.ts,170,
 express,EXPRESS-005,Passed,app.ts,171,
 express,EXPRESS-005,Passed,app.ts,173,
@@ -41,20 +41,20 @@ express,EXPRESS-007,Passed,routes/admin_invitations.ts,40,
 express,EXPRESS-007,Passed,routes/extra_bet.ts,31,
 express,EXPRESS-007,Passed,routes/extra_bet.ts,36,
 express,EXPRESS-007,Passed,routes/extra_bet.ts,99,
-express,EXPRESS-007,Open,routes/flags.ts,97,Unresolved argument of express#Router
+express,EXPRESS-007,Open,routes/flags.ts,97,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,routes/flags.ts,123,
 express,EXPRESS-007,Passed,routes/flags.ts,131,
 express,EXPRESS-007,Passed,routes/friend.ts,11,
 express,EXPRESS-007,Passed,routes/friend.ts,30,
 express,EXPRESS-007,Passed,routes/friend.ts,45,
 express,EXPRESS-007,Passed,routes/index.ts,59,
-express,EXPRESS-007,Open,routes/match_type.ts,69,Unresolved argument of express#Router
+express,EXPRESS-007,Open,routes/match_type.ts,69,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,routes/save_bet.ts,12,
 express,EXPRESS-007,Passed,routes/save_bet.ts,24,
-express,EXPRESS-007,Open,routes/save_bet.ts,29,Unresolved argument of express#Router
+express,EXPRESS-007,Open,routes/save_bet.ts,29,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,routes/save_bet.ts,34,
-express,EXPRESS-007,Open,routes/user.ts,46,Unresolved argument of express#Router
-express,EXPRESS-007,Open,routes/user.ts,58,Unresolved argument of express#Router
+express,EXPRESS-007,Open,routes/user.ts,46,A condition decides whether express#Router runs
+express,EXPRESS-007,Open,routes/user.ts,58,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,routes/user.ts,282,
 express,EXPRESS-010,Not applicable,app.ts,73,
 express,EXPRESS-010,Not applicable,app.ts,74,
@@ -107,22 +107,22 @@ express,EXPRESS-022,Passed,routes/settings.ts,32,
 express,EXPRESS-022,Passed,routes/user.ts,42,
 express,EXPRESS-022,Passed,routes/user.ts,279,
 i18next,I18NEXT-001,Not applicable,app.ts,27,
-nodemailer,NODEMAILER-002,Open,routes/send_mail.ts,58,Unresolved argument of nodemailer#default.createTransport
-nodemailer,NODEMAILER-003,Open,routes/send_mail.ts,58,Cannot verify nodemailer#default.createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,routes/send_mail.ts,58,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-002,Open,routes/send_mail.ts,58,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-003,Open,routes/send_mail.ts,58,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-004,Open,routes/send_mail.ts,58,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-005,Passed,routes/send_mail.ts,60,
-nodemailer,NODEMAILER-007,Open,routes/send_mail.ts,58,Cannot verify nodemailer#default.createTransport pool
-nodemailer,NODEMAILER-008,Open,routes/send_mail.ts,58,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,routes/send_mail.ts,58,Cannot verify nodemailer#default.createTransport secure
-nodemailer,NODEMAILER-010,Open,routes/send_mail.ts,58,Cannot verify nodemailer#default.createTransport tls
-nodemailer,NODEMAILER-011,Open,routes/send_mail.ts,60,"Cannot verify nodemailer#default.createTransport otp.code, otp.origin"
+nodemailer,NODEMAILER-007,Open,routes/send_mail.ts,58,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-008,Open,routes/send_mail.ts,58,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-009,Open,routes/send_mail.ts,58,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-010,Open,routes/send_mail.ts,58,A condition decides whether nodemailer#default.createTransport runs
+nodemailer,NODEMAILER-011,Open,routes/send_mail.ts,60,A condition decides whether nodemailer#default.createTransport runs
 passport,PASSPORT-002,Passed,routes/google.ts,140,
 passport,PASSPORT-002,Passed,routes/google.ts,145,
 passport,PASSPORT-002,Passed,routes/google.ts,160,
 passport,PASSPORT-002,Passed,routes/google.ts,165,
 passport,PASSPORT-002,Passed,routes/login.ts,89,
-passport,PASSPORT-003,Open,routes/google.ts,60,Unresolved argument of passport#default.use
-passport,PASSPORT-003,Open,routes/google.ts,95,Unresolved argument of passport#default.use
+passport,PASSPORT-003,Open,routes/google.ts,60,A condition decides whether passport#default.use runs
+passport,PASSPORT-003,Open,routes/google.ts,95,A condition decides whether passport#default.use runs
 passport,PASSPORT-003,Passed,routes/login.ts,13,
 passport,PASSPORT-004,Passed,routes/google.ts,140,
 passport,PASSPORT-004,Passed,routes/google.ts,145,

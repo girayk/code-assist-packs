@@ -43,7 +43,10 @@ ioredis,IOREDIS-019,Open,apps/server/src/shared/redis.service.ts,17,Cannot verif
 mysql2,MYSQL2-002,Passed,apps/server/scripts/init-db.mjs,155,
 mysql2,MYSQL2-003,Passed,apps/server/scripts/init-db.mjs,155,
 mysql2,MYSQL2-004,Passed,apps/server/scripts/init-db.mjs,158,
-mysql2,MYSQL2-004,Open,apps/server/scripts/init-db.mjs,163,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,apps/server/scripts/init-db.mjs,163,A condition decides whether mysql2/promise#default.createConnection runs
+mysql2,MYSQL2-004,Open,apps/server/scripts/init-db.mjs,199,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,apps/server/scripts/init-db.mjs,201,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,apps/server/scripts/init-db.mjs,214,Unresolved argument of mysql2/promise#default.createConnection
 mysql2,MYSQL2-004,Passed,apps/server/scripts/init-db.mjs,217,
 mysql2,MYSQL2-004,Open,apps/server/scripts/init-db.mjs,218,Unresolved argument of mysql2/promise#default.createConnection
 mysql2,MYSQL2-004,Passed,apps/server/scripts/init-db.mjs,219,
@@ -845,6 +848,3 @@ vitest,VITEST-008,Passed,apps/admin/test/utils/common/sleep.spec.ts,19,
 vitest,VITEST-008,Passed,apps/admin/test/utils/common/sleep.spec.ts,36,
 vitest,VITEST-008,Passed,apps/admin/test/utils/common/sleep.spec.ts,51,
 vitest,VITEST-008,Passed,apps/admin/test/utils/common/sleep.spec.ts,60,
-mysql2,MYSQL2-004,Failed,,,location withheld
-mysql2,MYSQL2-004,Failed,,,location withheld
-mysql2,MYSQL2-004,Failed,,,location withheld

@@ -1,12 +1,12 @@
 # Xdabier/themerchantengine
 
-The scan reported 10 warnings. Nobody has reviewed the warnings yet.
+The scan reported 9 warnings. The review gave each of them a verdict: 8 right, 1 unclear.
 
 | | |
 |---|---|
 | Project | [Xdabier/themerchantengine](https://github.com/Xdabier/themerchantengine), "themerchantengine: one generic e-commerce engine (NestJS API, Angular admin, Analog.js storefront) configured at install time" |
 | Commit | [`03e505e`](https://github.com/Xdabier/themerchantengine/tree/03e505e7c9ea97080d9159d734a121b84e0a0198) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 2,510 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,8 +16,8 @@ Code Assist made 11,429 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 10 | Code Assist found that the code breaks the rule |
-| Passed | 4,546 | The code follows the rule |
+| Failed | 9 | Code Assist found that the code breaks the rule |
+| Passed | 4,547 | The code follows the rule |
 | Open | 462 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6,411 | The rule does not concern this place or the installed version |
 | **Total** | **11,429** | |
@@ -35,7 +35,7 @@ Every check is listed in [Xdabier__themerchantengine.csv.gz](Xdabier__themerchan
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -62,26 +62,11 @@ Every check is listed in [Xdabier__themerchantengine.csv.gz](Xdabier__themerchan
 | Rule | `PRISMA-009` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766)) |
 | Severity | Warning |
 | Library | `@prisma/client` 7.10.1 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** $queryRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
 
 **Fix.** Keep the SQL static and pass values as parameters: prisma.$queryRawUnsafe('SELECT * FROM t WHERE id = $1', id).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 3. Warning: `PRISMA-010`, 1 place
-
-| | |
-|---|---|
-| Rule | `PRISMA-010` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658)) |
-| Severity | Warning |
-| Library | `@prisma/client` 7.10.1 |
-| Review | Not reviewed |
-
-**Problem.** $executeRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Keep the SQL static and pass values as parameters: prisma.$executeRawUnsafe('UPDATE t SET a = $1 WHERE id = $2', a, id).
 
 **Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
@@ -91,8 +76,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 184 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 167 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 185 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 166 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 79 | Another function builds it. |
 | A configuration value cannot be read | 31 | For example, a function builds the configuration. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
@@ -113,8 +98,8 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 3.2.4 | 0 | 0 | 0 | 335 |
 | `bullmq` | 4.18.3 | 0 | 0 | 0 | 138 |
 | `ioredis` | 5.10.1 | 0 | 0 | 0 | 113 |
-| `@prisma/client` | 7.10.1 | 2 | 68 | 18 | 9 |
-| `@nestjs/bullmq` | 12.0.0 | 0 | 34 | 25 | 0 |
+| `@prisma/client` | 7.10.1 | 1 | 68 | 19 | 9 |
+| `@nestjs/bullmq` | 12.0.0 | 0 | 35 | 24 | 0 |
 | `@nestjs/testing` | 12.3.2 | 0 | 58 | 0 | 0 |
 | `@aws-sdk/client-s3` | 3.1038.0, 3.1127.0 | 0 | 16 | 25 | 8 |
 | `@nestjs/event-emitter` | 12.0.1 | 0 | 43 | 0 | 0 |
@@ -132,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pino` | 8.21.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.4 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **10** | **4,546** | **462** | **6,411** |
+| **Total** | | **9** | **4,547** | **462** | **6,411** |
 
 <details>
 <summary>Results by rule (112 rules)</summary>
@@ -192,7 +177,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-PIPE-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78) | 0 | 0 | 1 | 0 |
 | [`NEST-PRV-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/module.ts#L310-L351) | 0 | 19 | 1 | 0 |
 | [`NEST-QUEUE-001`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L112-L113) | 0 | 0 | 24 | 0 |
-| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 17 | 1 | 0 |
+| [`NEST-QUEUE-004`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209) | 0 | 18 | 0 | 0 |
 | [`NEST-QUEUE-005`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164) | 0 | 16 | 0 | 0 |
 | [`NEST-QUEUE-006`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141) | 0 | 1 | 0 | 0 |
 | [`NEST-REFLECTOR-001`](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L264-L275) | 0 | 0 | 6 | 0 |
@@ -209,7 +194,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PRISMA-007`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L719-L735) | 0 | 0 | 2 | 0 |
 | [`PRISMA-008`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L620-L643) | 0 | 0 | 5 | 0 |
 | [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 1 | 0 | 0 | 0 |
-| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 1 | 0 | 2 | 0 |
+| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 0 | 3 | 0 |
 | [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 0 | 9 | 0 | 0 |
 | [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 9 | 0 | 0 |
 | [`PRISMA-014`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74) | 0 | 2 | 0 | 9 |
@@ -269,7 +254,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Xdabier/themerchantengine.git

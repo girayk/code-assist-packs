@@ -1,26 +1,26 @@
 # fringe4life/dollar-holler
 
-The scan reported no problems. 159 of the 247 checks stayed open.
+The scan reported no problems. 159 of the 243 checks stayed open.
 
 | | |
 |---|---|
 | Project | [fringe4life/dollar-holler](https://github.com/fringe4life/dollar-holler) |
 | Commit | [`77520ff`](https://github.com/fringe4life/dollar-holler/tree/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 215 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 247 checks. A check is one rule applied to one place in the code.
+Code Assist made 243 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 61 | The code follows the rule |
 | Open | 159 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 27 | The rule does not concern this place or the installed version |
-| **Total** | **247** | |
+| Not applicable | 23 | The rule does not concern this place or the installed version |
+| **Total** | **243** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 159 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 145 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **159** | |
 
 <details>
@@ -41,19 +42,19 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [src/lib/auth.server.ts:44](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/auth.server.ts#L44) | Cannot verify better-auth/minimal#betterAuth secret |
-| 2 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:17](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L17) | Unresolved argument of @sveltejs/kit#error |
-| 3 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:36](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L36) | Unresolved argument of @sveltejs/kit#error |
-| 4 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:52](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L52) | Unresolved argument of @sveltejs/kit#error |
-| 5 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:73](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L73) | Unresolved argument of @sveltejs/kit#error |
-| 6 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:84](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L84) | Unresolved argument of @sveltejs/kit#error |
-| 7 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoice-detail.server.ts:48](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoice-detail.server.ts#L48) | Unresolved argument of @sveltejs/kit#error |
-| 8 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:25](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L25) | Unresolved argument of @sveltejs/kit#error |
-| 9 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:45](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L45) | Unresolved argument of @sveltejs/kit#error |
-| 10 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:68](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L68) | Unresolved argument of @sveltejs/kit#error |
-| 11 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:84](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L84) | Unresolved argument of @sveltejs/kit#error |
-| 12 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:101](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L101) | Unresolved argument of @sveltejs/kit#error |
-| 13 | `SVELTEKIT-002` | [src/lib/features/settings/queries/settings.server.ts:34](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/settings/queries/settings.server.ts#L34) | Unresolved argument of @sveltejs/kit#error |
-| 14 | `SVELTEKIT-002` | [src/lib/features/settings/queries/settings.server.ts:52](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/settings/queries/settings.server.ts#L52) | Unresolved argument of @sveltejs/kit#error |
+| 2 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:17](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L17) | A condition decides whether @sveltejs/kit#error runs |
+| 3 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:36](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L36) | A condition decides whether @sveltejs/kit#error runs |
+| 4 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:52](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L52) | A condition decides whether @sveltejs/kit#error runs |
+| 5 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:73](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L73) | A condition decides whether @sveltejs/kit#error runs |
+| 6 | `SVELTEKIT-002` | [src/lib/features/clients/queries/clients-write.server.ts:84](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/clients/queries/clients-write.server.ts#L84) | A condition decides whether @sveltejs/kit#error runs |
+| 7 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoice-detail.server.ts:48](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoice-detail.server.ts#L48) | A condition decides whether @sveltejs/kit#error runs |
+| 8 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:25](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L25) | A condition decides whether @sveltejs/kit#error runs |
+| 9 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:45](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L45) | A condition decides whether @sveltejs/kit#error runs |
+| 10 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:68](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L68) | A condition decides whether @sveltejs/kit#error runs |
+| 11 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:84](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L84) | A condition decides whether @sveltejs/kit#error runs |
+| 12 | `SVELTEKIT-002` | [src/lib/features/invoices/queries/invoices-write.server.ts:101](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/invoices-write.server.ts#L101) | A condition decides whether @sveltejs/kit#error runs |
+| 13 | `SVELTEKIT-002` | [src/lib/features/settings/queries/settings.server.ts:34](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/settings/queries/settings.server.ts#L34) | A condition decides whether @sveltejs/kit#error runs |
+| 14 | `SVELTEKIT-002` | [src/lib/features/settings/queries/settings.server.ts:52](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/settings/queries/settings.server.ts#L52) | A condition decides whether @sveltejs/kit#error runs |
 | 15 | `VALIBOT-006` | [src/lib/features/auth/session-user.test.ts:20](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/auth/session-user.test.ts#L20) | Cannot verify valibot#parse ~run |
 | 16 | `VALIBOT-006` | [src/lib/features/auth/session-user.ts:10](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/auth/session-user.ts#L10) | Cannot verify valibot#safeParse ~run |
 | 17 | `VALIBOT-006` | [src/lib/features/invoices/queries/client-invoice-summary-roll.test.ts:21](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/queries/client-invoice-summary-roll.test.ts#L21) | Cannot verify valibot#parse ~run |
@@ -68,7 +69,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 26 | `VALIBOT-006` | [src/lib/features/invoices/schemas.test.ts:104](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/schemas.test.ts#L104) | Cannot verify valibot#safeParse ~run |
 | 27 | `VALIBOT-006` | [src/lib/features/invoices/schemas.test.ts:115](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/schemas.test.ts#L115) | Cannot verify valibot#safeParse ~run |
 | 28 | `VALIBOT-006` | [src/lib/features/invoices/utils/invoice-form-line-items.test.ts:79](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/utils/invoice-form-line-items.test.ts#L79) | Cannot verify valibot#parse ~run |
-| 29 | `VALIBOT-006` | [src/lib/features/invoices/utils/invoice-form-line-items.ts:74](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/utils/invoice-form-line-items.ts#L74) | Cannot verify valibot#parse ~run |
+| 29 | `VALIBOT-006` | [src/lib/features/invoices/utils/invoice-form-line-items.ts:74](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/invoices/utils/invoice-form-line-items.ts#L74) | A condition decides whether valibot#parse runs |
 | 30 | `VALIBOT-006` | [src/lib/features/line-items/utils/line-item-sync.test.ts:6](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/line-items/utils/line-item-sync.test.ts#L6) | Cannot verify valibot#parse ~run |
 | 31 | `VALIBOT-006` | [src/lib/features/line-items/utils/line-item-sync.test.ts:7](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/line-items/utils/line-item-sync.test.ts#L7) | Cannot verify valibot#parse ~run |
 | 32 | `VALIBOT-006` | [src/lib/features/line-items/utils/line-item-sync.test.ts:8](https://github.com/fringe4life/dollar-holler/blob/77520ffa33e1a2ff9e5e19e19cc2466d5b790e9b/src/lib/features/line-items/utils/line-item-sync.test.ts#L8) | Cannot verify valibot#parse ~run |
@@ -210,14 +211,14 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `valibot` | 1.6.0 | 0 | 41 | 145 | 0 |
 | `@sveltejs/kit` | 3.5.3 | 0 | 19 | 13 | 0 |
-| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 26 |
+| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 22 |
 | `better-auth` | 1.7.31 | 0 | 1 | 1 | 1 |
 | `svelte` | 5.63.0 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **61** | **159** | **27** |
+| **Total** | | **0** | **61** | **159** | **23** |
 
 <details>
-<summary>Results by rule (22 rules)</summary>
+<summary>Results by rule (21 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -227,7 +228,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 0 | 0 | 8 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 9 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 4 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 4 |
 | [`DRIZZLE-025`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67) | 0 | 0 | 0 | 1 |
 | [`SVELTEKIT-002`](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L83-L86) | 0 | 9 | 13 | 0 |
 | [`SVELTEKIT-003`](https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L129-L132) | 0 | 6 | 0 | 0 |
@@ -261,7 +261,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/fringe4life/dollar-holler.git

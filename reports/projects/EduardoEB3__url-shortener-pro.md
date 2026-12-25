@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 126 checks stayed open.
 |---|---|
 | Project | [EduardoEB3/url-shortener-pro](https://github.com/EduardoEB3/url-shortener-pro), "URL shortener REST API with Express 5, TypeScript, MongoDB and a Redis cache" |
 | Commit | [`eb1cb58`](https://github.com/EduardoEB3/url-shortener-pro/tree/eb1cb58bd81a6f95cd466a4552e50de63710f3a0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 24 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **6** | |
 
 <details>
@@ -45,7 +46,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `EXPRESS-022` | [src/routes/url.routes.ts:8](https://github.com/EduardoEB3/url-shortener-pro/blob/eb1cb58bd81a6f95cd466a4552e50de63710f3a0/src/routes/url.routes.ts#L8) | Unresolved argument of express#Router |
 | 4 | `EXPRESS-022` | [src/routes/url.routes.ts:9](https://github.com/EduardoEB3/url-shortener-pro/blob/eb1cb58bd81a6f95cd466a4552e50de63710f3a0/src/routes/url.routes.ts#L9) | Unresolved argument of express#Router |
 | 5 | `EXPRESS-022` | [tests/unit/rateLimiter.unit.test.ts:9](https://github.com/EduardoEB3/url-shortener-pro/blob/eb1cb58bd81a6f95cd466a4552e50de63710f3a0/tests/unit/rateLimiter.unit.test.ts#L9) | Unresolved argument of express#default |
-| 6 | `MONGOOSE-011` | [src/services/url.service.ts:44](https://github.com/EduardoEB3/url-shortener-pro/blob/eb1cb58bd81a6f95cd466a4552e50de63710f3a0/src/services/url.service.ts#L44) | Unresolved argument of mongoose#default.model |
+| 6 | `MONGOOSE-011` | [src/services/url.service.ts:44](https://github.com/EduardoEB3/url-shortener-pro/blob/eb1cb58bd81a6f95cd466a4552e50de63710f3a0/src/services/url.service.ts#L44) | A condition decides whether mongoose#default.model runs |
 
 </details>
 
@@ -116,7 +117,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EduardoEB3/url-shortener-pro.git

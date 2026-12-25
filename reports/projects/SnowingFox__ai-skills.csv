@@ -3,10 +3,10 @@ better-auth,BETTER-AUTH-003,Passed,apps/web/src/lib/auth.ts,46,
 better-auth,BETTER-AUTH-004,Passed,apps/web/src/lib/auth.ts,46,
 better-auth,BETTER-AUTH-005,Not applicable,apps/web/src/lib/auth.ts,46,
 date-fns,DATEFNS-010,Passed,apps/web/src/actions/get-credit-stats.ts,20,
-date-fns,DATEFNS-010,Open,apps/web/src/credits/credits.ts,171,Unresolved argument of date-fns#addDays
-date-fns,DATEFNS-010,Open,apps/web/src/credits/distribute.ts,263,Unresolved argument of date-fns#addDays
-date-fns,DATEFNS-010,Open,apps/web/src/credits/distribute.ts,404,Unresolved argument of date-fns#addDays
-date-fns,DATEFNS-010,Open,apps/web/src/credits/distribute.ts,545,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-010,Open,apps/web/src/credits/credits.ts,171,A condition decides whether date-fns#addDays runs
+date-fns,DATEFNS-010,Open,apps/web/src/credits/distribute.ts,263,A condition decides whether date-fns#addDays runs
+date-fns,DATEFNS-010,Open,apps/web/src/credits/distribute.ts,404,A condition decides whether date-fns#addDays runs
+date-fns,DATEFNS-010,Open,apps/web/src/credits/distribute.ts,545,A condition decides whether date-fns#addDays runs
 drizzle-orm,DRIZZLE-001,Not applicable,apps/web/src/db/app.schema.ts,10,
 drizzle-orm,DRIZZLE-001,Not applicable,apps/web/src/db/app.schema.ts,43,
 drizzle-orm,DRIZZLE-001,Not applicable,apps/web/src/db/app.schema.ts,54,
@@ -2129,69 +2129,69 @@ next,NEXT-RUNTIME-001,Not applicable,apps/web/src/app/api/skills/search/route.ts
 next,NEXT-RUNTIME-001,Not applicable,apps/web/src/app/api/storage/upload/route.ts,7,
 next,NEXT-RUNTIME-001,Not applicable,apps/web/src/app/api/test/apikey/route.ts,9,
 next,NEXT-RUNTIME-001,Not applicable,apps/web/src/app/api/webhooks/stripe/route.ts,11,
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/admin/database/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/admin/database/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/admin/login/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/about/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/admin/analytics/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/plugins/[owner]/[name]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/plugins/[owner]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/skills/[owner]/[repo]/[skillId]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/skills/[owner]/[repo]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/skills/[owner]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(home)/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/cookie/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/privacy/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/terms/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(pages)/about/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(pages)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/pricing/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/pricing/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/admin/users/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/admin/users/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/dashboard/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/payment/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/payment/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/apikeys/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/apikeys/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/billing/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/billing/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/credits/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/credits/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/notifications/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/notifications/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/profile/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/profile/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/security/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/security/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/[...rest]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/error/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/forgot-password/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/login/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/register/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/reset-password/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/auth/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/migrate/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/tables/[table]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/tables/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/analytics/summary/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/analytics/track/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/auth/[...all]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/distribute-credits/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/ping/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/skills/all-time/[page]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/skills/search/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/storage/upload/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/test/apikey/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/webhooks/stripe/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/web/src/app/layout.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/admin/database/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/admin/database/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/admin/login/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(admin-panel)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/about/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/admin/analytics/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/plugins/[owner]/[name]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/plugins/[owner]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/skills/[owner]/[repo]/[skillId]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/skills/[owner]/[repo]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/(registry)/skills/[owner]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(home)/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/cookie/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/privacy/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(legal)/terms/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(pages)/about/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/(pages)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/pricing/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(marketing)/pricing/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/admin/users/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/admin/users/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/dashboard/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/payment/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/payment/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/apikeys/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/apikeys/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/billing/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/billing/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/credits/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/credits/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/notifications/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/notifications/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/profile/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/profile/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/security/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/(protected)/settings/security/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/[...rest]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/error/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/forgot-password/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/login/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/register/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/auth/reset-password/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/[locale]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/auth/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/migrate/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/tables/[table]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/admin/tables/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/analytics/summary/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/analytics/track/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/auth/[...all]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/distribute-credits/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/ping/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/skills/all-time/[page]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/skills/search/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/storage/upload/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/test/apikey/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/api/webhooks/stripe/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/web/src/app/layout.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(admin-panel)/admin/database/layout.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(admin-panel)/admin/database/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,apps/web/src/app/(admin-panel)/admin/login/page.tsx,1,
@@ -2823,11 +2823,11 @@ zod,ZOD-056,Passed,apps/web/src/actions/get-users.ts,28,
 zod,ZOD-056,Passed,apps/web/src/actions/get-users.ts,37,
 zod,ZOD-056,Passed,apps/web/src/actions/get-users.ts,38,
 zod,ZOD-056,Passed,apps/web/src/actions/validate-captcha.ts,9,
-zod,ZOD-056,Open,apps/web/src/components/auth/login-form.tsx,68,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,apps/web/src/components/auth/login-form.tsx,69,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/web/src/components/auth/login-form.tsx,68,A condition decides whether zod#string runs
+zod,ZOD-056,Open,apps/web/src/components/auth/login-form.tsx,69,A condition decides whether zod#string runs
 zod,ZOD-056,Passed,apps/web/src/components/auth/login-form.tsx,75,
-zod,ZOD-056,Open,apps/web/src/components/auth/register-form.tsx,63,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,apps/web/src/components/auth/register-form.tsx,64,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,apps/web/src/components/auth/register-form.tsx,63,A condition decides whether zod#string runs
+zod,ZOD-056,Open,apps/web/src/components/auth/register-form.tsx,64,A condition decides whether zod#string runs
 zod,ZOD-056,Passed,apps/web/src/components/auth/register-form.tsx,70,
 zod,ZOD-056,Passed,apps/web/src/components/auth/register-form.tsx,73,
 zod,ZOD-056,Passed,apps/web/src/components/auth/reset-password-form.tsx,52,

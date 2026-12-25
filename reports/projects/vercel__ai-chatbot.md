@@ -1,26 +1,26 @@
 # vercel/ai-chatbot
 
-The scan reported no problems. 163 of the 1,795 checks stayed open.
+The scan reported no problems. 163 of the 1,778 checks stayed open.
 
 | | |
 |---|---|
 | Project | [vercel/ai-chatbot](https://github.com/vercel/ai-chatbot) |
 | Commit | [`a8989b5`](https://github.com/vercel/ai-chatbot/tree/a8989b522fa3672a2ae52f053105e40993b36ca1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 156 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,795 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,778 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 545 | The code follows the rule |
+| Passed | 528 | The code follows the rule |
 | Open | 163 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,087 | The rule does not concern this place or the installed version |
-| **Total** | **1,795** | |
+| **Total** | **1,778** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,11 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 90 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 36 | Another function builds it. |
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 26 | For example, a function builds the configuration. |
+| An export or result cannot be read | 18 | Another function builds it. |
 | The call cannot be followed | 14 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **163** | |
 
 The scan also recorded these project-wide gaps:
@@ -53,7 +53,7 @@ The scan also recorded these project-wide gaps:
 | 2 | `DATEFNS-008` | [components/chat/weather.tsx:400](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/components/chat/weather.tsx#L400) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [components/chat/weather.tsx:424](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/components/chat/weather.tsx#L424) | Unresolved argument of date-fns#format |
 | 4 | `DATEFNS-008` | [components/chat/weather.tsx:428](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/components/chat/weather.tsx#L428) | Unresolved argument of date-fns#format |
-| 5 | `DRIZZLE-014` | [lib/db/queries.ts:285](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/db/queries.ts#L285) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 5 | `DRIZZLE-014` | [lib/db/queries.ts:285](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/db/queries.ts#L285) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 6 | `DRIZZLE-018` | [lib/db/queries.ts:233](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/db/queries.ts#L233) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
 | 7 | `DRIZZLE-018` | [lib/db/queries.ts:437](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/db/queries.ts#L437) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
 | 8 | `NEXT-ACTION-001` | [app/(auth)/actions.ts:18](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/actions.ts#L18) | - |
@@ -111,7 +111,7 @@ The scan also recorded these project-wide gaps:
 | 60 | `NEXT-HANDLER-001` | [app/(chat)/api/vote/route.ts:17](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/vote/route.ts#L17) | Unresolved result flow for GET |
 | 61 | `NEXT-HANDLER-001` | [app/(chat)/api/vote/route.ts:49](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/vote/route.ts#L49) | Unresolved result flow for PATCH |
 | 62 | `NEXT-IMAGE-001` | [components/chat/preview-attachment.tsx:23](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/components/chat/preview-attachment.tsx#L23) | Cannot verify next/image#default width, height |
-| 63 | `NEXT-INSTRUMENT-001` | [instrumentation.ts:5](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/instrumentation.ts#L5) | Unresolved optional hook register |
+| 63 | `NEXT-INSTRUMENT-001` | [instrumentation.ts:5](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/instrumentation.ts#L5) | Unresolved configuration field output |
 | 64 | `NEXT-ISR-001` | [app/(auth)/api/auth/\[...nextauth\]/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/api/auth/%5B...nextauth%5D/route.ts#L1) | Unresolved entry GET |
 | 65 | `NEXT-ISR-001` | [app/(auth)/api/auth/\[...nextauth\]/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/api/auth/%5B...nextauth%5D/route.ts#L1) | Unresolved entry POST |
 | 66 | `NEXT-ISR-001` | [app/(auth)/api/auth/guest/route.ts:6](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/api/auth/guest/route.ts#L6) | Unresolved invocation target |
@@ -183,35 +183,35 @@ The scan also recorded these project-wide gaps:
 | 132 | `NEXT-RSC-001` | [lib/ratelimit.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L1) | - |
 | 133 | `NEXT-RSC-001` | [lib/utils.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/utils.ts#L1) | - |
 | 134 | `NEXT-RSC-001` | [proxy.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/proxy.ts#L1) | - |
-| 135 | `NEXT-RUNTIME-002` | [app/(auth)/api/auth/\[...nextauth\]/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/api/auth/%5B...nextauth%5D/route.ts#L1) | Unresolved file contract |
-| 136 | `NEXT-RUNTIME-002` | [app/(auth)/api/auth/guest/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/api/auth/guest/route.ts#L1) | Unresolved file contract |
-| 137 | `NEXT-RUNTIME-002` | [app/(auth)/layout.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/layout.tsx#L1) | Unresolved file contract |
-| 138 | `NEXT-RUNTIME-002` | [app/(auth)/login/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/login/page.tsx#L1) | Unresolved file contract |
-| 139 | `NEXT-RUNTIME-002` | [app/(auth)/register/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/register/page.tsx#L1) | Unresolved file contract |
-| 140 | `NEXT-RUNTIME-002` | [app/(chat)/api/chat/\[id\]/stream/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/chat/%5Bid%5D/stream/route.ts#L1) | Unresolved file contract |
-| 141 | `NEXT-RUNTIME-002` | [app/(chat)/api/chat/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/chat/route.ts#L1) | Unresolved file contract |
-| 142 | `NEXT-RUNTIME-002` | [app/(chat)/api/document/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/document/route.ts#L1) | Unresolved file contract |
-| 143 | `NEXT-RUNTIME-002` | [app/(chat)/api/files/upload/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/files/upload/route.ts#L1) | Unresolved file contract |
-| 144 | `NEXT-RUNTIME-002` | [app/(chat)/api/history/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/history/route.ts#L1) | Unresolved file contract |
-| 145 | `NEXT-RUNTIME-002` | [app/(chat)/api/messages/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/messages/route.ts#L1) | Unresolved file contract |
-| 146 | `NEXT-RUNTIME-002` | [app/(chat)/api/models/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/models/route.ts#L1) | Unresolved file contract |
-| 147 | `NEXT-RUNTIME-002` | [app/(chat)/api/suggestions/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/suggestions/route.ts#L1) | Unresolved file contract |
-| 148 | `NEXT-RUNTIME-002` | [app/(chat)/api/vote/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/vote/route.ts#L1) | Unresolved file contract |
-| 149 | `NEXT-RUNTIME-002` | [app/(chat)/chat/\[id\]/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/chat/%5Bid%5D/page.tsx#L1) | Unresolved file contract |
-| 150 | `NEXT-RUNTIME-002` | [app/(chat)/layout.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/layout.tsx#L1) | Unresolved file contract |
-| 151 | `NEXT-RUNTIME-002` | [app/(chat)/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/page.tsx#L1) | Unresolved file contract |
-| 152 | `NEXT-RUNTIME-002` | [app/layout.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/layout.tsx#L1) | Unresolved file contract |
+| 135 | `NEXT-RUNTIME-002` | [app/(auth)/api/auth/\[...nextauth\]/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/api/auth/%5B...nextauth%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 136 | `NEXT-RUNTIME-002` | [app/(auth)/api/auth/guest/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/api/auth/guest/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 137 | `NEXT-RUNTIME-002` | [app/(auth)/layout.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 138 | `NEXT-RUNTIME-002` | [app/(auth)/login/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/login/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 139 | `NEXT-RUNTIME-002` | [app/(auth)/register/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28auth%29/register/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 140 | `NEXT-RUNTIME-002` | [app/(chat)/api/chat/\[id\]/stream/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/chat/%5Bid%5D/stream/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 141 | `NEXT-RUNTIME-002` | [app/(chat)/api/chat/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/chat/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 142 | `NEXT-RUNTIME-002` | [app/(chat)/api/document/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/document/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 143 | `NEXT-RUNTIME-002` | [app/(chat)/api/files/upload/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/files/upload/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 144 | `NEXT-RUNTIME-002` | [app/(chat)/api/history/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/history/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 145 | `NEXT-RUNTIME-002` | [app/(chat)/api/messages/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/messages/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 146 | `NEXT-RUNTIME-002` | [app/(chat)/api/models/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/models/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 147 | `NEXT-RUNTIME-002` | [app/(chat)/api/suggestions/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/suggestions/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 148 | `NEXT-RUNTIME-002` | [app/(chat)/api/vote/route.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/api/vote/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 149 | `NEXT-RUNTIME-002` | [app/(chat)/chat/\[id\]/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/chat/%5Bid%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 150 | `NEXT-RUNTIME-002` | [app/(chat)/layout.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 151 | `NEXT-RUNTIME-002` | [app/(chat)/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 152 | `NEXT-RUNTIME-002` | [app/layout.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
 | 153 | `NEXT-SCRIPT-001` | [app/(chat)/chat/\[id\]/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/chat/%5Bid%5D/page.tsx#L1) | - |
 | 154 | `NEXT-SCRIPT-001` | [app/(chat)/layout.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/layout.tsx#L1) | Opaque rendered elements |
 | 155 | `NEXT-SCRIPT-001` | [app/(chat)/page.tsx:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/app/%28chat%29/page.tsx#L1) | - |
 | 156 | `NEXT-TARGET-001` | [next.config.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/next.config.ts#L1) | Unresolved configuration field target |
 | 157 | `NEXT-WORKSPACE-001` | [next.config.ts:1](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/next.config.ts#L1) | Unresolved configuration field transpilePackages |
-| 158 | `REACT-DOM-003` | [components/chat/text-editor.tsx:224](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/components/chat/text-editor.tsx#L224) | Unresolved argument of react-dom#createPortal |
-| 159 | `REDIS-002` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
-| 160 | `REDIS-003` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | Cannot verify redis#createClient RESP |
-| 161 | `REDIS-006` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | Cannot verify redis#createClient RESP |
-| 162 | `REDIS-007` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | Cannot verify redis#createClient emitInvalidate |
-| 163 | `REDIS-008` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | Cannot verify redis#createClient RESP |
+| 158 | `REACT-DOM-003` | [components/chat/text-editor.tsx:224](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/components/chat/text-editor.tsx#L224) | A condition decides whether react-dom#createPortal runs |
+| 159 | `REDIS-002` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | A condition decides whether redis#createClient runs |
+| 160 | `REDIS-003` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | A condition decides whether redis#createClient runs |
+| 161 | `REDIS-006` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | A condition decides whether redis#createClient runs |
+| 162 | `REDIS-007` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | A condition decides whether redis#createClient runs |
+| 163 | `REDIS-008` | [lib/ratelimit.ts:13](https://github.com/vercel/ai-chatbot/blob/a8989b522fa3672a2ae52f053105e40993b36ca1/lib/ratelimit.ts#L13) | A condition decides whether redis#createClient runs |
 
 </details>
 
@@ -223,7 +223,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.10 | 0 | 8 | 150 | 1,082 |
 | `react` | 19.2.7 | 0 | 338 | 0 | 0 |
-| `drizzle-orm` | 0.45.2 | 0 | 126 | 3 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 109 | 3 | 0 |
 | `zod` | 4.4.3 | 0 | 56 | 0 | 0 |
 | `ai` | 7.0.15 | 0 | 16 | 0 | 0 |
 | `next-auth` | 5.0.0-beta.25 | 0 | 0 | 0 | 5 |
@@ -231,10 +231,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.4.0 | 0 | 0 | 4 | 0 |
 | `react-dom` | 19.2.7 | 0 | 1 | 1 | 0 |
 | `tailwindcss` | 4.3.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **545** | **163** | **1,087** |
+| **Total** | | **0** | **528** | **163** | **1,087** |
 
 <details>
-<summary>Results by rule (58 rules)</summary>
+<summary>Results by rule (57 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -246,7 +246,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 92 | 0 | 0 |
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 4 | 1 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 6 | 2 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 17 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 6 | 521 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 15 | 0 |
 | [`NEXT-CACHE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62) | 0 | 0 | 0 | 527 |
@@ -314,7 +313,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vercel/ai-chatbot.git

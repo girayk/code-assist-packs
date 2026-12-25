@@ -1,26 +1,26 @@
 # TokenNotIncluded/lmm-api-source
 
-The scan reported no problems. 328 of the 9,089 checks stayed open.
+The scan reported no problems. 328 of the 9,072 checks stayed open.
 
 | | |
 |---|---|
 | Project | [TokenNotIncluded/lmm-api-source](https://github.com/TokenNotIncluded/lmm-api-source) |
 | Commit | [`3124f1a`](https://github.com/TokenNotIncluded/lmm-api-source/tree/3124f1a7b05000171b24595c5114a3bd260b07a3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,412 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 9,089 checks. A check is one rule applied to one place in the code.
+Code Assist made 9,072 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 8,756 | The code follows the rule |
+| Passed | 8,739 | The code follows the rule |
 | Open | 328 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 5 | The rule does not concern this place or the installed version |
-| **Total** | **9,089** | |
+| **Total** | **9,072** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 328 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 280 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 48 | It is added in a way that the source does not show completely. |
 | **Total** | **328** | |
 
 To see all 328 open checks, filter [TokenNotIncluded__lmm-api-source.csv.gz](TokenNotIncluded__lmm-api-source.csv.gz) by the outcome `Open`.
@@ -50,16 +51,16 @@ The following table lists the libraries in this project that have a rule pack.
 | `axios` | 1.21.1 | 0 | 647 | 0 | 5 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 328 | 57 | 0 |
 | `react-hook-form` | 7.92.0 | 0 | 234 | 7 | 0 |
-| `i18next` | 27.2.9 | 0 | 92 | 3 | 0 |
+| `i18next` | 27.2.9 | 0 | 75 | 3 | 0 |
 | `react-dom` | 19.3.1 | 0 | 8 | 2 | 0 |
 | `zustand` | 5.1.0 | 0 | 8 | 0 | 0 |
 | `@tanstack/react-table` | 9.3.1 | 0 | 1 | 0 | 0 |
 | `ai` | 7.0.181 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **8,756** | **328** | **5** |
+| **Total** | | **0** | **8,739** | **328** | **5** |
 
 <details>
-<summary>Results by rule (85 rules)</summary>
+<summary>Results by rule (84 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -69,12 +70,11 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AXIOS-011`](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26) | 0 | 0 | 0 | 4 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 6 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 11 | 0 | 0 |
 | [`I18NEXT-010`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L689-L722) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 6 | 0 | 0 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 6 | 0 | 0 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 6 | 0 | 0 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 52 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 46 | 0 | 0 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 3 | 3 | 0 |
 | [`REACT-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624) | 0 | 6 | 2 | 0 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 12 | 0 | 0 |
@@ -165,7 +165,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TokenNotIncluded/lmm-api-source.git

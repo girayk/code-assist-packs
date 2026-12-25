@@ -56,8 +56,6 @@ drizzle-orm,DRIZZLE-012,Not applicable,src/server/modules/throttle/throttle.repo
 drizzle-orm,DRIZZLE-012,Not applicable,src/server/modules/throttle/throttle.repository.ts,43,
 drizzle-orm,DRIZZLE-012,Not applicable,src/server/modules/throttle/throttle.repository.ts,43,
 drizzle-orm,DRIZZLE-018,Not applicable,src/server/modules/throttle/throttle.repository.ts,11,
-drizzle-orm,DRIZZLE-019,Not applicable,src/server/modules/throttle/throttle.repository.ts,35,
-drizzle-orm,DRIZZLE-019,Not applicable,src/server/modules/throttle/throttle.repository.ts,43,
 drizzle-orm,DRIZZLE-025,Not applicable,src/server/modules/backoffice/backoffice.repository.ts,188,
 elysia,ELYSIA-002,Not applicable,src/server/modules/consultation/consultation.routes.ts,64,
 elysia,ELYSIA-002,Not applicable,src/server/modules/consultation/consultation.routes.ts,78,
@@ -104,7 +102,9 @@ pg,PG-006,Passed,scripts/ops/doctor.ts,150,
 pg,PG-006,Passed,src/server/infra/realtime/consultation-events.ts,71,
 pg,PG-006,Passed,test/integration/consultation/consultation.privacy.int.test.ts,277,
 pg,PG-006,Passed,test/integration/consultation/consultation.privacy.int.test.ts,298,
+pg,PG-006,Open,test/integration/consultation/consultation.privacy.int.test.ts,320,Unresolved argument of pg#Client
 pg,PG-006,Passed,test/integration/infra/migrate.int.test.ts,11,
+pg,PG-006,Open,test/integration/setup/file-db.setup.ts,20,Unresolved argument of pg#Client
 pg,PG-008,Not applicable,scripts/ops/doctor.ts,144,
 pg,PG-008,Not applicable,scripts/ops/doctor.ts,150,
 pg,PG-008,Not applicable,src/server/infra/realtime/consultation-events.ts,71,
@@ -247,9 +247,9 @@ react,REACT-022,Passed,src/routes/cadastro/route.tsx,215,
 @tanstack/react-form,TQ-FORM-014,Failed,src/routes/cadastro/revisao.tsx,14,
 @tanstack/react-router,TQ-ROUTER-004,Open,src/router.tsx,8,Cannot verify @tanstack/react-router#createRouter routeTree
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/api/backoffice.ts,39,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/api/backoffice.ts,110,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/api/backoffice.ts,110,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/backoffice/login.tsx,10,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/backoffice/route.tsx,15,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/backoffice/route.tsx,15,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/cadastro/route.tsx,50,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/index.tsx,5,
 @tanstack/react-router,TQ-ROUTER-009,Passed,src/routes/backoffice/consultas/$consultationId.tsx,13,
@@ -275,11 +275,9 @@ react,REACT-022,Passed,src/routes/cadastro/route.tsx,215,
 @tanstack/react-table,TQ-TABLE-009,Passed,src/components/modules/backoffice/DataTable.tsx,161,
 @tanstack/react-table,TQ-TABLE-011,Open,src/components/modules/backoffice/DataTable.tsx,161,"Cannot verify @tanstack/react-table#useTable getRowId, getSubRows, getRowCanExpand, getIsRowExpanded"
 @tanstack/react-table,TQ-TABLE-013,Passed,src/components/modules/backoffice/DataTable.tsx,161,
-@vitejs/plugin-react,VITE-REACT-002,Open,vite.config.ts,124,Cannot verify @vitejs/plugin-react#default babel
-@vitejs/plugin-react,VITE-REACT-003,Open,vite.config.ts,124,"Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure"
-@vitejs/plugin-react,VITE-REACT-004,Open,vite.config.ts,124,Cannot verify @vitejs/plugin-react#default disableOxcRecommendation
-@vitejs/plugin-react,VITE-REACT-005,Open,vite.config.ts,124,Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics
-@vitejs/plugin-react,VITE-REACT-006,Open,vite.config.ts,124,Cannot verify @vitejs/plugin-react#default compiler
-@vitejs/plugin-react,VITE-REACT-007,Open,vite.config.ts,124,Cannot verify @vitejs/plugin-react#default jsxImportSource
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
+@vitejs/plugin-react,VITE-REACT-002,Open,vite.config.ts,124,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-003,Open,vite.config.ts,124,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-004,Open,vite.config.ts,124,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-005,Open,vite.config.ts,124,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-006,Open,vite.config.ts,124,A condition decides whether @vitejs/plugin-react#default runs
+@vitejs/plugin-react,VITE-REACT-007,Open,vite.config.ts,124,A condition decides whether @vitejs/plugin-react#default runs

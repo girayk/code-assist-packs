@@ -1,13 +1,13 @@
 # Okan-wqm/aquaculture_platform
 
-The scan reported 12 warnings. Nobody has reviewed the warnings yet.
+The scan reported 11 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Okan-wqm/aquaculture_platform](https://github.com/Okan-wqm/aquaculture_platform), "Enterprise Multi-Tenant Aquaculture Platform with Microservices Architecture" |
 | Commit | [`d50bae7`](https://github.com/Okan-wqm/aquaculture_platform/tree/d50bae77e0eb4c3aedd454d228f96f6e3ad36070) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 9,338 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 24,324 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 12 | Code Assist found that the code breaks the rule |
+| Failed | 11 | Code Assist found that the code breaks the rule |
 | Passed | 15,587 | The code follows the rule |
-| Open | 687 | The source does not show enough to decide, so nothing is reported |
+| Open | 688 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 8,038 | The rule does not concern this place or the installed version |
 | **Total** | **24,324** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [Okan-wqm__aquaculture_platform.csv.gz](Okan-wqm__aquac
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 10, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -58,31 +58,17 @@ Every check is listed in [Okan-wqm__aquaculture_platform.csv.gz](Okan-wqm__aquac
 
 </details>
 
-### 2. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.21.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 687 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **687** | |
+| A value cannot be read with certainty | 680 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| **Total** | **688** | |
 
-To see all 687 open checks, filter [Okan-wqm__aquaculture_platform.csv.gz](Okan-wqm__aquaculture_platform.csv.gz) by the outcome `Open`.
+To see all 688 open checks, filter [Okan-wqm__aquaculture_platform.csv.gz](Okan-wqm__aquaculture_platform.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -105,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `graphql` | 16.14.2 | 0 | 0 | 0 | 223 |
 | `zod` | 4.6.7 | 0 | 180 | 0 | 0 |
 | `rxjs` | 7.8.2 | 11 | 150 | 3 | 0 |
-| `pg` | 8.21.0, 8.23.1 | 1 | 91 | 38 | 31 |
+| `pg` | 8.21.0, 8.23.1 | 0 | 91 | 39 | 31 |
 | `@vitejs/plugin-react` | 5.2.0 | 0 | 0 | 0 | 96 |
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 85 |
 | `@nestjs/jwt` | 11.0.2 | 0 | 0 | 0 | 68 |
@@ -135,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 3.6.0 | 0 | 0 | 0 | 0 |
 | `react-router` | 7.18.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19, 4.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **12** | **15,587** | **687** | **8,038** |
+| **Total** | | **11** | **15,587** | **688** | **8,038** |
 
 <details>
 <summary>Results by rule (241 rules)</summary>
@@ -260,7 +246,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 6 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 0 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 10 | 6 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 7 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 7 | 10 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 13 | 0 | 4 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 10 | 7 | 0 |
@@ -402,7 +388,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Okan-wqm/aquaculture_platform.git

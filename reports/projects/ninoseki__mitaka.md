@@ -6,8 +6,8 @@ The scan reported no problems. 30 of the 49 checks stayed open.
 |---|---|
 | Project | [ninoseki/mitaka](https://github.com/ninoseki/mitaka), "A browser extension for searching IP, domain, URL, hash, etc. via the context menu." |
 | Commit | [`d924ab8`](https://github.com/ninoseki/mitaka/tree/d924ab81722eb61096e517e03e4ee7e06d4f1a20) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 137 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **30** | |
 
 <details>
@@ -41,11 +42,11 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `VALIBOT-006` | [src/entrypoints/background/index.ts:65](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/entrypoints/background/index.ts#L65) | Cannot verify valibot#parse ~run |
-| 2 | `VALIBOT-006` | [src/scanner/hybridanalysis.ts:56](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/hybridanalysis.ts#L56) | Cannot verify valibot#parse ~run |
+| 2 | `VALIBOT-006` | [src/scanner/hybridanalysis.ts:56](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/hybridanalysis.ts#L56) | A condition decides whether valibot#parse runs |
 | 3 | `VALIBOT-006` | [src/scanner/hybridanalysis.ts:60](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/hybridanalysis.ts#L60) | Cannot verify valibot#parse ~run |
-| 4 | `VALIBOT-006` | [src/scanner/urlscan.ts:72](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/urlscan.ts#L72) | Cannot verify valibot#parse ~run |
+| 4 | `VALIBOT-006` | [src/scanner/urlscan.ts:72](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/urlscan.ts#L72) | A condition decides whether valibot#parse runs |
 | 5 | `VALIBOT-006` | [src/scanner/urlscan.ts:76](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/urlscan.ts#L76) | Cannot verify valibot#parse ~run |
-| 6 | `VALIBOT-006` | [src/scanner/virustotal.ts:72](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/virustotal.ts#L72) | Cannot verify valibot#parse ~run |
+| 6 | `VALIBOT-006` | [src/scanner/virustotal.ts:72](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/virustotal.ts#L72) | A condition decides whether valibot#parse runs |
 | 7 | `VALIBOT-006` | [src/scanner/virustotal.ts:76](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/scanner/virustotal.ts#L76) | Cannot verify valibot#parse ~run |
 | 8 | `VALIBOT-006` | [src/selector.ts:34](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/selector.ts#L34) | Cannot verify valibot#parse ~run |
 | 9 | `VALIBOT-006` | [src/storage.ts:15](https://github.com/ninoseki/mitaka/blob/d924ab81722eb61096e517e03e4ee7e06d4f1a20/src/storage.ts#L15) | Cannot verify valibot#parse ~run |
@@ -114,7 +115,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ninoseki/mitaka.git

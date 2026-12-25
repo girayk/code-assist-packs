@@ -6,8 +6,8 @@ The scan reported no problems. 68 of the 1,872 checks stayed open.
 |---|---|
 | Project | [Guebbit/boilerplate-node-backend](https://github.com/Guebbit/boilerplate-node-backend) |
 | Commit | [`be16202`](https://github.com/Guebbit/boilerplate-node-backend/tree/be16202b2258ab2ec795e04c81586ee7d066c3ab) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 912 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **68** | |
 
 <details>
@@ -44,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:378](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/adapters/image-store.ts#L378) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 3 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:380](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/adapters/image-store.ts#L380) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:404](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/adapters/image-store.ts#L404) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 5 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:430](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/adapters/image-store.ts#L430) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 5 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:430](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/adapters/image-store.ts#L430) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 6 | `AWS-S3-004` | [src/infrastructure/adapters/media-bucket.ts:96](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/adapters/media-bucket.ts#L96) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 7 | `AWS-S3-004` | [src/infrastructure/adapters/media-bucket.ts:108](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/adapters/media-bucket.ts#L108) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 8 | `AWS-S3-004` | [tests/storage/image-store.contract.test.ts:83](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/tests/storage/image-store.contract.test.ts#L83) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
@@ -77,7 +78,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `EXPRESS-022` | [tests/integration/kernel/session-failure-fails-closed.test.ts:63](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/tests/integration/kernel/session-failure-fails-closed.test.ts#L63) | Unresolved argument of express#default |
 | 36 | `EXPRESS-022` | [tests/support/rate-limit-harness.ts:74](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/tests/support/rate-limit-harness.ts#L74) | Unresolved argument of express#default |
 | 37 | `EXPRESS-022` | [tests/unit/infrastructure/http/middlewares/rate-limit-store.test.ts:196](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/tests/unit/infrastructure/http/middlewares/rate-limit-store.test.ts#L196) | Unresolved argument of express#default |
-| 38 | `MONGOOSE-007` | [src/infrastructure/persistence/job-store.ts:288](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/persistence/job-store.ts#L288) | Unresolved argument of mongoose#model |
+| 38 | `MONGOOSE-007` | [src/infrastructure/persistence/job-store.ts:288](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/src/infrastructure/persistence/job-store.ts#L288) | A condition decides whether mongoose#model runs |
 | 39 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:123](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/tests/integration/job-drain.test.ts#L123) | Unresolved argument of mongoose#model |
 | 40 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:132](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/tests/integration/job-drain.test.ts#L132) | Unresolved argument of mongoose#model |
 | 41 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:141](https://github.com/Guebbit/boilerplate-node-backend/blob/be16202b2258ab2ec795e04c81586ee7d066c3ab/tests/integration/job-drain.test.ts#L141) | Unresolved argument of mongoose#model |
@@ -245,7 +246,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Guebbit/boilerplate-node-backend.git

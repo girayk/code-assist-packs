@@ -1,62 +1,30 @@
 # Emanuele-web04/synara
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 2,029 of the 13,005 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Emanuele-web04/synara](https://github.com/Emanuele-web04/synara) |
 | Commit | [`7d875b4`](https://github.com/Emanuele-web04/synara/tree/7d875b4a728e0eedd40338fe261d078dde727386) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5,981 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 13,009 checks. A check is one rule applied to one place in the code.
+Code Assist made 13,005 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 6 | Code Assist found that the code breaks the rule |
-| Passed | 6,780 | The code follows the rule |
-| Open | 2,024 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4,199 | The rule does not concern this place or the installed version |
-| **Total** | **13,009** | |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 6,779 | The code follows the rule |
+| Open | 2,029 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 4,197 | The rule does not concern this place or the installed version |
+| **Total** | **13,005** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Emanuele-web04__synara.csv.gz](Emanuele-web04__synara.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 5 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.3 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -64,19 +32,20 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,843 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,831 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 108 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 33 | Another function builds it. |
+| A configuration value cannot be read | 26 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 22 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 14 | Another function builds it. |
 | The call cannot be followed | 11 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| **Total** | **2,024** | |
+| **Total** | **2,029** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([apps/marketing/next.config.ts:1](https://github.com/Emanuele-web04/synara/blob/7d875b4a728e0eedd40338fe261d078dde727386/apps/marketing/next.config.ts#L1))
 
-To see all 2,024 open checks, filter [Emanuele-web04__synara.csv.gz](Emanuele-web04__synara.csv.gz) by the outcome `Open`.
+To see all 2,029 open checks, filter [Emanuele-web04__synara.csv.gz](Emanuele-web04__synara.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -90,20 +59,20 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.5.3 | 0 | 57 | 188 | 639 |
 | `jose` | 6.2.2 | 0 | 187 | 35 | 8 |
 | `zustand` | 5.0.12 | 0 | 133 | 0 | 0 |
-| `pg` | 8.23.0 | 5 | 93 | 17 | 12 |
+| `pg` | 8.23.0 | 0 | 93 | 22 | 12 |
 | `@tanstack/react-router` | 1.167.3 | 0 | 104 | 21 | 0 |
 | `playwright` | 1.62.1 | 0 | 50 | 0 | 5 |
 | `react-dom` | 19.2.4 | 0 | 22 | 7 | 0 |
-| `drizzle-orm` | 0.45.3 | 1 | 26 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 10 | 0 | 2 |
-| `i18next` | 26.4.4 | 0 | 0 | 0 | 6 |
+| `drizzle-orm` | 0.45.3 | 0 | 27 | 0 | 0 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 8 | 0 | 4 |
 | `vite` | 8.1.5 | 0 | 2 | 1 | 0 |
+| `i18next` | 26.4.4 | 0 | 0 | 0 | 2 |
 | `react-i18next` | 17.0.16 | 0 | 0 | 0 | 2 |
 | `resend` | 6.19.0 | 0 | 0 | 2 | 0 |
 | `hono` | 4.12.30 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.2, 4.3.3 | 0 | 0 | 0 | 0 |
 | `zod` | 4.4.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **6,780** | **2,024** | **4,199** |
+| **Total** | | **0** | **6,779** | **2,029** | **4,197** |
 
 <details>
 <summary>Results by rule (129 rules)</summary>
@@ -111,9 +80,9 @@ The following table lists the libraries in this project that have a rule pack.
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 25 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 0 | 0 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 6 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 2 |
 | [`JOSE-002`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/key/import.ts#L309-L311) | 0 | 0 | 8 | 0 |
 | [`JOSE-005`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/util/decode_jwt.ts#L50-L58) | 0 | 0 | 20 | 0 |
 | [`JOSE-006`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/local.ts#L165-L176) | 0 | 0 | 1 | 0 |
@@ -154,7 +123,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 5 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 9 | 1 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 5 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 5 | 9 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 9 | 6 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 6 | 9 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 15 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 9 | 6 | 0 |
@@ -227,7 +196,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 858 |
@@ -257,7 +226,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Emanuele-web04/synara.git

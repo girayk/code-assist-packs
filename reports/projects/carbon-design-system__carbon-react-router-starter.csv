@@ -1,7 +1,7 @@
 library,rule,outcome,file,line,reason
-express,EXPRESS-005,Open,src/server.ts,60,Unresolved argument of express#default
-express,EXPRESS-005,Open,src/server.ts,64,Unresolved argument of express#default
-express,EXPRESS-005,Open,src/server.ts,65,Unresolved argument of express#default
+express,EXPRESS-005,Open,src/server.ts,60,A condition decides whether express#default runs
+express,EXPRESS-005,Open,src/server.ts,64,A condition decides whether express#default runs
+express,EXPRESS-005,Open,src/server.ts,65,A condition decides whether express#default runs
 express,EXPRESS-005,Passed,src/server.ts,69,
 express,EXPRESS-005,Not applicable,src/server.ts,80,
 express,EXPRESS-007,Passed,src/server.ts,124,
@@ -12,8 +12,7 @@ express,EXPRESS-013,Not applicable,src/server.ts,130,
 express,EXPRESS-013,Passed,src/server.ts,181,
 i18next,I18NEXT-001,Passed,src/i18n.client.ts,26,
 i18next,I18NEXT-001,Passed,src/i18n.server.ts,18,
-i18next,I18NEXT-003,Open,src/entry-client.tsx,45,Unresolved argument of i18next#default.addResourceBundle
-i18next,I18NEXT-008,Passed,src/entry-client.tsx,49,
+i18next,I18NEXT-003,Open,src/entry-client.tsx,45,A condition decides whether i18next#default.addResourceBundle runs
 react,REACT-007,Passed,src/routes/config.ts,42,
 react,REACT-007,Passed,src/routes/config.ts,43,
 react,REACT-007,Passed,src/routes/config.ts,44,
@@ -147,9 +146,9 @@ react-i18next,REACT-I18NEXT-007,Passed,src/pages/welcome/WelcomeRunSection.tsx,1
 @testing-library/user-event,TLUE-011,Passed,src/__tests__/Nav.test.tsx,84,
 @testing-library/user-event,TLUE-011,Passed,src/__tests__/Nav.test.tsx,93,
 @testing-library/user-event,TLUE-011,Passed,src/__tests__/Nav.test.tsx,94,
-@testing-library/user-event,TLUE-011,Open,src/__tests__/ProfilePanel.test.tsx,88,Unresolved argument of @testing-library/user-event#default.setup
-@testing-library/user-event,TLUE-011,Open,src/__tests__/ProfilePanel.test.tsx,131,Unresolved argument of @testing-library/user-event#default.setup
-@testing-library/user-event,TLUE-011,Open,src/__tests__/ProfilePanel.test.tsx,141,Unresolved argument of @testing-library/user-event#default.setup
+@testing-library/user-event,TLUE-011,Open,src/__tests__/ProfilePanel.test.tsx,88,A condition decides whether @testing-library/user-event#default.setup runs
+@testing-library/user-event,TLUE-011,Open,src/__tests__/ProfilePanel.test.tsx,131,A condition decides whether @testing-library/user-event#default.setup runs
+@testing-library/user-event,TLUE-011,Open,src/__tests__/ProfilePanel.test.tsx,141,A condition decides whether @testing-library/user-event#default.setup runs
 @testing-library/user-event,TLUE-027,Passed,src/__tests__/Nav.test.tsx,56,
 @testing-library/user-event,TLUE-027,Passed,src/__tests__/Nav.test.tsx,65,
 @testing-library/user-event,TLUE-027,Passed,src/__tests__/Nav.test.tsx,81,
@@ -168,9 +167,9 @@ react-i18next,REACT-I18NEXT-007,Passed,src/pages/welcome/WelcomeRunSection.tsx,1
 @testing-library/user-event,TLUE-030,Passed,src/__tests__/Nav.test.tsx,84,
 @testing-library/user-event,TLUE-030,Passed,src/__tests__/Nav.test.tsx,93,
 @testing-library/user-event,TLUE-030,Passed,src/__tests__/Nav.test.tsx,94,
-@testing-library/user-event,TLUE-030,Open,src/__tests__/ProfilePanel.test.tsx,88,"Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, pointerEventsCheck, skipPointerEventsCheck, writeToClipboard"
-@testing-library/user-event,TLUE-030,Open,src/__tests__/ProfilePanel.test.tsx,131,"Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, pointerEventsCheck, skipPointerEventsCheck, writeToClipboard"
-@testing-library/user-event,TLUE-030,Open,src/__tests__/ProfilePanel.test.tsx,141,"Cannot verify @testing-library/user-event#default.setup ctrlKey, shiftKey, altKey, metaKey, skipHover, skipClick, delay, advanceTimers, applyAccept, autoModify, pointerEventsCheck, skipPointerEventsCheck, writeToClipboard"
+@testing-library/user-event,TLUE-030,Open,src/__tests__/ProfilePanel.test.tsx,88,A condition decides whether @testing-library/user-event#default.setup runs
+@testing-library/user-event,TLUE-030,Open,src/__tests__/ProfilePanel.test.tsx,131,A condition decides whether @testing-library/user-event#default.setup runs
+@testing-library/user-event,TLUE-030,Open,src/__tests__/ProfilePanel.test.tsx,141,A condition decides whether @testing-library/user-event#default.setup runs
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.js,15,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.js,15,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.js,15,
@@ -186,8 +185,8 @@ vitest,VITEST-001,Passed,src/__tests__/port.test.ts,23,
 vitest,VITEST-001,Passed,src/__tests__/port.test.ts,24,
 vitest,VITEST-001,Passed,src/__tests__/routes.utils.test.ts,84,
 vitest,VITEST-001,Passed,src/__tests__/routes.utils.test.ts,96,
-vitest,VITEST-001,Open,src/__tests__/routes.utils.test.ts,127,Unresolved argument of vitest#vi.spyOn
-vitest,VITEST-001,Open,src/__tests__/routes.utils.test.ts,133,Unresolved argument of vitest#vi.spyOn
+vitest,VITEST-001,Open,src/__tests__/routes.utils.test.ts,127,A condition decides whether vitest#vi.spyOn runs
+vitest,VITEST-001,Open,src/__tests__/routes.utils.test.ts,133,A condition decides whether vitest#vi.spyOn runs
 vitest,VITEST-001,Passed,src/__tests__/service.handlers.test.ts,71,
 vitest,VITEST-001,Passed,src/__tests__/service.handlers.test.ts,141,
 vitest,VITEST-001,Passed,src/__tests__/utils.cookies.test.ts,332,

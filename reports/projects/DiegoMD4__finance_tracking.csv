@@ -1,11 +1,11 @@
 library,rule,outcome,file,line,reason
-date-fns,DATEFNS-008,Open,components/ui/date-picker-cell.tsx,40,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,components/ui/date-picker-cell.tsx,40,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Passed,components/ui/date-picker-cell.tsx,53,
 date-fns,DATEFNS-008,Passed,components/ui/date-picker-cell.tsx,65,
-date-fns,DATEFNS-008,Open,components/ui/datepicker.tsx,42,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,components/ui/datepicker.tsx,63,Unresolved argument of date-fns#format
-date-fns,DATEFNS-009,Open,components/ui/date-picker-cell.tsx,28,Unresolved argument of date-fns#parseISO
-date-fns,DATEFNS-009,Open,components/ui/date-picker-cell.tsx,40,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-008,Open,components/ui/datepicker.tsx,42,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,components/ui/datepicker.tsx,63,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-009,Open,components/ui/date-picker-cell.tsx,28,A condition decides whether date-fns#parseISO runs
+date-fns,DATEFNS-009,Open,components/ui/date-picker-cell.tsx,40,A condition decides whether date-fns#parseISO runs
 drizzle-orm,DRIZZLE-002,Passed,db/schema/schema.ts,23,
 drizzle-orm,DRIZZLE-002,Passed,db/schema/schema.ts,32,
 drizzle-orm,DRIZZLE-002,Passed,db/schema/schema.ts,58,
@@ -293,7 +293,7 @@ drizzle-orm,DRIZZLE-018,Passed,db/seeds/seed-demo.ts,258,
 drizzle-orm,DRIZZLE-018,Passed,db/seeds/seed-demo.ts,346,
 drizzle-orm,DRIZZLE-018,Passed,db/seeds/seed-demo.ts,449,
 drizzle-orm,DRIZZLE-018,Open,db/seeds/seed-demo.ts,467,Unresolved argument of drizzle-orm/mysql2#drizzle
-drizzle-orm,DRIZZLE-018,Open,db/seeds/seed-demo.ts,511,Unresolved argument of drizzle-orm/mysql2#drizzle
+drizzle-orm,DRIZZLE-018,Open,db/seeds/seed-demo.ts,511,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,db/seeds/seeds.ts,64,
 drizzle-orm,DRIZZLE-018,Passed,db/seeds/seeds.ts,93,
 drizzle-orm,DRIZZLE-018,Passed,server/bank-accounts/actions.ts,83,
@@ -339,19 +339,6 @@ drizzle-orm,DRIZZLE-018,Passed,tests/integration/user.spec.ts,271,
 drizzle-orm,DRIZZLE-018,Passed,tests/integration/user.spec.ts,305,
 drizzle-orm,DRIZZLE-018,Passed,tests/integration/user.spec.ts,339,
 drizzle-orm,DRIZZLE-018,Passed,tests/integration/user.spec.ts,375,
-drizzle-orm,DRIZZLE-019,Failed,db/seeds/clean.ts,24,
-drizzle-orm,DRIZZLE-019,Failed,db/seeds/clean.ts,30,
-drizzle-orm,DRIZZLE-019,Failed,db/seeds/clean.ts,34,
-drizzle-orm,DRIZZLE-019,Passed,db/seeds/clean.ts,38,
-drizzle-orm,DRIZZLE-019,Failed,db/seeds/clean.ts,44,
-drizzle-orm,DRIZZLE-019,Passed,server/bank-accounts/actions.ts,116,
-drizzle-orm,DRIZZLE-019,Passed,server/bank-accounts/actions.ts,213,
-drizzle-orm,DRIZZLE-019,Passed,server/categories/actions.ts,126,
-drizzle-orm,DRIZZLE-019,Passed,server/transactions/actions.ts,212,
-drizzle-orm,DRIZZLE-019,Passed,server/transactions/actions.ts,338,
-drizzle-orm,DRIZZLE-019,Passed,server/transactions/actions.ts,847,
-drizzle-orm,DRIZZLE-019,Passed,server/users/actions.ts,205,
-drizzle-orm,DRIZZLE-019,Passed,tests/integration/dashboard.spec.ts,625,
 drizzle-orm,DRIZZLE-021,Passed,db/seeds/seeds.ts,64,
 drizzle-orm,DRIZZLE-021,Passed,server/transactions/actions.ts,819,
 drizzle-orm,DRIZZLE-021,Passed,tests/integration/transactions/dedupe.spec.ts,357,
@@ -363,11 +350,11 @@ jose,JOSE-011,Passed,tests/e2e/helpers.ts,13,
 jose,JOSE-012,Passed,lib/jwt.ts,46,
 jose,JOSE-013,Passed,lib/jwt.ts,18,
 jose,JOSE-013,Passed,tests/e2e/helpers.ts,13,
-mysql2,MYSQL2-002,Open,db/index.ts,11,Cannot verify mysql2/promise#default.createPool ssl
+mysql2,MYSQL2-002,Open,db/index.ts,11,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-002,Passed,db/seeds/clean.ts,13,
 mysql2,MYSQL2-002,Passed,db/seeds/seed-demo.ts,13,
 mysql2,MYSQL2-002,Passed,db/seeds/seeds.ts,7,
-mysql2,MYSQL2-003,Open,db/index.ts,11,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,db/index.ts,11,A condition decides whether mysql2/promise#default.createPool runs
 mysql2,MYSQL2-003,Open,db/seeds/clean.ts,13,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,db/seeds/seed-demo.ts,13,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,db/seeds/seeds.ts,7,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements

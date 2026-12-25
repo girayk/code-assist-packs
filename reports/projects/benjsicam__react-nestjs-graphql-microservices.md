@@ -1,26 +1,26 @@
 # benjsicam/react-nestjs-graphql-microservices
 
-The scan reported no problems. 379 of the 1,822 checks stayed open.
+The scan reported no problems. 374 of the 1,817 checks stayed open.
 
 | | |
 |---|---|
 | Project | [benjsicam/react-nestjs-graphql-microservices](https://github.com/benjsicam/react-nestjs-graphql-microservices), "A sample GraphQL API Gateway with gRPC back-end microservices built using the NestJS framework." |
 | Commit | [`7f14fdf`](https://github.com/benjsicam/react-nestjs-graphql-microservices/tree/7f14fdfa8197c80eb9d07052482d4f9857221437) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 512 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,822 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,817 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,302 | The code follows the rule |
-| Open | 379 | The source does not show enough to decide, so nothing is reported |
+| Open | 374 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 141 | The rule does not concern this place or the installed version |
-| **Total** | **1,822** | |
+| **Total** | **1,817** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,12 +32,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 291 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 56 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 280 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 62 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 32 | Another function builds it. |
-| **Total** | **379** | |
+| **Total** | **374** | |
 
-To see all 379 open checks, filter [benjsicam__react-nestjs-graphql-microservices.csv](benjsicam__react-nestjs-graphql-microservices.csv) by the outcome `Open`.
+To see all 374 open checks, filter [benjsicam__react-nestjs-graphql-microservices.csv](benjsicam__react-nestjs-graphql-microservices.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -49,7 +49,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pino` | 10.4.0 | 0 | 88 | 108 | 110 |
 | `vitest` | 5.1.2 | 0 | 263 | 0 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 161 | 0 | 3 |
-| `@tanstack/react-query` | 5.108.7 | 0 | 76 | 84 | 0 |
+| `@tanstack/react-query` | 5.108.7 | 0 | 76 | 79 | 0 |
 | `rxjs` | 7.8.2 | 0 | 138 | 4 | 0 |
 | `ioredis` | 6.1.1 | 0 | 24 | 36 | 26 |
 | `supertest` | 7.3.2 | 0 | 83 | 0 | 0 |
@@ -73,7 +73,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/microservices` | 12.6.3, 12.7.3 | 0 | 0 | 0 | 0 |
 | `@nestjs/platform-fastify` | 12.6.3 | 0 | 0 | 0 | 0 |
 | `fastify` | 5.12.9 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,302** | **379** | **141** |
+| **Total** | | **0** | **1,302** | **374** | **141** |
 
 <details>
 <summary>Results by rule (121 rules)</summary>
@@ -179,7 +179,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 0 | 2 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 7 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 0 | 16 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 10 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 5 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 1 | 8 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 8 | 8 | 0 |
@@ -218,7 +218,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/benjsicam/react-nestjs-graphql-microservices.git

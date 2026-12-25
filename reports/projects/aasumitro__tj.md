@@ -1,13 +1,13 @@
 # aasumitro/tj
 
-The scan reported 14 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 21 of the 316 checks stayed open.
 
 | | |
 |---|---|
 | Project | [aasumitro/tj](https://github.com/aasumitro/tj) |
 | Commit | [`130174d`](https://github.com/aasumitro/tj/tree/130174d1935acbffca29403ca1fb93d5186f8ae9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 177 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,50 +16,15 @@ Code Assist made 316 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 14 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 274 | The code follows the rule |
 | Open | 21 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 7 | The rule does not concern this place or the installed version |
+| Not applicable | 21 | The rule does not concern this place or the installed version |
 | **Total** | **316** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [aasumitro__tj.csv](aasumitro__tj.csv).
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 14 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.28.3 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 14 places</summary>
-
-- [web/src/features/account/components/account-detail.tsx:57](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/account/components/account-detail.tsx#L57)
-- [web/src/features/account/components/new-account.tsx:27](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/account/components/new-account.tsx#L27)
-- [web/src/features/trade/components/creator/hook.ts:176](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/creator/hook.ts#L176)
-- [web/src/features/trade/components/creator/hook.ts:177](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/creator/hook.ts#L177)
-- [web/src/features/trade/components/creator/review.tsx:15](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/creator/review.tsx#L15)
-- [web/src/features/trade/components/form-action.tsx:33](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/form-action.tsx#L33)
-- [web/src/features/trade/components/form-action.tsx:34](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/form-action.tsx#L34)
-- [web/src/features/trade/components/form-action.tsx:98](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/form-action.tsx#L98)
-- [web/src/features/trade/components/form-action.tsx:99](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/form-action.tsx#L99)
-- [web/src/features/trade/components/update/hook.ts:177](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/update/hook.ts#L177)
-- [web/src/features/trade/components/update/hook.ts:178](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/trade/components/update/hook.ts#L178)
-- [web/src/features/transaction/components/creator/index.tsx:24](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/transaction/components/creator/index.tsx#L24)
-- [web/src/features/transaction/components/update/hook.ts:101](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/transaction/components/update/hook.ts#L101)
-- [web/src/features/transaction/components/update/index.tsx:31](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/transaction/components/update/index.tsx#L31)
-
-</details>
 
 ## Open checks
 
@@ -67,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **21** | |
 
 <details>
@@ -75,10 +41,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [web/src/components/ui/date-range-picker.tsx:95](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-range-picker.tsx#L95) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [web/src/components/ui/date-range-picker.tsx:96](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-range-picker.tsx#L96) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [web/src/components/ui/date-range-picker.tsx:99](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-range-picker.tsx#L99) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [web/src/components/ui/date-time-picker.tsx:74](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-time-picker.tsx#L74) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [web/src/components/ui/date-range-picker.tsx:95](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-range-picker.tsx#L95) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [web/src/components/ui/date-range-picker.tsx:96](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-range-picker.tsx#L96) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-008` | [web/src/components/ui/date-range-picker.tsx:99](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-range-picker.tsx#L99) | A condition decides whether date-fns#format runs |
+| 4 | `DATEFNS-008` | [web/src/components/ui/date-time-picker.tsx:74](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/components/ui/date-time-picker.tsx#L74) | A condition decides whether date-fns#format runs |
 | 5 | `DATEFNS-015` | [web/src/features/notification/index.tsx:57](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/features/notification/index.tsx#L57) | Unresolved argument of date-fns#formatDistanceToNow |
 | 6 | `TQ-QUERY-006` | [web/src/lib/api/query.ts:33](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/lib/api/query.ts#L33) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 7 | `TQ-QUERY-006` | [web/src/lib/api/query.ts:43](https://github.com/aasumitro/tj/blob/130174d1935acbffca29403ca1fb93d5186f8ae9/web/src/lib/api/query.ts#L43) | Cannot verify @tanstack/react-query#useSuspenseQuery queryKey |
@@ -107,7 +73,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `react` | 19.2.4 | 0 | 141 | 0 | 0 |
 | `zod` | 4.3.6 | 0 | 72 | 1 | 0 |
-| `@tanstack/react-form` | 1.28.3 | 14 | 38 | 0 | 0 |
+| `@tanstack/react-form` | 1.28.3 | 0 | 38 | 0 | 14 |
 | `@tanstack/react-query` | 5.90.21 | 0 | 8 | 15 | 0 |
 | `zustand` | 5.0.11 | 0 | 8 | 0 | 0 |
 | `axios` | 1.13.6 | 0 | 6 | 0 | 1 |
@@ -116,7 +82,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.4 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **14** | **274** | **21** | **7** |
+| **Total** | | **0** | **274** | **21** | **21** |
 
 <details>
 <summary>Results by rule (39 rules)</summary>
@@ -136,7 +102,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`REACT-DOM-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L171-L179) | 0 | 1 | 0 | 0 |
 | [`TQ-FORM-001`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useForm.tsx#L174-L221) | 0 | 19 | 0 | 0 |
 | [`TQ-FORM-009`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L436-L583) | 0 | 19 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 14 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 14 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 4 | 0 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-003`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/useSuspenseQuery.ts#L73-L95) | 0 | 1 | 0 | 0 |
@@ -180,7 +146,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aasumitro/tj.git

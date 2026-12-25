@@ -6,8 +6,8 @@ The scan reported no problems. 14 of the 25 checks stayed open.
 |---|---|
 | Project | [golfvert/wis2hauler](https://github.com/golfvert/wis2hauler) |
 | Commit | [`b3d5197`](https://github.com/golfvert/wis2hauler/tree/b3d519714c8112981aa0dcfa1fe7f8a103eb06da) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 163 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **14** | |
 
 <details>
@@ -40,20 +41,20 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `IOREDIS-001` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | Unresolved argument of ioredis#Cluster |
+| 1 | `IOREDIS-001` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | A condition decides whether ioredis#Cluster runs |
 | 2 | `IOREDIS-001` | [src/reporter/expiry.ts:29](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/reporter/expiry.ts#L29) | Unresolved argument of ioredis#Cluster |
-| 3 | `IOREDIS-005` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | Cannot verify ioredis#Cluster subscriberNodeRole |
+| 3 | `IOREDIS-005` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | A condition decides whether ioredis#Cluster runs |
 | 4 | `IOREDIS-009` | [src/redis/ioredis-store.ts:94](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L94) | Cannot verify ioredis#default protocol |
 | 5 | `IOREDIS-010` | [src/redis/ioredis-store.ts:94](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L94) | Cannot verify ioredis#default sentinels |
 | 6 | `IOREDIS-011` | [src/redis/ioredis-store.ts:94](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L94) | Cannot verify ioredis#default name |
-| 7 | `IOREDIS-013` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | Cannot verify ioredis#Cluster scaleReads |
-| 8 | `IOREDIS-014` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | Cannot verify ioredis#Cluster shardedSubscriberHealthCheckInterval |
+| 7 | `IOREDIS-013` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | A condition decides whether ioredis#Cluster runs |
+| 8 | `IOREDIS-014` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | A condition decides whether ioredis#Cluster runs |
 | 9 | `IOREDIS-016` | [src/redis/ioredis-store.ts:94](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L94) | Cannot verify ioredis#default retryStrategy |
 | 10 | `IOREDIS-017` | [src/redis/ioredis-store.ts:94](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L94) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 11 | `IOREDIS-018` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | Cannot verify ioredis#Cluster redisOptions.retryStrategy, redisOptions.enableOfflineQueue, redisOptions.readOnly, redisOptions.maintNotifications, redisOptions. |
+| 11 | `IOREDIS-018` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | A condition decides whether ioredis#Cluster runs |
 | 12 | `IOREDIS-018` | [src/reporter/expiry.ts:29](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/reporter/expiry.ts#L29) | Cannot verify ioredis#Cluster redisOptions.retryStrategy, redisOptions.enableOfflineQueue, redisOptions.readOnly, redisOptions.maintNotifications, redisOptions. |
 | 13 | `IOREDIS-019` | [src/redis/ioredis-store.ts:94](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L94) | Cannot verify ioredis#default himportFieldsets |
-| 14 | `IOREDIS-021` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | Cannot verify ioredis#Cluster himportFieldsets |
+| 14 | `IOREDIS-021` | [src/redis/ioredis-store.ts:83](https://github.com/golfvert/wis2hauler/blob/b3d519714c8112981aa0dcfa1fe7f8a103eb06da/src/redis/ioredis-store.ts#L83) | A condition decides whether ioredis#Cluster runs |
 
 </details>
 
@@ -100,7 +101,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/golfvert/wis2hauler.git

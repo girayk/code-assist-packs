@@ -1,13 +1,13 @@
 # BoardGamesEmpire/backend
 
-The scan reported 16 warnings. Nobody has reviewed the warnings yet.
+The scan reported 16 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [BoardGamesEmpire/backend](https://github.com/BoardGamesEmpire/backend) |
 | Commit | [`fe7cc29`](https://github.com/BoardGamesEmpire/backend/tree/fe7cc29c390d33f63d05d68d534682d209491b43) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,350 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [BoardGamesEmpire__backend.csv](BoardGamesEmpire__backe
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 15, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -69,7 +69,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 10 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **21** | |
 
@@ -89,16 +90,16 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `NEST-PIPE-002` | [apps/api/src/main.ts:149](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/apps/api/src/main.ts#L149) | Unproven argument context |
 | 10 | `RXJS-006` | [libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.spec.ts:64](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.spec.ts#L64) | Unresolved argument of rxjs#firstValueFrom |
 | 11 | `RXJS-006` | [libs/gateway/driver/igdb/src/lib/igdb.driver.spec.ts:61](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/igdb/src/lib/igdb.driver.spec.ts#L61) | Unresolved argument of rxjs#firstValueFrom |
-| 12 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts:59](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts#L59) | Unresolved argument of rxjs#throwError |
-| 13 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts:66](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts#L66) | Unresolved argument of rxjs#throwError |
-| 14 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.spec.ts:345](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.spec.ts#L345) | Unresolved argument of rxjs#throwError |
-| 15 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts:383](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts#L383) | Unresolved argument of rxjs#throwError |
-| 16 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts:423](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts#L423) | Unresolved argument of rxjs#throwError |
-| 17 | `RXJS-008` | [libs/gateway/driver/contract-testing/src/lib/in-memory-gateway.driver.ts:528](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/contract-testing/src/lib/in-memory-gateway.driver.ts#L528) | Unresolved argument of rxjs#throwError |
-| 18 | `RXJS-008` | [libs/gateway/driver/contract/src/lib/fetch-each-game.spec.ts:31](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/contract/src/lib/fetch-each-game.spec.ts#L31) | Unresolved argument of rxjs#throwError |
-| 19 | `RXJS-008` | [libs/gateway/driver/contract/src/lib/fetch-each-game.ts:28](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/contract/src/lib/fetch-each-game.ts#L28) | Unresolved argument of rxjs#throwError |
-| 20 | `RXJS-008` | [libs/gateway/driver/igdb/src/lib/igdb-caller.ts:157](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/igdb/src/lib/igdb-caller.ts#L157) | Unresolved argument of rxjs#throwError |
-| 21 | `RXJS-008` | [libs/gateway/driver/igdb/src/lib/igdb.driver.ts:305](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/igdb/src/lib/igdb.driver.ts#L305) | Unresolved argument of rxjs#throwError |
+| 12 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts:59](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts#L59) | A condition decides whether rxjs#throwError runs |
+| 13 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts:66](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/bgg-caller.ts#L66) | A condition decides whether rxjs#throwError runs |
+| 14 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.spec.ts:345](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.spec.ts#L345) | A condition decides whether rxjs#throwError runs |
+| 15 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts:383](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts#L383) | A condition decides whether rxjs#throwError runs |
+| 16 | `RXJS-008` | [libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts:423](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/boardgamegeek/src/lib/boardgamegeek.driver.ts#L423) | A condition decides whether rxjs#throwError runs |
+| 17 | `RXJS-008` | [libs/gateway/driver/contract-testing/src/lib/in-memory-gateway.driver.ts:528](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/contract-testing/src/lib/in-memory-gateway.driver.ts#L528) | A condition decides whether rxjs#throwError runs |
+| 18 | `RXJS-008` | [libs/gateway/driver/contract/src/lib/fetch-each-game.spec.ts:31](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/contract/src/lib/fetch-each-game.spec.ts#L31) | A condition decides whether rxjs#throwError runs |
+| 19 | `RXJS-008` | [libs/gateway/driver/contract/src/lib/fetch-each-game.ts:28](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/contract/src/lib/fetch-each-game.ts#L28) | A condition decides whether rxjs#throwError runs |
+| 20 | `RXJS-008` | [libs/gateway/driver/igdb/src/lib/igdb-caller.ts:157](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/igdb/src/lib/igdb-caller.ts#L157) | A condition decides whether rxjs#throwError runs |
+| 21 | `RXJS-008` | [libs/gateway/driver/igdb/src/lib/igdb.driver.ts:305](https://github.com/BoardGamesEmpire/backend/blob/fe7cc29c390d33f63d05d68d534682d209491b43/libs/gateway/driver/igdb/src/lib/igdb.driver.ts#L305) | A condition decides whether rxjs#throwError runs |
 
 </details>
 
@@ -191,7 +192,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BoardGamesEmpire/backend.git

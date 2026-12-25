@@ -1,13 +1,13 @@
 # UMSSY/umssy-app
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [UMSSY/umssy-app](https://github.com/UMSSY/umssy-app) |
 | Commit | [`9350bf4`](https://github.com/UMSSY/umssy-app/tree/9350bf4d1c8f3597450c165d079422a0d68c5824) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 6,242 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [UMSSY__umssy-app.csv.gz](UMSSY__umssy-app.csv.gz). Som
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,13 +54,13 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 714 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 701 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 684 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 113 | Another function builds it. |
-| A module or registration cannot be read | 36 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 94 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 49 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 26 | Another function builds it. |
 | The call cannot be followed | 12 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The code may not run | 8 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 4 | It comes from other components or from a condition. |
 | **Total** | **1,578** | |
 
@@ -324,7 +324,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/UMSSY/umssy-app.git

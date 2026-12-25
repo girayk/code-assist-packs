@@ -1,13 +1,13 @@
 # NickyMeuleman/brood
 
-The scan reported 20 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 27 of the 269 checks stayed open.
 
 | | |
 |---|---|
 | Project | [NickyMeuleman/brood](https://github.com/NickyMeuleman/brood) |
 | Commit | [`ebd3d9a`](https://github.com/NickyMeuleman/brood/tree/ebd3d9abd3f12eaa55079a9943617d4794bd139a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 114 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,56 +16,15 @@ Code Assist made 269 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 20 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 213 | The code follows the rule |
 | Open | 27 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 9 | The rule does not concern this place or the installed version |
+| Not applicable | 29 | The rule does not concern this place or the installed version |
 | **Total** | **269** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [NickyMeuleman__brood.csv](NickyMeuleman__brood.csv).
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 20 places
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.28.0 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>All 20 places</summary>
-
-- [src/components/MoneyField.tsx:36](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/components/MoneyField.tsx#L36)
-- [src/features/listings/add.tsx:84](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/listings/add.tsx#L84)
-- [src/features/listings/add.tsx:85](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/listings/add.tsx#L85)
-- [src/features/listings/add.tsx:86](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/listings/add.tsx#L86)
-- [src/features/listings/add.tsx:87](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/listings/add.tsx#L87)
-- [src/features/trade/BuyPage.tsx:50](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/BuyPage.tsx#L50)
-- [src/features/trade/BuyPage.tsx:51](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/BuyPage.tsx#L51)
-- [src/features/trade/BuyPage.tsx:52](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/BuyPage.tsx#L52)
-- [src/features/trade/BuyPage.tsx:53](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/BuyPage.tsx#L53)
-- [src/features/trade/BuyPage.tsx:54](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/BuyPage.tsx#L54)
-- [src/features/trade/BuyPage.tsx:55](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/BuyPage.tsx#L55)
-- [src/features/trade/BuyPage.tsx:56](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/BuyPage.tsx#L56)
-- [src/features/trade/SellPage.tsx:53](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/SellPage.tsx#L53)
-- [src/features/trade/SellPage.tsx:54](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/SellPage.tsx#L54)
-- [src/features/trade/SellPage.tsx:55](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/SellPage.tsx#L55)
-- [src/features/trade/SellPage.tsx:56](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/SellPage.tsx#L56)
-- [src/features/trade/SellPage.tsx:57](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/SellPage.tsx#L57)
-- [src/features/trade/SellPage.tsx:58](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/SellPage.tsx#L58)
-- [src/features/trade/SellPage.tsx:59](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/trade/SellPage.tsx#L59)
-- [src/hooks/use-field-hint.ts:68](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/hooks/use-field-hint.ts#L68)
-
-</details>
 
 ## Open checks
 
@@ -73,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 27 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **27** | |
 
 <details>
@@ -81,9 +41,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/components/DateTimeField.tsx:31](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/components/DateTimeField.tsx#L31) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/components/DateTimeField.tsx:72](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/components/DateTimeField.tsx#L72) | Unresolved argument of date-fns#format |
-| 3 | `REACT-DOM-001` | [src/main.tsx:46](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/main.tsx#L46) | Unresolved argument of react-dom/client#default.createRoot |
+| 1 | `DATEFNS-008` | [src/components/DateTimeField.tsx:31](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/components/DateTimeField.tsx#L31) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/components/DateTimeField.tsx:72](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/components/DateTimeField.tsx#L72) | A condition decides whether date-fns#format runs |
+| 3 | `REACT-DOM-001` | [src/main.tsx:46](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/main.tsx#L46) | A condition decides whether react-dom/client#default.createRoot runs |
 | 4 | `TQ-FORM-006` | [src/hooks/form.tsx:15](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/hooks/form.tsx#L15) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
 | 5 | `TQ-QUERY-006` | [src/features/holdings/PortfolioChart.tsx:56](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/features/holdings/PortfolioChart.tsx#L56) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 6 | `TQ-QUERY-006` | [src/hooks/use-broker-fee.ts:15](https://github.com/NickyMeuleman/brood/blob/ebd3d9abd3f12eaa55079a9943617d4794bd139a/src/hooks/use-broker-fee.ts#L15) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -119,7 +79,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@tanstack/react-query` | 5.90.20 | 0 | 114 | 21 | 0 |
 | `react` | 19.2.4 | 0 | 59 | 0 | 0 |
-| `@tanstack/react-form` | 1.28.0 | 20 | 5 | 1 | 0 |
+| `@tanstack/react-form` | 1.28.0 | 0 | 5 | 1 | 20 |
 | `zod` | 4.6.5 | 0 | 24 | 0 | 0 |
 | `@tanstack/react-router` | 1.159.5 | 0 | 7 | 2 | 0 |
 | `@vitejs/plugin-react` | 5.1.4 | 0 | 0 | 0 | 6 |
@@ -129,7 +89,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.4 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **20** | **213** | **27** | **9** |
+| **Total** | | **0** | **213** | **27** | **29** |
 
 <details>
 <summary>Results by rule (41 rules)</summary>
@@ -146,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-007`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/formOptions.ts#L23-L72) | 0 | 3 | 0 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 20 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 20 |
 | [`TQ-QUERY-001`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22) | 0 | 24 | 0 | 0 |
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 0 | 14 | 0 |
@@ -195,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NickyMeuleman/brood.git

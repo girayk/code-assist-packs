@@ -1,26 +1,26 @@
 # viclafouch/petit-meme
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [viclafouch/petit-meme](https://github.com/viclafouch/petit-meme), "Meme management and sharing platform with video support, premium subscriptions, and a TikTok-style reels experience." |
 | Commit | [`ba7b7ed`](https://github.com/viclafouch/petit-meme/tree/ba7b7edada75cbb8020a2bc5fc66eb2ae194a184) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,122 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,885 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,882 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 1,437 | The code follows the rule |
-| Open | 434 | The source does not show enough to decide, so nothing is reported |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 1,434 | The code follows the rule |
+| Open | 435 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 12 | The rule does not concern this place or the installed version |
-| **Total** | **1,885** | |
+| **Total** | **1,882** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -28,29 +28,14 @@ Every check is listed in [viclafouch__petit-meme.csv](viclafouch__petit-meme.csv
 
 ## Findings
 
-### 1. Warning: `PRISMA-010`, 1 place
-
-| | |
-|---|---|
-| Rule | `PRISMA-010` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658)) |
-| Severity | Warning |
-| Library | `@prisma/client` 7.10.1 |
-| Review | Not reviewed |
-
-**Problem.** $executeRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Keep the SQL static and pass values as parameters: prisma.$executeRawUnsafe('UPDATE t SET a = $1 WHERE id = $2', a, id).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `VITE-REACT-005`, 1 place
+### 1. Warning: `VITE-REACT-005`, 1 place
 
 | | |
 |---|---|
 | Rule | `VITE-REACT-005` ([source](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45)) |
 | Severity | Warning |
 | Library | `@vitejs/plugin-react` 6.1.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `compiler.logDiagnostics` is deprecated since 6.1.2: the plugin strips the key and maps it onto oxc-transform-react's `reportDiagnostics`, so the option only exists for backwards compatibility.
 
@@ -69,10 +54,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 434 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **434** | |
+| A value cannot be read with certainty | 421 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| **Total** | **435** | |
 
-To see all 434 open checks, filter [viclafouch__petit-meme.csv](viclafouch__petit-meme.csv) by the outcome `Open`.
+To see all 435 open checks, filter [viclafouch__petit-meme.csv](viclafouch__petit-meme.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -80,12 +66,12 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.106.1 | 0 | 331 | 388 | 0 |
+| `@tanstack/react-query` | 5.106.1 | 0 | 328 | 388 | 0 |
 | `zod` | 4.6.7 | 0 | 545 | 0 | 1 |
 | `react` | 19.3.1 | 0 | 207 | 14 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 122 | 19 | 0 |
 | `vitest` | 5.0.5 | 0 | 136 | 0 | 0 |
-| `@prisma/client` | 7.10.1 | 1 | 31 | 1 | 0 |
+| `@prisma/client` | 7.10.1 | 0 | 31 | 2 | 0 |
 | `pino` | 10.4.0 | 0 | 16 | 1 | 3 |
 | `better-auth` | 1.7.13 | 0 | 11 | 1 | 6 |
 | `@tanstack/react-form` | 1.33.5 | 0 | 15 | 1 | 0 |
@@ -98,7 +84,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `resend` | 6.35.0 | 0 | 1 | 1 | 0 |
 | `@anthropic-ai/sdk` | 0.135.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **1,437** | **434** | **12** |
+| **Total** | | **1** | **1,434** | **435** | **12** |
 
 <details>
 <summary>Results by rule (103 rules)</summary>
@@ -122,7 +108,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PRISMA-001`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L927-L951) | 0 | 11 | 1 | 0 |
 | [`PRISMA-005`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 2 | 0 | 0 |
 | [`PRISMA-006`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120) | 0 | 1 | 0 | 0 |
-| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 1 | 1 | 0 | 0 |
+| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 1 | 1 | 0 |
 | [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 0 | 2 | 0 | 0 |
 | [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 2 | 0 | 0 |
 | [`PRISMA-014`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74) | 0 | 2 | 0 | 0 |
@@ -164,7 +150,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-004`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/usePrefetchQuery.tsx#L38-L55) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 43 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 41 | 58 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 3 | 3 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 3 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 0 | 26 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 3 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 41 | 57 | 0 |
@@ -227,7 +213,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/viclafouch/petit-meme.git

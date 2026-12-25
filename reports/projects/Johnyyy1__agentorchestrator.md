@@ -1,26 +1,26 @@
 # Johnyyy1/agentorchestrator
 
-The scan reported no problems. 100 of the 1,040 checks stayed open.
+The scan reported no problems. 100 of the 1,006 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Johnyyy1/agentorchestrator](https://github.com/Johnyyy1/agentorchestrator), "Local task orchestrator with a PostgreSQL queue, Codex/Antigravity workers and an Ollama planner" |
 | Commit | [`e871007`](https://github.com/Johnyyy1/agentorchestrator/tree/e871007d42622611e46d8dd133ee9c03429d1a8e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 151 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,040 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,006 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 685 | The code follows the rule |
+| Passed | 651 | The code follows the rule |
 | Open | 100 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 255 | The rule does not concern this place or the installed version |
-| **Total** | **1,040** | |
+| **Total** | **1,006** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 60 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 49 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 25 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 12 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **100** | |
 
 <details>
@@ -44,21 +44,21 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-006` | [src/orchestration/service.ts:277](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L277) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 2 | `DRIZZLE-006` | [src/queue/task-worker.ts:61](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/queue/task-worker.ts#L61) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 3 | `DRIZZLE-007` | [src/orchestration/service.ts:110](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L110) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 4 | `DRIZZLE-007` | [src/orchestration/service.ts:150](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L150) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 5 | `DRIZZLE-007` | [src/orchestration/service.ts:204](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L204) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 6 | `DRIZZLE-007` | [src/orchestration/service.ts:223](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L223) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 7 | `DRIZZLE-007` | [src/orchestration/service.ts:230](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L230) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 8 | `DRIZZLE-007` | [src/queue/task-worker.ts:53](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/queue/task-worker.ts#L53) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 9 | `DRIZZLE-007` | [src/queue/task-worker.ts:143](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/queue/task-worker.ts#L143) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 1 | `DRIZZLE-006` | [src/orchestration/service.ts:277](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L277) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 2 | `DRIZZLE-006` | [src/queue/task-worker.ts:61](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/queue/task-worker.ts#L61) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 3 | `DRIZZLE-007` | [src/orchestration/service.ts:110](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L110) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 4 | `DRIZZLE-007` | [src/orchestration/service.ts:150](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L150) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 5 | `DRIZZLE-007` | [src/orchestration/service.ts:204](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L204) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 6 | `DRIZZLE-007` | [src/orchestration/service.ts:223](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L223) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 7 | `DRIZZLE-007` | [src/orchestration/service.ts:230](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L230) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 8 | `DRIZZLE-007` | [src/queue/task-worker.ts:53](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/queue/task-worker.ts#L53) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 9 | `DRIZZLE-007` | [src/queue/task-worker.ts:143](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/queue/task-worker.ts#L143) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 10 | `DRIZZLE-018` | [src/control-plane/db-integration.ts:31](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/control-plane/db-integration.ts#L31) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
 | 11 | `DRIZZLE-018` | [src/control-plane/db-integration.ts:65](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/control-plane/db-integration.ts#L65) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
 | 12 | `DRIZZLE-018` | [src/control-plane/db-integration.ts:67](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/control-plane/db-integration.ts#L67) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
 | 13 | `DRIZZLE-018` | [src/control-plane/db-integration.ts:68](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/control-plane/db-integration.ts#L68) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 14 | `DRIZZLE-018` | [src/orchestration/integration.test.ts:343](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/integration.test.ts#L343) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 15 | `DRIZZLE-018` | [src/orchestration/service.ts:132](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L132) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 14 | `DRIZZLE-018` | [src/orchestration/integration.test.ts:343](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/integration.test.ts#L343) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 15 | `DRIZZLE-018` | [src/orchestration/service.ts:132](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/src/orchestration/service.ts#L132) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 16 | `NEXT-FETCH-001` | [apps/control-plane/app/activity/page.tsx:1](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/apps/control-plane/app/activity/page.tsx#L1) | Unresolved nested view calls |
 | 17 | `NEXT-FETCH-001` | [apps/control-plane/app/agents/page.tsx:1](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/apps/control-plane/app/agents/page.tsx#L1) | Unresolved nested view calls |
 | 18 | `NEXT-FETCH-001` | [apps/control-plane/app/decisions/\[id\]/page.tsx:1](https://github.com/Johnyyy1/agentorchestrator/blob/e871007d42622611e46d8dd133ee9c03429d1a8e/apps/control-plane/app/decisions/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
@@ -154,17 +154,17 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.3.8 | 0 | 99 | 42 | 232 |
-| `drizzle-orm` | 0.45.3 | 0 | 314 | 15 | 0 |
+| `drizzle-orm` | 0.45.3 | 0 | 280 | 15 | 0 |
 | `zod` | 4.6.5 | 0 | 219 | 0 | 0 |
 | `pg` | 8.23.0 | 0 | 28 | 42 | 23 |
 | `pg-boss` | 12.35.0 | 0 | 17 | 1 | 0 |
 | `react` | 19.3.0 | 0 | 8 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **685** | **100** | **255** |
+| **Total** | | **0** | **651** | **100** | **255** |
 
 <details>
-<summary>Results by rule (68 rules)</summary>
+<summary>Results by rule (67 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -174,7 +174,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 224 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 18 | 6 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 34 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 82 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 16 | 0 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -253,7 +252,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Johnyyy1/agentorchestrator.git

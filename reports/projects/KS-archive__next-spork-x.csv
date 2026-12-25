@@ -6,11 +6,11 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-006,Passed,src/services/s3/tasks/remove-obsolete-uploads.task.ts,22,
 @aws-sdk/client-s3,AWS-S3-007,Passed,src/services/s3/s3-client.ts,5,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,src/services/s3/s3-client.ts,5,
-date-fns,DATEFNS-008,Open,src/models/date-string.ts,27,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/models/month.ts,27,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/models/time-string.ts,37,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/models/year.ts,27,Unresolved argument of date-fns#format
-date-fns,DATEFNS-010,Open,src/components/relative-date-input/relative-date-input.tsx,73,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-008,Open,src/models/date-string.ts,27,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/models/month.ts,27,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/models/time-string.ts,37,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/models/year.ts,27,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-010,Open,src/components/relative-date-input/relative-date-input.tsx,73,A condition decides whether date-fns#addDays runs
 date-fns,DATEFNS-010,Open,src/utils/date.ts,26,Unresolved argument of date-fns#addDays
 date-fns,DATEFNS-016,Passed,src/models/date-string.ts,14,
 date-fns,DATEFNS-016,Passed,src/models/time-string.ts,14,
@@ -35,9 +35,6 @@ drizzle-orm,DRIZZLE-015,Not applicable,src/services/auth/actions/confirm-email.s
 drizzle-orm,DRIZZLE-015,Not applicable,src/services/auth/actions/update-profile-image.server.ts,31,
 drizzle-orm,DRIZZLE-015,Not applicable,src/services/auth/utils/oauth.ts,61,
 drizzle-orm,DRIZZLE-018,Not applicable,src/services/s3/actions/create-file-uploader.server.ts,69,
-drizzle-orm,DRIZZLE-019,Not applicable,src/services/auth/actions/recover-password.server.ts,48,
-drizzle-orm,DRIZZLE-019,Not applicable,src/services/s3/actions/confirm-signed-url-upload.server.ts,30,
-drizzle-orm,DRIZZLE-019,Not applicable,src/services/s3/tasks/remove-obsolete-uploads.task.ts,31,
 drizzle-orm,DRIZZLE-025,Not applicable,src/services/auth/actions/forgot-password.server.ts,39,
 drizzle-orm,DRIZZLE-025,Not applicable,src/services/auth/actions/get-current-user.server.ts,25,
 drizzle-orm,DRIZZLE-025,Not applicable,src/services/auth/actions/recover-password.server.ts,40,
@@ -1865,7 +1862,7 @@ next,NEXT-HANDLER-001,Open,src/app/[locale]/api/auth/session/route.ts,5,Unresolv
 next,NEXT-HANDLER-001,Open,src/app/[locale]/api/auth/sessions/route.ts,5,Unresolved result for GET
 next,NEXT-IMAGE-001,Open,src/app/[locale]/app/page.tsx,56,"Cannot verify next/image#default width, height"
 next,NEXT-IMAGE-001,Open,src/app/[locale]/playground/svg/page.tsx,15,"Cannot verify next/image#default width, height"
-next,NEXT-INSTRUMENT-001,Open,src/instrumentation.ts,1,Unresolved optional hook register
+next,NEXT-INSTRUMENT-001,Open,src/instrumentation.ts,1,Unresolved configuration field output
 next,NEXT-ISR-001,Not applicable,src/app/[locale]/api/auth/google/callback/route.ts,6,
 next,NEXT-ISR-001,Not applicable,src/app/[locale]/api/auth/google/route.ts,4,
 next,NEXT-ISR-001,Not applicable,src/app/[locale]/api/auth/session/route.ts,4,
@@ -2105,10 +2102,10 @@ nodemailer,NODEMAILER-009,Not applicable,src/services/email/send-email.ts,21,
 nodemailer,NODEMAILER-010,Not applicable,src/services/email/send-email.ts,21,
 nodemailer,NODEMAILER-011,Not applicable,src/services/email/send-email.ts,41,
 react,REACT-001,Passed,src/services/email/send-email.ts,33,
-react,REACT-001,Open,src/services/i18n/use-translations.ts,37,Unresolved argument of react#createElement
+react,REACT-001,Open,src/services/i18n/use-translations.ts,37,A condition decides whether react#createElement runs
 react,REACT-001,Passed,src/services/i18n/use-translations.ts,38,
-react,REACT-001,Open,src/services/i18n/use-translations.ts,43,Unresolved argument of react#createElement
-react,REACT-001,Open,src/services/i18n/use-translations.ts,49,Unresolved argument of react#createElement
+react,REACT-001,Open,src/services/i18n/use-translations.ts,43,A condition decides whether react#createElement runs
+react,REACT-001,Open,src/services/i18n/use-translations.ts,49,A condition decides whether react#createElement runs
 react,REACT-001,Passed,src/services/i18n/use-translations.ts,59,
 react,REACT-006,Passed,src/components/pin-input/pin-input.tsx,43,
 react,REACT-006,Passed,src/utils/react/create-safe-context.ts,9,

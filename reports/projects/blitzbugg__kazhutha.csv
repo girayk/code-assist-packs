@@ -1,11 +1,11 @@
 library,rule,outcome,file,line,reason
-express,EXPRESS-001,Open,server/index.ts,116,Unresolved argument of express#default.static
+express,EXPRESS-001,Open,server/index.ts,116,A condition decides whether express#default.static runs
 express,EXPRESS-002,Passed,package.json,1,
-express,EXPRESS-005,Open,server/index.ts,116,Unresolved argument of express#default
-express,EXPRESS-005,Open,server/index.ts,117,Unresolved argument of express#default
-express,EXPRESS-014,Open,server/index.ts,122,Unresolved argument of express#default
-express,EXPRESS-019,Open,server/index.ts,116,Cannot verify express#default.static setHeaders
-express,EXPRESS-021,Open,server/index.ts,122,Unresolved argument of express#default
+express,EXPRESS-005,Open,server/index.ts,116,A condition decides whether express#default runs
+express,EXPRESS-005,Open,server/index.ts,117,A condition decides whether express#default runs
+express,EXPRESS-014,Open,server/index.ts,122,A condition decides whether express#default runs
+express,EXPRESS-019,Open,server/index.ts,116,A condition decides whether express#default.static runs
+express,EXPRESS-021,Open,server/index.ts,122,A condition decides whether express#default runs
 express,EXPRESS-022,Passed,server/index.ts,107,
 react,REACT-011,Passed,client/App.tsx,20,
 react,REACT-016,Passed,client/App.tsx,22,
@@ -27,7 +27,7 @@ vite,VITE-005,Passed,package.json,1,
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,13,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,13,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,13,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,13,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,13,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,13,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,13,
 zod,ZOD-027,Passed,server/types.ts,63,

@@ -6,8 +6,8 @@ The scan reported no problems. 33 of the 53 checks stayed open.
 |---|---|
 | Project | [winc1980/akibi-sai-26](https://github.com/winc1980/akibi-sai-26) |
 | Commit | [`a24a82a`](https://github.com/winc1980/akibi-sai-26/tree/a24a82ac23c6a8acad398195776b378fc7137b91) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 48 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -122,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/winc1980/akibi-sai-26.git

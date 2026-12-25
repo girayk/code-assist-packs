@@ -1,13 +1,13 @@
 # Natsume-197/Nadeshiko
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 563 of the 7,186 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Natsume-197/Nadeshiko](https://github.com/Natsume-197/Nadeshiko) |
 | Commit | [`377b53c`](https://github.com/Natsume-197/Nadeshiko/tree/377b53cbbade85ee2165974a98bd758d49af8183) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,852 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,8 +16,8 @@ Code Assist made 7,186 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 6,478 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 6,481 | The code follows the rule |
 | Open | 563 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 142 | The rule does not concern this place or the installed version |
 | **Total** | **7,186** | |
@@ -26,30 +26,14 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Natsume-197__Nadeshiko.csv.gz](Natsume-197__Nadeshiko.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `TYPEORM-011`, 3 places
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.4 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 563 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 484 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 79 | It is added in a way that the source does not show completely. |
 | **Total** | **563** | |
 
 To see all 563 open checks, filter [Natsume-197__Nadeshiko.csv.gz](Natsume-197__Nadeshiko.csv.gz) by the outcome `Open`.
@@ -65,7 +49,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 5.1.2 | 0 | 1,756 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 82 | 337 | 117 |
 | `express` | 5.3.0 | 0 | 278 | 15 | 12 |
-| `typeorm` | 1.1.4 | 3 | 71 | 148 | 0 |
+| `typeorm` | 1.1.4 | 0 | 74 | 148 | 0 |
 | `pino` | 10.4.0 | 0 | 15 | 12 | 11 |
 | `@aws-sdk/client-s3` | 3.1191.0 | 0 | 2 | 15 | 1 |
 | `pg-boss` | 12.42.1 | 0 | 3 | 13 | 0 |
@@ -74,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `nodemailer` | 10.6.7 | 0 | 1 | 7 | 0 |
 | `cors` | 2.8.6 | 0 | 2 | 0 | 1 |
 | `nuxt` | 4.7.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **6,478** | **563** | **142** |
+| **Total** | | **0** | **6,481** | **563** | **142** |
 
 <details>
 <summary>Results by rule (102 rules)</summary>
@@ -156,7 +140,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`SUPERTEST-009`](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L359-L362) | 0 | 38 | 0 | 0 |
 | [`TYPEORM-001`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/package.json#L199-L201) | 0 | 1 | 0 | 0 |
 | [`TYPEORM-007`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) | 0 | 2 | 1 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 3 | 63 | 141 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 66 | 141 | 0 |
 | [`TYPEORM-012`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131) | 0 | 2 | 6 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 3 | 0 | 0 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 433 | 0 | 0 |
@@ -200,7 +184,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Natsume-197/Nadeshiko.git

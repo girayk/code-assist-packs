@@ -1,13 +1,13 @@
 # KJ-devs/supportHelperv2
 
-The scan reported 7 warnings. Nobody has reviewed the warnings yet.
+The scan reported 7 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [KJ-devs/supportHelperv2](https://github.com/KJ-devs/supportHelperv2), "AI-powered technical support platform with video capture SDK" |
 | Commit | [`fcf7746`](https://github.com/KJ-devs/supportHelperv2/tree/fcf77461305785b4be602384369f845512589078) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 830 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [KJ-devs__supportHelperv2.csv.gz](KJ-devs__supportHelpe
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 6, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -60,7 +60,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 86 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 82 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **86** | |
 
 <details>
@@ -73,7 +74,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `AWS-S3-004` | [apps/api/src/modules/media/s3.service.ts:116](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/media/s3.service.ts#L116) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [apps/api/src/modules/media/s3.service.ts:136](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/media/s3.service.ts#L136) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [apps/api/src/modules/media/s3.service.ts:161](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/media/s3.service.ts#L161) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
-| 6 | `AWS-S3-004` | [apps/api/src/modules/tickets/sdk-tickets.controller.ts:301](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/tickets/sdk-tickets.controller.ts#L301) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
+| 6 | `AWS-S3-004` | [apps/api/src/modules/tickets/sdk-tickets.controller.ts:301](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/tickets/sdk-tickets.controller.ts#L301) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 7 | `AWS-S3-004` | [apps/api/test/integration/s3.spec.ts:45](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/test/integration/s3.spec.ts#L45) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 8 | `AWS-S3-004` | [apps/api/test/integration/s3.spec.ts:57](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/test/integration/s3.spec.ts#L57) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 9 | `AWS-S3-004` | [apps/api/test/integration/s3.spec.ts:71](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/test/integration/s3.spec.ts#L71) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
@@ -98,7 +99,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 28 | `AWS-S3-005` | [apps/api/src/modules/media/s3.service.ts:116](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/media/s3.service.ts#L116) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 29 | `AWS-S3-005` | [apps/api/src/modules/media/s3.service.ts:136](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/media/s3.service.ts#L136) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
 | 30 | `AWS-S3-005` | [apps/api/src/modules/media/s3.service.ts:161](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/media/s3.service.ts#L161) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
-| 31 | `AWS-S3-005` | [apps/api/src/modules/tickets/sdk-tickets.controller.ts:301](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/tickets/sdk-tickets.controller.ts#L301) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
+| 31 | `AWS-S3-005` | [apps/api/src/modules/tickets/sdk-tickets.controller.ts:301](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/tickets/sdk-tickets.controller.ts#L301) | A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs |
 | 32 | `AWS-S3-005` | [apps/worker/src/services/s3.service.ts:65](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/worker/src/services/s3.service.ts#L65) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 33 | `AWS-S3-005` | [apps/worker/src/services/s3.service.ts:108](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/worker/src/services/s3.service.ts#L108) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 34 | `AWS-S3-005` | [apps/worker/src/services/s3.service.ts:135](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/worker/src/services/s3.service.ts#L135) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
@@ -108,8 +109,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 38 | `AWS-S3-005` | [apps/worker/src/services/s3.service.ts:218](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/worker/src/services/s3.service.ts#L218) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 39 | `AWS-S3-005` | [apps/worker/src/services/s3.service.ts:232](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/worker/src/services/s3.service.ts#L232) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 40 | `AWS-S3-005` | [apps/worker/src/services/s3.service.ts:295](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/worker/src/services/s3.service.ts#L295) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
-| 41 | `AWS-S3-007` | [apps/api/src/monitoring/health.service.ts:92](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/monitoring/health.service.ts#L92) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 42 | `AWS-S3-008` | [apps/api/src/monitoring/health.service.ts:92](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/monitoring/health.service.ts#L92) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 41 | `AWS-S3-007` | [apps/api/src/monitoring/health.service.ts:92](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/monitoring/health.service.ts#L92) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 42 | `AWS-S3-008` | [apps/api/src/monitoring/health.service.ts:92](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/monitoring/health.service.ts#L92) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 43 | `JWT-002` | [apps/api/src/modules/github/services/github-app.service.ts:66](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/github/services/github-app.service.ts#L66) | Unresolved argument of jsonwebtoken#sign |
 | 44 | `JWT-002` | [apps/api/test/e2e/integrations/fixtures/auth.fixture.ts:21](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/test/e2e/integrations/fixtures/auth.fixture.ts#L21) | Unresolved argument of jsonwebtoken#sign |
 | 45 | `JWT-003` | [apps/api/src/modules/license/license.service.ts:57](https://github.com/KJ-devs/supportHelperv2/blob/fcf77461305785b4be602384369f845512589078/apps/api/src/modules/license/license.service.ts#L57) | Unresolved argument of jsonwebtoken#verify |
@@ -444,7 +445,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KJ-devs/supportHelperv2.git

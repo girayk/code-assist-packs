@@ -1,26 +1,26 @@
 # nirnejak/nextjs-typescript-saas
 
-The scan reported no problems. 11 of the 71 checks stayed open.
+The scan reported no problems. 11 of the 70 checks stayed open.
 
 | | |
 |---|---|
 | Project | [nirnejak/nextjs-typescript-saas](https://github.com/nirnejak/nextjs-typescript-saas), "Next.js SaaS starter with Better Auth, Drizzle, Polar, Resend, PostHog and Sentry" |
 | Commit | [`7abdd0a`](https://github.com/nirnejak/nextjs-typescript-saas/tree/7abdd0a7dc8f9533d7946702f72d259286c957bd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 67 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 71 checks. A check is one rule applied to one place in the code.
+Code Assist made 70 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 58 | The code follows the rule |
+| Passed | 57 | The code follows the rule |
 | Open | 11 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2 | The rule does not concern this place or the installed version |
-| **Total** | **71** | |
+| **Total** | **70** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,7 +33,8 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **11** | |
 
 <details>
@@ -51,7 +52,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `NEXT-LOCALE-001` | [next.config.ts:1](https://github.com/nirnejak/nextjs-typescript-saas/blob/7abdd0a7dc8f9533d7946702f72d259286c957bd/next.config.ts#L1) | Unresolved configuration combination |
 | 9 | `NEXT-TARGET-001` | [next.config.ts:1](https://github.com/nirnejak/nextjs-typescript-saas/blob/7abdd0a7dc8f9533d7946702f72d259286c957bd/next.config.ts#L1) | Unresolved configuration field target |
 | 10 | `NEXT-WORKSPACE-001` | [next.config.ts:1](https://github.com/nirnejak/nextjs-typescript-saas/blob/7abdd0a7dc8f9533d7946702f72d259286c957bd/next.config.ts#L1) | Unresolved configuration field transpilePackages |
-| 11 | `RESEND-004` | [features/email/send.ts:9](https://github.com/nirnejak/nextjs-typescript-saas/blob/7abdd0a7dc8f9533d7946702f72d259286c957bd/features/email/send.ts#L9) | Unresolved argument of resend#Resend |
+| 11 | `RESEND-004` | [features/email/send.ts:9](https://github.com/nirnejak/nextjs-typescript-saas/blob/7abdd0a7dc8f9533d7946702f72d259286c957bd/features/email/send.ts#L9) | A condition decides whether resend#Resend runs |
 
 </details>
 
@@ -61,7 +62,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.4 | 0 | 26 | 1 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 25 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 21 | 0 | 0 |
 | `next` | 16.5.0 | 0 | 4 | 8 | 1 |
 | `react` | 19.3.1 | 0 | 6 | 0 | 0 |
@@ -69,10 +70,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `resend` | 6.41.0 | 0 | 0 | 1 | 0 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **58** | **11** | **2** |
+| **Total** | | **0** | **57** | **11** | **2** |
 
 <details>
-<summary>Results by rule (29 rules)</summary>
+<summary>Results by rule (28 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -85,7 +86,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 9 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 2 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 1 | 0 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
 | [`NEXT-CONFIG-001`](https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441) | 0 | 0 | 1 | 0 |
@@ -122,7 +122,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nirnejak/nextjs-typescript-saas.git

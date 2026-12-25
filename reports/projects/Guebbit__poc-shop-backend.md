@@ -6,8 +6,8 @@ The scan reported no problems. 279 of the 15,451 checks stayed open.
 |---|---|
 | Project | [Guebbit/poc-shop-backend](https://github.com/Guebbit/poc-shop-backend) |
 | Commit | [`112b9df`](https://github.com/Guebbit/poc-shop-backend/tree/112b9df48614fc06c8ee717fcb102fb9504a4df2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,745 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 279 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 264 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | **Total** | **279** | |
 
 <details>
@@ -44,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:378](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/image-store.ts#L378) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 3 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:380](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/image-store.ts#L380) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:404](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/image-store.ts#L404) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 5 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:430](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/image-store.ts#L430) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 5 | `AWS-S3-004` | [src/infrastructure/adapters/image-store.ts:430](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/image-store.ts#L430) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 6 | `AWS-S3-004` | [src/infrastructure/adapters/media-bucket.ts:96](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/media-bucket.ts#L96) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 7 | `AWS-S3-004` | [src/infrastructure/adapters/media-bucket.ts:108](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/media-bucket.ts#L108) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 8 | `AWS-S3-004` | [tests/storage/image-store.contract.test.ts:83](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/storage/image-store.contract.test.ts#L83) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
@@ -234,7 +235,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 192 | `JOSE-005` | [src/modules/account/tests/integration/jwt.test.ts:400](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/jwt.test.ts#L400) | Unresolved argument of jose#decodeJwt |
 | 193 | `JOSE-005` | [src/modules/account/tests/integration/jwt.test.ts:410](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/jwt.test.ts#L410) | Unresolved argument of jose#decodeJwt |
 | 194 | `JOSE-005` | [src/modules/account/tests/integration/session-mint-guard.test.ts:103](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/session-mint-guard.test.ts#L103) | Unresolved argument of jose#decodeJwt |
-| 195 | `JOSE-005` | [src/modules/account/tests/integration/session-modes.test.ts:226](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/session-modes.test.ts#L226) | Unresolved argument of jose#decodeJwt |
+| 195 | `JOSE-005` | [src/modules/account/tests/integration/session-modes.test.ts:226](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/session-modes.test.ts#L226) | A condition decides whether jose#decodeJwt runs |
 | 196 | `JOSE-005` | [src/modules/account/tests/integration/session-modes.test.ts:1080](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/session-modes.test.ts#L1080) | Unresolved argument of jose#decodeJwt |
 | 197 | `JOSE-005` | [src/modules/account/tests/integration/session-remint-amr.test.ts:36](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/session-remint-amr.test.ts#L36) | Unresolved argument of jose#decodeJwt |
 | 198 | `JOSE-005` | [src/modules/account/tests/integration/two-factor.test.ts:709](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/integration/two-factor.test.ts#L709) | Unresolved argument of jose#decodeJwt |
@@ -254,11 +255,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 212 | `JOSE-005` | [tests/support/session-epoch.ts:23](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/support/session-epoch.ts#L23) | Unresolved argument of jose#decodeJwt |
 | 213 | `JOSE-011` | [src/modules/account/tests/unit/oauth-google.test.ts:62](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/tests/unit/oauth-google.test.ts#L62) | Unresolved argument of jose#SignJWT |
 | 214 | `MONGOOSE-006` | [src/modules/inventory/tests/integration/multi-line-reserve.property.test.ts:119](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/inventory/tests/integration/multi-line-reserve.property.test.ts#L119) | Unresolved argument of mongoose#model |
-| 215 | `MONGOOSE-006` | [src/modules/orders/tests/factories.ts:146](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L146) | Unresolved argument of mongoose#model |
-| 216 | `MONGOOSE-007` | [src/infrastructure/persistence/job-store.ts:288](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/persistence/job-store.ts#L288) | Unresolved argument of mongoose#model |
-| 217 | `MONGOOSE-007` | [src/modules/account/repository.ts:533](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/repository.ts#L533) | Unresolved argument of mongoose#model |
-| 218 | `MONGOOSE-007` | [src/modules/locales/repository.ts:356](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/locales/repository.ts#L356) | Unresolved argument of mongoose#model |
-| 219 | `MONGOOSE-007` | [src/modules/locales/repository.ts:368](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/locales/repository.ts#L368) | Unresolved argument of mongoose#model |
+| 215 | `MONGOOSE-006` | [src/modules/orders/tests/factories.ts:146](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L146) | A condition decides whether mongoose#model runs |
+| 216 | `MONGOOSE-007` | [src/infrastructure/persistence/job-store.ts:288](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/persistence/job-store.ts#L288) | A condition decides whether mongoose#model runs |
+| 217 | `MONGOOSE-007` | [src/modules/account/repository.ts:533](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/account/repository.ts#L533) | A condition decides whether mongoose#model runs |
+| 218 | `MONGOOSE-007` | [src/modules/locales/repository.ts:356](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/locales/repository.ts#L356) | A condition decides whether mongoose#model runs |
+| 219 | `MONGOOSE-007` | [src/modules/locales/repository.ts:368](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/locales/repository.ts#L368) | A condition decides whether mongoose#model runs |
 | 220 | `MONGOOSE-007` | [src/modules/zammad/tests/real-zammad/journeys.test.ts:285](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/zammad/tests/real-zammad/journeys.test.ts#L285) | Unresolved argument of mongoose#model |
 | 221 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:123](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/job-drain.test.ts#L123) | Unresolved argument of mongoose#model |
 | 222 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:132](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/job-drain.test.ts#L132) | Unresolved argument of mongoose#model |
@@ -270,7 +271,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 228 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:268](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/job-drain.test.ts#L268) | Unresolved argument of mongoose#model |
 | 229 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:275](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/job-drain.test.ts#L275) | Unresolved argument of mongoose#model |
 | 230 | `MONGOOSE-007` | [tests/integration/job-drain.test.ts:289](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/job-drain.test.ts#L289) | Unresolved argument of mongoose#model |
-| 231 | `MONGOOSE-009` | [src/modules/orders/tests/factories.ts:146](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L146) | Cannot verify mongoose#model new, returnOriginal |
+| 231 | `MONGOOSE-009` | [src/modules/orders/tests/factories.ts:146](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L146) | A condition decides whether mongoose#model runs |
 | 232 | `MONGOOSE-009` | [src/modules/payments/repository.ts:1273](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/payments/repository.ts#L1273) | Cannot verify mongoose#model new, returnOriginal |
 | 233 | `MONGOOSE-009` | [src/modules/users/repository.ts:817](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/users/repository.ts#L817) | Cannot verify mongoose#model new, returnOriginal |
 | 234 | `MONGOOSE-009` | [src/modules/users/repository.ts:871](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/users/repository.ts#L871) | Cannot verify mongoose#model new, returnOriginal |
@@ -283,17 +284,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 241 | `MONGOOSE-011` | [src/modules/cart/repository.ts:452](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/cart/repository.ts#L452) | Unresolved argument of mongoose#model |
 | 242 | `MONGOOSE-011` | [src/modules/orders/repository.ts:549](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/repository.ts#L549) | Unresolved argument of mongoose#model |
 | 243 | `MONGOOSE-011` | [src/modules/orders/repository.ts:1391](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/repository.ts#L1391) | Unresolved condition argument of mongoose#model |
-| 244 | `MONGOOSE-011` | [src/modules/orders/tests/factories.ts:146](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L146) | Unresolved argument of mongoose#model |
+| 244 | `MONGOOSE-011` | [src/modules/orders/tests/factories.ts:146](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L146) | A condition decides whether mongoose#model runs |
 | 245 | `MONGOOSE-011` | [src/modules/orders/tests/factories.ts:239](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L239) | Unresolved argument of mongoose#model |
 | 246 | `MONGOOSE-011` | [src/modules/orders/tests/factories.ts:253](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/factories.ts#L253) | Unresolved argument of mongoose#model |
-| 247 | `MONGOOSE-011` | [src/modules/orders/tests/integration/fulfillment-filter.test.ts:35](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/integration/fulfillment-filter.test.ts#L35) | Unresolved argument of mongoose#model |
+| 247 | `MONGOOSE-011` | [src/modules/orders/tests/integration/fulfillment-filter.test.ts:35](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/orders/tests/integration/fulfillment-filter.test.ts#L35) | A condition decides whether mongoose#model runs |
 | 248 | `MONGOOSE-011` | [src/modules/payments/repository.ts:1256](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/payments/repository.ts#L1256) | Unresolved argument of mongoose#model |
 | 249 | `MONGOOSE-011` | [src/modules/payments/repository.ts:1273](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/payments/repository.ts#L1273) | Unresolved condition argument of mongoose#model |
-| 250 | `MONGOOSE-011` | [src/modules/returns/tests/integration/proof-of-sending.test.ts:457](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/returns/tests/integration/proof-of-sending.test.ts#L457) | Unresolved argument of mongoose#model |
+| 250 | `MONGOOSE-011` | [src/modules/returns/tests/integration/proof-of-sending.test.ts:457](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/returns/tests/integration/proof-of-sending.test.ts#L457) | A condition decides whether mongoose#model runs |
 | 251 | `MONGOOSE-011` | [src/modules/users/repository.ts:315](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/users/repository.ts#L315) | Unresolved argument of mongoose#model |
 | 252 | `MONGOOSE-011` | [src/modules/users/repository.ts:817](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/users/repository.ts#L817) | Unresolved condition argument of mongoose#model |
 | 253 | `MONGOOSE-011` | [src/modules/users/repository.ts:871](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/users/repository.ts#L871) | Unresolved condition argument of mongoose#model |
-| 254 | `MONGOOSE-011` | [src/modules/users/repository.ts:1073](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/users/repository.ts#L1073) | Unresolved argument of mongoose#model |
+| 254 | `MONGOOSE-011` | [src/modules/users/repository.ts:1073](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/users/repository.ts#L1073) | A condition decides whether mongoose#model runs |
 | 255 | `MONGOOSE-011` | [src/modules/webhooks/repository.ts:332](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/modules/webhooks/repository.ts#L332) | Unresolved argument of mongoose#model |
 | 256 | `MONGOOSE-012` | [src/infrastructure/runtime/database.ts:169](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/runtime/database.ts#L169) | Unresolved argument of mongoose#default.connect |
 | 257 | `MULTER-002` | [src/infrastructure/http/middlewares/upload.ts:187](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/http/middlewares/upload.ts#L187) | Unresolved argument of multer#default |
@@ -311,10 +312,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 269 | `REDIS-007` | [src/infrastructure/adapters/redis.ts:107](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/redis.ts#L107) | Cannot verify redis#createClient emitInvalidate |
 | 270 | `REDIS-008` | [src/infrastructure/adapters/redis.ts:107](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/adapters/redis.ts#L107) | Cannot verify redis#createClient RESP |
 | 271 | `SUPERTEST-001` | [tests/integration/app-without-modules.test.ts:104](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/app-without-modules.test.ts#L104) | Unresolved argument of supertest#default |
-| 272 | `SUPERTEST-007` | [tests/integration/concurrency/payment-races.test.ts:294](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/concurrency/payment-races.test.ts#L294) | Unresolved argument of supertest#default |
-| 273 | `SUPERTEST-007` | [tests/integration/concurrency/payment-races.test.ts:295](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/concurrency/payment-races.test.ts#L295) | Unresolved argument of supertest#default |
+| 272 | `SUPERTEST-007` | [tests/integration/concurrency/payment-races.test.ts:294](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/concurrency/payment-races.test.ts#L294) | A condition decides whether supertest#default runs |
+| 273 | `SUPERTEST-007` | [tests/integration/concurrency/payment-races.test.ts:295](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/concurrency/payment-races.test.ts#L295) | A condition decides whether supertest#default runs |
 | 274 | `SUPERTEST-007` | [tests/integration/journeys/bought-returned-refunded.test.ts:62](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/journeys/bought-returned-refunded.test.ts#L62) | Unresolved argument of supertest#default |
-| 275 | `SUPERTEST-007` | [tests/integration/journeys/bought-returned-refunded.test.ts:169](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/journeys/bought-returned-refunded.test.ts#L169) | Unresolved argument of supertest#default |
+| 275 | `SUPERTEST-007` | [tests/integration/journeys/bought-returned-refunded.test.ts:169](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/integration/journeys/bought-returned-refunded.test.ts#L169) | A condition decides whether supertest#default runs |
 | 276 | `SUPERTEST-007` | [tests/support/journey-orders.ts:136](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/tests/support/journey-orders.ts#L136) | Unresolved argument of supertest#default |
 | 277 | `ZOD-023` | [src/infrastructure/config/fields.ts:147](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/config/fields.ts#L147) | Unresolved argument of zod#z.preprocess |
 | 278 | `ZOD-027` | [src/infrastructure/http/frontend-link.ts:41](https://github.com/Guebbit/poc-shop-backend/blob/112b9df48614fc06c8ee717fcb102fb9504a4df2/src/infrastructure/http/frontend-link.ts#L41) | Unresolved argument of zod#z.object |
@@ -462,7 +463,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Guebbit/poc-shop-backend.git

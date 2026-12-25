@@ -1,0 +1,218 @@
+library,rule,outcome,file,line,reason
+axios,AXIOS-003,Passed,backend/controllers/token.js,43,
+axios,AXIOS-005,Open,backend/lib/calendarSync.js,29,"Cannot verify axios#default baseUrl, withXsrfToken"
+axios,AXIOS-007,Passed,backend/controllers/token.js,43,
+axios,AXIOS-008,Open,backend/lib/calendarSync.js,29,"Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Passed,backend/controllers/token.js,43,
+axios,AXIOS-011,Open,backend/lib/calendarSync.js,29,Cannot verify axios#default validateStatus
+axios,AXIOS-013,Not applicable,backend/controllers/token.js,43,
+cors,CORS-002,Open,backend/server.js,111,Cannot verify cors#default origin
+cors,CORS-003,Open,backend/server.js,111,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
+express,EXPRESS-001,Passed,backend/server.js,113,
+express,EXPRESS-005,Passed,backend/server.js,109,
+express,EXPRESS-005,Passed,backend/server.js,110,
+express,EXPRESS-005,Passed,backend/server.js,111,
+express,EXPRESS-005,Passed,backend/server.js,112,
+express,EXPRESS-005,Passed,backend/server.js,113,
+express,EXPRESS-005,Passed,backend/server.js,121,
+express,EXPRESS-005,Passed,backend/server.js,125,
+express,EXPRESS-005,Passed,backend/server.js,126,
+express,EXPRESS-005,Passed,backend/server.js,131,
+express,EXPRESS-005,Open,backend/server.js,132,A condition decides whether express#default runs
+express,EXPRESS-005,Not applicable,backend/server.js,137,
+express,EXPRESS-005,Open,backend/server.js,156,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,157,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,158,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,159,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,160,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,161,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,162,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,163,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,164,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,165,Unresolved condition argument of express#default
+express,EXPRESS-005,Open,backend/server.js,166,Unresolved condition argument of express#default
+express,EXPRESS-005,Passed,backend/server.js,256,
+express,EXPRESS-005,Passed,backend/server.js,261,
+express,EXPRESS-007,Passed,backend/routes/password.js,27,
+express,EXPRESS-007,Passed,backend/routes/password.js,32,
+express,EXPRESS-007,Passed,backend/routes/password.js,36,
+express,EXPRESS-007,Passed,backend/routes/password.js,44,
+express,EXPRESS-007,Passed,backend/routes/password.js,70,
+express,EXPRESS-007,Passed,backend/routes/password.js,73,
+express,EXPRESS-007,Passed,backend/routes/password.js,78,
+express,EXPRESS-007,Open,backend/routes/password.js,95,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Passed,backend/routes/password.js,101,
+express,EXPRESS-007,Passed,backend/routes/password.js,104,
+express,EXPRESS-007,Passed,backend/routes/password.js,114,
+express,EXPRESS-007,Passed,backend/routes/password.js,119,
+express,EXPRESS-007,Open,backend/routes/password.js,130,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Passed,backend/routes/password.js,153,
+express,EXPRESS-007,Passed,backend/routes/password.js,156,
+express,EXPRESS-007,Passed,backend/routes/password.js,166,
+express,EXPRESS-007,Passed,backend/routes/password.js,171,
+express,EXPRESS-007,Passed,backend/routes/password.js,176,
+express,EXPRESS-007,Passed,backend/routes/password.js,180,
+express,EXPRESS-007,Open,backend/routes/password.js,185,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Passed,backend/routes/password.js,204,
+express,EXPRESS-007,Passed,backend/routes/password.js,207,
+express,EXPRESS-007,Passed,backend/server.js,238,
+express,EXPRESS-007,Passed,backend/server.js,243,
+express,EXPRESS-007,Passed,backend/server.js,257,
+express,EXPRESS-017,Passed,backend/routes/users.js,88,
+express,EXPRESS-017,Passed,backend/server.js,117,
+express,EXPRESS-017,Passed,backend/server.js,121,
+express,EXPRESS-017,Passed,backend/server.js,122,
+express,EXPRESS-018,Passed,backend/server.js,121,
+express,EXPRESS-019,Not applicable,backend/server.js,113,
+express,EXPRESS-022,Open,backend/routes/api.js,12,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/booking.js,12,
+express,EXPRESS-022,Passed,backend/routes/booking.js,13,
+express,EXPRESS-022,Passed,backend/routes/booking.js,14,
+express,EXPRESS-022,Passed,backend/routes/booking.js,15,
+express,EXPRESS-022,Passed,backend/routes/booking.js,16,
+express,EXPRESS-022,Passed,backend/routes/booking.js,17,
+express,EXPRESS-022,Passed,backend/routes/booking.js,18,
+express,EXPRESS-022,Passed,backend/routes/booking.js,19,
+express,EXPRESS-022,Open,backend/routes/booking.js,20,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/booking.js,21,
+express,EXPRESS-022,Passed,backend/routes/booking.js,22,
+express,EXPRESS-022,Passed,backend/routes/booking.js,23,
+express,EXPRESS-022,Passed,backend/routes/booking.js,24,
+express,EXPRESS-022,Open,backend/routes/booking.js,25,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,26,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,27,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,28,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,29,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,30,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,31,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,32,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/booking.js,33,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/dashboard.js,9,
+express,EXPRESS-022,Passed,backend/routes/events.js,11,
+express,EXPRESS-022,Passed,backend/routes/events.js,12,
+express,EXPRESS-022,Passed,backend/routes/events.js,13,
+express,EXPRESS-022,Passed,backend/routes/events.js,14,
+express,EXPRESS-022,Open,backend/routes/events.js,15,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/oidc.js,8,
+express,EXPRESS-022,Passed,backend/routes/oidc.js,13,
+express,EXPRESS-022,Open,backend/routes/password.js,22,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/password.js,83,
+express,EXPRESS-022,Passed,backend/routes/password.js,109,
+express,EXPRESS-022,Passed,backend/routes/password.js,161,
+express,EXPRESS-022,Passed,backend/routes/room.js,15,
+express,EXPRESS-022,Passed,backend/routes/room.js,20,
+express,EXPRESS-022,Passed,backend/routes/room.js,25,
+express,EXPRESS-022,Passed,backend/routes/room.js,30,
+express,EXPRESS-022,Passed,backend/routes/room.js,35,
+express,EXPRESS-022,Passed,backend/routes/room.js,40,
+express,EXPRESS-022,Passed,backend/routes/room.js,45,
+express,EXPRESS-022,Passed,backend/routes/room.js,50,
+express,EXPRESS-022,Passed,backend/routes/room.js,55,
+express,EXPRESS-022,Passed,backend/routes/room.js,60,
+express,EXPRESS-022,Passed,backend/routes/room.js,65,
+express,EXPRESS-022,Passed,backend/routes/room.js,70,
+express,EXPRESS-022,Passed,backend/routes/room.js,75,
+express,EXPRESS-022,Passed,backend/routes/sms.js,11,
+express,EXPRESS-022,Passed,backend/routes/stripe.js,12,
+express,EXPRESS-022,Passed,backend/routes/stripe.js,17,
+express,EXPRESS-022,Passed,backend/routes/stripe.js,22,
+express,EXPRESS-022,Passed,backend/routes/stripe.js,27,
+express,EXPRESS-022,Passed,backend/routes/stripe.js,32,
+express,EXPRESS-022,Passed,backend/routes/stripe.js,37,
+express,EXPRESS-022,Passed,backend/routes/stripe.js,42,
+express,EXPRESS-022,Passed,backend/routes/token.js,11,
+express,EXPRESS-022,Open,backend/routes/users.js,18,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/users.js,23,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,backend/routes/users.js,28,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/users.js,31,
+express,EXPRESS-022,Passed,backend/routes/users.js,32,
+express,EXPRESS-022,Passed,backend/routes/users.js,33,
+express,EXPRESS-022,Passed,backend/routes/users.js,34,
+express,EXPRESS-022,Passed,backend/routes/users.js,35,
+express,EXPRESS-022,Passed,backend/routes/users.js,38,
+express,EXPRESS-022,Passed,backend/routes/users.js,43,
+express,EXPRESS-022,Passed,backend/routes/users.js,48,
+express,EXPRESS-022,Open,backend/routes/users.js,53,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/users.js,58,
+express,EXPRESS-022,Open,backend/routes/users.js,63,Unresolved argument of express#default.Router
+express,EXPRESS-022,Passed,backend/routes/users.js,68,
+express,EXPRESS-022,Passed,backend/routes/users.js,73,
+express,EXPRESS-022,Passed,backend/routes/users.js,78,
+express,EXPRESS-022,Passed,backend/routes/users.js,83,
+express,EXPRESS-022,Passed,backend/routes/users.js,88,
+express,EXPRESS-022,Passed,backend/routes/users.js,93,
+express,EXPRESS-022,Passed,backend/routes/users.js,96,
+express,EXPRESS-022,Passed,backend/routes/users.js,101,
+express,EXPRESS-022,Passed,backend/routes/users.js,106,
+express,EXPRESS-022,Passed,backend/routes/users.js,111,
+express,EXPRESS-022,Passed,backend/routes/users.js,116,
+express,EXPRESS-022,Open,backend/server.js,117,Unresolved argument of express#default
+express,EXPRESS-022,Passed,backend/server.js,168,
+express,EXPRESS-022,Passed,backend/server.js,175,
+express,EXPRESS-022,Open,backend/server.js,178,Unresolved argument of express#default
+express,EXPRESS-022,Passed,backend/server.js,184,
+express,EXPRESS-022,Passed,backend/server.js,191,
+express,EXPRESS-022,Passed,backend/server.js,196,
+express,EXPRESS-022,Passed,backend/server.js,200,
+express,EXPRESS-022,Passed,backend/server.js,204,
+express,EXPRESS-022,Passed,backend/server.js,208,
+express,EXPRESS-022,Passed,backend/server.js,212,
+express,EXPRESS-022,Passed,backend/server.js,216,
+express,EXPRESS-022,Passed,backend/server.js,220,
+express,EXPRESS-022,Passed,backend/server.js,224,
+express,EXPRESS-022,Passed,backend/server.js,228,
+express,EXPRESS-022,Passed,backend/server.js,232,
+express,EXPRESS-022,Open,backend/server.js,236,Unresolved argument of express#default
+express,EXPRESS-022,Passed,backend/server.js,241,
+jsonwebtoken,JWT-001,Passed,backend/common/utils.js,87,
+jsonwebtoken,JWT-002,Open,backend/common/utils.js,87,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-003,Open,backend/common/utils.js,96,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-004,Open,backend/common/utils.js,96,Unresolved argument of jsonwebtoken#default.verify
+jsonwebtoken,JWT-006,Passed,backend/common/utils.js,87,
+jsonwebtoken,JWT-007,Passed,backend/common/utils.js,87,
+jsonwebtoken,JWT-008,Passed,backend/common/utils.js,87,
+jsonwebtoken,JWT-009,Passed,backend/common/utils.js,96,
+jsonwebtoken,JWT-010,Not applicable,backend/common/utils.js,96,
+jsonwebtoken,JWT-011,Passed,backend/common/utils.js,87,
+jsonwebtoken,JWT-012,Passed,backend/common/utils.js,87,
+jsonwebtoken,JWT-013,Not applicable,backend/common/utils.js,96,
+jsonwebtoken,JWT-014,Not applicable,backend/common/utils.js,96,
+jsonwebtoken,JWT-015,Passed,backend/common/utils.js,87,
+jsonwebtoken,JWT-016,Not applicable,backend/common/utils.js,96,
+jsonwebtoken,JWT-017,Not applicable,backend/common/utils.js,96,
+mongoose,MONGOOSE-005,Passed,backend/server.js,95,
+mongoose,MONGOOSE-010,Passed,backend/models/booking.js,53,
+mongoose,MONGOOSE-010,Passed,backend/models/booking.js,55,
+mongoose,MONGOOSE-010,Passed,backend/models/calendarConnection.js,24,
+mongoose,MONGOOSE-010,Passed,backend/models/emailInvitation.js,62,
+mongoose,MONGOOSE-010,Passed,backend/models/emailInvitation.js,64,
+mongoose,MONGOOSE-010,Passed,backend/models/emailInvitation.js,65,
+mongoose,MONGOOSE-010,Passed,backend/models/event.js,22,
+mongoose,MONGOOSE-010,Passed,backend/models/eventType.js,28,
+mongoose,MONGOOSE-010,Passed,backend/models/room.js,66,
+mongoose,MONGOOSE-010,Passed,backend/models/room.js,67,
+mongoose,MONGOOSE-010,Passed,backend/models/room.js,68,
+mongoose,MONGOOSE-012,Passed,backend/server.js,95,
+nodemailer,NODEMAILER-002,Passed,backend/lib/nodemailer.js,230,
+nodemailer,NODEMAILER-003,Not applicable,backend/lib/nodemailer.js,230,
+nodemailer,NODEMAILER-004,Not applicable,backend/lib/nodemailer.js,230,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,295,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,314,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,342,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,417,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,435,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,454,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,472,
+nodemailer,NODEMAILER-005,Passed,backend/lib/nodemailer.js,595,
+nodemailer,NODEMAILER-007,Passed,backend/lib/nodemailer.js,230,
+nodemailer,NODEMAILER-008,Not applicable,backend/lib/nodemailer.js,230,
+nodemailer,NODEMAILER-009,Open,backend/lib/nodemailer.js,230,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-010,Passed,backend/lib/nodemailer.js,230,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,295,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,314,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,342,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,417,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,435,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,454,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,472,
+nodemailer,NODEMAILER-011,Not applicable,backend/lib/nodemailer.js,595,

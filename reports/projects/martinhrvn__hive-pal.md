@@ -1,26 +1,26 @@
 # martinhrvn/hive-pal
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [martinhrvn/hive-pal](https://github.com/martinhrvn/hive-pal) |
 | Commit | [`60c4534`](https://github.com/martinhrvn/hive-pal/tree/60c4534ac2e32538da34b06838e8090a73c41ebb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,347 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 7,153 checks. A check is one rule applied to one place in the code.
+Code Assist made 7,152 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 2 | Code Assist found that the code breaks the rule |
 | Passed | 5,939 | The code follows the rule |
 | Open | 609 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 603 | The rule does not concern this place or the installed version |
-| **Total** | **7,153** | |
+| Not applicable | 602 | The rule does not concern this place or the installed version |
+| **Total** | **7,152** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [martinhrvn__hive-pal.csv.gz](martinhrvn__hive-pal.csv.
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -55,9 +55,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 409 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 380 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 94 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 91 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 65 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 44 | Another function builds it. |
 | **Total** | **609** | |
 
@@ -84,7 +84,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@aws-sdk/client-s3` | 3.1161.0 | 0 | 1 | 13 | 1 |
 | `@vitejs/plugin-react` | 6.1.2 | 0 | 10 | 0 | 2 |
 | `zustand` | 5.0.16 | 0 | 11 | 0 | 0 |
-| `i18next` | 26.5.12 | 0 | 0 | 0 | 8 |
+| `i18next` | 26.5.12 | 0 | 0 | 0 | 7 |
 | `nodemailer` | 10.3.1 | 0 | 3 | 1 | 3 |
 | `@nestjs/jwt` | 12.0.3 | 0 | 2 | 4 | 0 |
 | `rxjs` | 7.8.2 | 2 | 3 | 0 | 0 |
@@ -104,10 +104,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-router` | 8.5.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **5,939** | **609** | **603** |
+| **Total** | | **2** | **5,939** | **609** | **602** |
 
 <details>
-<summary>Results by rule (145 rules)</summary>
+<summary>Results by rule (144 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -132,7 +132,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`EXPRESS-001`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L38-L44) | 0 | 1 | 0 | 0 |
 | [`EXPRESS-019`](https://github.com/expressjs/serve-static/blob/76312e12c2754c226a685201ff43d785455d0590/index.js#L58-L60) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 2 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-009`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L666-L687) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 2 |
@@ -274,7 +273,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/martinhrvn/hive-pal.git

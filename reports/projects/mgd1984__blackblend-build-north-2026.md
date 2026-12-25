@@ -1,26 +1,26 @@
 # mgd1984/blackblend-build-north-2026
 
-The scan reported no problems. 54 of the 994 checks stayed open.
+The scan reported no problems. 54 of the 992 checks stayed open.
 
 | | |
 |---|---|
 | Project | [mgd1984/blackblend-build-north-2026](https://github.com/mgd1984/blackblend-build-north-2026) |
 | Commit | [`adb4090`](https://github.com/mgd1984/blackblend-build-north-2026/tree/adb4090657dfefbd9f32ed14b5de985a3885f562) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 145 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 994 checks. A check is one rule applied to one place in the code.
+Code Assist made 992 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 424 | The code follows the rule |
+| Passed | 422 | The code follows the rule |
 | Open | 54 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 516 | The rule does not concern this place or the installed version |
-| **Total** | **994** | |
+| **Total** | **992** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -34,8 +34,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 20 | Another function builds it. |
 | The call cannot be followed | 20 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 5 | It comes from other components or from a condition. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **54** | |
 
 <details>
@@ -43,11 +44,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-006` | [apps/studio/lib/scene-store.ts:61](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/scene-store.ts#L61) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 2 | `DRIZZLE-018` | [apps/studio/lib/scene-store.ts:54](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/scene-store.ts#L54) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 3 | `DRIZZLE-018` | [apps/studio/lib/workflow-store.ts:68](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/workflow-store.ts#L68) | Unresolved argument of drizzle-orm/d1#drizzle |
-| 4 | `JOSE-007` | [apps/studio/lib/clerk-session.ts:8](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/clerk-session.ts#L8) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 5 | `JOSE-009` | [apps/studio/lib/clerk-session.ts:8](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/clerk-session.ts#L8) | Unresolved argument of jose#createRemoteJWKSet |
+| 1 | `DRIZZLE-006` | [apps/studio/lib/scene-store.ts:61](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/scene-store.ts#L61) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 2 | `DRIZZLE-018` | [apps/studio/lib/scene-store.ts:54](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/scene-store.ts#L54) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 3 | `DRIZZLE-018` | [apps/studio/lib/workflow-store.ts:68](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/workflow-store.ts#L68) | A condition decides whether drizzle-orm/d1#drizzle runs |
+| 4 | `JOSE-007` | [apps/studio/lib/clerk-session.ts:8](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/clerk-session.ts#L8) | A condition decides whether jose#createRemoteJWKSet runs |
+| 5 | `JOSE-009` | [apps/studio/lib/clerk-session.ts:8](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/clerk-session.ts#L8) | A condition decides whether jose#createRemoteJWKSet runs |
 | 6 | `NEXT-FETCH-001` | [apps/studio/app/studio/page.tsx:1](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/studio/page.tsx#L1) | Unsupported view flow |
 | 7 | `NEXT-FETCH-001` | [apps/studio/app/workflows/page.tsx:1](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/workflows/page.tsx#L1) | Unresolved nested view calls |
 | 8 | `NEXT-HANDLER-001` | [apps/studio/app/api/billing/metronome/route.ts:6](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/api/billing/metronome/route.ts#L6) | Unresolved result for POST |
@@ -94,8 +95,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 49 | `NEXT-RSC-001` | [apps/studio/app/studio/page.tsx:1](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/studio/page.tsx#L1) | Unsupported view flow |
 | 50 | `NEXT-RSC-001` | [apps/studio/app/workflows/page.tsx:1](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/workflows/page.tsx#L1) | Unresolved nested view calls |
 | 51 | `NEXT-SCRIPT-001` | [apps/studio/app/studio/page.tsx:1](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/studio/page.tsx#L1) | Unsupported view flow |
-| 52 | `OPENAI-006` | [apps/studio/lib/openai-blender.ts:92](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/openai-blender.ts#L92) | Cannot verify openai#default timeout |
-| 53 | `REACT-DOM-003` | [apps/studio/app/studio/comparison.tsx:445](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/studio/comparison.tsx#L445) | Unresolved argument of react-dom#createPortal |
+| 52 | `OPENAI-006` | [apps/studio/lib/openai-blender.ts:92](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/lib/openai-blender.ts#L92) | A condition decides whether openai#default runs |
+| 53 | `REACT-DOM-003` | [apps/studio/app/studio/comparison.tsx:445](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/app/studio/comparison.tsx#L445) | A condition decides whether react-dom#createPortal runs |
 | 54 | `VITE-007` | [apps/studio/vite.config.ts:8](https://github.com/mgd1984/blackblend-build-north-2026/blob/adb4090657dfefbd9f32ed14b5de985a3885f562/apps/studio/vite.config.ts#L8) | Unresolved argument of vite#loadEnv |
 
 </details>
@@ -109,7 +110,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.4.2 | 0 | 106 | 46 | 506 |
 | `zod` | 4.6.7 | 0 | 175 | 0 | 0 |
 | `react` | 19.2.8 | 0 | 75 | 0 | 0 |
-| `drizzle-orm` | 0.45.2 | 0 | 51 | 3 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 49 | 3 | 0 |
 | `openai` | 7.41.0 | 0 | 9 | 1 | 1 |
 | `stripe` | 22.6.0 | 0 | 0 | 0 | 9 |
 | `jose` | 6.2.13 | 0 | 5 | 2 | 0 |
@@ -117,10 +118,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@vitejs/plugin-react` | 6.0.2 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.2.8 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **424** | **54** | **516** |
+| **Total** | | **0** | **422** | **54** | **516** |
 
 <details>
-<summary>Results by rule (63 rules)</summary>
+<summary>Results by rule (62 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -128,7 +129,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 1 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 37 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 2 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 2 | 0 | 0 |
 | [`JOSE-007`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445) | 0 | 0 | 1 | 0 |
 | [`JOSE-009`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436) | 0 | 0 | 1 | 0 |
 | [`JOSE-011`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307) | 0 | 1 | 0 | 0 |
@@ -205,7 +205,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mgd1984/blackblend-build-north-2026.git

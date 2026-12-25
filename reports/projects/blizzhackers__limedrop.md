@@ -1,13 +1,13 @@
 # blizzhackers/limedrop
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 4 of the 162 checks stayed open.
 
 | | |
 |---|---|
 | Project | [blizzhackers/limedrop](https://github.com/blizzhackers/limedrop) |
 | Commit | [`8cea283`](https://github.com/blizzhackers/limedrop/tree/8cea28327e11687d20df076455fa501f25c2656f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 64 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,37 +16,15 @@ Code Assist made 162 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 156 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 155 | The code follows the rule |
 | Open | 4 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1 | The rule does not concern this place or the installed version |
+| Not applicable | 3 | The rule does not concern this place or the installed version |
 | **Total** | **162** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [blizzhackers__limedrop.csv](blizzhackers__limedrop.csv).
-
-## Findings
-
-### 1. Warning: `TQ-FORM-014`, 1 place
-
-| | |
-|---|---|
-| Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
-| Severity | Warning |
-| Library | `@tanstack/react-form` 1.29.1 |
-| Review | Not reviewed |
-
-**Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
-
-**Fix.** Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).
-
-<details>
-<summary>The place</summary>
-
-- [src/components/InventoryGrid.tsx:52](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/components/InventoryGrid.tsx#L52)
-
-</details>
 
 ## Open checks
 
@@ -54,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **4** | |
 
 <details>
@@ -63,9 +42,9 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TQ-FORM-006` | [src/lib/forms/filterForm.ts:6](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/lib/forms/filterForm.ts#L6) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
-| 2 | `TQ-FORM-016` | [src/components/ItemPacksDialog.tsx:175](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/components/ItemPacksDialog.tsx#L175) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 3 | `TQ-FORM-016` | [src/components/ItemPacksDialog.tsx:206](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/components/ItemPacksDialog.tsx#L206) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 4 | `TQ-FORM-016` | [src/components/ItemPacksDialog.tsx:212](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/components/ItemPacksDialog.tsx#L212) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
+| 2 | `TQ-FORM-016` | [src/components/ItemPacksDialog.tsx:175](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/components/ItemPacksDialog.tsx#L175) | A condition decides whether @tanstack/react-form#useForm runs |
+| 3 | `TQ-FORM-016` | [src/components/ItemPacksDialog.tsx:206](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/components/ItemPacksDialog.tsx#L206) | A condition decides whether @tanstack/react-form#useForm runs |
+| 4 | `TQ-FORM-016` | [src/components/ItemPacksDialog.tsx:212](https://github.com/blizzhackers/limedrop/blob/8cea28327e11687d20df076455fa501f25c2656f/src/components/ItemPacksDialog.tsx#L212) | A condition decides whether @tanstack/react-form#useForm runs |
 
 </details>
 
@@ -76,13 +55,13 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `react` | 19.2.6 | 0 | 98 | 0 | 0 |
-| `@tanstack/react-form` | 1.29.1 | 1 | 44 | 4 | 0 |
+| `@tanstack/react-form` | 1.29.1 | 0 | 44 | 4 | 1 |
 | `zustand` | 5.0.13 | 0 | 8 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 4 | 0 | 2 |
 | `react-dom` | 19.2.6 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.2.4 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.10 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **156** | **4** | **1** |
+| **Total** | | **0** | **155** | **4** | **3** |
 
 <details>
 <summary>Results by rule (23 rules)</summary>
@@ -102,12 +81,12 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-FORM-006`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144) | 0 | 0 | 1 | 0 |
 | [`TQ-FORM-009`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L436-L583) | 0 | 5 | 0 | 0 |
 | [`TQ-FORM-013`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301) | 0 | 1 | 0 | 0 |
-| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 1 | 0 | 0 | 0 |
+| [`TQ-FORM-014`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31) | 0 | 0 | 0 | 1 |
 | [`TQ-FORM-016`](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/types.ts#L162-L175) | 0 | 32 | 3 | 0 |
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZUSTAND-003`](https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/react.ts#L44-L64) | 0 | 4 | 0 | 0 |
@@ -129,7 +108,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/blizzhackers/limedrop.git

@@ -1,47 +1,30 @@
 # SadraShameli/sadra.nl
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 4,204 of the 25,863 checks stayed open.
 
 | | |
 |---|---|
 | Project | [SadraShameli/sadra.nl](https://github.com/SadraShameli/sadra.nl) |
 | Commit | [`08d260f`](https://github.com/SadraShameli/sadra.nl/tree/08d260fb597c7e6b93a2260ff487b42aeeaa312a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,142 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 25,879 checks. A check is one rule applied to one place in the code.
+Code Assist made 25,863 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 6,279 | The code follows the rule |
-| Open | 4,215 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 15,384 | The rule does not concern this place or the installed version |
-| **Total** | **25,879** | |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 6,263 | The code follows the rule |
+| Open | 4,204 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 15,396 | The rule does not concern this place or the installed version |
+| **Total** | **25,863** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [SadraShameli__sadra.nl.csv.gz](SadraShameli__sadra.nl.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,21 +32,21 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2,318 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 2,140 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 1,161 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The code may not run | 472 | It depends on a condition that the source does not settle. |
-| An export or result cannot be read | 142 | Another function builds it. |
+| A module or registration cannot be read | 180 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 119 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 78 | It comes from other components or from a condition. |
+| An export or result cannot be read | 31 | Another function builds it. |
 | The call cannot be followed | 23 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| **Total** | **4,215** | |
+| **Total** | **4,204** | |
 
 The scan also recorded these project-wide gaps:
 
 - Cannot resolve configuration ([next.config.js:1](https://github.com/SadraShameli/sadra.nl/blob/08d260fb597c7e6b93a2260ff487b42aeeaa312a/next.config.js#L1))
 
-To see all 4,215 open checks, filter [SadraShameli__sadra.nl.csv.gz](SadraShameli__sadra.nl.csv.gz) by the outcome `Open`.
+To see all 4,204 open checks, filter [SadraShameli__sadra.nl.csv.gz](SadraShameli__sadra.nl.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -78,19 +61,19 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 1,104 | 11 | 0 |
 | `react-hook-form` | 7.94.0 | 0 | 548 | 19 | 0 |
 | `react-dom` | 19.3.1 | 0 | 350 | 1 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 277 | 27 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 261 | 15 | 12 |
 | `@trpc/server` | 11.37.2 | 0 | 122 | 145 | 0 |
 | `better-auth` | 1.7.31 | 0 | 27 | 3 | 15 |
 | `date-fns` | 4.4.0 | 0 | 11 | 27 | 0 |
-| `pg` | 8.23.1 | 1 | 6 | 4 | 2 |
+| `pg` | 8.23.1 | 0 | 6 | 5 | 2 |
 | `pino` | 10.4.0 | 0 | 3 | 1 | 3 |
 | `@tanstack/react-table` | 9.3.3 | 0 | 4 | 2 | 0 |
 | `resend` | 6.50.0 | 0 | 0 | 2 | 1 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **6,279** | **4,215** | **15,384** |
+| **Total** | | **0** | **6,263** | **4,204** | **15,396** |
 
 <details>
-<summary>Results by rule (140 rules)</summary>
+<summary>Results by rule (139 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -107,12 +90,11 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 3 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 9 | 1 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 15 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 3 | 12 |
 | [`DRIZZLE-009`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 3 | 2 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 207 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 18 | 5 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 16 | 0 | 0 |
 | [`DRIZZLE-020`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389) | 0 | 4 | 1 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 249 | 7,523 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 100 | 0 |
@@ -147,7 +129,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEXT-WORKSPACE-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29) | 0 | 0 | 1 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 0 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 1 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 1 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 1 | 0 |
@@ -251,7 +233,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/SadraShameli/sadra.nl.git

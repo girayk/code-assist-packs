@@ -1,52 +1,30 @@
 # storybookjs/vitest-plugin-rsc
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 114 of the 3,796 checks stayed open.
 
 | | |
 |---|---|
 | Project | [storybookjs/vitest-plugin-rsc](https://github.com/storybookjs/vitest-plugin-rsc) |
 | Commit | [`b36ed76`](https://github.com/storybookjs/vitest-plugin-rsc/tree/b36ed76010500162a5515e0fb92b0ef7de2b58eb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 832 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,802 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,796 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 843 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 837 | The code follows the rule |
 | Open | 114 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 2,844 | The rule does not concern this place or the installed version |
-| **Total** | **3,802** | |
+| Not applicable | 2,845 | The rule does not concern this place or the installed version |
+| **Total** | **3,796** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [storybookjs__vitest-plugin-rsc.csv.gz](storybookjs__vitest-plugin-rsc.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.2 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>The place</summary>
-
-- [playground/nextjs-notes-demo/app/notes/page.stories.tsx:77](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-notes-demo/app/notes/page.stories.tsx#L77)
-
-</details>
 
 ## Open checks
 
@@ -54,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 51 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 48 | It comes from other components or from a condition. |
+| A value cannot be read with certainty | 45 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 9 | Another function builds it. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | A configuration value cannot be read | 1 | For example, a function builds the configuration. |
 | **Total** | **114** | |
@@ -125,8 +104,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 57 | `NEXT-ISR-001` | [playground/nextjs-cache-components-demo/app/api/total/route.ts:5](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-cache-components-demo/app/api/total/route.ts#L5) | Unresolved invocation target |
 | 58 | `NEXT-ISR-001` | [playground/nextjs-notes-demo/app/api/auth/\[...all\]/route.ts:4](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-notes-demo/app/api/auth/%5B...all%5D/route.ts#L4) | Unresolved entry GET |
 | 59 | `NEXT-ISR-001` | [playground/nextjs-notes-demo/app/api/auth/\[...all\]/route.ts:4](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-notes-demo/app/api/auth/%5B...all%5D/route.ts#L4) | Unresolved entry POST |
-| 60 | `NEXT-REVALIDATE-001` | [playground/nextjs-cache-components-demo/app/api/revalidate/route.ts:6](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-cache-components-demo/app/api/revalidate/route.ts#L6) | Unresolved argument of next/cache#revalidateTag |
-| 61 | `NEXT-REVALIDATE-001` | [playground/nextjs-e2e-demo/app/api/revalidate/route.ts:11](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-e2e-demo/app/api/revalidate/route.ts#L11) | Unresolved argument of next/cache#revalidateTag |
+| 60 | `NEXT-REVALIDATE-001` | [playground/nextjs-cache-components-demo/app/api/revalidate/route.ts:6](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-cache-components-demo/app/api/revalidate/route.ts#L6) | A condition decides whether next/cache#revalidateTag runs |
+| 61 | `NEXT-REVALIDATE-001` | [playground/nextjs-e2e-demo/app/api/revalidate/route.ts:11](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-e2e-demo/app/api/revalidate/route.ts#L11) | A condition decides whether next/cache#revalidateTag runs |
 | 62 | `NEXT-RSC-001` | [playground/nextjs-cache-components-demo/app/blocking/page.tsx:1](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-cache-components-demo/app/blocking/page.tsx#L1) | Unresolved nested view calls |
 | 63 | `NEXT-RSC-001` | [playground/nextjs-cache-components-demo/app/report/page.tsx:1](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-cache-components-demo/app/report/page.tsx#L1) | Unresolved nested view calls |
 | 64 | `NEXT-RSC-001` | [playground/nextjs-cache-components-demo/app/timer/page.tsx:1](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-cache-components-demo/app/timer/page.tsx#L1) | Unresolved nested view calls |
@@ -169,14 +148,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 101 | `PG-019` | [playground/nextjs-db-recipes/app/postgres-sql/page.test.tsx:8](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-db-recipes/app/postgres-sql/page.test.tsx#L8) | Unresolved argument of pg#Pool |
 | 102 | `PG-019` | [playground/nextjs-db-recipes/recipes/postgres-sql/todos.ts:7](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-db-recipes/recipes/postgres-sql/todos.ts#L7) | Unresolved argument of pg#Pool |
 | 103 | `PG-019` | [playground/nextjs-db-recipes/recipes/postgres-sql/todos.ts:19](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-db-recipes/recipes/postgres-sql/todos.ts#L19) | Unresolved argument of pg#Pool |
-| 104 | `REACT-001` | [packages/storybook-nextjs-vite-rsc/src/server-renderer.ts:56](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/storybook-nextjs-vite-rsc/src/server-renderer.ts#L56) | Unresolved argument of react#createElement |
-| 105 | `REACT-001` | [packages/vitest-plugin-rsc/src/nextjs/index.ts:388](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/vitest-plugin-rsc/src/nextjs/index.ts#L388) | Unresolved argument of react#createElement |
-| 106 | `REACT-001` | [packages/vitest-plugin-rsc/src/nextjs/rsc.ts:205](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/vitest-plugin-rsc/src/nextjs/rsc.ts#L205) | Unresolved argument of react#createElement |
+| 104 | `REACT-001` | [packages/storybook-nextjs-vite-rsc/src/server-renderer.ts:56](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/storybook-nextjs-vite-rsc/src/server-renderer.ts#L56) | A condition decides whether react#createElement runs |
+| 105 | `REACT-001` | [packages/vitest-plugin-rsc/src/nextjs/index.ts:388](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/vitest-plugin-rsc/src/nextjs/index.ts#L388) | A condition decides whether react#createElement runs |
+| 106 | `REACT-001` | [packages/vitest-plugin-rsc/src/nextjs/rsc.ts:205](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/vitest-plugin-rsc/src/nextjs/rsc.ts#L205) | A condition decides whether react#createElement runs |
 | 107 | `REACT-012` | [playground/rsc-vitest-demo/src/action-bind/form.tsx:6](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/rsc-vitest-demo/src/action-bind/form.tsx#L6) | Unresolved argument of react#default.useActionState |
 | 108 | `REACT-012` | [playground/rsc-vitest-demo/src/action-state/client.tsx:8](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/rsc-vitest-demo/src/action-state/client.tsx#L8) | Unresolved argument of react#default.useActionState |
 | 109 | `REACT-013` | [playground/rsc-vitest-demo/src/action-bind/client.tsx:6](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/rsc-vitest-demo/src/action-bind/client.tsx#L6) | Unresolved argument of react#default.useSyncExternalStore |
 | 110 | `REACT-DOM-001` | [playground/nextjs-e2e-demo/app/components/toaster.tsx:9](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-e2e-demo/app/components/toaster.tsx#L9) | Unresolved argument of react-dom/client#createRoot |
-| 111 | `REACT-DOM-003` | [playground/nextjs-e2e-demo/app/components/help-dialog.tsx:13](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-e2e-demo/app/components/help-dialog.tsx#L13) | Unresolved argument of react-dom#createPortal |
+| 111 | `REACT-DOM-003` | [playground/nextjs-e2e-demo/app/components/help-dialog.tsx:13](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-e2e-demo/app/components/help-dialog.tsx#L13) | A condition decides whether react-dom#createPortal runs |
 | 112 | `RESEND-004` | [playground/nextjs-notes-demo/lib/email.ts:20](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/playground/nextjs-notes-demo/lib/email.ts#L20) | Unresolved argument of resend#Resend |
 | 113 | `VITEST-002` | [packages/vitest-plugin-rsc/src/async-local-storage-transform.test.ts:628](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/vitest-plugin-rsc/src/async-local-storage-transform.test.ts#L628) | Unresolved argument of vitest#afterEach |
 | 114 | `VITEST-002` | [packages/vitest-plugin-rsc/src/async-local-storage-transform.test.ts:774](https://github.com/storybookjs/vitest-plugin-rsc/blob/b36ed76010500162a5515e0fb92b0ef7de2b58eb/packages/vitest-plugin-rsc/src/async-local-storage-transform.test.ts#L774) | Unresolved argument of vitest#afterEach |
@@ -191,7 +170,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `next` | 16.4.5 | 0 | 280 | 69 | 2,825 |
 | `vitest` | 5.0.5 | 0 | 207 | 2 | 0 |
-| `drizzle-orm` | 0.45.2 | 1 | 130 | 8 | 2 |
+| `drizzle-orm` | 0.45.2 | 0 | 125 | 8 | 2 |
 | `kysely` | 0.29.7 | 0 | 52 | 0 | 0 |
 | `@prisma/client` | 7.10.1 | 0 | 49 | 0 | 0 |
 | `react` | 19.2.6 | 0 | 37 | 6 | 0 |
@@ -203,14 +182,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.3.1 | 0 | 12 | 0 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 7 | 0 | 2 |
 | `react-dom` | 19.2.6 | 0 | 6 | 2 | 0 |
-| `@vitejs/plugin-react` | 6.0.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.1 | 0 | 5 | 0 | 2 |
 | `better-auth` | 1.6.10 | 0 | 1 | 1 | 1 |
 | `resend` | 6.12.3 | 0 | 1 | 1 | 0 |
 | `tailwindcss` | 3.4.4, 4.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **843** | **114** | **2,844** |
+| **Total** | | **0** | **837** | **114** | **2,845** |
 
 <details>
-<summary>Results by rule (129 rules)</summary>
+<summary>Results by rule (128 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -228,7 +207,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 76 | 0 | 0 |
 | [`DRIZZLE-017`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 23 | 8 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 1 | 5 | 0 | 0 |
 | [`IOREDIS-003`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L72) | 0 | 0 | 0 | 2 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 0 | 0 | 1 |
 | [`IOREDIS-007`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L81) | 0 | 0 | 0 | 2 |
@@ -331,7 +309,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 64 | 0 | 0 |
@@ -362,7 +340,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/storybookjs/vitest-plugin-rsc.git

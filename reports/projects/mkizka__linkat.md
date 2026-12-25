@@ -1,13 +1,13 @@
 # mkizka/linkat
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 29 of the 312 checks stayed open.
 
 | | |
 |---|---|
 | Project | [mkizka/linkat](https://github.com/mkizka/linkat) |
 | Commit | [`9846a36`](https://github.com/mkizka/linkat/tree/9846a369db3514a376e9e8c6e4c38d57c99c4a7a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 248 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,8 +16,8 @@ Code Assist made 312 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 261 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 262 | The code follows the rule |
 | Open | 29 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 21 | The rule does not concern this place or the installed version |
 | **Total** | **312** | |
@@ -26,30 +26,14 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [mkizka__linkat.csv](mkizka__linkat.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **29** | |
 
 <details>
@@ -57,35 +41,35 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [app/server.ts:43](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L43) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-005` | [app/server.ts:40](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L40) | Unresolved argument of express#default |
-| 3 | `EXPRESS-005` | [app/server.ts:42](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L42) | Unresolved argument of express#default |
-| 4 | `EXPRESS-019` | [app/server.ts:43](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L43) | Cannot verify express#default.static setHeaders |
+| 1 | `EXPRESS-001` | [app/server.ts:43](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L43) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-005` | [app/server.ts:40](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L40) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-005` | [app/server.ts:42](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L42) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-019` | [app/server.ts:43](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server.ts#L43) | A condition decides whether express#default.static runs |
 | 5 | `PG-008` | [vitest/truncate.ts:17](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/vitest/truncate.ts#L17) | Cannot verify pg#Pool text |
 | 6 | `PG-010` | [vitest/truncate.ts:17](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/vitest/truncate.ts#L17) | Unresolved condition argument of pg#Pool |
 | 7 | `REACT-I18NEXT-001` | [app/entry.client.tsx:40](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/entry.client.tsx#L40) | Cannot verify react-i18next#I18nextProvider i18n |
 | 8 | `REACT-I18NEXT-001` | [app/entry.server.tsx:45](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/entry.server.tsx#L45) | Cannot verify react-i18next#I18nextProvider i18n |
 | 9 | `REACT-ROUTER-008` | [app/routes/board.$handle.tsx:6](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/board.%24handle.tsx#L6) | Unresolved argument of react-router#redirect |
-| 10 | `REACT-ROUTER-008` | [app/routes/edit.tsx:30](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/edit.tsx#L30) | Unresolved argument of react-router#redirect |
+| 10 | `REACT-ROUTER-008` | [app/routes/edit.tsx:30](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/edit.tsx#L30) | A condition decides whether react-router#redirect runs |
 | 11 | `REACT-ROUTER-008` | [app/routes/edit.tsx:72](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/edit.tsx#L72) | Unresolved argument of react-router#redirect |
 | 12 | `REACT-ROUTER-008` | [app/routes/edit.tsx:80](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/edit.tsx#L80) | Unresolved argument of react-router#redirect |
-| 13 | `REACT-ROUTER-008` | [app/routes/edit.tsx:90](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/edit.tsx#L90) | Unresolved argument of react-router#redirect |
-| 14 | `REACT-ROUTER-008` | [app/routes/export.tsx:100](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/export.tsx#L100) | Unresolved argument of react-router#redirect |
+| 13 | `REACT-ROUTER-008` | [app/routes/edit.tsx:90](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/edit.tsx#L90) | A condition decides whether react-router#redirect runs |
+| 14 | `REACT-ROUTER-008` | [app/routes/export.tsx:100](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/export.tsx#L100) | A condition decides whether react-router#redirect runs |
 | 15 | `REACT-ROUTER-008` | [app/routes/login.atpassport.callback.tsx:21](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/login.atpassport.callback.tsx#L21) | Unresolved argument of react-router#redirect |
 | 16 | `REACT-ROUTER-008` | [app/routes/login.atpassport.tsx:9](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/login.atpassport.tsx#L9) | Unresolved argument of react-router#redirect |
 | 17 | `REACT-ROUTER-008` | [app/routes/login.tsx:34](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/login.tsx#L34) | Unresolved argument of react-router#redirect |
-| 18 | `REACT-ROUTER-008` | [app/routes/login.tsx:56](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/login.tsx#L56) | Unresolved argument of react-router#redirect |
+| 18 | `REACT-ROUTER-008` | [app/routes/login.tsx:56](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/login.tsx#L56) | A condition decides whether react-router#redirect runs |
 | 19 | `REACT-ROUTER-008` | [app/routes/oauth.callback.tsx:17](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/oauth.callback.tsx#L17) | Unresolved argument of react-router#redirect |
-| 20 | `REACT-ROUTER-008` | [app/routes/oauth.callback.tsx:30](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/oauth.callback.tsx#L30) | Unresolved argument of react-router#redirect |
+| 20 | `REACT-ROUTER-008` | [app/routes/oauth.callback.tsx:30](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/oauth.callback.tsx#L30) | A condition decides whether react-router#redirect runs |
 | 21 | `REACT-ROUTER-008` | [app/routes/oauth.callback.tsx:37](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/oauth.callback.tsx#L37) | Unresolved argument of react-router#redirect |
-| 22 | `REACT-ROUTER-008` | [app/routes/settings.tsx:18](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/settings.tsx#L18) | Unresolved argument of react-router#redirect |
-| 23 | `REACT-ROUTER-008` | [app/server/middleware/requireLogin.ts:28](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server/middleware/requireLogin.ts#L28) | Unresolved argument of react-router#redirect |
-| 24 | `ZOD-056` | [app/utils/env.ts:23](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L23) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 25 | `ZOD-056` | [app/utils/env.ts:24](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L24) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 26 | `ZOD-056` | [app/utils/env.ts:27](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L27) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 27 | `ZOD-056` | [app/utils/env.ts:28](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L28) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 28 | `ZOD-056` | [app/utils/env.ts:31](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L31) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 29 | `ZOD-056` | [app/utils/env.ts:32](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L32) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 22 | `REACT-ROUTER-008` | [app/routes/settings.tsx:18](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/routes/settings.tsx#L18) | A condition decides whether react-router#redirect runs |
+| 23 | `REACT-ROUTER-008` | [app/server/middleware/requireLogin.ts:28](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/server/middleware/requireLogin.ts#L28) | A condition decides whether react-router#redirect runs |
+| 24 | `ZOD-056` | [app/utils/env.ts:23](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L23) | A condition decides whether zod#z.string runs |
+| 25 | `ZOD-056` | [app/utils/env.ts:24](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L24) | A condition decides whether zod#z.string runs |
+| 26 | `ZOD-056` | [app/utils/env.ts:27](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L27) | A condition decides whether zod#z.string runs |
+| 27 | `ZOD-056` | [app/utils/env.ts:28](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L28) | A condition decides whether zod#z.string runs |
+| 28 | `ZOD-056` | [app/utils/env.ts:31](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L31) | A condition decides whether zod#z.string runs |
+| 29 | `ZOD-056` | [app/utils/env.ts:32](https://github.com/mkizka/linkat/blob/9846a369db3514a376e9e8c6e4c38d57c99c4a7a/app/utils/env.ts#L32) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -95,7 +79,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.23.1 | 1 | 113 | 2 | 14 |
+| `pg` | 8.23.1 | 0 | 114 | 2 | 14 |
 | `react-i18next` | 18.0.3 | 0 | 44 | 2 | 0 |
 | `zod` | 4.6.7 | 0 | 40 | 6 | 0 |
 | `react` | 19.3.1 | 0 | 27 | 0 | 0 |
@@ -108,7 +92,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 0 | 0 | 0 |
 | `vitest` | 5.1.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **261** | **29** | **21** |
+| **Total** | | **0** | **262** | **29** | **21** |
 
 <details>
 <summary>Results by rule (45 rules)</summary>
@@ -128,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 2 | 0 | 0 |
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 15 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 15 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 14 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 15 | 0 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 1 | 14 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 15 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 14 | 1 | 0 |
@@ -177,7 +161,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mkizka/linkat.git

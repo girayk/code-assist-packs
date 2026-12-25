@@ -1,13 +1,13 @@
 # Autonoma-AI/autonoma
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Autonoma-AI/autonoma](https://github.com/Autonoma-AI/autonoma) |
 | Commit | [`7abab17`](https://github.com/Autonoma-AI/autonoma/tree/7abab17ce7347ab7377fa968d1ec5677cfec4b20) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,483 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,10 +16,10 @@ Code Assist made 5,109 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 3,972 | The code follows the rule |
+| Failed | 1 | Code Assist found that the code breaks the rule |
+| Passed | 3,970 | The code follows the rule |
 | Open | 829 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 306 | The rule does not concern this place or the installed version |
+| Not applicable | 309 | The rule does not concern this place or the installed version |
 | **Total** | **5,109** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -28,34 +28,14 @@ Every check is listed in [Autonoma-AI__autonoma.csv.gz](Autonoma-AI__autonoma.cs
 
 ## Findings
 
-### 1. Warning: `BETTER-AUTH-002`, 1 place
-
-| | |
-|---|---|
-| Rule | `BETTER-AUTH-002` ([source](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481)) |
-| Severity | Warning, because this version of the library was not reviewed for the rule |
-| Library | `better-auth` 1.6.25 |
-| Review | Not reviewed |
-
-**Problem.** The in-core mcp plugin moved from better-auth to @better-auth/mcp in 1.7 (absent from src/plugins/index.ts).
-
-**Fix.** Install @better-auth/mcp and import the MCP helpers from @better-auth/mcp alongside @better-auth/oauth-provider.
-
-<details>
-<summary>The place</summary>
-
-- [apps/api/src/auth.ts:873](https://github.com/Autonoma-AI/autonoma/blob/7abab17ce7347ab7377fa968d1ec5677cfec4b20/apps/api/src/auth.ts#L873)
-
-</details>
-
-### 2. Warning: `VITE-REACT-002`, 1 place
+### 1. Warning: `VITE-REACT-002`, 1 place
 
 | | |
 |---|---|
 | Rule | `VITE-REACT-002` ([source](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119)) |
 | Severity | Warning |
 | Library | `@vitejs/plugin-react` 6.0.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `babel` was removed from the react() options in @vitejs/plugin-react 6.0.0: babel is no longer a dependency and every transform now runs through Oxc, so the key is never read.
 
@@ -74,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 829 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 793 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 36 | It is added in a way that the source does not show completely. |
 | **Total** | **829** | |
 
 To see all 829 open checks, filter [Autonoma-AI__autonoma.csv.gz](Autonoma-AI__autonoma.csv.gz) by the outcome `Open`.
@@ -96,13 +77,13 @@ The following table lists the libraries in this project that have a rule pack.
 | `@aws-sdk/client-s3` | 3.1105.0 | 0 | 5 | 10 | 5 |
 | `@sentry/node` | 10.39.0 | 0 | 0 | 0 | 18 |
 | `playwright` | 1.62.1 | 0 | 13 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.0.1 | 1 | 9 | 0 | 2 |
+| `@vitejs/plugin-react` | 6.0.1 | 1 | 7 | 0 | 4 |
 | `ioredis` | 5.9.3 | 0 | 0 | 0 | 12 |
 | `jose` | 6.2.3 | 0 | 9 | 0 | 1 |
 | `resend` | 6.10.0 | 0 | 0 | 5 | 2 |
 | `stripe` | 20.4.1 | 0 | 0 | 0 | 5 |
 | `astro` | 7.1.3 | 0 | 4 | 0 | 0 |
-| `better-auth` | 1.6.25 | 1 | 2 | 0 | 1 |
+| `better-auth` | 1.6.25 | 0 | 2 | 0 | 2 |
 | `pg` | 8.18.0 | 0 | 2 | 1 | 1 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 3 |
 | `react-dom` | 19.2.4 | 0 | 2 | 0 | 0 |
@@ -110,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.2.0, 4.2.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.16 | 0 | 0 | 0 | 0 |
 | `zustand` | 5.0.11 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **3,972** | **829** | **306** |
+| **Total** | | **1** | **3,970** | **829** | **309** |
 
 <details>
 <summary>Results by rule (119 rules)</summary>
@@ -131,7 +112,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AWS-S3-006`](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L68-L83) | 0 | 2 | 0 | 3 |
 | [`AWS-S3-007`](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L17-L235) | 0 | 2 | 1 | 0 |
 | [`AWS-S3-008`](https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L504-L506) | 0 | 0 | 1 | 2 |
-| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 1 | 0 | 0 | 0 |
+| [`BETTER-AUTH-002`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481) | 0 | 0 | 0 | 1 |
 | [`BETTER-AUTH-003`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L38) | 0 | 1 | 0 | 0 |
 | [`BETTER-AUTH-004`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76) | 0 | 1 | 0 | 0 |
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
@@ -216,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 1 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 2 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 2 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 2 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 14 |
@@ -255,7 +236,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Autonoma-AI/autonoma.git

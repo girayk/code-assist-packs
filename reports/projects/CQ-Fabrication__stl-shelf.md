@@ -1,47 +1,30 @@
 # CQ-Fabrication/stl-shelf
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 66 of the 1,230 checks stayed open.
 
 | | |
 |---|---|
 | Project | [CQ-Fabrication/stl-shelf](https://github.com/CQ-Fabrication/stl-shelf) |
 | Commit | [`288b6ee`](https://github.com/CQ-Fabrication/stl-shelf/tree/288b6ee1e67340fc05beef57a9d7818888615179) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 448 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,232 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,230 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 1,068 | The code follows the rule |
-| Open | 65 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 1,066 | The code follows the rule |
+| Open | 66 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 98 | The rule does not concern this place or the installed version |
-| **Total** | **1,232** | |
+| **Total** | **1,230** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [CQ-Fabrication__stl-shelf.csv](CQ-Fabrication__stl-shelf.csv).
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 1 place
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.1 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,11 +32,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 65 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **65** | |
+| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
+| **Total** | **66** | |
 
 <details>
-<summary>All 65 open checks</summary>
+<summary>All 66 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -79,49 +63,50 @@ The following table groups the open checks by the reason that Code Assist record
 | 20 | `AWS-S3-005` | [src/server/services/storage.ts:352](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/storage.ts#L352) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 21 | `BETTER-AUTH-004` | [src/lib/auth.ts:107](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/lib/auth.ts#L107) | Cannot verify better-auth#betterAuth secret |
 | 22 | `DRIZZLE-008` | [src/lib/billing/order-ledger.test.ts:82](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/lib/billing/order-ledger.test.ts#L82) | Unresolved argument of drizzle-orm#sql.raw |
-| 23 | `DRIZZLE-008` | [src/server/services/tags/tag.service.test.ts:207](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/tags/tag.service.test.ts#L207) | Unresolved argument of drizzle-orm#sql.raw |
-| 24 | `RESEND-004` | [src/lib/auth.ts:58](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/lib/auth.ts#L58) | Unresolved argument of resend#Resend |
-| 25 | `RESEND-004` | [src/lib/billing/webhook-handlers.ts:308](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/lib/billing/webhook-handlers.ts#L308) | Unresolved argument of resend#Resend |
-| 26 | `RESEND-004` | [src/server/services/account-deletion-email.service.ts:12](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/account-deletion-email.service.ts#L12) | Unresolved argument of resend#Resend |
-| 27 | `RESEND-004` | [src/server/services/billing/egress.service.ts:31](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/billing/egress.service.ts#L31) | Unresolved argument of resend#Resend |
-| 28 | `RESEND-004` | [src/server/services/marketing/resend-segments.ts:124](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L124) | Unresolved argument of resend#Resend |
-| 29 | `RESEND-004` | [src/server/services/marketing/resend-segments.ts:166](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L166) | Unresolved argument of resend#Resend |
-| 30 | `RESEND-007` | [src/server/services/marketing/resend-segments.ts:53](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L53) | Cannot verify resend#Resend id, email |
-| 31 | `RESEND-008` | [src/server/services/marketing/resend-segments.ts:80](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L80) | Cannot verify resend#Resend id, email |
-| 32 | `RESEND-010` | [src/server/services/marketing/resend-segments.ts:36](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L36) | Cannot verify resend#Resend segments, topics |
-| 33 | `TQ-FORM-016` | [src/components/models/model-upload.tsx:147](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/models/model-upload.tsx#L147) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 34 | `TQ-FORM-016` | [src/components/models/model-upload.tsx:202](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/models/model-upload.tsx#L202) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 35 | `TQ-QUERY-006` | [src/hooks/use-all-tags.ts:11](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L11) | Cannot verify @tanstack/react-query#queryOptions queryKey |
-| 36 | `TQ-QUERY-006` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 37 | `TQ-QUERY-006` | [src/hooks/use-org-activity.ts:17](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-org-activity.ts#L17) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
-| 38 | `TQ-QUERY-006` | [src/hooks/use-org-tags.ts:31](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-org-tags.ts#L31) | Cannot verify @tanstack/react-query#useQuery queryKey |
-| 39 | `TQ-QUERY-012` | [src/components/model-detail/model-files-panel.tsx:35](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/model-detail/model-files-panel.tsx#L35) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 40 | `TQ-QUERY-012` | [src/components/model-detail/model-preview-card.tsx:38](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/model-detail/model-preview-card.tsx#L38) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 41 | `TQ-QUERY-012` | [src/components/models/upload-modal/upload-modal.tsx:76](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/models/upload-modal/upload-modal.tsx#L76) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 42 | `TQ-QUERY-012` | [src/components/organization/invitations-table.tsx:62](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/organization/invitations-table.tsx#L62) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 43 | `TQ-QUERY-012` | [src/components/organization/invitations-table.tsx:75](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/organization/invitations-table.tsx#L75) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 44 | `TQ-QUERY-012` | [src/components/organization/members-table.tsx:62](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/organization/members-table.tsx#L62) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 45 | `TQ-QUERY-012` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 46 | `TQ-QUERY-012` | [src/hooks/use-grace-period.ts:16](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-grace-period.ts#L16) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 47 | `TQ-QUERY-012` | [src/hooks/use-model-files.ts:44](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-model-files.ts#L44) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 48 | `TQ-QUERY-012` | [src/hooks/use-organizations.ts:14](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-organizations.ts#L14) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 49 | `TQ-QUERY-012` | [src/hooks/use-organizations.ts:33](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-organizations.ts#L33) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 50 | `TQ-QUERY-012` | [src/hooks/use-permissions.ts:29](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-permissions.ts#L29) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 51 | `TQ-QUERY-012` | [src/hooks/use-subscription.ts:8](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-subscription.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 52 | `TQ-QUERY-012` | [src/hooks/use-upload-limits.ts:32](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-upload-limits.ts#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 53 | `TQ-QUERY-012` | [src/hooks/use-usage-stats.ts:8](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-usage-stats.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 54 | `TQ-QUERY-014` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
-| 55 | `TQ-QUERY-015` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
-| 56 | `TQ-QUERY-016` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery cacheTime |
-| 57 | `TQ-QUERY-017` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
-| 58 | `TQ-QUERY-019` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 59 | `TQ-ROUTER-004` | [src/router.tsx:16](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/router.tsx#L16) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 60 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:266](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/__root.tsx#L266) | Unresolved argument of @tanstack/react-router#redirect |
-| 61 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:271](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/__root.tsx#L271) | Unresolved argument of @tanstack/react-router#redirect |
-| 62 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:275](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/__root.tsx#L275) | Unresolved argument of @tanstack/react-router#redirect |
-| 63 | `TQ-ROUTER-009` | [src/routes/organization/members.tsx:16](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/organization/members.tsx#L16) | Unresolved argument of @tanstack/react-router#notFound |
-| 64 | `TQ-ROUTER-009` | [src/routes/organization/settings.tsx:26](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/organization/settings.tsx#L26) | Unresolved argument of @tanstack/react-router#notFound |
-| 65 | `TQ-ROUTER-017` | [src/components/pricing/pricing-card.tsx:85](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/pricing/pricing-card.tsx#L85) | Cannot verify @tanstack/react-router#Link preload |
+| 23 | `DRIZZLE-008` | [src/server/services/metering/delivery-metering.ts:68](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/metering/delivery-metering.ts#L68) | Unresolved argument of drizzle-orm#sql.raw |
+| 24 | `DRIZZLE-008` | [src/server/services/tags/tag.service.test.ts:207](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/tags/tag.service.test.ts#L207) | Unresolved argument of drizzle-orm#sql.raw |
+| 25 | `RESEND-004` | [src/lib/auth.ts:58](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/lib/auth.ts#L58) | Unresolved argument of resend#Resend |
+| 26 | `RESEND-004` | [src/lib/billing/webhook-handlers.ts:308](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/lib/billing/webhook-handlers.ts#L308) | Unresolved argument of resend#Resend |
+| 27 | `RESEND-004` | [src/server/services/account-deletion-email.service.ts:12](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/account-deletion-email.service.ts#L12) | Unresolved argument of resend#Resend |
+| 28 | `RESEND-004` | [src/server/services/billing/egress.service.ts:31](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/billing/egress.service.ts#L31) | Unresolved argument of resend#Resend |
+| 29 | `RESEND-004` | [src/server/services/marketing/resend-segments.ts:124](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L124) | A condition decides whether resend#Resend runs |
+| 30 | `RESEND-004` | [src/server/services/marketing/resend-segments.ts:166](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L166) | A condition decides whether resend#Resend runs |
+| 31 | `RESEND-007` | [src/server/services/marketing/resend-segments.ts:53](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L53) | Cannot verify resend#Resend id, email |
+| 32 | `RESEND-008` | [src/server/services/marketing/resend-segments.ts:80](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L80) | Cannot verify resend#Resend id, email |
+| 33 | `RESEND-010` | [src/server/services/marketing/resend-segments.ts:36](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/server/services/marketing/resend-segments.ts#L36) | Cannot verify resend#Resend segments, topics |
+| 34 | `TQ-FORM-016` | [src/components/models/model-upload.tsx:147](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/models/model-upload.tsx#L147) | A condition decides whether @tanstack/react-form#useForm runs |
+| 35 | `TQ-FORM-016` | [src/components/models/model-upload.tsx:202](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/models/model-upload.tsx#L202) | A condition decides whether @tanstack/react-form#useForm runs |
+| 36 | `TQ-QUERY-006` | [src/hooks/use-all-tags.ts:11](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L11) | Cannot verify @tanstack/react-query#queryOptions queryKey |
+| 37 | `TQ-QUERY-006` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 38 | `TQ-QUERY-006` | [src/hooks/use-org-activity.ts:17](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-org-activity.ts#L17) | Cannot verify @tanstack/react-query#useInfiniteQuery queryKey |
+| 39 | `TQ-QUERY-006` | [src/hooks/use-org-tags.ts:31](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-org-tags.ts#L31) | Cannot verify @tanstack/react-query#useQuery queryKey |
+| 40 | `TQ-QUERY-012` | [src/components/model-detail/model-files-panel.tsx:35](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/model-detail/model-files-panel.tsx#L35) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 41 | `TQ-QUERY-012` | [src/components/model-detail/model-preview-card.tsx:38](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/model-detail/model-preview-card.tsx#L38) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 42 | `TQ-QUERY-012` | [src/components/models/upload-modal/upload-modal.tsx:76](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/models/upload-modal/upload-modal.tsx#L76) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 43 | `TQ-QUERY-012` | [src/components/organization/invitations-table.tsx:62](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/organization/invitations-table.tsx#L62) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 44 | `TQ-QUERY-012` | [src/components/organization/invitations-table.tsx:75](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/organization/invitations-table.tsx#L75) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 45 | `TQ-QUERY-012` | [src/components/organization/members-table.tsx:62](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/organization/members-table.tsx#L62) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 46 | `TQ-QUERY-012` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 47 | `TQ-QUERY-012` | [src/hooks/use-grace-period.ts:16](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-grace-period.ts#L16) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 48 | `TQ-QUERY-012` | [src/hooks/use-model-files.ts:44](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-model-files.ts#L44) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 49 | `TQ-QUERY-012` | [src/hooks/use-organizations.ts:14](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-organizations.ts#L14) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 50 | `TQ-QUERY-012` | [src/hooks/use-organizations.ts:33](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-organizations.ts#L33) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 51 | `TQ-QUERY-012` | [src/hooks/use-permissions.ts:29](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-permissions.ts#L29) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 52 | `TQ-QUERY-012` | [src/hooks/use-subscription.ts:8](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-subscription.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 53 | `TQ-QUERY-012` | [src/hooks/use-upload-limits.ts:32](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-upload-limits.ts#L32) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 54 | `TQ-QUERY-012` | [src/hooks/use-usage-stats.ts:8](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-usage-stats.ts#L8) | Cannot verify @tanstack/react-query#useQuery enabled |
+| 55 | `TQ-QUERY-014` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery onSuccess, onError, onSettled |
+| 56 | `TQ-QUERY-015` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery useErrorBoundary |
+| 57 | `TQ-QUERY-016` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery cacheTime |
+| 58 | `TQ-QUERY-017` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
+| 59 | `TQ-QUERY-019` | [src/hooks/use-all-tags.ts:24](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/hooks/use-all-tags.ts#L24) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
+| 60 | `TQ-ROUTER-004` | [src/router.tsx:16](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/router.tsx#L16) | Cannot verify @tanstack/react-router#createRouter routeTree |
+| 61 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:266](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/__root.tsx#L266) | A condition decides whether @tanstack/react-router#redirect runs |
+| 62 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:271](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/__root.tsx#L271) | A condition decides whether @tanstack/react-router#redirect runs |
+| 63 | `TQ-ROUTER-008` | [src/routes/\_\_root.tsx:275](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/__root.tsx#L275) | A condition decides whether @tanstack/react-router#redirect runs |
+| 64 | `TQ-ROUTER-009` | [src/routes/organization/members.tsx:16](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/organization/members.tsx#L16) | A condition decides whether @tanstack/react-router#notFound runs |
+| 65 | `TQ-ROUTER-009` | [src/routes/organization/settings.tsx:26](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/routes/organization/settings.tsx#L26) | A condition decides whether @tanstack/react-router#notFound runs |
+| 66 | `TQ-ROUTER-017` | [src/components/pricing/pricing-card.tsx:85](https://github.com/CQ-Fabrication/stl-shelf/blob/288b6ee1e67340fc05beef57a9d7818888615179/src/components/pricing/pricing-card.tsx#L85) | Cannot verify @tanstack/react-router#Link preload |
 
 </details>
 
@@ -131,13 +116,13 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.90.19 | 0 | 436 | 24 | 0 |
+| `@tanstack/react-query` | 5.90.19 | 0 | 434 | 24 | 0 |
 | `zod` | 4.3.5 | 0 | 226 | 0 | 0 |
 | `react` | 19.2.3 | 0 | 194 | 0 | 0 |
 | `@tanstack/react-router` | 1.153.2 | 0 | 101 | 7 | 0 |
 | `vitest` | 4.0.17 | 0 | 0 | 0 | 77 |
 | `@tanstack/react-form` | 1.27.7 | 0 | 51 | 2 | 0 |
-| `drizzle-orm` | 0.45.1 | 1 | 49 | 2 | 0 |
+| `drizzle-orm` | 0.45.1 | 0 | 49 | 3 | 0 |
 | `@aws-sdk/client-s3` | 3.971.0 | 0 | 1 | 20 | 11 |
 | `@testing-library/react` | 16.3.2 | 0 | 9 | 0 | 3 |
 | `resend` | 6.8.0 | 0 | 0 | 9 | 0 |
@@ -146,7 +131,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **1,068** | **65** | **98** |
+| **Total** | | **0** | **1,066** | **66** | **98** |
 
 <details>
 <summary>Results by rule (65 rules)</summary>
@@ -163,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BETTER-AUTH-005`](https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 31 | 0 | 0 |
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 18 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 1 | 0 | 2 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 3 | 0 |
 | [`REACT-003`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29) | 0 | 2 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 3 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 1 | 0 | 0 |
@@ -186,7 +171,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-003`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/useSuspenseQuery.ts#L73-L95) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 3 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 48 | 4 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 5 | 0 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 3 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 32 | 15 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 51 | 1 | 0 |
@@ -236,7 +221,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CQ-Fabrication/stl-shelf.git

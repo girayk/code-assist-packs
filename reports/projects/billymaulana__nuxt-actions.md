@@ -6,8 +6,8 @@ The scan reported no problems. 30 of the 394 checks stayed open.
 |---|---|
 | Project | [billymaulana/nuxt-actions](https://github.com/billymaulana/nuxt-actions), "Type-safe server actions for Nuxt with Zod, Valibot, or ArkType validation, middleware, caching, streaming, and optimistic updates" |
 | Commit | [`9b9ea46`](https://github.com/billymaulana/nuxt-actions/tree/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 234 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **30** | |
 
 <details>
@@ -42,8 +43,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `NUXT-002` | [src/runtime/composables/useActionQuery.ts:104](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useActionQuery.ts#L104) | Unresolved argument of #app#useAsyncData |
 | 2 | `NUXT-002` | [src/runtime/composables/useInfiniteActionQuery.ts:124](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useInfiniteActionQuery.ts#L124) | Unresolved argument of #app#useAsyncData |
-| 3 | `VUE-008` | [src/runtime/composables/useActionQuery.ts:127](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useActionQuery.ts#L127) | Unresolved argument of vue#watch |
-| 4 | `VUE-008` | [src/runtime/composables/useInfiniteActionQuery.ts:163](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useInfiniteActionQuery.ts#L163) | Unresolved argument of vue#watch |
+| 3 | `VUE-008` | [src/runtime/composables/useActionQuery.ts:127](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useActionQuery.ts#L127) | A condition decides whether vue#watch runs |
+| 4 | `VUE-008` | [src/runtime/composables/useInfiniteActionQuery.ts:163](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useInfiniteActionQuery.ts#L163) | A condition decides whether vue#watch runs |
 | 5 | `VUE-010` | [src/runtime/composables/useAction.ts:325](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useAction.ts#L325) | Unresolved argument of vue#readonly |
 | 6 | `VUE-010` | [src/runtime/composables/useAction.ts:326](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useAction.ts#L326) | Unresolved argument of vue#readonly |
 | 7 | `VUE-010` | [src/runtime/composables/useAction.ts:327](https://github.com/billymaulana/nuxt-actions/blob/9b9ea46530d9a6b32c27da4c98fd9f5d4ce11058/src/runtime/composables/useAction.ts#L327) | Unresolved argument of vue#readonly |
@@ -122,7 +123,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/billymaulana/nuxt-actions.git

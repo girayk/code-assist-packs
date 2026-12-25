@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 602 checks stayed open.
 |---|---|
 | Project | [Fakhripm/lptest-prime-nestjs](https://github.com/Fakhripm/lptest-prime-nestjs), "A production-ready NestJS boilerplate with authentication, TypeORM, Swagger and more." |
 | Commit | [`8a62d5b`](https://github.com/Fakhripm/lptest-prime-nestjs/tree/8a62d5b55036ff7cc4468704d77d0eaf64dcac33) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 88 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **20** | |
 
 <details>
@@ -41,13 +42,13 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `NEST-JWT-001` | [src/auth/auth.service.ts:87](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/auth/auth.service.ts#L87) | Unresolved payload or options |
-| 2 | `NEST-OAS-006` | [src/main.ts:65](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/main.ts#L65) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 2 | `NEST-OAS-006` | [src/main.ts:65](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/main.ts#L65) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 3 | `NEST-PASSPORT-001` | [src/auth/strategy/jwt.strategy.ts:14](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/auth/strategy/jwt.strategy.ts#L14) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 4 | `NEST-PIPE-002` | [src/main.ts:46](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/main.ts#L46) | Unproven argument context |
 | 5 | `NEST-REFLECTOR-001` | [src/auth/strategy/roles.guard.ts:11](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/auth/strategy/roles.guard.ts#L11) | Unresolved argument of @nestjs/core#Reflector |
 | 6 | `NEST-REFLECTOR-001` | [src/organizations/organization.guard.ts:41](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/organizations/organization.guard.ts#L41) | Unresolved argument of @nestjs/core#Reflector |
 | 7 | `PINO-003` | [src/logger/pino.ts:40](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/logger/pino.ts#L40) | Cannot verify pino#default transport |
-| 8 | `PINO-006` | [src/logger/pino.ts:22](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/logger/pino.ts#L22) | Cannot verify pino#default.transport targets |
+| 8 | `PINO-006` | [src/logger/pino.ts:22](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/logger/pino.ts#L22) | A condition decides whether pino#default.transport runs |
 | 9 | `PINO-011` | [src/logger/pino.ts:40](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/logger/pino.ts#L40) | Cannot verify pino#default redact.paths |
 | 10 | `TYPEORM-007` | [src/auth/refresh-token.service.ts:108](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/auth/refresh-token.service.ts#L108) | Cannot verify typeorm#Repository where |
 | 11 | `TYPEORM-007` | [src/organizations/organization.guard.ts:55](https://github.com/Fakhripm/lptest-prime-nestjs/blob/8a62d5b55036ff7cc4468704d77d0eaf64dcac33/src/organizations/organization.guard.ts#L55) | Cannot verify typeorm#Repository where |
@@ -173,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Fakhripm/lptest-prime-nestjs.git

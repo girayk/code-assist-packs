@@ -1,13 +1,13 @@
 # processfocus/processfocus
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported 3 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [processfocus/processfocus](https://github.com/processfocus/processfocus) |
 | Commit | [`2c669c8`](https://github.com/processfocus/processfocus/tree/2c669c8b294e184b8ed75ced539f1e3e6ccf4b5c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,067 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [processfocus__processfocus.csv.gz](processfocus__proce
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.6 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 1, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -56,7 +56,7 @@ Every check is listed in [processfocus__processfocus.csv.gz](processfocus__proce
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -76,13 +76,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 357 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 131 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 113 | Another function builds it. |
+| A value cannot be read with certainty | 97 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 88 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 66 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 37 | It is added in a way that the source does not show completely. |
 | The code may not run | 36 | It depends on a condition that the source does not settle. |
+| An export or result cannot be read | 33 | Another function builds it. |
 | The call cannot be followed | 31 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **745** | |
 
 The scan also recorded these project-wide gaps:
@@ -235,7 +235,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/processfocus/processfocus.git

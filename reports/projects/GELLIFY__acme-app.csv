@@ -4,7 +4,7 @@ better-auth,BETTER-AUTH-004,Passed,src/libs/better-auth/auth.ts,21,
 better-auth,BETTER-AUTH-005,Not applicable,src/libs/better-auth/auth.ts,21,
 date-fns,DATEFNS-008,Open,src/components/auth/account/api-key-management.tsx,298,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Open,src/components/auth/admin/columns.tsx,118,Unresolved argument of date-fns#format
-date-fns,DATEFNS-015,Open,src/components/auth/account/api-key-management.tsx,305,Unresolved argument of date-fns#formatDistanceToNow
+date-fns,DATEFNS-015,Open,src/components/auth/account/api-key-management.tsx,305,A condition decides whether date-fns#formatDistanceToNow runs
 drizzle-orm,DRIZZLE-004,Passed,src/server/db/schema/auth-schema.ts,235,
 drizzle-orm,DRIZZLE-004,Passed,src/server/db/schema/auth-schema.ts,244,
 drizzle-orm,DRIZZLE-004,Passed,src/server/db/schema/auth-schema.ts,251,
@@ -1133,6 +1133,8 @@ pg,PG-005,Passed,scripts/provision-db.ts,34,
 pg,PG-005,Passed,scripts/provision-db.ts,40,
 pg,PG-005,Passed,scripts/provision-db.ts,53,
 pg,PG-006,Passed,scripts/provision-db.ts,34,
+pg,PG-006,Open,scripts/provision-db.ts,40,Unresolved argument of pg#Pool
+pg,PG-006,Open,scripts/provision-db.ts,53,Unresolved argument of pg#Pool
 pg,PG-008,Not applicable,scripts/provision-db.ts,34,
 pg,PG-008,Open,scripts/provision-db.ts,40,Cannot verify pg#Pool text
 pg,PG-008,Open,scripts/provision-db.ts,53,Cannot verify pg#Pool text
@@ -1537,7 +1539,7 @@ zod,ZOD-056,Passed,src/components/auth/backup-code-form.tsx,20,
 zod,ZOD-056,Passed,src/components/auth/backup-code-form.tsx,21,
 zod,ZOD-056,Passed,src/components/auth/organization/create-organization-form.tsx,27,
 zod,ZOD-056,Passed,src/components/auth/organization/create-organization-form.tsx,28,
-zod,ZOD-056,Open,src/components/auth/organization/create-organization-form.tsx,204,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/components/auth/organization/create-organization-form.tsx,204,A condition decides whether zod#string runs
 zod,ZOD-056,Passed,src/components/auth/organization/members/invite-member-dialog.tsx,37,
 zod,ZOD-056,Passed,src/components/auth/organization/organization-name.tsx,27,
 zod,ZOD-056,Passed,src/components/auth/reset-password-form.tsx,20,
@@ -1570,5 +1572,3 @@ zod,ZOD-056,Passed,src/shared/validators/telemetry.schema.ts,8,
 zod,ZOD-056,Passed,src/shared/validators/telemetry.schema.ts,12,
 zod,ZOD-056,Passed,src/shared/validators/telemetry.schema.ts,14,
 zod,ZOD-056,Passed,src/shared/validators/telemetry.schema.ts,15,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

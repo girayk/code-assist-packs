@@ -6,8 +6,8 @@ The scan reported no problems. 92 of the 854 checks stayed open.
 |---|---|
 | Project | [AhmedElshenawy0/wonder2](https://github.com/AhmedElshenawy0/wonder2) |
 | Commit | [`e88cb30`](https://github.com/AhmedElshenawy0/wonder2/tree/e88cb3088be49385902c5948a3df5ca4d9b13d6f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 108 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 24 | Another function builds it. |
 | The call cannot be followed | 20 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | The code may not run | 2 | It depends on a condition that the source does not settle. |
 | **Total** | **92** | |
 
@@ -43,9 +44,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [app/store/api-calls/productApis.ts:67](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/app/store/api-calls/productApis.ts#L67) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-009` | [app/store/api-calls/productApis.ts:67](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/app/store/api-calls/productApis.ts#L67) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 3 | `AXIOS-012` | [app/store/api-calls/productApis.ts:67](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/app/store/api-calls/productApis.ts#L67) | Cannot verify axios#default.get validateStatus |
+| 1 | `AXIOS-006` | [app/store/api-calls/productApis.ts:67](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/app/store/api-calls/productApis.ts#L67) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-009` | [app/store/api-calls/productApis.ts:67](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/app/store/api-calls/productApis.ts#L67) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-012` | [app/store/api-calls/productApis.ts:67](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/app/store/api-calls/productApis.ts#L67) | A condition decides whether axios#default.get runs |
 | 4 | `JWT-002` | [utils/generateToken.ts:9](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/utils/generateToken.ts#L9) | Unresolved argument of jsonwebtoken#default.sign |
 | 5 | `JWT-002` | [utils/mail.ts:25](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/utils/mail.ts#L25) | Unresolved argument of jsonwebtoken#default.sign |
 | 6 | `JWT-003` | [app/api/verify-email/route.ts:19](https://github.com/AhmedElshenawy0/wonder2/blob/e88cb3088be49385902c5948a3df5ca4d9b13d6f/app/api/verify-email/route.ts#L19) | Unresolved argument of jsonwebtoken#default.verify |
@@ -270,7 +271,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AhmedElshenawy0/wonder2.git

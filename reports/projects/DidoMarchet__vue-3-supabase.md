@@ -6,8 +6,8 @@ No rule applied to this repository, so it says nothing about the rules. The sect
 |---|---|
 | Project | [DidoMarchet/vue-3-supabase](https://github.com/DidoMarchet/vue-3-supabase), "Simple Vue 3 wrap for Supabase.js Client (v2) build with Vitejs" |
 | Commit | [`8a32f04`](https://github.com/DidoMarchet/vue-3-supabase/tree/8a32f049b629f891a15a532fecfb6c9936ef1a2d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5 JavaScript and TypeScript files, not counting type declarations |
 
 ## Not covered
@@ -25,7 +25,7 @@ No rule applied to this repository, so it says nothing about the rules. The sect
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DidoMarchet/vue-3-supabase.git

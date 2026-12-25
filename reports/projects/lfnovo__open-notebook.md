@@ -1,26 +1,26 @@
 # lfnovo/open-notebook
 
-The scan reported no problems. 80 of the 3,331 checks stayed open.
+The scan reported no problems. 80 of the 3,317 checks stayed open.
 
 | | |
 |---|---|
 | Project | [lfnovo/open-notebook](https://github.com/lfnovo/open-notebook) |
 | Commit | [`f8a0c67`](https://github.com/lfnovo/open-notebook/tree/f8a0c6765345bfaf3fd29d48c6b357d961f94e15) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 298 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,331 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,317 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,050 | The code follows the rule |
+| Passed | 2,036 | The code follows the rule |
 | Open | 80 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,201 | The rule does not concern this place or the installed version |
-| **Total** | **3,331** | |
+| **Total** | **3,317** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 5 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **80** | |
 
 <details>
@@ -50,8 +51,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 6 | `DATEFNS-015` | [frontend/src/app/(dashboard)/notebooks/components/NotesColumn.tsx:183](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/app/%28dashboard%29/notebooks/components/NotesColumn.tsx#L183) | Unresolved argument of date-fns#formatDistanceToNow |
 | 7 | `DATEFNS-015` | [frontend/src/app/(dashboard)/sources/page.tsx:404](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/app/%28dashboard%29/sources/page.tsx#L404) | Unresolved argument of date-fns#formatDistanceToNow |
 | 8 | `DATEFNS-015` | [frontend/src/app/(dashboard)/sources/page.tsx:410](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/app/%28dashboard%29/sources/page.tsx#L410) | Unresolved argument of date-fns#formatDistanceToNow |
-| 9 | `DATEFNS-015` | [frontend/src/components/podcasts/EpisodeCard.tsx:246](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/components/podcasts/EpisodeCard.tsx#L246) | Unresolved argument of date-fns#formatDistanceToNow |
-| 10 | `DATEFNS-015` | [frontend/src/components/sources/SessionManager.tsx:228](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/components/sources/SessionManager.tsx#L228) | Unresolved argument of date-fns#formatDistanceToNow |
+| 9 | `DATEFNS-015` | [frontend/src/components/podcasts/EpisodeCard.tsx:246](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/components/podcasts/EpisodeCard.tsx#L246) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 10 | `DATEFNS-015` | [frontend/src/components/sources/SessionManager.tsx:228](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/components/sources/SessionManager.tsx#L228) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 11 | `DATEFNS-015` | [frontend/src/components/sources/SourceDetailContent.tsx:811](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/components/sources/SourceDetailContent.tsx#L811) | Unresolved argument of date-fns#formatDistanceToNow |
 | 12 | `DATEFNS-015` | [frontend/src/components/sources/SourceDetailContent.tsx:823](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/components/sources/SourceDetailContent.tsx#L823) | Unresolved argument of date-fns#formatDistanceToNow |
 | 13 | `NEXT-HANDLER-001` | [frontend/src/app/api/chat/execute/stream/route.ts:8](https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/frontend/src/app/api/chat/execute/stream/route.ts#L8) | Unresolved result for POST |
@@ -139,18 +140,18 @@ The following table lists the libraries in this project that have a rule pack.
 | `axios` | 1.21.0 | 0 | 104 | 0 | 1 |
 | `react-hook-form` | 7.91.0 | 0 | 91 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 56 | 0 | 0 |
-| `i18next` | 27.1.1 | 0 | 23 | 0 | 0 |
 | `date-fns` | 4.4.0 | 0 | 2 | 12 | 0 |
 | `zustand` | 5.1.0 | 0 | 13 | 0 | 0 |
 | `react-i18next` | 18.0.1 | 0 | 6 | 4 | 0 |
+| `i18next` | 27.1.1 | 0 | 9 | 0 | 0 |
 | `@vitejs/plugin-react` | 4.7.0 | 0 | 0 | 0 | 7 |
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `vite` | 7.3.7 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,050** | **80** | **1,201** |
+| **Total** | | **0** | **2,036** | **80** | **1,201** |
 
 <details>
-<summary>Results by rule (105 rules)</summary>
+<summary>Results by rule (104 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -163,7 +164,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 14 | 0 | 0 |
 | [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 6 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 472 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 19 | 0 | 0 |
@@ -277,7 +277,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/lfnovo/open-notebook.git

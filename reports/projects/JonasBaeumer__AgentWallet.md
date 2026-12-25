@@ -6,8 +6,8 @@ The scan reported no problems. 5 of the 155 checks stayed open.
 |---|---|
 | Project | [JonasBaeumer/AgentWallet](https://github.com/JonasBaeumer/AgentWallet) |
 | Commit | [`d0bfe0b`](https://github.com/JonasBaeumer/AgentWallet/tree/d0bfe0bc2d758aceefa58d45c531274600d0e39a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 130 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **5** | |
 
 <details>
@@ -44,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `FASTIFY-016` | [src/app.ts:80](https://github.com/JonasBaeumer/AgentWallet/blob/d0bfe0bc2d758aceefa58d45c531274600d0e39a/src/app.ts#L80) | Cannot verify fastify#default bodyLimit |
 | 3 | `FASTIFY-021` | [src/app.ts:80](https://github.com/JonasBaeumer/AgentWallet/blob/d0bfe0bc2d758aceefa58d45c531274600d0e39a/src/app.ts#L80) | Cannot verify fastify#default schema.body |
 | 4 | `PINO-003` | [src/config/logger.ts:5](https://github.com/JonasBaeumer/AgentWallet/blob/d0bfe0bc2d758aceefa58d45c531274600d0e39a/src/config/logger.ts#L5) | Cannot verify pino#default transport |
-| 5 | `PINO-006` | [src/config/logger.ts:17](https://github.com/JonasBaeumer/AgentWallet/blob/d0bfe0bc2d758aceefa58d45c531274600d0e39a/src/config/logger.ts#L17) | Cannot verify pino#default.transport targets |
+| 5 | `PINO-006` | [src/config/logger.ts:17](https://github.com/JonasBaeumer/AgentWallet/blob/d0bfe0bc2d758aceefa58d45c531274600d0e39a/src/config/logger.ts#L17) | A condition decides whether pino#default.transport runs |
 
 </details>
 
@@ -135,7 +136,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/JonasBaeumer/AgentWallet.git

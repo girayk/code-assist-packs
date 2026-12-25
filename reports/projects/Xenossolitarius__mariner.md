@@ -6,8 +6,8 @@ The scan reported no problems. 46 of the 6,616 checks stayed open.
 |---|---|
 | Project | [Xenossolitarius/mariner](https://github.com/Xenossolitarius/mariner), "Mariner microfrontend framework monorepo" |
 | Commit | [`e451e38`](https://github.com/Xenossolitarius/mariner/tree/e451e38a8fa07c8ba8ef254add60f10ad7a087e4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 977 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **46** | |
 
 <details>
@@ -44,26 +45,26 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `EXPRESS-004` | [packages/mariner/src/express/index.test.ts:128](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/express/index.test.ts#L128) | Unresolved argument of express#default |
 | 3 | `EXPRESS-004` | [packages/mariner/src/express/index.test.ts:500](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/express/index.test.ts#L500) | Unresolved argument of express#default |
 | 4 | `EXPRESS-022` | [packages/mariner/e2e/express-entry.ts:143](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/e2e/express-entry.ts#L143) | Unresolved argument of express#default |
-| 5 | `REACT-001` | [packages/mariner/src/helm/react-router.test.ts:147](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react-router.test.ts#L147) | Unresolved argument of react#createElement |
-| 6 | `REACT-001` | [packages/mariner/src/helm/react.test.ts:40](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react.test.ts#L40) | Unresolved argument of react#createElement |
-| 7 | `REACT-001` | [packages/mariner/src/helm/react.test.ts:104](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react.test.ts#L104) | Unresolved argument of react#createElement |
-| 8 | `REACT-001` | [packages/mariner/src/helm/tanstack-router.test.ts:107](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/tanstack-router.test.ts#L107) | Unresolved argument of react#createElement |
-| 9 | `REACT-001` | [packages/mariner/src/next/elements.ts:89](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/next/elements.ts#L89) | Unresolved argument of react#createElement |
-| 10 | `REACT-001` | [packages/mariner/src/next/elements.ts:116](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/next/elements.ts#L116) | Unresolved argument of react#createElement |
-| 11 | `REACT-001` | [packages/mariner/src/next/elements.ts:117](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/next/elements.ts#L117) | Unresolved argument of react#createElement |
+| 5 | `REACT-001` | [packages/mariner/src/helm/react-router.test.ts:147](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react-router.test.ts#L147) | A condition decides whether react#createElement runs |
+| 6 | `REACT-001` | [packages/mariner/src/helm/react.test.ts:40](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react.test.ts#L40) | A condition decides whether react#createElement runs |
+| 7 | `REACT-001` | [packages/mariner/src/helm/react.test.ts:104](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react.test.ts#L104) | A condition decides whether react#createElement runs |
+| 8 | `REACT-001` | [packages/mariner/src/helm/tanstack-router.test.ts:107](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/tanstack-router.test.ts#L107) | A condition decides whether react#createElement runs |
+| 9 | `REACT-001` | [packages/mariner/src/next/elements.ts:89](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/next/elements.ts#L89) | A condition decides whether react#createElement runs |
+| 10 | `REACT-001` | [packages/mariner/src/next/elements.ts:116](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/next/elements.ts#L116) | A condition decides whether react#createElement runs |
+| 11 | `REACT-001` | [packages/mariner/src/next/elements.ts:117](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/next/elements.ts#L117) | A condition decides whether react#createElement runs |
 | 12 | `REACT-005` | [packages/mariner/src/navigator/react-server.test.ts:150](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/navigator/react-server.test.ts#L150) | Unresolved argument of react#useContext |
 | 13 | `REACT-013` | [packages/mariner/src/helm/react.ts:170](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react.ts#L170) | Unresolved argument of react#useSyncExternalStore |
 | 14 | `REACT-013` | [packages/mariner/src/lighthouse/react.ts:93](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/lighthouse/react.ts#L93) | Unresolved argument of react#useSyncExternalStore |
 | 15 | `REACT-014` | [packages/mariner/src/helm/react.ts:170](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react.ts#L170) | Unresolved argument of react#useSyncExternalStore |
 | 16 | `REACT-014` | [packages/mariner/src/lighthouse/react.ts:93](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/lighthouse/react.ts#L93) | Unresolved argument of react#useSyncExternalStore |
 | 17 | `REACT-DOM-001` | [packages/mariner/src/helm/react-router.ts:76](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react-router.ts#L76) | Unresolved argument of react-dom/client#createRoot |
-| 18 | `REACT-ROUTER-008` | [packages/mariner/src/helm/react-router-form.fixture.ts:26](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react-router-form.fixture.ts#L26) | Unresolved argument of react-router#redirect |
-| 19 | `REACT-ROUTER-009` | [packages/mariner/src/helm/react-router-form.fixture.ts:26](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react-router-form.fixture.ts#L26) | Unresolved argument of react-router#data |
+| 18 | `REACT-ROUTER-008` | [packages/mariner/src/helm/react-router-form.fixture.ts:26](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react-router-form.fixture.ts#L26) | A condition decides whether react-router#redirect runs |
+| 19 | `REACT-ROUTER-009` | [packages/mariner/src/helm/react-router-form.fixture.ts:26](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/react-router-form.fixture.ts#L26) | A condition decides whether react-router#data runs |
 | 20 | `REACT-ROUTER-010` | [playground/orders/src/App.tsx:9](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/playground/orders/src/App.tsx#L9) | Cannot verify react-router#RouterProvider router |
 | 21 | `SVELTE-006` | [packages/mariner/src/lighthouse/svelte.test.ts:171](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/lighthouse/svelte.test.ts#L171) | Cannot verify svelte#mount target, anchor, renderer |
-| 22 | `SVELTE-008` | [packages/mariner/src/navigator/svelte.ts:111](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/navigator/svelte.ts#L111) | Unresolved argument of svelte#unmount |
-| 23 | `SVELTE-008` | [packages/mariner/src/navigator/svelte.ts:160](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/navigator/svelte.ts#L160) | Unresolved argument of svelte#unmount |
-| 24 | `SVELTE-008` | [packages/mariner/src/navigator/svelte.ts:212](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/navigator/svelte.ts#L212) | Unresolved argument of svelte#unmount |
+| 22 | `SVELTE-008` | [packages/mariner/src/navigator/svelte.ts:111](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/navigator/svelte.ts#L111) | A condition decides whether svelte#unmount runs |
+| 23 | `SVELTE-008` | [packages/mariner/src/navigator/svelte.ts:160](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/navigator/svelte.ts#L160) | A condition decides whether svelte#unmount runs |
+| 24 | `SVELTE-008` | [packages/mariner/src/navigator/svelte.ts:212](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/navigator/svelte.ts#L212) | A condition decides whether svelte#unmount runs |
 | 25 | `TQ-ROUTER-001` | [packages/mariner/src/helm/tanstack-router.test.ts:75](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/tanstack-router.test.ts#L75) | Unresolved argument of @tanstack/react-router#createRoute |
 | 26 | `TQ-ROUTER-001` | [packages/mariner/src/helm/tanstack-router.test.ts:76](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/tanstack-router.test.ts#L76) | Unresolved argument of @tanstack/react-router#createRoute |
 | 27 | `TQ-ROUTER-004` | [packages/mariner/src/helm/tanstack-router-server.ts:161](https://github.com/Xenossolitarius/mariner/blob/e451e38a8fa07c8ba8ef254add60f10ad7a087e4/packages/mariner/src/helm/tanstack-router-server.ts#L161) | Cannot verify @tanstack/react-router#createRouter routeTree |
@@ -213,7 +214,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Xenossolitarius/mariner.git

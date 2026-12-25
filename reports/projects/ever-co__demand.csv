@@ -2,11 +2,11 @@ library,rule,outcome,file,line,reason
 @apollo/server,APOLLO-001,Not applicable,packages/core/package.json,1,
 axios,AXIOS-003,Passed,packages/core/src/services/geo-locations/GeoLocationsService.ts,59,
 axios,AXIOS-003,Passed,packages/core/src/services/geo-locations/GeoLocationsService.ts,97,
-axios,AXIOS-006,Open,packages/core/src/services/geo-locations/GeoLocationsService.ts,97,"Cannot verify axios#default.get baseUrl, withXsrfToken"
+axios,AXIOS-006,Open,packages/core/src/services/geo-locations/GeoLocationsService.ts,97,A condition decides whether axios#default.get runs
 axios,AXIOS-007,Passed,packages/core/src/services/geo-locations/GeoLocationsService.ts,59,
-axios,AXIOS-009,Open,packages/core/src/services/geo-locations/GeoLocationsService.ts,97,"Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-009,Open,packages/core/src/services/geo-locations/GeoLocationsService.ts,97,A condition decides whether axios#default.get runs
 axios,AXIOS-010,Passed,packages/core/src/services/geo-locations/GeoLocationsService.ts,59,
-axios,AXIOS-012,Open,packages/core/src/services/geo-locations/GeoLocationsService.ts,97,Cannot verify axios#default.get validateStatus
+axios,AXIOS-012,Open,packages/core/src/services/geo-locations/GeoLocationsService.ts,97,A condition decides whether axios#default.get runs
 axios,AXIOS-013,Not applicable,packages/core/src/services/geo-locations/GeoLocationsService.ts,59,
 cors,CORS-001,Passed,packages/core/package.json,1,
 cors,CORS-002,Passed,packages/core/src/services/services.app.ts,411,
@@ -72,7 +72,6 @@ helmet,HELMET-017,Not applicable,packages/core/src/nest-bootstrap.ts,68,
 helmet,HELMET-017,Not applicable,packages/core/src/nest-bootstrap.ts,69,
 i18next,I18NEXT-006,Passed,packages/shop-mobile-expo/package.json,1,
 i18next,I18NEXT-015,Passed,packages/shop-mobile-expo/src/i18n/index.ts,106,
-i18next,I18NEXT-015,Passed,packages/shop-mobile-expo/src/store/store.test.ts,183,
 jsonwebtoken,JWT-001,Passed,packages/core/src/services/auth/AuthService.ts,256,
 jsonwebtoken,JWT-001,Passed,packages/core/src/services/auth/AuthenticationService.ts,26,
 jsonwebtoken,JWT-001,Open,packages/core/src/tenant/tenant-resolver.spec.ts,35,Unresolved argument of jsonwebtoken#default.sign
@@ -164,7 +163,7 @@ mongoose,MONGOOSE-012,Passed,packages/core/src/services/services.app.ts,163,
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/core/src/tenant/tenant-context.ts,62,Unresolved argument of node:async_hooks#AsyncLocalStorage
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/core/src/tenant/tenant-context.ts,67,Unresolved argument of node:async_hooks#AsyncLocalStorage
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/core/src/tenant/tenant-context.ts,78,Unresolved argument of node:async_hooks#AsyncLocalStorage
-@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/core/src/tenant/tenant-context.ts,133,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/core/src/tenant/tenant-context.ts,133,A condition decides whether node:async_hooks#AsyncLocalStorage runs
 @nestjs/cqrs,NEST-CQRS-003,Passed,packages/core/src/services/users/UserCommandService.ts,65,
 @nestjs/cqrs,NEST-CQRS-004,Open,packages/core/src/services/users/UserCommandService.ts,51,Unresolved argument of @nestjs/cqrs#CommandBus
 @nestjs/graphql,NEST-GQL-004,Passed,packages/core/src/graphql/carriers/carrier.resolver.ts,182,
@@ -205,8 +204,8 @@ passport,PASSPORT-002,Passed,packages/core/src/services/services.app.ts,681,
 passport,PASSPORT-002,Passed,packages/core/src/services/services.app.ts,688,
 passport,PASSPORT-002,Passed,packages/core/src/services/services.app.ts,712,
 passport,PASSPORT-002,Passed,packages/core/src/services/services.app.ts,717,
-passport,PASSPORT-003,Open,packages/core/src/services/services.app.ts,318,Unresolved argument of passport#default.use
-passport,PASSPORT-003,Open,packages/core/src/services/services.app.ts,324,Unresolved argument of passport#default.use
+passport,PASSPORT-003,Open,packages/core/src/services/services.app.ts,318,A condition decides whether passport#default.use runs
+passport,PASSPORT-003,Open,packages/core/src/services/services.app.ts,324,A condition decides whether passport#default.use runs
 passport,PASSPORT-004,Passed,packages/core/src/services/services.app.ts,681,
 passport,PASSPORT-004,Passed,packages/core/src/services/services.app.ts,688,
 passport,PASSPORT-004,Passed,packages/core/src/services/services.app.ts,712,
@@ -225,7 +224,7 @@ react,REACT-001,Passed,packages/shop-mobile-expo/jest.setup.ts,72,
 react,REACT-001,Open,packages/shop-mobile-expo/src/components/HtmlView.web.tsx,11,Unresolved argument of react#default.createElement
 react,REACT-001,Passed,packages/shop-mobile-expo/src/test/drawerMock.tsx,35,
 react,REACT-001,Passed,packages/shop-mobile-expo/src/test/drawerMock.tsx,38,
-react,REACT-001,Open,packages/shop-mobile-expo/src/test/drawerMock.tsx,40,Unresolved argument of react#createElement
+react,REACT-001,Open,packages/shop-mobile-expo/src/test/drawerMock.tsx,40,A condition decides whether react#createElement runs
 react,REACT-001,Passed,packages/shop-mobile-expo/src/test/drawerMock.tsx,51,
 react,REACT-005,Passed,packages/shop-mobile-expo/src/services/container.tsx,93,
 react,REACT-005,Passed,packages/shop-web-gatsby/src/Context/Context.test.tsx,69,
@@ -406,9 +405,9 @@ rxjs,RXJS-006,Passed,packages/admin-web-angular/src/app/pages/+products/+categor
 rxjs,RXJS-006,Passed,packages/admin-web-angular/src/app/pages/+products/products.component.ts,84,
 rxjs,RXJS-006,Passed,packages/admin-web-angular/src/app/pages/+products/products.component.ts,108,
 rxjs,RXJS-006,Passed,packages/admin-web-angular/src/app/pages/+settings/tenant/tenant-settings.component.ts,140,
-rxjs,RXJS-006,Open,packages/admin-web-angular/src/app/pages/+setup/+merchants/components/products/products.component.ts,130,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,packages/admin-web-angular/src/app/pages/+setup/+merchants/components/products/products.component.ts,130,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,packages/admin-web-angular/src/app/pages/+warehouses/+warehouse/+warehouse-products-view/warehouse-products-view.component.ts,68,
-rxjs,RXJS-006,Open,packages/admin-web-angular/src/app/pages/+warehouses/+warehouse/products-table/products-table.component.ts,109,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,packages/admin-web-angular/src/app/pages/+warehouses/+warehouse/products-table/products-table.component.ts,109,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,packages/carrier-mobile-ionic/src/pages/login/login.ts,45,
 rxjs,RXJS-006,Passed,packages/carrier-mobile-ionic/src/pages/main/delivery/delivery.ts,70,
 rxjs,RXJS-006,Passed,packages/carrier-mobile-ionic/src/pages/main/drive-to-warehouse/drive-to-warehouse.ts,171,
@@ -440,13 +439,13 @@ rxjs,RXJS-006,Passed,packages/shop-mobile-expo/src/rpc/router.test.ts,188,
 rxjs,RXJS-006,Passed,packages/shop-mobile-expo/src/rpc/router.test.ts,218,
 rxjs,RXJS-006,Passed,packages/shop-mobile-expo/src/screens/InviteByCodeScreen.tsx,79,
 rxjs,RXJS-006,Passed,packages/shop-mobile-expo/src/screens/InviteByLocationScreen.tsx,136,
-rxjs,RXJS-006,Open,packages/shop-mobile-expo/src/screens/MerchantsScreen.tsx,39,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,packages/shop-mobile-expo/src/screens/MerchantsScreen.tsx,39,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,packages/shop-mobile-expo/src/screens/MerchantsScreen.tsx,81,
-rxjs,RXJS-006,Open,packages/shop-mobile-expo/src/screens/ProductsScreen.tsx,112,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,packages/shop-mobile-expo/src/screens/ProductsScreen.tsx,112,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,packages/shop-mobile-expo/src/services/bootstrap.ts,117,
 rxjs,RXJS-006,Passed,packages/shop-mobile-ionic/src/app/pages/+merchants/merchants.page.ts,78,
-rxjs,RXJS-006,Open,packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts,349,Unresolved argument of rxjs#firstValueFrom
-rxjs,RXJS-006,Open,packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts,502,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts,349,A condition decides whether rxjs#firstValueFrom runs
+rxjs,RXJS-006,Open,packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts,502,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,packages/shop-mobile-ionic/src/app/services/graphql-services.spec.ts,82,
 rxjs,RXJS-006,Passed,packages/shop-mobile-ionic/src/app/services/graphql-services.spec.ts,97,
 rxjs,RXJS-006,Passed,packages/shop-mobile-ionic/src/app/services/graphql-services.spec.ts,116,
@@ -463,7 +462,7 @@ rxjs,RXJS-008,Passed,packages/carrier-mobile-ionic/src/pages/order-flow.spec.ts,
 rxjs,RXJS-008,Passed,packages/carrier-mobile-ionic/src/pages/order-flow.spec.ts,310,
 rxjs,RXJS-008,Passed,packages/carrier-mobile-ionic/src/services/store.service.spec.ts,86,
 rxjs,RXJS-008,Open,packages/common-angular/src/lib/router/ObservableResponseSubscriber.ts,44,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,packages/core/src/@pyro/io/listener/handler/observable.ts,55,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,packages/core/src/@pyro/io/listener/handler/observable.ts,55,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,packages/core/src/services/carriers/CarriersOrdersService.ts,445,
 rxjs,RXJS-008,Passed,packages/core/src/services/users/UsersProductsService.ts,61,
 rxjs,RXJS-008,Passed,packages/core/src/services/users/UsersService.ts,194,
@@ -743,7 +742,7 @@ rxjs,RXJS-011,Failed,packages/shop-web-angular/src/app/services/geo-location-pro
 rxjs,RXJS-011,Failed,packages/shop-web-angular/src/app/services/geo-location-products.ts,5,
 rxjs,RXJS-011,Failed,packages/shop-web-angular/src/app/services/store.ts,4,
 rxjs,RXJS-011,Failed,packages/shop-web-angular/src/app/toolbar/toolbar.component.ts,16,
-socket.io,SOCKETIO-004,Open,packages/core/src/services/services.app.ts,619,Unresolved argument of socket.io#Server
+socket.io,SOCKETIO-004,Open,packages/core/src/services/services.app.ts,619,A condition decides whether socket.io#Server runs
 socket.io,SOCKETIO-004,Open,packages/core/src/services/services.app.ts,623,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-009,Open,packages/core/src/@pyro/io/router/handler.ts,53,Unresolved argument of socket.io#Server
 socket.io,SOCKETIO-010,Passed,packages/core/package.json,1,

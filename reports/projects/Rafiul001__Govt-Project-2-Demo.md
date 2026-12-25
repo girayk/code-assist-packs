@@ -1,26 +1,26 @@
 # Rafiul001/Govt-Project-2-Demo
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Rafiul001/Govt-Project-2-Demo](https://github.com/Rafiul001/Govt-Project-2-Demo) |
 | Commit | [`7d6f8ed`](https://github.com/Rafiul001/Govt-Project-2-Demo/tree/7d6f8edbb214122b4b630190e9ab3271df2b0fe5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 227 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,105 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,083 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 471 | The code follows the rule |
+| Passed | 470 | The code follows the rule |
 | Open | 59 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 573 | The rule does not concern this place or the installed version |
-| **Total** | **1,105** | |
+| Not applicable | 552 | The rule does not concern this place or the installed version |
+| **Total** | **1,083** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [Rafiul001__Govt-Project-2-Demo.csv](Rafiul001__Govt-Pr
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.0 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -55,8 +55,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **59** | |
 
 <details>
@@ -90,7 +91,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 24 | `PINO-007` | [src/shared/utils/pino-logger.ts:6](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/shared/utils/pino-logger.ts#L6) | Cannot verify pino#default transport.targets |
 | 25 | `REACT-013` | [src/client/src/hooks/useMediaQuery.ts:32](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/client/src/hooks/useMediaQuery.ts#L32) | Unresolved argument of react#useSyncExternalStore |
 | 26 | `REACT-014` | [src/client/src/hooks/useMediaQuery.ts:32](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/client/src/hooks/useMediaQuery.ts#L32) | Unresolved argument of react#useSyncExternalStore |
-| 27 | `REACT-DOM-001` | [src/client/src/main.tsx:23](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/client/src/main.tsx#L23) | Unresolved argument of react-dom/client#default.createRoot |
+| 27 | `REACT-DOM-001` | [src/client/src/main.tsx:23](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/client/src/main.tsx#L23) | A condition decides whether react-dom/client#default.createRoot runs |
 | 28 | `TQ-QUERY-006` | [src/client/src/hooks/useAdmins.ts:27](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/client/src/hooks/useAdmins.ts#L27) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 29 | `TQ-QUERY-006` | [src/client/src/hooks/useBanners.ts:23](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/client/src/hooks/useBanners.ts#L23) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 30 | `TQ-QUERY-006` | [src/client/src/hooks/useBanners.ts:37](https://github.com/Rafiul001/Govt-Project-2-Demo/blob/7d6f8edbb214122b4b630190e9ab3271df2b0fe5/src/client/src/hooks/useBanners.ts#L37) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -132,7 +133,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 352 |
+| `drizzle-orm` | 1.0.0-rc.4 | 0 | 0 | 0 | 330 |
 | `next` | 16.2.9 | 0 | 58 | 23 | 211 |
 | `@tanstack/react-query` | 5.101.2 | 0 | 197 | 30 | 0 |
 | `zod` | 4.4.3 | 0 | 109 | 0 | 0 |
@@ -140,17 +141,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-form` | 1.33.0 | 2 | 26 | 0 | 0 |
 | `@tanstack/react-router` | 1.170.16 | 0 | 19 | 2 | 0 |
 | `pino` | 10.3.1 | 0 | 3 | 1 | 3 |
-| `@vitejs/plugin-react` | 6.0.3 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.3 | 0 | 4 | 0 | 2 |
 | `hono` | 4.12.27 | 0 | 0 | 0 | 6 |
 | `zustand` | 5.0.14 | 0 | 4 | 0 | 0 |
 | `react-dom` | 19.2.4, 19.2.7 | 0 | 0 | 1 | 0 |
 | `pg` | 8.22.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.1, 4.3.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.1.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **471** | **59** | **573** |
+| **Total** | | **2** | **470** | **59** | **552** |
 
 <details>
-<summary>Results by rule (78 rules)</summary>
+<summary>Results by rule (77 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -159,7 +160,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 294 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 13 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 22 |
 | [`HONO-002`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L114-L116) | 0 | 0 | 0 | 2 |
 | [`HONO-005`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jws.ts#L221-L222) | 0 | 0 | 0 | 2 |
 | [`HONO-014`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L128-L130) | 0 | 0 | 0 | 2 |
@@ -223,7 +223,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZOD-015`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794) | 0 | 1 | 0 | 0 |
@@ -250,7 +250,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Rafiul001/Govt-Project-2-Demo.git

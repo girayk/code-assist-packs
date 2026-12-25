@@ -6,8 +6,8 @@ The scan reported no problems. 26 of the 166 checks stayed open.
 |---|---|
 | Project | [MohdAnas007/BatchProcessing](https://github.com/MohdAnas007/BatchProcessing) |
 | Commit | [`15e92e9`](https://github.com/MohdAnas007/BatchProcessing/tree/15e92e989fa449a6e0627e39c72a536a6fb09f1f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 24 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 3 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **26** | |
 
 <details>
@@ -65,9 +66,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 21 | `NEXT-ISR-001` | [app/api/retry/route.tsx:7](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/app/api/retry/route.tsx#L7) | Unsupported invocation path |
 | 22 | `NEXT-ISR-001` | [app/api/url/route.tsx:8](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/app/api/url/route.tsx#L8) | Unsupported invocation path |
 | 23 | `NEXT-ISR-001` | [app/api/url/route.tsx:47](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/app/api/url/route.tsx#L47) | Unresolved invocation target |
-| 24 | `SEQUELIZE-005` | [db/sequelize.ts:11](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/db/sequelize.ts#L11) | Cannot verify sequelize#Sequelize operatorsAliases |
-| 25 | `SEQUELIZE-009` | [db/sequelize.ts:11](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/db/sequelize.ts#L11) | Cannot verify sequelize#Sequelize dialect |
-| 26 | `SEQUELIZE-010` | [db/sequelize.ts:11](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/db/sequelize.ts#L11) | Cannot verify sequelize#Sequelize timezone |
+| 24 | `SEQUELIZE-005` | [db/sequelize.ts:11](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/db/sequelize.ts#L11) | A condition decides whether sequelize#Sequelize runs |
+| 25 | `SEQUELIZE-009` | [db/sequelize.ts:11](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/db/sequelize.ts#L11) | A condition decides whether sequelize#Sequelize runs |
+| 26 | `SEQUELIZE-010` | [db/sequelize.ts:11](https://github.com/MohdAnas007/BatchProcessing/blob/15e92e989fa449a6e0627e39c72a536a6fb09f1f/db/sequelize.ts#L11) | A condition decides whether sequelize#Sequelize runs |
 
 </details>
 
@@ -158,7 +159,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MohdAnas007/BatchProcessing.git

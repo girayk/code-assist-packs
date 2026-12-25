@@ -176,21 +176,21 @@ express,EXPRESS-005,Not applicable,server/src/app/createApp.ts,108,
 express,EXPRESS-005,Passed,server/src/app/createApp.ts,113,
 express,EXPRESS-005,Passed,server/src/app/createApp.ts,114,
 express,EXPRESS-005,Passed,server/src/app/createApp.ts,115,
-express,EXPRESS-005,Open,server/src/app/createApp.ts,165,Unresolved argument of express#default
+express,EXPRESS-005,Open,server/src/app/createApp.ts,165,A condition decides whether express#default runs
 express,EXPRESS-005,Open,server/src/app/createApp.ts,168,Unresolved condition argument of express#default
 express,EXPRESS-005,Passed,server/src/app/createApp.ts,170,
 express,EXPRESS-005,Passed,server/src/app/createApp.ts,174,
 express,EXPRESS-005,Open,server/src/modules/config/routes/config.route.test.ts,9,Unresolved condition argument of express#default
 express,EXPRESS-007,Open,server/src/app/createApp.ts,131,Unresolved argument of express#default
 express,EXPRESS-007,Passed,server/src/app/createApp.ts,171,
-express,EXPRESS-010,Open,server/src/app/createApp.ts,64,Unresolved argument of express#default
-express,EXPRESS-010,Open,server/src/app/createApp.ts,66,Unresolved argument of express#default
-express,EXPRESS-011,Open,server/src/app/createApp.ts,64,Unresolved argument of express#default
-express,EXPRESS-011,Open,server/src/app/createApp.ts,66,Unresolved argument of express#default
+express,EXPRESS-010,Open,server/src/app/createApp.ts,64,A condition decides whether express#default runs
+express,EXPRESS-010,Open,server/src/app/createApp.ts,66,A condition decides whether express#default runs
+express,EXPRESS-011,Open,server/src/app/createApp.ts,64,A condition decides whether express#default runs
+express,EXPRESS-011,Open,server/src/app/createApp.ts,66,A condition decides whether express#default runs
 express,EXPRESS-017,Not applicable,server/src/app/createApp.ts,114,
 express,EXPRESS-022,Passed,server/src/app/createApp.ts,117,
 express,EXPRESS-022,Passed,server/src/app/createApp.ts,121,
-express,EXPRESS-022,Open,server/src/app/createApp.ts,151,Unresolved argument of express#default.Router
+express,EXPRESS-022,Open,server/src/app/createApp.ts,151,A condition decides whether express#default.Router runs
 express,EXPRESS-022,Open,server/src/modules/audit/routes/audit.routes.ts,9,Unresolved argument of express#Router
 express,EXPRESS-022,Open,server/src/modules/auth/routes/auth.route.ts,89,Unresolved argument of express#default.Router
 express,EXPRESS-022,Open,server/src/modules/auth/routes/auth.route.ts,98,Unresolved argument of express#default.Router
@@ -405,22 +405,19 @@ helmet,HELMET-015,Not applicable,server/src/app/createApp.ts,75,
 helmet,HELMET-016,Not applicable,server/src/app/createApp.ts,75,
 helmet,HELMET-017,Not applicable,server/src/app/createApp.ts,75,
 i18next,I18NEXT-001,Passed,client/src/lib/i18n/index.ts,18,
-i18next,I18NEXT-008,Passed,client/src/features/preferences/context/preferencesContext.test.tsx,77,
-i18next,I18NEXT-008,Passed,client/src/features/preferences/context/preferencesContext.tsx,88,
-i18next,I18NEXT-008,Passed,client/src/features/preferences/pages/PreferencesPage.test.tsx,51,
 i18next,I18NEXT-016,Passed,client/src/lib/i18n/index.ts,39,
-ioredis,IOREDIS-009,Open,server/src/config/redis.config.ts,12,Cannot verify ioredis#Redis protocol
-ioredis,IOREDIS-009,Open,server/src/config/redis.config.ts,13,Cannot verify ioredis#Redis protocol
-ioredis,IOREDIS-010,Open,server/src/config/redis.config.ts,12,Cannot verify ioredis#Redis sentinels
-ioredis,IOREDIS-010,Open,server/src/config/redis.config.ts,13,Cannot verify ioredis#Redis sentinels
-ioredis,IOREDIS-011,Open,server/src/config/redis.config.ts,12,Cannot verify ioredis#Redis name
-ioredis,IOREDIS-011,Open,server/src/config/redis.config.ts,13,Cannot verify ioredis#Redis name
-ioredis,IOREDIS-016,Open,server/src/config/redis.config.ts,12,Cannot verify ioredis#Redis retryStrategy
-ioredis,IOREDIS-016,Open,server/src/config/redis.config.ts,13,Cannot verify ioredis#Redis retryStrategy
-ioredis,IOREDIS-017,Open,server/src/config/redis.config.ts,12,Cannot verify ioredis#Redis maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,server/src/config/redis.config.ts,13,Cannot verify ioredis#Redis maxRetriesPerRequest
-ioredis,IOREDIS-019,Open,server/src/config/redis.config.ts,12,Cannot verify ioredis#Redis himportFieldsets
-ioredis,IOREDIS-019,Open,server/src/config/redis.config.ts,13,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-009,Open,server/src/config/redis.config.ts,12,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-009,Open,server/src/config/redis.config.ts,13,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-010,Open,server/src/config/redis.config.ts,12,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-010,Open,server/src/config/redis.config.ts,13,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-011,Open,server/src/config/redis.config.ts,12,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-011,Open,server/src/config/redis.config.ts,13,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-016,Open,server/src/config/redis.config.ts,12,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-016,Open,server/src/config/redis.config.ts,13,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-017,Open,server/src/config/redis.config.ts,12,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-017,Open,server/src/config/redis.config.ts,13,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-019,Open,server/src/config/redis.config.ts,12,A condition decides whether ioredis#Redis runs
+ioredis,IOREDIS-019,Open,server/src/config/redis.config.ts,13,A condition decides whether ioredis#Redis runs
 jsonwebtoken,JWT-001,Passed,server/src/modules/auth/utils/authTokens.ts,55,
 jsonwebtoken,JWT-001,Passed,server/src/modules/auth/utils/authTokens.ts,70,
 jsonwebtoken,JWT-001,Passed,server/src/shared/utils/generateJwtToken.ts,14,
@@ -465,7 +462,7 @@ mongoose,MONGOOSE-005,Passed,server/src/config/db.config.ts,7,
 mongoose,MONGOOSE-005,Passed,server/test/integration/coreFlows.integration.test.ts,218,
 mongoose,MONGOOSE-005,Passed,server/test/integration/migrationsAndSeed.integration.test.ts,22,
 mongoose,MONGOOSE-006,Passed,server/src/modules/sales/repo/counter.repo.ts,19,
-mongoose,MONGOOSE-006,Open,server/src/scripts/backfillNotificationRecipientTimestamps.ts,36,Unresolved argument of mongoose#model
+mongoose,MONGOOSE-006,Open,server/src/scripts/backfillNotificationRecipientTimestamps.ts,36,A condition decides whether mongoose#model runs
 mongoose,MONGOOSE-006,Passed,server/src/scripts/backfillNotificationRecipientTimestamps.ts,53,
 mongoose,MONGOOSE-006,Passed,server/test/integration/coreFlows.integration.test.ts,463,
 mongoose,MONGOOSE-007,Passed,server/src/database/seeders/seed.ts,142,
@@ -485,7 +482,7 @@ mongoose,MONGOOSE-007,Passed,server/test/integration/coreFlows.integration.test.
 mongoose,MONGOOSE-007,Passed,server/test/integration/coreFlows.integration.test.ts,163,
 mongoose,MONGOOSE-007,Passed,server/test/integration/coreFlows.integration.test.ts,174,
 mongoose,MONGOOSE-007,Passed,server/test/integration/coreFlows.integration.test.ts,187,
-mongoose,MONGOOSE-007,Open,server/test/integration/coreFlows.integration.test.ts,195,Unresolved argument of mongoose#model
+mongoose,MONGOOSE-007,Open,server/test/integration/coreFlows.integration.test.ts,195,A condition decides whether mongoose#model runs
 mongoose,MONGOOSE-007,Passed,server/test/integration/coreFlows.integration.test.ts,279,
 mongoose,MONGOOSE-007,Passed,server/test/integration/coreFlows.integration.test.ts,351,
 mongoose,MONGOOSE-007,Passed,server/test/integration/coreFlows.integration.test.ts,426,

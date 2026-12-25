@@ -6,8 +6,8 @@ The scan reported no problems. 24 of the 528 checks stayed open.
 |---|---|
 | Project | [chrona-core/chrona-module-web](https://github.com/chrona-core/chrona-module-web) |
 | Commit | [`50f13f5`](https://github.com/chrona-core/chrona-module-web/tree/50f13f516ca146de2af2caf8a07c0cca86dab0aa) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 199 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **24** | |
 
 <details>
@@ -41,8 +42,8 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `REACT-001` | [src/module-loader.tsx:116](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/module-loader.tsx#L116) | Unresolved argument of react#createElement |
-| 2 | `REACT-007` | [src/module-loader.tsx:42](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/module-loader.tsx#L42) | Unresolved argument of react#lazy |
-| 3 | `REACT-020` | [src/ui.tsx:170](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/ui.tsx#L170) | Unresolved argument of react#Children.map |
+| 2 | `REACT-007` | [src/module-loader.tsx:42](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/module-loader.tsx#L42) | A condition decides whether react#lazy runs |
+| 3 | `REACT-020` | [src/ui.tsx:170](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/ui.tsx#L170) | A condition decides whether react#Children.map runs |
 | 4 | `TQ-QUERY-002` | [src/system-test-mount.tsx:11](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/system-test-mount.tsx#L11) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 5 | `TQ-QUERY-012` | [src/main.tsx:192](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/main.tsx#L192) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 6 | `TQ-QUERY-012` | [src/main.tsx:204](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/main.tsx#L204) | Cannot verify @tanstack/react-query#useQuery enabled |
@@ -60,10 +61,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `TQ-QUERY-016` | [src/module-host.tsx:83](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/module-host.tsx#L83) | Cannot verify @tanstack/react-query#useQuery cacheTime |
 | 19 | `TQ-QUERY-017` | [src/module-host.tsx:83](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/module-host.tsx#L83) | Cannot verify @tanstack/react-query#useQuery keepPreviousData |
 | 20 | `TQ-QUERY-019` | [src/module-host.tsx:83](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/src/module-host.tsx#L83) | Cannot verify @tanstack/react-query#useQuery isDataEqual |
-| 21 | `ZOD-027` | [provider-dashboard.ts:78](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/provider-dashboard.ts#L78) | Unresolved argument of zod#z.object |
-| 22 | `ZOD-027` | [provider-dashboard.ts:78](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/provider-dashboard.ts#L78) | Unresolved argument of zod#z.object |
-| 23 | `ZOD-056` | [file-preview.ts:91](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/file-preview.ts#L91) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 24 | `ZOD-056` | [provider-dashboard.ts:78](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/provider-dashboard.ts#L78) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 21 | `ZOD-027` | [provider-dashboard.ts:78](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/provider-dashboard.ts#L78) | A condition decides whether zod#z.object runs |
+| 22 | `ZOD-027` | [provider-dashboard.ts:78](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/provider-dashboard.ts#L78) | A condition decides whether zod#z.object runs |
+| 23 | `ZOD-056` | [file-preview.ts:91](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/file-preview.ts#L91) | A condition decides whether zod#z.string runs |
+| 24 | `ZOD-056` | [provider-dashboard.ts:78](https://github.com/chrona-core/chrona-module-web/blob/50f13f516ca146de2af2caf8a07c0cca86dab0aa/provider-dashboard.ts#L78) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -138,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/chrona-core/chrona-module-web.git

@@ -1,13 +1,13 @@
 # DavideCarvalho/nestjs-durable
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 303 of the 2,329 checks stayed open.
 
 | | |
 |---|---|
 | Project | [DavideCarvalho/nestjs-durable](https://github.com/DavideCarvalho/nestjs-durable), "Durable cross-app workflows for NestJS" |
 | Commit | [`314dce1`](https://github.com/DavideCarvalho/nestjs-durable/tree/314dce110f69795e70a548d7cb9f62c8afabdd46) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 988 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 2,329 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,742 | The code follows the rule |
-| Open | 299 | The source does not show enough to decide, so nothing is reported |
+| Open | 303 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 284 | The rule does not concern this place or the installed version |
 | **Total** | **2,329** | |
 
@@ -26,52 +26,20 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [DavideCarvalho__nestjs-durable.csv](DavideCarvalho__nestjs-durable.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 3 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `TYPEORM-011`, 1 place
-
-| | |
-|---|---|
-| Rule | `TYPEORM-011` ([source](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535)) |
-| Severity | Warning |
-| Library | `typeorm` 1.1.4 |
-| Review | Not reviewed |
-
-**Problem.** DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 223 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 188 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 45 | It is added in a way that the source does not show completely. |
 | No separate reason recorded | 31 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 20 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 17 | For example, a function builds the configuration. |
+| An export or result cannot be read | 10 | Another function builds it. |
 | The call cannot be followed | 6 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
-| **Total** | **299** | |
+| **Total** | **303** | |
 
 The scan also recorded these project-wide gaps:
 
@@ -87,312 +55,7 @@ The scan also recorded these project-wide gaps:
 - Unverified application startup ([packages/dashboard/src/server/console-http.spec.ts:66](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/server/console-http.spec.ts#L66))
 - and 10 more
 
-<details>
-<summary>All 299 open checks</summary>
-
-| # | Rule | Location | Recorded reason |
-|---:|---|---|---|
-| 1 | `BULLMQ-002` | [packages/nestjs/src/single-step-consumer.db.spec.ts:118](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/single-step-consumer.db.spec.ts#L118) | Unresolved argument of bullmq#Queue |
-| 2 | `BULLMQ-002` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:85](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L85) | Unresolved argument of bullmq#Queue |
-| 3 | `BULLMQ-002` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:108](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L108) | Unresolved argument of bullmq#Queue |
-| 4 | `BULLMQ-002` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:232](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L232) | Unresolved argument of bullmq#Queue |
-| 5 | `BULLMQ-002` | [packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts:133](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts#L133) | Unresolved argument of bullmq#Queue |
-| 6 | `BULLMQ-002` | [packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts:214](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts#L214) | Unresolved argument of bullmq#Queue |
-| 7 | `BULLMQ-002` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:355](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L355) | Unresolved argument of bullmq#Queue |
-| 8 | `BULLMQ-002` | [packages/transport-bullmq/src/bullmq-transport.ts:1032](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L1032) | Unresolved argument of bullmq#Queue |
-| 9 | `BULLMQ-002` | [packages/transport-bullmq/src/dispatched-turn-recovery.db.spec.ts:66](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/dispatched-turn-recovery.db.spec.ts#L66) | Unresolved argument of bullmq#Queue |
-| 10 | `BULLMQ-002` | [packages/transport-bullmq/src/drain-delay.db.spec.ts:73](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/drain-delay.db.spec.ts#L73) | Unresolved argument of bullmq#Queue |
-| 11 | `BULLMQ-002` | [packages/transport-bullmq/src/grouped-task-queues.db.spec.ts:113](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/grouped-task-queues.db.spec.ts#L113) | Unresolved argument of bullmq#Queue |
-| 12 | `BULLMQ-002` | [packages/transport-bullmq/src/grouped-task-queues.db.spec.ts:126](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/grouped-task-queues.db.spec.ts#L126) | Unresolved argument of bullmq#Queue |
-| 13 | `BULLMQ-002` | [packages/transport-bullmq/src/grouped-task-queues.db.spec.ts:145](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/grouped-task-queues.db.spec.ts#L145) | Unresolved argument of bullmq#Queue |
-| 14 | `BULLMQ-002` | [packages/transport-bullmq/src/grouped-task-queues.db.spec.ts:170](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/grouped-task-queues.db.spec.ts#L170) | Unresolved argument of bullmq#Queue |
-| 15 | `BULLMQ-002` | [packages/transport-bullmq/src/grouped-task-queues.db.spec.ts:225](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/grouped-task-queues.db.spec.ts#L225) | Unresolved argument of bullmq#Queue |
-| 16 | `BULLMQ-002` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:176](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L176) | Unresolved argument of bullmq#Queue |
-| 17 | `BULLMQ-002` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:209](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L209) | Unresolved argument of bullmq#Queue |
-| 18 | `BULLMQ-002` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:210](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L210) | Unresolved argument of bullmq#Queue |
-| 19 | `BULLMQ-002` | [packages/transport-bullmq/src/step-attempt-start.db.spec.ts:96](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/step-attempt-start.db.spec.ts#L96) | Unresolved argument of bullmq#Queue |
-| 20 | `BULLMQ-002` | [packages/transport-bullmq/src/workflow-task-state.db.spec.ts:87](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/workflow-task-state.db.spec.ts#L87) | Unresolved argument of bullmq#Queue |
-| 21 | `BULLMQ-003` | [packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts:152](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts#L152) | Unresolved argument of bullmq#Worker |
-| 22 | `BULLMQ-003` | [packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts:216](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-result-batches.db.spec.ts#L216) | Unresolved argument of bullmq#Worker |
-| 23 | `BULLMQ-003` | [packages/transport-bullmq/src/bullmq-transport.ts:918](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L918) | Unresolved argument of bullmq#Worker |
-| 24 | `BULLMQ-003` | [packages/transport-bullmq/src/dispatched-turn-recovery.db.spec.ts:89](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/dispatched-turn-recovery.db.spec.ts#L89) | Unresolved argument of bullmq#Worker |
-| 25 | `BULLMQ-003` | [packages/transport-bullmq/src/drain-delay.db.spec.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/drain-delay.db.spec.ts#L69) | Unresolved argument of bullmq#Worker |
-| 26 | `BULLMQ-003` | [packages/transport-bullmq/src/step-attempt-start.db.spec.ts:70](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/step-attempt-start.db.spec.ts#L70) | Unresolved argument of bullmq#Worker |
-| 27 | `BULLMQ-003` | [packages/transport-bullmq/src/workflow-task-state.db.spec.ts:61](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/workflow-task-state.db.spec.ts#L61) | Unresolved argument of bullmq#Worker |
-| 28 | `BULLMQ-003` | [packages/transport-bullmq/src/workflow-task-state.db.spec.ts:75](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/workflow-task-state.db.spec.ts#L75) | Unresolved argument of bullmq#Worker |
-| 29 | `DRIZZLE-005` | [packages/store-drizzle/src/pg/drizzle-pg-state-store.ts:965](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/drizzle-pg-state-store.ts#L965) | Unresolved argument of drizzle-orm#sql.join |
-| 30 | `DRIZZLE-005` | [packages/store-drizzle/src/pg/drizzle-pg-state-store.ts:1991](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/drizzle-pg-state-store.ts#L1991) | Unresolved argument of drizzle-orm#sql.join |
-| 31 | `DRIZZLE-005` | [packages/store-drizzle/src/pg/drizzle-pg-state-store.ts:2009](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/drizzle-pg-state-store.ts#L2009) | Unresolved argument of drizzle-orm#sql.join |
-| 32 | `DRIZZLE-005` | [packages/store-drizzle/src/pg/drizzle-pg-state-store.ts:2053](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/drizzle-pg-state-store.ts#L2053) | Unresolved argument of drizzle-orm#sql.join |
-| 33 | `DRIZZLE-005` | [packages/store-drizzle/src/pg/drizzle-pg-state-store.ts:2065](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/drizzle-pg-state-store.ts#L2065) | Unresolved argument of drizzle-orm#sql.join |
-| 34 | `DRIZZLE-005` | [packages/store-drizzle/src/pg/executor.ts:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/executor.ts#L30) | Unresolved argument of drizzle-orm#sql.join |
-| 35 | `DRIZZLE-008` | [packages/store-drizzle/src/drizzle-state-store.ts:1168](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/drizzle-state-store.ts#L1168) | Unresolved argument of drizzle-orm#sql.raw |
-| 36 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/ddl.ts:252](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/ddl.ts#L252) | Unresolved argument of drizzle-orm#sql.raw |
-| 37 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/ddl.ts:265](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/ddl.ts#L265) | Unresolved argument of drizzle-orm#sql.raw |
-| 38 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/ddl.ts:309](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/ddl.ts#L309) | Unresolved argument of drizzle-orm#sql.raw |
-| 39 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/ddl.ts:331](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/ddl.ts#L331) | Unresolved argument of drizzle-orm#sql.raw |
-| 40 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/drizzle-pg-state-store.ts:1207](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/drizzle-pg-state-store.ts#L1207) | Unresolved argument of drizzle-orm#sql.raw |
-| 41 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/drizzle-pg-state-store.ts:2061](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/drizzle-pg-state-store.ts#L2061) | Unresolved argument of drizzle-orm#sql.raw |
-| 42 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/executor.ts:26](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/executor.ts#L26) | Unresolved argument of drizzle-orm#sql.raw |
-| 43 | `DRIZZLE-008` | [packages/store-drizzle/src/pg/executor.ts:29](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/executor.ts#L29) | Unresolved argument of drizzle-orm#sql.raw |
-| 44 | `IOREDIS-009` | [packages/admission-redis/src/redis-admission-backend.ts:192](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/admission-redis/src/redis-admission-backend.ts#L192) | Cannot verify ioredis#Redis protocol |
-| 45 | `IOREDIS-009` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:193](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L193) | Cannot verify ioredis#Redis protocol |
-| 46 | `IOREDIS-009` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:194](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L194) | Cannot verify ioredis#Redis protocol |
-| 47 | `IOREDIS-009` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:263](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L263) | Cannot verify ioredis#Redis protocol |
-| 48 | `IOREDIS-009` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:445](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L445) | Cannot verify ioredis#Redis protocol |
-| 49 | `IOREDIS-009` | [packages/transport-bullmq/src/bullmq-transport.ts:1576](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L1576) | Cannot verify ioredis#Redis protocol |
-| 50 | `IOREDIS-009` | [packages/transport-bullmq/src/bullmq-transport.ts:2344](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L2344) | Cannot verify ioredis#Redis protocol |
-| 51 | `IOREDIS-009` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:249](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L249) | Cannot verify ioredis#Redis protocol |
-| 52 | `IOREDIS-009` | [packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts:71](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts#L71) | Cannot verify ioredis#Redis protocol |
-| 53 | `IOREDIS-009` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:55](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L55) | Cannot verify ioredis#Redis protocol |
-| 54 | `IOREDIS-009` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L76) | Cannot verify ioredis#Redis protocol |
-| 55 | `IOREDIS-009` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:129](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L129) | Cannot verify ioredis#Redis protocol |
-| 56 | `IOREDIS-009` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:223](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L223) | Cannot verify ioredis#Redis protocol |
-| 57 | `IOREDIS-010` | [packages/admission-redis/src/redis-admission-backend.ts:192](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/admission-redis/src/redis-admission-backend.ts#L192) | Cannot verify ioredis#Redis sentinels |
-| 58 | `IOREDIS-010` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:193](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L193) | Cannot verify ioredis#Redis sentinels |
-| 59 | `IOREDIS-010` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:194](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L194) | Cannot verify ioredis#Redis sentinels |
-| 60 | `IOREDIS-010` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:263](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L263) | Cannot verify ioredis#Redis sentinels |
-| 61 | `IOREDIS-010` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:445](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L445) | Cannot verify ioredis#Redis sentinels |
-| 62 | `IOREDIS-010` | [packages/transport-bullmq/src/bullmq-transport.ts:1576](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L1576) | Cannot verify ioredis#Redis sentinels |
-| 63 | `IOREDIS-010` | [packages/transport-bullmq/src/bullmq-transport.ts:2344](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L2344) | Cannot verify ioredis#Redis sentinels |
-| 64 | `IOREDIS-010` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:249](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L249) | Cannot verify ioredis#Redis sentinels |
-| 65 | `IOREDIS-010` | [packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts:71](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts#L71) | Cannot verify ioredis#Redis sentinels |
-| 66 | `IOREDIS-010` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:55](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L55) | Cannot verify ioredis#Redis sentinels |
-| 67 | `IOREDIS-010` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L76) | Cannot verify ioredis#Redis sentinels |
-| 68 | `IOREDIS-010` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:129](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L129) | Cannot verify ioredis#Redis sentinels |
-| 69 | `IOREDIS-010` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:223](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L223) | Cannot verify ioredis#Redis sentinels |
-| 70 | `IOREDIS-011` | [packages/admission-redis/src/redis-admission-backend.ts:192](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/admission-redis/src/redis-admission-backend.ts#L192) | Cannot verify ioredis#Redis name |
-| 71 | `IOREDIS-011` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:193](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L193) | Cannot verify ioredis#Redis name |
-| 72 | `IOREDIS-011` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:194](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L194) | Cannot verify ioredis#Redis name |
-| 73 | `IOREDIS-011` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:263](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L263) | Cannot verify ioredis#Redis name |
-| 74 | `IOREDIS-011` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:445](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L445) | Cannot verify ioredis#Redis name |
-| 75 | `IOREDIS-011` | [packages/transport-bullmq/src/bullmq-transport.ts:1576](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L1576) | Cannot verify ioredis#Redis name |
-| 76 | `IOREDIS-011` | [packages/transport-bullmq/src/bullmq-transport.ts:2344](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L2344) | Cannot verify ioredis#Redis name |
-| 77 | `IOREDIS-011` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:249](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L249) | Cannot verify ioredis#Redis name |
-| 78 | `IOREDIS-011` | [packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts:71](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts#L71) | Cannot verify ioredis#Redis name |
-| 79 | `IOREDIS-011` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:55](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L55) | Cannot verify ioredis#Redis name |
-| 80 | `IOREDIS-011` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L76) | Cannot verify ioredis#Redis name |
-| 81 | `IOREDIS-011` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:129](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L129) | Cannot verify ioredis#Redis name |
-| 82 | `IOREDIS-011` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:223](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L223) | Cannot verify ioredis#Redis name |
-| 83 | `IOREDIS-016` | [packages/admission-redis/src/redis-admission-backend.ts:192](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/admission-redis/src/redis-admission-backend.ts#L192) | Cannot verify ioredis#Redis retryStrategy |
-| 84 | `IOREDIS-016` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:193](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L193) | Cannot verify ioredis#Redis retryStrategy |
-| 85 | `IOREDIS-016` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:194](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L194) | Cannot verify ioredis#Redis retryStrategy |
-| 86 | `IOREDIS-016` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:263](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L263) | Cannot verify ioredis#Redis retryStrategy |
-| 87 | `IOREDIS-016` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:445](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L445) | Cannot verify ioredis#Redis retryStrategy |
-| 88 | `IOREDIS-016` | [packages/transport-bullmq/src/bullmq-transport.ts:1576](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L1576) | Cannot verify ioredis#Redis retryStrategy |
-| 89 | `IOREDIS-016` | [packages/transport-bullmq/src/bullmq-transport.ts:2344](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L2344) | Cannot verify ioredis#Redis retryStrategy |
-| 90 | `IOREDIS-016` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:249](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L249) | Cannot verify ioredis#Redis retryStrategy |
-| 91 | `IOREDIS-016` | [packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts:71](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts#L71) | Cannot verify ioredis#Redis retryStrategy |
-| 92 | `IOREDIS-016` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:55](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L55) | Cannot verify ioredis#Redis retryStrategy |
-| 93 | `IOREDIS-016` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L76) | Cannot verify ioredis#Redis retryStrategy |
-| 94 | `IOREDIS-016` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:129](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L129) | Cannot verify ioredis#Redis retryStrategy |
-| 95 | `IOREDIS-016` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:223](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L223) | Cannot verify ioredis#Redis retryStrategy |
-| 96 | `IOREDIS-017` | [packages/admission-redis/src/redis-admission-backend.ts:192](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/admission-redis/src/redis-admission-backend.ts#L192) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 97 | `IOREDIS-017` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:193](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L193) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 98 | `IOREDIS-017` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:194](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L194) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 99 | `IOREDIS-017` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:263](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L263) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 100 | `IOREDIS-017` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:445](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L445) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 101 | `IOREDIS-017` | [packages/transport-bullmq/src/bullmq-transport.ts:1576](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L1576) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 102 | `IOREDIS-017` | [packages/transport-bullmq/src/bullmq-transport.ts:2344](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L2344) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 103 | `IOREDIS-017` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:55](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L55) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 104 | `IOREDIS-017` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L76) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 105 | `IOREDIS-017` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:129](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L129) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 106 | `IOREDIS-017` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:223](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L223) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 107 | `IOREDIS-019` | [packages/admission-redis/src/redis-admission-backend.ts:192](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/admission-redis/src/redis-admission-backend.ts#L192) | Cannot verify ioredis#Redis himportFieldsets |
-| 108 | `IOREDIS-019` | [packages/transport-bullmq/src/bullmq-consumers.db.spec.ts:193](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-consumers.db.spec.ts#L193) | Cannot verify ioredis#Redis himportFieldsets |
-| 109 | `IOREDIS-019` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:194](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L194) | Cannot verify ioredis#Redis himportFieldsets |
-| 110 | `IOREDIS-019` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:263](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L263) | Cannot verify ioredis#Redis himportFieldsets |
-| 111 | `IOREDIS-019` | [packages/transport-bullmq/src/bullmq-transport.db.spec.ts:445](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.db.spec.ts#L445) | Cannot verify ioredis#Redis himportFieldsets |
-| 112 | `IOREDIS-019` | [packages/transport-bullmq/src/bullmq-transport.ts:1576](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L1576) | Cannot verify ioredis#Redis himportFieldsets |
-| 113 | `IOREDIS-019` | [packages/transport-bullmq/src/bullmq-transport.ts:2344](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/bullmq-transport.ts#L2344) | Cannot verify ioredis#Redis himportFieldsets |
-| 114 | `IOREDIS-019` | [packages/transport-bullmq/src/reply-routing.db.spec.ts:249](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/reply-routing.db.spec.ts#L249) | Cannot verify ioredis#Redis himportFieldsets |
-| 115 | `IOREDIS-019` | [packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts:71](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/two-instances-after-sleep.db.spec.ts#L71) | Cannot verify ioredis#Redis himportFieldsets |
-| 116 | `IOREDIS-019` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:55](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L55) | Cannot verify ioredis#Redis himportFieldsets |
-| 117 | `IOREDIS-019` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L76) | Cannot verify ioredis#Redis himportFieldsets |
-| 118 | `IOREDIS-019` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:129](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L129) | Cannot verify ioredis#Redis himportFieldsets |
-| 119 | `IOREDIS-019` | [packages/transport-bullmq/src/worker-registry.db.spec.ts:223](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-bullmq/src/worker-registry.db.spec.ts#L223) | Cannot verify ioredis#Redis himportFieldsets |
-| 120 | `JOSE-011` | [packages/nestjs/src/tenant-auth-guide.spec.ts:154](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenant-auth-guide.spec.ts#L154) | Unresolved argument of jose#SignJWT |
-| 121 | `MIKRO-PG-001` | [packages/store-mikro-orm/src/mikro-orm-state-store.db.spec.ts:83](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-mikro-orm/src/mikro-orm-state-store.db.spec.ts#L83) | Unresolved argument of @mikro-orm/postgresql#MikroORM.init |
-| 122 | `NEST-ASYNC-CONTEXT-001` | [packages/dashboard/src/server/app-scope.ts:53](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/server/app-scope.ts#L53) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 123 | `NEST-ASYNC-CONTEXT-001` | [packages/dashboard/src/server/federation.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/server/federation.ts#L69) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 124 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/context-rehydrate.spec.ts:24](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/context-rehydrate.spec.ts#L24) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 125 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:86](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L86) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 126 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:96](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L96) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 127 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:105](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L105) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 128 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:116](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L116) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 129 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:128](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L128) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 130 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:129](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L129) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 131 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:137](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L137) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 132 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:215](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L215) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 133 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:219](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L219) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 134 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:268](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L268) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 135 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy-chain.spec.ts:279](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy-chain.spec.ts#L279) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 136 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy.spec.ts:36](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy.spec.ts#L36) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 137 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy.spec.ts:42](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy.spec.ts#L42) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 138 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy.spec.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy.spec.ts#L69) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 139 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy.spec.ts:198](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy.spec.ts#L198) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 140 | `NEST-ASYNC-CONTEXT-001` | [packages/nestjs/src/tenancy.ts:41](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenancy.ts#L41) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 141 | `NEST-FILTER-001` | [packages/dashboard/src/server/durable-api.controller.ts:60](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/server/durable-api.controller.ts#L60) | Unproven argument context |
-| 142 | `NEST-GUARD-001` | [packages/dashboard/src/server/authorization.e2e.spec.ts:242](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/server/authorization.e2e.spec.ts#L242) | Unresolved callable member canActivate |
-| 143 | `NEST-GUARD-001` | [packages/dashboard/src/server/authorization.e2e.spec.ts:247](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/server/authorization.e2e.spec.ts#L247) | Unresolved callable member canActivate |
-| 144 | `NEST-JWT-001` | [packages/nestjs/src/tenant-auth-guide.spec.ts:106](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenant-auth-guide.spec.ts#L106) | Unresolved payload or options |
-| 145 | `NEST-JWT-001` | [packages/nestjs/src/tenant-auth-guide.spec.ts:120](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenant-auth-guide.spec.ts#L120) | Unresolved payload or options |
-| 146 | `NEST-MOD-001` | [packages/diagnostics/test/diagnostics-node.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L69) | Unresolved import marker |
-| 147 | `NEST-MOD-001` | [packages/diagnostics/test/diagnostics-node.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L76) | Unresolved import marker |
-| 148 | `NEST-MOD-002` | [packages/diagnostics/test/diagnostics-node.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L69) | Unresolved import marker |
-| 149 | `NEST-MOD-002` | [packages/diagnostics/test/diagnostics-node.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L76) | Unresolved import marker |
-| 150 | `NEST-MOD-003` | [packages/diagnostics/test/diagnostics-node.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L69) | Unresolved import marker |
-| 151 | `NEST-MOD-003` | [packages/diagnostics/test/diagnostics-node.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L76) | Unresolved import marker |
-| 152 | `NEST-MOD-004` | [packages/diagnostics/test/diagnostics-node.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L69) | Unresolved collection entry |
-| 153 | `NEST-MOD-004` | [packages/diagnostics/test/diagnostics-node.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L76) | Unresolved collection entry |
-| 154 | `NEST-MOD-005` | [packages/diagnostics/test/diagnostics-node.ts:69](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L69) | Unresolved collection entry |
-| 155 | `NEST-MOD-005` | [packages/diagnostics/test/diagnostics-node.ts:76](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/test/diagnostics-node.ts#L76) | Unresolved collection entry |
-| 156 | `NEXT-APP-001` | [website/app/(home)/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/page.tsx#L1) | - |
-| 157 | `NEXT-APP-001` | [website/app/api/search/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/api/search/route.ts#L1) | - |
-| 158 | `NEXT-APP-001` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | - |
-| 159 | `NEXT-APP-001` | [website/app/llms-full.txt/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms-full.txt/route.ts#L1) | - |
-| 160 | `NEXT-APP-001` | [website/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | - |
-| 161 | `NEXT-APP-001` | [website/app/llms.txt/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.txt/route.ts#L1) | - |
-| 162 | `NEXT-APP-001` | [website/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/og/docs/%5B...slug%5D/route.tsx#L1) | - |
-| 163 | `NEXT-CONFIG-001` | [website/next.config.mjs:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/next.config.mjs#L1) | Unresolved configuration field pageExtensions |
-| 164 | `NEXT-CONFIG-002` | [website/next.config.mjs:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/next.config.mjs#L1) | Unresolved configuration field distDir |
-| 165 | `NEXT-CONFIG-003` | [website/next.config.mjs:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/next.config.mjs#L1) | Unresolved configuration field basePath |
-| 166 | `NEXT-EXPORT-001` | [website/next.config.mjs:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/next.config.mjs#L1) | Unresolved configuration combination |
-| 167 | `NEXT-FETCH-001` | [website/app/(home)/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/layout.tsx#L1) | Unresolved nested view calls |
-| 168 | `NEXT-FETCH-001` | [website/app/(home)/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/page.tsx#L1) | - |
-| 169 | `NEXT-FETCH-001` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved nested view calls |
-| 170 | `NEXT-FETCH-001` | [website/app/docs/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/layout.tsx#L1) | Unresolved nested view calls |
-| 171 | `NEXT-FETCH-001` | [website/app/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/layout.tsx#L1) | - |
-| 172 | `NEXT-GROUP-001` | [website/app/(home)/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/page.tsx#L1) | - |
-| 173 | `NEXT-GROUP-001` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | - |
-| 174 | `NEXT-HANDLER-001` | [website/app/api/search/route.ts:6](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/api/search/route.ts#L6) | Unresolved entry GET |
-| 175 | `NEXT-HANDLER-001` | [website/app/llms-full.txt/route.ts:5](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms-full.txt/route.ts#L5) | Unresolved result flow for GET |
-| 176 | `NEXT-HANDLER-001` | [website/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:6](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L6) | Unresolved result flow for GET |
-| 177 | `NEXT-HANDLER-001` | [website/app/llms.txt/route.ts:7](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.txt/route.ts#L7) | - |
-| 178 | `NEXT-HANDLER-001` | [website/app/og/docs/\[...slug\]/route.tsx:9](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/og/docs/%5B...slug%5D/route.tsx#L9) | Unresolved result flow for GET |
-| 179 | `NEXT-ISR-001` | [website/app/api/search/route.ts:6](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/api/search/route.ts#L6) | Unresolved entry GET |
-| 180 | `NEXT-ISR-001` | [website/app/llms-full.txt/route.ts:5](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms-full.txt/route.ts#L5) | Unresolved invocation target |
-| 181 | `NEXT-ISR-001` | [website/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:6](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L6) | Unsupported invocation expression |
-| 182 | `NEXT-ISR-001` | [website/app/llms.txt/route.ts:6](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.txt/route.ts#L6) | Unsupported invocation expression |
-| 183 | `NEXT-ISR-001` | [website/app/og/docs/\[...slug\]/route.tsx:9](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/og/docs/%5B...slug%5D/route.tsx#L9) | Unresolved invocation target |
-| 184 | `NEXT-LAYOUT-001` | [website/app/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/layout.tsx#L1) | - |
-| 185 | `NEXT-LOCALE-001` | [website/next.config.mjs:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/next.config.mjs#L1) | Unresolved configuration combination |
-| 186 | `NEXT-META-001` | [website/app/(home)/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/layout.tsx#L1) | - |
-| 187 | `NEXT-META-001` | [website/app/(home)/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/page.tsx#L1) | - |
-| 188 | `NEXT-META-001` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | - |
-| 189 | `NEXT-META-001` | [website/app/docs/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/layout.tsx#L1) | - |
-| 190 | `NEXT-META-001` | [website/app/layout.tsx:10](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/layout.tsx#L10) | - |
-| 191 | `NEXT-RENDER-001` | [website/app/docs/\[\[...slug\]\]/page.tsx:47](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L47) | Unresolved return for generateStaticParams |
-| 192 | `NEXT-RSC-001` | [website/app/(home)/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/layout.tsx#L1) | Unresolved nested view calls |
-| 193 | `NEXT-RSC-001` | [website/app/(home)/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/page.tsx#L1) | - |
-| 194 | `NEXT-RSC-001` | [website/app/api/search/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/api/search/route.ts#L1) | - |
-| 195 | `NEXT-RSC-001` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved nested view calls |
-| 196 | `NEXT-RSC-001` | [website/app/docs/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/layout.tsx#L1) | Unresolved nested view calls |
-| 197 | `NEXT-RSC-001` | [website/app/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/layout.tsx#L1) | - |
-| 198 | `NEXT-RSC-001` | [website/app/llms-full.txt/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms-full.txt/route.ts#L1) | - |
-| 199 | `NEXT-RSC-001` | [website/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | - |
-| 200 | `NEXT-RSC-001` | [website/app/llms.txt/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.txt/route.ts#L1) | - |
-| 201 | `NEXT-RSC-001` | [website/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/og/docs/%5B...slug%5D/route.tsx#L1) | - |
-| 202 | `NEXT-RSC-001` | [website/components/mdx.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/components/mdx.tsx#L1) | - |
-| 203 | `NEXT-RSC-001` | [website/components/screenshot.tsx:6](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/components/screenshot.tsx#L6) | - |
-| 204 | `NEXT-RSC-001` | [website/components/tenancy-diagram.tsx:6](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/components/tenancy-diagram.tsx#L6) | - |
-| 205 | `NEXT-RSC-001` | [website/lib/layout.shared.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/lib/layout.shared.tsx#L1) | - |
-| 206 | `NEXT-RSC-001` | [website/lib/shared.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/lib/shared.ts#L1) | - |
-| 207 | `NEXT-RSC-001` | [website/lib/source.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/lib/source.ts#L1) | - |
-| 208 | `NEXT-RUNTIME-002` | [website/app/(home)/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/layout.tsx#L1) | Unresolved file contract |
-| 209 | `NEXT-RUNTIME-002` | [website/app/(home)/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/%28home%29/page.tsx#L1) | Unresolved file contract |
-| 210 | `NEXT-RUNTIME-002` | [website/app/api/search/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/api/search/route.ts#L1) | Unresolved file contract |
-| 211 | `NEXT-RUNTIME-002` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 212 | `NEXT-RUNTIME-002` | [website/app/docs/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/docs/layout.tsx#L1) | Unresolved file contract |
-| 213 | `NEXT-RUNTIME-002` | [website/app/layout.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/layout.tsx#L1) | Unresolved file contract |
-| 214 | `NEXT-RUNTIME-002` | [website/app/llms-full.txt/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms-full.txt/route.ts#L1) | Unresolved file contract |
-| 215 | `NEXT-RUNTIME-002` | [website/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved file contract |
-| 216 | `NEXT-RUNTIME-002` | [website/app/llms.txt/route.ts:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/llms.txt/route.ts#L1) | Unresolved file contract |
-| 217 | `NEXT-RUNTIME-002` | [website/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved file contract |
-| 218 | `NEXT-TARGET-001` | [website/next.config.mjs:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/next.config.mjs#L1) | Unresolved configuration field target |
-| 219 | `NEXT-WORKSPACE-001` | [website/next.config.mjs:1](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
-| 220 | `PG-001` | [packages/store-drizzle/src/pg/test-database.ts:19](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/test-database.ts#L19) | Unresolved argument of pg#default.Client |
-| 221 | `PG-004` | [packages/store-drizzle/src/pg/boot-in-use.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/boot-in-use.db.spec.ts#L33) | Unresolved condition argument of pg#default.Client |
-| 222 | `PG-004` | [packages/store-drizzle/src/pg/schema-repair.db.spec.ts:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/schema-repair.db.spec.ts#L30) | Unresolved condition argument of pg#default.Client |
-| 223 | `PG-004` | [packages/store-drizzle/src/pg/test-database.ts:19](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/test-database.ts#L19) | Unresolved argument of pg#default.Client |
-| 224 | `PG-004` | [packages/store-typeorm/src/boot-in-use.db.spec.ts:34](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/boot-in-use.db.spec.ts#L34) | Unresolved condition argument of pg#default.Client |
-| 225 | `PG-004` | [packages/store-typeorm/src/lifecycle-index.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/lifecycle-index.db.spec.ts#L33) | Unresolved condition argument of pg#default.Client |
-| 226 | `PG-004` | [packages/store-typeorm/src/schema-repair.db.spec.ts:31](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-repair.db.spec.ts#L31) | Unresolved condition argument of pg#default.Client |
-| 227 | `PG-006` | [packages/store-drizzle/src/pg/boot-in-use.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/boot-in-use.db.spec.ts#L33) | Unresolved argument of pg#default.Client |
-| 228 | `PG-006` | [packages/store-drizzle/src/pg/schema-repair.db.spec.ts:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/schema-repair.db.spec.ts#L30) | Unresolved argument of pg#default.Client |
-| 229 | `PG-006` | [packages/store-drizzle/src/pg/test-database.ts:19](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/test-database.ts#L19) | Unresolved argument of pg#default.Client |
-| 230 | `PG-006` | [packages/store-typeorm/src/boot-in-use.db.spec.ts:34](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/boot-in-use.db.spec.ts#L34) | Unresolved argument of pg#default.Client |
-| 231 | `PG-006` | [packages/store-typeorm/src/lifecycle-index.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/lifecycle-index.db.spec.ts#L33) | Unresolved argument of pg#default.Client |
-| 232 | `PG-006` | [packages/store-typeorm/src/schema-repair.db.spec.ts:31](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-repair.db.spec.ts#L31) | Unresolved argument of pg#default.Client |
-| 233 | `PG-008` | [packages/store-drizzle/src/pg/boot-in-use.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/boot-in-use.db.spec.ts#L33) | Cannot verify pg#default.Client text |
-| 234 | `PG-008` | [packages/store-drizzle/src/pg/schema-repair.db.spec.ts:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/schema-repair.db.spec.ts#L30) | Cannot verify pg#default.Client text |
-| 235 | `PG-008` | [packages/store-drizzle/src/pg/test-database.ts:19](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/test-database.ts#L19) | Cannot verify pg#default.Client text |
-| 236 | `PG-008` | [packages/store-typeorm/src/boot-in-use.db.spec.ts:34](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/boot-in-use.db.spec.ts#L34) | Cannot verify pg#default.Client text |
-| 237 | `PG-008` | [packages/store-typeorm/src/lifecycle-index.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/lifecycle-index.db.spec.ts#L33) | Cannot verify pg#default.Client text |
-| 238 | `PG-008` | [packages/store-typeorm/src/schema-repair.db.spec.ts:31](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-repair.db.spec.ts#L31) | Cannot verify pg#default.Client text |
-| 239 | `PG-010` | [packages/store-drizzle/src/pg/boot-in-use.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/boot-in-use.db.spec.ts#L33) | Unresolved condition argument of pg#default.Client |
-| 240 | `PG-010` | [packages/store-drizzle/src/pg/schema-repair.db.spec.ts:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/schema-repair.db.spec.ts#L30) | Unresolved condition argument of pg#default.Client |
-| 241 | `PG-010` | [packages/store-drizzle/src/pg/test-database.ts:19](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/test-database.ts#L19) | Unresolved argument of pg#default.Client |
-| 242 | `PG-010` | [packages/store-typeorm/src/boot-in-use.db.spec.ts:34](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/boot-in-use.db.spec.ts#L34) | Unresolved condition argument of pg#default.Client |
-| 243 | `PG-010` | [packages/store-typeorm/src/lifecycle-index.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/lifecycle-index.db.spec.ts#L33) | Unresolved condition argument of pg#default.Client |
-| 244 | `PG-010` | [packages/store-typeorm/src/schema-repair.db.spec.ts:31](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-repair.db.spec.ts#L31) | Unresolved condition argument of pg#default.Client |
-| 245 | `PG-011` | [packages/store-drizzle/src/pg/boot-in-use.db.spec.ts:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/boot-in-use.db.spec.ts#L30) | Cannot verify pg#default.Client sslnegotiation |
-| 246 | `PG-011` | [packages/store-drizzle/src/pg/schema-repair.db.spec.ts:27](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/schema-repair.db.spec.ts#L27) | Cannot verify pg#default.Client sslnegotiation |
-| 247 | `PG-011` | [packages/store-drizzle/src/pg/test-database.ts:14](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-drizzle/src/pg/test-database.ts#L14) | Cannot verify pg#default.Client sslnegotiation |
-| 248 | `PG-011` | [packages/store-typeorm/src/boot-in-use.db.spec.ts:31](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/boot-in-use.db.spec.ts#L31) | Cannot verify pg#default.Client sslnegotiation |
-| 249 | `PG-011` | [packages/store-typeorm/src/lifecycle-index.db.spec.ts:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/lifecycle-index.db.spec.ts#L30) | Cannot verify pg#default.Client sslnegotiation |
-| 250 | `PG-011` | [packages/store-typeorm/src/schema-repair.db.spec.ts:28](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-repair.db.spec.ts#L28) | Cannot verify pg#default.Client sslnegotiation |
-| 251 | `REACT-001` | [website/lib/source.ts:20](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/website/lib/source.ts#L20) | Unresolved argument of react#createElement |
-| 252 | `REACT-013` | [packages/dashboard/src/app/RunEvents.tsx:74](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/RunEvents.tsx#L74) | Unresolved argument of react#useSyncExternalStore |
-| 253 | `REACT-014` | [packages/dashboard/src/app/RunEvents.tsx:74](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/RunEvents.tsx#L74) | Unresolved argument of react#useSyncExternalStore |
-| 254 | `REACT-014` | [packages/dashboard/src/aviary-kit/shell/console-search.tsx:139](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/aviary-kit/shell/console-search.tsx#L139) | Unresolved argument of react#useSyncExternalStore |
-| 255 | `TQ-QUERY-007` | [packages/dashboard/src/app/SpansTimeline.tsx:30](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/SpansTimeline.tsx#L30) | Cannot verify @tanstack/react-query#useQueries queries |
-| 256 | `TQ-QUERY-007` | [packages/dashboard/src/app/SpansTimeline.tsx:605](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/SpansTimeline.tsx#L605) | Cannot verify @tanstack/react-query#useQueries queries |
-| 257 | `TQ-QUERY-007` | [packages/dashboard/src/app/WorkflowGraph.tsx:89](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/WorkflowGraph.tsx#L89) | Cannot verify @tanstack/react-query#useQueries queries |
-| 258 | `TQ-QUERY-012` | [packages/dashboard/src/app/SpansTimeline.tsx:207](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/SpansTimeline.tsx#L207) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 259 | `TQ-QUERY-012` | [packages/dashboard/src/app/runs/RunDetail.tsx:166](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/runs/RunDetail.tsx#L166) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 260 | `TQ-QUERY-012` | [packages/dashboard/src/app/runs/singleton.ts:28](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/runs/singleton.ts#L28) | Cannot verify @tanstack/react-query#useQuery enabled |
-| 261 | `TQ-QUERY-013` | [packages/dashboard/src/app/bench.tsx:194](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/dashboard/src/app/bench.tsx#L194) | Cannot verify @tanstack/react-query#QueryClient queryCache, mutationCache, defaultOptions |
-| 262 | `TYPEORM-011` | [packages/diagnostics/src/delivery/two-process.db.spec.ts:45](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/diagnostics/src/delivery/two-process.db.spec.ts#L45) | Unresolved argument of typeorm#DataSource |
-| 263 | `TYPEORM-011` | [packages/store-typeorm/src/conformance.ts:71](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/conformance.ts#L71) | Unresolved argument of typeorm#DataSource |
-| 264 | `TYPEORM-011` | [packages/store-typeorm/src/idle-cost.harness.db.spec.ts:77](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/idle-cost.harness.db.spec.ts#L77) | Unresolved argument of typeorm#DataSource |
-| 265 | `TYPEORM-011` | [packages/store-typeorm/src/idle-cost.harness.db.spec.ts:83](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/idle-cost.harness.db.spec.ts#L83) | Unresolved argument of typeorm#DataSource |
-| 266 | `TYPEORM-011` | [packages/store-typeorm/src/idle-cost.harness.db.spec.ts:85](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/idle-cost.harness.db.spec.ts#L85) | Unresolved argument of typeorm#DataSource |
-| 267 | `TYPEORM-011` | [packages/store-typeorm/src/idle-cost.harness.db.spec.ts:114](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/idle-cost.harness.db.spec.ts#L114) | Unresolved argument of typeorm#DataSource |
-| 268 | `TYPEORM-011` | [packages/store-typeorm/src/lifecycle-index.db.spec.ts:75](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/lifecycle-index.db.spec.ts#L75) | Unresolved argument of typeorm#DataSource |
-| 269 | `TYPEORM-011` | [packages/store-typeorm/src/schema-option.db.spec.ts:47](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-option.db.spec.ts#L47) | Unresolved argument of typeorm#DataSource |
-| 270 | `TYPEORM-011` | [packages/store-typeorm/src/schema-option.db.spec.ts:48](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-option.db.spec.ts#L48) | Unresolved argument of typeorm#DataSource |
-| 271 | `TYPEORM-011` | [packages/store-typeorm/src/schema-option.db.spec.ts:87](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-option.db.spec.ts#L87) | Unresolved argument of typeorm#DataSource |
-| 272 | `TYPEORM-011` | [packages/store-typeorm/src/schema-repair.db.spec.ts:179](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-repair.db.spec.ts#L179) | Unresolved argument of typeorm#DataSource |
-| 273 | `TYPEORM-011` | [packages/store-typeorm/src/typeorm-state-store.db.spec.ts:42](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/typeorm-state-store.db.spec.ts#L42) | Unresolved argument of typeorm#DataSource |
-| 274 | `TYPEORM-011` | [packages/store-typeorm/src/typeorm-state-store.db.spec.ts:44](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/typeorm-state-store.db.spec.ts#L44) | Unresolved argument of typeorm#DataSource |
-| 275 | `TYPEORM-011` | [packages/store-typeorm/src/typeorm-state-store.db.spec.ts:46](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/typeorm-state-store.db.spec.ts#L46) | Unresolved argument of typeorm#DataSource |
-| 276 | `TYPEORM-011` | [packages/transport-db/src/schema.db.spec.ts:85](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-db/src/schema.db.spec.ts#L85) | Unresolved argument of typeorm#DataSource |
-| 277 | `TYPEORM-013` | [packages/store-typeorm/src/schema-option.db.spec.ts:44](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-option.db.spec.ts#L44) | Unresolved argument of typeorm#DataSource |
-| 278 | `TYPEORM-013` | [packages/store-typeorm/src/schema-option.db.spec.ts:85](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-option.db.spec.ts#L85) | Unresolved argument of typeorm#DataSource |
-| 279 | `TYPEORM-013` | [packages/store-typeorm/src/schema-option.db.spec.ts:109](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/store-typeorm/src/schema-option.db.spec.ts#L109) | Unresolved argument of typeorm#DataSource |
-| 280 | `TYPEORM-013` | [packages/transport-db/src/db-transport.db.spec.ts:33](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-db/src/db-transport.db.spec.ts#L33) | Unresolved argument of typeorm#DataSource |
-| 281 | `TYPEORM-013` | [packages/transport-db/src/run-dispatch.db.spec.ts:32](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-db/src/run-dispatch.db.spec.ts#L32) | Unresolved argument of typeorm#DataSource |
-| 282 | `TYPEORM-013` | [packages/transport-db/src/schema.db.spec.ts:29](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-db/src/schema.db.spec.ts#L29) | Unresolved argument of typeorm#DataSource |
-| 283 | `TYPEORM-013` | [packages/transport-db/src/schema.db.spec.ts:32](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-db/src/schema.db.spec.ts#L32) | Unresolved argument of typeorm#DataSource |
-| 284 | `TYPEORM-013` | [packages/transport-db/src/schema.db.spec.ts:40](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-db/src/schema.db.spec.ts#L40) | Unresolved argument of typeorm#DataSource |
-| 285 | `TYPEORM-013` | [packages/transport-db/src/schema.db.spec.ts:43](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/transport-db/src/schema.db.spec.ts#L43) | Unresolved argument of typeorm#DataSource |
-| 286 | `VITEST-002` | [vitest.db.setup.ts:11](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/vitest.db.setup.ts#L11) | Unresolved argument of vitest#beforeEach |
-| 287 | `ZOD-027` | [packages/nestjs/src/step-decorator.spec.ts:244](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/step-decorator.spec.ts#L244) | Unresolved argument of zod#z.object |
-| 288 | `ZOD-027` | [packages/nestjs/src/step-decorator.spec.ts:245](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/step-decorator.spec.ts#L245) | Unresolved argument of zod#z.object |
-| 289 | `ZOD-027` | [packages/nestjs/src/tenant-options.spec.ts:28](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenant-options.spec.ts#L28) | Unresolved argument of zod#z.object |
-| 290 | `ZOD-027` | [packages/nestjs/src/workflow-io.spec.ts:23](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/workflow-io.spec.ts#L23) | Unresolved argument of zod#z.object |
-| 291 | `ZOD-027` | [packages/nestjs/src/workflow-io.spec.ts:50](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/workflow-io.spec.ts#L50) | Unresolved argument of zod#z.object |
-| 292 | `ZOD-027` | [packages/nestjs/src/workflow-io.spec.ts:64](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/workflow-io.spec.ts#L64) | Unresolved argument of zod#z.object |
-| 293 | `ZOD-027` | [packages/nestjs/src/workflow-io.spec.ts:75](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/workflow-io.spec.ts#L75) | Unresolved argument of zod#z.object |
-| 294 | `ZOD-056` | [packages/nestjs/src/step-decorator.spec.ts:244](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/step-decorator.spec.ts#L244) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 295 | `ZOD-056` | [packages/nestjs/src/step-decorator.spec.ts:245](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/step-decorator.spec.ts#L245) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 296 | `ZOD-056` | [packages/nestjs/src/tenant-options.spec.ts:28](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/tenant-options.spec.ts#L28) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 297 | `ZOD-056` | [packages/nestjs/src/workflow-io.spec.ts:50](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/workflow-io.spec.ts#L50) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 298 | `ZOD-056` | [packages/nestjs/src/workflow-io.spec.ts:50](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/workflow-io.spec.ts#L50) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 299 | `ZOD-056` | [packages/nestjs/src/workflow-io.spec.ts:75](https://github.com/DavideCarvalho/nestjs-durable/blob/314dce110f69795e70a548d7cb9f62c8afabdd46/packages/nestjs/src/workflow-io.spec.ts#L75) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-
-</details>
+To see all 303 open checks, filter [DavideCarvalho__nestjs-durable.csv](DavideCarvalho__nestjs-durable.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -409,9 +72,9 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 6.2.0 | 0 | 33 | 76 | 19 |
 | `bullmq` | 6.7.14, 6.7.15 | 0 | 42 | 28 | 15 |
 | `pg` | 8.23.1 | 0 | 43 | 31 | 7 |
-| `typeorm` | 1.1.4 | 1 | 49 | 24 | 0 |
+| `typeorm` | 1.1.4 | 0 | 49 | 25 | 0 |
 | `zod` | 4.6.7 | 0 | 49 | 13 | 0 |
-| `drizzle-orm` | 0.45.4 | 3 | 25 | 15 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 25 | 18 | 0 |
 | `@nestjs/core` | 12.7.1 | 0 | 8 | 32 | 0 |
 | `vitest` | 5.1.2 | 0 | 28 | 1 | 0 |
 | `@mikro-orm/core` | 7.2.14 | 0 | 10 | 0 | 0 |
@@ -426,7 +89,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/event-emitter` | 12.0.3 | 0 | 0 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **1,742** | **299** | **284** |
+| **Total** | | **0** | **1,742** | **303** | **284** |
 
 <details>
 <summary>Results by rule (141 rules)</summary>
@@ -445,7 +108,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 8 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 6 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 3 | 0 | 9 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 12 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 16 | 0 | 0 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 4 | 0 | 0 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 13 | 6 |
@@ -557,7 +220,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-018`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryClientProvider.tsx#L37-L48) | 0 | 7 | 0 | 0 |
 | [`TQ-QUERY-019`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 15 | 0 | 0 |
 | [`TYPEORM-001`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/package.json#L199-L201) | 0 | 3 | 0 | 0 |
-| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 1 | 18 | 15 | 0 |
+| [`TYPEORM-011`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) | 0 | 18 | 16 | 0 |
 | [`TYPEORM-013`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) | 0 | 28 | 9 | 0 |
 | [`VITE-005`](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L194-L196) | 0 | 2 | 0 | 0 |
 | [`VITE-REACT-001`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79) | 0 | 1 | 0 | 0 |
@@ -592,7 +255,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DavideCarvalho/nestjs-durable.git

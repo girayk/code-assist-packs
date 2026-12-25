@@ -4,7 +4,6 @@ better-auth,BETTER-AUTH-004,Passed,src/server/auth.tsx,29,
 better-auth,BETTER-AUTH-005,Not applicable,src/server/auth.tsx,29,
 i18next,I18NEXT-001,Passed,src/lib/i18n/index.ts,8,
 i18next,I18NEXT-006,Passed,package.json,1,
-i18next,I18NEXT-008,Open,src/routes/__root.tsx,57,Unresolved callback argument of i18next#default.changeLanguage
 i18next,I18NEXT-016,Passed,src/lib/i18n/index.ts,14,
 nodemailer,NODEMAILER-001,Passed,package.json,1,
 nodemailer,NODEMAILER-002,Passed,src/server/email.tsx,9,
@@ -16,20 +15,20 @@ nodemailer,NODEMAILER-008,Open,src/server/email.tsx,9,"Cannot verify nodemailer#
 nodemailer,NODEMAILER-009,Open,src/server/email.tsx,9,Cannot verify nodemailer#default.createTransport secure
 nodemailer,NODEMAILER-010,Open,src/server/email.tsx,9,Cannot verify nodemailer#default.createTransport tls
 nodemailer,NODEMAILER-011,Open,src/server/email.tsx,22,"Cannot verify nodemailer#default.createTransport otp.code, otp.origin"
-pino,PINO-001,Open,src/server/logger.ts,11,Cannot verify pino#default prettyPrint
-pino,PINO-001,Open,src/server/logger.ts,90,Cannot verify pino#default prettyPrint
-pino,PINO-002,Open,src/server/logger.ts,11,Cannot verify pino#default customLevels
-pino,PINO-002,Open,src/server/logger.ts,90,Cannot verify pino#default customLevels
-pino,PINO-003,Open,src/server/logger.ts,11,Cannot verify pino#default transport
-pino,PINO-003,Open,src/server/logger.ts,90,Cannot verify pino#default transport
-pino,PINO-007,Open,src/server/logger.ts,11,Cannot verify pino#default transport.targets
-pino,PINO-007,Open,src/server/logger.ts,90,Cannot verify pino#default transport.targets
-pino,PINO-009,Open,src/server/logger.ts,11,Cannot verify pino#default mixin
-pino,PINO-009,Open,src/server/logger.ts,90,Cannot verify pino#default mixin
-pino,PINO-010,Open,src/server/logger.ts,11,Cannot verify pino#default levelComparison
-pino,PINO-010,Open,src/server/logger.ts,90,Cannot verify pino#default levelComparison
-pino,PINO-011,Open,src/server/logger.ts,11,Cannot verify pino#default redact.paths
-pino,PINO-011,Open,src/server/logger.ts,90,Cannot verify pino#default redact.paths
+pino,PINO-001,Open,src/server/logger.ts,11,A condition decides whether pino#default runs
+pino,PINO-001,Open,src/server/logger.ts,90,A condition decides whether pino#default runs
+pino,PINO-002,Open,src/server/logger.ts,11,A condition decides whether pino#default runs
+pino,PINO-002,Open,src/server/logger.ts,90,A condition decides whether pino#default runs
+pino,PINO-003,Open,src/server/logger.ts,11,A condition decides whether pino#default runs
+pino,PINO-003,Open,src/server/logger.ts,90,A condition decides whether pino#default runs
+pino,PINO-007,Open,src/server/logger.ts,11,A condition decides whether pino#default runs
+pino,PINO-007,Open,src/server/logger.ts,90,A condition decides whether pino#default runs
+pino,PINO-009,Open,src/server/logger.ts,11,A condition decides whether pino#default runs
+pino,PINO-009,Open,src/server/logger.ts,90,A condition decides whether pino#default runs
+pino,PINO-010,Open,src/server/logger.ts,11,A condition decides whether pino#default runs
+pino,PINO-010,Open,src/server/logger.ts,90,A condition decides whether pino#default runs
+pino,PINO-011,Open,src/server/logger.ts,11,A condition decides whether pino#default runs
+pino,PINO-011,Open,src/server/logger.ts,90,A condition decides whether pino#default runs
 playwright,PLAYWRIGHT-001,Passed,package.json,1,
 @prisma/client,PRISMA-006,Passed,package.json,1,
 @prisma/client,PRISMA-011,Passed,src/server/db/index.ts,20,
@@ -39,7 +38,7 @@ playwright,PLAYWRIGHT-001,Passed,package.json,1,
 @prisma/client,PRISMA-017,Passed,src/server/db/index.ts,20,
 @prisma/client,PRISMA-018,Passed,src/server/db/index.ts,20,
 @prisma/client,PRISMA-019,Passed,src/server/db/index.ts,20,
-react,REACT-002,Open,src/components/ui/confirm-responsive-drawer.tsx,44,Unresolved argument of react#cloneElement
+react,REACT-002,Open,src/components/ui/confirm-responsive-drawer.tsx,44,A condition decides whether react#cloneElement runs
 react,REACT-002,Passed,src/components/ui/confirm-responsive-drawer.tsx,53,
 react,REACT-006,Passed,src/components/form/form-field-controller/context.tsx,26,
 react,REACT-006,Passed,src/components/form/form-field-error.tsx,44,
@@ -655,8 +654,8 @@ react-hook-form,RHF-010,Open,src/components/form/form-field-controller/index.tsx
 @tanstack/react-query,TQ-QUERY-019,Open,src/features/user/manager/page-users.tsx,48,Cannot verify @tanstack/react-query#useInfiniteQuery isDataEqual
 @tanstack/react-router,TQ-ROUTER-004,Open,src/router.tsx,8,Cannot verify @tanstack/react-router#createRouter routeTree
 @tanstack/react-router,TQ-ROUTER-006,Passed,src/routes/__root.tsx,117,
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/index.tsx,13,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/index.tsx,24,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/index.tsx,13,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,src/routes/index.tsx,24,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/index.tsx,27,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/manager/index.tsx,6,
 @tanstack/react-router,TQ-ROUTER-010,Passed,src/router.tsx,8,
@@ -783,7 +782,7 @@ zod,ZOD-027,Passed,src/routes/login/error.index.tsx,8,
 zod,ZOD-027,Passed,src/routes/login/verify.index.tsx,8,
 zod,ZOD-027,Passed,src/routes/manager/books/index.tsx,8,
 zod,ZOD-027,Passed,src/routes/manager/users/index.tsx,8,
-zod,ZOD-027,Open,src/server/logger.ts,27,Unresolved argument of zod#z.object
+zod,ZOD-027,Open,src/server/logger.ts,27,A condition decides whether zod#z.object runs
 zod,ZOD-027,Passed,src/server/routers/book.ts,30,
 zod,ZOD-027,Passed,src/server/routers/book.ts,39,
 zod,ZOD-027,Passed,src/server/routers/book.ts,110,
@@ -915,15 +914,15 @@ zod,ZOD-056,Passed,src/routes/login/verify.index.tsx,9,
 zod,ZOD-056,Passed,src/routes/login/verify.index.tsx,11,
 zod,ZOD-056,Passed,src/routes/manager/books/index.tsx,9,
 zod,ZOD-056,Passed,src/routes/manager/users/index.tsx,9,
-zod,ZOD-056,Open,src/server/logger.ts,29,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,34,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,41,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,46,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,53,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,58,"Cannot verify zod#z.number errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,63,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,68,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/server/logger.ts,73,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/server/logger.ts,29,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/server/logger.ts,34,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/server/logger.ts,41,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/server/logger.ts,46,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/server/logger.ts,53,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/server/logger.ts,58,A condition decides whether zod#z.number runs
+zod,ZOD-056,Open,src/server/logger.ts,63,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/server/logger.ts,68,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/server/logger.ts,73,A condition decides whether zod#z.string runs
 zod,ZOD-056,Passed,src/server/routers/book.ts,32,
 zod,ZOD-056,Passed,src/server/routers/book.ts,34,
 zod,ZOD-056,Passed,src/server/routers/book.ts,41,

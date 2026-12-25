@@ -1,0 +1,957 @@
+library,rule,outcome,file,line,reason
+drizzle-orm,DRIZZLE-001,Passed,examples/drizzle-orders/src/database/schema.ts,3,
+drizzle-orm,DRIZZLE-001,Passed,packages/drizzle/test/support/pglite.ts,7,
+drizzle-orm,DRIZZLE-008,Open,packages/drizzle/src/adapter/drizzle.adapter.ts,77,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/drizzle/src/adapter/drizzle.adapter.ts,80,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,packages/drizzle/src/adapter/drizzle.adapter.ts,83,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-010,Passed,examples/drizzle-orders/src/database/database.module.ts,59,
+drizzle-orm,DRIZZLE-010,Passed,packages/drizzle/test/support/postgres.ts,60,
+drizzle-orm,DRIZZLE-012,Passed,examples/drizzle-orders/src/database/database.module.ts,62,
+drizzle-orm,DRIZZLE-012,Passed,packages/drizzle/test/support/pglite.ts,55,
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/core/src/context/transaction.context.ts,108,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,packages/workflows/src/binding/workflow-client-binding.ts,86,
+@nestjs/core,NEST-CIRC-002,Open,examples/drizzle-orders/src/app.module.ts,63,Unresolved factory cycle in open module
+@nestjs/core,NEST-CIRC-002,Passed,examples/drizzle-orders/src/database/database.module.ts,55,
+@nestjs/core,NEST-CIRC-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,98,Unresolved factory cycle in open module
+@nestjs/core,NEST-CIRC-003,Open,examples/drizzle-orders/src/app.module.ts,63,Unresolved factory cycle in open module
+@nestjs/core,NEST-CIRC-003,Passed,examples/drizzle-orders/src/database/database.module.ts,55,
+@nestjs/core,NEST-CIRC-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,98,Unresolved factory cycle in open module
+@nestjs/config,NEST-CONFIG-001,Passed,examples/async-config-from-environment/src/app.module.ts,71,
+@nestjs/config,NEST-CONFIG-004,Passed,examples/async-config-from-environment/src/app.module.ts,71,
+@nestjs/config,NEST-CONFIG-005,Open,examples/async-config-from-environment/src/app.module.ts,71,Unresolved argument of @nestjs/config#ConfigModule.forRoot
+@nestjs/cqrs,NEST-CQRS-001,Open,examples/basic-cqrs/src/place-order.handler.ts,23,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,27,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-001,Open,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,27,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-002,Open,examples/basic-cqrs/src/get-notified-orders.query.ts,20,Unresolved participant shape
+@nestjs/cqrs,NEST-CQRS-003,Passed,examples/basic-cqrs/src/get-notified-orders.query.ts,20,
+@nestjs/cqrs,NEST-CQRS-003,Passed,examples/basic-cqrs/src/place-order.handler.ts,23,
+@nestjs/cqrs,NEST-CQRS-003,Passed,examples/e-commerce-orders/src/orders/get-order.handler.ts,26,
+@nestjs/cqrs,NEST-CQRS-003,Passed,examples/e-commerce-orders/src/orders/place-order.handler.ts,28,
+@nestjs/cqrs,NEST-CQRS-003,Passed,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,27,
+@nestjs/cqrs,NEST-CQRS-003,Passed,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,27,
+@nestjs/cqrs,NEST-CQRS-003,Passed,examples/workflows-order-fulfilment/src/orders/place-order.handler.ts,35,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/handlers/handler-wrapper-scopes.spec.ts,96,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/handlers/handler-wrapper-scopes.spec.ts,124,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/handlers/handler-wrapper-scopes.spec.ts,155,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/handlers/handler-wrapper.spec.ts,105,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/handlers/handler-wrapper.spec.ts,114,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/handlers/handler-wrapper.spec.ts,121,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/handlers/handler-wrapper.spec.ts,129,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/module/event-bus-composition.spec.ts,74,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/module/event-bus-composition.spec.ts,138,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/cqrs/src/module/transactional-cqrs.module.spec.ts,95,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/drizzle/test/integration/bridges.integration.spec.ts,83,
+@nestjs/cqrs,NEST-CQRS-003,Passed,packages/workflows/test/support/app.ts,83,
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/basic-cqrs/test/place-order.spec.ts,30,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/basic-cqrs/test/place-order.spec.ts,36,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/basic-cqrs/test/place-order.spec.ts,44,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/basic-cqrs/test/place-order.spec.ts,45,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/basic-cqrs/test/place-order.spec.ts,46,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/basic-cqrs/test/place-order.spec.ts,52,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/basic-cqrs/test/place-order.spec.ts,53,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/e-commerce-orders/src/orders/orders.controller.ts,49,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,39,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,46,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,54,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,62,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,65,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,75,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,76,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,77,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,78,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/workflows-order-fulfilment/test/fulfilment.integration.spec.ts,92,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/workflows-order-fulfilment/test/fulfilment.integration.spec.ts,118,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,examples/workflows-order-fulfilment/test/fulfilment.integration.spec.ts,144,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,packages/drizzle/test/integration/bridges.integration.spec.ts,217,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-004,Open,packages/drizzle/test/integration/bridges.integration.spec.ts,225,Unresolved argument of @nestjs/cqrs#CommandBus
+@nestjs/cqrs,NEST-CQRS-005,Open,examples/basic-cqrs/test/place-order.spec.ts,55,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/cqrs,NEST-CQRS-005,Open,examples/e-commerce-orders/src/orders/orders.controller.ts,57,Unresolved argument of @nestjs/cqrs#QueryBus
+@nestjs/core,NEST-DI-001,Passed,examples/drizzle-orders/src/app.module.ts,65,
+@nestjs/core,NEST-DI-001,Passed,examples/drizzle-orders/src/database/database.module.ts,57,
+@nestjs/core,NEST-DI-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,100,unresolved or non-value call at examples/workflows-order-fulfilment/src/app.module.ts:100
+@nestjs/core,NEST-DI-002,Open,examples/async-config-from-environment/src/main.ts,33,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/async-config-from-environment/src/main.ts,34,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/async-config-from-environment/src/main.ts,35,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/audit-logging/src/main.ts,30,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/audit-logging/src/main.ts,31,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/audit-logging/src/main.ts,32,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/basic-cqrs/src/main.ts,16,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/basic-cqrs/src/main.ts,17,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/basic-cqrs/src/main.ts,18,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/basic-transactional/src/main.ts,13,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/basic-typeorm-outbox/src/main.ts,25,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/basic-typeorm-outbox/src/main.ts,26,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/drizzle-orders/src/main.ts,21,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/drizzle-orders/src/main.ts,22,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/drizzle-orders/src/main.ts,23,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/multi-datasource-basic/src/main.ts,16,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/multi-datasource-basic/src/main.ts,17,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/multi-datasource-basic/src/main.ts,39,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/multi-datasource-basic/src/main.ts,40,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/multi-datasource-cqrs/src/main.ts,17,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/multi-datasource-cqrs/src/main.ts,18,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/multi-datasource-cqrs/src/main.ts,19,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/read-write-separation/src/main.ts,14,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/read-write-separation/src/main.ts,15,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/saga-pattern/src/main.ts,30,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/saga-pattern/src/main.ts,31,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/workflows-order-fulfilment/src/main.ts,23,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/workflows-order-fulfilment/src/main.ts,24,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/workflows-order-fulfilment/src/main.ts,25,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-002,Open,examples/workflows-order-fulfilment/src/main.ts,26,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/async-config-from-environment/src/main.ts,33,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/async-config-from-environment/src/main.ts,34,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/async-config-from-environment/src/main.ts,35,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/audit-logging/src/main.ts,30,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/audit-logging/src/main.ts,31,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/audit-logging/src/main.ts,32,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/basic-cqrs/src/main.ts,16,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/basic-cqrs/src/main.ts,17,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/basic-cqrs/src/main.ts,18,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/basic-transactional/src/main.ts,13,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/basic-typeorm-outbox/src/main.ts,25,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/basic-typeorm-outbox/src/main.ts,26,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/drizzle-orders/src/main.ts,21,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/drizzle-orders/src/main.ts,22,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/drizzle-orders/src/main.ts,23,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/multi-datasource-basic/src/main.ts,16,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/multi-datasource-basic/src/main.ts,17,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/multi-datasource-basic/src/main.ts,39,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/multi-datasource-basic/src/main.ts,40,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/multi-datasource-cqrs/src/main.ts,17,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/multi-datasource-cqrs/src/main.ts,18,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/multi-datasource-cqrs/src/main.ts,19,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/read-write-separation/src/main.ts,14,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/read-write-separation/src/main.ts,15,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/saga-pattern/src/main.ts,30,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/saga-pattern/src/main.ts,31,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/workflows-order-fulfilment/src/main.ts,23,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/workflows-order-fulfilment/src/main.ts,24,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/workflows-order-fulfilment/src/main.ts,25,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-003,Open,examples/workflows-order-fulfilment/src/main.ts,26,Unresolved lookup lifetime
+@nestjs/core,NEST-DI-006,Open,examples/async-config-from-environment/src/audit/audit.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/async-config-from-environment/src/audit/audit.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/audit-logging/src/account.service.ts,28,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/audit-logging/src/account.service.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/audit-logging/src/account.service.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/audit-logging/src/audit.handler.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,examples/basic-cqrs/src/get-notified-orders.query.ts,22,
+@nestjs/core,NEST-DI-006,Open,examples/basic-cqrs/src/place-order.handler.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/basic-transactional/src/user.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/basic-typeorm-outbox/src/order.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/basic-typeorm-outbox/src/order.service.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/drizzle-orders/src/app.module.ts,65,Unresolved registration path symbol:examples/drizzle-orders/src/database/database.module.ts#DB
+@nestjs/core,NEST-DI-006,Passed,examples/drizzle-orders/src/database/database.module.ts,48,
+@nestjs/core,NEST-DI-006,Passed,examples/drizzle-orders/src/database/database.module.ts,57,
+@nestjs/core,NEST-DI-006,Open,examples/drizzle-orders/src/orders/orders.service.ts,16,Unresolved registration path symbol:examples/drizzle-orders/src/database/database.module.ts#DB
+@nestjs/core,NEST-DI-006,Open,examples/drizzle-orders/src/orders/orders.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/drizzle-orders/src/orders/orders.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/drizzle-orders/src/shipping/ship-order.workflow.ts,17,Unresolved registration path declaration:examples/drizzle-orders/src/shipping/shipping.service.ts#ShippingService
+@nestjs/core,NEST-DI-006,Open,examples/drizzle-orders/src/shipping/shipping.service.ts,13,Unresolved registration path symbol:examples/drizzle-orders/src/database/database.module.ts#DB
+@nestjs/core,NEST-DI-006,Open,examples/drizzle-orders/src/shipping/shipping.service.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/multi-datasource-basic/src/billing.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/multi-datasource-basic/src/inventory.service.ts,21,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,30,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,32,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/read-write-separation/src/article.query-service.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/read-write-separation/src/article.service.ts,24,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/compensation.handler.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/compensation.handler.ts,40,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/order.service.ts,25,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/order.service.ts,27,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/payment.handler.ts,36,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/payment.handler.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/reservation.handler.ts,42,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/reservation.handler.ts,44,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/reservation.handler.ts,46,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/reservation.handler.ts,48,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/shipment.handler.ts,29,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/saga-pattern/src/shipment.handler.ts,31,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/app.module.ts,100,unresolved or non-value call at examples/workflows-order-fulfilment/src/app.module.ts:100
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/fulfilment/fulfil-order.workflow.ts,56,Unresolved registration path declaration:examples/workflows-order-fulfilment/src/fakes/payments.service.ts#PaymentsService
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/fulfilment/fulfil-order.workflow.ts,57,Unresolved registration path declaration:examples/workflows-order-fulfilment/src/fakes/inventory.service.ts#InventoryService
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/fulfilment/fulfil-order.workflow.ts,58,Unresolved registration path declaration:examples/workflows-order-fulfilment/src/orders/orders.service.ts#OrdersService
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/orders/orders.service.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/orders/orders.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/orders/orders.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/orders/place-order.handler.ts,38,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,examples/workflows-order-fulfilment/src/orders/place-order.handler.ts,39,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,examples/async-config-from-environment/src/audit/audit.service.ts,20,
+@nestjs/core,NEST-DI-009,Passed,examples/async-config-from-environment/src/audit/audit.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,examples/audit-logging/src/account.service.ts,28,
+@nestjs/core,NEST-DI-009,Passed,examples/audit-logging/src/account.service.ts,30,
+@nestjs/core,NEST-DI-009,Passed,examples/audit-logging/src/account.service.ts,32,
+@nestjs/core,NEST-DI-009,Passed,examples/audit-logging/src/audit.handler.ts,39,
+@nestjs/core,NEST-DI-009,Passed,examples/basic-cqrs/src/get-notified-orders.query.ts,22,
+@nestjs/core,NEST-DI-009,Passed,examples/basic-cqrs/src/place-order.handler.ts,25,
+@nestjs/core,NEST-DI-009,Passed,examples/basic-transactional/src/user.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,examples/basic-typeorm-outbox/src/order.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,examples/basic-typeorm-outbox/src/order.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/app.module.ts,65,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/database/database.module.ts,48,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/database/database.module.ts,57,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/orders/orders.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/orders/orders.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/orders/orders.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/shipping/ship-order.workflow.ts,17,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/shipping/shipping.service.ts,13,
+@nestjs/core,NEST-DI-009,Passed,examples/drizzle-orders/src/shipping/shipping.service.ts,14,
+@nestjs/core,NEST-DI-009,Passed,examples/multi-datasource-basic/src/billing.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,examples/multi-datasource-basic/src/inventory.service.ts,21,
+@nestjs/core,NEST-DI-009,Passed,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,30,
+@nestjs/core,NEST-DI-009,Passed,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,32,
+@nestjs/core,NEST-DI-009,Passed,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,30,
+@nestjs/core,NEST-DI-009,Passed,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,32,
+@nestjs/core,NEST-DI-009,Passed,examples/read-write-separation/src/article.query-service.ts,38,
+@nestjs/core,NEST-DI-009,Passed,examples/read-write-separation/src/article.service.ts,24,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/compensation.handler.ts,38,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/compensation.handler.ts,40,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/order.service.ts,25,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/order.service.ts,27,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/payment.handler.ts,36,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/payment.handler.ts,38,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/reservation.handler.ts,42,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/reservation.handler.ts,44,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/reservation.handler.ts,46,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/reservation.handler.ts,48,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/shipment.handler.ts,29,
+@nestjs/core,NEST-DI-009,Passed,examples/saga-pattern/src/shipment.handler.ts,31,
+@nestjs/core,NEST-DI-009,Open,examples/workflows-order-fulfilment/src/app.module.ts,100,unresolved or non-value call at examples/workflows-order-fulfilment/src/app.module.ts:100
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/fulfilment/fulfil-order.workflow.ts,56,
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/fulfilment/fulfil-order.workflow.ts,57,
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/fulfilment/fulfil-order.workflow.ts,58,
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/orders/orders.service.ts,16,
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/orders/orders.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/orders/orders.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/orders/place-order.handler.ts,38,
+@nestjs/core,NEST-DI-009,Passed,examples/workflows-order-fulfilment/src/orders/place-order.handler.ts,39,
+@nestjs/core,NEST-GLOBAL-001,Open,examples/async-config-from-environment/src/app.module.ts,138,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,examples/audit-logging/src/app.module.ts,96,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,77,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,examples/drizzle-orders/src/app.module.ts,68,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,examples/drizzle-orders/src/app.module.ts,74,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,examples/saga-pattern/src/app.module.ts,81,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,103,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,109,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/async-config-from-environment/src/app.module.ts,138,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/audit-logging/src/app.module.ts,96,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/basic-typeorm-outbox/src/app.module.ts,77,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/drizzle-orders/src/app.module.ts,68,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/drizzle-orders/src/app.module.ts,74,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/saga-pattern/src/app.module.ts,81,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,103,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,109,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/async-config-from-environment/src/app.module.ts,138,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/audit-logging/src/app.module.ts,96,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/basic-typeorm-outbox/src/app.module.ts,77,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/drizzle-orders/src/app.module.ts,68,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/drizzle-orders/src/app.module.ts,74,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/saga-pattern/src/app.module.ts,81,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,103,Unresolved shared token
+@nestjs/core,NEST-GLOBAL-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,109,Unresolved shared token
+@nestjs/microservices,NEST-KAFKA-001,Passed,packages/outbox/test/brokers/transport-acknowledgement.brokers.spec.ts,162,
+@nestjs/core,NEST-MOD-001,Open,examples/async-config-from-environment/src/app.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/async-config-from-environment/src/app.module.ts,90,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/async-config-from-environment/src/app.module.ts,108,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/async-config-from-environment/src/app.module.ts,110,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/async-config-from-environment/src/app.module.ts,111,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/async-config-from-environment/src/app.module.ts,124,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/async-config-from-environment/src/app.module.ts,135,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,66,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,73,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,76,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,84,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,87,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,88,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,89,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,92,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/audit-logging/src/app.module.ts,93,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-cqrs/src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-cqrs/src/app.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-transactional/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-transactional/src/app.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-transactional/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-transactional/src/app.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,57,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,65,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,72,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Not applicable,examples/drizzle-orders/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-001,Open,examples/drizzle-orders/src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/drizzle-orders/src/app.module.ts,50,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/drizzle-orders/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/drizzle-orders/src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/drizzle-orders/src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/drizzle-orders/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-basic/src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-basic/src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-basic/src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-basic/src/app.module.ts,44,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-basic/src/app.module.ts,47,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-basic/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-basic/src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,45,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/multi-datasource-cqrs/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/read-write-separation/src/app.module.ts,90,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/read-write-separation/src/app.module.ts,97,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/read-write-separation/src/app.module.ts,101,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/read-write-separation/src/app.module.ts,109,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/read-write-separation/src/app.module.ts,111,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/read-write-separation/src/app.module.ts,114,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/saga-pattern/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/saga-pattern/src/app.module.ts,67,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/saga-pattern/src/app.module.ts,70,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/saga-pattern/src/app.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/saga-pattern/src/app.module.ts,77,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/saga-pattern/src/app.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,66,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,75,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,79,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,87,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,88,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,93,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,94,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,95,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/async-config-from-environment/src/app.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/async-config-from-environment/src/app.module.ts,90,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/async-config-from-environment/src/app.module.ts,108,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/async-config-from-environment/src/app.module.ts,110,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/async-config-from-environment/src/app.module.ts,111,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/async-config-from-environment/src/app.module.ts,124,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/async-config-from-environment/src/app.module.ts,135,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,66,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,73,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,76,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,84,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,87,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,88,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,89,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,92,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/audit-logging/src/app.module.ts,93,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-cqrs/src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-cqrs/src/app.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-transactional/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-transactional/src/app.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-transactional/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-transactional/src/app.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-typeorm-outbox/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-typeorm-outbox/src/app.module.ts,57,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-typeorm-outbox/src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-typeorm-outbox/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-typeorm-outbox/src/app.module.ts,65,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/basic-typeorm-outbox/src/app.module.ts,72,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Not applicable,examples/drizzle-orders/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-002,Open,examples/drizzle-orders/src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/drizzle-orders/src/app.module.ts,50,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/drizzle-orders/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/drizzle-orders/src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/drizzle-orders/src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/drizzle-orders/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-basic/src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-basic/src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-basic/src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-basic/src/app.module.ts,44,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-basic/src/app.module.ts,47,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-basic/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-basic/src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,45,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/multi-datasource-cqrs/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/read-write-separation/src/app.module.ts,90,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/read-write-separation/src/app.module.ts,97,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/read-write-separation/src/app.module.ts,101,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/read-write-separation/src/app.module.ts,109,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/read-write-separation/src/app.module.ts,111,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/read-write-separation/src/app.module.ts,114,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/saga-pattern/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/saga-pattern/src/app.module.ts,67,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/saga-pattern/src/app.module.ts,70,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/saga-pattern/src/app.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/saga-pattern/src/app.module.ts,77,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/saga-pattern/src/app.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,66,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,75,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,79,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,87,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,88,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,93,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,94,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,examples/workflows-order-fulfilment/src/app.module.ts,95,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/async-config-from-environment/src/app.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/async-config-from-environment/src/app.module.ts,90,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/async-config-from-environment/src/app.module.ts,108,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/async-config-from-environment/src/app.module.ts,110,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/async-config-from-environment/src/app.module.ts,111,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/async-config-from-environment/src/app.module.ts,124,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/async-config-from-environment/src/app.module.ts,135,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,66,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,73,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,76,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,84,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,87,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,88,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,89,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,92,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/audit-logging/src/app.module.ts,93,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-cqrs/src/app.module.ts,22,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-cqrs/src/app.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-transactional/src/app.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-transactional/src/app.module.ts,19,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-transactional/src/app.module.ts,21,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-transactional/src/app.module.ts,27,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-typeorm-outbox/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-typeorm-outbox/src/app.module.ts,57,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-typeorm-outbox/src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-typeorm-outbox/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-typeorm-outbox/src/app.module.ts,65,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/basic-typeorm-outbox/src/app.module.ts,72,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Not applicable,examples/drizzle-orders/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-003,Open,examples/drizzle-orders/src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/drizzle-orders/src/app.module.ts,50,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/drizzle-orders/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/drizzle-orders/src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/drizzle-orders/src/app.module.ts,59,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/drizzle-orders/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-basic/src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-basic/src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-basic/src/app.module.ts,38,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-basic/src/app.module.ts,44,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-basic/src/app.module.ts,47,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-basic/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-basic/src/app.module.ts,55,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,28,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,33,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,36,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,42,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,45,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,48,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,49,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/multi-datasource-cqrs/src/app.module.ts,54,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/read-write-separation/src/app.module.ts,90,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/read-write-separation/src/app.module.ts,97,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/read-write-separation/src/app.module.ts,101,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/read-write-separation/src/app.module.ts,109,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/read-write-separation/src/app.module.ts,111,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/read-write-separation/src/app.module.ts,114,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/saga-pattern/src/app.module.ts,60,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/saga-pattern/src/app.module.ts,67,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/saga-pattern/src/app.module.ts,70,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/saga-pattern/src/app.module.ts,71,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/saga-pattern/src/app.module.ts,77,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/saga-pattern/src/app.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,66,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,75,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,78,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,79,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,83,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,87,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,88,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,93,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,94,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,examples/workflows-order-fulfilment/src/app.module.ts,95,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,examples/async-config-from-environment/src/app.module.ts,71,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/async-config-from-environment/src/app.module.ts,90,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/async-config-from-environment/src/app.module.ts,108,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/async-config-from-environment/src/app.module.ts,110,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/async-config-from-environment/src/app.module.ts,111,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/async-config-from-environment/src/app.module.ts,124,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/async-config-from-environment/src/app.module.ts,135,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,66,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,73,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,76,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,84,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,87,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,88,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,89,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,92,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/audit-logging/src/app.module.ts,93,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-cqrs/src/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-cqrs/src/app.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-transactional/src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-transactional/src/app.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-transactional/src/app.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-transactional/src/app.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-typeorm-outbox/src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-typeorm-outbox/src/app.module.ts,57,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-typeorm-outbox/src/app.module.ts,59,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-typeorm-outbox/src/app.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-typeorm-outbox/src/app.module.ts,65,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/basic-typeorm-outbox/src/app.module.ts,72,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,examples/drizzle-orders/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-004,Open,examples/drizzle-orders/src/app.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/drizzle-orders/src/app.module.ts,50,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/drizzle-orders/src/app.module.ts,54,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/drizzle-orders/src/app.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/drizzle-orders/src/app.module.ts,59,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/drizzle-orders/src/app.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-basic/src/app.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-basic/src/app.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-basic/src/app.module.ts,38,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-basic/src/app.module.ts,44,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-basic/src/app.module.ts,47,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-basic/src/app.module.ts,54,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-basic/src/app.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,36,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,45,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/multi-datasource-cqrs/src/app.module.ts,54,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/read-write-separation/src/app.module.ts,90,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/read-write-separation/src/app.module.ts,97,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/read-write-separation/src/app.module.ts,101,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/read-write-separation/src/app.module.ts,109,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/read-write-separation/src/app.module.ts,111,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/read-write-separation/src/app.module.ts,114,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/saga-pattern/src/app.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/saga-pattern/src/app.module.ts,67,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/saga-pattern/src/app.module.ts,70,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/saga-pattern/src/app.module.ts,71,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/saga-pattern/src/app.module.ts,77,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/saga-pattern/src/app.module.ts,78,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,66,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,75,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,78,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,79,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,83,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,87,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,88,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,93,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,94,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,examples/workflows-order-fulfilment/src/app.module.ts,95,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/async-config-from-environment/src/app.module.ts,71,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/async-config-from-environment/src/app.module.ts,90,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/async-config-from-environment/src/app.module.ts,108,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/async-config-from-environment/src/app.module.ts,110,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/async-config-from-environment/src/app.module.ts,111,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/async-config-from-environment/src/app.module.ts,124,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/async-config-from-environment/src/app.module.ts,135,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,66,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,73,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,76,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,84,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,87,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,88,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,89,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,92,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/audit-logging/src/app.module.ts,93,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-cqrs/src/app.module.ts,22,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-cqrs/src/app.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-transactional/src/app.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-transactional/src/app.module.ts,19,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-transactional/src/app.module.ts,21,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-transactional/src/app.module.ts,27,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-typeorm-outbox/src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-typeorm-outbox/src/app.module.ts,57,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-typeorm-outbox/src/app.module.ts,59,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-typeorm-outbox/src/app.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-typeorm-outbox/src/app.module.ts,65,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/basic-typeorm-outbox/src/app.module.ts,72,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,examples/drizzle-orders/src/app.module.ts,46,
+@nestjs/core,NEST-MOD-005,Open,examples/drizzle-orders/src/app.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/drizzle-orders/src/app.module.ts,50,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/drizzle-orders/src/app.module.ts,54,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/drizzle-orders/src/app.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/drizzle-orders/src/app.module.ts,59,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/drizzle-orders/src/app.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-basic/src/app.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-basic/src/app.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-basic/src/app.module.ts,38,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-basic/src/app.module.ts,44,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-basic/src/app.module.ts,47,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-basic/src/app.module.ts,54,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-basic/src/app.module.ts,55,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,28,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,33,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,36,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,42,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,45,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,48,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,49,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/multi-datasource-cqrs/src/app.module.ts,54,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/read-write-separation/src/app.module.ts,90,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/read-write-separation/src/app.module.ts,97,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/read-write-separation/src/app.module.ts,101,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/read-write-separation/src/app.module.ts,109,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/read-write-separation/src/app.module.ts,111,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/read-write-separation/src/app.module.ts,114,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/saga-pattern/src/app.module.ts,60,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/saga-pattern/src/app.module.ts,67,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/saga-pattern/src/app.module.ts,70,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/saga-pattern/src/app.module.ts,71,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/saga-pattern/src/app.module.ts,77,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/saga-pattern/src/app.module.ts,78,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,66,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,75,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,78,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,79,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,83,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,87,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,88,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,93,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,94,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,examples/workflows-order-fulfilment/src/app.module.ts,95,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,examples/async-config-from-environment/src/app.module.ts,138,
+@nestjs/core,NEST-MOD-006,Passed,examples/async-config-from-environment/src/app.module.ts,144,
+@nestjs/core,NEST-MOD-006,Passed,examples/async-config-from-environment/src/app.module.ts,145,
+@nestjs/core,NEST-MOD-006,Passed,examples/audit-logging/src/app.module.ts,96,
+@nestjs/core,NEST-MOD-006,Passed,examples/audit-logging/src/app.module.ts,102,
+@nestjs/core,NEST-MOD-006,Passed,examples/audit-logging/src/app.module.ts,103,
+@nestjs/core,NEST-MOD-006,Passed,examples/basic-cqrs/src/app.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,examples/basic-cqrs/src/app.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,examples/basic-cqrs/src/app.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,examples/basic-transactional/src/app.module.ts,29,
+@nestjs/core,NEST-MOD-006,Passed,examples/basic-typeorm-outbox/src/app.module.ts,77,
+@nestjs/core,NEST-MOD-006,Passed,examples/basic-typeorm-outbox/src/app.module.ts,83,
+@nestjs/core,NEST-MOD-006,Passed,examples/basic-typeorm-outbox/src/app.module.ts,84,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/app.module.ts,63,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/app.module.ts,68,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/app.module.ts,74,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/app.module.ts,80,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/app.module.ts,82,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/app.module.ts,83,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/database/database.module.ts,54,
+@nestjs/core,NEST-MOD-006,Passed,examples/drizzle-orders/src/database/database.module.ts,55,
+@nestjs/core,NEST-MOD-006,Passed,examples/multi-datasource-basic/src/app.module.ts,57,
+@nestjs/core,NEST-MOD-006,Passed,examples/multi-datasource-basic/src/app.module.ts,57,
+@nestjs/core,NEST-MOD-006,Passed,examples/multi-datasource-cqrs/src/app.module.ts,57,
+@nestjs/core,NEST-MOD-006,Passed,examples/multi-datasource-cqrs/src/app.module.ts,58,
+@nestjs/core,NEST-MOD-006,Passed,examples/multi-datasource-cqrs/src/app.module.ts,59,
+@nestjs/core,NEST-MOD-006,Passed,examples/multi-datasource-cqrs/src/app.module.ts,60,
+@nestjs/core,NEST-MOD-006,Passed,examples/read-write-separation/src/app.module.ts,116,
+@nestjs/core,NEST-MOD-006,Passed,examples/read-write-separation/src/app.module.ts,116,
+@nestjs/core,NEST-MOD-006,Passed,examples/saga-pattern/src/app.module.ts,81,
+@nestjs/core,NEST-MOD-006,Passed,examples/saga-pattern/src/app.module.ts,87,
+@nestjs/core,NEST-MOD-006,Passed,examples/saga-pattern/src/app.module.ts,88,
+@nestjs/core,NEST-MOD-006,Passed,examples/saga-pattern/src/app.module.ts,89,
+@nestjs/core,NEST-MOD-006,Passed,examples/saga-pattern/src/app.module.ts,90,
+@nestjs/core,NEST-MOD-006,Passed,examples/saga-pattern/src/app.module.ts,91,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,98,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,103,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,109,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,115,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,116,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,117,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,118,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,119,
+@nestjs/core,NEST-MOD-006,Passed,examples/workflows-order-fulfilment/src/app.module.ts,120,
+@nestjs/core,NEST-MOD-008,Passed,examples/drizzle-orders/src/database/database.module.ts,74,
+@nestjs/core,NEST-NODE-001,Passed,packages/core/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/cqrs/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/drizzle/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/outbox/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/typeorm/package.json,1,
+@nestjs/core,NEST-NODE-001,Passed,packages/workflows/package.json,1,
+@nestjs/core,NEST-PRV-001,Open,examples/async-config-from-environment/src/app.module.ts,138,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,examples/audit-logging/src/app.module.ts,96,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,examples/basic-typeorm-outbox/src/app.module.ts,77,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Passed,examples/drizzle-orders/src/app.module.ts,63,
+@nestjs/core,NEST-PRV-001,Open,examples/drizzle-orders/src/app.module.ts,68,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,examples/drizzle-orders/src/app.module.ts,74,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Passed,examples/drizzle-orders/src/database/database.module.ts,54,
+@nestjs/core,NEST-PRV-001,Passed,examples/drizzle-orders/src/database/database.module.ts,55,
+@nestjs/core,NEST-PRV-001,Open,examples/saga-pattern/src/app.module.ts,81,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Passed,examples/workflows-order-fulfilment/src/app.module.ts,98,
+@nestjs/core,NEST-PRV-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,103,Unresolved registration token
+@nestjs/core,NEST-PRV-001,Open,examples/workflows-order-fulfilment/src/app.module.ts,109,Unresolved registration token
+@nestjs/core,NEST-REFLECTOR-001,Open,packages/core/src/interceptor/transactional.interceptor.ts,41,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,examples/async-config-from-environment/test/async-config-from-environment.integration.spec.ts,113,
+@nestjs/testing,NEST-TEST-002,Passed,examples/async-config-from-environment/test/async-config-from-environment.integration.spec.ts,170,
+@nestjs/testing,NEST-TEST-002,Passed,examples/async-config-from-environment/test/async-config-from-environment.integration.spec.ts,211,
+@nestjs/testing,NEST-TEST-002,Passed,examples/async-config-from-environment/test/async-config-from-environment.integration.spec.ts,219,
+@nestjs/testing,NEST-TEST-002,Passed,examples/async-config-from-environment/test/async-config-from-environment.integration.spec.ts,233,
+@nestjs/testing,NEST-TEST-002,Passed,examples/audit-logging/test/audit-logging.integration.spec.ts,51,
+@nestjs/testing,NEST-TEST-002,Passed,examples/basic-cqrs/test/place-order.spec.ts,18,
+@nestjs/testing,NEST-TEST-002,Passed,examples/basic-transactional/test/user.service.spec.ts,13,
+@nestjs/testing,NEST-TEST-002,Passed,examples/basic-typeorm-outbox/test/order.service.integration.spec.ts,36,
+@nestjs/testing,NEST-TEST-002,Passed,examples/drizzle-orders/test/orders.integration.spec.ts,47,
+@nestjs/testing,NEST-TEST-002,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,64,
+@nestjs/testing,NEST-TEST-002,Passed,examples/externalization-kafka/test/order.service.integration.spec.ts,49,
+@nestjs/testing,NEST-TEST-002,Passed,examples/externalization-multi-broker/test/multi-broker.integration.spec.ts,63,
+@nestjs/testing,NEST-TEST-002,Passed,examples/externalization-with-fallback/test/with-fallback.integration.spec.ts,54,
+@nestjs/testing,NEST-TEST-002,Passed,examples/multi-datasource-basic/test/multi-datasource.spec.ts,22,
+@nestjs/testing,NEST-TEST-002,Passed,examples/multi-datasource-cqrs/test/multi-ds-cqrs.spec.ts,26,
+@nestjs/testing,NEST-TEST-002,Passed,examples/read-write-separation/test/read-write-separation.integration.spec.ts,45,
+@nestjs/testing,NEST-TEST-002,Passed,examples/saga-pattern/test/saga-pattern.integration.spec.ts,44,
+@nestjs/testing,NEST-TEST-002,Passed,examples/testing-patterns/test/wallet-outbox.spec.ts,60,
+@nestjs/testing,NEST-TEST-002,Passed,examples/testing-patterns/test/wallet.integration.spec.ts,50,
+@nestjs/testing,NEST-TEST-002,Passed,examples/testing-patterns/test/wallet.service.spec.ts,47,
+@nestjs/testing,NEST-TEST-002,Passed,examples/workflows-order-fulfilment/test/fulfilment.integration.spec.ts,61,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/bootstrap/transactional-methods.bootstrap.spec.ts,50,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/bootstrap/transactional-methods.bootstrap.spec.ts,124,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/bootstrap/transactional-methods.bootstrap.spec.ts,153,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/bootstrap/transactional-methods.bootstrap.spec.ts,174,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,98,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/multi-adapter.spec.ts,39,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/multi-adapter.spec.ts,60,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/multi-adapter.spec.ts,82,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/multi-adapter.spec.ts,108,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/multi-adapter.spec.ts,149,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/multi-adapter.spec.ts,217,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/multi-adapter.spec.ts,265,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,43,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,79,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,123,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,151,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,178,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,229,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,258,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.multi-forroot.spec.ts,272,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,56,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,100,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,122,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,156,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,176,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,198,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,219,
+@nestjs/testing,NEST-TEST-002,Passed,packages/core/src/module/transactional.module.spec.ts,245,
+@nestjs/testing,NEST-TEST-002,Passed,packages/cqrs/src/handlers/handler-wrapper-scopes.spec.ts,177,
+@nestjs/testing,NEST-TEST-002,Passed,packages/cqrs/src/handlers/handler-wrapper.spec.ts,189,
+@nestjs/testing,NEST-TEST-002,Passed,packages/cqrs/src/handlers/integration-events-handler-scanner.spec.ts,116,
+@nestjs/testing,NEST-TEST-002,Passed,packages/cqrs/src/handlers/listener-scanner.spec.ts,77,
+@nestjs/testing,NEST-TEST-002,Passed,packages/cqrs/src/module/event-bus-composition.spec.ts,212,
+@nestjs/testing,NEST-TEST-002,Passed,packages/cqrs/src/module/transactional-cqrs.module.forrootasync.spec.ts,70,
+@nestjs/testing,NEST-TEST-002,Passed,packages/cqrs/src/module/transactional-cqrs.module.spec.ts,151,
+@nestjs/testing,NEST-TEST-002,Passed,packages/drizzle/src/module/transactional-drizzle.module.spec.ts,71,
+@nestjs/testing,NEST-TEST-002,Passed,packages/drizzle/test/integration/bridges.integration.spec.ts,172,
+@nestjs/testing,NEST-TEST-002,Passed,packages/outbox/src/module/transactional-outbox.module.spec.ts,23,
+@nestjs/testing,NEST-TEST-002,Passed,packages/outbox/test/support/app.ts,177,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/src/module/transactional-typeorm.module.spec.ts,64,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/src/module/transactional-typeorm.module.spec.ts,86,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/src/module/transactional-typeorm.module.spec.ts,110,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/src/module/transactional-typeorm.module.spec.ts,134,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,58,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,79,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,111,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,138,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/module.integration.spec.ts,98,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/module.integration.spec.ts,160,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/module.integration.spec.ts,318,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,188,
+@nestjs/testing,NEST-TEST-002,Passed,packages/typeorm/test/integration/transparent-transactional.integration.spec.ts,172,
+@nestjs/testing,NEST-TEST-002,Passed,packages/workflows/src/module/transactional-workflows.module.spec.ts,29,
+@nestjs/testing,NEST-TEST-002,Passed,packages/workflows/test/support/app.ts,228,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,194,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,199,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/async-config-from-environment/src/audit/audit.service.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/audit-logging/src/account.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/audit-logging/src/account.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/audit-logging/src/audit.handler.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/basic-transactional/src/user.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/basic-typeorm-outbox/src/order.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/billing/charge-payment.handler.ts,35,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/inventory/release-stock.handler.ts,27,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/inventory/release-stock.handler.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/inventory/reserve-stock.handler.ts,54,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/inventory/reserve-stock.handler.ts,56,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/orders/compensation.handler.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/orders/confirm-shipment.handler.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/orders/get-order.handler.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/e-commerce-orders/src/orders/place-order.handler.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/externalization-kafka/src/order.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/externalization-multi-broker/src/order.service.ts,33,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/externalization-with-fallback/src/refund.service.ts,19,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/multi-datasource-basic/src/billing.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/multi-datasource-basic/src/inventory.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/read-write-separation/src/article.query-service.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/read-write-separation/src/article.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/compensation.handler.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/compensation.handler.ts,40,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/order.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/payment.handler.ts,36,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/reservation.handler.ts,42,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/reservation.handler.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/reservation.handler.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/saga-pattern/src/shipment.handler.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/testing-patterns/src/wallet.repository.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/workflows-order-fulfilment/src/orders/orders.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,examples/workflows-order-fulfilment/src/orders/place-order.handler.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,76,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,107,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,126,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,127,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,packages/typeorm/test/integration/transparent-transactional.integration.spec.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,packages/typeorm/test/integration/transparent-transactional.integration.spec.ts,131,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/async-config-from-environment/src/audit/audit.service.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/audit-logging/src/account.service.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/audit-logging/src/account.service.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/audit-logging/src/audit.handler.ts,39,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/basic-transactional/src/user.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/basic-typeorm-outbox/src/order.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/e-commerce-orders/src/billing/charge-payment.handler.ts,35,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/e-commerce-orders/src/inventory/release-stock.handler.ts,27,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/e-commerce-orders/src/inventory/release-stock.handler.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/e-commerce-orders/src/inventory/reserve-stock.handler.ts,54,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/e-commerce-orders/src/inventory/reserve-stock.handler.ts,56,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/e-commerce-orders/src/orders/compensation.handler.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/e-commerce-orders/src/orders/confirm-shipment.handler.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/e-commerce-orders/src/orders/get-order.handler.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/e-commerce-orders/src/orders/place-order.handler.ts,31,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/externalization-kafka/src/order.service.ts,26,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/externalization-multi-broker/src/order.service.ts,33,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/externalization-with-fallback/src/refund.service.ts,19,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/multi-datasource-basic/src/billing.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/multi-datasource-basic/src/inventory.service.ts,21,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/multi-datasource-cqrs/src/issue-invoice.handler.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,examples/multi-datasource-cqrs/src/place-reservation.handler.ts,30,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/read-write-separation/src/article.query-service.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/read-write-separation/src/article.service.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/compensation.handler.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/compensation.handler.ts,40,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/order.service.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/payment.handler.ts,36,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/reservation.handler.ts,42,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/reservation.handler.ts,44,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/reservation.handler.ts,46,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/saga-pattern/src/shipment.handler.ts,29,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/testing-patterns/src/wallet.repository.ts,28,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/workflows-order-fulfilment/src/orders/orders.service.ts,16,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,examples/workflows-order-fulfilment/src/orders/place-order.handler.ts,38,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,76,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,107,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,126,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,packages/typeorm/test/integration/transparent-transactional-multi-ds.integration.spec.ts,127,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,packages/typeorm/test/integration/transparent-transactional.integration.spec.ts,62,
+@nestjs/typeorm,NEST-TYPEORM-003,Not applicable,packages/typeorm/test/integration/transparent-transactional.integration.spec.ts,131,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,packages/cqrs/package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,packages/outbox/package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,packages/typeorm/package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-004,Passed,packages/workflows/package.json,1,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,examples/async-config-from-environment/src/app.module.ts,90,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,examples/e-commerce-orders/src/app.module.ts,100,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,60,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,81,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,113,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,packages/typeorm/test/integration/forrootasync.integration.spec.ts,140,
+pg,PG-001,Passed,examples/drizzle-orders/test/orders.integration.spec.ts,31,
+pg,PG-001,Passed,packages/drizzle/test/support/postgres.ts,37,
+pg,PG-001,Passed,packages/drizzle/test/support/postgres.ts,44,
+pg,PG-003,Passed,packages/drizzle/package.json,1,
+pg,PG-003,Passed,packages/outbox/package.json,1,
+pg,PG-003,Passed,packages/workflows/package.json,1,
+pg,PG-004,Open,examples/drizzle-orders/test/orders.integration.spec.ts,31,Unresolved condition argument of pg#default.Client
+pg,PG-004,Passed,packages/drizzle/test/support/postgres.ts,37,
+pg,PG-004,Open,packages/drizzle/test/support/postgres.ts,44,Unresolved condition argument of pg#default.Client
+pg,PG-006,Open,examples/drizzle-orders/test/orders.integration.spec.ts,31,Unresolved argument of pg#default.Client
+pg,PG-006,Passed,packages/drizzle/test/support/postgres.ts,37,
+pg,PG-006,Open,packages/drizzle/test/support/postgres.ts,44,Unresolved argument of pg#default.Client
+pg,PG-008,Open,examples/drizzle-orders/test/orders.integration.spec.ts,31,Cannot verify pg#default.Client text
+pg,PG-008,Not applicable,packages/drizzle/test/support/postgres.ts,37,
+pg,PG-008,Open,packages/drizzle/test/support/postgres.ts,44,Cannot verify pg#default.Client text
+pg,PG-009,Passed,examples/drizzle-orders/test/orders.integration.spec.ts,31,
+pg,PG-009,Passed,packages/drizzle/test/support/postgres.ts,37,
+pg,PG-009,Passed,packages/drizzle/test/support/postgres.ts,44,
+pg,PG-010,Open,examples/drizzle-orders/test/orders.integration.spec.ts,31,Unresolved condition argument of pg#default.Client
+pg,PG-010,Passed,packages/drizzle/test/support/postgres.ts,37,
+pg,PG-010,Open,packages/drizzle/test/support/postgres.ts,44,Unresolved condition argument of pg#default.Client
+pg,PG-011,Open,examples/drizzle-orders/test/orders.integration.spec.ts,28,Cannot verify pg#default.Client sslnegotiation
+pg,PG-011,Open,packages/drizzle/test/support/postgres.ts,35,Cannot verify pg#default.Client sslnegotiation
+pg,PG-011,Open,packages/drizzle/test/support/postgres.ts,41,Cannot verify pg#default.Client sslnegotiation
+pg,PG-014,Not applicable,examples/drizzle-orders/test/orders.integration.spec.ts,28,
+pg,PG-014,Not applicable,packages/drizzle/test/support/postgres.ts,35,
+pg,PG-014,Not applicable,packages/drizzle/test/support/postgres.ts,41,
+pg,PG-015,Passed,examples/drizzle-orders/test/orders.integration.spec.ts,29,
+pg,PG-015,Passed,packages/drizzle/test/support/postgres.ts,36,
+pg,PG-015,Passed,packages/drizzle/test/support/postgres.ts,42,
+pg,PG-016,Passed,examples/drizzle-orders/test/orders.integration.spec.ts,33,
+pg,PG-016,Passed,packages/drizzle/test/support/postgres.ts,38,
+pg,PG-016,Passed,packages/drizzle/test/support/postgres.ts,46,
+pg,PG-018,Passed,packages/drizzle/test/support/postgres.ts,60,
+pg,PG-020,Passed,examples/drizzle-orders/test/orders.integration.spec.ts,31,
+pg,PG-020,Passed,packages/drizzle/test/support/postgres.ts,37,
+pg,PG-020,Passed,packages/drizzle/test/support/postgres.ts,44,
+pg,PG-022,Not applicable,packages/drizzle/test/support/postgres.ts,60,
+rxjs,RXJS-005,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,124,
+rxjs,RXJS-005,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,166,
+rxjs,RXJS-005,Passed,packages/core/src/interceptor/transactional.interceptor.ts,50,
+rxjs,RXJS-006,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,126,
+rxjs,RXJS-006,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,140,
+rxjs,RXJS-006,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,153,
+rxjs,RXJS-006,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,169,
+rxjs,RXJS-006,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,182,
+rxjs,RXJS-006,Passed,packages/core/src/interceptor/transactional.interceptor.ts,50,
+rxjs,RXJS-008,Passed,packages/core/src/interceptor/transactional.interceptor.spec.ts,180,
+supertest,SUPERTEST-001,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,115,
+supertest,SUPERTEST-001,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,177,
+supertest,SUPERTEST-001,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,190,
+supertest,SUPERTEST-001,Passed,packages/core/src/module/transactional.module.spec.ts,75,
+supertest,SUPERTEST-001,Passed,packages/core/src/module/transactional.module.spec.ts,83,
+supertest,SUPERTEST-001,Passed,packages/core/src/module/transactional.module.spec.ts,90,
+supertest,SUPERTEST-003,Passed,packages/core/package.json,1,
+supertest,SUPERTEST-004,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,115,
+supertest,SUPERTEST-004,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,115,
+supertest,SUPERTEST-004,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,177,
+supertest,SUPERTEST-004,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,190,
+supertest,SUPERTEST-004,Passed,packages/core/src/module/transactional.module.spec.ts,75,
+supertest,SUPERTEST-004,Passed,packages/core/src/module/transactional.module.spec.ts,75,
+supertest,SUPERTEST-004,Passed,packages/core/src/module/transactional.module.spec.ts,83,
+supertest,SUPERTEST-004,Passed,packages/core/src/module/transactional.module.spec.ts,83,
+supertest,SUPERTEST-004,Passed,packages/core/src/module/transactional.module.spec.ts,90,
+supertest,SUPERTEST-004,Passed,packages/core/src/module/transactional.module.spec.ts,90,
+supertest,SUPERTEST-007,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,115,
+supertest,SUPERTEST-007,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,177,
+supertest,SUPERTEST-007,Passed,examples/e-commerce-orders/test/e-commerce-orders.integration.spec.ts,190,
+supertest,SUPERTEST-007,Passed,packages/core/src/module/transactional.module.spec.ts,75,
+supertest,SUPERTEST-007,Passed,packages/core/src/module/transactional.module.spec.ts,83,
+supertest,SUPERTEST-007,Passed,packages/core/src/module/transactional.module.spec.ts,90,
+supertest,SUPERTEST-009,Passed,packages/core/src/module/transactional.module.spec.ts,75,
+supertest,SUPERTEST-009,Passed,packages/core/src/module/transactional.module.spec.ts,83,
+supertest,SUPERTEST-009,Passed,packages/core/src/module/transactional.module.spec.ts,90,
+typeorm,TYPEORM-001,Passed,packages/cqrs/package.json,1,
+typeorm,TYPEORM-001,Passed,packages/outbox/package.json,1,
+typeorm,TYPEORM-001,Passed,packages/typeorm/package.json,1,
+typeorm,TYPEORM-001,Passed,packages/workflows/package.json,1,
+typeorm,TYPEORM-008,Open,packages/cqrs/src/module/transactional-cqrs.module.spec.ts,66,Cannot verify typeorm#DataSource where
+typeorm,TYPEORM-009,Open,examples/audit-logging/src/account.service.ts,59,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/e-commerce-orders/src/inventory/release-stock.handler.ts,52,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/e-commerce-orders/src/orders/compensation.handler.ts,39,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/e-commerce-orders/src/orders/confirm-shipment.handler.ts,52,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/read-write-separation/src/article.service.ts,35,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/saga-pattern/src/compensation.handler.ts,64,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/saga-pattern/src/reservation.handler.ts,80,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/saga-pattern/src/reservation.handler.ts,87,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/saga-pattern/src/shipment.handler.ts,37,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/testing-patterns/src/wallet.repository.ts,37,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/workflows-order-fulfilment/src/orders/orders.service.ts,27,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/workflows-order-fulfilment/src/orders/orders.service.ts,34,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,examples/workflows-order-fulfilment/src/orders/orders.service.ts,45,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-009,Open,packages/typeorm/test/unit/typeorm-internals.contract.spec.ts,104,Unresolved argument of typeorm#Repository
+typeorm,TYPEORM-011,Open,packages/outbox/test/support/app.ts,147,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Open,examples/e-commerce-orders/src/app.module.ts,114,Unresolved argument of typeorm#DataSource
+typeorm,TYPEORM-013,Passed,packages/cqrs/src/module/event-bus-composition.spec.ts,262,
+typeorm,TYPEORM-013,Passed,packages/cqrs/src/module/transactional-cqrs.module.spec.ts,32,
+typeorm,TYPEORM-013,Passed,packages/outbox/test/support/app.ts,121,
+typeorm,TYPEORM-013,Passed,packages/typeorm/src/module/transactional-typeorm.module.spec.ts,17,
+typeorm,TYPEORM-013,Passed,packages/typeorm/src/patching/data-source-patches.spec.ts,19,
+typeorm,TYPEORM-013,Passed,packages/typeorm/src/patching/managed-registry.spec.ts,16,
+typeorm,TYPEORM-013,Passed,packages/typeorm/src/patching/repository-patches.spec.ts,29,
+typeorm,TYPEORM-013,Passed,packages/typeorm/test/setup-testcontainers.ts,45,
+typeorm,TYPEORM-013,Passed,packages/typeorm/test/setup-testcontainers.ts,86,
+typeorm,TYPEORM-013,Passed,packages/typeorm/test/unit/get-entity-manager.spec.ts,14,
+typeorm,TYPEORM-013,Passed,packages/typeorm/test/unit/typeorm-internals.contract.spec.ts,145,
+typeorm,TYPEORM-013,Passed,packages/typeorm/test/unit/typeorm.adapter.spec.ts,10,
+typeorm,TYPEORM-013,Passed,packages/workflows/test/support/app.ts,169,

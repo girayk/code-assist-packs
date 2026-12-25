@@ -6,8 +6,8 @@ The scan reported no problems. 7 of the 322 checks stayed open.
 |---|---|
 | Project | [rafazafar/openmimi](https://github.com/rafazafar/openmimi), "Open-source, all-in-one meeting transcription and sharing. A self-hosted alternative to Notta." |
 | Commit | [`b1e7afa`](https://github.com/rafazafar/openmimi/tree/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 121 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **7** | |
 
 <details>
@@ -43,10 +44,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `HONO-016` | [worker/calendar.ts:214](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/worker/calendar.ts#L214) | Cannot verify hono/cookie#setCookie partitioned |
 | 2 | `REACT-002` | [src/ui.tsx:90](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/ui.tsx#L90) | Unresolved argument of react#cloneElement |
 | 3 | `REACT-016` | [src/store.tsx:74](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/store.tsx#L74) | Unresolved argument of react#useEffect |
-| 4 | `REACT-DOM-003` | [src/Player.tsx:36](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/Player.tsx#L36) | Unresolved argument of react-dom#createPortal |
-| 5 | `REACT-DOM-003` | [src/Player.tsx:37](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/Player.tsx#L37) | Unresolved argument of react-dom#createPortal |
-| 6 | `REACT-DOM-003` | [src/Transcript.tsx:83](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/Transcript.tsx#L83) | Unresolved argument of react-dom#createPortal |
-| 7 | `REACT-DOM-003` | [src/ui.tsx:91](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/ui.tsx#L91) | Unresolved argument of react-dom#createPortal |
+| 4 | `REACT-DOM-003` | [src/Player.tsx:36](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/Player.tsx#L36) | A condition decides whether react-dom#createPortal runs |
+| 5 | `REACT-DOM-003` | [src/Player.tsx:37](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/Player.tsx#L37) | A condition decides whether react-dom#createPortal runs |
+| 6 | `REACT-DOM-003` | [src/Transcript.tsx:83](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/Transcript.tsx#L83) | A condition decides whether react-dom#createPortal runs |
+| 7 | `REACT-DOM-003` | [src/ui.tsx:91](https://github.com/rafazafar/openmimi/blob/b1e7afa2759d1922fd7c6af8a33a01772c03ecd4/src/ui.tsx#L91) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -109,7 +110,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/rafazafar/openmimi.git

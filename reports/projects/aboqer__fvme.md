@@ -6,8 +6,8 @@ The scan reported no problems. 31 of the 291 checks stayed open.
 |---|---|
 | Project | [aboqer/fvme](https://github.com/aboqer/fvme) |
 | Commit | [`ec4c90f`](https://github.com/aboqer/fvme/tree/ec4c90f6958127c445fe71e806510ad0b5ebe2d6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 30 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **31** | |
 
 <details>
@@ -42,11 +42,11 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/components/AuditLogList.tsx:110](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/AuditLogList.tsx#L110) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/components/PhotoModal.tsx:65](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/PhotoModal.tsx#L65) | Unresolved argument of date-fns#format |
+| 2 | `DATEFNS-008` | [src/components/PhotoModal.tsx:65](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/PhotoModal.tsx#L65) | A condition decides whether date-fns#format runs |
 | 3 | `DATEFNS-008` | [src/components/SearchRecords.tsx:192](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/SearchRecords.tsx#L192) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/components/UserManagement.tsx:35](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/UserManagement.tsx#L35) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [src/components/ViolationList.tsx:241](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/ViolationList.tsx#L241) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [src/components/ViolationList.tsx:306](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/ViolationList.tsx#L306) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [src/components/UserManagement.tsx:35](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/UserManagement.tsx#L35) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [src/components/ViolationList.tsx:241](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/ViolationList.tsx#L241) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [src/components/ViolationList.tsx:306](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/components/ViolationList.tsx#L306) | A condition decides whether date-fns#format runs |
 | 7 | `DATEFNS-008` | [src/lib/violationUtils.ts:139](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/lib/violationUtils.ts#L139) | Unresolved argument of date-fns#format |
 | 8 | `DATEFNS-008` | [src/lib/violationUtils.ts:163](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/src/lib/violationUtils.ts#L163) | Unresolved argument of date-fns#format |
 | 9 | `JWT-002` | [build-server/server.js:642](https://github.com/aboqer/fvme/blob/ec4c90f6958127c445fe71e806510ad0b5ebe2d6/build-server/server.js#L642) | Unresolved argument of jsonwebtoken#default.sign |
@@ -168,7 +168,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aboqer/fvme.git

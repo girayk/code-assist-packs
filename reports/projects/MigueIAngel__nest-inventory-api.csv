@@ -1,0 +1,272 @@
+library,rule,outcome,file,line,reason
+@nestjs/cli,NEST-CLI-001,Passed,nest-cli.json,1,
+@nestjs/config,NEST-CONFIG-001,Passed,src/app.module.ts,16,
+@nestjs/config,NEST-CONFIG-004,Passed,src/app.module.ts,16,
+@nestjs/config,NEST-CONFIG-005,Passed,src/app.module.ts,16,
+@nestjs/core,NEST-CTRL-002,Passed,src/app.controller.ts,4,
+@nestjs/core,NEST-CTRL-002,Passed,src/auth/auth.controller.ts,20,
+@nestjs/core,NEST-CTRL-002,Passed,src/dashboard/dashboard.controller.ts,5,
+@nestjs/core,NEST-CTRL-002,Passed,src/movements/movements.controller.ts,11,
+@nestjs/core,NEST-CTRL-002,Passed,src/products/products.controller.ts,21,
+@nestjs/core,NEST-CTRL-002,Passed,src/suppliers/suppliers.controller.ts,21,
+@nestjs/core,NEST-CTRL-002,Passed,src/users/users.controller.ts,7,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,24,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.controller.ts,25,
+@nestjs/core,NEST-DI-006,Passed,src/auth/auth.service.ts,11,
+@nestjs/core,NEST-DI-006,Open,src/auth/auth.service.ts,12,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/jwt-auth.guard.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/jwt-auth.guard.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/auth/guards/roles.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/dashboard/dashboard.controller.ts,8,
+@nestjs/core,NEST-DI-006,Open,src/dashboard/dashboard.service.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/movements/movements.controller.ts,14,
+@nestjs/core,NEST-DI-006,Open,src/movements/movements.service.ts,20,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/movements/movements.service.ts,22,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/products/products.controller.ts,24,
+@nestjs/core,NEST-DI-006,Open,src/products/products.service.ts,18,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/products/products.service.ts,19,
+@nestjs/core,NEST-DI-006,Open,src/seed/seed.service.ts,120,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Open,src/seed/seed.service.ts,121,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/suppliers/suppliers.controller.ts,24,
+@nestjs/core,NEST-DI-006,Open,src/suppliers/suppliers.service.ts,15,Unsupported or implicit key
+@nestjs/core,NEST-DI-006,Passed,src/users/users.controller.ts,10,
+@nestjs/core,NEST-DI-006,Open,src/users/users.service.ts,11,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.controller.ts,25,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,11,
+@nestjs/core,NEST-DI-009,Passed,src/auth/auth.service.ts,12,
+@nestjs/core,NEST-DI-009,Open,src/auth/guards/jwt-auth.guard.ts,16,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/auth/guards/jwt-auth.guard.ts,17,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Open,src/auth/guards/roles.guard.ts,14,Unsupported or implicit key
+@nestjs/core,NEST-DI-009,Passed,src/dashboard/dashboard.controller.ts,8,
+@nestjs/core,NEST-DI-009,Passed,src/dashboard/dashboard.service.ts,17,
+@nestjs/core,NEST-DI-009,Passed,src/movements/movements.controller.ts,14,
+@nestjs/core,NEST-DI-009,Passed,src/movements/movements.service.ts,20,
+@nestjs/core,NEST-DI-009,Passed,src/movements/movements.service.ts,22,
+@nestjs/core,NEST-DI-009,Passed,src/products/products.controller.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/products/products.service.ts,18,
+@nestjs/core,NEST-DI-009,Passed,src/products/products.service.ts,19,
+@nestjs/core,NEST-DI-009,Passed,src/seed/seed.service.ts,120,
+@nestjs/core,NEST-DI-009,Passed,src/seed/seed.service.ts,121,
+@nestjs/core,NEST-DI-009,Passed,src/suppliers/suppliers.controller.ts,24,
+@nestjs/core,NEST-DI-009,Passed,src/suppliers/suppliers.service.ts,15,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.controller.ts,10,
+@nestjs/core,NEST-DI-009,Passed,src/users/users.service.ts,11,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,src/auth/auth.module.ts,26,
+@nestjs/core,NEST-GLOBAL-001,Not applicable,src/auth/auth.module.ts,27,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,src/auth/auth.module.ts,26,
+@nestjs/core,NEST-GLOBAL-002,Not applicable,src/auth/auth.module.ts,27,
+@nestjs/core,NEST-GLOBAL-003,Passed,src/auth/auth.module.ts,26,
+@nestjs/core,NEST-GLOBAL-003,Passed,src/auth/auth.module.ts,27,
+@nestjs/jwt,NEST-JWT-001,Open,src/auth/auth.service.ts,24,Unresolved payload or options
+@nestjs/jwt,NEST-JWT-003,Passed,src/auth/auth.module.ts,14,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/auth/auth.service.ts,24,
+@nestjs/jwt,NEST-JWT-004,Not applicable,src/auth/guards/jwt-auth.guard.ts,35,
+@nestjs/jwt,NEST-JWT-005,Passed,src/auth/auth.module.ts,14,
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,26,
+@nestjs/core,NEST-MOD-001,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-001,Passed,src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-001,Open,src/auth/auth.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/movements/movements.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/products/products.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Passed,src/products/products.module.ts,9,
+@nestjs/core,NEST-MOD-001,Open,src/suppliers/suppliers.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-001,Open,src/users/users.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,26,
+@nestjs/core,NEST-MOD-002,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-002,Passed,src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-002,Open,src/auth/auth.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/movements/movements.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/products/products.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Passed,src/products/products.module.ts,9,
+@nestjs/core,NEST-MOD-002,Open,src/suppliers/suppliers.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-002,Open,src/users/users.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,16,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/app.module.ts,17,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,26,
+@nestjs/core,NEST-MOD-003,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-003,Passed,src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-003,Open,src/auth/auth.module.ts,14,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/movements/movements.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/products/products.module.ts,9,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Passed,src/products/products.module.ts,9,
+@nestjs/core,NEST-MOD-003,Open,src/suppliers/suppliers.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-003,Open,src/users/users.module.ts,8,Unresolved import marker
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,26,
+@nestjs/core,NEST-MOD-004,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-004,Passed,src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-004,Open,src/auth/auth.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/movements/movements.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/products/products.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Passed,src/products/products.module.ts,9,
+@nestjs/core,NEST-MOD-004,Open,src/suppliers/suppliers.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-004,Open,src/users/users.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,16,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/app.module.ts,17,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,21,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,22,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,23,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,24,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,25,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,26,
+@nestjs/core,NEST-MOD-005,Passed,src/app.module.ts,27,
+@nestjs/core,NEST-MOD-005,Passed,src/auth/auth.module.ts,13,
+@nestjs/core,NEST-MOD-005,Open,src/auth/auth.module.ts,14,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/movements/movements.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/products/products.module.ts,9,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Passed,src/products/products.module.ts,9,
+@nestjs/core,NEST-MOD-005,Open,src/suppliers/suppliers.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-005,Open,src/users/users.module.ts,8,Unresolved collection entry
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,25,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,26,
+@nestjs/core,NEST-MOD-006,Passed,src/auth/auth.module.ts,27,
+@nestjs/core,NEST-MOD-006,Passed,src/dashboard/dashboard.module.ts,7,
+@nestjs/core,NEST-MOD-006,Passed,src/movements/movements.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/products/products.module.ts,11,
+@nestjs/core,NEST-MOD-006,Passed,src/seed/seed.module.ts,4,
+@nestjs/core,NEST-MOD-006,Passed,src/suppliers/suppliers.module.ts,10,
+@nestjs/core,NEST-MOD-006,Passed,src/users/users.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/app.module.ts,29,
+@nestjs/core,NEST-MOD-007,Passed,src/auth/auth.module.ts,23,
+@nestjs/core,NEST-MOD-007,Passed,src/dashboard/dashboard.module.ts,6,
+@nestjs/core,NEST-MOD-007,Passed,src/movements/movements.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/products/products.module.ts,10,
+@nestjs/core,NEST-MOD-007,Passed,src/suppliers/suppliers.module.ts,9,
+@nestjs/core,NEST-MOD-007,Passed,src/users/users.module.ts,9,
+@nestjs/core,NEST-MOD-008,Passed,src/products/products.module.ts,12,
+@nestjs/core,NEST-MOD-008,Passed,src/suppliers/suppliers.module.ts,11,
+@nestjs/core,NEST-MOD-008,Passed,src/users/users.module.ts,11,
+@nestjs/swagger,NEST-OAS-005,Passed,src/config/swagger.config.ts,5,
+@nestjs/swagger,NEST-OAS-006,Not applicable,src/config/swagger.config.ts,16,
+@nestjs/core,NEST-PIPE-002,Open,src/main.ts,10,Unresolved callable member transform
+@nestjs/core,NEST-PRV-001,Passed,src/auth/auth.module.ts,26,
+@nestjs/core,NEST-PRV-001,Passed,src/auth/auth.module.ts,27,
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/jwt-auth.guard.ts,21,Unresolved argument of @nestjs/core#Reflector
+@nestjs/core,NEST-REFLECTOR-001,Open,src/auth/guards/roles.guard.ts,17,Unresolved argument of @nestjs/core#Reflector
+@nestjs/testing,NEST-TEST-002,Passed,src/products/products.service.spec.ts,21,
+@nestjs/testing,NEST-TEST-002,Passed,test/inventory.e2e-spec.ts,25,
+@nestjs/typeorm,NEST-TYPEORM-001,Passed,src/products/products.service.spec.ts,24,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/movements/movements.service.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/products/products.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/suppliers/suppliers.service.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-002,Passed,src/users/users.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/movements/movements.service.ts,20,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/products/products.service.ts,18,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/suppliers/suppliers.service.ts,15,
+@nestjs/typeorm,NEST-TYPEORM-003,Passed,src/users/users.service.ts,11,
+@nestjs/typeorm,NEST-TYPEORM-005,Passed,src/app.module.ts,17,
+@nestjs/core,NEST-VALIDATE-002,Passed,src/main.ts,11,
+@nestjs/core,NEST-VALIDATE-002,Passed,test/inventory.e2e-spec.ts,31,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,13,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,44,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,50,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,54,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,61,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,77,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,82,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,87,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,95,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,105,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,110,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,117,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,123,
+supertest,SUPERTEST-001,Passed,test/inventory.e2e-spec.ts,130,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,13,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,13,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,13,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,44,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,44,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,50,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,50,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,54,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,54,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,54,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,61,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,61,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,61,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,77,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,77,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,77,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,77,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,82,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,87,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,87,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,87,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,87,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,95,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,95,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,95,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,95,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,105,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,105,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,110,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,110,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,110,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,110,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,117,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,117,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,117,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,117,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,123,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,123,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,130,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,130,
+supertest,SUPERTEST-004,Passed,test/inventory.e2e-spec.ts,130,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,13,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,44,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,50,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,54,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,61,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,77,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,82,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,87,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,95,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,105,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,110,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,117,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,123,
+supertest,SUPERTEST-007,Passed,test/inventory.e2e-spec.ts,130,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,13,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,44,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,50,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,54,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,61,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,77,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,82,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,87,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,95,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,110,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,117,
+supertest,SUPERTEST-009,Passed,test/inventory.e2e-spec.ts,130,
+typeorm,TYPEORM-007,Open,src/products/products.service.ts,53,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/suppliers/suppliers.service.ts,30,Cannot verify typeorm#Repository where
+typeorm,TYPEORM-007,Open,src/users/users.service.ts,15,Cannot verify typeorm#Repository where

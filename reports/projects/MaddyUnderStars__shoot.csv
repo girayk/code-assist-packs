@@ -9,10 +9,10 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Passed,src/util/storage/s3.ts,89,
 @aws-sdk/client-s3,AWS-S3-005,Passed,src/util/storage/s3.ts,101,
 @aws-sdk/client-s3,AWS-S3-005,Passed,src/util/storage/s3.ts,116,
-@aws-sdk/client-s3,AWS-S3-007,Open,src/util/storage/s3.ts,20,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-008,Open,src/util/storage/s3.ts,20,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
-bullmq,BULLMQ-002,Open,src/push/notifications.ts,94,Unresolved argument of bullmq#Queue
-bullmq,BULLMQ-002,Open,src/util/activitypub/inbox/index.ts,13,Unresolved argument of bullmq#Queue
+@aws-sdk/client-s3,AWS-S3-007,Open,src/util/storage/s3.ts,20,A condition decides whether @aws-sdk/client-s3#S3Client runs
+@aws-sdk/client-s3,AWS-S3-008,Open,src/util/storage/s3.ts,20,A condition decides whether @aws-sdk/client-s3#S3Client runs
+bullmq,BULLMQ-002,Open,src/push/notifications.ts,94,A condition decides whether bullmq#Queue runs
+bullmq,BULLMQ-002,Open,src/util/activitypub/inbox/index.ts,13,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-003,Passed,src/push/worker.ts,59,
 bullmq,BULLMQ-003,Passed,src/receiver/index.ts,45,
 cors,CORS-002,Not applicable,src/http/server.ts,24,
@@ -126,6 +126,7 @@ pg,PG-001,Passed,test/testUtils/database.ts,12,
 pg,PG-004,Passed,test/http/s2s/guilds.test.ts,83,
 pg,PG-004,Open,test/testUtils/database.ts,12,Unresolved condition argument of pg#Client
 pg,PG-006,Passed,test/http/s2s/guilds.test.ts,83,
+pg,PG-006,Open,test/testUtils/database.ts,12,Unresolved argument of pg#Client
 pg,PG-008,Not applicable,test/http/s2s/guilds.test.ts,83,
 pg,PG-008,Open,test/testUtils/database.ts,12,Cannot verify pg#Client text
 pg,PG-009,Passed,test/http/s2s/guilds.test.ts,83,
@@ -187,7 +188,7 @@ supertest,SUPERTEST-001,Passed,test/http/s2s/wellknown/hostmeta.test.ts,5,
 supertest,SUPERTEST-001,Passed,test/http/s2s/wellknown/webfinger.test.ts,9,
 supertest,SUPERTEST-001,Passed,test/http/s2s/wellknown/webfinger.test.ts,23,
 supertest,SUPERTEST-001,Passed,test/http/s2s/wellknown/webfinger.test.ts,35,
-supertest,SUPERTEST-001,Open,test/testUtils/testfetch.ts,14,Unresolved argument of supertest#default
+supertest,SUPERTEST-001,Open,test/testUtils/testfetch.ts,14,A condition decides whether supertest#default runs
 supertest,SUPERTEST-001,Passed,test/unit/autojoin.test.ts,15,
 supertest,SUPERTEST-001,Passed,test/unit/autojoin.test.ts,26,
 supertest,SUPERTEST-001,Passed,test/unit/autojoin.test.ts,49,
@@ -804,4 +805,3 @@ zod,ZOD-056,Passed,src/util/route.ts,107,
 zod,ZOD-056,Passed,src/util/route.ts,118,
 zod,ZOD-056,Passed,src/util/route.ts,119,
 zod,ZOD-056,Passed,src/util/route.ts,120,
-pg,PG-006,Failed,,,location withheld

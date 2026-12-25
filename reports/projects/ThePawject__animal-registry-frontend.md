@@ -1,13 +1,13 @@
 # ThePawject/animal-registry-frontend
 
-The scan reported 15 warnings. Nobody has reviewed the warnings yet.
+The scan reported 15 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [ThePawject/animal-registry-frontend](https://github.com/ThePawject/animal-registry-frontend) |
 | Commit | [`8c366a6`](https://github.com/ThePawject/animal-registry-frontend/tree/8c366a671e0e7ba0457eee37fa765d14e853278e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 196 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [ThePawject__animal-registry-frontend.csv](ThePawject__
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.5 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 14, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -68,7 +68,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 42 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 24 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **42** | |
 
 <details>
@@ -77,30 +78,30 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TQ-FORM-006` | [src/hooks/Form.ts:11](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/hooks/Form.ts#L11) | Cannot verify @tanstack/react-form#createFormHook fieldContext, formContext, fieldComponents, formComponents |
-| 2 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:231](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L231) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 3 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:627](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L627) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 4 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:641](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L641) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 5 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:644](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L644) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 6 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:685](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L685) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 7 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:687](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L687) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 8 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:690](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L690) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 9 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:696](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L696) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 10 | `TQ-FORM-016` | [src/components/modals/VaccinationModal.tsx:202](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/modals/VaccinationModal.tsx#L202) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 11 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:294](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L294) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 12 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:741](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L741) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 13 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:745](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L745) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 14 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:747](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L747) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 15 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:751](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L751) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 16 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:769](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L769) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 17 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:775](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L775) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 18 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:779](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L779) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 19 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:813](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L813) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 20 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:820](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L820) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 21 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:823](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L823) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 22 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:837](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L837) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 23 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:838](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L838) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 24 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:840](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L840) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
-| 25 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:841](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L841) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
+| 2 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:231](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L231) | A condition decides whether @tanstack/react-form#useForm runs |
+| 3 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:627](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L627) | A condition decides whether @tanstack/react-form#useForm runs |
+| 4 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:641](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L641) | A condition decides whether @tanstack/react-form#useForm runs |
+| 5 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:644](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L644) | A condition decides whether @tanstack/react-form#useForm runs |
+| 6 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:685](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L685) | A condition decides whether @tanstack/react-form#useForm runs |
+| 7 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:687](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L687) | A condition decides whether @tanstack/react-form#useForm runs |
+| 8 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:690](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L690) | A condition decides whether @tanstack/react-form#useForm runs |
+| 9 | `TQ-FORM-016` | [src/components/AddAnimalForm.tsx:696](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/AddAnimalForm.tsx#L696) | A condition decides whether @tanstack/react-form#useForm runs |
+| 10 | `TQ-FORM-016` | [src/components/modals/VaccinationModal.tsx:202](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/modals/VaccinationModal.tsx#L202) | A condition decides whether @tanstack/react-form#useForm runs |
+| 11 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:294](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L294) | A condition decides whether @tanstack/react-form#useForm runs |
+| 12 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:741](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L741) | A condition decides whether @tanstack/react-form#useForm runs |
+| 13 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:745](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L745) | A condition decides whether @tanstack/react-form#useForm runs |
+| 14 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:747](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L747) | A condition decides whether @tanstack/react-form#useForm runs |
+| 15 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:751](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L751) | A condition decides whether @tanstack/react-form#useForm runs |
+| 16 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:769](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L769) | A condition decides whether @tanstack/react-form#useForm runs |
+| 17 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:775](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L775) | A condition decides whether @tanstack/react-form#useForm runs |
+| 18 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:779](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L779) | A condition decides whether @tanstack/react-form#useForm runs |
+| 19 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:813](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L813) | A condition decides whether @tanstack/react-form#useForm runs |
+| 20 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:820](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L820) | A condition decides whether @tanstack/react-form#useForm runs |
+| 21 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:823](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L823) | A condition decides whether @tanstack/react-form#useForm runs |
+| 22 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:837](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L837) | A condition decides whether @tanstack/react-form#useForm runs |
+| 23 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:838](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L838) | A condition decides whether @tanstack/react-form#useForm runs |
+| 24 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:840](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L840) | A condition decides whether @tanstack/react-form#useForm runs |
+| 25 | `TQ-FORM-016` | [src/components/tabs/AnimalEditTab.tsx:841](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/components/tabs/AnimalEditTab.tsx#L841) | A condition decides whether @tanstack/react-form#useForm runs |
 | 26 | `TQ-QUERY-002` | [src/integrations/tanstack-query/root-provider.tsx:18](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/integrations/tanstack-query/root-provider.tsx#L18) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 27 | `TQ-QUERY-006` | [src/api/animals/queries.ts:33](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/api/animals/queries.ts#L33) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 28 | `TQ-QUERY-006` | [src/api/animals/queries.ts:43](https://github.com/ThePawject/animal-registry-frontend/blob/8c366a671e0e7ba0457eee37fa765d14e853278e/src/api/animals/queries.ts#L43) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -218,7 +219,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ThePawject/animal-registry-frontend.git

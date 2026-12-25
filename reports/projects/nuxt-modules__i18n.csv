@@ -2,13 +2,13 @@ library,rule,outcome,file,line,reason
 nuxt,NUXT-001,Passed,package.json,1,
 nuxt,NUXT-003,Not applicable,src/runtime/composables/index.ts,250,
 nuxt,NUXT-003,Open,src/runtime/context.ts,105,Cannot verify #imports#useCookie secure
-nuxt,NUXT-003,Open,src/runtime/shared/detection.ts,20,Cannot verify #app#useCookie secure
+nuxt,NUXT-003,Open,src/runtime/shared/detection.ts,20,A condition decides whether #app#useCookie runs
 nuxt,NUXT-004,Passed,src/runtime/context.ts,25,
 nuxt,NUXT-004,Passed,src/runtime/context.ts,30,
-nuxt,NUXT-006,Open,src/runtime/plugins/route-locale-detect.ts,43,"Cannot verify #imports#createError statusCode, statusMessage"
+nuxt,NUXT-006,Open,src/runtime/plugins/route-locale-detect.ts,43,A condition decides whether #imports#createError runs
 nuxt,NUXT-012,Open,src/runtime/composables/index.ts,250,Unresolved argument of #imports#useCookie
 nuxt,NUXT-012,Open,src/runtime/context.ts,105,Unresolved argument of #imports#useCookie
-nuxt,NUXT-012,Open,src/runtime/shared/detection.ts,20,Unresolved argument of #app#useCookie
+nuxt,NUXT-012,Open,src/runtime/shared/detection.ts,20,A condition decides whether #app#useCookie runs
 vitest,VITEST-001,Not applicable,test/gen.test.ts,26,
 vitest,VITEST-001,Not applicable,test/gen.test.ts,27,
 vitest,VITEST-001,Not applicable,test/kit-head.test.ts,78,
@@ -101,8 +101,8 @@ vitest,VITEST-004,Not applicable,test/server-runtime-nitro3.test.ts,8,
 vitest,VITEST-004,Not applicable,test/server-runtime-nitro3.test.ts,9,
 vitest,VITEST-004,Not applicable,test/utils.test.ts,6,
 vitest,VITEST-007,Not applicable,package.json,1,
-vue,VUE-008,Open,src/runtime/composables/index.ts,106,Unresolved argument of vue#watch
-vue,VUE-008,Open,src/runtime/plugins/i18n.ts,77,Unresolved argument of vue#watch
+vue,VUE-008,Open,src/runtime/composables/index.ts,106,A condition decides whether vue#watch runs
+vue,VUE-008,Open,src/runtime/plugins/i18n.ts,77,A condition decides whether vue#watch runs
 vue,VUE-009,Passed,src/runtime/components/NuxtLinkLocale.ts,70,
 vue,VUE-009,Passed,src/runtime/components/NuxtLinkLocale.ts,75,
 vue,VUE-009,Passed,src/runtime/components/NuxtLinkLocale.ts,86,

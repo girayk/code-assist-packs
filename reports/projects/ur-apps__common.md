@@ -1,13 +1,13 @@
 # ur-apps/common
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [ur-apps/common](https://github.com/ur-apps/common) |
 | Commit | [`d19f19a`](https://github.com/ur-apps/common/tree/d19f19a8f26e191ebb5942f40dc3a4f21e43c97a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 133 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [ur-apps__common.csv](ur-apps__common.csv). Some rows l
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,8 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **7** | |
 
 <details>
@@ -69,7 +69,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `NEST-REFLECTOR-002` | [packages/nest/src/interceptors/transform.interceptor.ts:49](https://github.com/ur-apps/common/blob/d19f19a8f26e191ebb5942f40dc3a4f21e43c97a/packages/nest/src/interceptors/transform.interceptor.ts#L49) | Unresolved argument of @nestjs/core#Reflector |
 | 5 | `NEST-TEST-001` | [packages/nest/src/interceptors/transform.interceptor.test.ts:115](https://github.com/ur-apps/common/blob/d19f19a8f26e191ebb5942f40dc3a4f21e43c97a/packages/nest/src/interceptors/transform.interceptor.test.ts#L115) | Unresolved lookup lifetime |
 | 6 | `NEST-TEST-001` | [packages/nest/src/interceptors/transform.interceptor.test.ts:115](https://github.com/ur-apps/common/blob/d19f19a8f26e191ebb5942f40dc3a4f21e43c97a/packages/nest/src/interceptors/transform.interceptor.test.ts#L115) | Unresolved lookup lifetime |
-| 7 | `RXJS-008` | [packages/nest/src/filters/service-exceptions.filter.ts:22](https://github.com/ur-apps/common/blob/d19f19a8f26e191ebb5942f40dc3a4f21e43c97a/packages/nest/src/filters/service-exceptions.filter.ts#L22) | Unresolved argument of rxjs#throwError |
+| 7 | `RXJS-008` | [packages/nest/src/filters/service-exceptions.filter.ts:22](https://github.com/ur-apps/common/blob/d19f19a8f26e191ebb5942f40dc3a4f21e43c97a/packages/nest/src/filters/service-exceptions.filter.ts#L22) | A condition decides whether rxjs#throwError runs |
 
 </details>
 
@@ -139,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ur-apps/common.git

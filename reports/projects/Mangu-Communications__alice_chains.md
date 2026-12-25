@@ -1,26 +1,26 @@
 # Mangu-Communications/alice_chains
 
-The scan reported no problems. 78 of the 1,328 checks stayed open.
+The scan reported no problems. 78 of the 1,263 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Mangu-Communications/alice_chains](https://github.com/Mangu-Communications/alice_chains) |
 | Commit | [`3c96b80`](https://github.com/Mangu-Communications/alice_chains/tree/3c96b8094539a3b6e8a51f894c000e92b775b482) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 272 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,328 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,263 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 314 | The code follows the rule |
 | Open | 78 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 936 | The rule does not concern this place or the installed version |
-| **Total** | **1,328** | |
+| Not applicable | 871 | The rule does not concern this place or the installed version |
+| **Total** | **1,263** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 78 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 72 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **78** | |
 
 <details>
@@ -46,78 +47,78 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `SOCKETIO-004` | [api/socket.ts:137](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/socket.ts#L137) | Unresolved argument of socket.io#Server |
 | 5 | `TQ-QUERY-002` | [src/providers/trpc.tsx:16](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/src/providers/trpc.tsx#L16) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 6 | `TRPC-009` | [api/middleware.ts:6](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/middleware.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 7 | `TRPC-010` | [api/admin-router.ts:120](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/admin-router.ts#L120) | Cannot verify @trpc/server#TRPCError code |
-| 8 | `TRPC-010` | [api/attachment-router.ts:130](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L130) | Cannot verify @trpc/server#TRPCError code |
-| 9 | `TRPC-010` | [api/attachment-router.ts:229](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L229) | Cannot verify @trpc/server#TRPCError code |
-| 10 | `TRPC-010` | [api/attachment-router.ts:240](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L240) | Cannot verify @trpc/server#TRPCError code |
-| 11 | `TRPC-010` | [api/attachment-router.ts:253](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L253) | Cannot verify @trpc/server#TRPCError code |
-| 12 | `TRPC-010` | [api/conversation-router.ts:69](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L69) | Cannot verify @trpc/server#TRPCError code |
-| 13 | `TRPC-010` | [api/conversation-router.ts:357](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L357) | Cannot verify @trpc/server#TRPCError code |
-| 14 | `TRPC-010` | [api/conversation-router.ts:462](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L462) | Cannot verify @trpc/server#TRPCError code |
-| 15 | `TRPC-010` | [api/conversation-router.ts:592](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L592) | Cannot verify @trpc/server#TRPCError code |
-| 16 | `TRPC-010` | [api/lib/alice-admission.ts:68](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L68) | Cannot verify @trpc/server#TRPCError code |
-| 17 | `TRPC-010` | [api/lib/alice-admission.ts:74](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L74) | Cannot verify @trpc/server#TRPCError code |
-| 18 | `TRPC-010` | [api/lib/alice-admission.ts:98](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L98) | Cannot verify @trpc/server#TRPCError code |
-| 19 | `TRPC-010` | [api/lib/alice-participant.ts:82](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-participant.ts#L82) | Cannot verify @trpc/server#TRPCError code |
-| 20 | `TRPC-010` | [api/lib/authz.ts:107](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L107) | Cannot verify @trpc/server#TRPCError code |
-| 21 | `TRPC-010` | [api/lib/authz.ts:173](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L173) | Cannot verify @trpc/server#TRPCError code |
-| 22 | `TRPC-010` | [api/message-router.ts:52](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L52) | Cannot verify @trpc/server#TRPCError code |
-| 23 | `TRPC-010` | [api/message-router.ts:431](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L431) | Cannot verify @trpc/server#TRPCError code |
-| 24 | `TRPC-010` | [api/message-router.ts:607](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L607) | Cannot verify @trpc/server#TRPCError code |
-| 25 | `TRPC-010` | [api/message-router.ts:612](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L612) | Cannot verify @trpc/server#TRPCError code |
-| 26 | `TRPC-010` | [api/middleware.ts:30](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/middleware.ts#L30) | Cannot verify @trpc/server#TRPCError code |
-| 27 | `TRPC-010` | [api/queries/messages.ts:106](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/queries/messages.ts#L106) | Cannot verify @trpc/server#TRPCError code |
-| 28 | `TRPC-010` | [api/user-router.ts:137](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L137) | Cannot verify @trpc/server#TRPCError code |
-| 29 | `TRPC-010` | [api/user-router.ts:142](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L142) | Cannot verify @trpc/server#TRPCError code |
-| 30 | `TRPC-010` | [api/user-router.ts:146](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L146) | Cannot verify @trpc/server#TRPCError code |
-| 31 | `TRPC-011` | [api/admin-router.ts:120](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/admin-router.ts#L120) | Cannot verify @trpc/server#TRPCError code |
-| 32 | `TRPC-011` | [api/attachment-router.ts:130](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L130) | Cannot verify @trpc/server#TRPCError code |
-| 33 | `TRPC-011` | [api/attachment-router.ts:229](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L229) | Cannot verify @trpc/server#TRPCError code |
-| 34 | `TRPC-011` | [api/attachment-router.ts:240](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L240) | Cannot verify @trpc/server#TRPCError code |
-| 35 | `TRPC-011` | [api/attachment-router.ts:253](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L253) | Cannot verify @trpc/server#TRPCError code |
-| 36 | `TRPC-011` | [api/conversation-router.ts:69](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L69) | Cannot verify @trpc/server#TRPCError code |
-| 37 | `TRPC-011` | [api/conversation-router.ts:357](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L357) | Cannot verify @trpc/server#TRPCError code |
-| 38 | `TRPC-011` | [api/conversation-router.ts:462](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L462) | Cannot verify @trpc/server#TRPCError code |
-| 39 | `TRPC-011` | [api/conversation-router.ts:592](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L592) | Cannot verify @trpc/server#TRPCError code |
-| 40 | `TRPC-011` | [api/lib/alice-admission.ts:68](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L68) | Cannot verify @trpc/server#TRPCError code |
-| 41 | `TRPC-011` | [api/lib/alice-admission.ts:74](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L74) | Cannot verify @trpc/server#TRPCError code |
-| 42 | `TRPC-011` | [api/lib/alice-admission.ts:98](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L98) | Cannot verify @trpc/server#TRPCError code |
-| 43 | `TRPC-011` | [api/lib/alice-participant.ts:82](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-participant.ts#L82) | Cannot verify @trpc/server#TRPCError code |
-| 44 | `TRPC-011` | [api/lib/authz.ts:107](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L107) | Cannot verify @trpc/server#TRPCError code |
-| 45 | `TRPC-011` | [api/lib/authz.ts:173](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L173) | Cannot verify @trpc/server#TRPCError code |
-| 46 | `TRPC-011` | [api/message-router.ts:52](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L52) | Cannot verify @trpc/server#TRPCError code |
-| 47 | `TRPC-011` | [api/message-router.ts:431](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L431) | Cannot verify @trpc/server#TRPCError code |
-| 48 | `TRPC-011` | [api/message-router.ts:607](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L607) | Cannot verify @trpc/server#TRPCError code |
-| 49 | `TRPC-011` | [api/message-router.ts:612](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L612) | Cannot verify @trpc/server#TRPCError code |
-| 50 | `TRPC-011` | [api/middleware.ts:30](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/middleware.ts#L30) | Cannot verify @trpc/server#TRPCError code |
-| 51 | `TRPC-011` | [api/queries/messages.ts:106](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/queries/messages.ts#L106) | Cannot verify @trpc/server#TRPCError code |
-| 52 | `TRPC-011` | [api/user-router.ts:137](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L137) | Cannot verify @trpc/server#TRPCError code |
-| 53 | `TRPC-011` | [api/user-router.ts:142](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L142) | Cannot verify @trpc/server#TRPCError code |
-| 54 | `TRPC-011` | [api/user-router.ts:146](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L146) | Cannot verify @trpc/server#TRPCError code |
-| 55 | `TRPC-012` | [api/admin-router.ts:120](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/admin-router.ts#L120) | Unresolved argument of @trpc/server#TRPCError |
-| 56 | `TRPC-012` | [api/attachment-router.ts:130](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L130) | Unresolved argument of @trpc/server#TRPCError |
-| 57 | `TRPC-012` | [api/attachment-router.ts:229](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L229) | Unresolved argument of @trpc/server#TRPCError |
-| 58 | `TRPC-012` | [api/attachment-router.ts:240](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L240) | Unresolved argument of @trpc/server#TRPCError |
-| 59 | `TRPC-012` | [api/attachment-router.ts:253](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L253) | Unresolved argument of @trpc/server#TRPCError |
-| 60 | `TRPC-012` | [api/conversation-router.ts:69](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L69) | Unresolved argument of @trpc/server#TRPCError |
-| 61 | `TRPC-012` | [api/conversation-router.ts:357](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L357) | Unresolved argument of @trpc/server#TRPCError |
-| 62 | `TRPC-012` | [api/conversation-router.ts:462](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L462) | Unresolved argument of @trpc/server#TRPCError |
-| 63 | `TRPC-012` | [api/conversation-router.ts:592](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L592) | Unresolved argument of @trpc/server#TRPCError |
-| 64 | `TRPC-012` | [api/lib/alice-admission.ts:68](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L68) | Unresolved argument of @trpc/server#TRPCError |
-| 65 | `TRPC-012` | [api/lib/alice-admission.ts:74](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L74) | Unresolved argument of @trpc/server#TRPCError |
-| 66 | `TRPC-012` | [api/lib/alice-admission.ts:98](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L98) | Unresolved argument of @trpc/server#TRPCError |
-| 67 | `TRPC-012` | [api/lib/alice-participant.ts:82](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-participant.ts#L82) | Unresolved argument of @trpc/server#TRPCError |
-| 68 | `TRPC-012` | [api/lib/authz.ts:107](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L107) | Unresolved argument of @trpc/server#TRPCError |
-| 69 | `TRPC-012` | [api/lib/authz.ts:173](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L173) | Unresolved argument of @trpc/server#TRPCError |
-| 70 | `TRPC-012` | [api/message-router.ts:52](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L52) | Unresolved argument of @trpc/server#TRPCError |
-| 71 | `TRPC-012` | [api/message-router.ts:431](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L431) | Unresolved argument of @trpc/server#TRPCError |
-| 72 | `TRPC-012` | [api/message-router.ts:607](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L607) | Unresolved argument of @trpc/server#TRPCError |
-| 73 | `TRPC-012` | [api/message-router.ts:612](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L612) | Unresolved argument of @trpc/server#TRPCError |
-| 74 | `TRPC-012` | [api/middleware.ts:30](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/middleware.ts#L30) | Unresolved argument of @trpc/server#TRPCError |
-| 75 | `TRPC-012` | [api/queries/messages.ts:106](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/queries/messages.ts#L106) | Unresolved argument of @trpc/server#TRPCError |
-| 76 | `TRPC-012` | [api/user-router.ts:137](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L137) | Unresolved argument of @trpc/server#TRPCError |
-| 77 | `TRPC-012` | [api/user-router.ts:142](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L142) | Unresolved argument of @trpc/server#TRPCError |
-| 78 | `TRPC-012` | [api/user-router.ts:146](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L146) | Unresolved argument of @trpc/server#TRPCError |
+| 7 | `TRPC-010` | [api/admin-router.ts:120](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/admin-router.ts#L120) | A condition decides whether @trpc/server#TRPCError runs |
+| 8 | `TRPC-010` | [api/attachment-router.ts:130](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L130) | A condition decides whether @trpc/server#TRPCError runs |
+| 9 | `TRPC-010` | [api/attachment-router.ts:229](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L229) | A condition decides whether @trpc/server#TRPCError runs |
+| 10 | `TRPC-010` | [api/attachment-router.ts:240](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L240) | A condition decides whether @trpc/server#TRPCError runs |
+| 11 | `TRPC-010` | [api/attachment-router.ts:253](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L253) | A condition decides whether @trpc/server#TRPCError runs |
+| 12 | `TRPC-010` | [api/conversation-router.ts:69](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L69) | A condition decides whether @trpc/server#TRPCError runs |
+| 13 | `TRPC-010` | [api/conversation-router.ts:357](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L357) | A condition decides whether @trpc/server#TRPCError runs |
+| 14 | `TRPC-010` | [api/conversation-router.ts:462](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L462) | A condition decides whether @trpc/server#TRPCError runs |
+| 15 | `TRPC-010` | [api/conversation-router.ts:592](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L592) | A condition decides whether @trpc/server#TRPCError runs |
+| 16 | `TRPC-010` | [api/lib/alice-admission.ts:68](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L68) | A condition decides whether @trpc/server#TRPCError runs |
+| 17 | `TRPC-010` | [api/lib/alice-admission.ts:74](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L74) | A condition decides whether @trpc/server#TRPCError runs |
+| 18 | `TRPC-010` | [api/lib/alice-admission.ts:98](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L98) | A condition decides whether @trpc/server#TRPCError runs |
+| 19 | `TRPC-010` | [api/lib/alice-participant.ts:82](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-participant.ts#L82) | A condition decides whether @trpc/server#TRPCError runs |
+| 20 | `TRPC-010` | [api/lib/authz.ts:107](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 21 | `TRPC-010` | [api/lib/authz.ts:173](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L173) | A condition decides whether @trpc/server#TRPCError runs |
+| 22 | `TRPC-010` | [api/message-router.ts:52](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 23 | `TRPC-010` | [api/message-router.ts:431](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L431) | A condition decides whether @trpc/server#TRPCError runs |
+| 24 | `TRPC-010` | [api/message-router.ts:607](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L607) | A condition decides whether @trpc/server#TRPCError runs |
+| 25 | `TRPC-010` | [api/message-router.ts:612](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L612) | A condition decides whether @trpc/server#TRPCError runs |
+| 26 | `TRPC-010` | [api/middleware.ts:30](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/middleware.ts#L30) | A condition decides whether @trpc/server#TRPCError runs |
+| 27 | `TRPC-010` | [api/queries/messages.ts:106](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/queries/messages.ts#L106) | A condition decides whether @trpc/server#TRPCError runs |
+| 28 | `TRPC-010` | [api/user-router.ts:137](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L137) | A condition decides whether @trpc/server#TRPCError runs |
+| 29 | `TRPC-010` | [api/user-router.ts:142](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L142) | A condition decides whether @trpc/server#TRPCError runs |
+| 30 | `TRPC-010` | [api/user-router.ts:146](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L146) | A condition decides whether @trpc/server#TRPCError runs |
+| 31 | `TRPC-011` | [api/admin-router.ts:120](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/admin-router.ts#L120) | A condition decides whether @trpc/server#TRPCError runs |
+| 32 | `TRPC-011` | [api/attachment-router.ts:130](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L130) | A condition decides whether @trpc/server#TRPCError runs |
+| 33 | `TRPC-011` | [api/attachment-router.ts:229](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L229) | A condition decides whether @trpc/server#TRPCError runs |
+| 34 | `TRPC-011` | [api/attachment-router.ts:240](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L240) | A condition decides whether @trpc/server#TRPCError runs |
+| 35 | `TRPC-011` | [api/attachment-router.ts:253](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L253) | A condition decides whether @trpc/server#TRPCError runs |
+| 36 | `TRPC-011` | [api/conversation-router.ts:69](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L69) | A condition decides whether @trpc/server#TRPCError runs |
+| 37 | `TRPC-011` | [api/conversation-router.ts:357](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L357) | A condition decides whether @trpc/server#TRPCError runs |
+| 38 | `TRPC-011` | [api/conversation-router.ts:462](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L462) | A condition decides whether @trpc/server#TRPCError runs |
+| 39 | `TRPC-011` | [api/conversation-router.ts:592](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L592) | A condition decides whether @trpc/server#TRPCError runs |
+| 40 | `TRPC-011` | [api/lib/alice-admission.ts:68](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L68) | A condition decides whether @trpc/server#TRPCError runs |
+| 41 | `TRPC-011` | [api/lib/alice-admission.ts:74](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L74) | A condition decides whether @trpc/server#TRPCError runs |
+| 42 | `TRPC-011` | [api/lib/alice-admission.ts:98](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L98) | A condition decides whether @trpc/server#TRPCError runs |
+| 43 | `TRPC-011` | [api/lib/alice-participant.ts:82](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-participant.ts#L82) | A condition decides whether @trpc/server#TRPCError runs |
+| 44 | `TRPC-011` | [api/lib/authz.ts:107](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 45 | `TRPC-011` | [api/lib/authz.ts:173](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L173) | A condition decides whether @trpc/server#TRPCError runs |
+| 46 | `TRPC-011` | [api/message-router.ts:52](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 47 | `TRPC-011` | [api/message-router.ts:431](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L431) | A condition decides whether @trpc/server#TRPCError runs |
+| 48 | `TRPC-011` | [api/message-router.ts:607](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L607) | A condition decides whether @trpc/server#TRPCError runs |
+| 49 | `TRPC-011` | [api/message-router.ts:612](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L612) | A condition decides whether @trpc/server#TRPCError runs |
+| 50 | `TRPC-011` | [api/middleware.ts:30](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/middleware.ts#L30) | A condition decides whether @trpc/server#TRPCError runs |
+| 51 | `TRPC-011` | [api/queries/messages.ts:106](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/queries/messages.ts#L106) | A condition decides whether @trpc/server#TRPCError runs |
+| 52 | `TRPC-011` | [api/user-router.ts:137](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L137) | A condition decides whether @trpc/server#TRPCError runs |
+| 53 | `TRPC-011` | [api/user-router.ts:142](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L142) | A condition decides whether @trpc/server#TRPCError runs |
+| 54 | `TRPC-011` | [api/user-router.ts:146](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L146) | A condition decides whether @trpc/server#TRPCError runs |
+| 55 | `TRPC-012` | [api/admin-router.ts:120](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/admin-router.ts#L120) | A condition decides whether @trpc/server#TRPCError runs |
+| 56 | `TRPC-012` | [api/attachment-router.ts:130](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L130) | A condition decides whether @trpc/server#TRPCError runs |
+| 57 | `TRPC-012` | [api/attachment-router.ts:229](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L229) | A condition decides whether @trpc/server#TRPCError runs |
+| 58 | `TRPC-012` | [api/attachment-router.ts:240](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L240) | A condition decides whether @trpc/server#TRPCError runs |
+| 59 | `TRPC-012` | [api/attachment-router.ts:253](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/attachment-router.ts#L253) | A condition decides whether @trpc/server#TRPCError runs |
+| 60 | `TRPC-012` | [api/conversation-router.ts:69](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L69) | A condition decides whether @trpc/server#TRPCError runs |
+| 61 | `TRPC-012` | [api/conversation-router.ts:357](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L357) | A condition decides whether @trpc/server#TRPCError runs |
+| 62 | `TRPC-012` | [api/conversation-router.ts:462](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L462) | A condition decides whether @trpc/server#TRPCError runs |
+| 63 | `TRPC-012` | [api/conversation-router.ts:592](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/conversation-router.ts#L592) | A condition decides whether @trpc/server#TRPCError runs |
+| 64 | `TRPC-012` | [api/lib/alice-admission.ts:68](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L68) | A condition decides whether @trpc/server#TRPCError runs |
+| 65 | `TRPC-012` | [api/lib/alice-admission.ts:74](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L74) | A condition decides whether @trpc/server#TRPCError runs |
+| 66 | `TRPC-012` | [api/lib/alice-admission.ts:98](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-admission.ts#L98) | A condition decides whether @trpc/server#TRPCError runs |
+| 67 | `TRPC-012` | [api/lib/alice-participant.ts:82](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/alice-participant.ts#L82) | A condition decides whether @trpc/server#TRPCError runs |
+| 68 | `TRPC-012` | [api/lib/authz.ts:107](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 69 | `TRPC-012` | [api/lib/authz.ts:173](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/lib/authz.ts#L173) | A condition decides whether @trpc/server#TRPCError runs |
+| 70 | `TRPC-012` | [api/message-router.ts:52](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L52) | A condition decides whether @trpc/server#TRPCError runs |
+| 71 | `TRPC-012` | [api/message-router.ts:431](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L431) | A condition decides whether @trpc/server#TRPCError runs |
+| 72 | `TRPC-012` | [api/message-router.ts:607](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L607) | A condition decides whether @trpc/server#TRPCError runs |
+| 73 | `TRPC-012` | [api/message-router.ts:612](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/message-router.ts#L612) | A condition decides whether @trpc/server#TRPCError runs |
+| 74 | `TRPC-012` | [api/middleware.ts:30](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/middleware.ts#L30) | A condition decides whether @trpc/server#TRPCError runs |
+| 75 | `TRPC-012` | [api/queries/messages.ts:106](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/queries/messages.ts#L106) | A condition decides whether @trpc/server#TRPCError runs |
+| 76 | `TRPC-012` | [api/user-router.ts:137](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L137) | A condition decides whether @trpc/server#TRPCError runs |
+| 77 | `TRPC-012` | [api/user-router.ts:142](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L142) | A condition decides whether @trpc/server#TRPCError runs |
+| 78 | `TRPC-012` | [api/user-router.ts:146](https://github.com/Mangu-Communications/alice_chains/blob/3c96b8094539a3b6e8a51f894c000e92b775b482/api/user-router.ts#L146) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -127,7 +128,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.40.1 | 0 | 0 | 0 | 649 |
+| `drizzle-orm` | 0.40.1 | 0 | 0 | 0 | 584 |
 | `react` | 19.2.8 | 0 | 202 | 0 | 0 |
 | `zod` | 3.25.76 | 0 | 0 | 0 | 185 |
 | `@trpc/server` | 11.18.0 | 0 | 65 | 73 | 0 |
@@ -142,10 +143,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 6.4.3 | 0 | 0 | 0 | 1 |
 | `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **314** | **78** | **936** |
+| **Total** | | **0** | **314** | **78** | **871** |
 
 <details>
-<summary>Results by rule (54 rules)</summary>
+<summary>Results by rule (53 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -156,7 +157,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-016`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 0 | 38 |
 | [`DRIZZLE-017`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 44 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 65 |
 | [`DRIZZLE-021`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279) | 0 | 0 | 0 | 10 |
 | [`DRIZZLE-023`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 0 | 0 | 9 |
 | [`DRIZZLE-024`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 0 | 0 | 9 |
@@ -221,7 +221,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Mangu-Communications/alice_chains.git

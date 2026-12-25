@@ -28,9 +28,9 @@ stripe,STRIPE-013,Open,src/pages/api/stripe-webhook.ts,34,Unresolved argument of
 stripe,STRIPE-015,Passed,src/actions/create-payment-intent.ts,19,
 stripe,STRIPE-018,Passed,src/actions/create-payment-intent.ts,19,
 stripe,STRIPE-019,Passed,src/actions/checkout.ts,63,
-stripe,STRIPE-019,Open,src/actions/estimate-order.ts,61,Cannot verify stripe#default payment_method_types
-stripe,STRIPE-019,Open,src/lib/orders.ts,128,Cannot verify stripe#default payment_method_types
-stripe,STRIPE-019,Open,src/pages/api/stripe-webhook.ts,73,Cannot verify stripe#default payment_method_types
+stripe,STRIPE-019,Open,src/actions/estimate-order.ts,61,A condition decides whether stripe#default runs
+stripe,STRIPE-019,Open,src/lib/orders.ts,128,A condition decides whether stripe#default runs
+stripe,STRIPE-019,Open,src/pages/api/stripe-webhook.ts,73,A condition decides whether stripe#default runs
 stripe,STRIPE-019,Passed,src/pages/api/stripe-webhook.ts,81,
 vitest,VITEST-001,Passed,tests/unit/handle-errors.test.ts,8,
 vitest,VITEST-001,Passed,tests/unit/handle-errors.test.ts,9,

@@ -6,8 +6,8 @@ The scan reported no problems. 17 of the 1,206 checks stayed open.
 |---|---|
 | Project | [MuditUpadhyay04/HackUTD](https://github.com/MuditUpadhyay04/HackUTD) |
 | Commit | [`179a5dc`](https://github.com/MuditUpadhyay04/HackUTD/tree/179a5dc7d9449c97c6643145ba60dce0cf6fc6cd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 195 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 5 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **17** | |
 
 <details>
@@ -44,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `ELYSIA-002` | [apps/api/src/app.ts:98](https://github.com/MuditUpadhyay04/HackUTD/blob/179a5dc7d9449c97c6643145ba60dce0cf6fc6cd/apps/api/src/app.ts#L98) | Cannot verify elysia#sse retry |
-| 2 | `ELYSIA-002` | [apps/api/src/app.ts:99](https://github.com/MuditUpadhyay04/HackUTD/blob/179a5dc7d9449c97c6643145ba60dce0cf6fc6cd/apps/api/src/app.ts#L99) | Cannot verify elysia#sse retry |
+| 2 | `ELYSIA-002` | [apps/api/src/app.ts:99](https://github.com/MuditUpadhyay04/HackUTD/blob/179a5dc7d9449c97c6643145ba60dce0cf6fc6cd/apps/api/src/app.ts#L99) | A condition decides whether elysia#sse runs |
 | 3 | `NEXT-FETCH-001` | [frontend/src/app/how-it-works/page.tsx:1](https://github.com/MuditUpadhyay04/HackUTD/blob/179a5dc7d9449c97c6643145ba60dce0cf6fc6cd/frontend/src/app/how-it-works/page.tsx#L1) | Unresolved nested view calls |
 | 4 | `NEXT-HANDLER-001` | [frontend/src/app/api/backend/\[...path\]/route.ts:19](https://github.com/MuditUpadhyay04/HackUTD/blob/179a5dc7d9449c97c6643145ba60dce0cf6fc6cd/frontend/src/app/api/backend/%5B...path%5D/route.ts#L19) | Unresolved result flow for GET |
 | 5 | `NEXT-HANDLER-001` | [frontend/src/app/api/backend/\[...path\]/route.ts:19](https://github.com/MuditUpadhyay04/HackUTD/blob/179a5dc7d9449c97c6643145ba60dce0cf6fc6cd/frontend/src/app/api/backend/%5B...path%5D/route.ts#L19) | Unresolved result flow for POST |
@@ -136,7 +137,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MuditUpadhyay04/HackUTD.git

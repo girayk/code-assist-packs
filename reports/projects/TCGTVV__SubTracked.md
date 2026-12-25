@@ -6,8 +6,8 @@ The scan reported no problems. 48 of the 576 checks stayed open.
 |---|---|
 | Project | [TCGTVV/SubTracked](https://github.com/TCGTVV/SubTracked) |
 | Commit | [`c42878b`](https://github.com/TCGTVV/SubTracked/tree/c42878b3bef931901e898700bfb20f1d1cf4e357) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 95 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 26 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **48** | |
 
 <details>
@@ -44,50 +45,50 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `DATEFNS-008` | [src/components/BalanceForecastChart.tsx:172](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/BalanceForecastChart.tsx#L172) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [src/components/BalanceForecastChart.tsx:182](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/BalanceForecastChart.tsx#L182) | Unresolved argument of date-fns#format |
 | 4 | `DATEFNS-008` | [src/components/BalanceForecastChart.tsx:183](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/BalanceForecastChart.tsx#L183) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [src/components/DateField.tsx:24](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/DateField.tsx#L24) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [src/components/OverviewSection.tsx:25](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L25) | Unresolved argument of date-fns#format |
-| 7 | `DATEFNS-008` | [src/components/OverviewSection.tsx:31](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L31) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [src/components/OverviewSection.tsx:191](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L191) | Unresolved argument of date-fns#format |
+| 5 | `DATEFNS-008` | [src/components/DateField.tsx:24](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/DateField.tsx#L24) | A condition decides whether date-fns#format runs |
+| 6 | `DATEFNS-008` | [src/components/OverviewSection.tsx:25](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L25) | A condition decides whether date-fns#format runs |
+| 7 | `DATEFNS-008` | [src/components/OverviewSection.tsx:31](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L31) | A condition decides whether date-fns#format runs |
+| 8 | `DATEFNS-008` | [src/components/OverviewSection.tsx:191](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L191) | A condition decides whether date-fns#format runs |
 | 9 | `DATEFNS-008` | [src/components/SettingsDialog.tsx:166](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SettingsDialog.tsx#L166) | Unresolved argument of date-fns#format |
 | 10 | `DATEFNS-008` | [src/components/SettingsDialog.tsx:202](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SettingsDialog.tsx#L202) | Unresolved argument of date-fns#format |
-| 11 | `DATEFNS-008` | [src/components/SimulationSection.tsx:23](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SimulationSection.tsx#L23) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [src/components/StatusCard.tsx:126](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L126) | Unresolved argument of date-fns#format |
-| 13 | `DATEFNS-008` | [src/components/StatusCard.tsx:132](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L132) | Unresolved argument of date-fns#format |
-| 14 | `DATEFNS-008` | [src/components/StatusCard.tsx:139](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L139) | Unresolved argument of date-fns#format |
-| 15 | `DATEFNS-008` | [src/components/UpcomingSection.tsx:48](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L48) | Unresolved argument of date-fns#format |
-| 16 | `DATEFNS-008` | [src/components/UpcomingSection.tsx:77](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L77) | Unresolved argument of date-fns#format |
-| 17 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:69](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L69) | Unresolved argument of date-fns#format |
+| 11 | `DATEFNS-008` | [src/components/SimulationSection.tsx:23](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SimulationSection.tsx#L23) | A condition decides whether date-fns#format runs |
+| 12 | `DATEFNS-008` | [src/components/StatusCard.tsx:126](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L126) | A condition decides whether date-fns#format runs |
+| 13 | `DATEFNS-008` | [src/components/StatusCard.tsx:132](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L132) | A condition decides whether date-fns#format runs |
+| 14 | `DATEFNS-008` | [src/components/StatusCard.tsx:139](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L139) | A condition decides whether date-fns#format runs |
+| 15 | `DATEFNS-008` | [src/components/UpcomingSection.tsx:48](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L48) | A condition decides whether date-fns#format runs |
+| 16 | `DATEFNS-008` | [src/components/UpcomingSection.tsx:77](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L77) | A condition decides whether date-fns#format runs |
+| 17 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:69](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L69) | A condition decides whether date-fns#format runs |
 | 18 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:99](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L99) | Unresolved argument of date-fns#format |
-| 19 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:137](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L137) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:138](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L138) | Unresolved argument of date-fns#format |
+| 19 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:137](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L137) | A condition decides whether date-fns#format runs |
+| 20 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:138](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L138) | A condition decides whether date-fns#format runs |
 | 21 | `DATEFNS-008` | [src/components/YearlyLoadSection.tsx:147](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L147) | Unresolved argument of date-fns#format |
-| 22 | `DATEFNS-008` | [src/lib/format.ts:137](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/format.ts#L137) | Unresolved argument of date-fns#format |
+| 22 | `DATEFNS-008` | [src/lib/format.ts:137](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/format.ts#L137) | A condition decides whether date-fns#format runs |
 | 23 | `DATEFNS-008` | [src/lib/recurrence.ts:75](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/recurrence.ts#L75) | Unresolved argument of date-fns#format |
 | 24 | `DATEFNS-009` | [src/components/ArchivedSavingsSection.tsx:52](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/ArchivedSavingsSection.tsx#L52) | Unresolved argument of date-fns#parseISO |
 | 25 | `DATEFNS-009` | [src/components/BalanceForecastChart.tsx:53](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/BalanceForecastChart.tsx#L53) | Unresolved argument of date-fns#parseISO |
 | 26 | `DATEFNS-009` | [src/components/BalanceForecastChart.tsx:172](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/BalanceForecastChart.tsx#L172) | Unresolved argument of date-fns#parseISO |
-| 27 | `DATEFNS-009` | [src/components/DateField.tsx:21](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/DateField.tsx#L21) | Unresolved argument of date-fns#parseISO |
-| 28 | `DATEFNS-009` | [src/components/OverviewSection.tsx:25](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L25) | Unresolved argument of date-fns#parseISO |
-| 29 | `DATEFNS-009` | [src/components/OverviewSection.tsx:31](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L31) | Unresolved argument of date-fns#parseISO |
-| 30 | `DATEFNS-009` | [src/components/OverviewSection.tsx:191](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L191) | Unresolved argument of date-fns#parseISO |
+| 27 | `DATEFNS-009` | [src/components/DateField.tsx:21](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/DateField.tsx#L21) | A condition decides whether date-fns#parseISO runs |
+| 28 | `DATEFNS-009` | [src/components/OverviewSection.tsx:25](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L25) | A condition decides whether date-fns#parseISO runs |
+| 29 | `DATEFNS-009` | [src/components/OverviewSection.tsx:31](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L31) | A condition decides whether date-fns#parseISO runs |
+| 30 | `DATEFNS-009` | [src/components/OverviewSection.tsx:191](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/OverviewSection.tsx#L191) | A condition decides whether date-fns#parseISO runs |
 | 31 | `DATEFNS-009` | [src/components/SettingsDialog.tsx:38](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SettingsDialog.tsx#L38) | Unresolved argument of date-fns#parseISO |
 | 32 | `DATEFNS-009` | [src/components/SettingsDialog.tsx:42](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SettingsDialog.tsx#L42) | Unresolved argument of date-fns#parseISO |
-| 33 | `DATEFNS-009` | [src/components/SimulationSection.tsx:23](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SimulationSection.tsx#L23) | Unresolved argument of date-fns#parseISO |
-| 34 | `DATEFNS-009` | [src/components/StatusCard.tsx:126](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L126) | Unresolved argument of date-fns#parseISO |
-| 35 | `DATEFNS-009` | [src/components/StatusCard.tsx:132](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L132) | Unresolved argument of date-fns#parseISO |
-| 36 | `DATEFNS-009` | [src/components/StatusCard.tsx:139](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L139) | Unresolved argument of date-fns#parseISO |
-| 37 | `DATEFNS-009` | [src/components/UpcomingSection.tsx:48](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L48) | Unresolved argument of date-fns#parseISO |
-| 38 | `DATEFNS-009` | [src/components/UpcomingSection.tsx:77](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L77) | Unresolved argument of date-fns#parseISO |
+| 33 | `DATEFNS-009` | [src/components/SimulationSection.tsx:23](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/SimulationSection.tsx#L23) | A condition decides whether date-fns#parseISO runs |
+| 34 | `DATEFNS-009` | [src/components/StatusCard.tsx:126](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L126) | A condition decides whether date-fns#parseISO runs |
+| 35 | `DATEFNS-009` | [src/components/StatusCard.tsx:132](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L132) | A condition decides whether date-fns#parseISO runs |
+| 36 | `DATEFNS-009` | [src/components/StatusCard.tsx:139](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/StatusCard.tsx#L139) | A condition decides whether date-fns#parseISO runs |
+| 37 | `DATEFNS-009` | [src/components/UpcomingSection.tsx:48](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L48) | A condition decides whether date-fns#parseISO runs |
+| 38 | `DATEFNS-009` | [src/components/UpcomingSection.tsx:77](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/UpcomingSection.tsx#L77) | A condition decides whether date-fns#parseISO runs |
 | 39 | `DATEFNS-009` | [src/components/YearlyLoadSection.tsx:21](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/components/YearlyLoadSection.tsx#L21) | Unresolved argument of date-fns#parseISO |
 | 40 | `DATEFNS-010` | [src/lib/bankdays.ts:51](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/bankdays.ts#L51) | Unresolved argument of date-fns#addDays |
 | 41 | `DATEFNS-010` | [src/lib/bankdays.ts:67](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/bankdays.ts#L67) | Unresolved argument of date-fns#addDays |
 | 42 | `DATEFNS-010` | [src/lib/cancellation.ts:18](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/cancellation.ts#L18) | Unresolved argument of date-fns#addDays |
 | 43 | `DATEFNS-010` | [src/lib/cancellation.ts:19](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/cancellation.ts#L19) | Unresolved argument of date-fns#addDays |
-| 44 | `DATEFNS-010` | [src/lib/cancellation.ts:47](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/cancellation.ts#L47) | Unresolved argument of date-fns#addDays |
+| 44 | `DATEFNS-010` | [src/lib/cancellation.ts:47](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/cancellation.ts#L47) | A condition decides whether date-fns#addDays runs |
 | 45 | `DATEFNS-010` | [src/lib/coverage.ts:69](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/coverage.ts#L69) | Unresolved argument of date-fns#addDays |
 | 46 | `DATEFNS-010` | [src/lib/coverage.ts:69](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/coverage.ts#L69) | Unresolved argument of date-fns#addDays |
 | 47 | `DATEFNS-010` | [src/lib/coverage.ts:503](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/coverage.ts#L503) | Unresolved argument of date-fns#addDays |
-| 48 | `DATEFNS-010` | [src/lib/recurrence.ts:35](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/recurrence.ts#L35) | Unresolved argument of date-fns#addDays |
+| 48 | `DATEFNS-010` | [src/lib/recurrence.ts:35](https://github.com/TCGTVV/SubTracked/blob/c42878b3bef931901e898700bfb20f1d1cf4e357/src/lib/recurrence.ts#L35) | A condition decides whether date-fns#addDays runs |
 
 </details>
 
@@ -157,7 +158,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TCGTVV/SubTracked.git

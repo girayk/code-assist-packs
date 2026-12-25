@@ -1,0 +1,31 @@
+library,rule,outcome,file,line,reason
+@aws-sdk/client-s3,AWS-S3-004,Open,libs/e2e-utils/src/lib/storage.ts,27,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,libs/e2e-utils/src/lib/storage.ts,42,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,libs/e2e-utils/src/lib/storage.ts,49,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,libs/e2e-utils/src/lib/storage.ts,60,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-005,Open,libs/e2e-utils/src/lib/storage.ts,27,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,libs/e2e-utils/src/lib/storage.ts,49,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,libs/e2e-utils/src/lib/storage.ts,60,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-006,Passed,libs/e2e-utils/src/lib/storage.ts,26,
+@aws-sdk/client-s3,AWS-S3-006,Passed,libs/e2e-utils/src/lib/storage.ts,41,
+@aws-sdk/client-s3,AWS-S3-006,Passed,libs/e2e-utils/src/lib/storage.ts,48,
+@aws-sdk/client-s3,AWS-S3-006,Passed,libs/e2e-utils/src/lib/storage.ts,59,
+@aws-sdk/client-s3,AWS-S3-007,Passed,libs/e2e-utils/src/lib/storage.ts,14,
+@aws-sdk/client-s3,AWS-S3-008,Not applicable,libs/e2e-utils/src/lib/storage.ts,14,
+ioredis,IOREDIS-009,Not applicable,apps/auth-e2e/src/auth/auth.spec.ts,146,
+ioredis,IOREDIS-009,Not applicable,apps/gateway-e2e/src/gateway/gateway.spec.ts,214,
+ioredis,IOREDIS-010,Not applicable,apps/auth-e2e/src/auth/auth.spec.ts,146,
+ioredis,IOREDIS-010,Not applicable,apps/gateway-e2e/src/gateway/gateway.spec.ts,214,
+ioredis,IOREDIS-011,Not applicable,apps/auth-e2e/src/auth/auth.spec.ts,146,
+ioredis,IOREDIS-011,Not applicable,apps/gateway-e2e/src/gateway/gateway.spec.ts,214,
+ioredis,IOREDIS-012,Not applicable,apps/auth-e2e/src/auth/auth.spec.ts,167,
+ioredis,IOREDIS-012,Not applicable,apps/gateway-e2e/src/gateway/gateway.spec.ts,235,
+ioredis,IOREDIS-016,Passed,apps/auth-e2e/src/auth/auth.spec.ts,146,
+ioredis,IOREDIS-016,Passed,apps/gateway-e2e/src/gateway/gateway.spec.ts,214,
+ioredis,IOREDIS-017,Passed,apps/auth-e2e/src/auth/auth.spec.ts,146,
+ioredis,IOREDIS-017,Passed,apps/gateway-e2e/src/gateway/gateway.spec.ts,214,
+ioredis,IOREDIS-019,Passed,apps/auth-e2e/src/auth/auth.spec.ts,146,
+ioredis,IOREDIS-019,Passed,apps/gateway-e2e/src/gateway/gateway.spec.ts,214,
+pg,PG-011,Open,libs/e2e-utils/src/lib/databases.ts,34,Cannot verify pg#Client sslnegotiation
+pg,PG-014,Open,libs/e2e-utils/src/lib/databases.ts,34,Cannot verify pg#Client ssl
+pg,PG-015,Passed,libs/e2e-utils/src/lib/databases.ts,35,

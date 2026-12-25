@@ -6,8 +6,8 @@ The scan reported no problems. 1,211 of the 13,271 checks stayed open.
 |---|---|
 | Project | [732124645/qiwu-vue-admin](https://github.com/732124645/qiwu-vue-admin) |
 | Commit | [`fb4cf4a`](https://github.com/732124645/qiwu-vue-admin/tree/fb4cf4abbf1cb6ba6bd5a4469c15580cda307e48) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,534 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 882 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 199 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 855 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 226 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 128 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **1,211** | |
@@ -229,7 +229,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/732124645/qiwu-vue-admin.git

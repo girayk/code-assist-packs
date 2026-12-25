@@ -6,8 +6,8 @@ The scan reported no problems. 25 of the 2,922 checks stayed open.
 |---|---|
 | Project | [nestjs/authentication](https://github.com/nestjs/authentication), "Authentication for NestJS: sign-in with passwords, Google and magic links, server-side sessions, JWT bearer tokens, two-factor and API keys." |
 | Commit | [`52b2d7c`](https://github.com/nestjs/authentication/tree/52b2d7c55094270417921f2edf455c96f110a575) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 196 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **25** | |
 
 <details>
@@ -60,10 +61,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `NEST-WS-006` | [tests/authorization-transports.integration.spec.ts:174](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-transports.integration.spec.ts#L174) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
 | 19 | `NEST-WS-006` | [tests/authorization-transports.integration.spec.ts:180](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-transports.integration.spec.ts#L180) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
 | 20 | `NEST-WS-006` | [tests/authorization-transports.integration.spec.ts:187](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-transports.integration.spec.ts#L187) | Unresolved argument of @nestjs/websockets#SubscribeMessage |
-| 21 | `RXJS-008` | [lib/interceptors/authentication-scope.interceptor.ts:34](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/lib/interceptors/authentication-scope.interceptor.ts#L34) | Unresolved argument of rxjs#throwError |
-| 22 | `SUPERTEST-007` | [tests/authorization-tutorial.integration.spec.ts:52](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-tutorial.integration.spec.ts#L52) | Unresolved argument of supertest#default |
+| 21 | `RXJS-008` | [lib/interceptors/authentication-scope.interceptor.ts:34](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/lib/interceptors/authentication-scope.interceptor.ts#L34) | A condition decides whether rxjs#throwError runs |
+| 22 | `SUPERTEST-007` | [tests/authorization-tutorial.integration.spec.ts:52](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-tutorial.integration.spec.ts#L52) | A condition decides whether supertest#default runs |
 | 23 | `SUPERTEST-007` | [tests/authorization-tutorial.integration.spec.ts:252](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-tutorial.integration.spec.ts#L252) | Unresolved argument of supertest#default |
-| 24 | `SUPERTEST-009` | [tests/authorization-tutorial.integration.spec.ts:52](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-tutorial.integration.spec.ts#L52) | Unresolved argument of supertest#default |
+| 24 | `SUPERTEST-009` | [tests/authorization-tutorial.integration.spec.ts:52](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-tutorial.integration.spec.ts#L52) | A condition decides whether supertest#default runs |
 | 25 | `SUPERTEST-009` | [tests/authorization-tutorial.integration.spec.ts:252](https://github.com/nestjs/authentication/blob/52b2d7c55094270417921f2edf455c96f110a575/tests/authorization-tutorial.integration.spec.ts#L252) | Unresolved argument of supertest#default |
 
 </details>
@@ -151,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nestjs/authentication.git

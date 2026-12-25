@@ -6,8 +6,8 @@ The scan reported no problems. 3,525 of the 45,762 checks stayed open.
 |---|---|
 | Project | [vouchington/vouchington](https://github.com/vouchington/vouchington), "A multi-vertical consumer intelligence platform built on human trust signals." |
 | Commit | [`09d0f72`](https://github.com/vouchington/vouchington/tree/09d0f72e52f73c3806b7c5818fb2b4e0386e8cd5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 20,957 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,12 +34,12 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 1,777 | Usually a project-wide gap, listed below, keeps these checks open. |
 | The rendered output cannot be read | 883 | It comes from other components or from a condition. |
-| An export or result cannot be read | 452 | Another function builds it. |
-| A value cannot be read with certainty | 264 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 460 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 238 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 140 | It depends on a condition that the source does not settle. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 25 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| An export or result cannot be read | 1 | Another function builds it. |
 | **Total** | **3,525** | |
 
 The scan also recorded these project-wide gaps:
@@ -207,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vouchington/vouchington.git

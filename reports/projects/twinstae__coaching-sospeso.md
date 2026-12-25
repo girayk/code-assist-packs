@@ -1,26 +1,26 @@
 # twinstae/coaching-sospeso
 
-The scan reported no problems. 73 of the 309 checks stayed open.
+The scan reported no problems. 73 of the 292 checks stayed open.
 
 | | |
 |---|---|
 | Project | [twinstae/coaching-sospeso](https://github.com/twinstae/coaching-sospeso) |
 | Commit | [`3a9d274`](https://github.com/twinstae/coaching-sospeso/tree/3a9d274c257e4f44eea03c962390696010bbb22a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 156 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 309 checks. A check is one rule applied to one place in the code.
+Code Assist made 292 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 156 | The code follows the rule |
 | Open | 73 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 80 | The rule does not concern this place or the installed version |
-| **Total** | **309** | |
+| Not applicable | 63 | The rule does not concern this place or the installed version |
+| **Total** | **292** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 73 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **73** | |
 
 <details>
@@ -54,9 +55,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 12 | `VALIBOT-006` | [src/adapters/payplePaymentApi.ts:49](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/adapters/payplePaymentApi.ts#L49) | Cannot verify valibot#parse ~run |
 | 13 | `VALIBOT-006` | [src/adapters/payplePaymentApi.ts:85](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/adapters/payplePaymentApi.ts#L85) | Cannot verify valibot#parse ~run |
 | 14 | `VALIBOT-006` | [src/adapters/payplePaymentApi.ts:116](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/adapters/payplePaymentApi.ts#L116) | Cannot verify valibot#parse ~run |
-| 15 | `VALIBOT-006` | [src/routing/href.ts:12](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/routing/href.ts#L12) | Cannot verify valibot#parse ~run |
-| 16 | `VALIBOT-006` | [src/routing/parseRouteParams.ts:35](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/routing/parseRouteParams.ts#L35) | Cannot verify valibot#safeParse ~run |
-| 17 | `VALIBOT-006` | [src/routing/parseRouteParams.ts:52](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/routing/parseRouteParams.ts#L52) | Cannot verify valibot#safeParse ~run |
+| 15 | `VALIBOT-006` | [src/routing/href.ts:12](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/routing/href.ts#L12) | A condition decides whether valibot#parse runs |
+| 16 | `VALIBOT-006` | [src/routing/parseRouteParams.ts:35](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/routing/parseRouteParams.ts#L35) | A condition decides whether valibot#safeParse runs |
+| 17 | `VALIBOT-006` | [src/routing/parseRouteParams.ts:52](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/routing/parseRouteParams.ts#L52) | A condition decides whether valibot#safeParse runs |
 | 18 | `VALIBOT-007` | [src/adapters/drizzle/drizzleAccountRepository.ts:16](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/adapters/drizzle/drizzleAccountRepository.ts#L16) | Cannot verify valibot#pipe ~run |
 | 19 | `VALIBOT-007` | [src/adapters/drizzle/drizzlePaymentRepository.ts:14](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/adapters/drizzle/drizzlePaymentRepository.ts#L14) | Cannot verify valibot#pipe ~run |
 | 20 | `VALIBOT-007` | [src/adapters/drizzle/drizzleSospesoRepository.ts:25](https://github.com/twinstae/coaching-sospeso/blob/3a9d274c257e4f44eea03c962390696010bbb22a/src/adapters/drizzle/drizzleSospesoRepository.ts#L25) | Cannot verify valibot#pipe ~run |
@@ -123,8 +124,8 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `valibot` | 1.1.0 | 0 | 48 | 67 | 0 |
-| `drizzle-orm` | 0.44.5 | 0 | 0 | 0 | 61 |
 | `zod` | 4.1.5 | 0 | 46 | 0 | 0 |
+| `drizzle-orm` | 0.44.5 | 0 | 0 | 0 | 44 |
 | `@testing-library/user-event` | 14.6.1 | 0 | 33 | 0 | 0 |
 | `react-hook-form` | 7.62.0 | 0 | 11 | 6 | 0 |
 | `@vitejs/plugin-react` | 5.0.2 | 0 | 0 | 0 | 12 |
@@ -138,10 +139,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.1.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.1.12 | 0 | 0 | 0 | 0 |
 | `vite` | 7.1.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **156** | **73** | **80** |
+| **Total** | | **0** | **156** | **73** | **63** |
 
 <details>
-<summary>Results by rule (50 rules)</summary>
+<summary>Results by rule (49 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -156,7 +157,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 0 | 0 | 6 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 23 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 3 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 17 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 1 | 0 | 0 |
 | [`REACT-017`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53) | 0 | 4 | 0 | 0 |
 | [`REACT-018`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349) | 0 | 6 | 0 | 0 |
@@ -213,7 +213,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/twinstae/coaching-sospeso.git

@@ -1,26 +1,26 @@
 # CybeDefend/cybedefend
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported 6 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [CybeDefend/cybedefend](https://github.com/CybeDefend/cybedefend) |
 | Commit | [`e06565a`](https://github.com/CybeDefend/cybedefend/tree/e06565a838119a74615a4a2ec308bb0fd5654b42) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,092 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 23,182 checks. A check is one rule applied to one place in the code.
+Code Assist made 23,159 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 6 | Code Assist found that the code breaks the rule |
 | Passed | 13,495 | The code follows the rule |
 | Open | 4,922 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4,759 | The rule does not concern this place or the installed version |
-| **Total** | **23,182** | |
+| Not applicable | 4,736 | The rule does not concern this place or the installed version |
+| **Total** | **23,159** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [CybeDefend__cybedefend.csv.gz](CybeDefend__cybedefend.
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 5, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -59,9 +59,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 2,117 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 2,147 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 1,504 | Another function builds it. |
-| A value cannot be read with certainty | 1,287 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,257 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 10 | It comes from other components or from a condition. |
 | The call cannot be followed | 4 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **4,922** | |
@@ -94,7 +94,6 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.15 | 0 | 66 | 0 | 0 |
 | `@nestjs/jwt` | 12.0.5 | 0 | 38 | 0 | 0 |
 | `@nestjs/bullmq` | 12.0.2 | 0 | 9 | 20 | 0 |
-| `i18next` | 26.7.2 | 0 | 0 | 0 | 29 |
 | `date-fns` | 4.4.0 | 0 | 8 | 13 | 0 |
 | `jose` | 6.3.1 | 0 | 17 | 2 | 0 |
 | `fastify` | 5.12.10 | 0 | 4 | 6 | 4 |
@@ -103,6 +102,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `mysql2` | 3.24.6, 3.27.0 | 0 | 6 | 2 | 0 |
 | `nodemailer` | 10.6.7 | 0 | 5 | 1 | 2 |
 | `@vitejs/plugin-react` | 5.2.0 | 0 | 0 | 0 | 7 |
+| `i18next` | 26.7.2 | 0 | 0 | 0 | 6 |
 | `react-dom` | 18.3.1 | 0 | 0 | 0 | 6 |
 | `@nestjs/axios` | 12.0.2 | 0 | 0 | 5 | 0 |
 | `@nestjs/schedule` | 12.0.4 | 0 | 0 | 4 | 0 |
@@ -113,10 +113,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/microservices` | 12.5.1, 12.7.2 | 0 | 0 | 0 | 0 |
 | `@nestjs/platform-fastify` | 12.7.2 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **13,495** | **4,922** | **4,759** |
+| **Total** | | **6** | **13,495** | **4,922** | **4,736** |
 
 <details>
-<summary>Results by rule (205 rules)</summary>
+<summary>Results by rule (204 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -156,8 +156,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`FASTIFY-021`](https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L680-L684) | 0 | 0 | 2 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 20 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 7 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 0 | 0 | 4 |
 | [`IOREDIS-004`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90) | 0 | 0 | 0 | 5 |
 | [`IOREDIS-008`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Pipeline.ts#L255-L274) | 0 | 0 | 0 | 3 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 0 | 15 |
@@ -343,7 +342,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CybeDefend/cybedefend.git

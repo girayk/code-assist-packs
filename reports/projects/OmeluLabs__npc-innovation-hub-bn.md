@@ -6,8 +6,8 @@ The scan reported no problems. 190 of the 2,090 checks stayed open.
 |---|---|
 | Project | [OmeluLabs/npc-innovation-hub-bn](https://github.com/OmeluLabs/npc-innovation-hub-bn), "NPC Innovation Hub branding System API" |
 | Commit | [`e90d985`](https://github.com/OmeluLabs/npc-innovation-hub-bn/tree/e90d9856780fe6a61fb66522829e73f11921be8e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 189 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 190 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 176 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **190** | |
 
 <details>
@@ -212,20 +213,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 170 | `MULTER-009` | [src/routes/project.routes.ts:36](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/routes/project.routes.ts#L36) | Cannot verify multer#default fileFilter |
 | 171 | `MULTER-009` | [src/routes/resource.routes.ts:40](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/routes/resource.routes.ts#L40) | Cannot verify multer#default fileFilter |
 | 172 | `MULTER-009` | [src/utils/multerConfig.ts:41](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/multerConfig.ts#L41) | Cannot verify multer#default fileFilter |
-| 173 | `NODEMAILER-002` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | Unresolved argument of nodemailer#default.createTransport |
-| 174 | `NODEMAILER-002` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | Unresolved argument of nodemailer#default.createTransport |
-| 175 | `NODEMAILER-003` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 176 | `NODEMAILER-003` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 177 | `NODEMAILER-004` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 178 | `NODEMAILER-004` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 179 | `NODEMAILER-007` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | Cannot verify nodemailer#default.createTransport pool |
-| 180 | `NODEMAILER-007` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | Cannot verify nodemailer#default.createTransport pool |
-| 181 | `NODEMAILER-008` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 182 | `NODEMAILER-008` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 183 | `NODEMAILER-009` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | Cannot verify nodemailer#default.createTransport secure |
-| 184 | `NODEMAILER-009` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | Cannot verify nodemailer#default.createTransport secure |
-| 185 | `NODEMAILER-010` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | Cannot verify nodemailer#default.createTransport tls |
-| 186 | `NODEMAILER-010` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | Cannot verify nodemailer#default.createTransport tls |
+| 173 | `NODEMAILER-002` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | A condition decides whether nodemailer#default.createTransport runs |
+| 174 | `NODEMAILER-002` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | A condition decides whether nodemailer#default.createTransport runs |
+| 175 | `NODEMAILER-003` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | A condition decides whether nodemailer#default.createTransport runs |
+| 176 | `NODEMAILER-003` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | A condition decides whether nodemailer#default.createTransport runs |
+| 177 | `NODEMAILER-004` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | A condition decides whether nodemailer#default.createTransport runs |
+| 178 | `NODEMAILER-004` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | A condition decides whether nodemailer#default.createTransport runs |
+| 179 | `NODEMAILER-007` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | A condition decides whether nodemailer#default.createTransport runs |
+| 180 | `NODEMAILER-007` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | A condition decides whether nodemailer#default.createTransport runs |
+| 181 | `NODEMAILER-008` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | A condition decides whether nodemailer#default.createTransport runs |
+| 182 | `NODEMAILER-008` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | A condition decides whether nodemailer#default.createTransport runs |
+| 183 | `NODEMAILER-009` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | A condition decides whether nodemailer#default.createTransport runs |
+| 184 | `NODEMAILER-009` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | A condition decides whether nodemailer#default.createTransport runs |
+| 185 | `NODEMAILER-010` | [src/utils/email.utils.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L37) | A condition decides whether nodemailer#default.createTransport runs |
+| 186 | `NODEMAILER-010` | [src/utils/email.utils.ts:59](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/utils/email.utils.ts#L59) | A condition decides whether nodemailer#default.createTransport runs |
 | 187 | `SEQUELIZE-005` | [src/config/database.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/config/database.ts#L37) | Cannot verify sequelize#Sequelize operatorsAliases |
 | 188 | `SEQUELIZE-009` | [src/config/database.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/config/database.ts#L37) | Cannot verify sequelize#Sequelize dialect |
 | 189 | `SEQUELIZE-010` | [src/config/database.ts:37](https://github.com/OmeluLabs/npc-innovation-hub-bn/blob/e90d9856780fe6a61fb66522829e73f11921be8e/src/config/database.ts#L37) | Cannot verify sequelize#Sequelize timezone |
@@ -344,7 +345,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/OmeluLabs/npc-innovation-hub-bn.git

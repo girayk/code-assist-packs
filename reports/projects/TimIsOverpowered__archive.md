@@ -6,8 +6,8 @@ The scan reported no problems. 270 of the 606 checks stayed open.
 |---|---|
 | Project | [TimIsOverpowered/archive](https://github.com/TimIsOverpowered/archive) |
 | Commit | [`7beed99`](https://github.com/TimIsOverpowered/archive/tree/7beed991b753961bed98705271692e8c0608f22a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 278 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 264 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 257 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 13 | It is added in a way that the source does not show completely. |
 | **Total** | **270** | |
 
 <details>
@@ -297,19 +297,19 @@ The following table groups the open checks by the reason that Code Assist record
 | 254 | `PG-019` | [scripts/migrate-streamer.ts:962](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/scripts/migrate-streamer.ts#L962) | Unresolved argument of pg#default.Pool |
 | 255 | `PG-022` | [scripts/migrate-streamer.ts:1018](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/scripts/migrate-streamer.ts#L1018) | pg#default.Pool.end may run after the instance was ended |
 | 256 | `PG-023` | [scripts/migrate-streamer.ts:822](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/scripts/migrate-streamer.ts#L822) | pg#default.Pool.release may run after the instance was ended |
-| 257 | `PINO-001` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | Cannot verify pino#default prettyPrint |
+| 257 | `PINO-001` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | A condition decides whether pino#default runs |
 | 258 | `PINO-001` | [src/utils/logger.ts:79](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L79) | Cannot verify pino#default prettyPrint |
-| 259 | `PINO-002` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | Cannot verify pino#default customLevels |
+| 259 | `PINO-002` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | A condition decides whether pino#default runs |
 | 260 | `PINO-002` | [src/utils/logger.ts:79](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L79) | Cannot verify pino#default customLevels |
-| 261 | `PINO-003` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | Cannot verify pino#default transport |
+| 261 | `PINO-003` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | A condition decides whether pino#default runs |
 | 262 | `PINO-003` | [src/utils/logger.ts:79](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L79) | Cannot verify pino#default transport |
-| 263 | `PINO-007` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | Cannot verify pino#default transport.targets |
+| 263 | `PINO-007` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | A condition decides whether pino#default runs |
 | 264 | `PINO-007` | [src/utils/logger.ts:79](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L79) | Cannot verify pino#default transport.targets |
-| 265 | `PINO-009` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | Cannot verify pino#default mixin |
+| 265 | `PINO-009` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | A condition decides whether pino#default runs |
 | 266 | `PINO-009` | [src/utils/logger.ts:79](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L79) | Cannot verify pino#default mixin |
-| 267 | `PINO-010` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | Cannot verify pino#default levelComparison |
+| 267 | `PINO-010` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | A condition decides whether pino#default runs |
 | 268 | `PINO-010` | [src/utils/logger.ts:79](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L79) | Cannot verify pino#default levelComparison |
-| 269 | `PINO-011` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | Cannot verify pino#default redact.paths |
+| 269 | `PINO-011` | [src/utils/logger.ts:66](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L66) | A condition decides whether pino#default runs |
 | 270 | `PINO-011` | [src/utils/logger.ts:79](https://github.com/TimIsOverpowered/archive/blob/7beed991b753961bed98705271692e8c0608f22a/src/utils/logger.ts#L79) | Cannot verify pino#default redact.paths |
 
 </details>
@@ -395,7 +395,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/TimIsOverpowered/archive.git

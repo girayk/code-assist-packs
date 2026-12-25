@@ -1,0 +1,2 @@
+rule,repository,commit,file,line,version,severity,verdict,how,reason
+RESEND-002,midday-ai/midday,51587319f26a0ffaa9dfccab1920373cb65689b7,apps/api/src/trpc/routers/api-keys.ts,35,6.9.4,warning,unclear,read,"not awaited on purpose, as the comment says; a failed send stays unnoticed"

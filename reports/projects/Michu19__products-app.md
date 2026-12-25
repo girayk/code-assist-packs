@@ -1,13 +1,13 @@
 # Michu19/products-app
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [Michu19/products-app](https://github.com/Michu19/products-app) |
 | Commit | [`af84951`](https://github.com/Michu19/products-app/tree/af849512781d9c52023e8b47b8860493ae9f5502) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 34 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [Michu19__products-app.csv](Michu19__products-app.csv).
 | Rule | `TLUE-009` ([source](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L43-L104)) |
 | Severity | Warning |
 | Library | `@testing-library/user-event` 14.6.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Direct user-event APIs return a Promise, so an unawaited statement drops the interaction result and any rejection.
 
@@ -142,7 +142,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Michu19/products-app.git

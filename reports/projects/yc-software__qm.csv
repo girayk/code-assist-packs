@@ -9,30 +9,30 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,199,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,212,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,235,Cannot verify @aws-sdk/client-s3#UploadPartCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,282,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,282,A condition decides whether @aws-sdk/client-s3#CompleteMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,345,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,370,Cannot verify @aws-sdk/client-s3#ListMultipartUploadsCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/direct-file-upload.ts,411,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,190,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,192,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,204,Cannot verify @aws-sdk/client-s3#UploadPartCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,204,A condition decides whether @aws-sdk/client-s3#UploadPartCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,220,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,232,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,232,A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,245,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,262,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,271,Cannot verify @aws-sdk/client-s3#ListMultipartUploadsCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/files/durable-byte-store.ts,291,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,214,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,214,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,218,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,226,Cannot verify @aws-sdk/client-s3#UploadPartCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,245,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,256,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,245,A condition decides whether @aws-sdk/client-s3#CompleteMultipartUploadCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,256,A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,269,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,280,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,294,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,303,Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,312,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,src/sandbox/aws-sandbox.ts,414,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,src/persistence/blob-transfer.ts,312,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,src/sandbox/aws-sandbox.ts,414,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,src/sandbox/home-snapshot.ts,134,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/sandbox/home-snapshot.ts,140,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/sandbox/home-snapshot.ts,151,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Bucket
@@ -52,27 +52,27 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/direct-file-upload.ts,199,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/direct-file-upload.ts,212,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/direct-file-upload.ts,235,Cannot verify @aws-sdk/client-s3#UploadPartCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/files/direct-file-upload.ts,282,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/direct-file-upload.ts,282,A condition decides whether @aws-sdk/client-s3#CompleteMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/direct-file-upload.ts,345,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/direct-file-upload.ts,411,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,190,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,192,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,204,Cannot verify @aws-sdk/client-s3#UploadPartCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,204,A condition decides whether @aws-sdk/client-s3#UploadPartCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,220,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,232,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,232,A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,245,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,262,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/files/durable-byte-store.ts,291,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,214,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,214,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,218,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,226,Cannot verify @aws-sdk/client-s3#UploadPartCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,245,Cannot verify @aws-sdk/client-s3#CompleteMultipartUploadCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,256,Cannot verify @aws-sdk/client-s3#AbortMultipartUploadCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,245,A condition decides whether @aws-sdk/client-s3#CompleteMultipartUploadCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,256,A condition decides whether @aws-sdk/client-s3#AbortMultipartUploadCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,269,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,280,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,294,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,312,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,src/sandbox/aws-sandbox.ts,414,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,src/persistence/blob-transfer.ts,312,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,src/sandbox/aws-sandbox.ts,414,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,src/sandbox/home-snapshot.ts,134,Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/sandbox/home-snapshot.ts,140,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/sandbox/home-snapshot.ts,151,Cannot verify @aws-sdk/client-s3#CreateMultipartUploadCommand Key
@@ -92,20 +92,20 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-006,Passed,test/render-app-storage.test.ts,151,
 @aws-sdk/client-s3,AWS-S3-006,Passed,test/render-minio-scripts.test.ts,164,
 @aws-sdk/client-s3,AWS-S3-007,Passed,scripts/aws-litestream-smoke.ts,36,
-@aws-sdk/client-s3,AWS-S3-007,Open,src/deploy/aws-deploy-provider.ts,148,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,src/deploy/aws-deploy-provider.ts,148,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,src/files/direct-file-upload.ts,71,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
 @aws-sdk/client-s3,AWS-S3-007,Passed,src/persistence/s3.ts,17,
 @aws-sdk/client-s3,AWS-S3-007,Passed,test/render-app-storage.test.ts,134,
 @aws-sdk/client-s3,AWS-S3-007,Passed,test/render-minio-scripts.test.ts,164,
 @aws-sdk/client-s3,AWS-S3-007,Passed,test/support/snapshot-stores.ts,19,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,scripts/aws-litestream-smoke.ts,36,
-@aws-sdk/client-s3,AWS-S3-008,Open,src/deploy/aws-deploy-provider.ts,148,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,src/deploy/aws-deploy-provider.ts,148,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,src/files/direct-file-upload.ts,71,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,src/persistence/s3.ts,17,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,test/render-app-storage.test.ts,134,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,test/render-minio-scripts.test.ts,164,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,test/support/snapshot-stores.ts,19,
-date-fns,DATEFNS-010,Open,plugins/web-ui/src/cron-format.ts,88,Unresolved argument of date-fns#addDays
+date-fns,DATEFNS-010,Open,plugins/web-ui/src/cron-format.ts,88,A condition decides whether date-fns#addDays runs
 date-fns,DATEFNS-010,Open,plugins/web-ui/src/cron-format.ts,98,Unresolved argument of date-fns#addDays
 fastify,FASTIFY-003,Passed,src/api/server.ts,565,
 fastify,FASTIFY-004,Open,src/api/server.ts,614,Cannot verify fastify#default handler
@@ -126,30 +126,30 @@ jose,JOSE-003,Open,plugins/portal/src/trusted-admin.ts,24,Unresolved argument of
 jose,JOSE-003,Open,src/auth/signed-token.ts,19,Unresolved argument of jose#CompactSign
 jose,JOSE-003,Open,test/signed-token.test.ts,35,Unresolved argument of jose#CompactSign
 jose,JOSE-004,Open,plugins/portal/src/desktop-login.ts,155,Unresolved argument of jose#CompactEncrypt
-jose,JOSE-005,Open,src/connectors/oauth.ts,188,Unresolved argument of jose#decodeJwt
+jose,JOSE-005,Open,src/connectors/oauth.ts,188,A condition decides whether jose#decodeJwt runs
 jose,JOSE-006,Open,plugins/auth/test/flow.test.ts,89,Cannot verify jose#createLocalJWKSet keys
 jose,JOSE-006,Open,plugins/auth/test/password-flow.test.ts,83,Cannot verify jose#createLocalJWKSet keys
 jose,JOSE-006,Passed,test/teams-surface.test.ts,60,
-jose,JOSE-007,Open,plugins/portal/src/oidc.ts,132,Cannot verify jose#createRemoteJWKSet timeoutDuration
-jose,JOSE-007,Open,plugins/portal/src/oidc.ts,136,Cannot verify jose#createRemoteJWKSet timeoutDuration
+jose,JOSE-007,Open,plugins/portal/src/oidc.ts,132,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-007,Open,plugins/portal/src/oidc.ts,136,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-007,Not applicable,src/connectors/gmail-push.ts,9,
 jose,JOSE-007,Not applicable,src/surfaces/teams/inbound.ts,69,
 jose,JOSE-008,Passed,plugins/auth/src/keys.ts,15,
 jose,JOSE-008,Passed,src/auth/signed-token.ts,72,
-jose,JOSE-009,Open,plugins/portal/src/oidc.ts,132,Unresolved argument of jose#createRemoteJWKSet
-jose,JOSE-009,Open,plugins/portal/src/oidc.ts,136,Unresolved argument of jose#createRemoteJWKSet
+jose,JOSE-009,Open,plugins/portal/src/oidc.ts,132,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-009,Open,plugins/portal/src/oidc.ts,136,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-009,Passed,src/connectors/gmail-push.ts,9,
 jose,JOSE-009,Passed,src/surfaces/teams/inbound.ts,69,
 jose,JOSE-010,Not applicable,plugins/auth/src/keys.ts,16,
 jose,JOSE-011,Passed,desktop/installation.mjs,33,
 jose,JOSE-011,Open,plugins/auth/src/tokens.ts,79,Unresolved argument of jose#SignJWT
 jose,JOSE-011,Passed,plugins/auth/src/tokens.ts,217,
-jose,JOSE-011,Open,plugins/portal/test/app-only.test.ts,27,Unresolved argument of jose#SignJWT
+jose,JOSE-011,Open,plugins/portal/test/app-only.test.ts,27,A condition decides whether jose#SignJWT runs
 jose,JOSE-011,Passed,plugins/portal/test/oidc.test.ts,126,
 jose,JOSE-011,Passed,plugins/portal/test/oidc.test.ts,149,
 jose,JOSE-011,Passed,plugins/portal/test/oidc.test.ts,163,
-jose,JOSE-011,Open,plugins/portal/test/tenant-choice.test.ts,58,Unresolved argument of jose#SignJWT
-jose,JOSE-011,Open,plugins/portal/test/trusted-entry-routes.test.ts,44,Unresolved argument of jose#SignJWT
+jose,JOSE-011,Open,plugins/portal/test/tenant-choice.test.ts,58,A condition decides whether jose#SignJWT runs
+jose,JOSE-011,Open,plugins/portal/test/trusted-entry-routes.test.ts,44,A condition decides whether jose#SignJWT runs
 jose,JOSE-011,Passed,test/desktop-calls.test.ts,190,
 jose,JOSE-011,Passed,test/teams-surface.test.ts,62,
 jose,JOSE-012,Passed,desktop/installation.mjs,34,
@@ -1931,11 +1931,11 @@ pg-boss,PGBOSS-001,Passed,src/cron/job-queue.ts,36,
 pg-boss,PGBOSS-002,Passed,src/cron/job-queue.ts,162,
 pg-boss,PGBOSS-002,Passed,src/slack/delivery-jobs.ts,80,
 pg-boss,PGBOSS-002,Passed,src/slack/delivery-jobs.ts,151,
-pg-boss,PGBOSS-003,Open,src/cron/job-queue.ts,123,Unresolved argument of pg-boss#PgBoss
+pg-boss,PGBOSS-003,Open,src/cron/job-queue.ts,123,A condition decides whether pg-boss#PgBoss runs
 pg-boss,PGBOSS-003,Passed,src/cron/job-queue.ts,128,
 pg-boss,PGBOSS-003,Passed,src/slack/delivery-jobs.ts,132,
 pg-boss,PGBOSS-003,Passed,src/slack/delivery-jobs.ts,148,
-pg-boss,PGBOSS-004,Open,src/cron/job-queue.ts,122,Unresolved argument of pg-boss#PgBoss
+pg-boss,PGBOSS-004,Open,src/cron/job-queue.ts,122,A condition decides whether pg-boss#PgBoss runs
 pg-boss,PGBOSS-004,Passed,src/slack/delivery-jobs.ts,131,
 pg-boss,PGBOSS-005,Open,src/cron/job-queue.ts,152,Unresolved argument of pg-boss#PgBoss
 pg-boss,PGBOSS-006,Passed,package.json,1,

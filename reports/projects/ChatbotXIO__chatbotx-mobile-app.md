@@ -1,26 +1,26 @@
 # ChatbotXIO/chatbotx-mobile-app
 
-The scan reported no problems. 53 of the 597 checks stayed open.
+The scan reported no problems. 53 of the 596 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ChatbotXIO/chatbotx-mobile-app](https://github.com/ChatbotXIO/chatbotx-mobile-app) |
 | Commit | [`950c220`](https://github.com/ChatbotXIO/chatbotx-mobile-app/tree/950c220ff0d0c7206683890e28830af94907ced1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 373 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 597 checks. A check is one rule applied to one place in the code.
+Code Assist made 596 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 461 | The code follows the rule |
 | Open | 53 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 83 | The rule does not concern this place or the installed version |
-| **Total** | **597** | |
+| Not applicable | 82 | The rule does not concern this place or the installed version |
+| **Total** | **596** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -107,17 +107,16 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-i18next` | 17.1.11 | 0 | 0 | 0 | 79 |
 | `openapi-fetch` | 0.17.0 | 0 | 60 | 0 | 1 |
 | `zustand` | 5.1.0 | 0 | 17 | 0 | 0 |
-| `i18next` | 26.7.1 | 0 | 0 | 0 | 3 |
-| **Total** | | **0** | **461** | **53** | **83** |
+| `i18next` | 26.7.1 | 0 | 0 | 0 | 2 |
+| **Total** | | **0** | **461** | **53** | **82** |
 
 <details>
-<summary>Results by rule (37 rules)</summary>
+<summary>Results by rule (36 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 1 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 1 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 1 |
 | [`OPENAPI-FETCH-004`](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L281-L312) | 0 | 56 | 0 | 0 |
 | [`OPENAPI-FETCH-005`](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L37) | 0 | 1 | 0 | 0 |
 | [`OPENAPI-FETCH-006`](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L37) | 0 | 0 | 0 | 1 |
@@ -169,7 +168,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ChatbotXIO/chatbotx-mobile-app.git

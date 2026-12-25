@@ -1,13 +1,13 @@
 # hectorm/capek
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 127 of the 1,291 checks stayed open.
 
 | | |
 |---|---|
 | Project | [hectorm/capek](https://github.com/hectorm/capek), "Conversational AI platform" |
 | Commit | [`6296dfd`](https://github.com/hectorm/capek/tree/6296dfd2c2a8c0472224b9483ec57df5d46bb723) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 315 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 1,291 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,158 | The code follows the rule |
-| Open | 125 | The source does not show enough to decide, so nothing is reported |
+| Open | 127 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6 | The rule does not concern this place or the installed version |
 | **Total** | **1,291** | |
 
@@ -26,162 +26,148 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [hectorm__capek.csv](hectorm__capek.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 125 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **125** | |
+| A module or registration cannot be read | 84 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **127** | |
 
 <details>
-<summary>All 125 open checks</summary>
+<summary>All 127 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `JOSE-007` | [features/core/server/lib/authn/oidc.ts:399](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/authn/oidc.ts#L399) | Cannot verify jose#createRemoteJWKSet timeoutDuration |
-| 2 | `JOSE-009` | [features/core/server/lib/authn/oidc.ts:399](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/authn/oidc.ts#L399) | Unresolved argument of jose#createRemoteJWKSet |
+| 1 | `JOSE-007` | [features/core/server/lib/authn/oidc.ts:399](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/authn/oidc.ts#L399) | A condition decides whether jose#createRemoteJWKSet runs |
+| 2 | `JOSE-009` | [features/core/server/lib/authn/oidc.ts:399](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/authn/oidc.ts#L399) | A condition decides whether jose#createRemoteJWKSet runs |
 | 3 | `KYSELY-002` | [features/core/server/lib/database/index.ts:122](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/index.ts#L122) | Cannot verify kysely#Kysely dialect |
 | 4 | `KYSELY-003` | [features/connectors/server/lib/connections.ts:43](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/connections.ts#L43) | Unresolved argument of kysely#sql.raw |
 | 5 | `KYSELY-003` | [features/connectors/server/trpc/routers/connection.ts:37](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/trpc/routers/connection.ts#L37) | Unresolved argument of kysely#sql.raw |
 | 6 | `KYSELY-003` | [features/core/server/lib/authz/resources.ts:94](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/authz/resources.ts#L94) | Unresolved argument of kysely#sql.raw |
 | 7 | `KYSELY-003` | [features/core/server/lib/authz/resources.ts:109](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/authz/resources.ts#L109) | Unresolved argument of kysely#sql.raw |
-| 8 | `KYSELY-003` | [features/core/server/lib/database/pagination.ts:43](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/pagination.ts#L43) | Unresolved argument of kysely#sql.raw |
-| 9 | `KYSELY-003` | [features/core/server/lib/database/schema.ts:12](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/schema.ts#L12) | Unresolved argument of kysely#sql.raw |
-| 10 | `KYSELY-003` | [features/core/server/lib/database/schema.ts:12](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/schema.ts#L12) | Unresolved argument of kysely#sql.raw |
-| 11 | `KYSELY-003` | [features/core/server/lib/database/security.ts:640](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/security.ts#L640) | Unresolved argument of kysely#sql.raw |
+| 8 | `KYSELY-003` | [features/core/server/lib/database/pagination.ts:43](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/pagination.ts#L43) | A condition decides whether kysely#sql.raw runs |
+| 9 | `KYSELY-003` | [features/core/server/lib/database/schema.ts:12](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/schema.ts#L12) | A condition decides whether kysely#sql.raw runs |
+| 10 | `KYSELY-003` | [features/core/server/lib/database/schema.ts:12](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/schema.ts#L12) | A condition decides whether kysely#sql.raw runs |
+| 11 | `KYSELY-003` | [features/core/server/lib/database/security.ts:640](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/security.ts#L640) | A condition decides whether kysely#sql.raw runs |
 | 12 | `KYSELY-003` | [features/core/server/lib/database/security.ts:670](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/database/security.ts#L670) | Unresolved argument of kysely#sql.raw |
 | 13 | `KYSELY-003` | [features/core/tests/unit/rls.test.ts:215](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/rls.test.ts#L215) | Unresolved argument of kysely#sql.raw |
 | 14 | `KYSELY-003` | [features/core/tests/unit/rls.test.ts:219](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/rls.test.ts#L219) | Unresolved argument of kysely#sql.raw |
 | 15 | `KYSELY-003` | [features/core/tests/unit/rls.test.ts:230](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/rls.test.ts#L230) | Unresolved argument of kysely#sql.raw |
 | 16 | `NUXT-002` | [features/core/app/composables/payload-data.ts:16](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/app/composables/payload-data.ts#L16) | Unresolved argument of nuxt/app#useAsyncData |
 | 17 | `NUXT-012` | [features/core/app/composables/collection-layout.ts:9](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/app/composables/collection-layout.ts#L9) | Unresolved argument of nuxt/app#useCookie |
-| 18 | `PG-001` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | Unresolved argument of pg#default.Client |
-| 19 | `PG-001` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | Unresolved argument of pg#default.Client |
+| 18 | `PG-001` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | A condition decides whether pg#default.Client runs |
+| 19 | `PG-001` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | A condition decides whether pg#default.Client runs |
 | 20 | `PG-002` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Unresolved argument of pg#default.Pool |
-| 21 | `PG-004` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | Unresolved argument of pg#default.Client |
-| 22 | `PG-004` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | Unresolved argument of pg#default.Client |
+| 21 | `PG-004` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | A condition decides whether pg#default.Client runs |
+| 22 | `PG-004` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | A condition decides whether pg#default.Client runs |
 | 23 | `PG-004` | [features/connectors/server/lib/sql/drivers/postgres.ts:104](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L104) | Unresolved condition argument of pg#default.Client |
 | 24 | `PG-005` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Unresolved argument of pg#default.Pool |
-| 25 | `PG-006` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | Unresolved argument of pg#default.Client |
-| 26 | `PG-006` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | Unresolved argument of pg#default.Client |
+| 25 | `PG-006` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | A condition decides whether pg#default.Client runs |
+| 26 | `PG-006` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | A condition decides whether pg#default.Client runs |
 | 27 | `PG-006` | [features/connectors/server/lib/sql/drivers/postgres.ts:104](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L104) | Unresolved argument of pg#default.Client |
 | 28 | `PG-006` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Unresolved argument of pg#default.Pool |
-| 29 | `PG-008` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | Cannot verify pg#default.Client text |
-| 30 | `PG-008` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | Cannot verify pg#default.Client text |
-| 31 | `PG-008` | [features/connectors/server/lib/sql/drivers/postgres.ts:104](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L104) | Cannot verify pg#default.Client text |
-| 32 | `PG-008` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Cannot verify pg#default.Pool text |
-| 33 | `PG-008` | [features/core/tests/unit/helpers/postgres.ts:38](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L38) | Cannot verify pg#default.Pool text |
-| 34 | `PG-008` | [features/core/tests/unit/helpers/postgres.ts:39](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L39) | Cannot verify pg#default.Pool text |
-| 35 | `PG-010` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | Unresolved argument of pg#default.Client |
-| 36 | `PG-010` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | Unresolved argument of pg#default.Client |
-| 37 | `PG-010` | [features/connectors/server/lib/sql/drivers/postgres.ts:104](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L104) | Unresolved condition argument of pg#default.Client |
-| 38 | `PG-010` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Unresolved argument of pg#default.Pool |
-| 39 | `PG-010` | [features/core/tests/unit/helpers/postgres.ts:38](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L38) | Unresolved condition argument of pg#default.Pool |
-| 40 | `PG-010` | [features/core/tests/unit/helpers/postgres.ts:39](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L39) | Unresolved condition argument of pg#default.Pool |
-| 41 | `PG-011` | [features/connectors/server/lib/sql/drivers/postgres.ts:46](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L46) | Cannot verify pg#default.Client sslnegotiation |
-| 42 | `PG-011` | [features/connectors/server/lib/sql/drivers/postgres.ts:50](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L50) | Cannot verify pg#default.Client sslnegotiation |
-| 43 | `PG-014` | [features/connectors/server/lib/sql/drivers/postgres.ts:50](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L50) | Cannot verify pg#default.Client ssl |
-| 44 | `PG-019` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Unresolved argument of pg#default.Pool |
-| 45 | `PINO-001` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default prettyPrint |
-| 46 | `PINO-002` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default customLevels |
-| 47 | `PINO-003` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default transport |
-| 48 | `PINO-007` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default transport.targets |
-| 49 | `PINO-009` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default mixin |
-| 50 | `PINO-010` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default levelComparison |
-| 51 | `PINO-011` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default redact.paths |
-| 52 | `TRPC-009` | [features/core/server/trpc/init.ts:24](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L24) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 53 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:47](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 54 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:107](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L107) | Cannot verify @trpc/server#TRPCError code |
-| 55 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:139](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L139) | Cannot verify @trpc/server#TRPCError code |
-| 56 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:479](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L479) | Cannot verify @trpc/server#TRPCError code |
-| 57 | `TRPC-010` | [features/ai/server/trpc/routers/chat-session.ts:172](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L172) | Cannot verify @trpc/server#TRPCError code |
-| 58 | `TRPC-010` | [features/ai/server/trpc/routers/chat-session.ts:297](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L297) | Cannot verify @trpc/server#TRPCError code |
-| 59 | `TRPC-010` | [features/ai/server/trpc/routers/llm-provider.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/llm-provider.ts#L210) | Cannot verify @trpc/server#TRPCError code |
-| 60 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:109](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L109) | Cannot verify @trpc/server#TRPCError code |
-| 61 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:117](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L117) | Cannot verify @trpc/server#TRPCError code |
-| 62 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:197](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L197) | Cannot verify @trpc/server#TRPCError code |
-| 63 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:205](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L205) | Cannot verify @trpc/server#TRPCError code |
-| 64 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:235](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L235) | Cannot verify @trpc/server#TRPCError code |
-| 65 | `TRPC-010` | [features/connectors/server/lib/sql/index.ts:53](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L53) | Cannot verify @trpc/server#TRPCError code |
-| 66 | `TRPC-010` | [features/connectors/server/lib/sql/index.ts:60](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L60) | Cannot verify @trpc/server#TRPCError code |
-| 67 | `TRPC-010` | [features/connectors/server/trpc/routers/connection.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/trpc/routers/connection.ts#L49) | Cannot verify @trpc/server#TRPCError code |
-| 68 | `TRPC-010` | [features/core/server/trpc/access.ts:90](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/access.ts#L90) | Cannot verify @trpc/server#TRPCError code |
-| 69 | `TRPC-010` | [features/core/server/trpc/init.ts:94](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L94) | Cannot verify @trpc/server#TRPCError code |
-| 70 | `TRPC-010` | [features/core/server/trpc/routers/group.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L210) | Cannot verify @trpc/server#TRPCError code |
-| 71 | `TRPC-010` | [features/core/server/trpc/routers/group.ts:266](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L266) | Cannot verify @trpc/server#TRPCError code |
-| 72 | `TRPC-010` | [features/core/server/trpc/routers/settings.ts:103](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/settings.ts#L103) | Cannot verify @trpc/server#TRPCError code |
-| 73 | `TRPC-010` | [features/core/server/trpc/routers/user.ts:292](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L292) | Cannot verify @trpc/server#TRPCError code |
-| 74 | `TRPC-010` | [features/core/server/trpc/routers/user.ts:366](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L366) | Cannot verify @trpc/server#TRPCError code |
-| 75 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:47](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L47) | Cannot verify @trpc/server#TRPCError code |
-| 76 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:107](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L107) | Cannot verify @trpc/server#TRPCError code |
-| 77 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:139](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L139) | Cannot verify @trpc/server#TRPCError code |
-| 78 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:479](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L479) | Cannot verify @trpc/server#TRPCError code |
-| 79 | `TRPC-011` | [features/ai/server/trpc/routers/chat-session.ts:172](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L172) | Cannot verify @trpc/server#TRPCError code |
-| 80 | `TRPC-011` | [features/ai/server/trpc/routers/chat-session.ts:297](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L297) | Cannot verify @trpc/server#TRPCError code |
-| 81 | `TRPC-011` | [features/ai/server/trpc/routers/llm-provider.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/llm-provider.ts#L210) | Cannot verify @trpc/server#TRPCError code |
-| 82 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:109](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L109) | Cannot verify @trpc/server#TRPCError code |
-| 83 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:117](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L117) | Cannot verify @trpc/server#TRPCError code |
-| 84 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:197](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L197) | Cannot verify @trpc/server#TRPCError code |
-| 85 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:205](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L205) | Cannot verify @trpc/server#TRPCError code |
-| 86 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:235](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L235) | Cannot verify @trpc/server#TRPCError code |
-| 87 | `TRPC-011` | [features/connectors/server/lib/sql/index.ts:53](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L53) | Cannot verify @trpc/server#TRPCError code |
-| 88 | `TRPC-011` | [features/connectors/server/lib/sql/index.ts:60](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L60) | Cannot verify @trpc/server#TRPCError code |
-| 89 | `TRPC-011` | [features/connectors/server/trpc/routers/connection.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/trpc/routers/connection.ts#L49) | Cannot verify @trpc/server#TRPCError code |
-| 90 | `TRPC-011` | [features/core/server/trpc/access.ts:90](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/access.ts#L90) | Cannot verify @trpc/server#TRPCError code |
-| 91 | `TRPC-011` | [features/core/server/trpc/init.ts:94](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L94) | Cannot verify @trpc/server#TRPCError code |
-| 92 | `TRPC-011` | [features/core/server/trpc/routers/group.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L210) | Cannot verify @trpc/server#TRPCError code |
-| 93 | `TRPC-011` | [features/core/server/trpc/routers/group.ts:266](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L266) | Cannot verify @trpc/server#TRPCError code |
-| 94 | `TRPC-011` | [features/core/server/trpc/routers/settings.ts:103](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/settings.ts#L103) | Cannot verify @trpc/server#TRPCError code |
-| 95 | `TRPC-011` | [features/core/server/trpc/routers/user.ts:292](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L292) | Cannot verify @trpc/server#TRPCError code |
-| 96 | `TRPC-011` | [features/core/server/trpc/routers/user.ts:366](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L366) | Cannot verify @trpc/server#TRPCError code |
-| 97 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:47](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L47) | Unresolved argument of @trpc/server#TRPCError |
-| 98 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:107](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L107) | Unresolved argument of @trpc/server#TRPCError |
-| 99 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:139](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L139) | Unresolved argument of @trpc/server#TRPCError |
-| 100 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:479](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L479) | Unresolved argument of @trpc/server#TRPCError |
-| 101 | `TRPC-012` | [features/ai/server/trpc/routers/chat-session.ts:172](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L172) | Unresolved argument of @trpc/server#TRPCError |
-| 102 | `TRPC-012` | [features/ai/server/trpc/routers/chat-session.ts:297](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L297) | Unresolved argument of @trpc/server#TRPCError |
-| 103 | `TRPC-012` | [features/ai/server/trpc/routers/llm-provider.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/llm-provider.ts#L210) | Unresolved argument of @trpc/server#TRPCError |
-| 104 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:109](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L109) | Unresolved argument of @trpc/server#TRPCError |
-| 105 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:117](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L117) | Unresolved argument of @trpc/server#TRPCError |
-| 106 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:197](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L197) | Unresolved argument of @trpc/server#TRPCError |
-| 107 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:205](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L205) | Unresolved argument of @trpc/server#TRPCError |
-| 108 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:235](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L235) | Unresolved argument of @trpc/server#TRPCError |
-| 109 | `TRPC-012` | [features/connectors/server/lib/sql/index.ts:53](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L53) | Unresolved argument of @trpc/server#TRPCError |
-| 110 | `TRPC-012` | [features/connectors/server/lib/sql/index.ts:60](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L60) | Unresolved argument of @trpc/server#TRPCError |
-| 111 | `TRPC-012` | [features/connectors/server/trpc/routers/connection.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/trpc/routers/connection.ts#L49) | Unresolved argument of @trpc/server#TRPCError |
-| 112 | `TRPC-012` | [features/core/server/trpc/access.ts:90](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/access.ts#L90) | Unresolved argument of @trpc/server#TRPCError |
-| 113 | `TRPC-012` | [features/core/server/trpc/init.ts:94](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L94) | Unresolved argument of @trpc/server#TRPCError |
-| 114 | `TRPC-012` | [features/core/server/trpc/routers/group.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L210) | Unresolved argument of @trpc/server#TRPCError |
-| 115 | `TRPC-012` | [features/core/server/trpc/routers/group.ts:266](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L266) | Unresolved argument of @trpc/server#TRPCError |
-| 116 | `TRPC-012` | [features/core/server/trpc/routers/settings.ts:103](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/settings.ts#L103) | Unresolved argument of @trpc/server#TRPCError |
-| 117 | `TRPC-012` | [features/core/server/trpc/routers/user.ts:292](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L292) | Unresolved argument of @trpc/server#TRPCError |
-| 118 | `TRPC-012` | [features/core/server/trpc/routers/user.ts:366](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L366) | Unresolved argument of @trpc/server#TRPCError |
-| 119 | `VUE-010` | [features/ai/app/stores/chat.ts:76](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/app/stores/chat.ts#L76) | Unresolved argument of vue#shallowReactive |
-| 120 | `VUE-011` | [features/connectors/app/utils/editors.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/app/utils/editors.ts#L49) | Unresolved argument of vue#defineAsyncComponent |
-| 121 | `VUE-011` | [features/core/app/composables/features.ts:17](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/app/composables/features.ts#L17) | Unresolved argument of vue#defineAsyncComponent |
-| 122 | `ZOD-028` | [features/core/server/tasks/database/seed.ts:136](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/tasks/database/seed.ts#L136) | Unresolved argument of zod/v4#z.object |
-| 123 | `ZOD-028` | [features/core/server/tasks/database/seed.ts:156](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/tasks/database/seed.ts#L156) | Unresolved argument of zod/v4#z.object |
-| 124 | `ZOD-028` | [features/core/server/tasks/database/seed.ts:173](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/tasks/database/seed.ts#L173) | Unresolved argument of zod/v4#z.object |
-| 125 | `ZOD-028` | [features/core/tests/unit/helpers/db.ts:89](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/db.ts#L89) | Unresolved argument of zod/v4#z.object |
+| 29 | `PG-006` | [features/core/tests/unit/helpers/postgres.ts:38](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L38) | Unresolved argument of pg#default.Pool |
+| 30 | `PG-006` | [features/core/tests/unit/helpers/postgres.ts:39](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L39) | Unresolved argument of pg#default.Pool |
+| 31 | `PG-008` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | A condition decides whether pg#default.Client runs |
+| 32 | `PG-008` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | A condition decides whether pg#default.Client runs |
+| 33 | `PG-008` | [features/connectors/server/lib/sql/drivers/postgres.ts:104](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L104) | Cannot verify pg#default.Client text |
+| 34 | `PG-008` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Cannot verify pg#default.Pool text |
+| 35 | `PG-008` | [features/core/tests/unit/helpers/postgres.ts:38](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L38) | Cannot verify pg#default.Pool text |
+| 36 | `PG-008` | [features/core/tests/unit/helpers/postgres.ts:39](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L39) | Cannot verify pg#default.Pool text |
+| 37 | `PG-010` | [features/connectors/server/lib/sql/drivers/postgres.ts:87](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L87) | A condition decides whether pg#default.Client runs |
+| 38 | `PG-010` | [features/connectors/server/lib/sql/drivers/postgres.ts:92](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L92) | A condition decides whether pg#default.Client runs |
+| 39 | `PG-010` | [features/connectors/server/lib/sql/drivers/postgres.ts:104](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L104) | Unresolved condition argument of pg#default.Client |
+| 40 | `PG-010` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Unresolved argument of pg#default.Pool |
+| 41 | `PG-010` | [features/core/tests/unit/helpers/postgres.ts:38](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L38) | Unresolved condition argument of pg#default.Pool |
+| 42 | `PG-010` | [features/core/tests/unit/helpers/postgres.ts:39](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L39) | Unresolved condition argument of pg#default.Pool |
+| 43 | `PG-011` | [features/connectors/server/lib/sql/drivers/postgres.ts:46](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L46) | Cannot verify pg#default.Client sslnegotiation |
+| 44 | `PG-011` | [features/connectors/server/lib/sql/drivers/postgres.ts:50](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L50) | Cannot verify pg#default.Client sslnegotiation |
+| 45 | `PG-014` | [features/connectors/server/lib/sql/drivers/postgres.ts:50](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/drivers/postgres.ts#L50) | Cannot verify pg#default.Client ssl |
+| 46 | `PG-019` | [features/core/tests/unit/helpers/postgres.ts:27](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/postgres.ts#L27) | Unresolved argument of pg#default.Pool |
+| 47 | `PINO-001` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default prettyPrint |
+| 48 | `PINO-002` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default customLevels |
+| 49 | `PINO-003` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default transport |
+| 50 | `PINO-007` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default transport.targets |
+| 51 | `PINO-009` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default mixin |
+| 52 | `PINO-010` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default levelComparison |
+| 53 | `PINO-011` | [features/core/server/lib/logger.ts:13](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/lib/logger.ts#L13) | Cannot verify pino#default redact.paths |
+| 54 | `TRPC-009` | [features/core/server/trpc/init.ts:24](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L24) | Cannot verify @trpc/server#initTRPC.context transformer |
+| 55 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:47](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 56 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:107](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 57 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:139](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L139) | A condition decides whether @trpc/server#TRPCError runs |
+| 58 | `TRPC-010` | [features/ai/server/trpc/routers/agent.ts:479](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L479) | A condition decides whether @trpc/server#TRPCError runs |
+| 59 | `TRPC-010` | [features/ai/server/trpc/routers/chat-session.ts:172](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L172) | A condition decides whether @trpc/server#TRPCError runs |
+| 60 | `TRPC-010` | [features/ai/server/trpc/routers/chat-session.ts:297](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L297) | A condition decides whether @trpc/server#TRPCError runs |
+| 61 | `TRPC-010` | [features/ai/server/trpc/routers/llm-provider.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/llm-provider.ts#L210) | A condition decides whether @trpc/server#TRPCError runs |
+| 62 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:109](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L109) | A condition decides whether @trpc/server#TRPCError runs |
+| 63 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:117](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L117) | A condition decides whether @trpc/server#TRPCError runs |
+| 64 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:197](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L197) | A condition decides whether @trpc/server#TRPCError runs |
+| 65 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:205](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L205) | A condition decides whether @trpc/server#TRPCError runs |
+| 66 | `TRPC-010` | [features/ai/server/trpc/routers/skill.ts:235](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L235) | A condition decides whether @trpc/server#TRPCError runs |
+| 67 | `TRPC-010` | [features/connectors/server/lib/sql/index.ts:53](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
+| 68 | `TRPC-010` | [features/connectors/server/lib/sql/index.ts:60](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L60) | A condition decides whether @trpc/server#TRPCError runs |
+| 69 | `TRPC-010` | [features/connectors/server/trpc/routers/connection.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/trpc/routers/connection.ts#L49) | A condition decides whether @trpc/server#TRPCError runs |
+| 70 | `TRPC-010` | [features/core/server/trpc/access.ts:90](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/access.ts#L90) | A condition decides whether @trpc/server#TRPCError runs |
+| 71 | `TRPC-010` | [features/core/server/trpc/init.ts:94](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L94) | A condition decides whether @trpc/server#TRPCError runs |
+| 72 | `TRPC-010` | [features/core/server/trpc/routers/group.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L210) | A condition decides whether @trpc/server#TRPCError runs |
+| 73 | `TRPC-010` | [features/core/server/trpc/routers/group.ts:266](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L266) | A condition decides whether @trpc/server#TRPCError runs |
+| 74 | `TRPC-010` | [features/core/server/trpc/routers/settings.ts:103](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/settings.ts#L103) | A condition decides whether @trpc/server#TRPCError runs |
+| 75 | `TRPC-010` | [features/core/server/trpc/routers/user.ts:292](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L292) | A condition decides whether @trpc/server#TRPCError runs |
+| 76 | `TRPC-010` | [features/core/server/trpc/routers/user.ts:366](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L366) | A condition decides whether @trpc/server#TRPCError runs |
+| 77 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:47](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 78 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:107](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 79 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:139](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L139) | A condition decides whether @trpc/server#TRPCError runs |
+| 80 | `TRPC-011` | [features/ai/server/trpc/routers/agent.ts:479](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L479) | A condition decides whether @trpc/server#TRPCError runs |
+| 81 | `TRPC-011` | [features/ai/server/trpc/routers/chat-session.ts:172](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L172) | A condition decides whether @trpc/server#TRPCError runs |
+| 82 | `TRPC-011` | [features/ai/server/trpc/routers/chat-session.ts:297](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L297) | A condition decides whether @trpc/server#TRPCError runs |
+| 83 | `TRPC-011` | [features/ai/server/trpc/routers/llm-provider.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/llm-provider.ts#L210) | A condition decides whether @trpc/server#TRPCError runs |
+| 84 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:109](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L109) | A condition decides whether @trpc/server#TRPCError runs |
+| 85 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:117](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L117) | A condition decides whether @trpc/server#TRPCError runs |
+| 86 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:197](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L197) | A condition decides whether @trpc/server#TRPCError runs |
+| 87 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:205](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L205) | A condition decides whether @trpc/server#TRPCError runs |
+| 88 | `TRPC-011` | [features/ai/server/trpc/routers/skill.ts:235](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L235) | A condition decides whether @trpc/server#TRPCError runs |
+| 89 | `TRPC-011` | [features/connectors/server/lib/sql/index.ts:53](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
+| 90 | `TRPC-011` | [features/connectors/server/lib/sql/index.ts:60](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L60) | A condition decides whether @trpc/server#TRPCError runs |
+| 91 | `TRPC-011` | [features/connectors/server/trpc/routers/connection.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/trpc/routers/connection.ts#L49) | A condition decides whether @trpc/server#TRPCError runs |
+| 92 | `TRPC-011` | [features/core/server/trpc/access.ts:90](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/access.ts#L90) | A condition decides whether @trpc/server#TRPCError runs |
+| 93 | `TRPC-011` | [features/core/server/trpc/init.ts:94](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L94) | A condition decides whether @trpc/server#TRPCError runs |
+| 94 | `TRPC-011` | [features/core/server/trpc/routers/group.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L210) | A condition decides whether @trpc/server#TRPCError runs |
+| 95 | `TRPC-011` | [features/core/server/trpc/routers/group.ts:266](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L266) | A condition decides whether @trpc/server#TRPCError runs |
+| 96 | `TRPC-011` | [features/core/server/trpc/routers/settings.ts:103](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/settings.ts#L103) | A condition decides whether @trpc/server#TRPCError runs |
+| 97 | `TRPC-011` | [features/core/server/trpc/routers/user.ts:292](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L292) | A condition decides whether @trpc/server#TRPCError runs |
+| 98 | `TRPC-011` | [features/core/server/trpc/routers/user.ts:366](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L366) | A condition decides whether @trpc/server#TRPCError runs |
+| 99 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:47](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L47) | A condition decides whether @trpc/server#TRPCError runs |
+| 100 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:107](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L107) | A condition decides whether @trpc/server#TRPCError runs |
+| 101 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:139](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L139) | A condition decides whether @trpc/server#TRPCError runs |
+| 102 | `TRPC-012` | [features/ai/server/trpc/routers/agent.ts:479](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/agent.ts#L479) | A condition decides whether @trpc/server#TRPCError runs |
+| 103 | `TRPC-012` | [features/ai/server/trpc/routers/chat-session.ts:172](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L172) | A condition decides whether @trpc/server#TRPCError runs |
+| 104 | `TRPC-012` | [features/ai/server/trpc/routers/chat-session.ts:297](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/chat-session.ts#L297) | A condition decides whether @trpc/server#TRPCError runs |
+| 105 | `TRPC-012` | [features/ai/server/trpc/routers/llm-provider.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/llm-provider.ts#L210) | A condition decides whether @trpc/server#TRPCError runs |
+| 106 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:109](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L109) | A condition decides whether @trpc/server#TRPCError runs |
+| 107 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:117](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L117) | A condition decides whether @trpc/server#TRPCError runs |
+| 108 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:197](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L197) | A condition decides whether @trpc/server#TRPCError runs |
+| 109 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:205](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L205) | A condition decides whether @trpc/server#TRPCError runs |
+| 110 | `TRPC-012` | [features/ai/server/trpc/routers/skill.ts:235](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/server/trpc/routers/skill.ts#L235) | A condition decides whether @trpc/server#TRPCError runs |
+| 111 | `TRPC-012` | [features/connectors/server/lib/sql/index.ts:53](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L53) | A condition decides whether @trpc/server#TRPCError runs |
+| 112 | `TRPC-012` | [features/connectors/server/lib/sql/index.ts:60](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/lib/sql/index.ts#L60) | A condition decides whether @trpc/server#TRPCError runs |
+| 113 | `TRPC-012` | [features/connectors/server/trpc/routers/connection.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/server/trpc/routers/connection.ts#L49) | A condition decides whether @trpc/server#TRPCError runs |
+| 114 | `TRPC-012` | [features/core/server/trpc/access.ts:90](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/access.ts#L90) | A condition decides whether @trpc/server#TRPCError runs |
+| 115 | `TRPC-012` | [features/core/server/trpc/init.ts:94](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/init.ts#L94) | A condition decides whether @trpc/server#TRPCError runs |
+| 116 | `TRPC-012` | [features/core/server/trpc/routers/group.ts:210](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L210) | A condition decides whether @trpc/server#TRPCError runs |
+| 117 | `TRPC-012` | [features/core/server/trpc/routers/group.ts:266](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/group.ts#L266) | A condition decides whether @trpc/server#TRPCError runs |
+| 118 | `TRPC-012` | [features/core/server/trpc/routers/settings.ts:103](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/settings.ts#L103) | A condition decides whether @trpc/server#TRPCError runs |
+| 119 | `TRPC-012` | [features/core/server/trpc/routers/user.ts:292](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L292) | A condition decides whether @trpc/server#TRPCError runs |
+| 120 | `TRPC-012` | [features/core/server/trpc/routers/user.ts:366](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/trpc/routers/user.ts#L366) | A condition decides whether @trpc/server#TRPCError runs |
+| 121 | `VUE-010` | [features/ai/app/stores/chat.ts:76](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/ai/app/stores/chat.ts#L76) | Unresolved argument of vue#shallowReactive |
+| 122 | `VUE-011` | [features/connectors/app/utils/editors.ts:49](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/connectors/app/utils/editors.ts#L49) | Unresolved argument of vue#defineAsyncComponent |
+| 123 | `VUE-011` | [features/core/app/composables/features.ts:17](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/app/composables/features.ts#L17) | Unresolved argument of vue#defineAsyncComponent |
+| 124 | `ZOD-028` | [features/core/server/tasks/database/seed.ts:136](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/tasks/database/seed.ts#L136) | A condition decides whether zod/v4#z.object runs |
+| 125 | `ZOD-028` | [features/core/server/tasks/database/seed.ts:156](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/tasks/database/seed.ts#L156) | Unresolved argument of zod/v4#z.object |
+| 126 | `ZOD-028` | [features/core/server/tasks/database/seed.ts:173](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/server/tasks/database/seed.ts#L173) | A condition decides whether zod/v4#z.object runs |
+| 127 | `ZOD-028` | [features/core/tests/unit/helpers/db.ts:89](https://github.com/hectorm/capek/blob/6296dfd2c2a8c0472224b9483ec57df5d46bb723/features/core/tests/unit/helpers/db.ts#L89) | Unresolved argument of zod/v4#z.object |
 
 </details>
 
@@ -194,7 +180,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 697 | 4 | 0 |
 | `@trpc/server` | 11.35.2 | 0 | 251 | 67 | 0 |
 | `vitest` | 5.1.2 | 0 | 133 | 0 | 0 |
-| `pg` | 8.23.1 | 2 | 50 | 27 | 5 |
+| `pg` | 8.23.1 | 0 | 50 | 29 | 5 |
 | `kysely` | 0.29.9 | 0 | 3 | 13 | 0 |
 | `vue` | 3.5.46 | 0 | 12 | 3 | 0 |
 | `jose` | 6.2.19 | 0 | 6 | 2 | 0 |
@@ -202,7 +188,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pino` | 10.4.0 | 0 | 0 | 7 | 0 |
 | `vite` | 8.4.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **1,158** | **125** | **6** |
+| **Total** | | **0** | **1,158** | **127** | **6** |
 
 <details>
 <summary>Results by rule (63 rules)</summary>
@@ -227,7 +213,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 3 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 2 | 1 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 4 | 4 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 6 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 6 | 4 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 10 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 4 | 6 | 0 |
@@ -289,7 +275,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/hectorm/capek.git

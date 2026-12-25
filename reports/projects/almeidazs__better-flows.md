@@ -6,8 +6,8 @@ The scan reported no problems. 12 of the 13 checks stayed open.
 |---|---|
 | Project | [almeidazs/better-flows](https://github.com/almeidazs/better-flows), "A TypeScript-native workflow framework." |
 | Commit | [`22f353a`](https://github.com/almeidazs/better-flows/tree/22f353afc6e684784557418547ae2bb0f8b466af) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 28 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 12 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **12** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `BULLMQ-002` | [src/runtimes/bullmq/index.ts:93](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L93) | Unresolved argument of bullmq#Queue |
+| 1 | `BULLMQ-002` | [src/runtimes/bullmq/index.ts:93](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L93) | A condition decides whether bullmq#Queue runs |
 | 2 | `BULLMQ-002` | [src/runtimes/bullmq/index.ts:98](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L98) | Unresolved argument of bullmq#Queue |
-| 3 | `BULLMQ-003` | [src/runtimes/bullmq/index.ts:223](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L223) | Unresolved argument of bullmq#Worker |
+| 3 | `BULLMQ-003` | [src/runtimes/bullmq/index.ts:223](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L223) | A condition decides whether bullmq#Worker runs |
 | 4 | `BULLMQ-003` | [src/runtimes/bullmq/index.ts:229](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L229) | Unresolved argument of bullmq#Worker |
-| 5 | `BULLMQ-004` | [src/runtimes/bullmq/index.ts:159](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L159) | Unresolved argument of bullmq#QueueEvents |
+| 5 | `BULLMQ-004` | [src/runtimes/bullmq/index.ts:159](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L159) | A condition decides whether bullmq#QueueEvents runs |
 | 6 | `BULLMQ-004` | [src/runtimes/bullmq/index.ts:164](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L164) | Unresolved argument of bullmq#QueueEvents |
 | 7 | `BULLMQ-005` | [src/runtimes/bullmq/index.ts:105](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L105) | Cannot verify bullmq#Queue debounce |
 | 8 | `BULLMQ-006` | [src/runtimes/bullmq/index.ts:105](https://github.com/almeidazs/better-flows/blob/22f353afc6e684784557418547ae2bb0f8b466af/src/runtimes/bullmq/index.ts#L105) | Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure |
@@ -96,7 +97,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/almeidazs/better-flows.git

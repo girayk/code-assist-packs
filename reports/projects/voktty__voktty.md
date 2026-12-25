@@ -6,8 +6,8 @@ The scan reported no problems. 103 of the 8,640 checks stayed open.
 |---|---|
 | Project | [voktty/voktty](https://github.com/voktty/voktty) |
 | Commit | [`1797f32`](https://github.com/voktty/voktty/tree/1797f3294f183a9457171fa4487ad4fdb0c9a585) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,049 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 8,640 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 8,536 | The code follows the rule |
+| Passed | 8,535 | The code follows the rule |
 | Open | 103 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1 | The rule does not concern this place or the installed version |
+| Not applicable | 2 | The rule does not concern this place or the installed version |
 | **Total** | **8,640** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 103 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 94 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **103** | |
 
 <details>
@@ -66,12 +67,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 24 | `REACT-001` | [src/modules/ai/lib/useAiLiveBridge.test.tsx:93](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/ai/lib/useAiLiveBridge.test.tsx#L93) | Unresolved argument of react#createElement |
 | 25 | `REACT-001` | [src/modules/ai/lib/useAiLiveBridge.test.tsx:93](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/ai/lib/useAiLiveBridge.test.tsx#L93) | Unresolved argument of react#createElement |
 | 26 | `REACT-001` | [src/modules/ai/lib/useAiLiveBridge.test.tsx:94](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/ai/lib/useAiLiveBridge.test.tsx#L94) | Unresolved argument of react#createElement |
-| 27 | `REACT-001` | [src/modules/harness/surfaces/TranscriptPool.test.ts:49](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/surfaces/TranscriptPool.test.ts#L49) | Unresolved argument of react#createElement |
-| 28 | `REACT-001` | [src/modules/harness/surfaces/TranscriptPool.test.ts:52](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/surfaces/TranscriptPool.test.ts#L52) | Unresolved argument of react#createElement |
-| 29 | `REACT-001` | [src/modules/harness/surfaces/TranscriptPool.test.ts:55](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/surfaces/TranscriptPool.test.ts#L55) | Unresolved argument of react#createElement |
+| 27 | `REACT-001` | [src/modules/harness/surfaces/TranscriptPool.test.ts:49](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/surfaces/TranscriptPool.test.ts#L49) | A condition decides whether react#createElement runs |
+| 28 | `REACT-001` | [src/modules/harness/surfaces/TranscriptPool.test.ts:52](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/surfaces/TranscriptPool.test.ts#L52) | A condition decides whether react#createElement runs |
+| 29 | `REACT-001` | [src/modules/harness/surfaces/TranscriptPool.test.ts:55](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/surfaces/TranscriptPool.test.ts#L55) | A condition decides whether react#createElement runs |
 | 30 | `REACT-001` | [src/modules/spaces/lib/harnessBoot.test.tsx:107](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/spaces/lib/harnessBoot.test.tsx#L107) | Unresolved argument of react#createElement |
 | 31 | `REACT-001` | [src/modules/spaces/lib/useSpacesBoot.test.tsx:65](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/spaces/lib/useSpacesBoot.test.tsx#L65) | Unresolved argument of react#createElement |
-| 32 | `REACT-002` | [src/modules/explorer/ExplorerEntryPreview.tsx:161](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/explorer/ExplorerEntryPreview.tsx#L161) | Unresolved argument of react#cloneElement |
+| 32 | `REACT-002` | [src/modules/explorer/ExplorerEntryPreview.tsx:161](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/explorer/ExplorerEntryPreview.tsx#L161) | A condition decides whether react#cloneElement runs |
 | 33 | `REACT-013` | [src/modules/explorer/lib/useFilenameSearchSource.ts:22](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/explorer/lib/useFilenameSearchSource.ts#L22) | Unresolved argument of react#useSyncExternalStore |
 | 34 | `REACT-013` | [src/modules/harness/components/HarnessWindowHost.tsx:163](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/components/HarnessWindowHost.tsx#L163) | Unresolved argument of react#useSyncExternalStore |
 | 35 | `REACT-013` | [src/modules/harness/components/HarnessWindowHost.tsx:167](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/components/HarnessWindowHost.tsx#L167) | Unresolved argument of react#useSyncExternalStore |
@@ -137,12 +138,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 95 | `REACT-016` | [src/modules/surfaces/lib/useTabGitSplit.ts:66](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/surfaces/lib/useTabGitSplit.ts#L66) | Unresolved argument of react#useLayoutEffect |
 | 96 | `REACT-016` | [src/modules/surfaces/lib/useTabPreviewSplit.ts:59](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/surfaces/lib/useTabPreviewSplit.ts#L59) | Unresolved argument of react#useLayoutEffect |
 | 97 | `REACT-DOM-001` | [src/modules/ai/hooks/useWorkspaceFiles.test.tsx:23](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/ai/hooks/useWorkspaceFiles.test.tsx#L23) | Unresolved argument of react-dom/client#createRoot |
-| 98 | `REACT-DOM-003` | [src/modules/explorer/FileExplorer.tsx:1549](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/explorer/FileExplorer.tsx#L1549) | Unresolved argument of react-dom#createPortal |
-| 99 | `REACT-DOM-003` | [src/modules/git-history/views/GitHistoryView.tsx:845](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/git-history/views/GitHistoryView.tsx#L845) | Unresolved argument of react-dom#createPortal |
-| 100 | `REACT-DOM-003` | [src/modules/harness/chrome/SwitchBranchDialog.tsx:234](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/chrome/SwitchBranchDialog.tsx#L234) | Unresolved argument of react-dom#createPortal |
+| 98 | `REACT-DOM-003` | [src/modules/explorer/FileExplorer.tsx:1549](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/explorer/FileExplorer.tsx#L1549) | A condition decides whether react-dom#createPortal runs |
+| 99 | `REACT-DOM-003` | [src/modules/git-history/views/GitHistoryView.tsx:845](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/git-history/views/GitHistoryView.tsx#L845) | A condition decides whether react-dom#createPortal runs |
+| 100 | `REACT-DOM-003` | [src/modules/harness/chrome/SwitchBranchDialog.tsx:234](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/chrome/SwitchBranchDialog.tsx#L234) | A condition decides whether react-dom#createPortal runs |
 | 101 | `REACT-DOM-003` | [src/modules/harness/surfaces/SessionSurface.tsx:25](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/surfaces/SessionSurface.tsx#L25) | Unresolved argument of react-dom#createPortal |
-| 102 | `REACT-DOM-003` | [src/modules/spaces/SpaceSwitcher.tsx:536](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/spaces/SpaceSwitcher.tsx#L536) | Unresolved argument of react-dom#createPortal |
-| 103 | `VITEST-001` | [src/modules/harness/components/HarnessWindowHost.test.tsx:1773](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/components/HarnessWindowHost.test.tsx#L1773) | Unresolved argument of vitest#vi.spyOn |
+| 102 | `REACT-DOM-003` | [src/modules/spaces/SpaceSwitcher.tsx:536](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/spaces/SpaceSwitcher.tsx#L536) | A condition decides whether react-dom#createPortal runs |
+| 103 | `VITEST-001` | [src/modules/harness/components/HarnessWindowHost.test.tsx:1773](https://github.com/voktty/voktty/blob/1797f3294f183a9457171fa4487ad4fdb0c9a585/src/modules/harness/components/HarnessWindowHost.test.tsx#L1773) | A condition decides whether vitest#vi.spyOn runs |
 
 </details>
 
@@ -158,10 +159,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.5.4 | 0 | 167 | 0 | 0 |
 | `zustand` | 5.0.15 | 0 | 120 | 0 | 0 |
 | `ai` | 7.0.93 | 0 | 86 | 0 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `vite` | 8.2.2 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **8,536** | **103** | **1** |
+| **Total** | | **0** | **8,535** | **103** | **2** |
 
 <details>
 <summary>Results by rule (44 rules)</summary>
@@ -193,7 +194,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 190 | 1 | 0 |
@@ -229,7 +230,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/voktty/voktty.git

@@ -6,8 +6,8 @@ The scan reported no problems. 266 of the 4,802 checks stayed open.
 |---|---|
 | Project | [KyroHub/CopticCompass](https://github.com/KyroHub/CopticCompass), "Coptic Compass: a digital Coptology platform with dictionary, grammar, publications, and learning tools." |
 | Commit | [`fa9443f`](https://github.com/KyroHub/CopticCompass/tree/fa9443f54fb97731b1e2f35766a8151dff9e3c45) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 776 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -36,8 +36,8 @@ The following table groups the open checks by the reason that Code Assist record
 | An export or result cannot be read | 45 | Another function builds it. |
 | The call cannot be followed | 45 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 44 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **266** | |
 
 <details>
@@ -297,12 +297,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 250 | `NEXT-RSC-001` | [src/app/(site)/\[locale\]/publications/page.tsx:1](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/app/%28site%29/%5Blocale%5D/publications/page.tsx#L1) | Unresolved nested view calls |
 | 251 | `NEXT-RSC-001` | [src/app/(site)/\[locale\]/team/page.tsx:1](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/app/%28site%29/%5Blocale%5D/team/page.tsx#L1) | Unresolved nested view calls |
 | 252 | `NEXT-RSC-001` | [src/app/(site)/\[locale\]/terms/page.tsx:1](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/app/%28site%29/%5Blocale%5D/terms/page.tsx#L1) | Unresolved nested view calls |
-| 253 | `REACT-009` | [src/components/LanguageProvider.tsx:55](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/components/LanguageProvider.tsx#L55) | Unresolved argument of react#startTransition |
-| 254 | `REACT-009` | [src/components/LanguageProvider.tsx:64](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/components/LanguageProvider.tsx#L64) | Unresolved argument of react#startTransition |
+| 253 | `REACT-009` | [src/components/LanguageProvider.tsx:55](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/components/LanguageProvider.tsx#L55) | A condition decides whether react#startTransition runs |
+| 254 | `REACT-009` | [src/components/LanguageProvider.tsx:64](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/components/LanguageProvider.tsx#L64) | A condition decides whether react#startTransition runs |
 | 255 | `REACT-013` | [src/lib/useMediaQuery.ts:36](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/lib/useMediaQuery.ts#L36) | Unresolved argument of react#useSyncExternalStore |
 | 256 | `REACT-014` | [src/lib/useMediaQuery.ts:36](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/lib/useMediaQuery.ts#L36) | Unresolved argument of react#useSyncExternalStore |
 | 257 | `RESEND-004` | [src/features/communications/lib/server/resend.ts:451](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/features/communications/lib/server/resend.ts#L451) | Unresolved argument of resend#Resend |
-| 258 | `RESEND-004` | [src/features/communications/lib/server/resendWebhooks.ts:982](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/features/communications/lib/server/resendWebhooks.ts#L982) | Unresolved argument of resend#Resend |
+| 258 | `RESEND-004` | [src/features/communications/lib/server/resendWebhooks.ts:982](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/features/communications/lib/server/resendWebhooks.ts#L982) | A condition decides whether resend#Resend runs |
 | 259 | `RESEND-004` | [src/lib/notifications/email.ts:104](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/lib/notifications/email.ts#L104) | Unresolved argument of resend#Resend |
 | 260 | `RESEND-005` | [src/lib/notifications/email.ts:105](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/src/lib/notifications/email.ts#L105) | Cannot verify resend#Resend idempotencyKey |
 | 261 | `SUPABASE-002` | [scripts/distillExtractChunks.mts:55](https://github.com/KyroHub/CopticCompass/blob/fa9443f54fb97731b1e2f35766a8151dff9e3c45/scripts/distillExtractChunks.mts#L55) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -420,7 +420,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/KyroHub/CopticCompass.git

@@ -6,8 +6,8 @@ The scan reported no problems. 24 of the 755 checks stayed open.
 |---|---|
 | Project | [koii-network/koii-node](https://github.com/koii-network/koii-node), "Koii Node" |
 | Commit | [`7f16bb9`](https://github.com/koii-network/koii-node/tree/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,255 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **24** | |
 
 <details>
@@ -45,25 +46,25 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `AWS-S3-005` | [src/main/controllers/aws/fetchS3FolderContents.ts:48](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/aws/fetchS3FolderContents.ts#L48) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 4 | `AXIOS-005` | [src/renderer/features/tasks/components/TaskSettings/AutoGenerateVariable.tsx:81](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/features/tasks/components/TaskSettings/AutoGenerateVariable.tsx#L81) | Cannot verify axios#default baseUrl, withXsrfToken |
 | 5 | `AXIOS-006` | [src/main/controllers/fetchFromIPFSOrArweave.ts:15](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/fetchFromIPFSOrArweave.ts#L15) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 6 | `AXIOS-006` | [src/renderer/services/faucetService.ts:16](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/services/faucetService.ts#L16) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 7 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/claude-flow.ts:394](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/claude-flow.ts#L394) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 8 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/gemini-flow.ts:105](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/gemini-flow.ts#L105) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 9 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/github-flow.ts:242](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L242) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 10 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/github-flow.ts:381](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L381) | Cannot verify axios#default.post baseUrl, withXsrfToken |
+| 6 | `AXIOS-006` | [src/renderer/services/faucetService.ts:16](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/services/faucetService.ts#L16) | A condition decides whether axios#default.get runs |
+| 7 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/claude-flow.ts:394](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/claude-flow.ts#L394) | A condition decides whether axios#default.post runs |
+| 8 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/gemini-flow.ts:105](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/gemini-flow.ts#L105) | A condition decides whether axios#default.post runs |
+| 9 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/github-flow.ts:242](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L242) | A condition decides whether axios#default.post runs |
+| 10 | `AXIOS-007` | [src/main/controllers/taskVariables/flows/github-flow.ts:381](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L381) | A condition decides whether axios#default.post runs |
 | 11 | `AXIOS-008` | [src/renderer/features/tasks/components/TaskSettings/AutoGenerateVariable.tsx:81](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/features/tasks/components/TaskSettings/AutoGenerateVariable.tsx#L81) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
 | 12 | `AXIOS-009` | [src/main/controllers/fetchFromIPFSOrArweave.ts:15](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/fetchFromIPFSOrArweave.ts#L15) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 13 | `AXIOS-009` | [src/renderer/services/faucetService.ts:16](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/services/faucetService.ts#L16) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 14 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/claude-flow.ts:394](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/claude-flow.ts#L394) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 15 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/gemini-flow.ts:105](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/gemini-flow.ts#L105) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 16 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/github-flow.ts:242](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L242) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 17 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/github-flow.ts:381](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L381) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
+| 13 | `AXIOS-009` | [src/renderer/services/faucetService.ts:16](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/services/faucetService.ts#L16) | A condition decides whether axios#default.get runs |
+| 14 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/claude-flow.ts:394](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/claude-flow.ts#L394) | A condition decides whether axios#default.post runs |
+| 15 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/gemini-flow.ts:105](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/gemini-flow.ts#L105) | A condition decides whether axios#default.post runs |
+| 16 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/github-flow.ts:242](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L242) | A condition decides whether axios#default.post runs |
+| 17 | `AXIOS-010` | [src/main/controllers/taskVariables/flows/github-flow.ts:381](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L381) | A condition decides whether axios#default.post runs |
 | 18 | `AXIOS-011` | [src/renderer/features/tasks/components/TaskSettings/AutoGenerateVariable.tsx:81](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/features/tasks/components/TaskSettings/AutoGenerateVariable.tsx#L81) | Cannot verify axios#default validateStatus |
 | 19 | `AXIOS-012` | [src/main/controllers/fetchFromIPFSOrArweave.ts:15](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/fetchFromIPFSOrArweave.ts#L15) | Cannot verify axios#default.get validateStatus |
-| 20 | `AXIOS-012` | [src/renderer/services/faucetService.ts:16](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/services/faucetService.ts#L16) | Cannot verify axios#default.get validateStatus |
-| 21 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/claude-flow.ts:394](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/claude-flow.ts#L394) | Cannot verify axios#default.post validateStatus |
-| 22 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/gemini-flow.ts:105](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/gemini-flow.ts#L105) | Cannot verify axios#default.post validateStatus |
-| 23 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/github-flow.ts:242](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L242) | Cannot verify axios#default.post validateStatus |
-| 24 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/github-flow.ts:381](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L381) | Cannot verify axios#default.post validateStatus |
+| 20 | `AXIOS-012` | [src/renderer/services/faucetService.ts:16](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/renderer/services/faucetService.ts#L16) | A condition decides whether axios#default.get runs |
+| 21 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/claude-flow.ts:394](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/claude-flow.ts#L394) | A condition decides whether axios#default.post runs |
+| 22 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/gemini-flow.ts:105](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/gemini-flow.ts#L105) | A condition decides whether axios#default.post runs |
+| 23 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/github-flow.ts:242](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L242) | A condition decides whether axios#default.post runs |
+| 24 | `AXIOS-013` | [src/main/controllers/taskVariables/flows/github-flow.ts:381](https://github.com/koii-network/koii-node/blob/7f16bb96508e2d200ab9eb1a419e0d47b04d5f81/src/main/controllers/taskVariables/flows/github-flow.ts#L381) | A condition decides whether axios#default.post runs |
 
 </details>
 
@@ -149,7 +150,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/koii-network/koii-node.git

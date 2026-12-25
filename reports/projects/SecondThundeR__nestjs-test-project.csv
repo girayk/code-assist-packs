@@ -579,7 +579,7 @@ library,rule,outcome,file,line,reason
 @nestjs/typeorm,NEST-TYPEORM-004,Passed,package.json,1,
 @nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/auth/src/auth.module.ts,41,
 @nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/cart/src/cart.module.ts,29,
-@nestjs/typeorm,NEST-TYPEORM-005,Open,apps/orders/src/orders.module.ts,48,Unresolved argument of @nestjs/typeorm#TypeOrmModule.forRootAsync
+@nestjs/typeorm,NEST-TYPEORM-005,Open,apps/orders/src/orders.module.ts,48,A condition decides whether @nestjs/typeorm#TypeOrmModule.forRootAsync runs
 @nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/orders/src/orders.module.ts,78,
 @nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/products/src/products.module.ts,34,
 @nestjs/typeorm,NEST-TYPEORM-005,Passed,apps/users/src/users.module.ts,32,
@@ -603,10 +603,10 @@ rxjs,RXJS-002,Passed,apps/gateway/src/events/events.service.ts,61,
 rxjs,RXJS-002,Passed,apps/orders/src/cqrs/event-handlers.ts,85,
 rxjs,RXJS-002,Passed,apps/orders/src/release-order-stock.ts,23,
 rxjs,RXJS-002,Passed,apps/orders/src/stock-intents.ts,120,
-rxjs,RXJS-005,Open,apps/auth/test/session-rotation.integration-spec.ts,60,Unresolved argument of rxjs#defer
+rxjs,RXJS-005,Open,apps/auth/test/session-rotation.integration-spec.ts,60,A condition decides whether rxjs#defer runs
 rxjs,RXJS-005,Passed,apps/cart/src/cart-events.publisher.ts,30,
-rxjs,RXJS-005,Open,apps/orders/test/stock-recovery.integration-spec.ts,127,Unresolved argument of rxjs#defer
-rxjs,RXJS-005,Open,apps/orders/test/stock-recovery.integration-spec.ts,135,Unresolved argument of rxjs#defer
+rxjs,RXJS-005,Open,apps/orders/test/stock-recovery.integration-spec.ts,127,A condition decides whether rxjs#defer runs
+rxjs,RXJS-005,Open,apps/orders/test/stock-recovery.integration-spec.ts,135,A condition decides whether rxjs#defer runs
 rxjs,RXJS-006,Passed,apps/auth/src/auth.service.ts,166,
 rxjs,RXJS-006,Passed,apps/auth/test/auth-rpc.integration-spec.ts,157,
 rxjs,RXJS-006,Passed,apps/cart/src/cart.service.ts,112,
@@ -622,8 +622,8 @@ rxjs,RXJS-006,Passed,apps/orders/test/orders-rpc.integration-spec.ts,156,
 rxjs,RXJS-006,Passed,apps/products/test/products-rpc.integration-spec.ts,84,
 rxjs,RXJS-006,Passed,apps/users/test/users-rpc.integration-spec.ts,80,
 rxjs,RXJS-006,Passed,libs/filters/src/rpc-exception.filter.unit.spec.ts,25,
-rxjs,RXJS-008,Open,apps/auth/test/auth-rpc.integration-spec.ts,60,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,apps/auth/test/auth-rpc.integration-spec.ts,84,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,apps/auth/test/auth-rpc.integration-spec.ts,60,A condition decides whether rxjs#throwError runs
+rxjs,RXJS-008,Open,apps/auth/test/auth-rpc.integration-spec.ts,84,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,apps/auth/test/auth-rpc.integration-spec.ts,104,
 rxjs,RXJS-008,Passed,apps/auth/test/auth.service.integration-spec.ts,139,
 rxjs,RXJS-008,Passed,apps/auth/test/auth.service.integration-spec.ts,178,
@@ -633,17 +633,17 @@ rxjs,RXJS-008,Passed,apps/gateway/src/auth/auth.gateway.controller.unit.spec.ts,
 rxjs,RXJS-008,Passed,apps/gateway/src/common/jwt-auth.guard.unit.spec.ts,114,
 rxjs,RXJS-008,Passed,apps/gateway/src/common/rpc.util.unit.spec.ts,25,
 rxjs,RXJS-008,Passed,apps/gateway/src/common/rpc.util.unit.spec.ts,46,
-rxjs,RXJS-008,Open,apps/gateway/src/events/events.service.unit.spec.ts,95,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,apps/gateway/src/events/events.service.unit.spec.ts,95,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,apps/gateway/test/events-websocket.integration-spec.ts,27,
 rxjs,RXJS-008,Passed,apps/gateway/test/gateway-http.integration-spec.ts,295,
 rxjs,RXJS-008,Passed,apps/gateway/test/gateway-http.integration-spec.ts,325,
 rxjs,RXJS-008,Passed,apps/orders/src/cqrs/event-handlers.unit.spec.ts,98,
-rxjs,RXJS-008,Open,apps/orders/test/orders-sharding.integration-spec.ts,96,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,apps/orders/test/orders-sharding.integration-spec.ts,96,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,apps/orders/test/orders.service.integration-spec.ts,911,
 rxjs,RXJS-008,Passed,apps/orders/test/orders.service.integration-spec.ts,1022,
-rxjs,RXJS-008,Open,apps/orders/test/orders.service.integration-spec.ts,1067,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,apps/orders/test/orders.service.integration-spec.ts,1090,Unresolved argument of rxjs#throwError
-rxjs,RXJS-008,Open,apps/orders/test/stock-recovery.integration-spec.ts,134,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,apps/orders/test/orders.service.integration-spec.ts,1067,A condition decides whether rxjs#throwError runs
+rxjs,RXJS-008,Open,apps/orders/test/orders.service.integration-spec.ts,1090,A condition decides whether rxjs#throwError runs
+rxjs,RXJS-008,Open,apps/orders/test/stock-recovery.integration-spec.ts,134,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,apps/orders/test/stock-recovery.integration-spec.ts,513,
 rxjs,RXJS-008,Passed,libs/filters/src/rpc-exception.filter.ts,20,
 supertest,SUPERTEST-001,Passed,apps/gateway/test/gateway-http.integration-spec.ts,162,
@@ -1049,7 +1049,7 @@ vitest,VITEST-001,Passed,apps/gateway/src/common/roles.guard.unit.spec.ts,50,
 vitest,VITEST-001,Passed,apps/gateway/src/common/roles.guard.unit.spec.ts,64,
 vitest,VITEST-001,Passed,apps/orders/src/cqrs/event-handlers.unit.spec.ts,101,
 vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,420,
-vitest,VITEST-001,Open,apps/orders/test/orders.service.integration-spec.ts,425,Unresolved argument of vitest#vi.spyOn
+vitest,VITEST-001,Open,apps/orders/test/orders.service.integration-spec.ts,425,A condition decides whether vitest#vi.spyOn runs
 vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,864,
 vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1114,
 vitest,VITEST-001,Passed,apps/orders/test/orders.service.integration-spec.ts,1138,

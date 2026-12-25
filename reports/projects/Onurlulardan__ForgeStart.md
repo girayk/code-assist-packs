@@ -1,26 +1,26 @@
 # Onurlulardan/ForgeStart
 
-The scan reported no problems. 531 of the 3,158 checks stayed open.
+The scan reported no problems. 531 of the 3,141 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Onurlulardan/ForgeStart](https://github.com/Onurlulardan/ForgeStart) |
 | Commit | [`57cd34b`](https://github.com/Onurlulardan/ForgeStart/tree/57cd34bd0eb3d21e97ca251555ce186568f7f9f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 351 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 3,158 checks. A check is one rule applied to one place in the code.
+Code Assist made 3,141 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 912 | The code follows the rule |
+| Passed | 895 | The code follows the rule |
 | Open | 531 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 1,715 | The rule does not concern this place or the installed version |
-| **Total** | **3,158** | |
+| **Total** | **3,141** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -33,12 +33,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 253 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 133 | Another function builds it. |
+| An export or result cannot be read | 71 | Another function builds it. |
+| A configuration value cannot be read | 70 | For example, a function builds the configuration. |
 | The call cannot be followed | 63 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 58 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 44 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 16 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | **Total** | **531** | |
 
 The scan also recorded these project-wide gaps:
@@ -54,7 +54,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.6 | 0 | 3 | 473 | 1,687 |
-| `drizzle-orm` | 0.45.2 | 0 | 382 | 5 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 365 | 5 | 0 |
 | `@tanstack/react-query` | 5.100.10 | 0 | 204 | 25 | 0 |
 | `react` | 19.2.6 | 0 | 139 | 0 | 0 |
 | `zod` | 4.4.3 | 0 | 134 | 0 | 0 |
@@ -74,10 +74,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.6 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.6 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **912** | **531** | **1,715** |
+| **Total** | | **0** | **895** | **531** | **1,715** |
 
 <details>
-<summary>Results by rule (113 rules)</summary>
+<summary>Results by rule (112 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -99,7 +99,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 310 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 8 | 4 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 17 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 5 | 774 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 60 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -212,7 +211,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Onurlulardan/ForgeStart.git

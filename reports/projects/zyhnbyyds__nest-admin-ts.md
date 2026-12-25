@@ -1,26 +1,26 @@
 # zyhnbyyds/nest-admin-ts
 
-The scan reported no problems. 27 of the 1,145 checks stayed open.
+The scan reported no problems. 27 of the 1,143 checks stayed open.
 
 | | |
 |---|---|
 | Project | [zyhnbyyds/nest-admin-ts](https://github.com/zyhnbyyds/nest-admin-ts), "Administration API built with NestJS, Fastify and Drizzle ORM." |
 | Commit | [`9acaa30`](https://github.com/zyhnbyyds/nest-admin-ts/tree/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 219 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,145 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,143 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 998 | The code follows the rule |
 | Open | 27 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 120 | The rule does not concern this place or the installed version |
-| **Total** | **1,145** | |
+| Not applicable | 118 | The rule does not concern this place or the installed version |
+| **Total** | **1,143** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 4 | Another function builds it. |
 | **Total** | **27** | |
 
@@ -63,7 +63,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 19 | `NEST-MOD-004` | [src/app.module.ts:34](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/src/app.module.ts#L34) | Unresolved collection entry |
 | 20 | `NEST-MOD-005` | [src/app.module.ts:33](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/src/app.module.ts#L33) | Unresolved collection entry |
 | 21 | `NEST-MOD-005` | [src/app.module.ts:34](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/src/app.module.ts#L34) | Unresolved collection entry |
-| 22 | `NEST-OAS-006` | [src/main.ts:62](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/src/main.ts#L62) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 22 | `NEST-OAS-006` | [src/main.ts:62](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/src/main.ts#L62) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 23 | `NEST-REFLECTOR-001` | [src/common/auth/access-token.guard.ts:32](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/src/common/auth/access-token.guard.ts#L32) | Unresolved argument of @nestjs/core#Reflector |
 | 24 | `NEST-REFLECTOR-001` | [src/common/auth/access-token.guard.ts:70](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/src/common/auth/access-token.guard.ts#L70) | Unresolved argument of @nestjs/core#Reflector |
 | 25 | `VUE-005` | [web/src/main.ts:14](https://github.com/zyhnbyyds/nest-admin-ts/blob/9acaa30d56ce992b43f1d3e08696353a1ba8c1b9/web/src/main.ts#L14) | Unresolved argument of vue#createApp |
@@ -80,7 +80,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@nestjs/core` | 12.0.1 | 0 | 796 | 15 | 3 |
 | `zod` | 4.4.3 | 0 | 161 | 0 | 0 |
-| `drizzle-orm` | 1.0.0-rc.3 | 0 | 0 | 0 | 102 |
+| `drizzle-orm` | 1.0.0-rc.3 | 0 | 0 | 0 | 100 |
 | `vue` | 3.5.42 | 0 | 13 | 3 | 0 |
 | `axios` | 1.20.0 | 0 | 11 | 0 | 2 |
 | `mysql2` | 3.24.2 | 0 | 4 | 7 | 1 |
@@ -95,10 +95,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/schedule` | 12.0.1 | 0 | 0 | 0 | 0 |
 | `@nestjs/testing` | 12.0.1 | 0 | 0 | 0 | 0 |
 | `pino` | 10.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **998** | **27** | **120** |
+| **Total** | | **0** | **998** | **27** | **118** |
 
 <details>
-<summary>Results by rule (66 rules)</summary>
+<summary>Results by rule (65 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -114,7 +114,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-011`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86) | 0 | 0 | 0 | 4 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 21 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 6 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-021`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279) | 0 | 0 | 0 | 4 |
 | [`DRIZZLE-023`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 0 | 0 | 20 |
 | [`DRIZZLE-024`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135) | 0 | 0 | 0 | 20 |
@@ -186,7 +185,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/zyhnbyyds/nest-admin-ts.git

@@ -1,26 +1,26 @@
 # FileXego/kotoba
 
-The scan reported no problems. 3 of the 136 checks stayed open.
+The scan reported no problems. 3 of the 131 checks stayed open.
 
 | | |
 |---|---|
 | Project | [FileXego/kotoba](https://github.com/FileXego/kotoba) |
 | Commit | [`41bf52b`](https://github.com/FileXego/kotoba/tree/41bf52b36ad045a0be34dd07103dde68460663f4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 82 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 136 checks. A check is one rule applied to one place in the code.
+Code Assist made 131 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 124 | The code follows the rule |
+| Passed | 118 | The code follows the rule |
 | Open | 3 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 9 | The rule does not concern this place or the installed version |
-| **Total** | **136** | |
+| Not applicable | 10 | The rule does not concern this place or the installed version |
+| **Total** | **131** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -52,16 +52,16 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.2 | 0 | 69 | 2 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 64 | 2 | 0 |
 | `react` | 19.2.6 | 0 | 47 | 0 | 0 |
 | `elysia` | 1.4.28 | 0 | 2 | 1 | 8 |
-| `@vitejs/plugin-react` | 6.0.4 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.4 | 0 | 4 | 0 | 2 |
 | `react-dom` | 19.2.6 | 0 | 1 | 0 | 0 |
 | `vite` | 8.1.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **124** | **3** | **9** |
+| **Total** | | **0** | **118** | **3** | **10** |
 
 <details>
-<summary>Results by rule (17 rules)</summary>
+<summary>Results by rule (16 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -70,7 +70,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 53 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 2 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 5 | 0 | 0 |
 | [`ELYSIA-003`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L704-L710) | 0 | 2 | 1 | 0 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 8 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 20 | 0 | 0 |
@@ -79,7 +78,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 
@@ -99,7 +98,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/FileXego/kotoba.git

@@ -1,26 +1,26 @@
 # Blockchain-Oracle/konkyo
 
-The scan reported no problems. 620 of the 5,132 checks stayed open.
+The scan reported no problems. 620 of the 5,131 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Blockchain-Oracle/konkyo](https://github.com/Blockchain-Oracle/konkyo) |
 | Commit | [`8facf13`](https://github.com/Blockchain-Oracle/konkyo/tree/8facf131d0dc80089cde1b81472867421702a176) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 681 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 5,132 checks. A check is one rule applied to one place in the code.
+Code Assist made 5,131 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,200 | The code follows the rule |
+| Passed | 2,199 | The code follows the rule |
 | Open | 620 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2,312 | The rule does not concern this place or the installed version |
-| **Total** | **5,132** | |
+| **Total** | **5,131** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,13 +32,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| An export or result cannot be read | 221 | Another function builds it. |
+| An export or result cannot be read | 213 | Another function builds it. |
 | The call cannot be followed | 206 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 86 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 63 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 44 | It depends on a condition that the source does not settle. |
 | No separate reason recorded | 38 | Usually a project-wide gap, listed below, keeps these checks open. |
+| A module or registration cannot be read | 21 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 18 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 17 | For example, a function builds the configuration. |
 | **Total** | **620** | |
 
 The scan also recorded these project-wide gaps:
@@ -57,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 535 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 526 | 1 | 0 |
 | `@tanstack/react-query` | 5.104.2 | 0 | 125 | 11 | 0 |
-| `drizzle-orm` | 0.45.4 | 0 | 86 | 8 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 85 | 8 | 0 |
 | `@aws-sdk/client-s3` | 3.1152.0 | 0 | 14 | 39 | 2 |
 | `ai` | 7.0.141 | 0 | 53 | 2 | 0 |
 | `react-dom` | 19.3.1 | 0 | 3 | 5 | 0 |
@@ -65,10 +66,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg-boss` | 12.38.0 | 0 | 1 | 0 | 0 |
 | `resend` | 6.34.1 | 0 | 0 | 1 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,200** | **620** | **2,312** |
+| **Total** | | **0** | **2,199** | **620** | **2,312** |
 
 <details>
-<summary>Results by rule (81 rules)</summary>
+<summary>Results by rule (80 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -88,7 +89,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 4 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 23 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 6 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 22 | 980 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 188 | 7 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -170,7 +170,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Blockchain-Oracle/konkyo.git

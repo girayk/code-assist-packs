@@ -6,8 +6,8 @@ The scan reported no problems. 77 of the 225 checks stayed open.
 |---|---|
 | Project | [Cloud-Native-Convivo/bff](https://github.com/Cloud-Native-Convivo/bff), "BFF (Backend for Frontend) de CONVIVO - punto central entre AWS API Gateway y los microservicios" |
 | Commit | [`3d9acd8`](https://github.com/Cloud-Native-Convivo/bff/tree/3d9acd856b76d30bdcbd9d0a6fb57006d7384485) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 63 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,8 +33,8 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A configuration value cannot be read | 40 | For example, a function builds the configuration. |
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 6 | Another function builds it. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **77** | |
@@ -119,8 +119,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 73 | `NEST-ROUTE-002` | [src/proxy/jobs-proxy.controller.ts:11](https://github.com/Cloud-Native-Convivo/bff/blob/3d9acd856b76d30bdcbd9d0a6fb57006d7384485/src/proxy/jobs-proxy.controller.ts#L11) | Unresolved application route settings |
 | 74 | `NEST-ROUTE-002` | [src/proxy/jobs-proxy.controller.ts:27](https://github.com/Cloud-Native-Convivo/bff/blob/3d9acd856b76d30bdcbd9d0a6fb57006d7384485/src/proxy/jobs-proxy.controller.ts#L27) | Unresolved application route settings |
 | 75 | `NEST-ROUTE-002` | [src/proxy/panel.controller.ts:15](https://github.com/Cloud-Native-Convivo/bff/blob/3d9acd856b76d30bdcbd9d0a6fb57006d7384485/src/proxy/panel.controller.ts#L15) | Unresolved application route settings |
-| 76 | `RXJS-006` | [src/auth/jwt-auth.guard.ts:53](https://github.com/Cloud-Native-Convivo/bff/blob/3d9acd856b76d30bdcbd9d0a6fb57006d7384485/src/auth/jwt-auth.guard.ts#L53) | Unresolved argument of rxjs#firstValueFrom |
-| 77 | `RXJS-006` | [src/auth/jwt-auth.guard.ts:62](https://github.com/Cloud-Native-Convivo/bff/blob/3d9acd856b76d30bdcbd9d0a6fb57006d7384485/src/auth/jwt-auth.guard.ts#L62) | Unresolved argument of rxjs#firstValueFrom |
+| 76 | `RXJS-006` | [src/auth/jwt-auth.guard.ts:53](https://github.com/Cloud-Native-Convivo/bff/blob/3d9acd856b76d30bdcbd9d0a6fb57006d7384485/src/auth/jwt-auth.guard.ts#L53) | A condition decides whether rxjs#firstValueFrom runs |
+| 77 | `RXJS-006` | [src/auth/jwt-auth.guard.ts:62](https://github.com/Cloud-Native-Convivo/bff/blob/3d9acd856b76d30bdcbd9d0a6fb57006d7384485/src/auth/jwt-auth.guard.ts#L62) | A condition decides whether rxjs#firstValueFrom runs |
 
 </details>
 
@@ -203,7 +203,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Cloud-Native-Convivo/bff.git

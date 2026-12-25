@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 88 checks stayed open.
 |---|---|
 | Project | [PongooDev/Arcane-Backend-V4](https://github.com/PongooDev/Arcane-Backend-V4) |
 | Commit | [`f7df4a0`](https://github.com/PongooDev/Arcane-Backend-V4/tree/f7df4a0df6c2fffb0678e1f47163f190ce91068b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 94 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 20 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 16 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **20** | |
 
 <details>
@@ -40,26 +41,26 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `JWT-001` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Unresolved argument of jsonwebtoken#default.sign |
-| 2 | `JWT-001` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Unresolved argument of jsonwebtoken#default.sign |
-| 3 | `JWT-002` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Unresolved argument of jsonwebtoken#default.sign |
-| 4 | `JWT-002` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Unresolved argument of jsonwebtoken#default.sign |
+| 1 | `JWT-001` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 2 | `JWT-001` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
+| 3 | `JWT-002` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 4 | `JWT-002` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
 | 5 | `JWT-003` | [src/routes/auth.ts:142](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L142) | Unresolved argument of jsonwebtoken#default.verify |
 | 6 | `JWT-003` | [src/xmpp/main.ts:120](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/xmpp/main.ts#L120) | Unresolved argument of jsonwebtoken#default.verify |
 | 7 | `JWT-004` | [src/routes/auth.ts:142](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L142) | Unresolved argument of jsonwebtoken#default.verify |
 | 8 | `JWT-004` | [src/xmpp/main.ts:120](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/xmpp/main.ts#L120) | Unresolved argument of jsonwebtoken#default.verify |
-| 9 | `JWT-006` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 10 | `JWT-006` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 11 | `JWT-007` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 12 | `JWT-007` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 13 | `JWT-008` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 14 | `JWT-008` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 15 | `JWT-011` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 16 | `JWT-011` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 17 | `JWT-012` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 18 | `JWT-012` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 19 | `JWT-015` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | Cannot verify jsonwebtoken#default.sign header |
-| 20 | `JWT-015` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | Cannot verify jsonwebtoken#default.sign header |
+| 9 | `JWT-006` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 10 | `JWT-006` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
+| 11 | `JWT-007` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 12 | `JWT-007` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
+| 13 | `JWT-008` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 14 | `JWT-008` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
+| 15 | `JWT-011` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 16 | `JWT-011` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
+| 17 | `JWT-012` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 18 | `JWT-012` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
+| 19 | `JWT-015` | [src/routes/auth.ts:60](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L60) | A condition decides whether jsonwebtoken#default.sign runs |
+| 20 | `JWT-015` | [src/routes/auth.ts:64](https://github.com/PongooDev/Arcane-Backend-V4/blob/f7df4a0df6c2fffb0678e1f47163f190ce91068b/src/routes/auth.ts#L64) | A condition decides whether jsonwebtoken#default.sign runs |
 
 </details>
 
@@ -122,7 +123,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/PongooDev/Arcane-Backend-V4.git

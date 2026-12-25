@@ -1,13 +1,13 @@
 # graphql/graphiql
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [graphql/graphiql](https://github.com/graphql/graphiql) |
 | Commit | [`357cd83`](https://github.com/graphql/graphiql/tree/357cd83718373330df860c35ea5dce14f3927a53) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 608 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [graphql__graphiql.csv.gz](graphql__graphiql.csv.gz). S
 | Rule | `GRAPHQL-024` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L67-L76)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `valueFromAST()` is deprecated in graphql 17 in favour of `coerceInputLiteral()` and is removed in v18.
 
@@ -56,7 +56,7 @@ Every check is listed in [graphql__graphiql.csv.gz](graphql__graphiql.csv.gz). S
 | Rule | `GRAPHQL-025` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L79-L89)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `astFromValue()` is deprecated in graphql 17 in favour of `valueToLiteral()` and is removed in v18.
 
@@ -76,7 +76,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 29 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 28 | It is added in a way that the source does not show completely. |
 | The code may not run | 24 | It depends on a condition that the source does not settle. |
 | **Total** | **81** | |
 
@@ -85,24 +86,24 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [packages/graphiql-e2e/test/e2e-server.js:72](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L72) | Unresolved argument of express#default.static |
+| 1 | `EXPRESS-001` | [packages/graphiql-e2e/test/e2e-server.js:72](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L72) | A condition decides whether express#default.static runs |
 | 2 | `EXPRESS-005` | [packages/graphiql-e2e/test/e2e-server.js:66](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L66) | Unresolved condition argument of express#default |
-| 3 | `EXPRESS-005` | [packages/graphiql-e2e/test/e2e-server.js:72](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L72) | Unresolved argument of express#default |
-| 4 | `EXPRESS-019` | [packages/graphiql-e2e/test/e2e-server.js:72](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L72) | Cannot verify express#default.static setHeaders |
-| 5 | `EXPRESS-022` | [packages/graphiql-e2e/test/e2e-server.js:74](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L74) | Unresolved argument of express#default |
-| 6 | `GRAPHQL-014` | [packages/codemirror-graphql/src/\_\_tests\_\_/lint.test.ts:66](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/__tests__/lint.test.ts#L66) | Unresolved argument of graphql#GraphQLError |
+| 3 | `EXPRESS-005` | [packages/graphiql-e2e/test/e2e-server.js:72](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L72) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-019` | [packages/graphiql-e2e/test/e2e-server.js:72](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L72) | A condition decides whether express#default.static runs |
+| 5 | `EXPRESS-022` | [packages/graphiql-e2e/test/e2e-server.js:74](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-e2e/test/e2e-server.js#L74) | A condition decides whether express#default runs |
+| 6 | `GRAPHQL-014` | [packages/codemirror-graphql/src/\_\_tests\_\_/lint.test.ts:66](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/__tests__/lint.test.ts#L66) | A condition decides whether graphql#GraphQLError runs |
 | 7 | `GRAPHQL-014` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:128](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L128) | Unresolved argument of graphql#GraphQLError |
-| 8 | `GRAPHQL-014` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:317](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L317) | Unresolved argument of graphql#GraphQLError |
-| 9 | `GRAPHQL-014` | [packages/graphql-language-service/src/utils/\_\_tests\_\_/validateWithCustomRules.test.ts:40](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/utils/__tests__/validateWithCustomRules.test.ts#L40) | Unresolved argument of graphql#GraphQLError |
-| 10 | `GRAPHQL-015` | [packages/codemirror-graphql/src/\_\_tests\_\_/lint.test.ts:66](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/__tests__/lint.test.ts#L66) | Cannot verify graphql#GraphQLError originalError |
+| 8 | `GRAPHQL-014` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:317](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L317) | A condition decides whether graphql#GraphQLError runs |
+| 9 | `GRAPHQL-014` | [packages/graphql-language-service/src/utils/\_\_tests\_\_/validateWithCustomRules.test.ts:40](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/utils/__tests__/validateWithCustomRules.test.ts#L40) | A condition decides whether graphql#GraphQLError runs |
+| 10 | `GRAPHQL-015` | [packages/codemirror-graphql/src/\_\_tests\_\_/lint.test.ts:66](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/__tests__/lint.test.ts#L66) | A condition decides whether graphql#GraphQLError runs |
 | 11 | `GRAPHQL-015` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:128](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L128) | Cannot verify graphql#GraphQLError originalError |
-| 12 | `GRAPHQL-015` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:317](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L317) | Cannot verify graphql#GraphQLError originalError |
-| 13 | `GRAPHQL-015` | [packages/graphql-language-service/src/utils/\_\_tests\_\_/validateWithCustomRules.test.ts:40](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/utils/__tests__/validateWithCustomRules.test.ts#L40) | Cannot verify graphql#GraphQLError originalError |
-| 14 | `GRAPHQL-016` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/hint.test.ts:24](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/hint.test.ts#L24) | Cannot verify graphql#parse maxTokens |
-| 15 | `GRAPHQL-016` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/lint.test.ts:29](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/lint.test.ts#L29) | Cannot verify graphql#parse maxTokens |
-| 16 | `GRAPHQL-016` | [packages/graphiql-react/src/components/provider.tsx:476](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L476) | Cannot verify graphql#parse maxTokens |
-| 17 | `GRAPHQL-016` | [packages/graphql-language-service-server/src/GraphQLCache.ts:641](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/GraphQLCache.ts#L641) | Cannot verify graphql#parse maxTokens |
-| 18 | `GRAPHQL-016` | [packages/graphql-language-service-server/src/MessageProcessor.ts:1337](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/MessageProcessor.ts#L1337) | Cannot verify graphql#parse maxTokens |
+| 12 | `GRAPHQL-015` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:317](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L317) | A condition decides whether graphql#GraphQLError runs |
+| 13 | `GRAPHQL-015` | [packages/graphql-language-service/src/utils/\_\_tests\_\_/validateWithCustomRules.test.ts:40](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/utils/__tests__/validateWithCustomRules.test.ts#L40) | A condition decides whether graphql#GraphQLError runs |
+| 14 | `GRAPHQL-016` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/hint.test.ts:24](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/hint.test.ts#L24) | A condition decides whether graphql#parse runs |
+| 15 | `GRAPHQL-016` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/lint.test.ts:29](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/lint.test.ts#L29) | A condition decides whether graphql#parse runs |
+| 16 | `GRAPHQL-016` | [packages/graphiql-react/src/components/provider.tsx:476](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L476) | A condition decides whether graphql#parse runs |
+| 17 | `GRAPHQL-016` | [packages/graphql-language-service-server/src/GraphQLCache.ts:641](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/GraphQLCache.ts#L641) | A condition decides whether graphql#parse runs |
+| 18 | `GRAPHQL-016` | [packages/graphql-language-service-server/src/MessageProcessor.ts:1337](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/MessageProcessor.ts#L1337) | A condition decides whether graphql#parse runs |
 | 19 | `GRAPHQL-016` | [packages/graphql-language-service-server/src/\_\_tests\_\_/GraphQLCache.test.ts:147](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/__tests__/GraphQLCache.test.ts#L147) | Cannot verify graphql#parse maxTokens |
 | 20 | `GRAPHQL-016` | [packages/graphql-language-service-server/src/\_\_tests\_\_/GraphQLCache.test.ts:153](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/__tests__/GraphQLCache.test.ts#L153) | Cannot verify graphql#parse maxTokens |
 | 21 | `GRAPHQL-016` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDefinition.test.ts:105](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDefinition.test.ts#L105) | Cannot verify graphql#parse maxTokens |
@@ -110,11 +111,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 23 | `GRAPHQL-016` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:41](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L41) | Cannot verify graphql#parse maxTokens |
 | 24 | `GRAPHQL-016` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:121](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L121) | Cannot verify graphql#parse maxTokens |
 | 25 | `GRAPHQL-016` | [packages/graphql-language-service/src/parser/parseDocument.ts:12](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/parser/parseDocument.ts#L12) | Cannot verify graphql#parse maxTokens |
-| 26 | `GRAPHQL-017` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/hint.test.ts:24](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/hint.test.ts#L24) | Cannot verify graphql#parse noLocation |
-| 27 | `GRAPHQL-017` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/lint.test.ts:29](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/lint.test.ts#L29) | Cannot verify graphql#parse noLocation |
-| 28 | `GRAPHQL-017` | [packages/graphiql-react/src/components/provider.tsx:476](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L476) | Cannot verify graphql#parse noLocation |
-| 29 | `GRAPHQL-017` | [packages/graphql-language-service-server/src/GraphQLCache.ts:641](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/GraphQLCache.ts#L641) | Cannot verify graphql#parse noLocation |
-| 30 | `GRAPHQL-017` | [packages/graphql-language-service-server/src/MessageProcessor.ts:1337](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/MessageProcessor.ts#L1337) | Cannot verify graphql#parse noLocation |
+| 26 | `GRAPHQL-017` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/hint.test.ts:24](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/hint.test.ts#L24) | A condition decides whether graphql#parse runs |
+| 27 | `GRAPHQL-017` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/lint.test.ts:29](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/lint.test.ts#L29) | A condition decides whether graphql#parse runs |
+| 28 | `GRAPHQL-017` | [packages/graphiql-react/src/components/provider.tsx:476](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L476) | A condition decides whether graphql#parse runs |
+| 29 | `GRAPHQL-017` | [packages/graphql-language-service-server/src/GraphQLCache.ts:641](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/GraphQLCache.ts#L641) | A condition decides whether graphql#parse runs |
+| 30 | `GRAPHQL-017` | [packages/graphql-language-service-server/src/MessageProcessor.ts:1337](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/MessageProcessor.ts#L1337) | A condition decides whether graphql#parse runs |
 | 31 | `GRAPHQL-017` | [packages/graphql-language-service-server/src/\_\_tests\_\_/GraphQLCache.test.ts:147](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/__tests__/GraphQLCache.test.ts#L147) | Cannot verify graphql#parse noLocation |
 | 32 | `GRAPHQL-017` | [packages/graphql-language-service-server/src/\_\_tests\_\_/GraphQLCache.test.ts:153](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/__tests__/GraphQLCache.test.ts#L153) | Cannot verify graphql#parse noLocation |
 | 33 | `GRAPHQL-017` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDefinition.test.ts:105](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDefinition.test.ts#L105) | Cannot verify graphql#parse noLocation |
@@ -122,11 +123,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `GRAPHQL-017` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:41](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L41) | Cannot verify graphql#parse noLocation |
 | 36 | `GRAPHQL-017` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDiagnostics.test.ts:121](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDiagnostics.test.ts#L121) | Cannot verify graphql#parse noLocation |
 | 37 | `GRAPHQL-017` | [packages/graphql-language-service/src/parser/parseDocument.ts:12](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/parser/parseDocument.ts#L12) | Cannot verify graphql#parse noLocation |
-| 38 | `GRAPHQL-018` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/hint.test.ts:24](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/hint.test.ts#L24) | Cannot verify graphql#parse allowEmptySelectionSets |
-| 39 | `GRAPHQL-018` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/lint.test.ts:29](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/lint.test.ts#L29) | Cannot verify graphql#parse allowEmptySelectionSets |
-| 40 | `GRAPHQL-018` | [packages/graphiql-react/src/components/provider.tsx:476](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L476) | Cannot verify graphql#parse allowEmptySelectionSets |
-| 41 | `GRAPHQL-018` | [packages/graphql-language-service-server/src/GraphQLCache.ts:641](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/GraphQLCache.ts#L641) | Cannot verify graphql#parse allowEmptySelectionSets |
-| 42 | `GRAPHQL-018` | [packages/graphql-language-service-server/src/MessageProcessor.ts:1337](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/MessageProcessor.ts#L1337) | Cannot verify graphql#parse allowEmptySelectionSets |
+| 38 | `GRAPHQL-018` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/hint.test.ts:24](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/hint.test.ts#L24) | A condition decides whether graphql#parse runs |
+| 39 | `GRAPHQL-018` | [packages/codemirror-graphql/src/variables/\_\_tests\_\_/lint.test.ts:29](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/codemirror-graphql/src/variables/__tests__/lint.test.ts#L29) | A condition decides whether graphql#parse runs |
+| 40 | `GRAPHQL-018` | [packages/graphiql-react/src/components/provider.tsx:476](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L476) | A condition decides whether graphql#parse runs |
+| 41 | `GRAPHQL-018` | [packages/graphql-language-service-server/src/GraphQLCache.ts:641](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/GraphQLCache.ts#L641) | A condition decides whether graphql#parse runs |
+| 42 | `GRAPHQL-018` | [packages/graphql-language-service-server/src/MessageProcessor.ts:1337](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/MessageProcessor.ts#L1337) | A condition decides whether graphql#parse runs |
 | 43 | `GRAPHQL-018` | [packages/graphql-language-service-server/src/\_\_tests\_\_/GraphQLCache.test.ts:147](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/__tests__/GraphQLCache.test.ts#L147) | Cannot verify graphql#parse allowEmptySelectionSets |
 | 44 | `GRAPHQL-018` | [packages/graphql-language-service-server/src/\_\_tests\_\_/GraphQLCache.test.ts:153](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service-server/src/__tests__/GraphQLCache.test.ts#L153) | Cannot verify graphql#parse allowEmptySelectionSets |
 | 45 | `GRAPHQL-018` | [packages/graphql-language-service/src/interface/\_\_tests\_\_/getDefinition.test.ts:105](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphql-language-service/src/interface/__tests__/getDefinition.test.ts#L105) | Cannot verify graphql#parse allowEmptySelectionSets |
@@ -162,10 +163,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 75 | `REACT-005` | [packages/graphiql-react/src/components/provider.tsx:446](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L446) | Unresolved argument of react#useContext |
 | 76 | `REACT-013` | [packages/graphiql-react/src/hooks/use-graphiql-settings.ts:117](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/hooks/use-graphiql-settings.ts#L117) | Unresolved argument of react#useSyncExternalStore |
 | 77 | `REACT-018` | [packages/graphiql-react/src/utility/hooks.ts:195](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/utility/hooks.ts#L195) | Unresolved argument of react#useEffect |
-| 78 | `REACT-DOM-003` | [packages/graphiql/src/GraphiQL.tsx:495](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql/src/GraphiQL.tsx#L495) | Unresolved argument of react-dom#createPortal |
-| 79 | `ZUSTAND-006` | [packages/graphiql-plugin-collections/src/\_\_mocks\_\_/@graphiql/react.ts:71](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-plugin-collections/src/__mocks__/%40graphiql/react.ts#L71) | Unresolved argument of zustand/shallow#useShallow |
+| 78 | `REACT-DOM-003` | [packages/graphiql/src/GraphiQL.tsx:495](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql/src/GraphiQL.tsx#L495) | A condition decides whether react-dom#createPortal runs |
+| 79 | `ZUSTAND-006` | [packages/graphiql-plugin-collections/src/\_\_mocks\_\_/@graphiql/react.ts:71](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-plugin-collections/src/__mocks__/%40graphiql/react.ts#L71) | A condition decides whether zustand/shallow#useShallow runs |
 | 80 | `ZUSTAND-006` | [packages/graphiql-react/src/components/provider.tsx:457](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/components/provider.tsx#L457) | Unresolved argument of zustand/shallow#useShallow |
-| 81 | `ZUSTAND-006` | [packages/graphiql-react/src/utility/create-bounded-use-store.ts:7](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/utility/create-bounded-use-store.ts#L7) | Unresolved argument of zustand/shallow#useShallow |
+| 81 | `ZUSTAND-006` | [packages/graphiql-react/src/utility/create-bounded-use-store.ts:7](https://github.com/graphql/graphiql/blob/357cd83718373330df860c35ea5dce14f3927a53/packages/graphiql-react/src/utility/create-bounded-use-store.ts#L7) | A condition decides whether zustand/shallow#useShallow runs |
 
 </details>
 
@@ -302,7 +303,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/graphql/graphiql.git

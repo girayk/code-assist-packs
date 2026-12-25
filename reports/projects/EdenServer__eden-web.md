@@ -6,8 +6,8 @@ The scan reported no problems. 15 of the 131 checks stayed open.
 |---|---|
 | Project | [EdenServer/eden-web](https://github.com/EdenServer/eden-web), "Online tools for use with the Eden game server." |
 | Commit | [`fedf6fe`](https://github.com/EdenServer/eden-web/tree/fedf6fe2174249253bf392b76d094e6ac4465b05) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 86 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **15** | |
 
 <details>
@@ -40,21 +41,21 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-005` | [api/v1/accounts.js:101](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/accounts.js#L101) | Cannot verify axios#default baseUrl, withXsrfToken |
-| 2 | `AXIOS-008` | [api/v1/accounts.js:101](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/accounts.js#L101) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
-| 3 | `AXIOS-011` | [api/v1/accounts.js:101](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/accounts.js#L101) | Cannot verify axios#default validateStatus |
+| 1 | `AXIOS-005` | [api/v1/accounts.js:101](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/accounts.js#L101) | A condition decides whether axios#default runs |
+| 2 | `AXIOS-008` | [api/v1/accounts.js:101](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/accounts.js#L101) | A condition decides whether axios#default runs |
+| 3 | `AXIOS-011` | [api/v1/accounts.js:101](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/accounts.js#L101) | A condition decides whether axios#default runs |
 | 4 | `EXPRESS-005` | [index.ts:31](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/index.ts#L31) | Unresolved condition argument of express#default |
 | 5 | `EXPRESS-014` | [index.ts:33](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/index.ts#L33) | Unresolved argument of express#default |
 | 6 | `EXPRESS-021` | [index.ts:33](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/index.ts#L33) | Unresolved argument of express#default |
-| 7 | `JWT-001` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Unresolved argument of jsonwebtoken#default.sign |
-| 8 | `JWT-002` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Unresolved argument of jsonwebtoken#default.sign |
+| 7 | `JWT-001` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
+| 8 | `JWT-002` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
 | 9 | `JWT-003` | [api/v1/accounts.js:21](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/accounts.js#L21) | Unresolved argument of jsonwebtoken#default.verify |
-| 10 | `JWT-006` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
-| 11 | `JWT-007` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
-| 12 | `JWT-008` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 13 | `JWT-011` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Cannot verify jsonwebtoken#default.sign noTimestamp |
-| 14 | `JWT-012` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 15 | `JWT-015` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | Cannot verify jsonwebtoken#default.sign header |
+| 10 | `JWT-006` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
+| 11 | `JWT-007` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
+| 12 | `JWT-008` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
+| 13 | `JWT-011` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
+| 14 | `JWT-012` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
+| 15 | `JWT-015` | [api/v1/utils/accounts.js:40](https://github.com/EdenServer/eden-web/blob/fedf6fe2174249253bf392b76d094e6ac4465b05/api/v1/utils/accounts.js#L40) | A condition decides whether jsonwebtoken#default.sign runs |
 
 </details>
 
@@ -134,7 +135,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EdenServer/eden-web.git

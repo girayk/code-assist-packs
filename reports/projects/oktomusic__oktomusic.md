@@ -6,8 +6,8 @@ The scan reported no problems. 88 of the 839 checks stayed open.
 |---|---|
 | Project | [oktomusic/oktomusic](https://github.com/oktomusic/oktomusic) |
 | Commit | [`3478d8e`](https://github.com/oktomusic/oktomusic/tree/3478d8e1785629991e7593885c495c19ac43e8ac) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 381 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 54 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 20 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 53 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 21 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 14 | Another function builds it. |
 | **Total** | **88** | |
 
@@ -128,7 +128,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 84 | `NEST-MOD-009` | [apps/backend/src/bullmq/bullmq.module.ts:38](https://github.com/oktomusic/oktomusic/blob/3478d8e1785629991e7593885c495c19ac43e8ac/apps/backend/src/bullmq/bullmq.module.ts#L38) | Unresolved local export token |
 | 85 | `NEST-MOD-009` | [apps/backend/src/config/app-config.module.ts:25](https://github.com/oktomusic/oktomusic/blob/3478d8e1785629991e7593885c495c19ac43e8ac/apps/backend/src/config/app-config.module.ts#L25) | Unresolved local export token |
 | 86 | `NEST-QUEUE-001` | [apps/backend/src/bullmq/processors/indexing.processor.ts:103](https://github.com/oktomusic/oktomusic/blob/3478d8e1785629991e7593885c495c19ac43e8ac/apps/backend/src/bullmq/processors/indexing.processor.ts#L103) | Unresolved participant shape |
-| 87 | `REACT-DOM-003` | [apps/frontend/src/components/Dialogs/DialogPrint.tsx:49](https://github.com/oktomusic/oktomusic/blob/3478d8e1785629991e7593885c495c19ac43e8ac/apps/frontend/src/components/Dialogs/DialogPrint.tsx#L49) | Unresolved argument of react-dom#createPortal |
+| 87 | `REACT-DOM-003` | [apps/frontend/src/components/Dialogs/DialogPrint.tsx:49](https://github.com/oktomusic/oktomusic/blob/3478d8e1785629991e7593885c495c19ac43e8ac/apps/frontend/src/components/Dialogs/DialogPrint.tsx#L49) | A condition decides whether react-dom#createPortal runs |
 | 88 | `SUPERTEST-007` | [apps/backend/test/reporting.e2e-spec.ts:71](https://github.com/oktomusic/oktomusic/blob/3478d8e1785629991e7593885c495c19ac43e8ac/apps/backend/test/reporting.e2e-spec.ts#L71) | Unresolved argument of supertest#default |
 
 </details>
@@ -278,7 +278,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/oktomusic/oktomusic.git

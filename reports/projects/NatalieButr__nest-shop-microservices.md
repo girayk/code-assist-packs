@@ -1,13 +1,13 @@
 # NatalieButr/nest-shop-microservices
 
-The scan reported 11 warnings. Nobody has reviewed the warnings yet.
+The scan reported 11 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [NatalieButr/nest-shop-microservices](https://github.com/NatalieButr/nest-shop-microservices), "Mini e-commerce backend built with NestJS microservices, RabbitMQ and PostgreSQL" |
 | Commit | [`17e0126`](https://github.com/NatalieButr/nest-shop-microservices/tree/17e01268249d9dbe895ec86fad8d293af79fe42c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 283 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [NatalieButr__nest-shop-microservices.csv](NatalieButr_
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 10, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -64,7 +64,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **9** | |
 
 <details>
@@ -72,15 +72,15 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `NODEMAILER-002` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | Unresolved argument of nodemailer#createTransport |
-| 2 | `NODEMAILER-003` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | Cannot verify nodemailer#createTransport SES.ses |
-| 3 | `NODEMAILER-004` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | Cannot verify nodemailer#createTransport SES.sesClient |
-| 4 | `NODEMAILER-007` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | Cannot verify nodemailer#createTransport pool |
-| 5 | `NODEMAILER-008` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES |
-| 6 | `NODEMAILER-009` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | Cannot verify nodemailer#createTransport secure |
-| 7 | `NODEMAILER-010` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | Cannot verify nodemailer#createTransport tls |
-| 8 | `RXJS-008` | [web/src/app/core/auth/interceptors/session-expired.interceptor.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/web/src/app/core/auth/interceptors/session-expired.interceptor.ts#L23) | Unresolved argument of rxjs#throwError |
-| 9 | `RXJS-008` | [web/src/app/core/auth/interceptors/session-expired.interceptor.ts:30](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/web/src/app/core/auth/interceptors/session-expired.interceptor.ts#L30) | Unresolved argument of rxjs#throwError |
+| 1 | `NODEMAILER-002` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | A condition decides whether nodemailer#createTransport runs |
+| 2 | `NODEMAILER-003` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | A condition decides whether nodemailer#createTransport runs |
+| 3 | `NODEMAILER-004` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | A condition decides whether nodemailer#createTransport runs |
+| 4 | `NODEMAILER-007` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | A condition decides whether nodemailer#createTransport runs |
+| 5 | `NODEMAILER-008` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | A condition decides whether nodemailer#createTransport runs |
+| 6 | `NODEMAILER-009` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | A condition decides whether nodemailer#createTransport runs |
+| 7 | `NODEMAILER-010` | [apps/notifications/src/mail/mailer.service.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/apps/notifications/src/mail/mailer.service.ts#L23) | A condition decides whether nodemailer#createTransport runs |
+| 8 | `RXJS-008` | [web/src/app/core/auth/interceptors/session-expired.interceptor.ts:23](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/web/src/app/core/auth/interceptors/session-expired.interceptor.ts#L23) | A condition decides whether rxjs#throwError runs |
+| 9 | `RXJS-008` | [web/src/app/core/auth/interceptors/session-expired.interceptor.ts:30](https://github.com/NatalieButr/nest-shop-microservices/blob/17e01268249d9dbe895ec86fad8d293af79fe42c/web/src/app/core/auth/interceptors/session-expired.interceptor.ts#L30) | A condition decides whether rxjs#throwError runs |
 
 </details>
 
@@ -204,7 +204,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NatalieButr/nest-shop-microservices.git

@@ -6,8 +6,8 @@ The scan reported no problems. 223 of the 5,058 checks stayed open.
 |---|---|
 | Project | [ManuelR-T/paperplay](https://github.com/ManuelR-T/paperplay), "Interactive research papers with source-linked figures and Meta AI" |
 | Commit | [`1195c8d`](https://github.com/ManuelR-T/paperplay/tree/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 583 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,9 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The code may not run | 122 | It depends on a condition that the source does not settle. |
-| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 29 | Another function builds it. |
 | The call cannot be followed | 29 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 23 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A configuration value cannot be read | 2 | For example, a function builds the configuration. |
 | **Total** | **223** | |
 
@@ -226,15 +227,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 180 | `NEXT-ISR-001` | [app/api/widget-capabilities/route.ts:3](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/app/api/widget-capabilities/route.ts#L3) | Unresolved invocation target |
 | 181 | `NEXT-ISR-001` | [app/s/\[id\]/route.ts:4](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/app/s/%5Bid%5D/route.ts#L4) | Unsupported invocation path |
 | 182 | `NEXT-LOCALE-001` | [next.config.ts:1](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/next.config.ts#L1) | Unresolved configuration combination |
-| 183 | `OPENAI-002` | [scripts/check-meta.ts:30](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L30) | Unresolved argument of openai#default |
-| 184 | `OPENAI-003` | [scripts/check-meta.ts:30](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L30) | Cannot verify openai#default httpAgent |
-| 185 | `OPENAI-006` | [scripts/check-meta.ts:49](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L49) | Cannot verify openai#default timeout |
-| 186 | `OPENAI-006` | [scripts/check-meta.ts:53](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L53) | Cannot verify openai#default timeout |
-| 187 | `OPENAI-006` | [scripts/check-meta.ts:65](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L65) | Cannot verify openai#default timeout |
-| 188 | `OPENAI-006` | [scripts/check-meta.ts:67](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L67) | Cannot verify openai#default timeout |
-| 189 | `OPENAI-006` | [scripts/check-meta.ts:91](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L91) | Cannot verify openai#default timeout |
-| 190 | `OPENAI-011` | [scripts/check-meta.ts:59](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L59) | Cannot verify openai#default include, include_obfuscation, starting_after, stream, betas, after, before, limit, order |
-| 191 | `OPENAI-011` | [scripts/check-meta.ts:68](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L68) | Cannot verify openai#default include, include_obfuscation, starting_after, stream, betas, after, before, limit, order |
+| 183 | `OPENAI-002` | [scripts/check-meta.ts:30](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L30) | A condition decides whether openai#default runs |
+| 184 | `OPENAI-003` | [scripts/check-meta.ts:30](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L30) | A condition decides whether openai#default runs |
+| 185 | `OPENAI-006` | [scripts/check-meta.ts:49](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L49) | A condition decides whether openai#default runs |
+| 186 | `OPENAI-006` | [scripts/check-meta.ts:53](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L53) | A condition decides whether openai#default runs |
+| 187 | `OPENAI-006` | [scripts/check-meta.ts:65](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L65) | A condition decides whether openai#default runs |
+| 188 | `OPENAI-006` | [scripts/check-meta.ts:67](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L67) | A condition decides whether openai#default runs |
+| 189 | `OPENAI-006` | [scripts/check-meta.ts:91](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L91) | A condition decides whether openai#default runs |
+| 190 | `OPENAI-011` | [scripts/check-meta.ts:59](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L59) | A condition decides whether openai#default runs |
+| 191 | `OPENAI-011` | [scripts/check-meta.ts:68](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/scripts/check-meta.ts#L68) | A condition decides whether openai#default runs |
 | 192 | `REACT-013` | [components/dataset-study.tsx:31](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/dataset-study.tsx#L31) | Unresolved argument of react#useSyncExternalStore |
 | 193 | `REACT-013` | [components/discrete-view.tsx:18](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/discrete-view.tsx#L18) | Unresolved argument of react#useSyncExternalStore |
 | 194 | `REACT-013` | [components/execution-monitor.tsx:8](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/execution-monitor.tsx#L8) | Unresolved argument of react#useSyncExternalStore |
@@ -253,20 +254,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 207 | `REACT-014` | [components/physical-field-view.tsx:25](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/physical-field-view.tsx#L25) | Unresolved argument of react#useSyncExternalStore |
 | 208 | `REACT-014` | [components/use-representation-selections.ts:13](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/use-representation-selections.ts#L13) | Unresolved argument of react#useSyncExternalStore |
 | 209 | `REACT-014` | [lib/use-import-controller.ts:20](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/use-import-controller.ts#L20) | Unresolved argument of react#useSyncExternalStore |
-| 210 | `REACT-DOM-003` | [components/automatic-paper-progress.tsx:49](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/automatic-paper-progress.tsx#L49) | Unresolved argument of react-dom#createPortal |
-| 211 | `REACT-DOM-003` | [components/automatic-paper-progress.tsx:50](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/automatic-paper-progress.tsx#L50) | Unresolved argument of react-dom#createPortal |
-| 212 | `REACT-DOM-003` | [components/automatic-paper.tsx:122](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/automatic-paper.tsx#L122) | Unresolved argument of react-dom#createPortal |
-| 213 | `REACT-DOM-003` | [components/inline-source-widget.tsx:15](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/inline-source-widget.tsx#L15) | Unresolved argument of react-dom#createPortal |
-| 214 | `ZOD-027` | [lib/automatic/legacy-pipeline.ts:64](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/legacy-pipeline.ts#L64) | Unresolved argument of zod#z.object |
-| 215 | `ZOD-027` | [lib/automatic/pipeline.ts:89](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/pipeline.ts#L89) | Unresolved argument of zod#z.object |
-| 216 | `ZOD-029` | [lib/automatic/legacy-pipeline.ts:64](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/legacy-pipeline.ts#L64) | Unresolved argument of zod#z.enum |
-| 217 | `ZOD-029` | [lib/automatic/pipeline.ts:89](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/pipeline.ts#L89) | Unresolved argument of zod#z.enum |
-| 218 | `ZOD-031` | [components/short-link-actions.tsx:12](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/short-link-actions.tsx#L12) | Unresolved argument of zod#z.array |
-| 219 | `ZOD-056` | [lib/artifacts/experiment-session.ts:118](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/artifacts/experiment-session.ts#L118) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 220 | `ZOD-056` | [lib/artifacts/experiment-session.ts:118](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/artifacts/experiment-session.ts#L118) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 221 | `ZOD-056` | [lib/artifacts/experiment-session.ts:118](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/artifacts/experiment-session.ts#L118) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 222 | `ZOD-056` | [lib/automatic/legacy-pipeline.ts:64](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/legacy-pipeline.ts#L64) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 223 | `ZOD-056` | [lib/automatic/pipeline.ts:89](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/pipeline.ts#L89) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
+| 210 | `REACT-DOM-003` | [components/automatic-paper-progress.tsx:49](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/automatic-paper-progress.tsx#L49) | A condition decides whether react-dom#createPortal runs |
+| 211 | `REACT-DOM-003` | [components/automatic-paper-progress.tsx:50](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/automatic-paper-progress.tsx#L50) | A condition decides whether react-dom#createPortal runs |
+| 212 | `REACT-DOM-003` | [components/automatic-paper.tsx:122](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/automatic-paper.tsx#L122) | A condition decides whether react-dom#createPortal runs |
+| 213 | `REACT-DOM-003` | [components/inline-source-widget.tsx:15](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/inline-source-widget.tsx#L15) | A condition decides whether react-dom#createPortal runs |
+| 214 | `ZOD-027` | [lib/automatic/legacy-pipeline.ts:64](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/legacy-pipeline.ts#L64) | A condition decides whether zod#z.object runs |
+| 215 | `ZOD-027` | [lib/automatic/pipeline.ts:89](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/pipeline.ts#L89) | A condition decides whether zod#z.object runs |
+| 216 | `ZOD-029` | [lib/automatic/legacy-pipeline.ts:64](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/legacy-pipeline.ts#L64) | A condition decides whether zod#z.enum runs |
+| 217 | `ZOD-029` | [lib/automatic/pipeline.ts:89](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/pipeline.ts#L89) | A condition decides whether zod#z.enum runs |
+| 218 | `ZOD-031` | [components/short-link-actions.tsx:12](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/components/short-link-actions.tsx#L12) | A condition decides whether zod#z.array runs |
+| 219 | `ZOD-056` | [lib/artifacts/experiment-session.ts:118](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/artifacts/experiment-session.ts#L118) | A condition decides whether zod#z.string runs |
+| 220 | `ZOD-056` | [lib/artifacts/experiment-session.ts:118](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/artifacts/experiment-session.ts#L118) | A condition decides whether zod#z.string runs |
+| 221 | `ZOD-056` | [lib/artifacts/experiment-session.ts:118](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/artifacts/experiment-session.ts#L118) | A condition decides whether zod#z.string runs |
+| 222 | `ZOD-056` | [lib/automatic/legacy-pipeline.ts:64](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/legacy-pipeline.ts#L64) | A condition decides whether zod#z.number runs |
+| 223 | `ZOD-056` | [lib/automatic/pipeline.ts:89](https://github.com/ManuelR-T/paperplay/blob/1195c8d6bd3c545ee1ac5ffd1262c74e984eaf05/lib/automatic/pipeline.ts#L89) | A condition decides whether zod#z.number runs |
 
 </details>
 
@@ -355,7 +356,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ManuelR-T/paperplay.git

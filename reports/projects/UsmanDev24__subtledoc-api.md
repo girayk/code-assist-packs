@@ -1,26 +1,26 @@
 # UsmanDev24/subtledoc-api
 
-The scan reported no problems. 59 of the 131 checks stayed open.
+The scan reported no problems. 59 of the 127 checks stayed open.
 
 | | |
 |---|---|
 | Project | [UsmanDev24/subtledoc-api](https://github.com/UsmanDev24/subtledoc-api) |
 | Commit | [`3c760df`](https://github.com/UsmanDev24/subtledoc-api/tree/3c760dfb180eeaffd9e2663b23c9f01494951d97) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 55 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 131 checks. A check is one rule applied to one place in the code.
+Code Assist made 127 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 42 | The code follows the rule |
 | Open | 59 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 30 | The rule does not concern this place or the installed version |
-| **Total** | **131** | |
+| Not applicable | 26 | The rule does not concern this place or the installed version |
+| **Total** | **127** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 59 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **59** | |
 
 <details>
@@ -52,8 +53,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 10 | `AWS-S3-005` | [src/lib/s3.ts:75](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/lib/s3.ts#L75) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 11 | `AWS-S3-005` | [src/lib/s3.ts:86](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/lib/s3.ts#L86) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 12 | `AWS-S3-005` | [src/lib/s3.ts:154](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/lib/s3.ts#L154) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
-| 13 | `AWS-S3-007` | [src/lib/s3.ts:43](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/lib/s3.ts#L43) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 14 | `AWS-S3-008` | [src/lib/s3.ts:43](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/lib/s3.ts#L43) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
+| 13 | `AWS-S3-007` | [src/lib/s3.ts:43](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/lib/s3.ts#L43) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 14 | `AWS-S3-008` | [src/lib/s3.ts:43](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/lib/s3.ts#L43) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
 | 15 | `VALIBOT-007` | [src/modules/docs/doc.routes.ts:73](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/modules/docs/doc.routes.ts#L73) | Cannot verify valibot#pipe ~run |
 | 16 | `VALIBOT-007` | [src/modules/docs/doc.routes.ts:74](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/modules/docs/doc.routes.ts#L74) | Cannot verify valibot#pipe ~run |
 | 17 | `VALIBOT-007` | [src/modules/docs/doc.routes.ts:113](https://github.com/UsmanDev24/subtledoc-api/blob/3c760dfb180eeaffd9e2663b23c9f01494951d97/src/modules/docs/doc.routes.ts#L113) | Cannot verify valibot#pipe ~run |
@@ -110,15 +111,15 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `valibot` | 1.5.0 | 0 | 26 | 45 | 0 |
 | `@aws-sdk/client-s3` | 3.1158.0 | 0 | 10 | 14 | 1 |
-| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 23 |
+| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 19 |
 | `better-auth` | 1.7.30 | 0 | 4 | 0 | 2 |
 | `redis` | 6.3.0 | 0 | 2 | 0 | 4 |
 | `hono` | 5.0.3 | 0 | 0 | 0 | 0 |
 | `pg` | 8.23.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **42** | **59** | **30** |
+| **Total** | | **0** | **42** | **59** | **26** |
 
 <details>
-<summary>Results by rule (25 rules)</summary>
+<summary>Results by rule (24 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -133,7 +134,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-001`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106) | 0 | 0 | 0 | 14 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 1 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 4 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 4 |
 | [`REDIS-002`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L66-L80) | 0 | 1 | 0 | 0 |
 | [`REDIS-003`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843) | 0 | 0 | 0 | 1 |
 | [`REDIS-006`](https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843) | 0 | 0 | 0 | 1 |
@@ -165,7 +165,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/UsmanDev24/subtledoc-api.git

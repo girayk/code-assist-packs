@@ -28,15 +28,17 @@ drizzle-orm,DRIZZLE-001,Passed,engines/transactions/src/db/schema.ts,124,
 drizzle-orm,DRIZZLE-001,Passed,engines/transactions/src/db/schema.ts,150,
 drizzle-orm,DRIZZLE-001,Passed,engines/transactions/src/db/schema.ts,187,
 drizzle-orm,DRIZZLE-001,Passed,engines/transactions/src/db/schema.ts,214,
-drizzle-orm,DRIZZLE-005,Open,engines/transactions/test/refund-concurrency.pg.test.ts,65,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,engines/transactions/test/refund-concurrency.pg.test.ts,65,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-008,Open,apps/api/src/demo-audit.ts,124,Unresolved argument of drizzle-orm#sql.raw
 drizzle-orm,DRIZZLE-008,Open,apps/api/src/demo-audit.ts,125,Unresolved argument of drizzle-orm#sql.raw
-drizzle-orm,DRIZZLE-010,Open,engines/db/open.ts,89,Unresolved argument of drizzle-orm/node-postgres#drizzle
+drizzle-orm,DRIZZLE-008,Open,engines/db/test/rls.test.ts,158,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-008,Open,engines/db/test/rls.test.ts,159,Unresolved argument of drizzle-orm#sql.raw
+drizzle-orm,DRIZZLE-010,Open,engines/db/open.ts,89,A condition decides whether drizzle-orm/node-postgres#drizzle runs
 drizzle-orm,DRIZZLE-010,Passed,engines/db/open.ts,99,
 @nestjs/core,NEST-NODE-001,Passed,package.json,1,
 @nestjs/swagger,NEST-OAS-003,Passed,package.json,1,
 pg,PG-001,Passed,apps/api/src/audit-target.ts,100,
-pg,PG-001,Open,apps/api/src/audit-target.ts,101,Unresolved argument of pg#default.Client
+pg,PG-001,Open,apps/api/src/audit-target.ts,101,A condition decides whether pg#default.Client runs
 pg,PG-001,Passed,apps/api/src/audit-target.ts,102,
 pg,PG-001,Passed,apps/api/src/audit-target.ts,105,
 pg,PG-001,Passed,apps/api/src/audit-target.ts,127,
@@ -70,7 +72,7 @@ pg,PG-001,Passed,engines/transactions/test/shift-close-race.pg.test.ts,83,
 pg,PG-001,Passed,engines/transactions/test/shift-close-race.pg.test.ts,87,
 pg,PG-003,Passed,package.json,1,
 pg,PG-004,Passed,apps/api/src/audit-target.ts,100,
-pg,PG-004,Open,apps/api/src/audit-target.ts,101,Unresolved argument of pg#default.Client
+pg,PG-004,Open,apps/api/src/audit-target.ts,101,A condition decides whether pg#default.Client runs
 pg,PG-004,Passed,apps/api/src/audit-target.ts,102,
 pg,PG-004,Passed,apps/api/src/audit-target.ts,105,
 pg,PG-004,Passed,apps/api/src/audit-target.ts,127,
@@ -103,7 +105,7 @@ pg,PG-004,Passed,engines/transactions/test/shift-close-race.pg.test.ts,80,
 pg,PG-004,Passed,engines/transactions/test/shift-close-race.pg.test.ts,83,
 pg,PG-004,Passed,engines/transactions/test/shift-close-race.pg.test.ts,87,
 pg,PG-006,Passed,apps/api/src/audit-target.ts,100,
-pg,PG-006,Open,apps/api/src/audit-target.ts,101,Unresolved argument of pg#default.Client
+pg,PG-006,Open,apps/api/src/audit-target.ts,101,A condition decides whether pg#default.Client runs
 pg,PG-006,Passed,apps/api/src/audit-target.ts,102,
 pg,PG-006,Passed,apps/api/src/audit-target.ts,105,
 pg,PG-006,Passed,apps/api/src/audit-target.ts,127,
@@ -112,9 +114,17 @@ pg,PG-006,Open,apps/api/src/audit-target.ts,164,Unresolved argument of pg#defaul
 pg,PG-006,Passed,engines/catalog/test/lead-service.pg.test.ts,112,
 pg,PG-006,Open,engines/catalog/test/lead-service.pg.test.ts,113,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,engines/catalog/test/pg-harness.ts,95,
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,99,Unresolved argument of pg#default.Client
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,100,Unresolved argument of pg#default.Client
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,101,Unresolved argument of pg#default.Client
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,106,Unresolved argument of pg#default.Client
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,107,Unresolved argument of pg#default.Client
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,109,Unresolved argument of pg#default.Client
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,110,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,engines/catalog/test/pg-harness.ts,156,
 pg,PG-006,Passed,engines/catalog/test/pg-harness.ts,157,
 pg,PG-006,Passed,engines/catalog/test/pg-harness.ts,158,
+pg,PG-006,Open,engines/catalog/test/pg-harness.ts,159,Unresolved argument of pg#default.Client
 pg,PG-006,Passed,engines/catalog/test/pg-harness.ts,167,
 pg,PG-006,Passed,engines/people/test/people-service.pg.test.ts,41,
 pg,PG-006,Passed,engines/people/test/people-service.pg.test.ts,42,
@@ -128,7 +138,7 @@ pg,PG-006,Passed,engines/transactions/test/shift-close-race.pg.test.ts,80,
 pg,PG-006,Passed,engines/transactions/test/shift-close-race.pg.test.ts,83,
 pg,PG-006,Passed,engines/transactions/test/shift-close-race.pg.test.ts,87,
 pg,PG-008,Not applicable,apps/api/src/audit-target.ts,100,
-pg,PG-008,Open,apps/api/src/audit-target.ts,101,Cannot verify pg#default.Client text
+pg,PG-008,Open,apps/api/src/audit-target.ts,101,A condition decides whether pg#default.Client runs
 pg,PG-008,Not applicable,apps/api/src/audit-target.ts,102,
 pg,PG-008,Not applicable,apps/api/src/audit-target.ts,105,
 pg,PG-008,Not applicable,apps/api/src/audit-target.ts,127,
@@ -194,7 +204,7 @@ pg,PG-009,Passed,engines/transactions/test/shift-close-race.pg.test.ts,80,
 pg,PG-009,Passed,engines/transactions/test/shift-close-race.pg.test.ts,83,
 pg,PG-009,Passed,engines/transactions/test/shift-close-race.pg.test.ts,87,
 pg,PG-010,Passed,apps/api/src/audit-target.ts,100,
-pg,PG-010,Open,apps/api/src/audit-target.ts,101,Unresolved argument of pg#default.Client
+pg,PG-010,Open,apps/api/src/audit-target.ts,101,A condition decides whether pg#default.Client runs
 pg,PG-010,Passed,apps/api/src/audit-target.ts,102,
 pg,PG-010,Passed,apps/api/src/audit-target.ts,105,
 pg,PG-010,Passed,apps/api/src/audit-target.ts,127,
@@ -476,13 +486,3 @@ zod,ZOD-056,Passed,engines/transactions/src/contracts.ts,93,
 zod,ZOD-056,Passed,engines/transactions/src/contracts.ts,94,
 zod,ZOD-056,Passed,engines/transactions/src/contracts.ts,101,
 zod,ZOD-056,Passed,engines/transactions/src/contracts.ts,108,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

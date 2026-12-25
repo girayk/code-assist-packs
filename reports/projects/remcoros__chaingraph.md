@@ -6,8 +6,8 @@ The scan reported no problems. 40 of the 1,952 checks stayed open.
 |---|---|
 | Project | [remcoros/chaingraph](https://github.com/remcoros/chaingraph) |
 | Commit | [`42d44ef`](https://github.com/remcoros/chaingraph/tree/42d44efbb655d617c802a3a5c3a79fe3fa88fa05) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 587 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
 | **Total** | **40** | |
 
 <details>
@@ -40,16 +41,16 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [server/app.ts:208](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L208) | Unresolved argument of express#default.static |
+| 1 | `EXPRESS-001` | [server/app.ts:208](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L208) | A condition decides whether express#default.static runs |
 | 2 | `EXPRESS-005` | [server/app.ts:84](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L84) | Unresolved condition argument of express#default |
-| 3 | `EXPRESS-005` | [server/app.ts:207](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L207) | Unresolved argument of express#default |
-| 4 | `EXPRESS-007` | [server/app.ts:44](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L44) | Unresolved argument of express#default |
+| 3 | `EXPRESS-005` | [server/app.ts:207](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L207) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-007` | [server/app.ts:44](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L44) | A condition decides whether express#default runs |
 | 5 | `EXPRESS-007` | [server/app.ts:125](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L125) | Unresolved argument of express#default |
-| 6 | `EXPRESS-007` | [server/app.ts:193](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L193) | Unresolved argument of express#default |
-| 7 | `EXPRESS-014` | [server/app.ts:224](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L224) | Unresolved argument of express#default |
-| 8 | `EXPRESS-019` | [server/app.ts:208](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L208) | Cannot verify express#default.static setHeaders |
-| 9 | `EXPRESS-021` | [server/app.ts:224](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L224) | Unresolved argument of express#default |
-| 10 | `EXPRESS-022` | [server/app.ts:223](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L223) | Unresolved argument of express#default |
+| 6 | `EXPRESS-007` | [server/app.ts:193](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L193) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-014` | [server/app.ts:224](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L224) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-019` | [server/app.ts:208](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L208) | A condition decides whether express#default.static runs |
+| 9 | `EXPRESS-021` | [server/app.ts:224](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L224) | A condition decides whether express#default runs |
+| 10 | `EXPRESS-022` | [server/app.ts:223](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/server/app.ts#L223) | A condition decides whether express#default runs |
 | 11 | `REACT-013` | [src/App/Workspace/Wallets/WalletUtxos/useWalletUtxos.test.ts:62](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/Wallets/WalletUtxos/useWalletUtxos.test.ts#L62) | Unresolved argument of react#useSyncExternalStore |
 | 12 | `REACT-013` | [src/App/Workspace/Workbenches/Wallet/useWalletActivity.test.tsx:168](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/Workbenches/Wallet/useWalletActivity.test.tsx#L168) | Unresolved argument of react#useSyncExternalStore |
 | 13 | `REACT-013` | [src/App/Workspace/Workbenches/Wallet/useWalletCounterparties.ts:21](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/Workbenches/Wallet/useWalletCounterparties.ts#L21) | Unresolved argument of react#useSyncExternalStore |
@@ -60,8 +61,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `REACT-014` | [src/App/Workspace/Workbenches/Wallet/useWalletCounterparties.ts:21](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/Workbenches/Wallet/useWalletCounterparties.ts#L21) | Unresolved argument of react#useSyncExternalStore |
 | 19 | `REACT-014` | [src/App/Workspace/Workbenches/Wallet/useWalletNavigation.ts:384](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/Workbenches/Wallet/useWalletNavigation.ts#L384) | Unresolved argument of react#useSyncExternalStore |
 | 20 | `REACT-014` | [src/App/Workspace/useWorkspaces.ts:5](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/useWorkspaces.ts#L5) | Unresolved argument of react#useSyncExternalStore |
-| 21 | `REACT-DOM-003` | [src/App/Controls/Display/WalletHelp.tsx:116](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Controls/Display/WalletHelp.tsx#L116) | Unresolved argument of react-dom#createPortal |
-| 22 | `REACT-DOM-003` | [src/App/Workspace/Selection/VisibilityActions.tsx:79](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/Selection/VisibilityActions.tsx#L79) | Unresolved argument of react-dom#createPortal |
+| 21 | `REACT-DOM-003` | [src/App/Controls/Display/WalletHelp.tsx:116](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Controls/Display/WalletHelp.tsx#L116) | A condition decides whether react-dom#createPortal runs |
+| 22 | `REACT-DOM-003` | [src/App/Workspace/Selection/VisibilityActions.tsx:79](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Workspace/Selection/VisibilityActions.tsx#L79) | A condition decides whether react-dom#createPortal runs |
 | 23 | `VITEST-002` | [src/App/Controls/Display/WalletHelp.test.tsx:8](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Controls/Display/WalletHelp.test.tsx#L8) | Unresolved argument of vitest#afterEach |
 | 24 | `VITEST-002` | [src/App/Controls/Metadata/MetadataEditors.test.tsx:12](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Controls/Metadata/MetadataEditors.test.tsx#L12) | Unresolved argument of vitest#afterEach |
 | 25 | `VITEST-002` | [src/App/Controls/useDialogFocus.test.tsx:6](https://github.com/remcoros/chaingraph/blob/42d44efbb655d617c802a3a5c3a79fe3fa88fa05/src/App/Controls/useDialogFocus.test.tsx#L6) | Unresolved argument of vitest#afterEach |
@@ -178,7 +179,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/remcoros/chaingraph.git

@@ -1,13 +1,13 @@
 # smonn/ids
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [smonn/ids](https://github.com/smonn/ids) |
 | Commit | [`8238cd0`](https://github.com/smonn/ids/tree/8238cd08899966c0f9383bccb86320e8c2d8b99b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 205 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [smonn__ids.csv](smonn__ids.csv). Some rows look the sa
 | Rule | `GRAPHQL-027` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2315-L2332)) |
 | Severity | Warning |
 | Library | `graphql` 17.0.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The GraphQLScalarType config hooks `serialize`, `parseValue` and `parseLiteral` are deprecated in graphql 17 (removed in v18) in favour of the coercion-model names.
 
@@ -54,7 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **21** | |
 
 <details>
@@ -65,12 +66,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `EXPRESS-022` | [src/adapters/express.test.ts:629](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/express.test.ts#L629) | Unresolved argument of express#default |
 | 2 | `EXPRESS-022` | [src/adapters/express.test.ts:632](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/express.test.ts#L632) | Unresolved argument of express#default |
 | 3 | `EXPRESS-022` | [src/adapters/express.test.ts:635](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/express.test.ts#L635) | Unresolved argument of express#default |
-| 4 | `GRAPHQL-014` | [src/adapters/graphql.ts:58](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L58) | Unresolved argument of graphql#GraphQLError |
-| 5 | `GRAPHQL-014` | [src/adapters/graphql.ts:129](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L129) | Unresolved argument of graphql#GraphQLError |
-| 6 | `GRAPHQL-014` | [src/adapters/graphql.ts:149](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L149) | Unresolved argument of graphql#GraphQLError |
-| 7 | `GRAPHQL-015` | [src/adapters/graphql.ts:58](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L58) | Cannot verify graphql#GraphQLError originalError |
-| 8 | `GRAPHQL-015` | [src/adapters/graphql.ts:129](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L129) | Cannot verify graphql#GraphQLError originalError |
-| 9 | `GRAPHQL-015` | [src/adapters/graphql.ts:149](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L149) | Cannot verify graphql#GraphQLError originalError |
+| 4 | `GRAPHQL-014` | [src/adapters/graphql.ts:58](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L58) | A condition decides whether graphql#GraphQLError runs |
+| 5 | `GRAPHQL-014` | [src/adapters/graphql.ts:129](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L129) | A condition decides whether graphql#GraphQLError runs |
+| 6 | `GRAPHQL-014` | [src/adapters/graphql.ts:149](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L149) | A condition decides whether graphql#GraphQLError runs |
+| 7 | `GRAPHQL-015` | [src/adapters/graphql.ts:58](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L58) | A condition decides whether graphql#GraphQLError runs |
+| 8 | `GRAPHQL-015` | [src/adapters/graphql.ts:129](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L129) | A condition decides whether graphql#GraphQLError runs |
+| 9 | `GRAPHQL-015` | [src/adapters/graphql.ts:149](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.ts#L149) | A condition decides whether graphql#GraphQLError runs |
 | 10 | `GRAPHQL-023` | [src/adapters/graphql.test.ts:238](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.test.ts#L238) | Cannot verify graphql#graphql schema, source |
 | 11 | `GRAPHQL-023` | [src/adapters/graphql.test.ts:249](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.test.ts#L249) | Cannot verify graphql#graphql schema, source |
 | 12 | `GRAPHQL-023` | [src/adapters/graphql.test.ts:255](https://github.com/smonn/ids/blob/8238cd08899966c0f9383bccb86320e8c2d8b99b/src/adapters/graphql.test.ts#L255) | Cannot verify graphql#graphql schema, source |
@@ -162,7 +163,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/smonn/ids.git

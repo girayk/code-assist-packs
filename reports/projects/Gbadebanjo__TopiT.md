@@ -6,8 +6,8 @@ The scan reported no problems. 9 of the 61 checks stayed open.
 |---|---|
 | Project | [Gbadebanjo/TopiT](https://github.com/Gbadebanjo/TopiT) |
 | Commit | [`c85b86a`](https://github.com/Gbadebanjo/TopiT/tree/c85b86adbbba27727da629f14d8072d78b7e1b32) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 13 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 8 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **9** | |
 
 <details>
@@ -41,14 +42,14 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `JWT-002` | [src/controllers/user.ts:88](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/controllers/user.ts#L88) | Unresolved argument of jsonwebtoken#default.sign |
-| 2 | `JWT-003` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Unresolved argument of jsonwebtoken#default.verify |
-| 3 | `JWT-004` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Unresolved argument of jsonwebtoken#default.verify |
-| 4 | `JWT-009` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 5 | `JWT-010` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Cannot verify jsonwebtoken#default.verify nonce |
-| 6 | `JWT-013` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 7 | `JWT-014` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 8 | `JWT-016` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 9 | `JWT-017` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 2 | `JWT-003` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
+| 3 | `JWT-004` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
+| 4 | `JWT-009` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
+| 5 | `JWT-010` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
+| 6 | `JWT-013` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
+| 7 | `JWT-014` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
+| 8 | `JWT-016` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
+| 9 | `JWT-017` | [src/middlewares/auth.ts:24](https://github.com/Gbadebanjo/TopiT/blob/c85b86adbbba27727da629f14d8072d78b7e1b32/src/middlewares/auth.ts#L24) | A condition decides whether jsonwebtoken#default.verify runs |
 
 </details>
 
@@ -114,7 +115,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Gbadebanjo/TopiT.git

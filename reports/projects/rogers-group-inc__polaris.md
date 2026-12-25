@@ -1,13 +1,13 @@
 # rogers-group-inc/polaris
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 687 of the 10,667 checks stayed open.
 
 | | |
 |---|---|
 | Project | [rogers-group-inc/polaris](https://github.com/rogers-group-inc/polaris), "Polaris — network and device monitoring with a multi-source asset inventory" |
 | Commit | [`71cb28c`](https://github.com/rogers-group-inc/polaris/tree/71cb28cde4266d861600c0c31f48ae7aa78eb692) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,835 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 10,667 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 9,916 | The code follows the rule |
-| Open | 686 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 9,917 | The code follows the rule |
+| Open | 687 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 63 | The rule does not concern this place or the installed version |
 | **Total** | **10,667** | |
 
@@ -26,33 +26,17 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [rogers-group-inc__polaris.csv.gz](rogers-group-inc__polaris.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 686 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **686** | |
+| A value cannot be read with certainty | 659 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 28 | It is added in a way that the source does not show completely. |
+| **Total** | **687** | |
 
-To see all 686 open checks, filter [rogers-group-inc__polaris.csv.gz](rogers-group-inc__polaris.csv.gz) by the outcome `Open`.
+To see all 687 open checks, filter [rogers-group-inc__polaris.csv.gz](rogers-group-inc__polaris.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -64,7 +48,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 2,732 | 1 | 0 |
 | `supertest` | 7.3.2 | 0 | 1,750 | 4 | 0 |
 | `express` | 5.3.0 | 0 | 477 | 640 | 35 |
-| `pg` | 8.23.1 | 2 | 110 | 22 | 19 |
+| `pg` | 8.23.1 | 0 | 111 | 23 | 19 |
 | `multer` | 2.5.0 | 0 | 85 | 12 | 0 |
 | `helmet` | 9.0.0 | 0 | 57 | 0 | 0 |
 | `@prisma/client` | 7.10.1 | 0 | 8 | 4 | 2 |
@@ -72,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `pino` | 10.4.0 | 0 | 3 | 1 | 3 |
 | `pg-boss` | 12.43.0 | 0 | 1 | 0 | 0 |
 | `@anthropic-ai/sdk` | 1.22.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **9,916** | **686** | **63** |
+| **Total** | | **0** | **9,917** | **687** | **63** |
 
 <details>
 <summary>Results by rule (104 rules)</summary>
@@ -130,7 +114,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 16 | 1 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 14 | 3 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 14 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 15 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 3 | 14 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 17 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 14 | 3 | 0 |
@@ -201,7 +185,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/rogers-group-inc/polaris.git

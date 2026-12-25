@@ -1,26 +1,26 @@
 # yutna/rafelo
 
-The scan reported 1 error and 1 warning. An AI reviewer read the code behind the error and confirmed it. Nobody has reviewed the warning yet.
+The scan reported 1 error and 1 warning. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [yutna/rafelo](https://github.com/yutna/rafelo), "An opinionated Rails 8.1 BFF template" |
 | Commit | [`32eb945`](https://github.com/yutna/rafelo/tree/32eb945bb0aaa461dd688868934e454625752949) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 594 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 944 checks. A check is one rule applied to one place in the code.
+Code Assist made 943 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 2 | Code Assist found that the code breaks the rule |
-| Passed | 815 | The code follows the rule |
+| Passed | 814 | The code follows the rule |
 | Open | 6 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 121 | The rule does not concern this place or the installed version |
-| **Total** | **944** | |
+| **Total** | **943** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -55,7 +55,7 @@ const table = useReactTable({});
 | Rule | `TLR-011` ([source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371)) |
 | Severity | Warning |
 | Library | `@testing-library/react` 16.3.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The 16 find* queries on screen are re-exported from @testing-library/dom and return a promise that rejects when the element never appears; a bare statement discards it.
 
@@ -102,17 +102,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.14 | 0 | 127 | 0 | 0 |
 | `vitest` | 5.1.2 | 0 | 66 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 57 | 1 | 0 |
-| `i18next` | 27.2.11 | 0 | 7 | 4 | 0 |
+| `i18next` | 27.2.11 | 0 | 6 | 4 | 0 |
 | `@tanstack/react-table` | 9.3.1 | 1 | 6 | 1 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 6 | 0 | 1 |
 | `astro` | 7.5.2 | 0 | 4 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `vite` | 8.4.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **815** | **6** | **121** |
+| **Total** | | **2** | **814** | **6** | **121** |
 
 <details>
-<summary>Results by rule (66 rules)</summary>
+<summary>Results by rule (65 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -123,7 +123,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`I18NEXT-003`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | 0 | 0 | 1 | 0 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-007`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304) | 0 | 2 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 1 | 0 | 0 |
 | [`I18NEXT-012`](https://www.i18next.com/misc/migration-guide.md) | 0 | 1 | 1 | 0 |
 | [`I18NEXT-013`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/CHANGELOG.md#L140-L142) | 0 | 1 | 1 | 0 |
 | [`I18NEXT-014`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L194-L200) | 0 | 1 | 1 | 0 |
@@ -200,7 +199,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/yutna/rafelo.git

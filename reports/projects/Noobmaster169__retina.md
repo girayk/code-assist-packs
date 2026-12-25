@@ -6,8 +6,8 @@ The scan reported no problems. 227 of the 6,338 checks stayed open.
 |---|---|
 | Project | [Noobmaster169/retina](https://github.com/Noobmaster169/retina) |
 | Commit | [`f3006c8`](https://github.com/Noobmaster169/retina/tree/f3006c8e63b4338d67c5339e8a0065f482998d40) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 887 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 105 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 82 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 45 | Another function builds it. |
 | The call cannot be followed | 45 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 32 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 23 | It is added in a way that the source does not show completely. |
 | **Total** | **227** | |
 
 <details>
@@ -92,25 +93,25 @@ The following table groups the open checks by the reason that Code Assist record
 | 47 | `EXPRESS-005` | [backend/src/app.ts:114](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/app.ts#L114) | Unresolved condition argument of express#default |
 | 48 | `EXPRESS-005` | [backend/src/app.ts:115](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/app.ts#L115) | Unresolved condition argument of express#default |
 | 49 | `EXPRESS-007` | [backend/src/app.ts:89](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/app.ts#L89) | Unresolved argument of express#default |
-| 50 | `EXPRESS-007` | [backend/src/routes/chat.routes.ts:112](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/chat.routes.ts#L112) | Unresolved argument of express#Router |
+| 50 | `EXPRESS-007` | [backend/src/routes/chat.routes.ts:112](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/chat.routes.ts#L112) | A condition decides whether express#Router runs |
 | 51 | `EXPRESS-007` | [backend/src/routes/chat.routes.ts:190](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/chat.routes.ts#L190) | Unresolved argument of express#Router |
-| 52 | `EXPRESS-007` | [backend/src/routes/clients.routes.ts:44](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/clients.routes.ts#L44) | Unresolved argument of express#Router |
-| 53 | `EXPRESS-007` | [backend/src/routes/emails.routes.ts:53](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/emails.routes.ts#L53) | Unresolved argument of express#Router |
-| 54 | `EXPRESS-007` | [backend/src/routes/emails.routes.ts:63](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/emails.routes.ts#L63) | Unresolved argument of express#Router |
-| 55 | `EXPRESS-007` | [backend/src/routes/emails.routes.ts:83](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/emails.routes.ts#L83) | Unresolved argument of express#Router |
-| 56 | `EXPRESS-007` | [backend/src/routes/gate.routes.ts:93](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/gate.routes.ts#L93) | Unresolved argument of express#Router |
-| 57 | `EXPRESS-007` | [backend/src/routes/ontology.edit.routes.ts:56](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/ontology.edit.routes.ts#L56) | Unresolved argument of express#Router |
-| 58 | `EXPRESS-007` | [backend/src/routes/ontology.edit.routes.ts:61](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/ontology.edit.routes.ts#L61) | Unresolved argument of express#Router |
-| 59 | `EXPRESS-007` | [backend/src/routes/run-stream.routes.ts:59](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/run-stream.routes.ts#L59) | Unresolved argument of express#Router |
-| 60 | `EXPRESS-007` | [backend/src/routes/run-trace.routes.ts:92](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/run-trace.routes.ts#L92) | Unresolved argument of express#Router |
-| 61 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:63](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L63) | Unresolved argument of express#Router |
-| 62 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:68](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L68) | Unresolved argument of express#Router |
-| 63 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:103](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L103) | Unresolved argument of express#Router |
-| 64 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:124](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L124) | Unresolved argument of express#Router |
-| 65 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:178](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L178) | Unresolved argument of express#Router |
-| 66 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:182](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L182) | Unresolved argument of express#Router |
-| 67 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:193](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L193) | Unresolved argument of express#Router |
-| 68 | `EXPRESS-007` | [backend/src/routes/submissions.routes.ts:74](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/submissions.routes.ts#L74) | Unresolved argument of express#Router |
+| 52 | `EXPRESS-007` | [backend/src/routes/clients.routes.ts:44](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/clients.routes.ts#L44) | A condition decides whether express#Router runs |
+| 53 | `EXPRESS-007` | [backend/src/routes/emails.routes.ts:53](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/emails.routes.ts#L53) | A condition decides whether express#Router runs |
+| 54 | `EXPRESS-007` | [backend/src/routes/emails.routes.ts:63](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/emails.routes.ts#L63) | A condition decides whether express#Router runs |
+| 55 | `EXPRESS-007` | [backend/src/routes/emails.routes.ts:83](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/emails.routes.ts#L83) | A condition decides whether express#Router runs |
+| 56 | `EXPRESS-007` | [backend/src/routes/gate.routes.ts:93](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/gate.routes.ts#L93) | A condition decides whether express#Router runs |
+| 57 | `EXPRESS-007` | [backend/src/routes/ontology.edit.routes.ts:56](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/ontology.edit.routes.ts#L56) | A condition decides whether express#Router runs |
+| 58 | `EXPRESS-007` | [backend/src/routes/ontology.edit.routes.ts:61](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/ontology.edit.routes.ts#L61) | A condition decides whether express#Router runs |
+| 59 | `EXPRESS-007` | [backend/src/routes/run-stream.routes.ts:59](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/run-stream.routes.ts#L59) | A condition decides whether express#Router runs |
+| 60 | `EXPRESS-007` | [backend/src/routes/run-trace.routes.ts:92](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/run-trace.routes.ts#L92) | A condition decides whether express#Router runs |
+| 61 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:63](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L63) | A condition decides whether express#Router runs |
+| 62 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:68](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L68) | A condition decides whether express#Router runs |
+| 63 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:103](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L103) | A condition decides whether express#Router runs |
+| 64 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:124](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L124) | A condition decides whether express#Router runs |
+| 65 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:178](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L178) | A condition decides whether express#Router runs |
+| 66 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:182](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L182) | A condition decides whether express#Router runs |
+| 67 | `EXPRESS-007` | [backend/src/routes/runs.routes.ts:193](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/runs.routes.ts#L193) | A condition decides whether express#Router runs |
+| 68 | `EXPRESS-007` | [backend/src/routes/submissions.routes.ts:74](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/submissions.routes.ts#L74) | A condition decides whether express#Router runs |
 | 69 | `EXPRESS-022` | [backend/src/routes/review.routes.ts:93](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/review.routes.ts#L93) | Unresolved argument of express#Router |
 | 70 | `MULTER-004` | [backend/src/routes/review.routes.ts:26](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/routes/review.routes.ts#L26) | Cannot verify multer#default limits.fileSize |
 | 71 | `NEXT-FETCH-001` | [frontend/app/(app)/company/\[id\]/page.tsx:1](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/frontend/app/%28app%29/company/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
@@ -256,15 +257,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 211 | `NEXT-RSC-001` | [frontend/app/(app)/shipment/page.tsx:1](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/frontend/app/%28app%29/shipment/page.tsx#L1) | Unresolved nested view calls |
 | 212 | `NEXT-RSC-001` | [frontend/app/login/page.tsx:1](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/frontend/app/login/page.tsx#L1) | Unresolved nested view calls |
 | 213 | `NEXT-RSC-001` | [frontend/app/report/\[runId\]/\[emailId\]/page.tsx:1](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/frontend/app/report/%5BrunId%5D/%5BemailId%5D/page.tsx#L1) | Unresolved nested view calls |
-| 214 | `PG-001` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | Unresolved argument of pg#Client |
+| 214 | `PG-001` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | A condition decides whether pg#Client runs |
 | 215 | `PG-004` | [backend/db/migrate.mjs:80](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/db/migrate.mjs#L80) | Unresolved condition argument of pg#Client |
-| 216 | `PG-004` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | Unresolved argument of pg#Client |
+| 216 | `PG-004` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | A condition decides whether pg#Client runs |
 | 217 | `PG-006` | [backend/db/migrate.mjs:80](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/db/migrate.mjs#L80) | Unresolved argument of pg#Client |
-| 218 | `PG-006` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | Unresolved argument of pg#Client |
+| 218 | `PG-006` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | A condition decides whether pg#Client runs |
 | 219 | `PG-008` | [backend/db/migrate.mjs:80](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/db/migrate.mjs#L80) | Cannot verify pg#Client text |
-| 220 | `PG-008` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | Cannot verify pg#Client text |
+| 220 | `PG-008` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | A condition decides whether pg#Client runs |
 | 221 | `PG-010` | [backend/db/migrate.mjs:80](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/db/migrate.mjs#L80) | Unresolved condition argument of pg#Client |
-| 222 | `PG-010` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | Unresolved argument of pg#Client |
+| 222 | `PG-010` | [backend/test/global-setup.ts:18](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/test/global-setup.ts#L18) | A condition decides whether pg#Client runs |
 | 223 | `PINO-007` | [backend/src/lib/logger.ts:5](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/lib/logger.ts#L5) | Cannot verify pino#default transport.targets |
 | 224 | `REACT-013` | [frontend/lib/use-media-query.ts:24](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/frontend/lib/use-media-query.ts#L24) | Unresolved argument of react#useSyncExternalStore |
 | 225 | `ZOD-027` | [backend/src/agents/concepts.ts:66](https://github.com/Noobmaster169/retina/blob/f3006c8e63b4338d67c5339e8a0065f482998d40/backend/src/agents/concepts.ts#L66) | Unresolved argument of zod#z.object |
@@ -428,7 +429,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Noobmaster169/retina.git

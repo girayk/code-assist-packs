@@ -1,26 +1,26 @@
 # mhsouza88/tsara-cigana
 
-The scan reported no problems. 1 of the 75 checks stayed open.
+The scan reported no problems. 1 of the 74 checks stayed open.
 
 | | |
 |---|---|
 | Project | [mhsouza88/tsara-cigana](https://github.com/mhsouza88/tsara-cigana) |
 | Commit | [`784dd56`](https://github.com/mhsouza88/tsara-cigana/tree/784dd567260f791c669ef59b71bb8f184a5c63f9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 48 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 75 checks. A check is one rule applied to one place in the code.
+Code Assist made 74 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 70 | The code follows the rule |
+| Passed | 69 | The code follows the rule |
 | Open | 1 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 4 | The rule does not concern this place or the installed version |
-| **Total** | **75** | |
+| **Total** | **74** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -55,19 +55,18 @@ The following table lists the libraries in this project that have a rule pack.
 | `react` | 19.3.1 | 0 | 14 | 0 | 0 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 5 | 0 | 1 |
 | `vitest` | 5.1.2 | 0 | 4 | 1 | 0 |
-| `i18next` | 27.2.12 | 0 | 2 | 0 | 0 |
+| `i18next` | 27.2.12 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `react-router` | 8.5.4 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **70** | **1** | **4** |
+| **Total** | | **0** | **69** | **1** | **4** |
 
 <details>
-<summary>Results by rule (20 rules)</summary>
+<summary>Results by rule (19 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 1 | 0 | 0 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 7 | 0 | 0 |
 | [`REACT-018`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349) | 0 | 7 | 0 | 0 |
 | [`REACT-DOM-001`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L171-L179) | 0 | 1 | 0 | 0 |
@@ -103,7 +102,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mhsouza88/tsara-cigana.git

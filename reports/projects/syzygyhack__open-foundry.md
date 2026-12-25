@@ -6,8 +6,8 @@ The scan reported no problems. 286 of the 699 checks stayed open.
 |---|---|
 | Project | [syzygyhack/open-foundry](https://github.com/syzygyhack/open-foundry), "Open Foundry — an open-source ontology platform for operational digital twins" |
 | Commit | [`9601c23`](https://github.com/syzygyhack/open-foundry/tree/9601c23aec86858fceba87ca069fc16a173f3974) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 340 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 286 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 253 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 33 | It is added in a way that the source does not show completely. |
 | **Total** | **286** | |
 
 <details>
@@ -42,40 +43,40 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `APOLLO-008` | [packages/api/src/graphql/server.ts:62](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/graphql/server.ts#L62) | Cannot verify @apollo/server#ApolloServer schema, typeDefs, gateway |
 | 2 | `APOLLO-026` | [packages/api/src/server.ts:801](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L801) | Cannot verify @apollo/server/plugin/drainHttpServer#ApolloServerPluginDrainHttpServer httpServer |
-| 3 | `CORS-002` | [packages/api/src/server.ts:822](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L822) | Cannot verify cors#default origin |
-| 4 | `CORS-002` | [packages/api/src/server.ts:824](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L824) | Cannot verify cors#default origin |
-| 5 | `CORS-002` | [packages/api/src/server.ts:826](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L826) | Cannot verify cors#default origin |
-| 6 | `CORS-003` | [packages/api/src/server.ts:822](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L822) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
-| 7 | `CORS-003` | [packages/api/src/server.ts:824](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L824) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
-| 8 | `CORS-003` | [packages/api/src/server.ts:826](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L826) | Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers |
-| 9 | `EXPRESS-005` | [packages/api/src/server.ts:822](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L822) | Unresolved argument of express#default |
-| 10 | `EXPRESS-005` | [packages/api/src/server.ts:824](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L824) | Unresolved argument of express#default |
-| 11 | `EXPRESS-005` | [packages/api/src/server.ts:826](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L826) | Unresolved argument of express#default |
+| 3 | `CORS-002` | [packages/api/src/server.ts:822](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L822) | A condition decides whether cors#default runs |
+| 4 | `CORS-002` | [packages/api/src/server.ts:824](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L824) | A condition decides whether cors#default runs |
+| 5 | `CORS-002` | [packages/api/src/server.ts:826](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L826) | A condition decides whether cors#default runs |
+| 6 | `CORS-003` | [packages/api/src/server.ts:822](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L822) | A condition decides whether cors#default runs |
+| 7 | `CORS-003` | [packages/api/src/server.ts:824](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L824) | A condition decides whether cors#default runs |
+| 8 | `CORS-003` | [packages/api/src/server.ts:826](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L826) | A condition decides whether cors#default runs |
+| 9 | `EXPRESS-005` | [packages/api/src/server.ts:822](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L822) | A condition decides whether express#default runs |
+| 10 | `EXPRESS-005` | [packages/api/src/server.ts:824](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L824) | A condition decides whether express#default runs |
+| 11 | `EXPRESS-005` | [packages/api/src/server.ts:826](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L826) | A condition decides whether express#default runs |
 | 12 | `EXPRESS-005` | [packages/api/src/server.ts:927](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L927) | Unresolved condition argument of express#default |
-| 13 | `EXPRESS-007` | [packages/api/src/server.ts:861](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L861) | Unresolved argument of express#default |
+| 13 | `EXPRESS-007` | [packages/api/src/server.ts:861](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L861) | A condition decides whether express#default runs |
 | 14 | `EXPRESS-007` | [packages/api/src/server.ts:875](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L875) | Unresolved argument of express#default |
-| 15 | `EXPRESS-007` | [packages/api/src/server.ts:1050](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1050) | Unresolved argument of express#default |
-| 16 | `EXPRESS-007` | [packages/api/src/server.ts:1066](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1066) | Unresolved argument of express#default |
-| 17 | `EXPRESS-007` | [packages/api/src/server.ts:1068](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1068) | Unresolved argument of express#default |
-| 18 | `EXPRESS-007` | [packages/api/src/server.ts:1072](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1072) | Unresolved argument of express#default |
-| 19 | `EXPRESS-007` | [packages/api/src/server.ts:1076](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1076) | Unresolved argument of express#default |
-| 20 | `EXPRESS-007` | [packages/api/src/server.ts:1097](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1097) | Unresolved argument of express#default |
-| 21 | `EXPRESS-007` | [packages/api/src/server.ts:1113](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1113) | Unresolved argument of express#default |
-| 22 | `EXPRESS-007` | [packages/api/src/server.ts:1116](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1116) | Unresolved argument of express#default |
-| 23 | `EXPRESS-007` | [packages/api/src/server.ts:1120](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1120) | Unresolved argument of express#default |
-| 24 | `EXPRESS-010` | [packages/api/src/server.ts:717](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L717) | Unresolved argument of express#default |
-| 25 | `EXPRESS-011` | [packages/api/src/server.ts:717](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L717) | Unresolved argument of express#default |
-| 26 | `EXPRESS-022` | [packages/api/src/server.ts:1039](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1039) | Unresolved argument of express#default |
-| 27 | `EXPRESS-022` | [packages/api/src/server.ts:1040](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1040) | Unresolved argument of express#default |
-| 28 | `EXPRESS-022` | [packages/api/src/server.ts:1042](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1042) | Unresolved argument of express#default |
-| 29 | `EXPRESS-022` | [packages/api/src/server.ts:1088](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1088) | Unresolved argument of express#default |
-| 30 | `GRAPHQL-014` | [packages/api/src/server.ts:783](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L783) | Unresolved argument of graphql#GraphQLError |
-| 31 | `GRAPHQL-014` | [packages/api/src/server.ts:938](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L938) | Unresolved argument of graphql#GraphQLError |
-| 32 | `GRAPHQL-015` | [packages/api/src/server.ts:783](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L783) | Cannot verify graphql#GraphQLError originalError |
-| 33 | `GRAPHQL-015` | [packages/api/src/server.ts:938](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L938) | Cannot verify graphql#GraphQLError originalError |
-| 34 | `GRAPHQL-016` | [packages/api/src/governance/query-complexity.ts:72](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/governance/query-complexity.ts#L72) | Cannot verify graphql#parse maxTokens |
-| 35 | `GRAPHQL-017` | [packages/api/src/governance/query-complexity.ts:72](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/governance/query-complexity.ts#L72) | Cannot verify graphql#parse noLocation |
-| 36 | `GRAPHQL-018` | [packages/api/src/governance/query-complexity.ts:72](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/governance/query-complexity.ts#L72) | Cannot verify graphql#parse allowEmptySelectionSets |
+| 15 | `EXPRESS-007` | [packages/api/src/server.ts:1050](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1050) | A condition decides whether express#default runs |
+| 16 | `EXPRESS-007` | [packages/api/src/server.ts:1066](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1066) | A condition decides whether express#default runs |
+| 17 | `EXPRESS-007` | [packages/api/src/server.ts:1068](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1068) | A condition decides whether express#default runs |
+| 18 | `EXPRESS-007` | [packages/api/src/server.ts:1072](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1072) | A condition decides whether express#default runs |
+| 19 | `EXPRESS-007` | [packages/api/src/server.ts:1076](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1076) | A condition decides whether express#default runs |
+| 20 | `EXPRESS-007` | [packages/api/src/server.ts:1097](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1097) | A condition decides whether express#default runs |
+| 21 | `EXPRESS-007` | [packages/api/src/server.ts:1113](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1113) | A condition decides whether express#default runs |
+| 22 | `EXPRESS-007` | [packages/api/src/server.ts:1116](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1116) | A condition decides whether express#default runs |
+| 23 | `EXPRESS-007` | [packages/api/src/server.ts:1120](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1120) | A condition decides whether express#default runs |
+| 24 | `EXPRESS-010` | [packages/api/src/server.ts:717](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L717) | A condition decides whether express#default runs |
+| 25 | `EXPRESS-011` | [packages/api/src/server.ts:717](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L717) | A condition decides whether express#default runs |
+| 26 | `EXPRESS-022` | [packages/api/src/server.ts:1039](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1039) | A condition decides whether express#default runs |
+| 27 | `EXPRESS-022` | [packages/api/src/server.ts:1040](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1040) | A condition decides whether express#default runs |
+| 28 | `EXPRESS-022` | [packages/api/src/server.ts:1042](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1042) | A condition decides whether express#default runs |
+| 29 | `EXPRESS-022` | [packages/api/src/server.ts:1088](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L1088) | A condition decides whether express#default runs |
+| 30 | `GRAPHQL-014` | [packages/api/src/server.ts:783](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L783) | A condition decides whether graphql#GraphQLError runs |
+| 31 | `GRAPHQL-014` | [packages/api/src/server.ts:938](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L938) | A condition decides whether graphql#GraphQLError runs |
+| 32 | `GRAPHQL-015` | [packages/api/src/server.ts:783](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L783) | A condition decides whether graphql#GraphQLError runs |
+| 33 | `GRAPHQL-015` | [packages/api/src/server.ts:938](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/server.ts#L938) | A condition decides whether graphql#GraphQLError runs |
+| 34 | `GRAPHQL-016` | [packages/api/src/governance/query-complexity.ts:72](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/governance/query-complexity.ts#L72) | A condition decides whether graphql#parse runs |
+| 35 | `GRAPHQL-017` | [packages/api/src/governance/query-complexity.ts:72](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/governance/query-complexity.ts#L72) | A condition decides whether graphql#parse runs |
+| 36 | `GRAPHQL-018` | [packages/api/src/governance/query-complexity.ts:72](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/governance/query-complexity.ts#L72) | A condition decides whether graphql#parse runs |
 | 37 | `JOSE-011` | [packages/security/src/auth/oidc-authenticator.test.ts:73](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/security/src/auth/oidc-authenticator.test.ts#L73) | Unresolved argument of jose#SignJWT |
 | 38 | `PG-002` | [packages/storage-postgres/src/\_\_tests\_\_/audit-store.integration.test.ts:41](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/storage-postgres/src/__tests__/audit-store.integration.test.ts#L41) | Unresolved argument of pg#Pool |
 | 39 | `PG-002` | [packages/storage-postgres/src/\_\_tests\_\_/audit-store.integration.test.ts:45](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/storage-postgres/src/__tests__/audit-store.integration.test.ts#L45) | Unresolved argument of pg#Pool |
@@ -325,7 +326,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 283 | `PG-019` | [packages/storage-postgres/src/postgres-storage-provider.ts:829](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/storage-postgres/src/postgres-storage-provider.ts#L829) | Unresolved argument of pg#Pool |
 | 284 | `PINO-007` | [packages/api/src/logger.ts:13](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/api/src/logger.ts#L13) | Cannot verify pino#default transport.targets |
 | 285 | `PINO-007` | [packages/observability/src/logger.ts:18](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/packages/observability/src/logger.ts#L18) | Cannot verify pino#default transport.targets |
-| 286 | `VITEST-002` | [tests/spi-conformance/src/postgres-provider.test.ts:94](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/tests/spi-conformance/src/postgres-provider.test.ts#L94) | Unresolved argument of vitest#afterAll |
+| 286 | `VITEST-002` | [tests/spi-conformance/src/postgres-provider.test.ts:94](https://github.com/syzygyhack/open-foundry/blob/9601c23aec86858fceba87ca069fc16a173f3974/tests/spi-conformance/src/postgres-provider.test.ts#L94) | A condition decides whether vitest#afterAll runs |
 
 </details>
 
@@ -446,7 +447,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/syzygyhack/open-foundry.git

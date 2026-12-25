@@ -6,8 +6,8 @@ The scan reported no problems. 8 of the 247 checks stayed open.
 |---|---|
 | Project | [dstmrk/prezzi-carburante](https://github.com/dstmrk/prezzi-carburante), "API e web app per trovare i distributori di carburante più economici in Italia, basate sugli open data del MIMIT" |
 | Commit | [`5c6def5`](https://github.com/dstmrk/prezzi-carburante/tree/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 73 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **8** | |
 
 <details>
@@ -40,11 +41,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `EXPRESS-001` | [server/app.ts:72](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/app.ts#L72) | Unresolved argument of express#default.static |
-| 2 | `EXPRESS-005` | [server/app.ts:71](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/app.ts#L71) | Unresolved argument of express#default |
-| 3 | `EXPRESS-007` | [server/http/api.ts:100](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/http/api.ts#L100) | Unresolved argument of express#Router |
-| 4 | `EXPRESS-007` | [server/http/api.ts:104](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/http/api.ts#L104) | Unresolved argument of express#Router |
-| 5 | `EXPRESS-019` | [server/app.ts:72](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/app.ts#L72) | Cannot verify express#default.static setHeaders |
+| 1 | `EXPRESS-001` | [server/app.ts:72](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/app.ts#L72) | A condition decides whether express#default.static runs |
+| 2 | `EXPRESS-005` | [server/app.ts:71](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/app.ts#L71) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-007` | [server/http/api.ts:100](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/http/api.ts#L100) | A condition decides whether express#Router runs |
+| 4 | `EXPRESS-007` | [server/http/api.ts:104](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/http/api.ts#L104) | A condition decides whether express#Router runs |
+| 5 | `EXPRESS-019` | [server/app.ts:72](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/app.ts#L72) | A condition decides whether express#default.static runs |
 | 6 | `EXPRESS-022` | [server/http/api.ts:122](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/server/http/api.ts#L122) | Unresolved argument of express#Router |
 | 7 | `TQ-QUERY-012` | [src/App.tsx:76](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/src/App.tsx#L76) | Cannot verify @tanstack/react-query#useQuery enabled |
 | 8 | `TQ-QUERY-012` | [src/App.tsx:95](https://github.com/dstmrk/prezzi-carburante/blob/5c6def5506eb3999cf0f0e2edd2f7cdbfbf15f13/src/App.tsx#L95) | Cannot verify @tanstack/react-query#useQuery enabled |
@@ -151,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/dstmrk/prezzi-carburante.git

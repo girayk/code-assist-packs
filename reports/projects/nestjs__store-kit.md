@@ -6,8 +6,8 @@ The scan reported no problems. 41 of the 259 checks stayed open.
 |---|---|
 | Project | [nestjs/store-kit](https://github.com/nestjs/store-kit), "Building blocks for the SQL stores that Nest packages ship: executors for pg, mysql2, Drizzle, TypeORM, Prisma, Kysely and MikroORM. Apps don't install it directly." |
 | Commit | [`eb3ceab`](https://github.com/nestjs/store-kit/tree/eb3ceabdab1753d02e2877c47c9b714407e6133f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 114 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 41 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 36 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **41** | |
 
 <details>
@@ -47,8 +48,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `KYSELY-006` | [tests/postgres/support.ts:170](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/postgres/support.ts#L170) | Unresolved argument of kysely#Kysely.transaction |
 | 6 | `MYSQL2-002` | [tests/mysql/migrations.spec.ts:31](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/migrations.spec.ts#L31) | Cannot verify mysql2/promise#default.createPool ssl |
 | 7 | `MYSQL2-002` | [tests/mysql/readiness.spec.ts:27](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/readiness.spec.ts#L27) | Cannot verify mysql2/promise#default.createPool ssl |
-| 8 | `MYSQL2-002` | [tests/mysql/sql.spec.ts:179](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/sql.spec.ts#L179) | Cannot verify mysql2/promise#default.createPool ssl |
-| 9 | `MYSQL2-002` | [tests/mysql/traps.spec.ts:33](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/traps.spec.ts#L33) | Cannot verify mysql2/promise#default.createPool ssl |
+| 8 | `MYSQL2-002` | [tests/mysql/sql.spec.ts:179](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/sql.spec.ts#L179) | A condition decides whether mysql2/promise#default.createPool runs |
+| 9 | `MYSQL2-002` | [tests/mysql/traps.spec.ts:33](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/traps.spec.ts#L33) | A condition decides whether mysql2/promise#default.createPool runs |
 | 10 | `MYSQL2-003` | [tests/mysql/executors.spec.ts:134](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/executors.spec.ts#L134) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 11 | `MYSQL2-003` | [tests/mysql/executors.spec.ts:135](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/executors.spec.ts#L135) | Cannot verify mysql2#default.createPool maxPreparedStatements |
 | 12 | `MYSQL2-003` | [tests/mysql/executors.spec.ts:164](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/executors.spec.ts#L164) | Cannot verify mysql2#default.createConnection maxPreparedStatements |
@@ -58,17 +59,17 @@ The following table groups the open checks by the reason that Code Assist record
 | 16 | `MYSQL2-003` | [tests/mysql/migrations.spec.ts:31](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/migrations.spec.ts#L31) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 17 | `MYSQL2-003` | [tests/mysql/readiness.spec.ts:27](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/readiness.spec.ts#L27) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 18 | `MYSQL2-003` | [tests/mysql/readiness.spec.ts:205](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/readiness.spec.ts#L205) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
-| 19 | `MYSQL2-003` | [tests/mysql/sql.spec.ts:179](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/sql.spec.ts#L179) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
+| 19 | `MYSQL2-003` | [tests/mysql/sql.spec.ts:179](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/sql.spec.ts#L179) | A condition decides whether mysql2/promise#default.createPool runs |
 | 20 | `MYSQL2-003` | [tests/mysql/support.ts:73](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/support.ts#L73) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 21 | `MYSQL2-003` | [tests/mysql/support.ts:107](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/support.ts#L107) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
 | 22 | `MYSQL2-003` | [tests/mysql/support.ts:169](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/support.ts#L169) | Cannot verify mysql2#default.createPool maxPreparedStatements |
 | 23 | `MYSQL2-003` | [tests/mysql/support.ts:188](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/support.ts#L188) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 24 | `MYSQL2-003` | [tests/mysql/support.ts:276](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/support.ts#L276) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
-| 25 | `MYSQL2-003` | [tests/mysql/traps.spec.ts:33](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/traps.spec.ts#L33) | Cannot verify mysql2/promise#default.createPool maxPreparedStatements |
+| 25 | `MYSQL2-003` | [tests/mysql/traps.spec.ts:33](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/traps.spec.ts#L33) | A condition decides whether mysql2/promise#default.createPool runs |
 | 26 | `MYSQL2-003` | [tests/support/mysql.ts:121](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/support/mysql.ts#L121) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 27 | `MYSQL2-004` | [tests/mysql/migrations.spec.ts:309](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/migrations.spec.ts#L309) | Unresolved argument of mysql2/promise#default.createPool |
 | 28 | `MYSQL2-004` | [tests/mysql/migrations.spec.ts:315](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/migrations.spec.ts#L315) | Unresolved argument of mysql2/promise#default.createPool |
-| 29 | `MYSQL2-004` | [tests/mysql/support.ts:195](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/support.ts#L195) | Unresolved argument of mysql2/promise#default.createConnection |
+| 29 | `MYSQL2-004` | [tests/mysql/support.ts:195](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/mysql/support.ts#L195) | A condition decides whether mysql2/promise#default.createConnection runs |
 | 30 | `PG-002` | [tests/postgres/support.ts:239](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/postgres/support.ts#L239) | Unresolved argument of pg#default.Pool |
 | 31 | `PG-004` | [tests/testing/sql-executor-contract.spec.ts:121](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/testing/sql-executor-contract.spec.ts#L121) | Unresolved condition argument of pg#default.Client |
 | 32 | `PG-005` | [tests/postgres/support.ts:239](https://github.com/nestjs/store-kit/blob/eb3ceabdab1753d02e2877c47c9b714407e6133f/tests/postgres/support.ts#L239) | Unresolved argument of pg#default.Pool |
@@ -177,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/nestjs/store-kit.git

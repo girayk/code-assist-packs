@@ -13,12 +13,12 @@ ai,AI-SDK-009,Not applicable,src/routes/api/ai/chat.image.generation.ts,49,
 ai,AI-SDK-009,Not applicable,src/routes/api/ai/chat.rag.ts,14,
 ai,AI-SDK-009,Not applicable,src/routes/api/ai/chat.ts,15,
 ai,AI-SDK-009,Not applicable,src/routes/api/ai/vercel/chat.ts,16,
-better-auth,BETTER-AUTH-002,Failed,src/lib/auth/auth.ts,106,
+better-auth,BETTER-AUTH-002,Not applicable,src/lib/auth/auth.ts,106,
 better-auth,BETTER-AUTH-003,Passed,src/lib/auth/auth.ts,19,
 better-auth,BETTER-AUTH-004,Open,src/lib/auth/auth.ts,19,Cannot verify better-auth#betterAuth secret
 better-auth,BETTER-AUTH-005,Not applicable,src/lib/auth/auth.ts,19,
 date-fns,DATEFNS-008,Open,src/features/admin/user-details-drawer.tsx,533,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/features/user/admin.tsx,324,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/features/user/admin.tsx,324,A condition decides whether date-fns#format runs
 drizzle-orm,DRIZZLE-001,Not applicable,src/lib/db/schema/auth.ts,3,
 drizzle-orm,DRIZZLE-001,Not applicable,src/lib/db/schema/auth.ts,24,
 drizzle-orm,DRIZZLE-001,Not applicable,src/lib/db/schema/auth.ts,39,
@@ -54,13 +54,9 @@ drizzle-orm,DRIZZLE-012,Not applicable,src/server/routes/todo.ts,21,
 drizzle-orm,DRIZZLE-018,Not applicable,src/features/resource/create.ts,11,
 drizzle-orm,DRIZZLE-018,Not applicable,src/features/resource/create.ts,14,
 drizzle-orm,DRIZZLE-018,Not applicable,src/server/routes/todo.ts,13,
-drizzle-orm,DRIZZLE-019,Not applicable,src/server/routes/todo.ts,18,
-drizzle-orm,DRIZZLE-019,Not applicable,src/server/routes/todo.ts,21,
 drizzle-orm,DRIZZLE-025,Not applicable,src/features/ai/mcp-tools.ts,65,
 drizzle-orm,DRIZZLE-025,Not applicable,src/server/routes/resources.ts,10,
 i18next,I18NEXT-001,Not applicable,src/lib/intl/i18n.tsx,24,
-i18next,I18NEXT-008,Not applicable,src/lib/intl/i18n.tsx,50,
-i18next,I18NEXT-008,Not applicable,src/lib/intl/server.ts,6,
 i18next,I18NEXT-016,Not applicable,src/lib/intl/i18n.tsx,67,
 react,REACT-003,Passed,src/features/ai/chat-image-generation.tsx,221,
 react,REACT-003,Passed,src/features/ai/chat-image-generation.tsx,247,
@@ -391,11 +387,11 @@ react-hook-form,RHF-010,Open,src/components/ui/form.tsx,40,Cannot verify react-h
 @trpc/server,TRPC-007,Passed,src/lib/trpc/init.ts,23,
 @trpc/server,TRPC-009,Open,src/lib/trpc/init.ts,23,Cannot verify @trpc/server#initTRPC.context transformer
 @trpc/server,TRPC-010,Passed,src/lib/trpc/init.ts,58,
-@trpc/server,TRPC-010,Open,src/server/routes/resources.ts,28,Cannot verify @trpc/server/unstable-core-do-not-import#TRPCError code
+@trpc/server,TRPC-010,Open,src/server/routes/resources.ts,28,A condition decides whether @trpc/server/unstable-core-do-not-import#TRPCError runs
 @trpc/server,TRPC-011,Passed,src/lib/trpc/init.ts,58,
-@trpc/server,TRPC-011,Open,src/server/routes/resources.ts,28,Cannot verify @trpc/server/unstable-core-do-not-import#TRPCError code
+@trpc/server,TRPC-011,Open,src/server/routes/resources.ts,28,A condition decides whether @trpc/server/unstable-core-do-not-import#TRPCError runs
 @trpc/server,TRPC-012,Passed,src/lib/trpc/init.ts,58,
-@trpc/server,TRPC-012,Open,src/server/routes/resources.ts,28,Unresolved argument of @trpc/server/unstable-core-do-not-import#TRPCError
+@trpc/server,TRPC-012,Open,src/server/routes/resources.ts,28,A condition decides whether @trpc/server/unstable-core-do-not-import#TRPCError runs
 @vitejs/plugin-react,VITE-REACT-002,Not applicable,vite.config.ts,41,
 @vitejs/plugin-react,VITE-REACT-003,Not applicable,vite.config.ts,41,
 @vitejs/plugin-react,VITE-REACT-004,Not applicable,vite.config.ts,41,

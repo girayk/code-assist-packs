@@ -6,8 +6,8 @@ The scan reported no problems. 43 of the 703 checks stayed open.
 |---|---|
 | Project | [Dexbooru/dexbooru-web](https://github.com/Dexbooru/dexbooru-web) |
 | Commit | [`8440e29`](https://github.com/Dexbooru/dexbooru-web/tree/8440e29a37de4e734aacd1a1b9323de1961b6a71) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 678 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 43 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | **Total** | **43** | |
 
 <details>
@@ -59,30 +60,30 @@ The following table groups the open checks by the reason that Code Assist record
 | 17 | `JWT-004` | [src/lib/server/helpers/sessions.ts:52](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/helpers/sessions.ts#L52) | Unresolved argument of jsonwebtoken#default.verify |
 | 18 | `NODEMAILER-011` | [src/lib/server/helpers/email.ts:62](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/helpers/email.ts#L62) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
 | 19 | `PRISMA-003` | [scripts/syncApplicationConfiguration.ts:91](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/scripts/syncApplicationConfiguration.ts#L91) | Unresolved argument of @prisma/client#PrismaClient |
-| 20 | `PRISMA-003` | [scripts/syncApplicationConfiguration.ts:155](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/scripts/syncApplicationConfiguration.ts#L155) | Unresolved argument of @prisma/client#PrismaClient |
+| 20 | `PRISMA-003` | [scripts/syncApplicationConfiguration.ts:155](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/scripts/syncApplicationConfiguration.ts#L155) | A condition decides whether @prisma/client#PrismaClient runs |
 | 21 | `PRISMA-008` | [scripts/syncApplicationConfiguration.ts:91](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/scripts/syncApplicationConfiguration.ts#L91) | Unresolved argument of @prisma/client#PrismaClient |
-| 22 | `PRISMA-008` | [scripts/syncApplicationConfiguration.ts:155](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/scripts/syncApplicationConfiguration.ts#L155) | Unresolved argument of @prisma/client#PrismaClient |
+| 22 | `PRISMA-008` | [scripts/syncApplicationConfiguration.ts:155](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/scripts/syncApplicationConfiguration.ts#L155) | A condition decides whether @prisma/client#PrismaClient runs |
 | 23 | `REDIS-002` | [src/lib/server/db/redis.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/db/redis.ts#L21) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
 | 24 | `REDIS-003` | [src/lib/server/db/redis.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/db/redis.ts#L21) | Cannot verify redis#createClient RESP |
 | 25 | `REDIS-006` | [src/lib/server/db/redis.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/db/redis.ts#L21) | Cannot verify redis#createClient RESP |
 | 26 | `REDIS-007` | [src/lib/server/db/redis.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/db/redis.ts#L21) | Cannot verify redis#createClient emitInvalidate |
 | 27 | `REDIS-008` | [src/lib/server/db/redis.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/db/redis.ts#L21) | Cannot verify redis#createClient RESP |
 | 28 | `SVELTEKIT-002` | [src/lib/server/helpers/controllers.ts:230](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/helpers/controllers.ts#L230) | Unresolved argument of @sveltejs/kit#error |
-| 29 | `SVELTEKIT-002` | [src/routes/api/comments/find/user/\[authorId\]/+server.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/api/comments/find/user/%5BauthorId%5D/%2Bserver.ts#L21) | Unresolved argument of @sveltejs/kit#error |
-| 30 | `SVELTEKIT-002` | [src/routes/api/comments/find/user/\[authorId\]/+server.ts:32](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/api/comments/find/user/%5BauthorId%5D/%2Bserver.ts#L32) | Unresolved argument of @sveltejs/kit#error |
-| 31 | `SVELTEKIT-003` | [src/lib/server/controllers/oauth/helpers.ts:45](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/oauth/helpers.ts#L45) | Unresolved argument of @sveltejs/kit#redirect |
-| 32 | `SVELTEKIT-003` | [src/lib/server/controllers/posts/getPosts.ts:47](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/posts/getPosts.ts#L47) | Unresolved argument of @sveltejs/kit#redirect |
-| 33 | `SVELTEKIT-003` | [src/lib/server/controllers/strategies/authorCollections.ts:148](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/strategies/authorCollections.ts#L148) | Unresolved argument of @sveltejs/kit#redirect |
-| 34 | `SVELTEKIT-003` | [src/lib/server/controllers/users/authentication.ts:91](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/authentication.ts#L91) | Unresolved argument of @sveltejs/kit#redirect |
-| 35 | `SVELTEKIT-003` | [src/lib/server/controllers/users/emailVerification.ts:47](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/emailVerification.ts#L47) | Unresolved argument of @sveltejs/kit#redirect |
-| 36 | `SVELTEKIT-003` | [src/lib/server/controllers/users/getUserSettings.ts:24](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/getUserSettings.ts#L24) | Unresolved argument of @sveltejs/kit#redirect |
-| 37 | `SVELTEKIT-003` | [src/lib/server/controllers/users/totp.ts:52](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/totp.ts#L52) | Unresolved argument of @sveltejs/kit#redirect |
-| 38 | `SVELTEKIT-003` | [src/routes/admin/instance-configuration/+page.server.ts:10](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/admin/instance-configuration/%2Bpage.server.ts#L10) | Unresolved argument of @sveltejs/kit#redirect |
-| 39 | `SVELTEKIT-003` | [src/routes/forgot-password/+page.server.ts:16](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/forgot-password/%2Bpage.server.ts#L16) | Unresolved argument of @sveltejs/kit#redirect |
-| 40 | `SVELTEKIT-003` | [src/routes/login/+page.server.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/login/%2Bpage.server.ts#L21) | Unresolved argument of @sveltejs/kit#redirect |
-| 41 | `SVELTEKIT-003` | [src/routes/oauth/process/+page.server.ts:7](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/oauth/process/%2Bpage.server.ts#L7) | Unresolved argument of @sveltejs/kit#redirect |
-| 42 | `SVELTEKIT-003` | [src/routes/posts/upload/+page.server.ts:16](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/posts/upload/%2Bpage.server.ts#L16) | Unresolved argument of @sveltejs/kit#redirect |
-| 43 | `SVELTEKIT-003` | [src/routes/register/+page.server.ts:16](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/register/%2Bpage.server.ts#L16) | Unresolved argument of @sveltejs/kit#redirect |
+| 29 | `SVELTEKIT-002` | [src/routes/api/comments/find/user/\[authorId\]/+server.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/api/comments/find/user/%5BauthorId%5D/%2Bserver.ts#L21) | A condition decides whether @sveltejs/kit#error runs |
+| 30 | `SVELTEKIT-002` | [src/routes/api/comments/find/user/\[authorId\]/+server.ts:32](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/api/comments/find/user/%5BauthorId%5D/%2Bserver.ts#L32) | A condition decides whether @sveltejs/kit#error runs |
+| 31 | `SVELTEKIT-003` | [src/lib/server/controllers/oauth/helpers.ts:45](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/oauth/helpers.ts#L45) | A condition decides whether @sveltejs/kit#redirect runs |
+| 32 | `SVELTEKIT-003` | [src/lib/server/controllers/posts/getPosts.ts:47](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/posts/getPosts.ts#L47) | A condition decides whether @sveltejs/kit#redirect runs |
+| 33 | `SVELTEKIT-003` | [src/lib/server/controllers/strategies/authorCollections.ts:148](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/strategies/authorCollections.ts#L148) | A condition decides whether @sveltejs/kit#redirect runs |
+| 34 | `SVELTEKIT-003` | [src/lib/server/controllers/users/authentication.ts:91](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/authentication.ts#L91) | A condition decides whether @sveltejs/kit#redirect runs |
+| 35 | `SVELTEKIT-003` | [src/lib/server/controllers/users/emailVerification.ts:47](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/emailVerification.ts#L47) | A condition decides whether @sveltejs/kit#redirect runs |
+| 36 | `SVELTEKIT-003` | [src/lib/server/controllers/users/getUserSettings.ts:24](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/getUserSettings.ts#L24) | A condition decides whether @sveltejs/kit#redirect runs |
+| 37 | `SVELTEKIT-003` | [src/lib/server/controllers/users/totp.ts:52](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/lib/server/controllers/users/totp.ts#L52) | A condition decides whether @sveltejs/kit#redirect runs |
+| 38 | `SVELTEKIT-003` | [src/routes/admin/instance-configuration/+page.server.ts:10](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/admin/instance-configuration/%2Bpage.server.ts#L10) | A condition decides whether @sveltejs/kit#redirect runs |
+| 39 | `SVELTEKIT-003` | [src/routes/forgot-password/+page.server.ts:16](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/forgot-password/%2Bpage.server.ts#L16) | A condition decides whether @sveltejs/kit#redirect runs |
+| 40 | `SVELTEKIT-003` | [src/routes/login/+page.server.ts:21](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/login/%2Bpage.server.ts#L21) | A condition decides whether @sveltejs/kit#redirect runs |
+| 41 | `SVELTEKIT-003` | [src/routes/oauth/process/+page.server.ts:7](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/oauth/process/%2Bpage.server.ts#L7) | A condition decides whether @sveltejs/kit#redirect runs |
+| 42 | `SVELTEKIT-003` | [src/routes/posts/upload/+page.server.ts:16](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/posts/upload/%2Bpage.server.ts#L16) | A condition decides whether @sveltejs/kit#redirect runs |
+| 43 | `SVELTEKIT-003` | [src/routes/register/+page.server.ts:16](https://github.com/Dexbooru/dexbooru-web/blob/8440e29a37de4e734aacd1a1b9323de1961b6a71/src/routes/register/%2Bpage.server.ts#L16) | A condition decides whether @sveltejs/kit#redirect runs |
 
 </details>
 
@@ -199,7 +200,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Dexbooru/dexbooru-web.git

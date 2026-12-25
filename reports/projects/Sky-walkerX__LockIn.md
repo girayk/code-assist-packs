@@ -1,13 +1,13 @@
 # Sky-walkerX/LockIn
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 365 of the 3,639 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Sky-walkerX/LockIn](https://github.com/Sky-walkerX/LockIn) |
 | Commit | [`973f856`](https://github.com/Sky-walkerX/LockIn/tree/973f856622c6d4c3e3d3ba90dafa4e80ffeb2ddc) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 457 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 3,639 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,274 | The code follows the rule |
-| Open | 363 | The source does not show enough to decide, so nothing is reported |
+| Open | 365 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2,000 | The rule does not concern this place or the installed version |
 | **Total** | **3,639** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Sky-walkerX__LockIn.csv](Sky-walkerX__LockIn.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PRISMA-009`, 2 places
-
-| | |
-|---|---|
-| Rule | `PRISMA-009` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766)) |
-| Severity | Warning |
-| Library | `@prisma/client` 7.10.0 |
-| Review | Not reviewed |
-
-**Problem.** $queryRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Keep the SQL static and pass values as parameters: prisma.$queryRawUnsafe('SELECT * FROM t WHERE id = $1', id).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -52,12 +35,12 @@ The following table groups the open checks by the reason that Code Assist record
 | An export or result cannot be read | 98 | Another function builds it. |
 | The call cannot be followed | 94 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The code may not run | 76 | It depends on a condition that the source does not settle. |
-| A value cannot be read with certainty | 71 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 56 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 22 | It comes from other components or from a condition. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
-| **Total** | **363** | |
+| A module or registration cannot be read | 19 | It is added in a way that the source does not show completely. |
+| **Total** | **365** | |
 
-To see all 363 open checks, filter [Sky-walkerX__LockIn.csv](Sky-walkerX__LockIn.csv) by the outcome `Open`.
+To see all 365 open checks, filter [Sky-walkerX__LockIn.csv](Sky-walkerX__LockIn.csv) by the outcome `Open`.
 
 ## Results by library
 
@@ -69,14 +52,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `@tanstack/react-query` | 5.104.1 | 0 | 276 | 24 | 0 |
 | `react` | 19.3.0 | 0 | 251 | 4 | 0 |
 | `zod` | 4.6.5 | 0 | 226 | 0 | 0 |
-| `@prisma/client` | 7.10.0 | 2 | 41 | 7 | 0 |
+| `@prisma/client` | 7.10.0 | 0 | 41 | 9 | 0 |
 | `vitest` | 5.0.3 | 0 | 41 | 0 | 0 |
 | `date-fns` | 4.4.0 | 0 | 3 | 23 | 0 |
 | `next-auth` | 4.24.15 | 0 | 5 | 2 | 0 |
 | `nodemailer` | 10.1.0 | 0 | 0 | 7 | 0 |
 | `react-dom` | 19.3.0 | 0 | 4 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **1,274** | **363** | **2,000** |
+| **Total** | | **0** | **1,274** | **365** | **2,000** |
 
 <details>
 <summary>Results by rule (84 rules)</summary>
@@ -127,7 +110,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NODEMAILER-010`](https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L869-L876) | 0 | 0 | 1 | 0 |
 | [`PRISMA-001`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L927-L951) | 0 | 20 | 5 | 0 |
 | [`PRISMA-004`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 0 | 5 | 1 | 0 |
-| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 2 | 3 | 1 | 0 |
+| [`PRISMA-009`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766) | 0 | 3 | 3 | 0 |
 | [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 0 | 1 | 0 | 0 |
 | [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 1 | 0 | 0 |
 | [`PRISMA-014`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74) | 0 | 6 | 0 | 0 |
@@ -184,7 +167,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Sky-walkerX/LockIn.git

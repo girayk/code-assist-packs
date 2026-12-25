@@ -6,8 +6,8 @@ The scan reported no problems. 29 of the 1,050 checks stayed open.
 |---|---|
 | Project | [Matt4401/area](https://github.com/Matt4401/area) |
 | Commit | [`22db8f9`](https://github.com/Matt4401/area/tree/22db8f985aa3477ad2b1fee9758aae04bac1b2cd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 452 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 23 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **29** | |
 
 <details>
@@ -43,7 +44,7 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `BETTER-AUTH-004` | [apps/core/src/modules/identity/auth.ts:43](https://github.com/Matt4401/area/blob/22db8f985aa3477ad2b1fee9758aae04bac1b2cd/apps/core/src/modules/identity/auth.ts#L43) | Cannot verify better-auth#betterAuth secret |
 | 2 | `JOSE-006` | [apps/core/src/modules/identity/auth.integration.test.ts:236](https://github.com/Matt4401/area/blob/22db8f985aa3477ad2b1fee9758aae04bac1b2cd/apps/core/src/modules/identity/auth.integration.test.ts#L236) | Cannot verify jose#createLocalJWKSet keys |
-| 3 | `NEST-ASYNC-CONTEXT-001` | [packages/connector-kit/src/reaction.ts:178](https://github.com/Matt4401/area/blob/22db8f985aa3477ad2b1fee9758aae04bac1b2cd/packages/connector-kit/src/reaction.ts#L178) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
+| 3 | `NEST-ASYNC-CONTEXT-001` | [packages/connector-kit/src/reaction.ts:178](https://github.com/Matt4401/area/blob/22db8f985aa3477ad2b1fee9758aae04bac1b2cd/packages/connector-kit/src/reaction.ts#L178) | A condition decides whether node:async_hooks#AsyncLocalStorage runs |
 | 4 | `NEST-CONFIG-001` | [packages/config/src/config-module.ts:34](https://github.com/Matt4401/area/blob/22db8f985aa3477ad2b1fee9758aae04bac1b2cd/packages/config/src/config-module.ts#L34) | Unresolved argument of @nestjs/config#ConfigModule.forRoot |
 | 5 | `NEST-GUARD-001` | [apps/core/src/modules/catalog/param-options.controller.ts:60](https://github.com/Matt4401/area/blob/22db8f985aa3477ad2b1fee9758aae04bac1b2cd/apps/core/src/modules/catalog/param-options.controller.ts#L60) | Unresolved callable member canActivate |
 | 6 | `NEST-GUARD-001` | [apps/core/src/modules/identity/auth.controller.ts:76](https://github.com/Matt4401/area/blob/22db8f985aa3477ad2b1fee9758aae04bac1b2cd/apps/core/src/modules/identity/auth.controller.ts#L76) | Unresolved callable member canActivate |
@@ -201,7 +202,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Matt4401/area.git

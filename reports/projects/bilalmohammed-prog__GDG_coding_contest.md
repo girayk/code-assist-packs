@@ -6,8 +6,8 @@ The scan reported no problems. 147 of the 762 checks stayed open.
 |---|---|
 | Project | [bilalmohammed-prog/GDG_coding_contest](https://github.com/bilalmohammed-prog/GDG_coding_contest) |
 | Commit | [`bbd80de`](https://github.com/bilalmohammed-prog/GDG_coding_contest/tree/bbd80de80e58d53f9106842213b582a4ab6ecc44) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 61 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 143 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 110 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 37 | It is added in a way that the source does not show completely. |
 | **Total** | **147** | |
 
 <details>
@@ -43,7 +43,7 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `BULLMQ-002` | [scripts/bench-cleanup.ts:19](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/bench-cleanup.ts#L19) | Unresolved argument of bullmq#Queue |
 | 2 | `BULLMQ-002` | [src/shared/queue.ts:35](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/queue.ts#L35) | Unresolved argument of bullmq#Queue |
-| 3 | `BULLMQ-002` | [src/worker/worker.ts:301](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/worker/worker.ts#L301) | Unresolved argument of bullmq#Queue |
+| 3 | `BULLMQ-002` | [src/worker/worker.ts:301](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/worker/worker.ts#L301) | A condition decides whether bullmq#Queue runs |
 | 4 | `BULLMQ-003` | [src/worker/worker.ts:253](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/worker/worker.ts#L253) | Unresolved argument of bullmq#Worker |
 | 5 | `BULLMQ-003` | [tests/integration/reconciler.test.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L29) | Unresolved argument of bullmq#Worker |
 | 6 | `BULLMQ-005` | [scripts/inject-skew.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L45) | Cannot verify bullmq#Queue debounce |
@@ -58,29 +58,29 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `BULLMQ-016` | [tests/integration/versionSkew.test.ts:24](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/versionSkew.test.ts#L24) | Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure |
 | 16 | `BULLMQ-017` | [scripts/inject-skew.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L45) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
 | 17 | `BULLMQ-017` | [tests/integration/versionSkew.test.ts:24](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/versionSkew.test.ts#L24) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
-| 18 | `EXPRESS-007` | [src/api/server.ts:85](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L85) | Unresolved argument of express#default |
-| 19 | `EXPRESS-007` | [src/api/server.ts:91](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L91) | Unresolved argument of express#default |
-| 20 | `EXPRESS-007` | [src/api/server.ts:94](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L94) | Unresolved argument of express#default |
+| 18 | `EXPRESS-007` | [src/api/server.ts:85](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L85) | A condition decides whether express#default runs |
+| 19 | `EXPRESS-007` | [src/api/server.ts:91](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L91) | A condition decides whether express#default runs |
+| 20 | `EXPRESS-007` | [src/api/server.ts:94](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L94) | A condition decides whether express#default runs |
 | 21 | `EXPRESS-022` | [src/api/server.ts:74](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L74) | Unresolved argument of express#default |
 | 22 | `EXPRESS-022` | [tests/integration/rateLimit.test.ts:120](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/rateLimit.test.ts#L120) | Unresolved argument of express#default |
-| 23 | `IOREDIS-009` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | Cannot verify ioredis#Redis protocol |
-| 24 | `IOREDIS-009` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | Cannot verify ioredis#Redis protocol |
-| 25 | `IOREDIS-010` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | Cannot verify ioredis#Redis sentinels |
-| 26 | `IOREDIS-010` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | Cannot verify ioredis#Redis sentinels |
-| 27 | `IOREDIS-011` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | Cannot verify ioredis#Redis name |
-| 28 | `IOREDIS-011` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | Cannot verify ioredis#Redis name |
-| 29 | `IOREDIS-016` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | Cannot verify ioredis#Redis retryStrategy |
-| 30 | `IOREDIS-016` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | Cannot verify ioredis#Redis retryStrategy |
-| 31 | `IOREDIS-017` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 32 | `IOREDIS-017` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 33 | `IOREDIS-019` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | Cannot verify ioredis#Redis himportFieldsets |
-| 34 | `IOREDIS-019` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | Cannot verify ioredis#Redis himportFieldsets |
-| 35 | `PG-001` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | Unresolved argument of pg#default.Client |
+| 23 | `IOREDIS-009` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | A condition decides whether ioredis#Redis runs |
+| 24 | `IOREDIS-009` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | A condition decides whether ioredis#Redis runs |
+| 25 | `IOREDIS-010` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | A condition decides whether ioredis#Redis runs |
+| 26 | `IOREDIS-010` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | A condition decides whether ioredis#Redis runs |
+| 27 | `IOREDIS-011` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | A condition decides whether ioredis#Redis runs |
+| 28 | `IOREDIS-011` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | A condition decides whether ioredis#Redis runs |
+| 29 | `IOREDIS-016` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | A condition decides whether ioredis#Redis runs |
+| 30 | `IOREDIS-016` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | A condition decides whether ioredis#Redis runs |
+| 31 | `IOREDIS-017` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | A condition decides whether ioredis#Redis runs |
+| 32 | `IOREDIS-017` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | A condition decides whether ioredis#Redis runs |
+| 33 | `IOREDIS-019` | [src/shared/redis.ts:62](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L62) | A condition decides whether ioredis#Redis runs |
+| 34 | `IOREDIS-019` | [src/shared/redis.ts:63](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/shared/redis.ts#L63) | A condition decides whether ioredis#Redis runs |
+| 35 | `PG-001` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | A condition decides whether pg#default.Client runs |
 | 36 | `PG-001` | [tests/integration/reconciler.test.ts:79](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L79) | Unresolved argument of pg#default.Client |
 | 37 | `PG-001` | [tests/integration/reconciler.test.ts:176](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L176) | Unresolved argument of pg#default.Client |
 | 38 | `PG-002` | [scripts/inject-skew.ts:50](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L50) | Unresolved argument of pg#default.Pool |
-| 39 | `PG-002` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | Unresolved argument of pg#default.Pool |
-| 40 | `PG-002` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | Unresolved argument of pg#default.Pool |
+| 39 | `PG-002` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | A condition decides whether pg#default.Pool runs |
+| 40 | `PG-002` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | A condition decides whether pg#default.Pool runs |
 | 41 | `PG-002` | [tests/integration/db.test.ts:42](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L42) | Unresolved argument of pg#default.Pool |
 | 42 | `PG-002` | [tests/integration/db.test.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L45) | Unresolved argument of pg#default.Pool |
 | 43 | `PG-002` | [tests/integration/db.test.ts:48](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L48) | Unresolved argument of pg#default.Pool |
@@ -92,12 +92,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 49 | `PG-002` | [tests/integration/db.test.ts:175](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L175) | Unresolved argument of pg#default.Pool |
 | 50 | `PG-002` | [tests/integration/versionSkew.test.ts:40](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/versionSkew.test.ts#L40) | Unresolved argument of pg#default.Pool |
 | 51 | `PG-004` | [scripts/migrate.ts:47](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/migrate.ts#L47) | Unresolved condition argument of pg#default.Client |
-| 52 | `PG-004` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | Unresolved argument of pg#default.Client |
+| 52 | `PG-004` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | A condition decides whether pg#default.Client runs |
 | 53 | `PG-004` | [tests/integration/reconciler.test.ts:79](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L79) | Unresolved argument of pg#default.Client |
 | 54 | `PG-004` | [tests/integration/reconciler.test.ts:176](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L176) | Unresolved argument of pg#default.Client |
 | 55 | `PG-005` | [scripts/inject-skew.ts:50](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L50) | Unresolved argument of pg#default.Pool |
-| 56 | `PG-005` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | Unresolved argument of pg#default.Pool |
-| 57 | `PG-005` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | Unresolved argument of pg#default.Pool |
+| 56 | `PG-005` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | A condition decides whether pg#default.Pool runs |
+| 57 | `PG-005` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | A condition decides whether pg#default.Pool runs |
 | 58 | `PG-005` | [tests/integration/db.test.ts:42](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L42) | Unresolved argument of pg#default.Pool |
 | 59 | `PG-005` | [tests/integration/db.test.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L45) | Unresolved argument of pg#default.Pool |
 | 60 | `PG-005` | [tests/integration/db.test.ts:48](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L48) | Unresolved argument of pg#default.Pool |
@@ -109,10 +109,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 66 | `PG-005` | [tests/integration/db.test.ts:175](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L175) | Unresolved argument of pg#default.Pool |
 | 67 | `PG-005` | [tests/integration/versionSkew.test.ts:40](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/versionSkew.test.ts#L40) | Unresolved argument of pg#default.Pool |
 | 68 | `PG-006` | [scripts/inject-skew.ts:50](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L50) | Unresolved argument of pg#default.Pool |
-| 69 | `PG-006` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | Unresolved argument of pg#default.Pool |
+| 69 | `PG-006` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | A condition decides whether pg#default.Pool runs |
 | 70 | `PG-006` | [scripts/migrate.ts:47](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/migrate.ts#L47) | Unresolved argument of pg#default.Client |
-| 71 | `PG-006` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | Unresolved argument of pg#default.Pool |
-| 72 | `PG-006` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | Unresolved argument of pg#default.Client |
+| 71 | `PG-006` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | A condition decides whether pg#default.Pool runs |
+| 72 | `PG-006` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | A condition decides whether pg#default.Client runs |
 | 73 | `PG-006` | [tests/integration/db.test.ts:42](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L42) | Unresolved argument of pg#default.Pool |
 | 74 | `PG-006` | [tests/integration/db.test.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L45) | Unresolved argument of pg#default.Pool |
 | 75 | `PG-006` | [tests/integration/db.test.ts:48](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L48) | Unresolved argument of pg#default.Pool |
@@ -126,10 +126,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 83 | `PG-006` | [tests/integration/reconciler.test.ts:176](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L176) | Unresolved argument of pg#default.Client |
 | 84 | `PG-006` | [tests/integration/versionSkew.test.ts:40](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/versionSkew.test.ts#L40) | Unresolved argument of pg#default.Pool |
 | 85 | `PG-008` | [scripts/inject-skew.ts:50](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L50) | Cannot verify pg#default.Pool text |
-| 86 | `PG-008` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | Cannot verify pg#default.Pool text |
+| 86 | `PG-008` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | A condition decides whether pg#default.Pool runs |
 | 87 | `PG-008` | [scripts/migrate.ts:47](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/migrate.ts#L47) | Cannot verify pg#default.Client text |
-| 88 | `PG-008` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | Cannot verify pg#default.Pool text |
-| 89 | `PG-008` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | Cannot verify pg#default.Client text |
+| 88 | `PG-008` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | A condition decides whether pg#default.Pool runs |
+| 89 | `PG-008` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | A condition decides whether pg#default.Client runs |
 | 90 | `PG-008` | [tests/integration/db.test.ts:42](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L42) | Cannot verify pg#default.Pool text |
 | 91 | `PG-008` | [tests/integration/db.test.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L45) | Cannot verify pg#default.Pool text |
 | 92 | `PG-008` | [tests/integration/db.test.ts:48](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L48) | Cannot verify pg#default.Pool text |
@@ -143,10 +143,10 @@ The following table groups the open checks by the reason that Code Assist record
 | 100 | `PG-008` | [tests/integration/reconciler.test.ts:176](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L176) | Cannot verify pg#default.Client text |
 | 101 | `PG-008` | [tests/integration/versionSkew.test.ts:40](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/versionSkew.test.ts#L40) | Cannot verify pg#default.Pool text |
 | 102 | `PG-010` | [scripts/inject-skew.ts:50](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L50) | Unresolved argument of pg#default.Pool |
-| 103 | `PG-010` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | Unresolved argument of pg#default.Pool |
+| 103 | `PG-010` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | A condition decides whether pg#default.Pool runs |
 | 104 | `PG-010` | [scripts/migrate.ts:47](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/migrate.ts#L47) | Unresolved condition argument of pg#default.Client |
-| 105 | `PG-010` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | Unresolved argument of pg#default.Pool |
-| 106 | `PG-010` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | Unresolved argument of pg#default.Client |
+| 105 | `PG-010` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | A condition decides whether pg#default.Pool runs |
+| 106 | `PG-010` | [tests/helpers/testDb.ts:29](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/helpers/testDb.ts#L29) | A condition decides whether pg#default.Client runs |
 | 107 | `PG-010` | [tests/integration/db.test.ts:42](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L42) | Unresolved argument of pg#default.Pool |
 | 108 | `PG-010` | [tests/integration/db.test.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L45) | Unresolved argument of pg#default.Pool |
 | 109 | `PG-010` | [tests/integration/db.test.ts:48](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L48) | Unresolved argument of pg#default.Pool |
@@ -172,8 +172,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 129 | `PG-011` | [tests/integration/reconciler.test.ts:30](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L30) | Cannot verify pg#default.Client sslnegotiation |
 | 130 | `PG-011` | [tests/integration/reconciler.test.ts:184](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/reconciler.test.ts#L184) | Cannot verify pg#default.Client sslnegotiation |
 | 131 | `PG-019` | [scripts/inject-skew.ts:50](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L50) | Unresolved argument of pg#default.Pool |
-| 132 | `PG-019` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | Unresolved argument of pg#default.Pool |
-| 133 | `PG-019` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | Unresolved argument of pg#default.Pool |
+| 132 | `PG-019` | [scripts/inject-skew.ts:68](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/scripts/inject-skew.ts#L68) | A condition decides whether pg#default.Pool runs |
+| 133 | `PG-019` | [src/api/server.ts:116](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/src/api/server.ts#L116) | A condition decides whether pg#default.Pool runs |
 | 134 | `PG-019` | [tests/integration/db.test.ts:42](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L42) | Unresolved argument of pg#default.Pool |
 | 135 | `PG-019` | [tests/integration/db.test.ts:45](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L45) | Unresolved argument of pg#default.Pool |
 | 136 | `PG-019` | [tests/integration/db.test.ts:48](https://github.com/bilalmohammed-prog/GDG_coding_contest/blob/bbd80de80e58d53f9106842213b582a4ab6ecc44/tests/integration/db.test.ts#L48) | Unresolved argument of pg#default.Pool |
@@ -274,7 +274,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/bilalmohammed-prog/GDG_coding_contest.git

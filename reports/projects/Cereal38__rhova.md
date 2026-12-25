@@ -6,8 +6,8 @@ The scan reported no problems. 109 of the 548 checks stayed open.
 |---|---|
 | Project | [Cereal38/rhova](https://github.com/Cereal38/rhova) |
 | Commit | [`5499ec9`](https://github.com/Cereal38/rhova/tree/5499ec94ae99f8a36192918c6284e0300df3ac8d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 97 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,10 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 53 | Usually a project-wide gap, listed below, keeps these checks open. |
+| A configuration value cannot be read | 23 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 18 | It comes from other components or from a condition. |
-| An export or result cannot be read | 16 | Another function builds it. |
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **109** | |
 
 The scan also recorded these project-wide gaps:
@@ -123,22 +123,22 @@ The scan also recorded these project-wide gaps:
 | 73 | `NEXT-RSC-001` | [components/ui/card.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/components/ui/card.tsx#L1) | - |
 | 74 | `NEXT-RSC-001` | [lib/routes.ts:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/lib/routes.ts#L1) | - |
 | 75 | `NEXT-RSC-001` | [lib/utils.ts:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/lib/utils.ts#L1) | - |
-| 76 | `NEXT-RUNTIME-002` | [app/contact/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/contact/layout.tsx#L1) | Unresolved file contract |
-| 77 | `NEXT-RUNTIME-002` | [app/contact/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/contact/page.tsx#L1) | Unresolved file contract |
-| 78 | `NEXT-RUNTIME-002` | [app/create/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/create/layout.tsx#L1) | Unresolved file contract |
-| 79 | `NEXT-RUNTIME-002` | [app/create/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/create/page.tsx#L1) | Unresolved file contract |
-| 80 | `NEXT-RUNTIME-002` | [app/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/layout.tsx#L1) | Unresolved file contract |
-| 81 | `NEXT-RUNTIME-002` | [app/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/page.tsx#L1) | Unresolved file contract |
-| 82 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/layout.tsx#L1) | Unresolved file contract |
-| 83 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/question/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/question/layout.tsx#L1) | Unresolved file contract |
-| 84 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/question/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/question/page.tsx#L1) | Unresolved file contract |
-| 85 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/waiting-room/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/waiting-room/page.tsx#L1) | Unresolved file contract |
-| 86 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/layout.tsx#L1) | Unresolved file contract |
-| 87 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/question/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/question/layout.tsx#L1) | Unresolved file contract |
-| 88 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/question/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/question/page.tsx#L1) | Unresolved file contract |
-| 89 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/waiting-room/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/waiting-room/page.tsx#L1) | Unresolved file contract |
-| 90 | `NEXT-RUNTIME-002` | [app/start/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/start/layout.tsx#L1) | Unresolved file contract |
-| 91 | `NEXT-RUNTIME-002` | [app/start/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/start/page.tsx#L1) | Unresolved file contract |
+| 76 | `NEXT-RUNTIME-002` | [app/contact/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/contact/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 77 | `NEXT-RUNTIME-002` | [app/contact/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/contact/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 78 | `NEXT-RUNTIME-002` | [app/create/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/create/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 79 | `NEXT-RUNTIME-002` | [app/create/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/create/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 80 | `NEXT-RUNTIME-002` | [app/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 81 | `NEXT-RUNTIME-002` | [app/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 82 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 83 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/question/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/question/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 84 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/question/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/question/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 85 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/host/waiting-room/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/waiting-room/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 86 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 87 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/question/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/question/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 88 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/question/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/question/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 89 | `NEXT-RUNTIME-002` | [app/quiz/\[roomCode\]/player/waiting-room/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/waiting-room/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 90 | `NEXT-RUNTIME-002` | [app/start/layout.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/start/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 91 | `NEXT-RUNTIME-002` | [app/start/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/start/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 92 | `NEXT-SCRIPT-001` | [app/quiz/\[roomCode\]/host/question/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/host/question/page.tsx#L1) | Unsupported view flow |
 | 93 | `NEXT-SCRIPT-001` | [app/quiz/\[roomCode\]/player/question/page.tsx:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/app/quiz/%5BroomCode%5D/player/question/page.tsx#L1) | Unsupported view flow |
 | 94 | `NEXT-TARGET-001` | [next.config.ts:1](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/next.config.ts#L1) | Unresolved configuration field target |
@@ -147,14 +147,14 @@ The scan also recorded these project-wide gaps:
 | 97 | `RHF-010` | [components/ui/form.tsx:40](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/components/ui/form.tsx#L40) | Cannot verify react-hook-form#Controller name |
 | 98 | `SOCKETIO-001` | [server.ts:188](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L188) | Unresolved argument of socket.io#Server |
 | 99 | `SOCKETIO-001` | [server.ts:216](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L216) | Unresolved argument of socket.io#Server |
-| 100 | `SOCKETIO-001` | [server.ts:272](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L272) | Unresolved argument of socket.io#Server |
+| 100 | `SOCKETIO-001` | [server.ts:272](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L272) | A condition decides whether socket.io#Server runs |
 | 101 | `SOCKETIO-001` | [server.ts:305](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L305) | Unresolved argument of socket.io#Server |
 | 102 | `SOCKETIO-001` | [server.ts:314](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L314) | Unresolved argument of socket.io#Server |
-| 103 | `SOCKETIO-001` | [server.ts:325](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L325) | Unresolved argument of socket.io#Server |
-| 104 | `SOCKETIO-001` | [server.ts:379](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L379) | Unresolved argument of socket.io#Server |
-| 105 | `SOCKETIO-001` | [server.ts:409](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L409) | Unresolved argument of socket.io#Server |
-| 106 | `SOCKETIO-001` | [server.ts:429](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L429) | Unresolved argument of socket.io#Server |
-| 107 | `SOCKETIO-001` | [server.ts:433](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L433) | Unresolved argument of socket.io#Server |
+| 103 | `SOCKETIO-001` | [server.ts:325](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L325) | A condition decides whether socket.io#Server runs |
+| 104 | `SOCKETIO-001` | [server.ts:379](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L379) | A condition decides whether socket.io#Server runs |
+| 105 | `SOCKETIO-001` | [server.ts:409](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L409) | A condition decides whether socket.io#Server runs |
+| 106 | `SOCKETIO-001` | [server.ts:429](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L429) | A condition decides whether socket.io#Server runs |
+| 107 | `SOCKETIO-001` | [server.ts:433](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L433) | A condition decides whether socket.io#Server runs |
 | 108 | `SOCKETIO-001` | [server.ts:467](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L467) | Unresolved argument of socket.io#Server |
 | 109 | `SOCKETIO-004` | [server.ts:44](https://github.com/Cereal38/rhova/blob/5499ec94ae99f8a36192918c6284e0300df3ac8d/server.ts#L44) | Unresolved argument of socket.io#Server |
 
@@ -233,7 +233,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Cereal38/rhova.git

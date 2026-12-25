@@ -1,19 +1,19 @@
 library,rule,outcome,file,line,reason
-cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,22,Unresolved argument of cookie-parser#default.JSONCookies
-cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,26,Unresolved argument of cookie-parser#default.JSONCookies
-cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,41,Unresolved argument of cookie-parser#default.JSONCookies
-cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,45,Unresolved argument of cookie-parser#default.JSONCookies
-cookie-parser,COOKIE-PARSER-002,Open,packages/authz/src/utils/cookie-parsers.ts,23,Unresolved argument of cookie-parser#default.signedCookies
-cookie-parser,COOKIE-PARSER-002,Open,packages/authz/src/utils/cookie-parsers.ts,42,Unresolved argument of cookie-parser#default.signedCookies
+cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,22,A condition decides whether cookie-parser#default.JSONCookies runs
+cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,26,A condition decides whether cookie-parser#default.JSONCookies runs
+cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,41,A condition decides whether cookie-parser#default.JSONCookies runs
+cookie-parser,COOKIE-PARSER-001,Open,packages/authz/src/utils/cookie-parsers.ts,45,A condition decides whether cookie-parser#default.JSONCookies runs
+cookie-parser,COOKIE-PARSER-002,Open,packages/authz/src/utils/cookie-parsers.ts,23,A condition decides whether cookie-parser#default.signedCookies runs
+cookie-parser,COOKIE-PARSER-002,Open,packages/authz/src/utils/cookie-parsers.ts,42,A condition decides whether cookie-parser#default.signedCookies runs
 cookie-parser,COOKIE-PARSER-003,Passed,packages/authz/package.json,1,
 cookie-parser,COOKIE-PARSER-003,Passed,packages/csrf/package.json,1,
-cookie-parser,COOKIE-PARSER-005,Open,packages/authz/src/utils/cookie-parsers.ts,23,Unresolved argument of cookie-parser#default.signedCookies
-cookie-parser,COOKIE-PARSER-005,Open,packages/authz/src/utils/cookie-parsers.ts,42,Unresolved argument of cookie-parser#default.signedCookies
+cookie-parser,COOKIE-PARSER-005,Open,packages/authz/src/utils/cookie-parsers.ts,23,A condition decides whether cookie-parser#default.signedCookies runs
+cookie-parser,COOKIE-PARSER-005,Open,packages/authz/src/utils/cookie-parsers.ts,42,A condition decides whether cookie-parser#default.signedCookies runs
 jsonwebtoken,JWT-001,Passed,packages/authz/src/jwt/jwt-authz.service.ts,48,
-jsonwebtoken,JWT-001,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-001,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-001,Passed,packages/authz/src/jwt/jwt-authz.service.ts,102,
 jsonwebtoken,JWT-002,Open,packages/authz/src/jwt/jwt-authz.service.ts,48,Unresolved condition argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-002,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-002,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-002,Open,packages/authz/src/jwt/jwt-authz.service.ts,102,Unresolved condition argument of jsonwebtoken#default.sign
 jsonwebtoken,JWT-003,Open,packages/authz/src/jwt/jwt-authz.guard.ts,148,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-003,Open,packages/authz/src/jwt/jwt-authz.guard.ts,227,Unresolved argument of jsonwebtoken#default.verify
@@ -57,13 +57,13 @@ jsonwebtoken,JWT-004,Not applicable,packages/authz/test/fastify.e2e-spec.ts,666,
 jsonwebtoken,JWT-004,Not applicable,packages/authz/test/fastify.e2e-spec.ts,670,
 jsonwebtoken,JWT-005,Passed,packages/authz/package.json,1,
 jsonwebtoken,JWT-006,Open,packages/authz/src/jwt/jwt-authz.service.ts,48,Cannot verify jsonwebtoken#default.sign expiresInSeconds
-jsonwebtoken,JWT-006,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,Cannot verify jsonwebtoken#default.sign expiresInSeconds
+jsonwebtoken,JWT-006,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-006,Open,packages/authz/src/jwt/jwt-authz.service.ts,102,Cannot verify jsonwebtoken#default.sign expiresInSeconds
 jsonwebtoken,JWT-007,Open,packages/authz/src/jwt/jwt-authz.service.ts,48,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
-jsonwebtoken,JWT-007,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
+jsonwebtoken,JWT-007,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-007,Open,packages/authz/src/jwt/jwt-authz.service.ts,102,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
 jsonwebtoken,JWT-008,Open,packages/authz/src/jwt/jwt-authz.service.ts,48,Cannot verify jsonwebtoken#default.sign algorithm
-jsonwebtoken,JWT-008,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,Cannot verify jsonwebtoken#default.sign algorithm
+jsonwebtoken,JWT-008,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-008,Open,packages/authz/src/jwt/jwt-authz.service.ts,102,Cannot verify jsonwebtoken#default.sign algorithm
 jsonwebtoken,JWT-009,Open,packages/authz/src/jwt/jwt-authz.guard.ts,148,Cannot verify jsonwebtoken#default.verify algorithms
 jsonwebtoken,JWT-009,Open,packages/authz/src/jwt/jwt-authz.guard.ts,227,Cannot verify jsonwebtoken#default.verify algorithms
@@ -106,10 +106,10 @@ jsonwebtoken,JWT-010,Not applicable,packages/authz/test/fastify.e2e-spec.ts,624,
 jsonwebtoken,JWT-010,Not applicable,packages/authz/test/fastify.e2e-spec.ts,666,
 jsonwebtoken,JWT-010,Not applicable,packages/authz/test/fastify.e2e-spec.ts,670,
 jsonwebtoken,JWT-011,Open,packages/authz/src/jwt/jwt-authz.service.ts,48,Cannot verify jsonwebtoken#default.sign noTimestamp
-jsonwebtoken,JWT-011,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,Cannot verify jsonwebtoken#default.sign noTimestamp
+jsonwebtoken,JWT-011,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-011,Open,packages/authz/src/jwt/jwt-authz.service.ts,102,Cannot verify jsonwebtoken#default.sign noTimestamp
 jsonwebtoken,JWT-012,Open,packages/authz/src/jwt/jwt-authz.service.ts,48,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
-jsonwebtoken,JWT-012,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-012,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-012,Open,packages/authz/src/jwt/jwt-authz.service.ts,102,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
 jsonwebtoken,JWT-013,Open,packages/authz/src/jwt/jwt-authz.guard.ts,148,Cannot verify jsonwebtoken#default.verify clockTimestamp
 jsonwebtoken,JWT-013,Open,packages/authz/src/jwt/jwt-authz.guard.ts,227,Cannot verify jsonwebtoken#default.verify clockTimestamp
@@ -152,7 +152,7 @@ jsonwebtoken,JWT-014,Passed,packages/authz/test/fastify.e2e-spec.ts,624,
 jsonwebtoken,JWT-014,Passed,packages/authz/test/fastify.e2e-spec.ts,666,
 jsonwebtoken,JWT-014,Passed,packages/authz/test/fastify.e2e-spec.ts,670,
 jsonwebtoken,JWT-015,Open,packages/authz/src/jwt/jwt-authz.service.ts,48,Cannot verify jsonwebtoken#default.sign header
-jsonwebtoken,JWT-015,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,Cannot verify jsonwebtoken#default.sign header
+jsonwebtoken,JWT-015,Open,packages/authz/src/jwt/jwt-authz.service.ts,51,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-015,Open,packages/authz/src/jwt/jwt-authz.service.ts,102,Cannot verify jsonwebtoken#default.sign header
 jsonwebtoken,JWT-016,Open,packages/authz/src/jwt/jwt-authz.guard.ts,148,Cannot verify jsonwebtoken#default.verify algorithms
 jsonwebtoken,JWT-016,Open,packages/authz/src/jwt/jwt-authz.guard.ts,227,Cannot verify jsonwebtoken#default.verify algorithms

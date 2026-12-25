@@ -6,8 +6,8 @@ The scan reported no problems. 81 of the 549 checks stayed open.
 |---|---|
 | Project | [panva/node-oidc-provider](https://github.com/panva/node-oidc-provider), "OAuth 2.0 Authorization Server implementation for Node.js with OpenID Connect" |
 | Commit | [`059f23e`](https://github.com/panva/node-oidc-provider/tree/059f23ee429aacd7d8968462a5ae168410de9d77) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 437 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 81 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 77 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **81** | |
 
 <details>
@@ -44,12 +45,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `EXPRESS-005` | [example/express.js:43](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/example/express.js#L43) | Unresolved argument of express#default |
 | 3 | `EXPRESS-005` | [example/express.js:62](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/example/express.js#L62) | Unresolved argument of express#default |
 | 4 | `EXPRESS-005` | [test/test\_helper.js:531](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/test_helper.js#L531) | Unresolved argument of express#default |
-| 5 | `EXPRESS-015` | [example/express.js:49](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/example/express.js#L49) | Unresolved argument of express#default |
+| 5 | `EXPRESS-015` | [example/express.js:49](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/example/express.js#L49) | A condition decides whether express#default runs |
 | 6 | `JOSE-002` | [lib/helpers/credential\_encryption.js:100](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/lib/helpers/credential_encryption.js#L100) | Unresolved argument of jose#importJWK |
 | 7 | `JOSE-002` | [lib/shared/attest\_client\_auth.js:108](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/lib/shared/attest_client_auth.js#L108) | Unresolved argument of jose#importJWK |
 | 8 | `JOSE-002` | [test/client\_auth/client\_auth.test.js:702](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L702) | Unresolved argument of jose#importJWK |
 | 9 | `JOSE-002` | [test/client\_auth/client\_auth.test.js:1165](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L1165) | Unresolved argument of jose#importJWK |
-| 10 | `JOSE-002` | [test/client\_auth/client\_auth.test.js:1498](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L1498) | Unresolved argument of jose#importJWK |
+| 10 | `JOSE-002` | [test/client\_auth/client\_auth.test.js:1498](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L1498) | A condition decides whether jose#importJWK runs |
 | 11 | `JOSE-002` | [test/openid4vci/encryption.test.js:311](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/openid4vci/encryption.test.js#L311) | Unresolved argument of jose#importJWK |
 | 12 | `JOSE-002` | [test/pushed\_authorization\_requests/pushed\_authorization\_requests.test.js:500](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/pushed_authorization_requests/pushed_authorization_requests.test.js#L500) | Unresolved argument of jose#importJWK |
 | 13 | `JOSE-002` | [test/request/jwt\_request.test.js:367](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/request/jwt_request.test.js#L367) | Unresolved argument of jose#importJWK |
@@ -92,12 +93,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 50 | `JOSE-005` | [test/resource\_indicators/resource\_indicators.test.js:182](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/resource_indicators/resource_indicators.test.js#L182) | Unresolved argument of jose#decodeJwt |
 | 51 | `JOSE-008` | [lib/actions/credential.js:280](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/lib/actions/credential.js#L280) | Unresolved argument of jose#calculateJwkThumbprint |
 | 52 | `JOSE-008` | [lib/helpers/check\_attest\_binding.js:7](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/lib/helpers/check_attest_binding.js#L7) | Unresolved argument of jose#calculateJwkThumbprint |
-| 53 | `JOSE-008` | [test/openid4vci/encryption.test.js:203](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/openid4vci/encryption.test.js#L203) | Unresolved argument of jose#calculateJwkThumbprint |
+| 53 | `JOSE-008` | [test/openid4vci/encryption.test.js:203](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/openid4vci/encryption.test.js#L203) | A condition decides whether jose#calculateJwkThumbprint runs |
 | 54 | `JOSE-010` | [lib/helpers/credential\_encryption.js:100](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/lib/helpers/credential_encryption.js#L100) | Cannot verify jose#importJWK alg |
 | 55 | `JOSE-010` | [lib/shared/attest\_client\_auth.js:108](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/lib/shared/attest_client_auth.js#L108) | Cannot verify jose#importJWK alg |
 | 56 | `JOSE-010` | [test/client\_auth/client\_auth.test.js:702](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L702) | Cannot verify jose#importJWK alg |
 | 57 | `JOSE-010` | [test/client\_auth/client\_auth.test.js:1165](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L1165) | Cannot verify jose#importJWK alg |
-| 58 | `JOSE-010` | [test/client\_auth/client\_auth.test.js:1498](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L1498) | Cannot verify jose#importJWK alg |
+| 58 | `JOSE-010` | [test/client\_auth/client\_auth.test.js:1498](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/client_auth/client_auth.test.js#L1498) | A condition decides whether jose#importJWK runs |
 | 59 | `JOSE-010` | [test/openid4vci/encryption.test.js:311](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/openid4vci/encryption.test.js#L311) | Cannot verify jose#importJWK alg |
 | 60 | `JOSE-010` | [test/pushed\_authorization\_requests/pushed\_authorization\_requests.test.js:500](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/pushed_authorization_requests/pushed_authorization_requests.test.js#L500) | Cannot verify jose#importJWK alg |
 | 61 | `JOSE-010` | [test/request/jwt\_request.test.js:367](https://github.com/panva/node-oidc-provider/blob/059f23ee429aacd7d8968462a5ae168410de9d77/test/request/jwt_request.test.js#L367) | Cannot verify jose#importJWK alg |
@@ -196,7 +197,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/panva/node-oidc-provider.git

@@ -7,8 +7,8 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-007,Passed,apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts,21,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,apps/micro-files-service/src/modules/files/infrastructure/aws/aws-storage.adapter.ts,21,
 cookie-parser,COOKIE-PARSER-001,Passed,apps/main-gateway-service/src/modules/superadmin/api/superadmin-subscription-server.ts,195,
-date-fns,DATEFNS-008,Open,apps/main-gateway-service/src/modules/users/infrastructure/mappers/profile.prisma.mapper.ts,51,Unresolved argument of date-fns#format
-date-fns,DATEFNS-011,Open,apps/main-gateway-service/src/modules/users/application/use-cases/update-profile.use-case.ts,50,Unresolved argument of date-fns#parse
+date-fns,DATEFNS-008,Open,apps/main-gateway-service/src/modules/users/infrastructure/mappers/profile.prisma.mapper.ts,51,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-011,Open,apps/main-gateway-service/src/modules/users/application/use-cases/update-profile.use-case.ts,50,A condition decides whether date-fns#parse runs
 express,EXPRESS-017,Passed,apps/main-gateway-service/src/modules/superadmin/api/superadmin-http-security.ts,51,
 graphql,GRAPHQL-014,Not applicable,apps/main-gateway-service/src/modules/superadmin/api/superadmin-exception.filter.ts,17,
 graphql,GRAPHQL-014,Not applicable,apps/main-gateway-service/src/modules/superadmin/api/superadmin-exception.filter.ts,21,
@@ -512,9 +512,9 @@ pg,PG-001,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixtu
 pg,PG-001,Passed,apps/micro-post-service/test/integration/smoke.integration-spec.ts,55,
 pg,PG-001,Passed,apps/micro-post-service/test/reset-db.ts,47,
 pg,PG-001,Passed,apps/micro-post-service/test/reset-db.ts,73,
-pg,PG-001,Open,apps/micro-post-service/test/reset-db.ts,78,Unresolved argument of pg#Client
+pg,PG-001,Open,apps/micro-post-service/test/reset-db.ts,78,A condition decides whether pg#Client runs
 pg,PG-001,Passed,apps/micro-post-service/test/reset-db.ts,98,
-pg,PG-001,Open,apps/micro-post-service/test/reset-db.ts,103,Unresolved argument of pg#Client
+pg,PG-001,Open,apps/micro-post-service/test/reset-db.ts,103,A condition decides whether pg#Client runs
 pg,PG-004,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,91,
 pg,PG-004,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,99,
 pg,PG-004,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,104,
@@ -525,21 +525,22 @@ pg,PG-004,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixtu
 pg,PG-004,Passed,apps/micro-post-service/test/integration/smoke.integration-spec.ts,55,
 pg,PG-004,Passed,apps/micro-post-service/test/reset-db.ts,47,
 pg,PG-004,Passed,apps/micro-post-service/test/reset-db.ts,73,
-pg,PG-004,Open,apps/micro-post-service/test/reset-db.ts,78,Unresolved argument of pg#Client
+pg,PG-004,Open,apps/micro-post-service/test/reset-db.ts,78,A condition decides whether pg#Client runs
 pg,PG-004,Passed,apps/micro-post-service/test/reset-db.ts,98,
-pg,PG-004,Open,apps/micro-post-service/test/reset-db.ts,103,Unresolved argument of pg#Client
+pg,PG-004,Open,apps/micro-post-service/test/reset-db.ts,103,A condition decides whether pg#Client runs
 pg,PG-006,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,91,
 pg,PG-006,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,99,
 pg,PG-006,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,104,
 pg,PG-006,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,105,
 pg,PG-006,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,106,
+pg,PG-006,Open,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,115,Unresolved argument of pg#Client
 pg,PG-006,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,144,
 pg,PG-006,Passed,apps/micro-post-service/test/integration/smoke.integration-spec.ts,55,
 pg,PG-006,Passed,apps/micro-post-service/test/reset-db.ts,47,
 pg,PG-006,Passed,apps/micro-post-service/test/reset-db.ts,73,
-pg,PG-006,Open,apps/micro-post-service/test/reset-db.ts,78,Unresolved argument of pg#Client
+pg,PG-006,Open,apps/micro-post-service/test/reset-db.ts,78,A condition decides whether pg#Client runs
 pg,PG-006,Passed,apps/micro-post-service/test/reset-db.ts,98,
-pg,PG-006,Open,apps/micro-post-service/test/reset-db.ts,103,Unresolved argument of pg#Client
+pg,PG-006,Open,apps/micro-post-service/test/reset-db.ts,103,A condition decides whether pg#Client runs
 pg,PG-008,Not applicable,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,91,
 pg,PG-008,Not applicable,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,99,
 pg,PG-008,Not applicable,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,104,
@@ -550,9 +551,9 @@ pg,PG-008,Not applicable,apps/main-gateway-service/test/messenger/messenger-budg
 pg,PG-008,Not applicable,apps/micro-post-service/test/integration/smoke.integration-spec.ts,55,
 pg,PG-008,Not applicable,apps/micro-post-service/test/reset-db.ts,47,
 pg,PG-008,Not applicable,apps/micro-post-service/test/reset-db.ts,73,
-pg,PG-008,Open,apps/micro-post-service/test/reset-db.ts,78,Cannot verify pg#Client text
+pg,PG-008,Open,apps/micro-post-service/test/reset-db.ts,78,A condition decides whether pg#Client runs
 pg,PG-008,Not applicable,apps/micro-post-service/test/reset-db.ts,98,
-pg,PG-008,Open,apps/micro-post-service/test/reset-db.ts,103,Cannot verify pg#Client text
+pg,PG-008,Open,apps/micro-post-service/test/reset-db.ts,103,A condition decides whether pg#Client runs
 pg,PG-009,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,91,
 pg,PG-009,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,99,
 pg,PG-009,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,104,
@@ -576,9 +577,9 @@ pg,PG-010,Passed,apps/main-gateway-service/test/messenger/messenger-budget.fixtu
 pg,PG-010,Passed,apps/micro-post-service/test/integration/smoke.integration-spec.ts,55,
 pg,PG-010,Passed,apps/micro-post-service/test/reset-db.ts,47,
 pg,PG-010,Passed,apps/micro-post-service/test/reset-db.ts,73,
-pg,PG-010,Open,apps/micro-post-service/test/reset-db.ts,78,Unresolved argument of pg#Client
+pg,PG-010,Open,apps/micro-post-service/test/reset-db.ts,78,A condition decides whether pg#Client runs
 pg,PG-010,Passed,apps/micro-post-service/test/reset-db.ts,98,
-pg,PG-010,Open,apps/micro-post-service/test/reset-db.ts,103,Unresolved argument of pg#Client
+pg,PG-010,Open,apps/micro-post-service/test/reset-db.ts,103,A condition decides whether pg#Client runs
 pg,PG-011,Open,apps/main-gateway-service/test/messenger/messenger-budget.fixture.ts,79,Cannot verify pg#Client sslnegotiation
 pg,PG-011,Open,apps/micro-post-service/test/integration/smoke.integration-spec.ts,52,Cannot verify pg#Client sslnegotiation
 pg,PG-011,Open,apps/micro-post-service/test/reset-db.ts,43,Cannot verify pg#Client sslnegotiation
@@ -615,8 +616,8 @@ pg,PG-020,Passed,apps/micro-post-service/test/reset-db.ts,103,
 @prisma/client,PRISMA-011,Passed,apps/main-gateway-service/test/superadmin/isolated-payment-database.ts,86,
 @prisma/client,PRISMA-011,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,172,
 @prisma/client,PRISMA-011,Passed,apps/micro-notification-service/test/integration/notification-cleanup.integration-spec.ts,11,
-@prisma/client,PRISMA-011,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,Unresolved argument of @prisma/client#PrismaClient
-@prisma/client,PRISMA-011,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-011,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-011,Passed,apps/micro-payment-service/test/integration/available-products.integration-spec.ts,22,
 @prisma/client,PRISMA-011,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,66,
 @prisma/client,PRISMA-011,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,69,
@@ -628,8 +629,8 @@ pg,PG-020,Passed,apps/micro-post-service/test/reset-db.ts,103,
 @prisma/client,PRISMA-012,Passed,apps/main-gateway-service/test/superadmin/isolated-payment-database.ts,86,
 @prisma/client,PRISMA-012,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,172,
 @prisma/client,PRISMA-012,Passed,apps/micro-notification-service/test/integration/notification-cleanup.integration-spec.ts,11,
-@prisma/client,PRISMA-012,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
-@prisma/client,PRISMA-012,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
+@prisma/client,PRISMA-012,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-012,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-012,Passed,apps/micro-payment-service/test/integration/available-products.integration-spec.ts,22,
 @prisma/client,PRISMA-012,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,66,
 @prisma/client,PRISMA-012,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,69,
@@ -641,8 +642,8 @@ pg,PG-020,Passed,apps/micro-post-service/test/reset-db.ts,103,
 @prisma/client,PRISMA-015,Passed,apps/main-gateway-service/test/superadmin/isolated-payment-database.ts,86,
 @prisma/client,PRISMA-015,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,172,
 @prisma/client,PRISMA-015,Passed,apps/micro-notification-service/test/integration/notification-cleanup.integration-spec.ts,11,
-@prisma/client,PRISMA-015,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
-@prisma/client,PRISMA-015,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
+@prisma/client,PRISMA-015,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-015,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-015,Passed,apps/micro-payment-service/test/integration/available-products.integration-spec.ts,22,
 @prisma/client,PRISMA-015,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,66,
 @prisma/client,PRISMA-015,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,69,
@@ -654,8 +655,8 @@ pg,PG-020,Passed,apps/micro-post-service/test/reset-db.ts,103,
 @prisma/client,PRISMA-016,Passed,apps/main-gateway-service/test/superadmin/isolated-payment-database.ts,86,
 @prisma/client,PRISMA-016,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,172,
 @prisma/client,PRISMA-016,Passed,apps/micro-notification-service/test/integration/notification-cleanup.integration-spec.ts,11,
-@prisma/client,PRISMA-016,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,Cannot verify @prisma/client#PrismaClient comments
-@prisma/client,PRISMA-016,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,Cannot verify @prisma/client#PrismaClient comments
+@prisma/client,PRISMA-016,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-016,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-016,Passed,apps/micro-payment-service/test/integration/available-products.integration-spec.ts,22,
 @prisma/client,PRISMA-016,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,66,
 @prisma/client,PRISMA-016,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,69,
@@ -667,8 +668,8 @@ pg,PG-020,Passed,apps/micro-post-service/test/reset-db.ts,103,
 @prisma/client,PRISMA-017,Passed,apps/main-gateway-service/test/superadmin/isolated-payment-database.ts,86,
 @prisma/client,PRISMA-017,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,172,
 @prisma/client,PRISMA-017,Passed,apps/micro-notification-service/test/integration/notification-cleanup.integration-spec.ts,11,
-@prisma/client,PRISMA-017,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
-@prisma/client,PRISMA-017,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
+@prisma/client,PRISMA-017,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-017,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-017,Passed,apps/micro-payment-service/test/integration/available-products.integration-spec.ts,22,
 @prisma/client,PRISMA-017,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,66,
 @prisma/client,PRISMA-017,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,69,
@@ -680,8 +681,8 @@ pg,PG-020,Passed,apps/micro-post-service/test/reset-db.ts,103,
 @prisma/client,PRISMA-018,Passed,apps/main-gateway-service/test/superadmin/isolated-payment-database.ts,86,
 @prisma/client,PRISMA-018,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,172,
 @prisma/client,PRISMA-018,Passed,apps/micro-notification-service/test/integration/notification-cleanup.integration-spec.ts,11,
-@prisma/client,PRISMA-018,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,Cannot verify @prisma/client#PrismaClient accelerateUrl
-@prisma/client,PRISMA-018,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,Cannot verify @prisma/client#PrismaClient accelerateUrl
+@prisma/client,PRISMA-018,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-018,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-018,Passed,apps/micro-payment-service/test/integration/available-products.integration-spec.ts,22,
 @prisma/client,PRISMA-018,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,66,
 @prisma/client,PRISMA-018,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,69,
@@ -693,8 +694,8 @@ pg,PG-020,Passed,apps/micro-post-service/test/reset-db.ts,103,
 @prisma/client,PRISMA-019,Passed,apps/main-gateway-service/test/superadmin/isolated-payment-database.ts,86,
 @prisma/client,PRISMA-019,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,172,
 @prisma/client,PRISMA-019,Passed,apps/micro-notification-service/test/integration/notification-cleanup.integration-spec.ts,11,
-@prisma/client,PRISMA-019,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,Cannot verify @prisma/client#PrismaClient omit
-@prisma/client,PRISMA-019,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-019,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,85,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-019,Open,apps/micro-payment-service/test/e2e/stripe-layer-c.e2e.ts,88,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-019,Passed,apps/micro-payment-service/test/integration/available-products.integration-spec.ts,22,
 @prisma/client,PRISMA-019,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,66,
 @prisma/client,PRISMA-019,Passed,apps/micro-payment-service/test/integration/payment-gateway-entitlement.integration-spec.ts,69,
@@ -712,7 +713,7 @@ rxjs,RXJS-002,Passed,apps/main-gateway-service/src/modules/posts/infrastructure/
 rxjs,RXJS-002,Passed,apps/micro-notification-service/src/modules/notifications/infrastructure/grpc/user/user-grpc.client.ts,47,
 rxjs,RXJS-002,Passed,apps/micro-payment-service/src/modules/payment/infrastructure/grpc/payment-profile-export.client.ts,51,
 rxjs,RXJS-002,Passed,apps/micro-post-service/src/modules/posts/application/queries/get-post-by-id.handler.ts,53,
-rxjs,RXJS-002,Open,apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts,59,Unresolved argument of rxjs#timeout
+rxjs,RXJS-002,Open,apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts,59,A condition decides whether rxjs#timeout runs
 rxjs,RXJS-002,Passed,apps/micro-post-service/src/modules/posts/infrastructure/grpc/file-grpc.client.ts,21,
 rxjs,RXJS-002,Passed,apps/micro-post-service/src/modules/posts/infrastructure/grpc/post-profile-export.client.ts,128,
 rxjs,RXJS-006,Passed,apps/main-gateway-service/src/modules/files/infrastructure/file-grpc.client.ts,32,
@@ -745,8 +746,8 @@ rxjs,RXJS-006,Passed,apps/micro-notification-service/src/modules/notifications/i
 rxjs,RXJS-006,Passed,apps/micro-notification-service/src/modules/notifications/infrastructure/grpc/user/user-grpc.client.ts,45,
 rxjs,RXJS-006,Passed,apps/micro-payment-service/src/modules/payment/infrastructure/grpc/payment-profile-export.client.ts,50,
 rxjs,RXJS-006,Passed,apps/micro-post-service/src/modules/posts/application/commands/create-post.handler.ts,35,
-rxjs,RXJS-006,Open,apps/micro-post-service/src/modules/posts/application/queries/get-post-by-id.handler.ts,51,Unresolved argument of rxjs#firstValueFrom
-rxjs,RXJS-006,Open,apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts,57,Unresolved argument of rxjs#firstValueFrom
+rxjs,RXJS-006,Open,apps/micro-post-service/src/modules/posts/application/queries/get-post-by-id.handler.ts,51,A condition decides whether rxjs#firstValueFrom runs
+rxjs,RXJS-006,Open,apps/micro-post-service/src/modules/posts/application/queries/get-user-posts.handler.ts,57,A condition decides whether rxjs#firstValueFrom runs
 rxjs,RXJS-006,Passed,apps/micro-post-service/src/modules/posts/infrastructure/grpc/file-grpc.client.ts,20,
 rxjs,RXJS-006,Passed,apps/micro-post-service/src/modules/posts/infrastructure/grpc/file-grpc.client.ts,30,
 rxjs,RXJS-006,Passed,apps/micro-post-service/src/modules/posts/infrastructure/grpc/post-profile-export.client.ts,125,
@@ -840,7 +841,7 @@ supertest,SUPERTEST-001,Passed,apps/main-gateway-service/test/sessions/sessions.
 supertest,SUPERTEST-001,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,194,
 supertest,SUPERTEST-001,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,198,
 supertest,SUPERTEST-001,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,204,
-supertest,SUPERTEST-001,Open,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,213,Unresolved argument of supertest#default
+supertest,SUPERTEST-001,Open,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,213,A condition decides whether supertest#default runs
 supertest,SUPERTEST-001,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,225,
 supertest,SUPERTEST-001,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,233,
 supertest,SUPERTEST-001,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,243,
@@ -1559,7 +1560,7 @@ supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/sessions/sessions.
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,194,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,198,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,204,
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,213,Unresolved argument of supertest#default
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,213,A condition decides whether supertest#default runs
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,225,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,233,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,243,
@@ -1672,22 +1673,22 @@ supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comment
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,369,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,398,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,499,
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,532,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,542,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,547,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,560,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,569,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,571,Unresolved argument of supertest#default
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,532,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,542,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,547,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,560,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,569,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,571,A condition decides whether supertest#default runs
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,577,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,580,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,584,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,596,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,635,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,639,
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,661,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,667,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,672,Unresolved argument of supertest#default
-supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,677,Unresolved argument of supertest#default
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,661,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,667,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,672,A condition decides whether supertest#default runs
+supertest,SUPERTEST-007,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,677,A condition decides whether supertest#default runs
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,684,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,714,
 supertest,SUPERTEST-007,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,715,
@@ -1741,7 +1742,7 @@ supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/sessions/sessions.
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,165,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,173,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,204,
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,213,Unresolved argument of supertest#default
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,213,A condition decides whether supertest#default runs
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,225,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,243,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/sessions/sessions.e2e-spec.ts,251,
@@ -1786,22 +1787,22 @@ supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comment
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,497,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,499,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,506,
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,532,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,542,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,547,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,560,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,569,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,571,Unresolved argument of supertest#default
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,532,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,542,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,547,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,560,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,569,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,571,A condition decides whether supertest#default runs
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,577,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,580,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,584,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,596,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,635,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,639,
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,661,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,667,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,672,Unresolved argument of supertest#default
-supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,677,Unresolved argument of supertest#default
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,661,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,667,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,672,A condition decides whether supertest#default runs
+supertest,SUPERTEST-009,Open,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,677,A condition decides whether supertest#default runs
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,684,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,715,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/post-comments.integration-spec.ts,716,
@@ -1828,4 +1829,3 @@ supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/profile-sear
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/profile-search.integration-spec.ts,176,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/profile-search.integration-spec.ts,178,
 supertest,SUPERTEST-009,Passed,apps/main-gateway-service/test/users/profile-search.integration-spec.ts,183,
-pg,PG-006,Failed,,,location withheld

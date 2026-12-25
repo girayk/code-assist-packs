@@ -6,8 +6,8 @@ The scan reported no problems. 58 of the 401 checks stayed open.
 |---|---|
 | Project | [MonadIAM/access-control-service](https://github.com/MonadIAM/access-control-service), "IAM \| Access Control & AuthZ: hierarchical RBAC, DAC permission overrides, separation of duties (SoD), role delegation policies and realm-scoped access control." |
 | Commit | [`a1ae1a3`](https://github.com/MonadIAM/access-control-service/tree/a1ae1a3dddabfdd56258d252a4f47f0658b16256) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 689 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 58 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 57 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **58** | |
 
 <details>
@@ -97,7 +98,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 55 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:53](https://github.com/MonadIAM/access-control-service/blob/a1ae1a3dddabfdd56258d252a4f47f0658b16256/src/common/services/jwt.service.unit.spec.ts#L53) | Unresolved argument of jose#SignJWT |
 | 56 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:128](https://github.com/MonadIAM/access-control-service/blob/a1ae1a3dddabfdd56258d252a4f47f0658b16256/src/common/services/jwt.service.unit.spec.ts#L128) | Unresolved argument of jose#SignJWT |
 | 57 | `JOSE-011` | [src/common/services/jwt.service.unit.spec.ts:146](https://github.com/MonadIAM/access-control-service/blob/a1ae1a3dddabfdd56258d252a4f47f0658b16256/src/common/services/jwt.service.unit.spec.ts#L146) | Unresolved argument of jose#SignJWT |
-| 58 | `RXJS-007` | [src/infrastructure/kafka/server.ts:84](https://github.com/MonadIAM/access-control-service/blob/a1ae1a3dddabfdd56258d252a4f47f0658b16256/src/infrastructure/kafka/server.ts#L84) | Unresolved argument of rxjs#lastValueFrom |
+| 58 | `RXJS-007` | [src/infrastructure/kafka/server.ts:84](https://github.com/MonadIAM/access-control-service/blob/a1ae1a3dddabfdd56258d252a4f47f0658b16256/src/infrastructure/kafka/server.ts#L84) | A condition decides whether rxjs#lastValueFrom runs |
 
 </details>
 
@@ -204,7 +205,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MonadIAM/access-control-service.git

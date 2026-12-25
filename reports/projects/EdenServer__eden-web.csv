@@ -1,14 +1,14 @@
 library,rule,outcome,file,line,reason
 axios,AXIOS-003,Not applicable,client/src/api.js,5,
-axios,AXIOS-005,Open,api/v1/accounts.js,101,"Cannot verify axios#default baseUrl, withXsrfToken"
+axios,AXIOS-005,Open,api/v1/accounts.js,101,A condition decides whether axios#default runs
 axios,AXIOS-005,Passed,api/v1/misc.js,98,
 axios,AXIOS-005,Passed,api/v1/misc.js,131,
 axios,AXIOS-006,Not applicable,client/src/api.js,5,
-axios,AXIOS-008,Open,api/v1/accounts.js,101,"Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-008,Open,api/v1/accounts.js,101,A condition decides whether axios#default runs
 axios,AXIOS-008,Passed,api/v1/misc.js,98,
 axios,AXIOS-008,Passed,api/v1/misc.js,131,
 axios,AXIOS-009,Not applicable,client/src/api.js,5,
-axios,AXIOS-011,Open,api/v1/accounts.js,101,Cannot verify axios#default validateStatus
+axios,AXIOS-011,Open,api/v1/accounts.js,101,A condition decides whether axios#default runs
 axios,AXIOS-011,Not applicable,api/v1/misc.js,98,
 axios,AXIOS-011,Not applicable,api/v1/misc.js,131,
 axios,AXIOS-012,Not applicable,client/src/api.js,5,
@@ -66,20 +66,20 @@ express,EXPRESS-022,Passed,api/v1/misc.js,150,
 express,EXPRESS-022,Passed,api/v1/misc.js,158,
 express,EXPRESS-022,Passed,index.ts,25,
 express,EXPRESS-022,Passed,index.ts,32,
-jsonwebtoken,JWT-001,Open,api/v1/utils/accounts.js,40,Unresolved argument of jsonwebtoken#default.sign
-jsonwebtoken,JWT-002,Open,api/v1/utils/accounts.js,40,Unresolved argument of jsonwebtoken#default.sign
+jsonwebtoken,JWT-001,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
+jsonwebtoken,JWT-002,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-003,Open,api/v1/accounts.js,21,Unresolved argument of jsonwebtoken#default.verify
 jsonwebtoken,JWT-004,Not applicable,api/v1/accounts.js,21,
-jsonwebtoken,JWT-006,Open,api/v1/utils/accounts.js,40,Cannot verify jsonwebtoken#default.sign expiresInSeconds
-jsonwebtoken,JWT-007,Open,api/v1/utils/accounts.js,40,"Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers"
-jsonwebtoken,JWT-008,Open,api/v1/utils/accounts.js,40,Cannot verify jsonwebtoken#default.sign algorithm
+jsonwebtoken,JWT-006,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
+jsonwebtoken,JWT-007,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
+jsonwebtoken,JWT-008,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-009,Passed,api/v1/accounts.js,21,
 jsonwebtoken,JWT-010,Not applicable,api/v1/accounts.js,21,
-jsonwebtoken,JWT-011,Open,api/v1/utils/accounts.js,40,Cannot verify jsonwebtoken#default.sign noTimestamp
-jsonwebtoken,JWT-012,Open,api/v1/utils/accounts.js,40,"Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes"
+jsonwebtoken,JWT-011,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
+jsonwebtoken,JWT-012,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-013,Passed,api/v1/accounts.js,21,
 jsonwebtoken,JWT-014,Passed,api/v1/accounts.js,21,
-jsonwebtoken,JWT-015,Open,api/v1/utils/accounts.js,40,Cannot verify jsonwebtoken#default.sign header
+jsonwebtoken,JWT-015,Open,api/v1/utils/accounts.js,40,A condition decides whether jsonwebtoken#default.sign runs
 jsonwebtoken,JWT-016,Passed,api/v1/accounts.js,21,
 jsonwebtoken,JWT-017,Passed,api/v1/accounts.js,21,
 mysql2,MYSQL2-002,Passed,index.ts,38,

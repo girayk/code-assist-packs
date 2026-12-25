@@ -6,8 +6,8 @@ The scan reported no problems. 6 of the 616 checks stayed open.
 |---|---|
 | Project | [DimitriGilbert/AI-Gents](https://github.com/DimitriGilbert/AI-Gents) |
 | Commit | [`853563e`](https://github.com/DimitriGilbert/AI-Gents/tree/853563ecddbf715fcc4a13c493531463a1673f30) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 82 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **6** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [site/src/components/formedible/fields/date-field.tsx:107](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/components/formedible/fields/date-field.tsx#L107) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-009` | [site/src/components/formedible/fields/date-field.tsx:50](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/components/formedible/fields/date-field.tsx#L50) | Unresolved argument of date-fns#parseISO |
+| 1 | `DATEFNS-008` | [site/src/components/formedible/fields/date-field.tsx:107](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/components/formedible/fields/date-field.tsx#L107) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-009` | [site/src/components/formedible/fields/date-field.tsx:50](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/components/formedible/fields/date-field.tsx#L50) | A condition decides whether date-fns#parseISO runs |
 | 3 | `TQ-FORM-009` | [site/src/hooks/use-formedible.tsx:736](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/hooks/use-formedible.tsx#L736) | Cannot verify @tanstack/react-form#useForm defaultValues, onSubmitMeta, formId, defaultState, asyncAlways, asyncDebounceMs, canSubmitWhenInvalid, validators, va |
-| 4 | `TQ-FORM-016` | [site/src/hooks/use-formedible.tsx:1077](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/hooks/use-formedible.tsx#L1077) | Cannot verify @tanstack/react-form#useForm dontUpdateMeta, dontValidate, dontRunListeners |
+| 4 | `TQ-FORM-016` | [site/src/hooks/use-formedible.tsx:1077](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/hooks/use-formedible.tsx#L1077) | A condition decides whether @tanstack/react-form#useForm runs |
 | 5 | `ZOD-027` | [site/src/lib/cli-schema-generator.ts:184](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/lib/cli-schema-generator.ts#L184) | Unresolved argument of zod#z.object |
-| 6 | `ZOD-029` | [site/src/lib/cli-schema-generator.ts:167](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/lib/cli-schema-generator.ts#L167) | Unresolved argument of zod#z.enum |
+| 6 | `ZOD-029` | [site/src/lib/cli-schema-generator.ts:167](https://github.com/DimitriGilbert/AI-Gents/blob/853563ecddbf715fcc4a13c493531463a1673f30/site/src/lib/cli-schema-generator.ts#L167) | A condition decides whether zod#z.enum runs |
 
 </details>
 
@@ -123,7 +124,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DimitriGilbert/AI-Gents.git

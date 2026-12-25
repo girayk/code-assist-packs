@@ -1,13 +1,13 @@
 # ashneil12/hivra
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 6,006 of the 52,255 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ashneil12/hivra](https://github.com/ashneil12/hivra) |
 | Commit | [`c807b88`](https://github.com/ashneil12/hivra/tree/c807b88e364977d7bd43a3dc0d058627ef832e82) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 5,398 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 52,255 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 19,407 | The code follows the rule |
 | Open | 6,006 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 26,841 | The rule does not concern this place or the installed version |
+| Not applicable | 26,842 | The rule does not concern this place or the installed version |
 | **Total** | **52,255** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [ashneil12__hivra.csv.gz](ashneil12__hivra.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `CLERK-NEXT-005`, 1 place
-
-| | |
-|---|---|
-| Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
-| Severity | Warning |
-| Library | `@clerk/nextjs` 7.3.0 |
-| Review | Not reviewed |
-
-**Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
-
-**Fix.** Move the auth check into each page, layout, Route Handler or Server Action that accesses protected data.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,12 +33,13 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 2,724 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 1,739 | Another function builds it. |
+| An export or result cannot be read | 1,142 | Another function builds it. |
 | The call cannot be followed | 674 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A configuration value cannot be read | 604 | For example, a function builds the configuration. |
 | The code may not run | 546 | It depends on a condition that the source does not settle. |
-| A value cannot be read with certainty | 220 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 198 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 96 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 22 | It is added in a way that the source does not show completely. |
 | **Total** | **6,006** | |
 
 The scan also recorded these project-wide gaps:
@@ -74,7 +58,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.2 | 0 | 12,958 | 0 | 3,082 |
 | `zod` | 4.6.7 | 0 | 3,432 | 36 | 0 |
 | `react` | 19.2.4 | 0 | 2,398 | 24 | 0 |
-| `@clerk/nextjs` | 7.3.0 | 1 | 364 | 0 | 0 |
+| `@clerk/nextjs` | 7.3.0 | 0 | 364 | 0 | 1 |
 | `resend` | 6.12.2 | 0 | 38 | 31 | 0 |
 | `@supabase/supabase-js` | 2.103.0 | 0 | 14 | 31 | 0 |
 | `fastify` | 5.12.7 | 0 | 15 | 14 | 8 |
@@ -84,14 +68,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `playwright` | 1.64.1 | 0 | 10 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 4 | 6 | 0 |
 | `tailwindcss` | 4.2.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **19,407** | **6,006** | **26,841** |
+| **Total** | | **0** | **19,407** | **6,006** | **26,842** |
 
 <details>
 <summary>Results by rule (109 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
-| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 1 | 0 | 0 | 0 |
+| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 0 | 0 | 0 | 1 |
 | [`CLERK-NEXT-006`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L74-L81) | 0 | 321 | 0 | 0 |
 | [`CLERK-NEXT-007`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L164-L182) | 0 | 11 | 0 | 0 |
 | [`CLERK-NEXT-008`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/clerkClient.ts#L13-L36) | 0 | 22 | 0 | 0 |
@@ -218,7 +202,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ashneil12/hivra.git

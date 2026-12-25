@@ -6,8 +6,8 @@ The scan reported no problems. 46 of the 762 checks stayed open.
 |---|---|
 | Project | [context-labs/HALO](https://github.com/context-labs/HALO) |
 | Commit | [`fab5549`](https://github.com/context-labs/HALO/tree/fab5549807c2ced3ea20b6da082530714c0f46dc) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 238 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 762 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 712 | The code follows the rule |
+| Passed | 711 | The code follows the rule |
 | Open | 46 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 4 | The rule does not concern this place or the installed version |
+| Not applicable | 5 | The rule does not concern this place or the installed version |
 | **Total** | **762** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 44 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **46** | |
 
 <details>
@@ -40,10 +41,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [app/src/mainview/lib/ui/components/ui/DateTimePicker.tsx:855](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/mainview/lib/ui/components/ui/DateTimePicker.tsx#L855) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [app/src/mainview/lib/ui/components/ui/DateTimePicker.tsx:855](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/mainview/lib/ui/components/ui/DateTimePicker.tsx#L855) | A condition decides whether date-fns#format runs |
 | 2 | `TQ-QUERY-002` | [app/src/routes/\_\_root.tsx:119](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/routes/__root.tsx#L119) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 3 | `TQ-ROUTER-004` | [app/src/router.tsx:10](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/router.tsx#L10) | Cannot verify @tanstack/react-router#createRouter routeTree |
-| 4 | `TQ-ROUTER-008` | [app/src/routes/analysis.tsx:13](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/routes/analysis.tsx#L13) | Unresolved argument of @tanstack/react-router#redirect |
+| 4 | `TQ-ROUTER-008` | [app/src/routes/analysis.tsx:13](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/routes/analysis.tsx#L13) | A condition decides whether @tanstack/react-router#redirect runs |
 | 5 | `TRPC-003` | [app/src/server/router.ts:237](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/server/router.ts#L237) | Unresolved argument of @trpc/server#initTRPC.context |
 | 6 | `TRPC-003` | [app/src/server/router.ts:238](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/server/router.ts#L238) | Unresolved argument of @trpc/server#initTRPC.context |
 | 7 | `TRPC-003` | [app/src/server/router.ts:250](https://github.com/context-labs/HALO/blob/fab5549807c2ced3ea20b6da082530714c0f46dc/app/src/server/router.ts#L250) | Unresolved argument of @trpc/server#initTRPC.context |
@@ -100,7 +101,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@trpc/server` | 11.17.0 | 0 | 122 | 42 | 1 |
 | `drizzle-orm` | 0.45.2 | 0 | 16 | 0 | 0 |
 | `@tanstack/react-router` | 1.170.7 | 0 | 12 | 2 | 0 |
-| `@vitejs/plugin-react` | 6.0.2 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.0.2 | 0 | 4 | 0 | 2 |
 | `@tanstack/react-query` | 5.100.11 | 0 | 2 | 1 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 2 |
 | `date-fns` | 4.1.0 | 0 | 1 | 1 | 0 |
@@ -108,7 +109,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.2.6 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
 | `vite` | 8.0.14 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **712** | **46** | **4** |
+| **Total** | | **0** | **711** | **46** | **5** |
 
 <details>
 <summary>Results by rule (40 rules)</summary>
@@ -147,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`ZOD-001`](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988) | 0 | 1 | 0 | 0 |
@@ -173,7 +174,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/context-labs/HALO.git

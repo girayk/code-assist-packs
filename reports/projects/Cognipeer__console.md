@@ -6,8 +6,8 @@ The scan reported no problems. 131 of the 32,746 checks stayed open.
 |---|---|
 | Project | [Cognipeer/console](https://github.com/Cognipeer/console) |
 | Commit | [`cff09d0`](https://github.com/Cognipeer/console/tree/cff09d041088de8bd0b26798f394191302523fff) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 3,676 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 111 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 94 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 20 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
 | **Total** | **131** | |
 
 <details>
@@ -52,9 +53,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 9 | `AWS-S3-005` | [src/lib/providers/contracts/s3/s3FileRuntime.ts:361](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/lib/providers/contracts/s3/s3FileRuntime.ts#L361) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 10 | `AWS-S3-005` | [src/lib/providers/contracts/s3/s3FileRuntime.ts:379](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/lib/providers/contracts/s3/s3FileRuntime.ts#L379) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 11 | `AWS-S3-005` | [src/lib/providers/contracts/s3/s3FileRuntime.ts:548](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/lib/providers/contracts/s3/s3FileRuntime.ts#L548) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
-| 12 | `AWS-S3-007` | [src/lib/providers/contracts/s3/s3FileRuntime.ts:124](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/lib/providers/contracts/s3/s3FileRuntime.ts#L124) | Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEn |
-| 13 | `AWS-S3-008` | [src/lib/providers/contracts/s3/s3FileRuntime.ts:124](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/lib/providers/contracts/s3/s3FileRuntime.ts#L124) | Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode |
-| 14 | `FASTIFY-008` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | Cannot verify fastify#default parseAs |
+| 12 | `AWS-S3-007` | [src/lib/providers/contracts/s3/s3FileRuntime.ts:124](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/lib/providers/contracts/s3/s3FileRuntime.ts#L124) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 13 | `AWS-S3-008` | [src/lib/providers/contracts/s3/s3FileRuntime.ts:124](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/lib/providers/contracts/s3/s3FileRuntime.ts#L124) | A condition decides whether @aws-sdk/client-s3#S3Client runs |
+| 14 | `FASTIFY-008` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | A condition decides whether fastify#default runs |
 | 15 | `FASTIFY-014` | [src/\_\_tests\_\_/api/token-ip-allowlist-gate.test.ts:83](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/api/token-ip-allowlist-gate.test.ts#L83) | Cannot verify fastify#default handlerTimeout |
 | 16 | `FASTIFY-014` | [src/\_\_tests\_\_/api/token-ip-allowlist-gate.test.ts:84](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/api/token-ip-allowlist-gate.test.ts#L84) | Cannot verify fastify#default handlerTimeout |
 | 17 | `FASTIFY-014` | [src/\_\_tests\_\_/api/token-ip-allowlist-gate.test.ts:85](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/api/token-ip-allowlist-gate.test.ts#L85) | Cannot verify fastify#default handlerTimeout |
@@ -73,9 +74,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 30 | `FASTIFY-016` | [src/\_\_tests\_\_/unit/agent-stream-admission.test.ts:47](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/agent-stream-admission.test.ts#L47) | Cannot verify fastify#default bodyLimit |
 | 31 | `FASTIFY-016` | [src/\_\_tests\_\_/unit/trust-proxy-and-client-ip.test.ts:49](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/trust-proxy-and-client-ip.test.ts#L49) | Cannot verify fastify#default bodyLimit |
 | 32 | `FASTIFY-016` | [src/\_\_tests\_\_/unit/trust-proxy-and-client-ip.test.ts:120](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/trust-proxy-and-client-ip.test.ts#L120) | Cannot verify fastify#default bodyLimit |
-| 33 | `FASTIFY-017` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | Unresolved argument of fastify#default |
-| 34 | `FASTIFY-018` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | Unresolved argument of fastify#default |
-| 35 | `FASTIFY-019` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | Unresolved argument of fastify#default |
+| 33 | `FASTIFY-017` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | A condition decides whether fastify#default runs |
+| 34 | `FASTIFY-018` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | A condition decides whether fastify#default runs |
+| 35 | `FASTIFY-019` | [src/\_\_tests\_\_/helpers/fastify-api.ts:40](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/helpers/fastify-api.ts#L40) | A condition decides whether fastify#default runs |
 | 36 | `FASTIFY-021` | [src/\_\_tests\_\_/api/token-ip-allowlist-gate.test.ts:83](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/api/token-ip-allowlist-gate.test.ts#L83) | Cannot verify fastify#default schema.body |
 | 37 | `FASTIFY-021` | [src/\_\_tests\_\_/api/token-ip-allowlist-gate.test.ts:84](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/api/token-ip-allowlist-gate.test.ts#L84) | Cannot verify fastify#default schema.body |
 | 38 | `FASTIFY-021` | [src/\_\_tests\_\_/api/token-ip-allowlist-gate.test.ts:85](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/api/token-ip-allowlist-gate.test.ts#L85) | Cannot verify fastify#default schema.body |
@@ -142,22 +143,22 @@ The following table groups the open checks by the reason that Code Assist record
 | 99 | `NEXT-RSC-001` | [src/app/dashboard/usage/layout.tsx:1](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/app/dashboard/usage/layout.tsx#L1) | Unresolved nested view calls |
 | 100 | `NEXT-SCRIPT-001` | [src/app/dashboard/tracing/agents/\[agentName\]/page.tsx:1](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/app/dashboard/tracing/agents/%5BagentName%5D/page.tsx#L1) | Unsupported view flow |
 | 101 | `NEXT-SCRIPT-001` | [src/app/dashboard/vector/\[providerKey\]/\[externalId\]/page.tsx:1](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/app/dashboard/vector/%5BproviderKey%5D/%5BexternalId%5D/page.tsx#L1) | Unsupported view flow |
-| 102 | `REACT-001` | [src/\_\_tests\_\_/unit/files-bucket-ui.test.ts:109](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-bucket-ui.test.ts#L109) | Unresolved argument of react#createElement |
-| 103 | `REACT-001` | [src/\_\_tests\_\_/unit/files-bucket-ui.test.ts:111](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-bucket-ui.test.ts#L111) | Unresolved argument of react#createElement |
-| 104 | `REACT-001` | [src/\_\_tests\_\_/unit/files-create-ui.test.ts:128](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-create-ui.test.ts#L128) | Unresolved argument of react#createElement |
-| 105 | `REACT-001` | [src/\_\_tests\_\_/unit/files-list-ui.test.ts:180](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-list-ui.test.ts#L180) | Unresolved argument of react#createElement |
-| 106 | `REACT-001` | [src/\_\_tests\_\_/unit/model-catalog-platform-ui.test.ts:150](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/model-catalog-platform-ui.test.ts#L150) | Unresolved argument of react#createElement |
-| 107 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:78](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L78) | Unresolved argument of react#createElement |
-| 108 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:79](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L79) | Unresolved argument of react#createElement |
-| 109 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:80](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L80) | Unresolved argument of react#createElement |
-| 110 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:81](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L81) | Unresolved argument of react#createElement |
+| 102 | `REACT-001` | [src/\_\_tests\_\_/unit/files-bucket-ui.test.ts:109](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-bucket-ui.test.ts#L109) | A condition decides whether react#createElement runs |
+| 103 | `REACT-001` | [src/\_\_tests\_\_/unit/files-bucket-ui.test.ts:111](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-bucket-ui.test.ts#L111) | A condition decides whether react#createElement runs |
+| 104 | `REACT-001` | [src/\_\_tests\_\_/unit/files-create-ui.test.ts:128](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-create-ui.test.ts#L128) | A condition decides whether react#createElement runs |
+| 105 | `REACT-001` | [src/\_\_tests\_\_/unit/files-list-ui.test.ts:180](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/files-list-ui.test.ts#L180) | A condition decides whether react#createElement runs |
+| 106 | `REACT-001` | [src/\_\_tests\_\_/unit/model-catalog-platform-ui.test.ts:150](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/model-catalog-platform-ui.test.ts#L150) | A condition decides whether react#createElement runs |
+| 107 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:78](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L78) | A condition decides whether react#createElement runs |
+| 108 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:79](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L79) | A condition decides whether react#createElement runs |
+| 109 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:80](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L80) | A condition decides whether react#createElement runs |
+| 110 | `REACT-001` | [src/\_\_tests\_\_/unit/rag-library-page-ui.test.ts:81](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/rag-library-page-ui.test.ts#L81) | A condition decides whether react#createElement runs |
 | 111 | `REACT-013` | [src/components/common/navigation/NavigationProgress.tsx:74](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/common/navigation/NavigationProgress.tsx#L74) | Unresolved argument of react#useSyncExternalStore |
 | 112 | `REACT-013` | [src/components/common/navigation/useNavigationFeedback.ts:129](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/common/navigation/useNavigationFeedback.ts#L129) | Unresolved argument of react#useSyncExternalStore |
 | 113 | `REACT-013` | [src/components/files/upload/useUploadQueue.ts:57](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/files/upload/useUploadQueue.ts#L57) | Unresolved argument of react#useSyncExternalStore |
 | 114 | `REACT-014` | [src/components/common/navigation/useNavigationFeedback.ts:129](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/common/navigation/useNavigationFeedback.ts#L129) | Unresolved argument of react#useSyncExternalStore |
 | 115 | `REACT-014` | [src/components/files/upload/useUploadQueue.ts:57](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/files/upload/useUploadQueue.ts#L57) | Unresolved argument of react#useSyncExternalStore |
-| 116 | `REACT-DOM-001` | [src/\_\_tests\_\_/unit/model-catalog-platform-ui.test.ts:127](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/model-catalog-platform-ui.test.ts#L127) | Unresolved argument of react-dom/client#createRoot |
-| 117 | `REACT-DOM-001` | [src/\_\_tests\_\_/unit/model-catalog-ui.test.ts:145](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/model-catalog-ui.test.ts#L145) | Unresolved argument of react-dom/client#createRoot |
+| 116 | `REACT-DOM-001` | [src/\_\_tests\_\_/unit/model-catalog-platform-ui.test.ts:127](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/model-catalog-platform-ui.test.ts#L127) | A condition decides whether react-dom/client#createRoot runs |
+| 117 | `REACT-DOM-001` | [src/\_\_tests\_\_/unit/model-catalog-ui.test.ts:145](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/__tests__/unit/model-catalog-ui.test.ts#L145) | A condition decides whether react-dom/client#createRoot runs |
 | 118 | `TQ-QUERY-002` | [src/components/providers/ReactQueryProvider.tsx:29](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/providers/ReactQueryProvider.tsx#L29) | Cannot verify @tanstack/react-query#QueryClientProvider client |
 | 119 | `TQ-QUERY-006` | [src/components/files/useFilesQueries.ts:365](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/files/useFilesQueries.ts#L365) | Cannot verify @tanstack/react-query#useQuery queryKey |
 | 120 | `TQ-QUERY-006` | [src/components/files/useFilesQueries.ts:378](https://github.com/Cognipeer/console/blob/cff09d041088de8bd0b26798f394191302523fff/src/components/files/useFilesQueries.ts#L378) | Cannot verify @tanstack/react-query#useQuery queryKey |
@@ -334,7 +335,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Cognipeer/console.git

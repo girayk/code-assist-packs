@@ -2,7 +2,7 @@ library,rule,outcome,file,line,reason
 better-auth,BETTER-AUTH-003,Open,packages/database/convex/auth.ts,203,Unresolved argument of better-auth/minimal#betterAuth
 better-auth,BETTER-AUTH-004,Open,packages/database/convex/auth.ts,203,Cannot verify better-auth/minimal#betterAuth secret
 better-auth,BETTER-AUTH-005,Open,packages/database/convex/auth.ts,203,Cannot verify better-auth/minimal#betterAuth secrets
-better-auth,BETTER-AUTH-006,Failed,packages/ui/src/lib/auth-client.ts,11,
+better-auth,BETTER-AUTH-006,Not applicable,packages/ui/src/lib/auth-client.ts,11,
 next,NEXT-ACTION-001,Not applicable,apps/main-site/next.config.ts,58,
 next,NEXT-ACTION-001,Not applicable,apps/main-site/postcss.config.js,1,
 next,NEXT-ACTION-001,Not applicable,apps/main-site/src/app/(main-site)/[owner]/[name]/actions/page.tsx,5,
@@ -1444,7 +1444,7 @@ next,NEXT-HANDLER-001,Open,apps/main-site/src/app/(main-site)/api/auth/[...all]/
 next,NEXT-HANDLER-001,Open,apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts,14,Unresolved result flow for POST
 next,NEXT-HANDLER-001,Open,apps/main-site/src/app/(main-site)/api/otel/traces/route.ts,14,Unresolved result flow for POST
 next,NEXT-HANDLER-001,Open,apps/main-site/src/app/github/setup/route.ts,11,Unresolved result flow for GET
-next,NEXT-INSTRUMENT-001,Open,apps/main-site/src/instrumentation.ts,3,Unresolved optional hook register
+next,NEXT-INSTRUMENT-001,Open,apps/main-site/src/instrumentation.ts,3,Unresolved configuration field output
 next,NEXT-ISR-001,Open,apps/main-site/src/app/(main-site)/api/auth/[...all]/route.ts,3,Unresolved entry GET
 next,NEXT-ISR-001,Open,apps/main-site/src/app/(main-site)/api/auth/[...all]/route.ts,3,Unresolved entry POST
 next,NEXT-ISR-001,Open,apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts,14,Unsupported invocation path
@@ -1513,28 +1513,28 @@ next,NEXT-RUNTIME-001,Not applicable,apps/main-site/src/app/(main-site)/api/auth
 next,NEXT-RUNTIME-001,Not applicable,apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts,14,
 next,NEXT-RUNTIME-001,Not applicable,apps/main-site/src/app/(main-site)/api/otel/traces/route.ts,14,
 next,NEXT-RUNTIME-001,Not applicable,apps/main-site/src/app/github/setup/route.ts,11,
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/actions/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/actions/runs/[runId]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/activity/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/blob/[ref]/[[...path]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/issues/[number]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/issues/new/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/issues/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/pull/[number]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/pulls/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/tree/[ref]/[[...path]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/api/auth/[...all]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/api/otel/traces/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/notifications/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/github/setup/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/internal/admin/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/layout.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/actions/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/actions/runs/[runId]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/activity/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/blob/[ref]/[[...path]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/issues/[number]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/issues/new/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/issues/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/pull/[number]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/pulls/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/tree/[ref]/[[...path]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/[owner]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/api/auth/[...all]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/api/notifications/sync/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/api/otel/traces/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/notifications/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/(main-site)/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/github/setup/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/internal/admin/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,apps/main-site/src/app/layout.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,apps/main-site/src/app/(main-site)/[owner]/[name]/actions/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,apps/main-site/src/app/(main-site)/[owner]/[name]/actions/runs/[runId]/page.tsx,1,
 next,NEXT-SCRIPT-001,Open,apps/main-site/src/app/(main-site)/[owner]/[name]/activity/page.tsx,1,Unresolved view entry

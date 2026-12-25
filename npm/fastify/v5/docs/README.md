@@ -34,7 +34,7 @@ from the pinned source or the versioned documentation; nothing is inferred from 
 | FASTIFY-014 | Shorthand route options `handlerTimeout` must be an integer in `1..2147483647` | blocking |
 | FASTIFY-015 | Route options `bodyLimit` must be a positive integer | blocking |
 | FASTIFY-016 | Shorthand route options `bodyLimit` must be a positive integer | blocking |
-| FASTIFY-017 | `addContentTypeParser(contentType)` — an empty or whitespace-only string throws `FST_ERR_CTP_EMPTY_TYPE` after trimming; a string without a slash, except `'*'`, throws `FST_ERR_CTP_INVALID_TYPE` | blocking |
+| FASTIFY-017 | `addContentTypeParser(contentType)` — an empty or whitespace-only string throws `FST_ERR_CTP_EMPTY_TYPE` after trimming; a string without a slash, except `'*'`, and any other value except a RegExp or an array throw `FST_ERR_CTP_INVALID_TYPE` | blocking |
 | FASTIFY-018 | Two-argument `addContentTypeParser(contentType, handler)` requires a function handler, else `FST_ERR_CTP_INVALID_HANDLER` (a `TypeError` for a string, a number or `true`) | blocking |
 | FASTIFY-019 | Three-argument `addContentTypeParser(contentType, options, handler)` expects a function third argument, else `FST_ERR_CTP_INVALID_HANDLER`; when the handler is the second argument, the options in third place are ignored | advisory |
 | FASTIFY-020 | `fastify.route({ method })` requires a string or an array of strings; a missing or other value throws `FST_ERR_ROUTE_METHOD_INVALID`, an empty string `FST_ERR_ROUTE_METHOD_NOT_SUPPORTED` | blocking |

@@ -1,12 +1,12 @@
 # Archway-AI/archway-commerce
 
-The scan reported 20 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review gave each of them a verdict: 2 right, 2 unclear.
 
 | | |
 |---|---|
 | Project | [Archway-AI/archway-commerce](https://github.com/Archway-AI/archway-commerce) |
 | Commit | [`956eddc`](https://github.com/Archway-AI/archway-commerce/tree/956eddc9284a713ff50534af02e952cf1a8521c3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 2,723 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,10 +16,10 @@ Code Assist made 7,934 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 20 | Code Assist found that the code breaks the rule |
-| Passed | 2,101 | The code follows the rule |
-| Open | 1,929 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 3,884 | The rule does not concern this place or the installed version |
+| Failed | 4 | Code Assist found that the code breaks the rule |
+| Passed | 2,086 | The code follows the rule |
+| Open | 1,938 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 3,906 | The rule does not concern this place or the installed version |
 | **Total** | **7,934** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -28,14 +28,14 @@ Every check is listed in [Archway-AI__archway-commerce.csv.gz](Archway-AI__archw
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 18 places
+### 1. Warning: `DRIZZLE-008`, 4 places
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Unclear: 2, Confirmed by reading the code: 2 |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -43,41 +43,20 @@ Every check is listed in [Archway-AI__archway-commerce.csv.gz](Archway-AI__archw
 
 **Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
-### 2. Warning: `GRAPHQL-016`, 2 places
-
-| | |
-|---|---|
-| Rule | `GRAPHQL-016` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107)) |
-| Severity | Warning |
-| Library | `graphql` 17.0.2 |
-| Review | Not reviewed |
-
-**Problem.** `maxTokens` is a deprecated alias of the `maxLexicalTokens` parser option (removed in v18); when both are set `maxLexicalTokens` wins, so the alias is dead weight.
-
-**Fix.** Rename `maxTokens` to `maxLexicalTokens` in the parse options object (the same option is accepted by graphql(), graphqlSync() and buildSchema()).
-
-<details>
-<summary>All 2 places</summary>
-
-- [src/functions/input.ts:434](https://github.com/Archway-AI/archway-commerce/blob/956eddc9284a713ff50534af02e952cf1a8521c3/src/functions/input.ts#L434)
-- [src/http/query-budget.ts:59](https://github.com/Archway-AI/archway-commerce/blob/956eddc9284a713ff50534af02e952cf1a8521c3/src/http/query-budget.ts#L59)
-
-</details>
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,638 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,597 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 218 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 51 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 51 | Another function builds it. |
 | The call cannot be followed | 21 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **1,929** | |
+| **Total** | **1,938** | |
 
-To see all 1,929 open checks, filter [Archway-AI__archway-commerce.csv.gz](Archway-AI__archway-commerce.csv.gz) by the outcome `Open`.
+To see all 1,938 open checks, filter [Archway-AI__archway-commerce.csv.gz](Archway-AI__archway-commerce.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -89,8 +68,8 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.1 | 0 | 684 | 1,417 | 76 |
 | `react` | 19.3.0 | 0 | 305 | 6 | 0 |
 | `vitest` | 5.0.5 | 0 | 182 | 0 | 0 |
-| `drizzle-orm` | 0.45.4 | 18 | 30 | 90 | 0 |
-| `graphql` | 17.0.2 | 2 | 100 | 30 | 0 |
+| `drizzle-orm` | 0.45.4 | 4 | 33 | 101 | 0 |
+| `graphql` | 17.0.2 | 0 | 82 | 28 | 22 |
 | `stripe` | 23.2.0 | 0 | 17 | 38 | 4 |
 | `nodemailer` | 10.6.3 | 0 | 8 | 20 | 0 |
 | `hono` | 4.13.23 | 0 | 0 | 0 | 3 |
@@ -98,7 +77,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **20** | **2,101** | **1,929** | **3,884** |
+| **Total** | | **4** | **2,086** | **1,938** | **3,906** |
 
 <details>
 <summary>Results by rule (105 rules)</summary>
@@ -108,13 +87,13 @@ The following table lists the libraries in this project that have a rule pack.
 | [`AI-SDK-001`](https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/package.json#L91-L93) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 4 | 34 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 18 | 7 | 56 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 4 | 10 | 67 | 0 |
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 8 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 10 | 0 | 0 |
 | [`GRAPHQL-001`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30) | 0 | 1 | 0 | 0 |
 | [`GRAPHQL-014`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175) | 0 | 12 | 9 | 0 |
 | [`GRAPHQL-015`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L49-L56) | 0 | 11 | 10 | 0 |
-| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 2 | 18 | 2 | 0 |
+| [`GRAPHQL-016`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107) | 0 | 0 | 0 | 22 |
 | [`GRAPHQL-017`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L1861-L1867) | 0 | 20 | 2 | 0 |
 | [`GRAPHQL-018`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L142-L156) | 0 | 20 | 2 | 0 |
 | [`GRAPHQL-019`](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L36-L45) | 0 | 7 | 0 | 0 |
@@ -228,7 +207,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Archway-AI/archway-commerce.git

@@ -1,13 +1,13 @@
 # grafana/grafana
 
-The scan reported 57 warnings. Nobody has reviewed the warnings yet.
+The scan reported 57 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [grafana/grafana](https://github.com/grafana/grafana) |
 | Commit | [`afa73bb`](https://github.com/grafana/grafana/tree/afa73bbc3b76b12563c8b900b10badc85c727e63) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 10,716 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [grafana__grafana.csv.gz](grafana__grafana.csv.gz).
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 38, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -93,7 +93,7 @@ Every check is listed in [grafana__grafana.csv.gz](grafana__grafana.csv.gz).
 | Rule | `TLR-009` ([source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371)) |
 | Severity | Warning |
 | Library | `@testing-library/react` 16.3.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** waitFor() is re-exported from @testing-library/dom and returns a promise that rejects when the callback never stops throwing; a bare call statement discards both the result and the rejection.
 
@@ -123,7 +123,7 @@ Every check is listed in [grafana__grafana.csv.gz](grafana__grafana.csv.gz).
 | Rule | `RXJS-008` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/throwError.ts#L100-L108)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** throwError() should receive an error factory; passing an error value is deprecated in RxJS 7.
 
@@ -148,7 +148,7 @@ Every check is listed in [grafana__grafana.csv.gz](grafana__grafana.csv.gz).
 | Rule | `TLUE-008` ([source](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L98)) |
 | Severity | Warning |
 | Library | `@testing-library/user-event` 14.6.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Direct user-event APIs return a Promise, so an unawaited statement drops the interaction result and any rejection.
 
@@ -167,8 +167,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 636 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 50 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 575 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 111 | It is added in a way that the source does not show completely. |
 | **Total** | **686** | |
 
 To see all 686 open checks, filter [grafana__grafana.csv.gz](grafana__grafana.csv.gz) by the outcome `Open`.
@@ -323,7 +323,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/grafana/grafana.git

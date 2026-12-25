@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
-@anthropic-ai/sdk,ANTHROPIC-001,Open,src/ai/agent.ts,131,"Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile"
-@anthropic-ai/sdk,ANTHROPIC-002,Open,src/ai/agent.ts,131,Cannot verify @anthropic-ai/sdk#default maxRetries
+@anthropic-ai/sdk,ANTHROPIC-001,Open,src/ai/agent.ts,131,A condition decides whether @anthropic-ai/sdk#default runs
+@anthropic-ai/sdk,ANTHROPIC-002,Open,src/ai/agent.ts,131,A condition decides whether @anthropic-ai/sdk#default runs
 @aws-sdk/client-s3,AWS-S3-001,Passed,package.json,1,
 @aws-sdk/client-s3,AWS-S3-004,Open,src/storage/objectStore.ts,63,Cannot verify @aws-sdk/client-s3#HeadBucketCommand Bucket
 @aws-sdk/client-s3,AWS-S3-004,Open,src/storage/objectStore.ts,67,Cannot verify @aws-sdk/client-s3#CreateBucketCommand Bucket
@@ -10,8 +10,8 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-004,Open,src/storage/objectStore.ts,125,Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket
 @aws-sdk/client-s3,AWS-S3-005,Open,src/storage/objectStore.ts,77,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,src/storage/objectStore.ts,83,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-007,Open,src/storage/objectStore.ts,26,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-008,Open,src/storage/objectStore.ts,26,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-007,Open,src/storage/objectStore.ts,26,A condition decides whether @aws-sdk/client-s3#S3Client runs
+@aws-sdk/client-s3,AWS-S3-008,Open,src/storage/objectStore.ts,26,A condition decides whether @aws-sdk/client-s3#S3Client runs
 express,EXPRESS-002,Passed,package.json,1,
 express,EXPRESS-017,Passed,src/server/common/security.ts,74,
 @nestjs/core,NEST-GUARD-001,Passed,src/server/ai/ai.controller.ts,26,
@@ -619,8 +619,8 @@ next,NEXT-LINK-001,Passed,web/views/SessionsView.tsx,128,
 next,NEXT-LINK-001,Passed,web/views/SessionsView.tsx,154,
 next,NEXT-LINK-001,Passed,web/views/StorageView.tsx,227,
 openai,OPENAI-001,Passed,package.json,1,
-openai,OPENAI-002,Open,src/ai/agent.ts,124,Unresolved argument of openai#default
-openai,OPENAI-003,Open,src/ai/agent.ts,124,Cannot verify openai#default httpAgent
+openai,OPENAI-002,Open,src/ai/agent.ts,124,A condition decides whether openai#default runs
+openai,OPENAI-003,Open,src/ai/agent.ts,124,A condition decides whether openai#default runs
 openai,OPENAI-006,Open,src/ai/agent.ts,160,Cannot verify openai#default timeout
 pg,PG-003,Passed,package.json,1,
 playwright,PLAYWRIGHT-001,Passed,package.json,1,

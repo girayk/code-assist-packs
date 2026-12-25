@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
 kysely,KYSELY-001,Passed,package.json,1,
-kysely,KYSELY-002,Open,scripts/benchmark/concurrency.mjs,114,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Open,scripts/benchmark/concurrency.mjs,114,A condition decides whether kysely#Kysely runs
 kysely,KYSELY-002,Passed,scripts/lib/schema-snapshots.mjs,97,
 kysely,KYSELY-002,Passed,src/database/connection.ts,57,
 kysely,KYSELY-002,Passed,test/contracts/borrowed-write-transactions.test.ts,29,
@@ -77,12 +77,12 @@ kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,32,
 kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,140,
 kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,215,
 kysely,KYSELY-002,Passed,test/integration/schema-lifecycle.test.ts,380,
-kysely,KYSELY-002,Open,test/integration/schema-validation-lifetime.test.ts,21,Cannot verify kysely#Kysely dialect
-kysely,KYSELY-002,Open,test/integration/schema-validation-lifetime.test.ts,109,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Open,test/integration/schema-validation-lifetime.test.ts,21,A condition decides whether kysely#Kysely runs
+kysely,KYSELY-002,Open,test/integration/schema-validation-lifetime.test.ts,109,A condition decides whether kysely#Kysely runs
 kysely,KYSELY-002,Passed,test/integration/service-date-query-plan.test.ts,17,
 kysely,KYSELY-002,Passed,test/integration/service-date-query-plan.test.ts,104,
 kysely,KYSELY-002,Passed,test/integration/source-revision.test.ts,33,
-kysely,KYSELY-002,Open,test/integration/source-revision.test.ts,40,Cannot verify kysely#Kysely dialect
+kysely,KYSELY-002,Open,test/integration/source-revision.test.ts,40,A condition decides whether kysely#Kysely runs
 kysely,KYSELY-002,Passed,test/integration/sqlite-connection.test.ts,76,
 kysely,KYSELY-002,Passed,test/integration/sqlite-optimize.test.ts,41,
 kysely,KYSELY-002,Passed,test/integration/sqlite-optimize.test.ts,106,
@@ -108,19 +108,19 @@ kysely,KYSELY-002,Passed,test/unit/realtime-snapshot-application.test.ts,690,
 kysely,KYSELY-002,Passed,test/unit/repository-key-membership.test.ts,11,
 kysely,KYSELY-003,Open,src/database/kysely/money.ts,10,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,src/database/kysely/query/count.ts,18,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,src/database/kysely/query/execute.ts,141,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/query/execute.ts,141,A condition decides whether kysely#sql.raw runs
 kysely,KYSELY-003,Open,src/database/kysely/schema-inspector.ts,31,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,src/database/kysely/schema-inspector.ts,159,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,72,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,102,Unresolved argument of kysely#sql.lit
-kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,107,Unresolved argument of kysely#sql.lit
-kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,107,Unresolved argument of kysely#sql.lit
-kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,110,Unresolved argument of kysely#sql.lit
-kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,113,Unresolved argument of kysely#sql.lit
-kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,118,Unresolved argument of kysely#sql.lit
-kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,204,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,107,A condition decides whether kysely#sql.lit runs
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,107,A condition decides whether kysely#sql.lit runs
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,110,A condition decides whether kysely#sql.lit runs
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,113,A condition decides whether kysely#sql.lit runs
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,118,A condition decides whether kysely#sql.lit runs
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,204,A condition decides whether kysely#sql.raw runs
 kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,259,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,327,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,327,A condition decides whether kysely#sql.raw runs
 kysely,KYSELY-003,Open,src/database/kysely/schema-writer.ts,333,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,src/database/kysely/trip-statistics.ts,23,Unresolved argument of kysely#sql.lit
 kysely,KYSELY-003,Open,test/contracts/cases/advanced-summary.ts,352,Unresolved argument of kysely#sql.raw
@@ -128,11 +128,13 @@ kysely,KYSELY-003,Open,test/contracts/cases/database-realtime.ts,525,Unresolved 
 kysely,KYSELY-003,Open,test/contracts/cases/database-realtime.ts,550,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Passed,test/contracts/cases/database-replacement.ts,93,
 kysely,KYSELY-003,Open,test/contracts/cases/database-replacement.ts,168,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,183,
 kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,186,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,187,
 kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,190,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,234,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,242,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,257,Unresolved argument of kysely#sql.raw
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,234,A condition decides whether kysely#sql.raw runs
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,242,A condition decides whether kysely#sql.raw runs
+kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,257,A condition decides whether kysely#sql.raw runs
 kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,270,
 kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,293,
 kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,297,Unresolved argument of kysely#sql.raw
@@ -141,7 +143,7 @@ kysely,KYSELY-003,Passed,test/contracts/cases/database-schema.ts,348,
 kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,362,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,test/contracts/cases/database-schema.ts,371,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-003,Open,test/contracts/cases/database-values.ts,143,Unresolved argument of kysely#sql.raw
-kysely,KYSELY-003,Open,test/contracts/transaction-failures.test.ts,630,Unresolved argument of kysely#sql.lit
+kysely,KYSELY-003,Open,test/contracts/transaction-failures.test.ts,630,A condition decides whether kysely#sql.lit runs
 kysely,KYSELY-003,Open,test/helpers/advanced-summary-recipes.ts,12,Unresolved argument of kysely#sql.raw
 kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,86,
 kysely,KYSELY-004,Passed,test/contracts/borrowed-write-transactions.test.ts,86,
@@ -263,7 +265,7 @@ kysely,KYSELY-004,Passed,test/integration/sqlite-trip-statistics.test.ts,154,
 kysely,KYSELY-004,Passed,test/integration/sqlite-trip-statistics.test.ts,154,
 kysely,KYSELY-006,Passed,test/contracts/borrowed-write-transactions.test.ts,109,
 kysely,KYSELY-006,Passed,test/contracts/borrowed-write-transactions.test.ts,208,
-kysely,KYSELY-006,Open,test/contracts/borrowed-write-transactions.test.ts,303,Unresolved argument of kysely#Kysely.transaction
+kysely,KYSELY-006,Open,test/contracts/borrowed-write-transactions.test.ts,303,A condition decides whether kysely#Kysely.transaction runs
 kysely,KYSELY-006,Open,test/contracts/operation-cancellation.test.ts,47,Unresolved argument of kysely#Kysely.transaction
 kysely,KYSELY-006,Passed,test/contracts/operation-cancellation.test.ts,245,
 kysely,KYSELY-006,Open,test/contracts/schedule-writer-duplicates.test.ts,262,Unresolved argument of kysely#Kysely.transaction
@@ -271,20 +273,18 @@ kysely,KYSELY-006,Passed,test/contracts/transaction-failures.test.ts,641,
 kysely,KYSELY-006,Open,test/integration/sqlite-optimize.test.ts,114,Unresolved argument of kysely#Kysely.transaction
 kysely,KYSELY-006,Passed,test/integration/sqlite-trip-statistics.test.ts,154,
 mysql2,MYSQL2-001,Passed,package.json,1,
-mysql2,MYSQL2-002,Open,scripts/benchmark/concurrency.mjs,122,Cannot verify mysql2#default.createPool ssl
-mysql2,MYSQL2-002,Open,test/contracts/borrowed-write-transactions.test.ts,46,Cannot verify mysql2#default.createPool ssl
-mysql2,MYSQL2-002,Open,test/contracts/operation-cancellation.test.ts,133,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-002,Open,scripts/benchmark/concurrency.mjs,122,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-002,Open,test/contracts/borrowed-write-transactions.test.ts,46,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-002,Open,test/contracts/operation-cancellation.test.ts,133,A condition decides whether mysql2#default.createPool runs
 mysql2,MYSQL2-002,Passed,test/contracts/operation-concurrency.test.ts,36,
-mysql2,MYSQL2-002,Open,test/contracts/schedule-writer-duplicates.test.ts,86,Cannot verify mysql2#default.createPool ssl
-mysql2,MYSQL2-002,Open,test/contracts/transaction-failures.test.ts,601,Cannot verify mysql2#default.createPool ssl
-mysql2,MYSQL2-002,Open,test/helpers/database-contract.ts,34,Cannot verify mysql2#default.createPool ssl
-mysql2,MYSQL2-003,Open,scripts/benchmark/concurrency.mjs,122,Cannot verify mysql2#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,test/contracts/borrowed-write-transactions.test.ts,46,Cannot verify mysql2#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,test/contracts/operation-cancellation.test.ts,133,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-002,Open,test/contracts/schedule-writer-duplicates.test.ts,86,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-002,Open,test/contracts/transaction-failures.test.ts,601,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-002,Open,test/helpers/database-contract.ts,34,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-003,Open,scripts/benchmark/concurrency.mjs,122,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-003,Open,test/contracts/borrowed-write-transactions.test.ts,46,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-003,Open,test/contracts/operation-cancellation.test.ts,133,A condition decides whether mysql2#default.createPool runs
 mysql2,MYSQL2-003,Open,test/contracts/operation-concurrency.test.ts,36,Cannot verify mysql2#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,test/contracts/schedule-writer-duplicates.test.ts,86,Cannot verify mysql2#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,test/contracts/transaction-failures.test.ts,601,Cannot verify mysql2#default.createPool maxPreparedStatements
-mysql2,MYSQL2-003,Open,test/helpers/database-contract.ts,34,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,test/contracts/schedule-writer-duplicates.test.ts,86,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-003,Open,test/contracts/transaction-failures.test.ts,601,A condition decides whether mysql2#default.createPool runs
+mysql2,MYSQL2-003,Open,test/helpers/database-contract.ts,34,A condition decides whether mysql2#default.createPool runs
 pg,PG-003,Passed,package.json,1,
-kysely,KYSELY-003,Failed,,,location withheld
-kysely,KYSELY-003,Failed,,,location withheld

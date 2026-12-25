@@ -6,8 +6,8 @@ The scan reported no problems. 144 of the 404 checks stayed open.
 |---|---|
 | Project | [xmreur/neoorm](https://github.com/xmreur/neoorm), "TypeScript-first PostgreSQL, SQLite, MySQL, and MariaDB ORM with schema DSL, codegen, and typed relations" |
 | Commit | [`4d87c0e`](https://github.com/xmreur/neoorm/tree/4d87c0e657c74b2c877ace64853ec0ec5bf4bc90) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 369 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 404 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 130 | The code follows the rule |
+| Passed | 129 | The code follows the rule |
 | Open | 144 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 130 | The rule does not concern this place or the installed version |
+| Not applicable | 131 | The rule does not concern this place or the installed version |
 | **Total** | **404** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -196,14 +196,14 @@ The following table lists the libraries in this project that have a rule pack.
 | `pg` | 8.23.0 | 0 | 9 | 144 | 64 |
 | `react` | 19.3.0 | 0 | 111 | 0 | 0 |
 | `vitest` | 4.1.11 | 0 | 0 | 0 | 65 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `@tanstack/react-table` | 9.2.4 | 0 | 1 | 0 | 0 |
 | `mysql2` | 3.24.4 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.0 | 0 | 1 | 0 | 0 |
 | `vite` | 8.3.0 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **130** | **144** | **130** |
+| **Total** | | **0** | **129** | **144** | **131** |
 
 <details>
 <summary>Results by rule (31 rules)</summary>
@@ -233,7 +233,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 9 |
@@ -260,7 +260,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/xmreur/neoorm.git

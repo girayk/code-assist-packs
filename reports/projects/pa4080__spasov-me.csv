@@ -13,37 +13,37 @@ library,rule,outcome,file,line,reason
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/aws/obj-download-to-fs.ts,40,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/aws/obj-upload-from-fs-promise.all.ts,40,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-005,Open,scripts/aws/obj-upload-from-fs.ts,43,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-delete.ts,25,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-delete.ts,25,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-delete.ts,25,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-get.ts,29,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-get.ts,29,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-get.ts,29,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-list.ts,19,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-list.ts,19,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-list.ts,19,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-update.ts,26,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-update.ts,26,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-update.ts,26,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-upload.ts,22,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-upload.ts,22,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,lib/aws/obj-upload.ts,22,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-download-to-fs.ts,37,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-download-to-fs.ts,37,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-download-to-fs.ts,37,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-upload-from-fs-promise.all.ts,29,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-upload-from-fs-promise.all.ts,29,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-upload-from-fs-promise.all.ts,29,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-upload-from-fs.ts,29,"Cannot verify @aws-sdk/client-s3#S3Client s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
+@aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-upload-from-fs.ts,29,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-007,Open,scripts/aws/obj-upload-from-fs.ts,29,"Cannot verify @aws-sdk/client-s3#S3 s3ForcePathStyle, s3BucketEndpoint, s3UseArnRegion, maxRetries, signatureVersion, httpOptions, computeChecksums, sslEnabled, convertResponseTypes, correctClockSkew, hostPrefixEnabled, endpointDiscoveryEnabled"
-@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-delete.ts,25,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-delete.ts,25,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-delete.ts,25,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-get.ts,29,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-get.ts,29,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-get.ts,29,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-list.ts,19,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-list.ts,19,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-list.ts,19,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-update.ts,26,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-update.ts,26,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-update.ts,26,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-upload.ts,22,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-upload.ts,22,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,lib/aws/obj-upload.ts,22,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-download-to-fs.ts,37,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-download-to-fs.ts,37,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-download-to-fs.ts,37,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-upload-from-fs-promise.all.ts,29,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-upload-from-fs-promise.all.ts,29,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-upload-from-fs-promise.all.ts,29,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
-@aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-upload-from-fs.ts,29,"Cannot verify @aws-sdk/client-s3#S3Client maxAttempts, retryMode"
+@aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-upload-from-fs.ts,29,A condition decides whether @aws-sdk/client-s3#S3Client runs
 @aws-sdk/client-s3,AWS-S3-008,Open,scripts/aws/obj-upload-from-fs.ts,29,"Cannot verify @aws-sdk/client-s3#S3 maxAttempts, retryMode"
 date-fns,DATEFNS-008,Not applicable,components/about/common/Card.tsx,92,
 date-fns,DATEFNS-008,Not applicable,components/about/common/Card.tsx,99,

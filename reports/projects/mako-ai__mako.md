@@ -1,47 +1,30 @@
 # mako-ai/mako
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 340 of the 7,847 checks stayed open.
 
 | | |
 |---|---|
 | Project | [mako-ai/mako](https://github.com/mako-ai/mako), "Mako, the AI-native SQL client: PNPM workspace root (api, app, docs, packages)." |
 | Commit | [`e1b1505`](https://github.com/mako-ai/mako/tree/e1b150596638b48a78ac903f81f8909b6911e136) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,741 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 7,848 checks. A check is one rule applied to one place in the code.
+Code Assist made 7,847 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
-| Passed | 7,359 | The code follows the rule |
-| Open | 337 | The source does not show enough to decide, so nothing is reported |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 7,358 | The code follows the rule |
+| Open | 340 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 149 | The rule does not concern this place or the installed version |
-| **Total** | **7,848** | |
+| **Total** | **7,847** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [mako-ai__mako.csv.gz](mako-ai__mako.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-008`, 3 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
-
-**Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
-
-**Fix.** Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 337 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **337** | |
+| A module or registration cannot be read | 201 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 139 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **340** | |
 
-To see all 337 open checks, filter [mako-ai__mako.csv.gz](mako-ai__mako.csv.gz) by the outcome `Open`.
+To see all 340 open checks, filter [mako-ai__mako.csv.gz](mako-ai__mako.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -68,7 +52,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `openapi-fetch` | 0.17.0 | 0 | 335 | 1 | 2 |
 | `ai` | 6.0.331, 7.0.187 | 0 | 196 | 0 | 1 |
 | `react-hook-form` | 7.92.0 | 0 | 117 | 13 | 0 |
-| `drizzle-orm` | 0.45.4 | 3 | 96 | 8 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 95 | 11 | 0 |
 | `ioredis` | 6.1.1 | 0 | 10 | 69 | 19 |
 | `zustand` | 5.1.0 | 0 | 95 | 0 | 0 |
 | `stripe` | 23.0.0 | 0 | 20 | 15 | 5 |
@@ -84,10 +68,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
 | `react-router` | 8.5.3 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **7,359** | **337** | **149** |
+| **Total** | | **0** | **7,358** | **340** | **149** |
 
 <details>
-<summary>Results by rule (135 rules)</summary>
+<summary>Results by rule (134 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -110,10 +94,9 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 0 | 6 | 0 |
 | [`DRIZZLE-006`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 3 | 0 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 3 | 0 | 1 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 4 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 14 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 6 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 1 | 0 | 0 |
 | [`HONO-016`](https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267) | 0 | 0 | 0 | 16 |
 | [`IOREDIS-008`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Pipeline.ts#L255-L274) | 0 | 3 | 0 | 3 |
 | [`IOREDIS-009`](https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490) | 0 | 0 | 13 | 0 |
@@ -245,7 +228,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mako-ai/mako.git

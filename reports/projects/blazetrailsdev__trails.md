@@ -1,13 +1,13 @@
 # blazetrailsdev/trails
 
-The scan reported 3 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 71 of the 1,182 checks stayed open.
 
 | | |
 |---|---|
 | Project | [blazetrailsdev/trails](https://github.com/blazetrailsdev/trails) |
 | Commit | [`e26a02c`](https://github.com/blazetrailsdev/trails/tree/e26a02cb7489a8072e62aa077c70f84c71b1b5d1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 12,069 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 1,182 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 3 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,090 | The code follows the rule |
-| Open | 68 | The source does not show enough to decide, so nothing is reported |
+| Open | 71 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 21 | The rule does not concern this place or the installed version |
 | **Total** | **1,182** | |
 
@@ -26,49 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [blazetrailsdev__trails.csv](blazetrailsdev__trails.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `MYSQL2-004`, 1 place
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.27.0 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **68** | |
+| A value cannot be read with certainty | 70 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| **Total** | **71** | |
 
 <details>
-<summary>All 68 open checks</summary>
+<summary>All 71 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -76,7 +45,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:159](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L159) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
 | 3 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:174](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L174) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:183](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L183) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 5 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L191) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 5 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L191) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 6 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:213](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L213) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 7 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:243](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L243) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 8 | `AWS-S3-004` | [packages/activestorage/lib/service/s3-service.ts:413](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activestorage/lib/service/s3-service.ts#L413) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket |
@@ -113,33 +82,36 @@ The following table groups the open checks by the reason that Code Assist record
 | 39 | `MYSQL2-003` | [packages/activerecord/test/support/template-global-setup.ts:280](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L280) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 40 | `MYSQL2-003` | [packages/mysql2/lib/client.ts:1017](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/mysql2/lib/client.ts#L1017) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
 | 41 | `MYSQL2-003` | [packages/mysql2/lib/client.ts:1019](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/mysql2/lib/client.ts#L1019) | Cannot verify mysql2#default.createConnection maxPreparedStatements |
-| 42 | `PG-004` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Unresolved condition argument of pg#default.Client |
-| 43 | `PG-004` | [packages/activerecord/test/support/template-global-setup.ts:169](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L169) | Unresolved condition argument of pg#default.Client |
-| 44 | `PG-004` | [packages/activerecord/test/support/template-global-setup.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L191) | Unresolved condition argument of pg#default.Client |
-| 45 | `PG-006` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Unresolved argument of pg#default.Client |
-| 46 | `PG-008` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Cannot verify pg#default.Client text |
-| 47 | `PG-008` | [packages/activerecord/test/support/template-global-setup.ts:169](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L169) | Cannot verify pg#default.Client text |
-| 48 | `PG-008` | [packages/activerecord/test/support/template-global-setup.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L191) | Cannot verify pg#default.Client text |
-| 49 | `PG-010` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Unresolved condition argument of pg#default.Client |
-| 50 | `PG-010` | [packages/activerecord/test/support/template-global-setup.ts:169](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L169) | Unresolved condition argument of pg#default.Client |
-| 51 | `PG-010` | [packages/activerecord/test/support/template-global-setup.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L191) | Unresolved condition argument of pg#default.Client |
-| 52 | `PG-010` | [packages/activerecord/test/support/test-setup-worker-db.ts:52](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/test-setup-worker-db.ts#L52) | Unresolved argument of pg#default.Client |
-| 53 | `PG-011` | [packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts:110](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts#L110) | Cannot verify pg#default.Client sslnegotiation |
-| 54 | `PG-011` | [packages/activerecord/test/cases/support/pg-template.trails.test.ts:25](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/support/pg-template.trails.test.ts#L25) | Cannot verify pg#default.Client sslnegotiation |
-| 55 | `PG-011` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:11](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L11) | Cannot verify pg#default.Client sslnegotiation |
-| 56 | `PG-011` | [packages/activerecord/test/support/describe-if-pg.ts:27](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/describe-if-pg.ts#L27) | Cannot verify pg#default.Client sslnegotiation |
-| 57 | `PG-011` | [packages/activerecord/test/support/template-global-setup.ts:164](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L164) | Cannot verify pg#default.Client sslnegotiation |
-| 58 | `PG-011` | [packages/activerecord/test/support/template-global-setup.ts:201](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L201) | Cannot verify pg#default.Client sslnegotiation |
-| 59 | `PG-011` | [packages/pg/lib/engine/node-pg.ts:42](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/pg/lib/engine/node-pg.ts#L42) | Cannot verify pg#default.Client sslnegotiation |
-| 60 | `PG-014` | [packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts:110](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts#L110) | Cannot verify pg#default.Client ssl |
-| 61 | `PG-014` | [packages/activerecord/test/cases/support/pg-template.trails.test.ts:25](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/support/pg-template.trails.test.ts#L25) | Cannot verify pg#default.Client ssl |
-| 62 | `PG-014` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:11](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L11) | Cannot verify pg#default.Client ssl |
-| 63 | `PG-014` | [packages/activerecord/test/support/describe-if-pg.ts:27](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/describe-if-pg.ts#L27) | Cannot verify pg#default.Client ssl |
-| 64 | `PG-014` | [packages/activerecord/test/support/template-global-setup.ts:164](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L164) | Cannot verify pg#default.Client ssl |
-| 65 | `PG-014` | [packages/activerecord/test/support/template-global-setup.ts:201](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L201) | Cannot verify pg#default.Client ssl |
-| 66 | `PG-014` | [packages/pg/lib/engine/node-pg.ts:42](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/pg/lib/engine/node-pg.ts#L42) | Cannot verify pg#default.Client ssl |
-| 67 | `VITE-001` | [examples/browser-sqlite/web/vite.config.ts:8](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/examples/browser-sqlite/web/vite.config.ts#L8) | Unresolved argument of vite#mergeConfig |
-| 68 | `VITE-001` | [packages/website/playground/vite.config.ts:147](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/website/playground/vite.config.ts#L147) | Unresolved argument of vite#mergeConfig |
+| 42 | `MYSQL2-004` | [packages/activerecord/test/support/template-global-setup.ts:251](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L251) | Unresolved argument of mysql2/promise#default.createConnection |
+| 43 | `PG-004` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Unresolved condition argument of pg#default.Client |
+| 44 | `PG-004` | [packages/activerecord/test/support/template-global-setup.ts:169](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L169) | Unresolved condition argument of pg#default.Client |
+| 45 | `PG-004` | [packages/activerecord/test/support/template-global-setup.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L191) | Unresolved condition argument of pg#default.Client |
+| 46 | `PG-006` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Unresolved argument of pg#default.Client |
+| 47 | `PG-006` | [packages/activerecord/test/support/template-global-setup.ts:169](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L169) | Unresolved argument of pg#default.Client |
+| 48 | `PG-006` | [packages/activerecord/test/support/template-global-setup.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L191) | Unresolved argument of pg#default.Client |
+| 49 | `PG-008` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Cannot verify pg#default.Client text |
+| 50 | `PG-008` | [packages/activerecord/test/support/template-global-setup.ts:169](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L169) | Cannot verify pg#default.Client text |
+| 51 | `PG-008` | [packages/activerecord/test/support/template-global-setup.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L191) | Cannot verify pg#default.Client text |
+| 52 | `PG-010` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:14](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L14) | Unresolved condition argument of pg#default.Client |
+| 53 | `PG-010` | [packages/activerecord/test/support/template-global-setup.ts:169](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L169) | Unresolved condition argument of pg#default.Client |
+| 54 | `PG-010` | [packages/activerecord/test/support/template-global-setup.ts:191](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L191) | Unresolved condition argument of pg#default.Client |
+| 55 | `PG-010` | [packages/activerecord/test/support/test-setup-worker-db.ts:52](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/test-setup-worker-db.ts#L52) | Unresolved argument of pg#default.Client |
+| 56 | `PG-011` | [packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts:110](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts#L110) | Cannot verify pg#default.Client sslnegotiation |
+| 57 | `PG-011` | [packages/activerecord/test/cases/support/pg-template.trails.test.ts:25](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/support/pg-template.trails.test.ts#L25) | Cannot verify pg#default.Client sslnegotiation |
+| 58 | `PG-011` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:11](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L11) | Cannot verify pg#default.Client sslnegotiation |
+| 59 | `PG-011` | [packages/activerecord/test/support/describe-if-pg.ts:27](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/describe-if-pg.ts#L27) | Cannot verify pg#default.Client sslnegotiation |
+| 60 | `PG-011` | [packages/activerecord/test/support/template-global-setup.ts:164](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L164) | Cannot verify pg#default.Client sslnegotiation |
+| 61 | `PG-011` | [packages/activerecord/test/support/template-global-setup.ts:201](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L201) | Cannot verify pg#default.Client sslnegotiation |
+| 62 | `PG-011` | [packages/pg/lib/engine/node-pg.ts:42](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/pg/lib/engine/node-pg.ts#L42) | Cannot verify pg#default.Client sslnegotiation |
+| 63 | `PG-014` | [packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts:110](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/adapters/postgresql/bytea.test.ts#L110) | Cannot verify pg#default.Client ssl |
+| 64 | `PG-014` | [packages/activerecord/test/cases/support/pg-template.trails.test.ts:25](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/support/pg-template.trails.test.ts#L25) | Cannot verify pg#default.Client ssl |
+| 65 | `PG-014` | [packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts:11](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/cases/tasks/database-tasks-initialize-database.trails.test.ts#L11) | Cannot verify pg#default.Client ssl |
+| 66 | `PG-014` | [packages/activerecord/test/support/describe-if-pg.ts:27](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/describe-if-pg.ts#L27) | Cannot verify pg#default.Client ssl |
+| 67 | `PG-014` | [packages/activerecord/test/support/template-global-setup.ts:164](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L164) | Cannot verify pg#default.Client ssl |
+| 68 | `PG-014` | [packages/activerecord/test/support/template-global-setup.ts:201](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/activerecord/test/support/template-global-setup.ts#L201) | Cannot verify pg#default.Client ssl |
+| 69 | `PG-014` | [packages/pg/lib/engine/node-pg.ts:42](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/pg/lib/engine/node-pg.ts#L42) | Cannot verify pg#default.Client ssl |
+| 70 | `VITE-001` | [examples/browser-sqlite/web/vite.config.ts:8](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/examples/browser-sqlite/web/vite.config.ts#L8) | Unresolved argument of vite#mergeConfig |
+| 71 | `VITE-001` | [packages/website/playground/vite.config.ts:147](https://github.com/blazetrailsdev/trails/blob/e26a02cb7489a8072e62aa077c70f84c71b1b5d1/packages/website/playground/vite.config.ts#L147) | Unresolved argument of vite#mergeConfig |
 
 </details>
 
@@ -150,9 +122,9 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `vitest` | 5.1.2 | 0 | 981 | 0 | 0 |
-| `pg` | 8.23.1 | 2 | 64 | 25 | 7 |
+| `pg` | 8.23.1 | 0 | 64 | 27 | 7 |
 | `@aws-sdk/client-s3` | 3.1194.0 | 0 | 3 | 26 | 12 |
-| `mysql2` | 3.27.0 | 1 | 15 | 9 | 0 |
+| `mysql2` | 3.27.0 | 0 | 15 | 10 | 0 |
 | `vite` | 5.4.21, 8.4.5 | 0 | 13 | 2 | 0 |
 | `ioredis` | 6.2.0 | 0 | 1 | 6 | 2 |
 | `react` | 19.3.1 | 0 | 7 | 0 | 0 |
@@ -161,7 +133,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@sveltejs/kit` | 3.7.0 | 0 | 0 | 0 | 0 |
 | `svelte` | 5.62.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **3** | **1,090** | **68** | **21** |
+| **Total** | | **0** | **1,090** | **71** | **21** |
 
 <details>
 <summary>Results by rule (44 rules)</summary>
@@ -185,13 +157,13 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MYSQL2-001`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58) | 0 | 3 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 3 | 4 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 2 | 5 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 1 | 1 | 0 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 1 | 1 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 6 | 0 | 0 |
 | [`NODEMAILER-001`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L176-L178) | 0 | 1 | 0 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 9 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 4 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 6 | 3 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 6 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 6 | 3 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 3 | 6 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 9 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 5 | 4 | 0 |
@@ -231,7 +203,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/blazetrailsdev/trails.git

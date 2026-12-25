@@ -1,13 +1,13 @@
 # 1ih29c2002-max/ruknyio
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [1ih29c2002-max/ruknyio](https://github.com/1ih29c2002-max/ruknyio) |
 | Commit | [`aaabe82`](https://github.com/1ih29c2002-max/ruknyio/tree/aaabe8288e704c42796926d59a477ed69ef8d8c6) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 466 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [1ih29c2002-max__ruknyio.csv.gz](1ih29c2002-max__ruknyi
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 1, Confirmed by reading the code: 1 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -56,11 +56,12 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 82 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 75 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 74 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 48 | It depends on a condition that the source does not settle. |
-| An export or result cannot be read | 22 | Another function builds it. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| A configuration value cannot be read | 24 | For example, a function builds the configuration. |
+| An export or result cannot be read | 5 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **239** | |
 
 The scan also recorded these project-wide gaps:
@@ -263,26 +264,26 @@ The scan also recorded these project-wide gaps:
 | 187 | `NEXT-RSC-001` | [apps/web/src/lib/config/index.ts:11](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/lib/config/index.ts#L11) | - |
 | 188 | `NEXT-RSC-001` | [apps/web/src/providers/index.ts:5](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/providers/index.ts#L5) | - |
 | 189 | `NEXT-RSC-001` | [apps/web/src/proxy.ts:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/proxy.ts#L1) | - |
-| 190 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/auth/callback/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/auth/callback/page.tsx#L1) | Unresolved file contract |
-| 191 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/auth/verify-2fa/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/auth/verify-2fa/page.tsx#L1) | Unresolved file contract |
-| 192 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/auth/verify/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/auth/verify/page.tsx#L1) | Unresolved file contract |
-| 193 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/check-email/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/check-email/page.tsx#L1) | Unresolved file contract |
-| 194 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/complete-profile/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/complete-profile/page.tsx#L1) | Unresolved file contract |
-| 195 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/login/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/login/page.tsx#L1) | Unresolved file contract |
-| 196 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/quicksign/verify/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/quicksign/verify/page.tsx#L1) | Unresolved file contract |
-| 197 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/welcome/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/welcome/page.tsx#L1) | Unresolved file contract |
-| 198 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/notifications/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/notifications/page.tsx#L1) | Unresolved file contract |
-| 199 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/page.tsx#L1) | Unresolved file contract |
-| 200 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/settings/layout.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/settings/layout.tsx#L1) | Unresolved file contract |
-| 201 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/settings/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/settings/page.tsx#L1) | Unresolved file contract |
-| 202 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/layout.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/layout.tsx#L1) | Unresolved file contract |
-| 203 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/auth/\[...path\]/route.ts:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/api/auth/%5B...path%5D/route.ts#L1) | Unresolved file contract |
-| 204 | `NEXT-RUNTIME-002` | [apps/web/src/app/layout.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/layout.tsx#L1) | Unresolved file contract |
-| 205 | `NEXT-RUNTIME-002` | [apps/web/src/app/offline/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/offline/page.tsx#L1) | Unresolved file contract |
-| 206 | `NEXT-RUNTIME-002` | [apps/web/src/app/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/page.tsx#L1) | Unresolved file contract |
+| 190 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/auth/callback/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/auth/callback/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 191 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/auth/verify-2fa/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/auth/verify-2fa/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 192 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/auth/verify/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/auth/verify/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 193 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/check-email/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/check-email/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 194 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/complete-profile/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/complete-profile/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 195 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/login/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/login/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 196 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/quicksign/verify/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/quicksign/verify/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 197 | `NEXT-RUNTIME-002` | [apps/web/src/app/(auth)/welcome/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28auth%29/welcome/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 198 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/notifications/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/notifications/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 199 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 200 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/settings/layout.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/settings/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 201 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/app/settings/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/app/settings/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 202 | `NEXT-RUNTIME-002` | [apps/web/src/app/(user)/layout.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/%28user%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 203 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/auth/\[...path\]/route.ts:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/api/auth/%5B...path%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 204 | `NEXT-RUNTIME-002` | [apps/web/src/app/layout.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 205 | `NEXT-RUNTIME-002` | [apps/web/src/app/offline/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/offline/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 206 | `NEXT-RUNTIME-002` | [apps/web/src/app/page.tsx:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/app/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 207 | `NEXT-TARGET-001` | [apps/web/next.config.ts:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/next.config.ts#L1) | Unresolved configuration field target |
 | 208 | `NEXT-WORKSPACE-001` | [apps/web/next.config.ts:1](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/next.config.ts#L1) | Unresolved configuration field transpilePackages |
-| 209 | `REACT-002` | [apps/web/src/components/ui/animated-select.tsx:76](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/components/ui/animated-select.tsx#L76) | Unresolved argument of react#cloneElement |
+| 209 | `REACT-002` | [apps/web/src/components/ui/animated-select.tsx:76](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/web/src/components/ui/animated-select.tsx#L76) | A condition decides whether react#cloneElement runs |
 | 210 | `SOCKETIO-001` | [apps/api/src/domain/events/events.gateway.ts:135](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/api/src/domain/events/events.gateway.ts#L135) | Unresolved argument of socket.io#Server |
 | 211 | `SOCKETIO-001` | [apps/api/src/domain/events/events.gateway.ts:153](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/api/src/domain/events/events.gateway.ts#L153) | Unresolved argument of socket.io#Server |
 | 212 | `SOCKETIO-001` | [apps/api/src/domain/events/events.gateway.ts:173](https://github.com/1ih29c2002-max/ruknyio/blob/aaabe8288e704c42796926d59a477ed69ef8d8c6/apps/api/src/domain/events/events.gateway.ts#L173) | Unresolved argument of socket.io#Server |
@@ -522,7 +523,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/1ih29c2002-max/ruknyio.git

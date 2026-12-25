@@ -6,8 +6,8 @@ The scan reported no problems. 256 of the 691 checks stayed open.
 |---|---|
 | Project | [EskiMojo14/eskimojo](https://github.com/EskiMojo14/eskimojo) |
 | Commit | [`9258bb7`](https://github.com/EskiMojo14/eskimojo/tree/9258bb71786f344a3cd5b792d34ec24e33b80326) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 364 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 256 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 255 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **256** | |
 
 <details>
@@ -142,7 +143,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 100 | `TQ-ROUTER-005` | [test/browser/render.tsx:171](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/test/browser/render.tsx#L171) | Cannot verify @tanstack/react-router#RouterContextProvider router |
 | 101 | `TQ-ROUTER-007` | [src/shared/components/buttons/link-button/index.tsx:47](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/src/shared/components/buttons/link-button/index.tsx#L47) | Unresolved argument of @tanstack/react-router#createLink |
 | 102 | `TQ-ROUTER-007` | [src/shared/components/buttons/link-icon-button/index.tsx:49](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/src/shared/components/buttons/link-icon-button/index.tsx#L49) | Unresolved argument of @tanstack/react-router#createLink |
-| 103 | `TQ-ROUTER-008` | [src/routes/music.{-$breakdown}.{-$type}.tsx:73](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/src/routes/music.%7B-%24breakdown%7D.%7B-%24type%7D.tsx#L73) | Unresolved argument of @tanstack/react-router#redirect |
+| 103 | `TQ-ROUTER-008` | [src/routes/music.{-$breakdown}.{-$type}.tsx:73](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/src/routes/music.%7B-%24breakdown%7D.%7B-%24type%7D.tsx#L73) | A condition decides whether @tanstack/react-router#redirect runs |
 | 104 | `TQ-ROUTER-013` | [src/routes/projects/-mdx.ts:7](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/src/routes/projects/-mdx.ts#L7) | Unresolved argument of @tanstack/react-router#lazyRouteComponent |
 | 105 | `TQ-ROUTER-017` | [src/shared/components/sidebar/index.tsx:77](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/src/shared/components/sidebar/index.tsx#L77) | Cannot verify @tanstack/react-router#Link preload |
 | 106 | `VALIBOT-006` | [.storybook/preview.tsx:138](https://github.com/EskiMojo14/eskimojo/blob/9258bb71786f344a3cd5b792d34ec24e33b80326/.storybook/preview.tsx#L138) | Cannot verify valibot#parse ~run |
@@ -393,7 +394,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/EskiMojo14/eskimojo.git

@@ -1,12 +1,12 @@
 # Beziworld/pressa
 
-The scan reported 7 warnings. Nobody has reviewed the warnings yet.
+The scan reported 2 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [Beziworld/pressa](https://github.com/Beziworld/pressa), "A CMS built on Astro: themes, plugins, hooks, custom fields, media, menus and a full admin panel." |
 | Commit | [`2326600`](https://github.com/Beziworld/pressa/tree/2326600f634e83985f3b64ceb49ae5b019e729e2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 703 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 338 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 7 | Code Assist found that the code breaks the rule |
+| Failed | 2 | Code Assist found that the code breaks the rule |
 | Passed | 55 | The code follows the rule |
-| Open | 34 | The source does not show enough to decide, so nothing is reported |
+| Open | 39 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 242 | The rule does not concern this place or the installed version |
 | **Total** | **338** | |
 
@@ -28,44 +28,14 @@ Every check is listed in [Beziworld__pressa.csv](Beziworld__pressa.csv). Some ro
 
 ## Findings
 
-### 1. Warning: `PG-006`, 3 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 2. Warning: `MYSQL2-004`, 2 places
-
-| | |
-|---|---|
-| Rule | `MYSQL2-004` ([source](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31)) |
-| Severity | Warning |
-| Library | `mysql2` 3.27.0 |
-| Review | Not reviewed |
-
-**Problem.** mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.
-
-**Fix.** Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId().
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
-### 3. Warning: `GRAPHQL-016`, 1 place
+### 1. Warning: `GRAPHQL-016`, 1 place
 
 | | |
 |---|---|
 | Rule | `GRAPHQL-016` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** `maxTokens` is a deprecated alias of the `maxLexicalTokens` parser option (removed in v18); when both are set `maxLexicalTokens` wins, so the alias is dead weight.
 
@@ -78,14 +48,14 @@ Every check is listed in [Beziworld__pressa.csv](Beziworld__pressa.csv). Some ro
 
 </details>
 
-### 4. Warning: `GRAPHQL-027`, 1 place
+### 2. Warning: `GRAPHQL-027`, 1 place
 
 | | |
 |---|---|
 | Rule | `GRAPHQL-027` ([source](https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2315-L2332)) |
 | Severity | Warning |
 | Library | `graphql` 17.1.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The GraphQLScalarType config hooks `serialize`, `parseValue` and `parseLiteral` are deprecated in graphql 17 (removed in v18) in favour of the coercion-model names.
 
@@ -104,48 +74,54 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **34** | |
+| A value cannot be read with certainty | 33 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| **Total** | **39** | |
 
 <details>
-<summary>All 34 open checks</summary>
+<summary>All 39 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `GRAPHQL-021` | [src/core/graphql.ts:127](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/src/core/graphql.ts#L127) | Cannot verify graphql#execute schema, document |
 | 2 | `MYSQL2-002` | [tests/setup.ts:31](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L31) | Cannot verify mysql2/promise#default.createConnection ssl |
-| 3 | `MYSQL2-002` | [tests/upgrade.test.ts:36](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L36) | Cannot verify mysql2/promise#default.createConnection ssl |
+| 3 | `MYSQL2-002` | [tests/upgrade.test.ts:36](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L36) | A condition decides whether mysql2/promise#default.createConnection runs |
 | 4 | `MYSQL2-003` | [tests/setup.ts:31](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L31) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
-| 5 | `MYSQL2-003` | [tests/upgrade.test.ts:36](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L36) | Cannot verify mysql2/promise#default.createConnection maxPreparedStatements |
-| 6 | `MYSQL2-004` | [tests/upgrade.test.ts:37](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L37) | Unresolved argument of mysql2/promise#default.createConnection |
-| 7 | `MYSQL2-004` | [tests/upgrade.test.ts:38](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L38) | Unresolved argument of mysql2/promise#default.createConnection |
-| 8 | `MYSQL2-004` | [tests/upgrade.test.ts:39](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L39) | Unresolved argument of mysql2/promise#default.createConnection |
-| 9 | `MYSQL2-004` | [tests/upgrade.test.ts:40](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L40) | Unresolved argument of mysql2/promise#default.createConnection |
-| 10 | `NODEMAILER-003` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 11 | `NODEMAILER-004` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 12 | `NODEMAILER-007` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport pool |
-| 13 | `NODEMAILER-008` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 14 | `NODEMAILER-009` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport secure |
-| 15 | `NODEMAILER-010` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport tls |
-| 16 | `NODEMAILER-011` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
-| 17 | `NODEMAILER-011` | [src/core/mail.ts:15](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/src/core/mail.ts#L15) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
-| 18 | `PG-004` | [tests/setup.ts:22](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L22) | Unresolved condition argument of pg#default.Client |
-| 19 | `PG-004` | [tests/upgrade.test.ts:44](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L44) | Unresolved condition argument of pg#default.Client |
-| 20 | `PG-004` | [tests/upgrade.test.ts:45](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L45) | Unresolved condition argument of pg#default.Client |
-| 21 | `PG-004` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Unresolved condition argument of pg#default.Client |
-| 22 | `PG-006` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Unresolved argument of pg#default.Client |
-| 23 | `PG-008` | [tests/setup.ts:22](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L22) | Cannot verify pg#default.Client text |
-| 24 | `PG-008` | [tests/upgrade.test.ts:44](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L44) | Cannot verify pg#default.Client text |
-| 25 | `PG-008` | [tests/upgrade.test.ts:45](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L45) | Cannot verify pg#default.Client text |
-| 26 | `PG-008` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Cannot verify pg#default.Client text |
-| 27 | `PG-010` | [tests/setup.ts:22](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L22) | Unresolved condition argument of pg#default.Client |
-| 28 | `PG-010` | [tests/upgrade.test.ts:44](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L44) | Unresolved condition argument of pg#default.Client |
-| 29 | `PG-010` | [tests/upgrade.test.ts:45](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L45) | Unresolved condition argument of pg#default.Client |
-| 30 | `PG-010` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Unresolved condition argument of pg#default.Client |
-| 31 | `PG-011` | [tests/setup.ts:20](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L20) | Cannot verify pg#default.Client sslnegotiation |
-| 32 | `PG-011` | [tests/upgrade.test.ts:42](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L42) | Cannot verify pg#default.Client sslnegotiation |
-| 33 | `PG-011` | [tests/upgrade.test.ts:47](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L47) | Cannot verify pg#default.Client sslnegotiation |
-| 34 | `PG-014` | [tests/upgrade.test.ts:47](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L47) | Cannot verify pg#default.Client ssl |
+| 5 | `MYSQL2-003` | [tests/upgrade.test.ts:36](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L36) | A condition decides whether mysql2/promise#default.createConnection runs |
+| 6 | `MYSQL2-004` | [tests/setup.ts:35](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L35) | Unresolved argument of mysql2/promise#default.createConnection |
+| 7 | `MYSQL2-004` | [tests/setup.ts:36](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L36) | Unresolved argument of mysql2/promise#default.createConnection |
+| 8 | `MYSQL2-004` | [tests/upgrade.test.ts:37](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L37) | A condition decides whether mysql2/promise#default.createConnection runs |
+| 9 | `MYSQL2-004` | [tests/upgrade.test.ts:38](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L38) | A condition decides whether mysql2/promise#default.createConnection runs |
+| 10 | `MYSQL2-004` | [tests/upgrade.test.ts:39](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L39) | A condition decides whether mysql2/promise#default.createConnection runs |
+| 11 | `MYSQL2-004` | [tests/upgrade.test.ts:40](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L40) | A condition decides whether mysql2/promise#default.createConnection runs |
+| 12 | `NODEMAILER-003` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport SES.ses |
+| 13 | `NODEMAILER-004` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport SES.sesClient |
+| 14 | `NODEMAILER-007` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport pool |
+| 15 | `NODEMAILER-008` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
+| 16 | `NODEMAILER-009` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport secure |
+| 17 | `NODEMAILER-010` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport tls |
+| 18 | `NODEMAILER-011` | [plugins/smtp/plugin.ts:51](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/plugins/smtp/plugin.ts#L51) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
+| 19 | `NODEMAILER-011` | [src/core/mail.ts:15](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/src/core/mail.ts#L15) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
+| 20 | `PG-004` | [tests/setup.ts:22](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L22) | Unresolved condition argument of pg#default.Client |
+| 21 | `PG-004` | [tests/upgrade.test.ts:44](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L44) | Unresolved condition argument of pg#default.Client |
+| 22 | `PG-004` | [tests/upgrade.test.ts:45](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L45) | Unresolved condition argument of pg#default.Client |
+| 23 | `PG-004` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Unresolved condition argument of pg#default.Client |
+| 24 | `PG-006` | [tests/setup.ts:22](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L22) | Unresolved argument of pg#default.Client |
+| 25 | `PG-006` | [tests/upgrade.test.ts:44](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L44) | Unresolved argument of pg#default.Client |
+| 26 | `PG-006` | [tests/upgrade.test.ts:45](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L45) | Unresolved argument of pg#default.Client |
+| 27 | `PG-006` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Unresolved argument of pg#default.Client |
+| 28 | `PG-008` | [tests/setup.ts:22](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L22) | Cannot verify pg#default.Client text |
+| 29 | `PG-008` | [tests/upgrade.test.ts:44](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L44) | Cannot verify pg#default.Client text |
+| 30 | `PG-008` | [tests/upgrade.test.ts:45](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L45) | Cannot verify pg#default.Client text |
+| 31 | `PG-008` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Cannot verify pg#default.Client text |
+| 32 | `PG-010` | [tests/setup.ts:22](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L22) | Unresolved condition argument of pg#default.Client |
+| 33 | `PG-010` | [tests/upgrade.test.ts:44](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L44) | Unresolved condition argument of pg#default.Client |
+| 34 | `PG-010` | [tests/upgrade.test.ts:45](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L45) | Unresolved condition argument of pg#default.Client |
+| 35 | `PG-010` | [tests/upgrade.test.ts:49](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L49) | Unresolved condition argument of pg#default.Client |
+| 36 | `PG-011` | [tests/setup.ts:20](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/setup.ts#L20) | Cannot verify pg#default.Client sslnegotiation |
+| 37 | `PG-011` | [tests/upgrade.test.ts:42](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L42) | Cannot verify pg#default.Client sslnegotiation |
+| 38 | `PG-011` | [tests/upgrade.test.ts:47](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L47) | Cannot verify pg#default.Client sslnegotiation |
+| 39 | `PG-014` | [tests/upgrade.test.ts:47](https://github.com/Beziworld/pressa/blob/2326600f634e83985f3b64ceb49ae5b019e729e2/tests/upgrade.test.ts#L47) | Cannot verify pg#default.Client ssl |
 
 </details>
 
@@ -156,13 +132,13 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 237 |
-| `pg` | 8.23.1 | 3 | 19 | 17 | 2 |
-| `mysql2` | 3.27.0 | 2 | 13 | 8 | 0 |
+| `pg` | 8.23.1 | 0 | 19 | 20 | 2 |
+| `mysql2` | 3.27.0 | 0 | 13 | 10 | 0 |
 | `nodemailer` | 10.6.10 | 0 | 8 | 8 | 3 |
 | `graphql` | 17.1.0 | 2 | 10 | 1 | 0 |
 | `astro` | 7.5.3 | 0 | 5 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **7** | **55** | **34** | **242** |
+| **Total** | | **2** | **55** | **39** | **242** |
 
 <details>
 <summary>Results by rule (47 rules)</summary>
@@ -187,7 +163,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MYSQL2-001`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58) | 0 | 1 | 0 | 0 |
 | [`MYSQL2-002`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212) | 0 | 0 | 2 | 0 |
 | [`MYSQL2-003`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242) | 0 | 0 | 2 | 0 |
-| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 2 | 2 | 4 | 0 |
+| [`MYSQL2-004`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 2 | 6 | 0 |
 | [`MYSQL2-006`](https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31) | 0 | 10 | 0 | 0 |
 | [`NODEMAILER-001`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L176-L178) | 0 | 1 | 0 | 0 |
 | [`NODEMAILER-002`](https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111) | 0 | 2 | 0 | 0 |
@@ -202,7 +178,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 4 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 4 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 3 | 0 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 4 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 4 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 4 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 4 | 0 |
@@ -234,7 +210,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Beziworld/pressa.git

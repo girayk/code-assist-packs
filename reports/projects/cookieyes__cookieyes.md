@@ -6,8 +6,8 @@ The scan reported no problems. 242 of the 3,700 checks stayed open.
 |---|---|
 | Project | [cookieyes/cookieyes](https://github.com/cookieyes/cookieyes), "CookieYes Consent SDK — open-source, developer-first cookie consent for the web (Turborepo + pnpm workspaces)" |
 | Commit | [`201dbae`](https://github.com/cookieyes/cookieyes/tree/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,113 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,10 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 113 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 34 | Another function builds it. |
+| A value cannot be read with certainty | 53 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A configuration value cannot be read | 24 | For example, a function builds the configuration. |
+| An export or result cannot be read | 17 | Another function builds it. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 14 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
 | **Total** | **242** | |
 
@@ -217,43 +218,43 @@ The scan also recorded these project-wide gaps:
 | 156 | `NEXT-RSC-001` | [apps/web/src/lib/source.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/lib/source.ts#L1) | - |
 | 157 | `NEXT-RSC-001` | [apps/web/src/lib/unlisted-pages.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/lib/unlisted-pages.ts#L1) | - |
 | 158 | `NEXT-RSC-001` | [apps/web/src/proxy.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/proxy.ts#L1) | - |
-| 159 | `NEXT-RUNTIME-002` | [apps/web/src/app/.well-known/agent-skills/\[skill\]/SKILL.md/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/.well-known/agent-skills/%5Bskill%5D/SKILL.md/route.ts#L1) | Unresolved file contract |
-| 160 | `NEXT-RUNTIME-002` | [apps/web/src/app/.well-known/agent-skills/index.json/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/.well-known/agent-skills/index.json/route.ts#L1) | Unresolved file contract |
-| 161 | `NEXT-RUNTIME-002` | [apps/web/src/app/.well-known/ai-catalog.json/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/.well-known/ai-catalog.json/route.ts#L1) | Unresolved file contract |
-| 162 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/\[...unmatched\]/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/%5B...unmatched%5D/route.ts#L1) | Unresolved file contract |
-| 163 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/csp-report/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/csp-report/route.ts#L1) | Unresolved file contract |
-| 164 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/md/\[\[...slug\]\]/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/md/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved file contract |
-| 165 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/page-md/\[page\]/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/page-md/%5Bpage%5D/route.ts#L1) | Unresolved file contract |
-| 166 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/search/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/search/route.ts#L1) | Unresolved file contract |
-| 167 | `NEXT-RUNTIME-002` | [apps/web/src/app/asset-404/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/asset-404/route.ts#L1) | Unresolved file contract |
-| 168 | `NEXT-RUNTIME-002` | [apps/web/src/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 169 | `NEXT-RUNTIME-002` | [apps/web/src/app/docs/layout.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/docs/layout.tsx#L1) | Unresolved file contract |
-| 170 | `NEXT-RUNTIME-002` | [apps/web/src/app/layout.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/layout.tsx#L1) | Unresolved file contract |
-| 171 | `NEXT-RUNTIME-002` | [apps/web/src/app/llms.txt/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/llms.txt/route.ts#L1) | Unresolved file contract |
-| 172 | `NEXT-RUNTIME-002` | [apps/web/src/app/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/page.tsx#L1) | Unresolved file contract |
-| 173 | `NEXT-RUNTIME-002` | [apps/web/src/app/playground/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/playground/page.tsx#L1) | Unresolved file contract |
-| 174 | `NEXT-RUNTIME-002` | [apps/web/src/app/playground/preview/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/playground/preview/page.tsx#L1) | Unresolved file contract |
-| 175 | `NEXT-RUNTIME-002` | [apps/web/src/app/robots.txt/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/robots.txt/route.ts#L1) | Unresolved file contract |
+| 159 | `NEXT-RUNTIME-002` | [apps/web/src/app/.well-known/agent-skills/\[skill\]/SKILL.md/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/.well-known/agent-skills/%5Bskill%5D/SKILL.md/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 160 | `NEXT-RUNTIME-002` | [apps/web/src/app/.well-known/agent-skills/index.json/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/.well-known/agent-skills/index.json/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 161 | `NEXT-RUNTIME-002` | [apps/web/src/app/.well-known/ai-catalog.json/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/.well-known/ai-catalog.json/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 162 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/\[...unmatched\]/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/%5B...unmatched%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 163 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/csp-report/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/csp-report/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 164 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/md/\[\[...slug\]\]/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/md/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 165 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/page-md/\[page\]/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/page-md/%5Bpage%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 166 | `NEXT-RUNTIME-002` | [apps/web/src/app/api/search/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/api/search/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 167 | `NEXT-RUNTIME-002` | [apps/web/src/app/asset-404/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/asset-404/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 168 | `NEXT-RUNTIME-002` | [apps/web/src/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 169 | `NEXT-RUNTIME-002` | [apps/web/src/app/docs/layout.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/docs/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 170 | `NEXT-RUNTIME-002` | [apps/web/src/app/layout.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 171 | `NEXT-RUNTIME-002` | [apps/web/src/app/llms.txt/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/llms.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 172 | `NEXT-RUNTIME-002` | [apps/web/src/app/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 173 | `NEXT-RUNTIME-002` | [apps/web/src/app/playground/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/playground/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 174 | `NEXT-RUNTIME-002` | [apps/web/src/app/playground/preview/page.tsx:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/playground/preview/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 175 | `NEXT-RUNTIME-002` | [apps/web/src/app/robots.txt/route.ts:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/app/robots.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
 | 176 | `NEXT-TARGET-001` | [apps/web/next.config.mjs:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/next.config.mjs#L1) | Unresolved configuration field target |
 | 177 | `NEXT-WORKSPACE-001` | [apps/web/next.config.mjs:1](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
-| 178 | `NUXT-011` | [sdk/nuxt/src/runtime/plugin.ts:37](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/nuxt/src/runtime/plugin.ts#L37) | Unresolved argument of nuxt/app#getRouteRules |
-| 179 | `PG-002` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | Unresolved argument of pg#default.Pool |
-| 180 | `PG-005` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | Unresolved argument of pg#default.Pool |
-| 181 | `PG-006` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | Unresolved argument of pg#default.Pool |
-| 182 | `PG-008` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | Cannot verify pg#default.Pool text |
-| 183 | `PG-010` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | Unresolved argument of pg#default.Pool |
-| 184 | `PG-019` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | Unresolved argument of pg#default.Pool |
-| 185 | `REACT-001` | [apps/web/src/lib/source.ts:47](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/lib/source.ts#L47) | Unresolved argument of react#createElement |
+| 178 | `NUXT-011` | [sdk/nuxt/src/runtime/plugin.ts:37](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/nuxt/src/runtime/plugin.ts#L37) | A condition decides whether nuxt/app#getRouteRules runs |
+| 179 | `PG-002` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | A condition decides whether pg#default.Pool runs |
+| 180 | `PG-005` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | A condition decides whether pg#default.Pool runs |
+| 181 | `PG-006` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | A condition decides whether pg#default.Pool runs |
+| 182 | `PG-008` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | A condition decides whether pg#default.Pool runs |
+| 183 | `PG-010` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | A condition decides whether pg#default.Pool runs |
+| 184 | `PG-019` | [sdk/backend/src/\_\_tests\_\_/engines.ts:98](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/backend/src/__tests__/engines.ts#L98) | A condition decides whether pg#default.Pool runs |
+| 185 | `REACT-001` | [apps/web/src/lib/source.ts:47](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/apps/web/src/lib/source.ts#L47) | A condition decides whether react#createElement runs |
 | 186 | `REACT-011` | [sdk/react/src/primitives/OptOut.tsx:73](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/primitives/OptOut.tsx#L73) | Unresolved argument of react#useReducer |
 | 187 | `REACT-013` | [sdk/devtools/src/hooks/useLanguageOverride.ts:29](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/devtools/src/hooks/useLanguageOverride.ts#L29) | Unresolved argument of react#useSyncExternalStore |
 | 188 | `REACT-013` | [sdk/react/src/hooks/useConsent.ts:17](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/hooks/useConsent.ts#L17) | Unresolved argument of react#useSyncExternalStore |
 | 189 | `REACT-013` | [sdk/react/src/hooks/useLanguage.ts:35](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/hooks/useLanguage.ts#L35) | Unresolved argument of react#useSyncExternalStore |
 | 190 | `REACT-013` | [sdk/react/src/hooks/useRuntimeSelector.ts:13](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/hooks/useRuntimeSelector.ts#L13) | Unresolved argument of react#useSyncExternalStore |
 | 191 | `REACT-013` | [sdk/react/src/hooks/useTranslations.ts:15](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/hooks/useTranslations.ts#L15) | Unresolved argument of react#useSyncExternalStore |
-| 192 | `REACT-016` | [sdk/react/src/context/CookieYesProvider.tsx:168](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/context/CookieYesProvider.tsx#L168) | Unresolved argument of react#useEffect |
-| 193 | `REACT-018` | [sdk/react/src/context/CookieYesProvider.tsx:168](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/context/CookieYesProvider.tsx#L168) | Unresolved argument of react#useEffect |
-| 194 | `REACT-DOM-003` | [sdk/react/src/controls/RecallButton.tsx:50](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/controls/RecallButton.tsx#L50) | Unresolved argument of react-dom#createPortal |
-| 195 | `REACT-DOM-003` | [sdk/react/src/primitives/Banner.tsx:86](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/primitives/Banner.tsx#L86) | Unresolved argument of react-dom#createPortal |
+| 192 | `REACT-016` | [sdk/react/src/context/CookieYesProvider.tsx:168](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/context/CookieYesProvider.tsx#L168) | A condition decides whether react#useEffect runs |
+| 193 | `REACT-018` | [sdk/react/src/context/CookieYesProvider.tsx:168](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/context/CookieYesProvider.tsx#L168) | A condition decides whether react#useEffect runs |
+| 194 | `REACT-DOM-003` | [sdk/react/src/controls/RecallButton.tsx:50](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/controls/RecallButton.tsx#L50) | A condition decides whether react-dom#createPortal runs |
+| 195 | `REACT-DOM-003` | [sdk/react/src/primitives/Banner.tsx:86](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/react/src/primitives/Banner.tsx#L86) | A condition decides whether react-dom#createPortal runs |
 | 196 | `SVELTE-006` | [sdk/svelte/src/\_\_tests\_\_/driver.ts:48](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/driver.ts#L48) | Cannot verify svelte#mount target, anchor, renderer |
 | 197 | `SVELTE-006` | [sdk/svelte/src/\_\_tests\_\_/google-maps-embed.browser.test.ts:47](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/google-maps-embed.browser.test.ts#L47) | Cannot verify svelte#mount target, anchor, renderer |
 | 198 | `SVELTE-006` | [sdk/svelte/src/\_\_tests\_\_/youtube-embed.browser.test.ts:46](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/youtube-embed.browser.test.ts#L46) | Cannot verify svelte#mount target, anchor, renderer |
@@ -262,9 +263,9 @@ The scan also recorded these project-wide gaps:
 | 201 | `SVELTE-007` | [sdk/svelte/src/\_\_tests\_\_/YouTubeEmbed.test.ts:183](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/YouTubeEmbed.test.ts#L183) | Cannot verify svelte#hydrate target |
 | 202 | `SVELTE-007` | [sdk/svelte/src/\_\_tests\_\_/first-paint.browser.test.ts:55](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/first-paint.browser.test.ts#L55) | Cannot verify svelte#hydrate target |
 | 203 | `SVELTE-007` | [sdk/svelte/src/\_\_tests\_\_/hydration.test.ts:70](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/hydration.test.ts#L70) | Cannot verify svelte#hydrate target |
-| 204 | `SVELTE-008` | [sdk/svelte/src/\_\_tests\_\_/driver.ts:53](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/driver.ts#L53) | Unresolved argument of svelte#unmount |
-| 205 | `SVELTE-008` | [sdk/svelte/src/\_\_tests\_\_/google-maps-embed.browser.test.ts:59](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/google-maps-embed.browser.test.ts#L59) | Unresolved argument of svelte#unmount |
-| 206 | `SVELTE-008` | [sdk/svelte/src/\_\_tests\_\_/youtube-embed.browser.test.ts:58](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/youtube-embed.browser.test.ts#L58) | Unresolved argument of svelte#unmount |
+| 204 | `SVELTE-008` | [sdk/svelte/src/\_\_tests\_\_/driver.ts:53](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/driver.ts#L53) | A condition decides whether svelte#unmount runs |
+| 205 | `SVELTE-008` | [sdk/svelte/src/\_\_tests\_\_/google-maps-embed.browser.test.ts:59](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/google-maps-embed.browser.test.ts#L59) | A condition decides whether svelte#unmount runs |
+| 206 | `SVELTE-008` | [sdk/svelte/src/\_\_tests\_\_/youtube-embed.browser.test.ts:58](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/svelte/src/__tests__/youtube-embed.browser.test.ts#L58) | A condition decides whether svelte#unmount runs |
 | 207 | `TQ-ROUTER-004` | [sdk/tanstackstart/test/fixtures/basic/src/router.tsx:7](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/tanstackstart/test/fixtures/basic/src/router.tsx#L7) | Cannot verify @tanstack/react-router#createRouter routeTree |
 | 208 | `VUE-005` | [sdk/vue/src/\_\_tests\_\_/CookieYesProvider.test.ts:133](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/vue/src/__tests__/CookieYesProvider.test.ts#L133) | Unresolved argument of vue#createApp |
 | 209 | `VUE-005` | [sdk/vue/src/\_\_tests\_\_/CookieYesProvider.test.ts:134](https://github.com/cookieyes/cookieyes/blob/201dbae46f448c0d9ed68af8f530a3d2c0af4ab1/sdk/vue/src/__tests__/CookieYesProvider.test.ts#L134) | Unresolved argument of vue#createApp |
@@ -464,7 +465,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cookieyes/cookieyes.git

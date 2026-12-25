@@ -6,8 +6,8 @@ The scan reported no problems. 47 of the 1,353 checks stayed open.
 |---|---|
 | Project | [BarberoPablo/Staybnb](https://github.com/BarberoPablo/Staybnb) |
 | Commit | [`ce02ded`](https://github.com/BarberoPablo/Staybnb/tree/ce02ded60fd905b0a28e51607a0f1a87e097b001) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 212 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,9 +33,10 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 24 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The code may not run | 7 | It depends on a condition that the source does not settle. |
 | An export or result cannot be read | 3 | Another function builds it. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **47** | |
 
 <details>
@@ -44,8 +45,8 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/components/Booking/bookingFormUtils.tsx:61](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/components/Booking/bookingFormUtils.tsx#L61) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-012` | [src/lib/utils.ts:100](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/lib/utils.ts#L100) | Cannot verify date-fns#eachDayOfInterval start, end |
-| 3 | `DATEFNS-012` | [src/lib/utils.ts:101](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/lib/utils.ts#L101) | Cannot verify date-fns#eachDayOfInterval start, end |
+| 2 | `DATEFNS-012` | [src/lib/utils.ts:100](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/lib/utils.ts#L100) | A condition decides whether date-fns#eachDayOfInterval runs |
+| 3 | `DATEFNS-012` | [src/lib/utils.ts:101](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/lib/utils.ts#L101) | A condition decides whether date-fns#eachDayOfInterval runs |
 | 4 | `NEXT-ACTION-001` | [src/app/(hosting)/hosting/create/components/MapLocation.tsx:19](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/app/%28hosting%29/hosting/create/components/MapLocation.tsx#L19) | Conditional module reachability |
 | 5 | `NEXT-ACTION-001` | [src/app/(site)/search/components/ListingsMap.tsx:29](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/app/%28site%29/search/components/ListingsMap.tsx#L29) | Conditional module reachability |
 | 6 | `NEXT-ACTION-001` | [src/app/(site)/search/components/MapEventsHandler.ts:14](https://github.com/BarberoPablo/Staybnb/blob/ce02ded60fd905b0a28e51607a0f1a87e097b001/src/app/%28site%29/search/components/MapEventsHandler.ts#L14) | Conditional module reachability |
@@ -197,7 +198,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BarberoPablo/Staybnb.git

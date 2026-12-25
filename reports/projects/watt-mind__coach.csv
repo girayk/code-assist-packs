@@ -99,15 +99,15 @@ ai,AI-SDK-008,Passed,server/utils/ai-tools/workouts.ts,661,
 ai,AI-SDK-008,Passed,server/utils/mcp/mcp-only-tools.ts,6,
 ai,AI-SDK-009,Passed,server/api/chat/transcribe.post.ts,73,
 ai,AI-SDK-009,Passed,server/api/integrations/telegram/webhook.post.ts,231,
-ai,AI-SDK-009,Open,server/api/integrations/telegram/webhook.post.ts,264,"Cannot verify ai#generateText prompt, messages"
+ai,AI-SDK-009,Open,server/api/integrations/telegram/webhook.post.ts,264,A condition decides whether ai#generateText runs
 ai,AI-SDK-009,Passed,server/api/nutrition/estimate-photo.post.ts,129,
 ai,AI-SDK-009,Passed,server/utils/chat/memory-extraction.ts,96,
 ai,AI-SDK-009,Passed,server/utils/chat/skills.ts,1339,
 ai,AI-SDK-009,Passed,server/utils/chat/turn-executor.ts,1556,
 ai,AI-SDK-009,Passed,server/utils/gemini.ts,846,
 ai,AI-SDK-009,Passed,server/utils/gemini.ts,962,
-ai,AI-SDK-009,Open,trigger/summarize-chat.ts,117,"Cannot verify ai#generateText prompt, messages"
-ai,AI-SDK-009,Open,trigger/summarize-chat.ts,158,"Cannot verify ai#generateText prompt, messages"
+ai,AI-SDK-009,Open,trigger/summarize-chat.ts,117,A condition decides whether ai#generateText runs
+ai,AI-SDK-009,Open,trigger/summarize-chat.ts,158,A condition decides whether ai#generateText runs
 bullmq,BULLMQ-001,Not applicable,package.json,1,
 bullmq,BULLMQ-002,Not applicable,server/utils/queue.ts,90,
 bullmq,BULLMQ-002,Not applicable,server/utils/queue.ts,102,
@@ -117,7 +117,7 @@ bullmq,BULLMQ-003,Not applicable,cli/worker/start.ts,464,
 bullmq,BULLMQ-003,Not applicable,cli/worker/start.ts,1028,
 bullmq,BULLMQ-003,Not applicable,cli/worker/start.ts,1062,
 bullmq,BULLMQ-003,Not applicable,cli/worker/start.ts,1106,
-date-fns,DATEFNS-008,Open,cli/debug/form.ts,433,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,cli/debug/form.ts,433,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,cli/debug/ultrahuman-ingest.ts,68,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Open,cli/debug/ultrahuman-ingest.ts,68,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Passed,cli/debug/ultrahuman-ingest.ts,76,
@@ -136,7 +136,7 @@ date-fns,DATEFNS-008,Passed,cli/users/stats.ts,76,
 date-fns,DATEFNS-008,Passed,server/api/coaching/overview.get.ts,95,
 date-fns,DATEFNS-008,Passed,server/api/coaching/overview.get.ts,165,
 date-fns,DATEFNS-008,Passed,server/utils/efficiency-trends.ts,28,
-date-fns,DATEFNS-008,Open,server/utils/services/nutritionPlanService.ts,29,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,server/utils/services/nutritionPlanService.ts,29,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Open,server/utils/services/nutritionPlanService.ts,39,Unresolved argument of date-fns#format
 date-fns,DATEFNS-010,Open,server/utils/date.ts,337,Unresolved argument of date-fns#addDays
 date-fns,DATEFNS-010,Passed,server/utils/services/nutritionPlanService.ts,109,
@@ -572,15 +572,15 @@ pg,PG-022,Passed,scripts/test-recent-intervals.js,133,
 playwright,PLAYWRIGHT-001,Passed,package.json,1,
 playwright,PLAYWRIGHT-005,Passed,scripts/capture-doc-screenshots.mjs,102,
 playwright,PLAYWRIGHT-005,Passed,scripts/capture-doc-screenshots.mjs,113,
-playwright,PLAYWRIGHT-005,Open,scripts/capture-doc-screenshots.mjs,139,Cannot verify playwright#chromium.launch.newContext.newPage waitUntil
+playwright,PLAYWRIGHT-005,Open,scripts/capture-doc-screenshots.mjs,139,A condition decides whether playwright#chromium.launch.newContext.newPage runs
 playwright,PLAYWRIGHT-005,Passed,scripts/capture-doc-screenshots.mjs,163,
-playwright,PLAYWRIGHT-005,Open,scripts/capture-doc-screenshots.mjs,168,Cannot verify playwright#chromium.launch.newContext.newPage waitUntil
+playwright,PLAYWRIGHT-005,Open,scripts/capture-doc-screenshots.mjs,168,A condition decides whether playwright#chromium.launch.newContext.newPage runs
 playwright,PLAYWRIGHT-007,Passed,scripts/capture-doc-screenshots.mjs,94,
 playwright,PLAYWRIGHT-008,Passed,scripts/capture-doc-screenshots.mjs,94,
 playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,95,
 playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,100,
 playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
-@prisma/client,PRISMA-004,Open,cli/backfill/max-watts.ts,57,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-004,Open,cli/backfill/max-watts.ts,57,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-004,Passed,cli/backfill/power-summary-from-streams.ts,152,
 @prisma/client,PRISMA-004,Passed,cli/backfill/power-summary-from-streams.ts,163,
 @prisma/client,PRISMA-004,Passed,cli/backfill/power-summary-from-streams.ts,219,
@@ -606,14 +606,19 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-005,Passed,scripts/apply-schema-fix.ts,52,
 @prisma/client,PRISMA-005,Passed,scripts/comprehensive-schema-fix.ts,553,
 @prisma/client,PRISMA-005,Passed,scripts/comprehensive-schema-fix.ts,574,
-@prisma/client,PRISMA-005,Open,scripts/comprehensive-schema-fix.ts,624,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-005,Open,scripts/comprehensive-schema-fix.ts,624,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-005,Passed,scripts/debug-insert-sql-fixed.ts,17,
 @prisma/client,PRISMA-005,Passed,scripts/debug-insert-sql-fixed.ts,25,
 @prisma/client,PRISMA-005,Passed,scripts/debug-insert-sql.ts,17,
 @prisma/client,PRISMA-005,Passed,scripts/debug-insert-sql.ts,25,
 @prisma/client,PRISMA-006,Passed,package.json,1,
-@prisma/client,PRISMA-009,Open,cli/backfill/max-watts.ts,57,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Open,cli/backfill/max-watts.ts,57,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-009,Open,cli/backfill/power-summary-from-streams.ts,152,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Open,cli/backfill/power-summary-from-streams.ts,163,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Open,cli/backfill/power-summary-from-streams.ts,219,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-009,Open,cli/db/sql.ts,27,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Open,scripts/diagnose-migration.ts,17,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-009,Open,scripts/diagnose-migration.ts,39,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-009,Passed,scripts/inspect-indexes.ts,13,
 @prisma/client,PRISMA-009,Passed,scripts/inspect-user-table.ts,13,
 @prisma/client,PRISMA-010,Passed,scripts/apply-schema-fix.ts,15,
@@ -625,7 +630,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-010,Passed,scripts/apply-schema-fix.ts,52,
 @prisma/client,PRISMA-010,Passed,scripts/comprehensive-schema-fix.ts,553,
 @prisma/client,PRISMA-010,Passed,scripts/comprehensive-schema-fix.ts,574,
-@prisma/client,PRISMA-010,Open,scripts/comprehensive-schema-fix.ts,624,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-010,Open,scripts/comprehensive-schema-fix.ts,624,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-010,Passed,scripts/debug-insert-sql-fixed.ts,17,
 @prisma/client,PRISMA-010,Passed,scripts/debug-insert-sql-fixed.ts,25,
 @prisma/client,PRISMA-010,Passed,scripts/debug-insert-sql.ts,17,
@@ -728,7 +733,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-011,Passed,cli/nutrition/day-log.ts,80,
 @prisma/client,PRISMA-011,Passed,cli/nutrition/inspect.ts,31,
 @prisma/client,PRISMA-011,Passed,cli/nutrition/metabolic.ts,42,
-@prisma/client,PRISMA-011,Open,cli/nutrition/replay-model.ts,72,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-011,Open,cli/nutrition/replay-model.ts,72,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-011,Passed,cli/nutrition/review-glycogen.ts,95,
 @prisma/client,PRISMA-011,Passed,cli/nutrition/search.ts,32,
 @prisma/client,PRISMA-011,Passed,cli/oauth/create-cursor-mcp-app.ts,24,
@@ -889,7 +894,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-012,Passed,cli/nutrition/day-log.ts,80,
 @prisma/client,PRISMA-012,Passed,cli/nutrition/inspect.ts,31,
 @prisma/client,PRISMA-012,Passed,cli/nutrition/metabolic.ts,42,
-@prisma/client,PRISMA-012,Open,cli/nutrition/replay-model.ts,72,"Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources"
+@prisma/client,PRISMA-012,Open,cli/nutrition/replay-model.ts,72,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-012,Passed,cli/nutrition/review-glycogen.ts,95,
 @prisma/client,PRISMA-012,Passed,cli/nutrition/search.ts,32,
 @prisma/client,PRISMA-012,Passed,cli/oauth/create-cursor-mcp-app.ts,24,
@@ -1081,7 +1086,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-015,Passed,cli/nutrition/day-log.ts,80,
 @prisma/client,PRISMA-015,Passed,cli/nutrition/inspect.ts,31,
 @prisma/client,PRISMA-015,Passed,cli/nutrition/metabolic.ts,42,
-@prisma/client,PRISMA-015,Open,cli/nutrition/replay-model.ts,72,"Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal"
+@prisma/client,PRISMA-015,Open,cli/nutrition/replay-model.ts,72,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-015,Passed,cli/nutrition/review-glycogen.ts,95,
 @prisma/client,PRISMA-015,Passed,cli/nutrition/search.ts,32,
 @prisma/client,PRISMA-015,Passed,cli/oauth/create-cursor-mcp-app.ts,24,
@@ -1242,7 +1247,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-016,Passed,cli/nutrition/day-log.ts,80,
 @prisma/client,PRISMA-016,Passed,cli/nutrition/inspect.ts,31,
 @prisma/client,PRISMA-016,Passed,cli/nutrition/metabolic.ts,42,
-@prisma/client,PRISMA-016,Open,cli/nutrition/replay-model.ts,72,Cannot verify @prisma/client#PrismaClient comments
+@prisma/client,PRISMA-016,Open,cli/nutrition/replay-model.ts,72,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-016,Passed,cli/nutrition/review-glycogen.ts,95,
 @prisma/client,PRISMA-016,Passed,cli/nutrition/search.ts,32,
 @prisma/client,PRISMA-016,Passed,cli/oauth/create-cursor-mcp-app.ts,24,
@@ -1403,7 +1408,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-017,Passed,cli/nutrition/day-log.ts,80,
 @prisma/client,PRISMA-017,Passed,cli/nutrition/inspect.ts,31,
 @prisma/client,PRISMA-017,Passed,cli/nutrition/metabolic.ts,42,
-@prisma/client,PRISMA-017,Open,cli/nutrition/replay-model.ts,72,Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize
+@prisma/client,PRISMA-017,Open,cli/nutrition/replay-model.ts,72,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-017,Passed,cli/nutrition/review-glycogen.ts,95,
 @prisma/client,PRISMA-017,Passed,cli/nutrition/search.ts,32,
 @prisma/client,PRISMA-017,Passed,cli/oauth/create-cursor-mcp-app.ts,24,
@@ -1564,7 +1569,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-018,Passed,cli/nutrition/day-log.ts,80,
 @prisma/client,PRISMA-018,Passed,cli/nutrition/inspect.ts,31,
 @prisma/client,PRISMA-018,Passed,cli/nutrition/metabolic.ts,42,
-@prisma/client,PRISMA-018,Open,cli/nutrition/replay-model.ts,72,Cannot verify @prisma/client#PrismaClient accelerateUrl
+@prisma/client,PRISMA-018,Open,cli/nutrition/replay-model.ts,72,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-018,Passed,cli/nutrition/review-glycogen.ts,95,
 @prisma/client,PRISMA-018,Passed,cli/nutrition/search.ts,32,
 @prisma/client,PRISMA-018,Passed,cli/oauth/create-cursor-mcp-app.ts,24,
@@ -1725,7 +1730,7 @@ playwright,PLAYWRIGHT-009,Passed,scripts/capture-doc-screenshots.mjs,210,
 @prisma/client,PRISMA-019,Passed,cli/nutrition/day-log.ts,80,
 @prisma/client,PRISMA-019,Passed,cli/nutrition/inspect.ts,31,
 @prisma/client,PRISMA-019,Passed,cli/nutrition/metabolic.ts,42,
-@prisma/client,PRISMA-019,Open,cli/nutrition/replay-model.ts,72,Cannot verify @prisma/client#PrismaClient omit
+@prisma/client,PRISMA-019,Open,cli/nutrition/replay-model.ts,72,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-019,Passed,cli/nutrition/review-glycogen.ts,95,
 @prisma/client,PRISMA-019,Passed,cli/nutrition/search.ts,32,
 @prisma/client,PRISMA-019,Passed,cli/oauth/create-cursor-mcp-app.ts,24,
@@ -2928,7 +2933,7 @@ vue,VUE-008,Passed,app/composables/usePlanArchitect.ts,106,
 vue,VUE-008,Passed,app/composables/usePlanArchitect.ts,588,
 vue,VUE-008,Passed,app/composables/usePlannedWorkoutNeighbors.ts,40,
 vue,VUE-008,Passed,app/composables/useTriggerRun.ts,128,
-vue,VUE-008,Open,app/composables/useUserRuns.ts,266,Unresolved argument of vue#watch
+vue,VUE-008,Open,app/composables/useUserRuns.ts,266,A condition decides whether vue#watch runs
 vue,VUE-008,Passed,app/composables/useUserRuns.ts,377,
 vue,VUE-008,Passed,app/composables/useUserRuns.ts,417,
 vue,VUE-009,Passed,app/composables/usePlanArchitect.ts,54,
@@ -2986,11 +2991,6 @@ zod,ZOD-056,Passed,server/api/nutrition/plan/meal.post.ts,54,
 zod,ZOD-056,Passed,server/api/nutrition/simulate-impact.post.ts,8,
 zod,ZOD-056,Passed,server/api/nutrition/simulate-impact.post.ts,14,
 zod,ZOD-056,Passed,server/api/nutrition/simulate-impact.post.ts,22,
-@prisma/client,PRISMA-009,Failed,,,location withheld
-@prisma/client,PRISMA-009,Failed,,,location withheld
-@prisma/client,PRISMA-009,Failed,,,location withheld
-@prisma/client,PRISMA-009,Failed,,,location withheld
-@prisma/client,PRISMA-009,Failed,,,location withheld
 @prisma/client,PRISMA-009,Failed,,,location withheld
 @prisma/client,PRISMA-009,Failed,,,location withheld
 @prisma/client,PRISMA-009,Failed,,,location withheld

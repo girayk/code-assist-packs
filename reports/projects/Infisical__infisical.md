@@ -1,47 +1,30 @@
 # Infisical/infisical
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 3,049 of the 42,638 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Infisical/infisical](https://github.com/Infisical/infisical) |
 | Commit | [`3527a6a`](https://github.com/Infisical/infisical/tree/3527a6a8068b98ce836b10e8cc1aaa7084d54312) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 10,738 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 42,639 checks. A check is one rule applied to one place in the code.
+Code Assist made 42,638 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 10,221 | The code follows the rule |
-| Open | 3,048 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 29,369 | The rule does not concern this place or the installed version |
-| **Total** | **42,639** | |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 10,219 | The code follows the rule |
+| Open | 3,049 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 29,370 | The rule does not concern this place or the installed version |
+| **Total** | **42,638** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Infisical__infisical.csv.gz](Infisical__infisical.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.13.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -49,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 3,048 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **3,048** | |
+| A value cannot be read with certainty | 2,956 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 93 | It is added in a way that the source does not show completely. |
+| **Total** | **3,049** | |
 
-To see all 3,048 open checks, filter [Infisical__infisical.csv.gz](Infisical__infisical.csv.gz) by the outcome `Open`.
+To see all 3,049 open checks, filter [Infisical__infisical.csv.gz](Infisical__infisical.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -61,7 +45,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `zod` | 3.24.1, 3.25.76, 4.6.7 | 0 | 40 | 0 | 29,087 |
-| `@tanstack/react-query` | 5.62.7 | 0 | 4,479 | 2,690 | 0 |
+| `@tanstack/react-query` | 5.62.7 | 0 | 4,478 | 2,690 | 0 |
 | `react` | 19.1.4, 19.3.0 | 0 | 1,856 | 17 | 0 |
 | `vitest` | 3.2.7, 4.1.11, 5.1.2 | 0 | 1,537 | 0 | 54 |
 | `react-hook-form` | 7.56.3 | 0 | 696 | 66 | 0 |
@@ -73,11 +57,11 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 5.11.1 | 0 | 0 | 0 | 74 |
 | `@aws-sdk/client-s3` | 3.1143.0 | 0 | 16 | 21 | 1 |
 | `jose` | 6.1.3, 6.2.14 | 0 | 28 | 8 | 0 |
-| `pg` | 8.13.1 | 1 | 19 | 7 | 3 |
+| `pg` | 8.13.1 | 0 | 19 | 8 | 3 |
 | `mysql2` | 3.24.5 | 0 | 22 | 1 | 0 |
 | `nodemailer` | 10.2.1 | 0 | 12 | 7 | 3 |
 | `pino` | 8.17.2 | 0 | 0 | 0 | 22 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 6 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 2 |
 | `react-dom` | 19.1.4, 19.3.0 | 0 | 3 | 3 | 0 |
 | `@tanstack/react-table` | 8.21.3 | 0 | 0 | 0 | 5 |
 | `bullmq` | 5.81.5 | 0 | 0 | 0 | 5 |
@@ -87,7 +71,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `express` | 4.22.3 | 0 | 0 | 0 | 1 |
 | `zustand` | 5.0.2 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.1.18 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **10,221** | **3,048** | **29,369** |
+| **Total** | | **0** | **10,219** | **3,049** | **29,370** |
 
 <details>
 <summary>Results by rule (208 rules)</summary>
@@ -193,7 +177,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 3 | 0 | 0 |
 | [`PG-003`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74) | 0 | 1 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 2 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 1 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 1 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 1 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 3 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 1 | 2 | 0 |
@@ -245,7 +229,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 24 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 84 | 631 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 13 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 9 | 2 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 8 | 2 | 0 |
 | [`TQ-QUERY-010`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L23-L26) | 0 | 0 | 1 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 13 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 96 | 586 | 0 |
@@ -278,7 +262,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 145 | 0 | 4 |
@@ -320,7 +304,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Infisical/infisical.git

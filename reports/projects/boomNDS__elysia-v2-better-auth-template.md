@@ -1,26 +1,26 @@
 # boomNDS/elysia-v2-better-auth-template
 
-The scan reported no problems. 2 of the 88 checks stayed open.
+The scan reported no problems. 2 of the 84 checks stayed open.
 
 | | |
 |---|---|
 | Project | [boomNDS/elysia-v2-better-auth-template](https://github.com/boomNDS/elysia-v2-better-auth-template) |
 | Commit | [`decda6c`](https://github.com/boomNDS/elysia-v2-better-auth-template/tree/decda6c72e16926cb6d9aa2dc23d73f94ecfdf165a90e342e705379fc3599b3b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 65 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 88 checks. A check is one rule applied to one place in the code.
+Code Assist made 84 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 61 | The code follows the rule |
+| Passed | 57 | The code follows the rule |
 | Open | 2 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 25 | The rule does not concern this place or the installed version |
-| **Total** | **88** | |
+| **Total** | **84** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -51,15 +51,15 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `drizzle-orm` | 0.45.4 | 0 | 53 | 1 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 49 | 1 | 0 |
 | `elysia` | 2.0.0-rc.4 | 0 | 0 | 0 | 19 |
 | `pino` | 10.4.0 | 0 | 3 | 0 | 4 |
 | `better-auth` | 1.7.31 | 0 | 3 | 1 | 2 |
 | `pg-boss` | 12.43.0 | 0 | 2 | 0 | 0 |
-| **Total** | | **0** | **61** | **2** | **25** |
+| **Total** | | **0** | **57** | **2** | **25** |
 
 <details>
-<summary>Results by rule (20 rules)</summary>
+<summary>Results by rule (19 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -72,7 +72,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-007`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 2 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 31 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 4 | 1 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 4 | 0 | 0 |
 | [`ELYSIA-004`](https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664) | 0 | 0 | 0 | 19 |
 | [`PGBOSS-001`](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512) | 0 | 1 | 0 | 0 |
 | [`PGBOSS-003`](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/workers.md#L11-L16) | 0 | 1 | 0 | 0 |
@@ -100,7 +99,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/boomNDS/elysia-v2-better-auth-template.git

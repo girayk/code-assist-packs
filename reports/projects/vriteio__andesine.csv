@@ -60,16 +60,16 @@ date-fns,DATEFNS-008,Passed,apps/web/src/lib/primitives/format.ts,28,
 date-fns,DATEFNS-008,Passed,apps/web/src/pages/workspace/settings/billing/history-section/index.tsx,23,
 date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/settings/billing/usage-section/index.tsx,77,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Passed,apps/web/src/pages/workspace/settings/billing/usage-section/usage-chart.tsx,32,
-date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,31,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,31,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,38,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,47,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,47,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,31,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,31,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,38,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,47,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,apps/web/src/pages/workspace/version-history/groups.ts,47,A condition decides whether date-fns#format runs
 date-fns,DATEFNS-008,Passed,apps/web/src/pages/workspace/version-history/groups.ts,53,
 date-fns,DATEFNS-008,Passed,packages/private/components/src/primitives/date-picker.tsx,30,
 date-fns,DATEFNS-008,Passed,packages/private/components/src/primitives/date-picker.tsx,31,
 date-fns,DATEFNS-008,Passed,packages/private/components/src/primitives/date-picker.tsx,49,
-date-fns,DATEFNS-009,Open,packages/private/components/src/primitives/date-picker.tsx,33,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,packages/private/components/src/primitives/date-picker.tsx,33,A condition decides whether date-fns#parseISO runs
 date-fns,DATEFNS-015,Passed,apps/web/src/lib/primitives/format.ts,25,
 drizzle-orm,DRIZZLE-001,Passed,packages/private/server/src/database/asset-uploads.ts,18,
 drizzle-orm,DRIZZLE-001,Passed,packages/private/server/src/database/asset-uploads.ts,60,
@@ -151,9 +151,9 @@ drizzle-orm,DRIZZLE-001,Passed,packages/private/server/src/database/webhooks.ts,
 drizzle-orm,DRIZZLE-001,Passed,packages/private/server/src/database/webhooks.ts,133,
 drizzle-orm,DRIZZLE-001,Passed,packages/private/server/src/database/workspaces.ts,47,
 drizzle-orm,DRIZZLE-005,Open,apps/backend/src/lib/grants/index.ts,65,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,apps/backend/src/lib/policy/schema-migration.ts,58,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,apps/backend/src/lib/policy/schema-migration.ts,58,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-005,Open,apps/backend/src/lib/publishing/revert-structure.ts,133,Unresolved argument of drizzle-orm#sql.join
-drizzle-orm,DRIZZLE-005,Open,apps/backend/src/lib/versioning/property-filters.ts,26,Unresolved argument of drizzle-orm#sql.join
+drizzle-orm,DRIZZLE-005,Open,apps/backend/src/lib/versioning/property-filters.ts,26,A condition decides whether drizzle-orm#sql.join runs
 drizzle-orm,DRIZZLE-005,Open,apps/backend/src/services/collections/delete.ts,51,Unresolved argument of drizzle-orm#sql.join
 drizzle-orm,DRIZZLE-010,Passed,apps/backend/src/migrate.ts,15,
 drizzle-orm,DRIZZLE-010,Passed,packages/private/server/src/database/client.ts,15,
@@ -176,15 +176,15 @@ jose,JOSE-005,Open,apps/backend/src/lib/extensions/tokens.ts,30,Unresolved argum
 jose,JOSE-010,Open,apps/backend/src/lib/extensions/tokens.ts,47,Cannot verify jose#importJWK alg
 jose,JOSE-012,Passed,apps/backend/src/lib/extensions/tokens.ts,47,
 jose,JOSE-012,Passed,apps/backend/src/lib/extensions/tokens.ts,47,
-nodemailer,NODEMAILER-002,Open,apps/backend/src/lib/adapters/email/sender.ts,68,Unresolved argument of nodemailer#createTransport
-nodemailer,NODEMAILER-003,Open,apps/backend/src/lib/adapters/email/sender.ts,68,Cannot verify nodemailer#createTransport SES.ses
-nodemailer,NODEMAILER-004,Open,apps/backend/src/lib/adapters/email/sender.ts,68,Cannot verify nodemailer#createTransport SES.sesClient
+nodemailer,NODEMAILER-002,Open,apps/backend/src/lib/adapters/email/sender.ts,68,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-003,Open,apps/backend/src/lib/adapters/email/sender.ts,68,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-004,Open,apps/backend/src/lib/adapters/email/sender.ts,68,A condition decides whether nodemailer#createTransport runs
 nodemailer,NODEMAILER-005,Passed,apps/backend/src/lib/adapters/email/sender.ts,85,
-nodemailer,NODEMAILER-007,Open,apps/backend/src/lib/adapters/email/sender.ts,68,Cannot verify nodemailer#createTransport pool
-nodemailer,NODEMAILER-008,Open,apps/backend/src/lib/adapters/email/sender.ts,68,"Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES"
-nodemailer,NODEMAILER-009,Open,apps/backend/src/lib/adapters/email/sender.ts,68,Cannot verify nodemailer#createTransport secure
-nodemailer,NODEMAILER-010,Open,apps/backend/src/lib/adapters/email/sender.ts,68,Cannot verify nodemailer#createTransport tls
-nodemailer,NODEMAILER-011,Open,apps/backend/src/lib/adapters/email/sender.ts,85,"Cannot verify nodemailer#createTransport otp.code, otp.origin"
+nodemailer,NODEMAILER-007,Open,apps/backend/src/lib/adapters/email/sender.ts,68,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-008,Open,apps/backend/src/lib/adapters/email/sender.ts,68,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-009,Open,apps/backend/src/lib/adapters/email/sender.ts,68,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-010,Open,apps/backend/src/lib/adapters/email/sender.ts,68,A condition decides whether nodemailer#createTransport runs
+nodemailer,NODEMAILER-011,Open,apps/backend/src/lib/adapters/email/sender.ts,85,A condition decides whether nodemailer#createTransport runs
 openapi-fetch,OPENAPI-FETCH-005,Not applicable,packages/public/sdk/src/client.ts,121,
 openapi-fetch,OPENAPI-FETCH-006,Not applicable,packages/public/sdk/src/client.ts,121,
 openapi-fetch,OPENAPI-FETCH-007,Open,packages/public/sdk/src/client.ts,121,Cannot verify openapi-fetch#default querySerializer
@@ -348,8 +348,8 @@ redis,REDIS-010,Passed,apps/worker/src/index.ts,299,
 redis,REDIS-010,Passed,apps/worker/src/refresh-extension-registry.ts,15,
 redis,REDIS-010,Passed,apps/worker/src/refresh-extension-registry.ts,21,
 resend,RESEND-002,Passed,apps/backend/src/lib/adapters/email/sender.ts,34,
-resend,RESEND-004,Open,apps/backend/src/lib/adapters/email/sender.ts,26,Unresolved argument of resend#Resend
-resend,RESEND-005,Open,apps/backend/src/lib/adapters/email/sender.ts,34,Cannot verify resend#Resend idempotencyKey
+resend,RESEND-004,Open,apps/backend/src/lib/adapters/email/sender.ts,26,A condition decides whether resend#Resend runs
+resend,RESEND-005,Open,apps/backend/src/lib/adapters/email/sender.ts,34,A condition decides whether resend#Resend runs
 stripe,STRIPE-002,Not applicable,apps/backend/src/lib/adapters/stripe.ts,6,
 stripe,STRIPE-002,Not applicable,apps/usage-report/src/stripe/client.ts,6,
 stripe,STRIPE-003,Not applicable,apps/backend/src/lib/adapters/stripe.ts,6,
@@ -1173,7 +1173,7 @@ zod,ZOD-029,Passed,packages/private/contracts/src/extensions/components.ts,367,
 zod,ZOD-029,Passed,packages/private/contracts/src/extensions/components.ts,453,
 zod,ZOD-029,Passed,packages/private/contracts/src/extensions/configuration.ts,47,
 zod,ZOD-029,Passed,packages/private/contracts/src/extensions/configuration.ts,58,
-zod,ZOD-029,Open,packages/private/contracts/src/extensions/configuration.ts,144,Unresolved argument of zod#enum
+zod,ZOD-029,Open,packages/private/contracts/src/extensions/configuration.ts,144,A condition decides whether zod#enum runs
 zod,ZOD-029,Passed,packages/private/contracts/src/extensions/contributions.ts,140,
 zod,ZOD-029,Passed,packages/private/contracts/src/extensions/contributions.ts,170,
 zod,ZOD-029,Passed,packages/private/contracts/src/extensions/element-props.ts,29,
@@ -1463,7 +1463,7 @@ zod,ZOD-031,Passed,packages/private/contracts/src/extensions/components.ts,511,
 zod,ZOD-031,Passed,packages/private/contracts/src/extensions/configuration.ts,51,
 zod,ZOD-031,Passed,packages/private/contracts/src/extensions/configuration.ts,86,
 zod,ZOD-031,Passed,packages/private/contracts/src/extensions/configuration.ts,93,
-zod,ZOD-031,Open,packages/private/contracts/src/extensions/configuration.ts,134,Unresolved argument of zod#array
+zod,ZOD-031,Open,packages/private/contracts/src/extensions/configuration.ts,134,A condition decides whether zod#array runs
 zod,ZOD-031,Passed,packages/private/contracts/src/extensions/contributions.ts,51,
 zod,ZOD-031,Passed,packages/private/contracts/src/extensions/contributions.ts,57,
 zod,ZOD-031,Passed,packages/private/contracts/src/extensions/contributions.ts,93,

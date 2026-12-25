@@ -6,8 +6,8 @@ The scan reported no problems. 47 of the 1,105 checks stayed open.
 |---|---|
 | Project | [simonstaton/AgentManager](https://github.com/simonstaton/AgentManager), "Conduct autonomous agents at scale safely" |
 | Commit | [`21b4a08`](https://github.com/simonstaton/AgentManager/tree/21b4a08141742cce784e44c7c09b84fcf74bb335) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 237 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 33 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A configuration value cannot be read | 1 | For example, a function builds the configuration. |
 | **Total** | **47** | |
 
@@ -44,40 +45,40 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `EXPRESS-005` | [server.ts:85](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/server.ts#L85) | Unresolved condition argument of express#default |
 | 2 | `EXPRESS-005` | [server.ts:226](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/server.ts#L226) | Unresolved condition argument of express#default |
 | 3 | `EXPRESS-005` | [src/routes/hook-config.test.ts:64](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/hook-config.test.ts#L64) | Unresolved condition argument of express#default |
-| 4 | `EXPRESS-007` | [src/routes/agents.ts:83](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/agents.ts#L83) | Unresolved argument of express#default.Router |
+| 4 | `EXPRESS-007` | [src/routes/agents.ts:83](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/agents.ts#L83) | A condition decides whether express#default.Router runs |
 | 5 | `EXPRESS-007` | [src/routes/agents.ts:185](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/agents.ts#L185) | Unresolved argument of express#default.Router |
-| 6 | `EXPRESS-007` | [src/routes/agents.ts:365](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/agents.ts#L365) | Unresolved argument of express#default.Router |
-| 7 | `EXPRESS-007` | [src/routes/config.ts:306](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/config.ts#L306) | Unresolved argument of express#default.Router |
-| 8 | `EXPRESS-007` | [src/routes/config.ts:401](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/config.ts#L401) | Unresolved argument of express#default.Router |
-| 9 | `EXPRESS-007` | [src/routes/config.ts:444](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/config.ts#L444) | Unresolved argument of express#default.Router |
-| 10 | `EXPRESS-007` | [src/routes/linear-workflows.ts:105](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/linear-workflows.ts#L105) | Unresolved argument of express#default.Router |
-| 11 | `EXPRESS-007` | [src/routes/linear-workflows.ts:177](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/linear-workflows.ts#L177) | Unresolved argument of express#default.Router |
-| 12 | `EXPRESS-007` | [src/routes/linear-workflows.ts:204](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/linear-workflows.ts#L204) | Unresolved argument of express#default.Router |
-| 13 | `EXPRESS-007` | [src/routes/mcp.ts:106](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L106) | Unresolved argument of express#default.Router |
-| 14 | `EXPRESS-007` | [src/routes/mcp.ts:112](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L112) | Unresolved argument of express#default.Router |
-| 15 | `EXPRESS-007` | [src/routes/mcp.ts:251](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L251) | Unresolved argument of express#default.Router |
-| 16 | `EXPRESS-007` | [src/routes/mcp.ts:290](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L290) | Unresolved argument of express#default.Router |
-| 17 | `EXPRESS-007` | [src/routes/merge-gate.ts:290](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/merge-gate.ts#L290) | Unresolved argument of express#default.Router |
-| 18 | `EXPRESS-007` | [src/routes/messages.ts:33](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/messages.ts#L33) | Unresolved argument of express#default.Router |
-| 19 | `EXPRESS-007` | [src/routes/messages.ts:46](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/messages.ts#L46) | Unresolved argument of express#default.Router |
-| 20 | `EXPRESS-007` | [src/routes/repositories.ts:207](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/repositories.ts#L207) | Unresolved argument of express#default.Router |
-| 21 | `EXPRESS-007` | [src/routes/scheduler.ts:58](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/scheduler.ts#L58) | Unresolved argument of express#default.Router |
-| 22 | `EXPRESS-007` | [src/routes/scheduler.ts:62](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/scheduler.ts#L62) | Unresolved argument of express#default.Router |
-| 23 | `EXPRESS-007` | [src/routes/tasks.ts:57](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L57) | Unresolved argument of express#default.Router |
-| 24 | `EXPRESS-007` | [src/routes/tasks.ts:151](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L151) | Unresolved argument of express#default.Router |
-| 25 | `EXPRESS-007` | [src/routes/tasks.ts:174](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L174) | Unresolved argument of express#default.Router |
-| 26 | `EXPRESS-007` | [src/routes/tasks.ts:194](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L194) | Unresolved argument of express#default.Router |
-| 27 | `EXPRESS-007` | [src/routes/tasks.ts:368](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L368) | Unresolved argument of express#default.Router |
-| 28 | `EXPRESS-007` | [src/routes/tasks.ts:438](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L438) | Unresolved argument of express#default.Router |
-| 29 | `EXPRESS-007` | [src/routes/tasks.ts:444](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L444) | Unresolved argument of express#default.Router |
-| 30 | `EXPRESS-007` | [src/routes/tokens.ts:51](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tokens.ts#L51) | Unresolved argument of express#default.Router |
-| 31 | `EXPRESS-007` | [src/routes/tokens.ts:105](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tokens.ts#L105) | Unresolved argument of express#default.Router |
-| 32 | `EXPRESS-007` | [src/routes/workflows-engine.ts:128](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows-engine.ts#L128) | Unresolved argument of express#default.Router |
-| 33 | `EXPRESS-007` | [src/routes/workflows-engine.ts:195](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows-engine.ts#L195) | Unresolved argument of express#default.Router |
-| 34 | `EXPRESS-007` | [src/routes/workflows-engine.ts:258](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows-engine.ts#L258) | Unresolved argument of express#default.Router |
-| 35 | `EXPRESS-007` | [src/routes/workflows.ts:105](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows.ts#L105) | Unresolved argument of express#default.Router |
-| 36 | `EXPRESS-007` | [src/routes/workflows.ts:177](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows.ts#L177) | Unresolved argument of express#default.Router |
-| 37 | `EXPRESS-007` | [src/routes/workflows.ts:204](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows.ts#L204) | Unresolved argument of express#default.Router |
+| 6 | `EXPRESS-007` | [src/routes/agents.ts:365](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/agents.ts#L365) | A condition decides whether express#default.Router runs |
+| 7 | `EXPRESS-007` | [src/routes/config.ts:306](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/config.ts#L306) | A condition decides whether express#default.Router runs |
+| 8 | `EXPRESS-007` | [src/routes/config.ts:401](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/config.ts#L401) | A condition decides whether express#default.Router runs |
+| 9 | `EXPRESS-007` | [src/routes/config.ts:444](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/config.ts#L444) | A condition decides whether express#default.Router runs |
+| 10 | `EXPRESS-007` | [src/routes/linear-workflows.ts:105](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/linear-workflows.ts#L105) | A condition decides whether express#default.Router runs |
+| 11 | `EXPRESS-007` | [src/routes/linear-workflows.ts:177](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/linear-workflows.ts#L177) | A condition decides whether express#default.Router runs |
+| 12 | `EXPRESS-007` | [src/routes/linear-workflows.ts:204](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/linear-workflows.ts#L204) | A condition decides whether express#default.Router runs |
+| 13 | `EXPRESS-007` | [src/routes/mcp.ts:106](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L106) | A condition decides whether express#default.Router runs |
+| 14 | `EXPRESS-007` | [src/routes/mcp.ts:112](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L112) | A condition decides whether express#default.Router runs |
+| 15 | `EXPRESS-007` | [src/routes/mcp.ts:251](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L251) | A condition decides whether express#default.Router runs |
+| 16 | `EXPRESS-007` | [src/routes/mcp.ts:290](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/mcp.ts#L290) | A condition decides whether express#default.Router runs |
+| 17 | `EXPRESS-007` | [src/routes/merge-gate.ts:290](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/merge-gate.ts#L290) | A condition decides whether express#default.Router runs |
+| 18 | `EXPRESS-007` | [src/routes/messages.ts:33](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/messages.ts#L33) | A condition decides whether express#default.Router runs |
+| 19 | `EXPRESS-007` | [src/routes/messages.ts:46](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/messages.ts#L46) | A condition decides whether express#default.Router runs |
+| 20 | `EXPRESS-007` | [src/routes/repositories.ts:207](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/repositories.ts#L207) | A condition decides whether express#default.Router runs |
+| 21 | `EXPRESS-007` | [src/routes/scheduler.ts:58](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/scheduler.ts#L58) | A condition decides whether express#default.Router runs |
+| 22 | `EXPRESS-007` | [src/routes/scheduler.ts:62](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/scheduler.ts#L62) | A condition decides whether express#default.Router runs |
+| 23 | `EXPRESS-007` | [src/routes/tasks.ts:57](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L57) | A condition decides whether express#default.Router runs |
+| 24 | `EXPRESS-007` | [src/routes/tasks.ts:151](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L151) | A condition decides whether express#default.Router runs |
+| 25 | `EXPRESS-007` | [src/routes/tasks.ts:174](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L174) | A condition decides whether express#default.Router runs |
+| 26 | `EXPRESS-007` | [src/routes/tasks.ts:194](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L194) | A condition decides whether express#default.Router runs |
+| 27 | `EXPRESS-007` | [src/routes/tasks.ts:368](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L368) | A condition decides whether express#default.Router runs |
+| 28 | `EXPRESS-007` | [src/routes/tasks.ts:438](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L438) | A condition decides whether express#default.Router runs |
+| 29 | `EXPRESS-007` | [src/routes/tasks.ts:444](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tasks.ts#L444) | A condition decides whether express#default.Router runs |
+| 30 | `EXPRESS-007` | [src/routes/tokens.ts:51](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tokens.ts#L51) | A condition decides whether express#default.Router runs |
+| 31 | `EXPRESS-007` | [src/routes/tokens.ts:105](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/tokens.ts#L105) | A condition decides whether express#default.Router runs |
+| 32 | `EXPRESS-007` | [src/routes/workflows-engine.ts:128](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows-engine.ts#L128) | A condition decides whether express#default.Router runs |
+| 33 | `EXPRESS-007` | [src/routes/workflows-engine.ts:195](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows-engine.ts#L195) | A condition decides whether express#default.Router runs |
+| 34 | `EXPRESS-007` | [src/routes/workflows-engine.ts:258](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows-engine.ts#L258) | A condition decides whether express#default.Router runs |
+| 35 | `EXPRESS-007` | [src/routes/workflows.ts:105](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows.ts#L105) | A condition decides whether express#default.Router runs |
+| 36 | `EXPRESS-007` | [src/routes/workflows.ts:177](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows.ts#L177) | A condition decides whether express#default.Router runs |
+| 37 | `EXPRESS-007` | [src/routes/workflows.ts:204](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/src/routes/workflows.ts#L204) | A condition decides whether express#default.Router runs |
 | 38 | `EXPRESS-014` | [server.ts:245](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/server.ts#L245) | Unresolved argument of express#default |
 | 39 | `EXPRESS-014` | [server.ts:250](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/server.ts#L250) | Unresolved argument of express#default |
 | 40 | `EXPRESS-014` | [server.ts:259](https://github.com/simonstaton/AgentManager/blob/21b4a08141742cce784e44c7c09b84fcf74bb335/server.ts#L259) | Unresolved argument of express#default |
@@ -168,7 +169,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/simonstaton/AgentManager.git

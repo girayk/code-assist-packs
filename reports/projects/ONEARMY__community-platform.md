@@ -1,13 +1,13 @@
 # ONEARMY/community-platform
 
-The scan reported no problems. 35 of the 2,759 checks stayed open.
+The scan reported no problems. 34 of the 2,759 checks stayed open.
 
 | | |
 |---|---|
 | Project | [ONEARMY/community-platform](https://github.com/ONEARMY/community-platform) |
 | Commit | [`2979cc4`](https://github.com/ONEARMY/community-platform/tree/2979cc455514a4356e313080c3d6828e4cb3a439) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,396 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 2,759 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 2,392 | The code follows the rule |
-| Open | 35 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 332 | The rule does not concern this place or the installed version |
+| Passed | 2,391 | The code follows the rule |
+| Open | 34 | The source does not show enough to decide, so nothing is reported |
+| Not applicable | 334 | The rule does not concern this place or the installed version |
 | **Total** | **2,759** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,21 +32,22 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 35 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **35** | |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
+| **Total** | **34** | |
 
 <details>
-<summary>All 35 open checks</summary>
+<summary>All 34 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/components/ui/display-date.tsx:66](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/components/ui/display-date.tsx#L66) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/components/ui/display-date.tsx:66](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/components/ui/display-date.tsx#L66) | A condition decides whether date-fns#format runs |
 | 2 | `DATEFNS-008` | [src/pages/User/content/ProfileHeader.tsx:112](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/pages/User/content/ProfileHeader.tsx#L112) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [src/pages/common/Comments/CommentItem.tsx:304](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/pages/common/Comments/CommentItem.tsx#L304) | Unresolved argument of date-fns#format |
 | 4 | `DATEFNS-015` | [src/components/ui/display-date.tsx:84](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/components/ui/display-date.tsx#L84) | Unresolved argument of date-fns#formatDistanceToNow |
-| 5 | `DATEFNS-015` | [src/components/ui/display-date.tsx:86](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/components/ui/display-date.tsx#L86) | Unresolved argument of date-fns#formatDistanceToNow |
-| 6 | `DATEFNS-015` | [src/pages/Research/Content/ResearchListItem.tsx:44](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/pages/Research/Content/ResearchListItem.tsx#L44) | Unresolved argument of date-fns#formatDistanceToNow |
-| 7 | `DATEFNS-015` | [src/pages/User/content/ProfileHeader.tsx:99](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/pages/User/content/ProfileHeader.tsx#L99) | Unresolved argument of date-fns#formatDistanceToNow |
+| 5 | `DATEFNS-015` | [src/components/ui/display-date.tsx:86](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/components/ui/display-date.tsx#L86) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 6 | `DATEFNS-015` | [src/pages/Research/Content/ResearchListItem.tsx:44](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/pages/Research/Content/ResearchListItem.tsx#L44) | A condition decides whether date-fns#formatDistanceToNow runs |
+| 7 | `DATEFNS-015` | [src/pages/User/content/ProfileHeader.tsx:99](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/pages/User/content/ProfileHeader.tsx#L99) | A condition decides whether date-fns#formatDistanceToNow runs |
 | 8 | `JWT-002` | [packages/cypress/cypress.config.ts:65](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/packages/cypress/cypress.config.ts#L65) | Unresolved argument of jsonwebtoken#default.sign |
 | 9 | `JWT-002` | [src/utils/rolesCookie.server.ts:18](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/utils/rolesCookie.server.ts#L18) | Unresolved argument of jsonwebtoken#default.sign |
 | 10 | `JWT-002` | [src/utils/tokens.server.ts:7](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/utils/tokens.server.ts#L7) | Unresolved argument of jsonwebtoken#default.sign |
@@ -57,7 +58,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 15 | `JWT-004` | [src/utils/tokens.server.ts:17](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/utils/tokens.server.ts#L17) | Unresolved argument of jsonwebtoken#default.verify |
 | 16 | `PG-011` | [seed.config.ts:7](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/seed.config.ts#L7) | Cannot verify pg#Client sslnegotiation |
 | 17 | `PG-011` | [seed.ts:583](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/seed.ts#L583) | Cannot verify pg#Client sslnegotiation |
-| 18 | `REACT-002` | [packages/components/src/ContentStatistics/ContentStatistics.tsx:39](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/packages/components/src/ContentStatistics/ContentStatistics.tsx#L39) | Unresolved argument of react#cloneElement |
+| 18 | `REACT-002` | [packages/components/src/ContentStatistics/ContentStatistics.tsx:39](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/packages/components/src/ContentStatistics/ContentStatistics.tsx#L39) | A condition decides whether react#cloneElement runs |
 | 19 | `RESEND-004` | [src/.server/resend.ts:21](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/.server/resend.ts#L21) | Unresolved argument of resend#Resend |
 | 20 | `RESEND-004` | [src/.server/resend.ts:45](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/src/.server/resend.ts#L45) | Unresolved argument of resend#Resend |
 | 21 | `RESEND-004` | [supabase/functions/send-email/index.ts:22](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/supabase/functions/send-email/index.ts#L22) | Unresolved argument of resend#Resend |
@@ -69,12 +70,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 27 | `TLR-007` | [packages/components/src/test/utils.tsx:9](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/packages/components/src/test/utils.tsx#L9) | Cannot verify @testing-library/react#render legacyRoot |
 | 28 | `TLR-014` | [packages/components/src/test/utils.tsx:9](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/packages/components/src/test/utils.tsx#L9) | Cannot verify @testing-library/react#render container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper, r |
 | 29 | `VITE-001` | [.storybook/main.ts:45](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/.storybook/main.ts#L45) | Unresolved argument of vite#mergeConfig |
-| 30 | `VITE-REACT-002` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | Cannot verify @vitejs/plugin-react#default babel |
-| 31 | `VITE-REACT-003` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | Cannot verify @vitejs/plugin-react#default fastRefresh, jsxPure |
-| 32 | `VITE-REACT-004` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | Cannot verify @vitejs/plugin-react#default disableOxcRecommendation |
-| 33 | `VITE-REACT-005` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | Cannot verify @vitejs/plugin-react#default compiler.logDiagnostics |
-| 34 | `VITE-REACT-006` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | Cannot verify @vitejs/plugin-react#default compiler |
-| 35 | `VITE-REACT-007` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | Cannot verify @vitejs/plugin-react#default jsxImportSource |
+| 30 | `VITE-REACT-002` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | A condition decides whether @vitejs/plugin-react#default runs |
+| 31 | `VITE-REACT-003` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | A condition decides whether @vitejs/plugin-react#default runs |
+| 32 | `VITE-REACT-004` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | A condition decides whether @vitejs/plugin-react#default runs |
+| 33 | `VITE-REACT-006` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | A condition decides whether @vitejs/plugin-react#default runs |
+| 34 | `VITE-REACT-007` | [vite.config.ts:63](https://github.com/ONEARMY/community-platform/blob/2979cc455514a4356e313080c3d6828e4cb3a439/vite.config.ts#L63) | A condition decides whether @vitejs/plugin-react#default runs |
 
 </details>
 
@@ -91,7 +91,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `jsonwebtoken` | 9.0.3 | 0 | 30 | 8 | 35 |
 | `react` | 19.2.1 | 0 | 18 | 1 | 0 |
 | `pg` | 8.21.0 | 0 | 9 | 2 | 4 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 6 | 2 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 5 | 4 |
 | `stripe` | 23.0.0 | 0 | 4 | 2 | 5 |
 | `@supabase/supabase-js` | 2.108.2 | 0 | 7 | 2 | 1 |
 | `resend` | 6.14.0 | 0 | 5 | 3 | 1 |
@@ -101,7 +101,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `hono` | 4.13.5 | 0 | 0 | 0 | 1 |
 | `react-dom` | 19.2.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **2,392** | **35** | **332** |
+| **Total** | | **0** | **2,391** | **34** | **334** |
 
 <details>
 <summary>Results by rule (102 rules)</summary>
@@ -200,7 +200,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 1 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 1 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 1 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 1 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 2 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 1 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 1 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 46 | 0 | 0 |
@@ -229,7 +229,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ONEARMY/community-platform.git

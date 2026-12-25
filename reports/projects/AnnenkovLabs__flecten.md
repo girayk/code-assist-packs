@@ -6,8 +6,8 @@ The scan reported no problems. 46 of the 6,687 checks stayed open.
 |---|---|
 | Project | [AnnenkovLabs/flecten](https://github.com/AnnenkovLabs/flecten), "Desktop workspace for coding agents: context, verification, and evidence." |
 | Commit | [`525f146`](https://github.com/AnnenkovLabs/flecten/tree/525f146fabe8b8454e87b6ec99c66c276effb18b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 2,782 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 42 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **46** | |
 
 <details>
@@ -41,51 +42,51 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `SVELTE-006` | [ui/src/lib/modules/portals.ts:104](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/ui/src/lib/modules/portals.ts#L104) | Cannot verify svelte#mount target, anchor, renderer |
-| 2 | `SVELTE-006` | [ui/src/main.ts:54](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/ui/src/main.ts#L54) | Cannot verify svelte#mount target, anchor, renderer |
-| 3 | `SVELTE-006` | [ui/src/main.ts:55](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/ui/src/main.ts#L55) | Cannot verify svelte#mount target, anchor, renderer |
-| 4 | `ZOD-027` | [scripts/release-notes.mjs:29](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/scripts/release-notes.mjs#L29) | Unresolved argument of zod#z.object |
+| 2 | `SVELTE-006` | [ui/src/main.ts:54](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/ui/src/main.ts#L54) | A condition decides whether svelte#mount runs |
+| 3 | `SVELTE-006` | [ui/src/main.ts:55](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/ui/src/main.ts#L55) | A condition decides whether svelte#mount runs |
+| 4 | `ZOD-027` | [scripts/release-notes.mjs:29](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/scripts/release-notes.mjs#L29) | A condition decides whether zod#z.object runs |
 | 5 | `ZOD-027` | [shared/hooks.ts:144](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/shared/hooks.ts#L144) | Unresolved argument of zod#z.object |
 | 6 | `ZOD-027` | [src/config/schema.ts:199](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/config/schema.ts#L199) | Unresolved argument of zod#z.object |
-| 7 | `ZOD-027` | [src/lines/github/api.ts:96](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/api.ts#L96) | Unresolved argument of zod#z.object |
-| 8 | `ZOD-027` | [src/lines/github/reports.ts:47](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L47) | Unresolved argument of zod#z.object |
-| 9 | `ZOD-027` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | Unresolved argument of zod#z.object |
-| 10 | `ZOD-027` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | Unresolved argument of zod#z.object |
-| 11 | `ZOD-027` | [src/twin/memory-sources.ts:37](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L37) | Unresolved argument of zod#z.object |
-| 12 | `ZOD-027` | [src/twin/memory-sources.ts:61](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L61) | Unresolved argument of zod#z.object |
-| 13 | `ZOD-027` | [src/twin/memory-sources.ts:89](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L89) | Unresolved argument of zod#z.object |
-| 14 | `ZOD-027` | [src/twin/memory-sources.ts:113](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L113) | Unresolved argument of zod#z.object |
-| 15 | `ZOD-027` | [src/twin/memory-sources.ts:188](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L188) | Unresolved argument of zod#z.object |
-| 16 | `ZOD-027` | [ui/src/lib/atlas/api.ts:96](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/ui/src/lib/atlas/api.ts#L96) | Unresolved argument of zod#z.object |
-| 17 | `ZOD-031` | [src/core/loop/page-compact.ts:173](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/core/loop/page-compact.ts#L173) | Unresolved argument of zod#z.array |
-| 18 | `ZOD-031` | [src/core/pages/writer.ts:272](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/core/pages/writer.ts#L272) | Unresolved argument of zod#z.array |
-| 19 | `ZOD-031` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | Unresolved argument of zod#z.array |
-| 20 | `ZOD-031` | [src/twin/memory-sources.ts:35](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L35) | Unresolved argument of zod#z.array |
-| 21 | `ZOD-031` | [src/twin/memory-sources.ts:59](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L59) | Unresolved argument of zod#z.array |
-| 22 | `ZOD-031` | [src/twin/memory-sources.ts:87](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L87) | Unresolved argument of zod#z.array |
-| 23 | `ZOD-031` | [src/twin/memory-sources.ts:111](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L111) | Unresolved argument of zod#z.array |
-| 24 | `ZOD-031` | [src/twin/memory-sources.ts:186](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L186) | Unresolved argument of zod#z.array |
-| 25 | `ZOD-056` | [scripts/release-notes.mjs:30](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/scripts/release-notes.mjs#L30) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 7 | `ZOD-027` | [src/lines/github/api.ts:96](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/api.ts#L96) | A condition decides whether zod#z.object runs |
+| 8 | `ZOD-027` | [src/lines/github/reports.ts:47](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L47) | A condition decides whether zod#z.object runs |
+| 9 | `ZOD-027` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | A condition decides whether zod#z.object runs |
+| 10 | `ZOD-027` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | A condition decides whether zod#z.object runs |
+| 11 | `ZOD-027` | [src/twin/memory-sources.ts:37](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L37) | A condition decides whether zod#z.object runs |
+| 12 | `ZOD-027` | [src/twin/memory-sources.ts:61](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L61) | A condition decides whether zod#z.object runs |
+| 13 | `ZOD-027` | [src/twin/memory-sources.ts:89](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L89) | A condition decides whether zod#z.object runs |
+| 14 | `ZOD-027` | [src/twin/memory-sources.ts:113](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L113) | A condition decides whether zod#z.object runs |
+| 15 | `ZOD-027` | [src/twin/memory-sources.ts:188](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L188) | A condition decides whether zod#z.object runs |
+| 16 | `ZOD-027` | [ui/src/lib/atlas/api.ts:96](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/ui/src/lib/atlas/api.ts#L96) | A condition decides whether zod#z.object runs |
+| 17 | `ZOD-031` | [src/core/loop/page-compact.ts:173](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/core/loop/page-compact.ts#L173) | A condition decides whether zod#z.array runs |
+| 18 | `ZOD-031` | [src/core/pages/writer.ts:272](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/core/pages/writer.ts#L272) | A condition decides whether zod#z.array runs |
+| 19 | `ZOD-031` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | A condition decides whether zod#z.array runs |
+| 20 | `ZOD-031` | [src/twin/memory-sources.ts:35](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L35) | A condition decides whether zod#z.array runs |
+| 21 | `ZOD-031` | [src/twin/memory-sources.ts:59](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L59) | A condition decides whether zod#z.array runs |
+| 22 | `ZOD-031` | [src/twin/memory-sources.ts:87](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L87) | A condition decides whether zod#z.array runs |
+| 23 | `ZOD-031` | [src/twin/memory-sources.ts:111](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L111) | A condition decides whether zod#z.array runs |
+| 24 | `ZOD-031` | [src/twin/memory-sources.ts:186](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L186) | A condition decides whether zod#z.array runs |
+| 25 | `ZOD-056` | [scripts/release-notes.mjs:30](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/scripts/release-notes.mjs#L30) | A condition decides whether zod#z.string runs |
 | 26 | `ZOD-056` | [src/app/extension-handlers.ts:70](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/app/extension-handlers.ts#L70) | Cannot verify zod#z.boolean errorMap, invalid_type_error, required_error |
-| 27 | `ZOD-056` | [src/lines/github/api.ts:97](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/api.ts#L97) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 28 | `ZOD-056` | [src/lines/github/reports.ts:48](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L48) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 29 | `ZOD-056` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 30 | `ZOD-056` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 31 | `ZOD-056` | [src/twin/memory-sources.ts:38](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L38) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 32 | `ZOD-056` | [src/twin/memory-sources.ts:39](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L39) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 33 | `ZOD-056` | [src/twin/memory-sources.ts:40](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L40) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 34 | `ZOD-056` | [src/twin/memory-sources.ts:62](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L62) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 35 | `ZOD-056` | [src/twin/memory-sources.ts:63](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L63) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 36 | `ZOD-056` | [src/twin/memory-sources.ts:64](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L64) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 37 | `ZOD-056` | [src/twin/memory-sources.ts:90](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L90) | Cannot verify zod#z.number errorMap, invalid_type_error, required_error |
-| 38 | `ZOD-056` | [src/twin/memory-sources.ts:91](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L91) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 39 | `ZOD-056` | [src/twin/memory-sources.ts:92](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L92) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 40 | `ZOD-056` | [src/twin/memory-sources.ts:93](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L93) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 41 | `ZOD-056` | [src/twin/memory-sources.ts:114](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L114) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 42 | `ZOD-056` | [src/twin/memory-sources.ts:115](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L115) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 43 | `ZOD-056` | [src/twin/memory-sources.ts:116](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L116) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 44 | `ZOD-056` | [src/twin/memory-sources.ts:189](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L189) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 45 | `ZOD-056` | [src/twin/memory-sources.ts:190](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L190) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 46 | `ZOD-056` | [src/twin/memory-sources.ts:191](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L191) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 27 | `ZOD-056` | [src/lines/github/api.ts:97](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/api.ts#L97) | A condition decides whether zod#z.string runs |
+| 28 | `ZOD-056` | [src/lines/github/reports.ts:48](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L48) | A condition decides whether zod#z.number runs |
+| 29 | `ZOD-056` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | A condition decides whether zod#z.string runs |
+| 30 | `ZOD-056` | [src/lines/github/reports.ts:49](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/lines/github/reports.ts#L49) | A condition decides whether zod#z.string runs |
+| 31 | `ZOD-056` | [src/twin/memory-sources.ts:38](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L38) | A condition decides whether zod#z.number runs |
+| 32 | `ZOD-056` | [src/twin/memory-sources.ts:39](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L39) | A condition decides whether zod#z.string runs |
+| 33 | `ZOD-056` | [src/twin/memory-sources.ts:40](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L40) | A condition decides whether zod#z.string runs |
+| 34 | `ZOD-056` | [src/twin/memory-sources.ts:62](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L62) | A condition decides whether zod#z.number runs |
+| 35 | `ZOD-056` | [src/twin/memory-sources.ts:63](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L63) | A condition decides whether zod#z.string runs |
+| 36 | `ZOD-056` | [src/twin/memory-sources.ts:64](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L64) | A condition decides whether zod#z.string runs |
+| 37 | `ZOD-056` | [src/twin/memory-sources.ts:90](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L90) | A condition decides whether zod#z.number runs |
+| 38 | `ZOD-056` | [src/twin/memory-sources.ts:91](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L91) | A condition decides whether zod#z.string runs |
+| 39 | `ZOD-056` | [src/twin/memory-sources.ts:92](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L92) | A condition decides whether zod#z.string runs |
+| 40 | `ZOD-056` | [src/twin/memory-sources.ts:93](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L93) | A condition decides whether zod#z.string runs |
+| 41 | `ZOD-056` | [src/twin/memory-sources.ts:114](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L114) | A condition decides whether zod#z.string runs |
+| 42 | `ZOD-056` | [src/twin/memory-sources.ts:115](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L115) | A condition decides whether zod#z.string runs |
+| 43 | `ZOD-056` | [src/twin/memory-sources.ts:116](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L116) | A condition decides whether zod#z.string runs |
+| 44 | `ZOD-056` | [src/twin/memory-sources.ts:189](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L189) | A condition decides whether zod#z.string runs |
+| 45 | `ZOD-056` | [src/twin/memory-sources.ts:190](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L190) | A condition decides whether zod#z.string runs |
+| 46 | `ZOD-056` | [src/twin/memory-sources.ts:191](https://github.com/AnnenkovLabs/flecten/blob/525f146fabe8b8454e87b6ec99c66c276effb18b/src/twin/memory-sources.ts#L191) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -154,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AnnenkovLabs/flecten.git

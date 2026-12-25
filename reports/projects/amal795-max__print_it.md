@@ -6,8 +6,8 @@ The scan reported no problems. 267 of the 1,394 checks stayed open.
 |---|---|
 | Project | [amal795-max/print_it](https://github.com/amal795-max/print_it) |
 | Commit | [`acc28ae`](https://github.com/amal795-max/print_it/tree/acc28ae93db047ea8cff039ad41bc8d3e749ac58) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 265 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 138 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 79 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 121 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 96 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 47 | Another function builds it. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **267** | |
@@ -227,23 +227,23 @@ The following table groups the open checks by the reason that Code Assist record
 | 182 | `NEST-REFLECTOR-001` | [src/authentication/guards/auth.guard.ts:28](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/authentication/guards/auth.guard.ts#L28) | Unresolved argument of @nestjs/core#Reflector |
 | 183 | `NEST-REFLECTOR-001` | [src/authentication/guards/auth.guard.ts:30](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/authentication/guards/auth.guard.ts#L30) | Unresolved argument of @nestjs/core#Reflector |
 | 184 | `NEST-REFLECTOR-001` | [src/authentication/roles/roles.guard.ts:17](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/authentication/roles/roles.guard.ts#L17) | Unresolved argument of @nestjs/core#Reflector |
-| 185 | `NODEMAILER-002` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | Unresolved argument of nodemailer#default.createTransport |
-| 186 | `NODEMAILER-003` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | Cannot verify nodemailer#default.createTransport SES.ses |
-| 187 | `NODEMAILER-004` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | Cannot verify nodemailer#default.createTransport SES.sesClient |
-| 188 | `NODEMAILER-007` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | Cannot verify nodemailer#default.createTransport pool |
-| 189 | `NODEMAILER-008` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES |
-| 190 | `NODEMAILER-009` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | Cannot verify nodemailer#default.createTransport secure |
-| 191 | `NODEMAILER-010` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | Cannot verify nodemailer#default.createTransport tls |
-| 192 | `REDIS-002` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
-| 193 | `REDIS-002` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | Cannot verify redis#createClient unstableResp3, unstableResp3Modules |
-| 194 | `REDIS-003` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | Cannot verify redis#createClient RESP |
-| 195 | `REDIS-003` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | Cannot verify redis#createClient RESP |
-| 196 | `REDIS-006` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | Cannot verify redis#createClient RESP |
-| 197 | `REDIS-006` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | Cannot verify redis#createClient RESP |
-| 198 | `REDIS-007` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | Cannot verify redis#createClient emitInvalidate |
-| 199 | `REDIS-007` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | Cannot verify redis#createClient emitInvalidate |
-| 200 | `REDIS-008` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | Cannot verify redis#createClient RESP |
-| 201 | `REDIS-008` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | Cannot verify redis#createClient RESP |
+| 185 | `NODEMAILER-002` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | A condition decides whether nodemailer#default.createTransport runs |
+| 186 | `NODEMAILER-003` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | A condition decides whether nodemailer#default.createTransport runs |
+| 187 | `NODEMAILER-004` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | A condition decides whether nodemailer#default.createTransport runs |
+| 188 | `NODEMAILER-007` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | A condition decides whether nodemailer#default.createTransport runs |
+| 189 | `NODEMAILER-008` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | A condition decides whether nodemailer#default.createTransport runs |
+| 190 | `NODEMAILER-009` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | A condition decides whether nodemailer#default.createTransport runs |
+| 191 | `NODEMAILER-010` | [src/orders/notifications/order-notification.worker.ts:50](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/notifications/order-notification.worker.ts#L50) | A condition decides whether nodemailer#default.createTransport runs |
+| 192 | `REDIS-002` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | A condition decides whether redis#createClient runs |
+| 193 | `REDIS-002` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | A condition decides whether redis#createClient runs |
+| 194 | `REDIS-003` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | A condition decides whether redis#createClient runs |
+| 195 | `REDIS-003` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | A condition decides whether redis#createClient runs |
+| 196 | `REDIS-006` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | A condition decides whether redis#createClient runs |
+| 197 | `REDIS-006` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | A condition decides whether redis#createClient runs |
+| 198 | `REDIS-007` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | A condition decides whether redis#createClient runs |
+| 199 | `REDIS-007` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | A condition decides whether redis#createClient runs |
+| 200 | `REDIS-008` | [src/admin-analytics/admin-analytics-cache.service.ts:37](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/admin-analytics/admin-analytics-cache.service.ts#L37) | A condition decides whether redis#createClient runs |
+| 201 | `REDIS-008` | [src/config/session.config.ts:32](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/config/session.config.ts#L32) | A condition decides whether redis#createClient runs |
 | 202 | `SOCKETIO-005` | [src/realtime/realtime.server.ts:123](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/realtime/realtime.server.ts#L123) | Unresolved argument of socket.io#Server |
 | 203 | `SUPERTEST-002` | [src/orders/orders-payments.http.spec.ts:174](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/orders/orders-payments.http.spec.ts#L174) | Unresolved argument of supertest#default.agent |
 | 204 | `SUPERTEST-002` | [src/quotes/quotes.http.spec.ts:244](https://github.com/amal795-max/print_it/blob/acc28ae93db047ea8cff039ad41bc8d3e749ac58/src/quotes/quotes.http.spec.ts#L244) | Unresolved argument of supertest#default.agent |
@@ -469,7 +469,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/amal795-max/print_it.git

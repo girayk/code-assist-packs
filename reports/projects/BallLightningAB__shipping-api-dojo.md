@@ -6,8 +6,8 @@ The scan reported no problems. 17 of the 210 checks stayed open.
 |---|---|
 | Project | [BallLightningAB/shipping-api-dojo](https://github.com/BallLightningAB/shipping-api-dojo), "Shipping API Dojo open-core shipping API training app for REST and SOAP carrier integrations" |
 | Commit | [`23b5bba`](https://github.com/BallLightningAB/shipping-api-dojo/tree/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 166 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **17** | |
 
 <details>
@@ -45,11 +46,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `DATEFNS-009` | [src/components/kibo-ui/contribution-graph/index.tsx:131](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/contribution-graph/index.tsx#L131) | Unresolved argument of date-fns#parseISO |
 | 4 | `DATEFNS-009` | [src/components/kibo-ui/contribution-graph/index.tsx:157](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/contribution-graph/index.tsx#L157) | Unresolved argument of date-fns#parseISO |
 | 5 | `DATEFNS-009` | [src/components/kibo-ui/contribution-graph/index.tsx:193](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/contribution-graph/index.tsx#L193) | Unresolved argument of date-fns#parseISO |
-| 6 | `DATEFNS-009` | [src/components/kibo-ui/contribution-graph/index.tsx:265](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/contribution-graph/index.tsx#L265) | Unresolved argument of date-fns#parseISO |
+| 6 | `DATEFNS-009` | [src/components/kibo-ui/contribution-graph/index.tsx:265](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/contribution-graph/index.tsx#L265) | A condition decides whether date-fns#parseISO runs |
 | 7 | `DATEFNS-012` | [src/components/kibo-ui/contribution-graph/index.tsx:129](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/contribution-graph/index.tsx#L129) | Cannot verify date-fns#eachDayOfInterval start, end |
-| 8 | `REACT-002` | [src/components/kibo-ui/code-block/index.tsx:510](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/code-block/index.tsx#L510) | Unresolved argument of react#cloneElement |
-| 9 | `REACT-002` | [src/components/kibo-ui/snippet/index.tsx:75](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/snippet/index.tsx#L75) | Unresolved argument of react#cloneElement |
-| 10 | `REACT-002` | [src/components/motion-primitives/animated-group.tsx:58](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/motion-primitives/animated-group.tsx#L58) | Unresolved argument of react#cloneElement |
+| 8 | `REACT-002` | [src/components/kibo-ui/code-block/index.tsx:510](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/code-block/index.tsx#L510) | A condition decides whether react#cloneElement runs |
+| 9 | `REACT-002` | [src/components/kibo-ui/snippet/index.tsx:75](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/kibo-ui/snippet/index.tsx#L75) | A condition decides whether react#cloneElement runs |
+| 10 | `REACT-002` | [src/components/motion-primitives/animated-group.tsx:58](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/motion-primitives/animated-group.tsx#L58) | A condition decides whether react#cloneElement runs |
 | 11 | `REACT-020` | [src/components/motion-primitives/animated-group.tsx:54](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/components/motion-primitives/animated-group.tsx#L54) | Unresolved argument of react#Children.map |
 | 12 | `RESEND-004` | [src/lib/auth/email.ts:26](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/lib/auth/email.ts#L26) | Unresolved argument of resend#Resend |
 | 13 | `RESEND-004` | [src/lib/email/lifecycle.ts:85](https://github.com/BallLightningAB/shipping-api-dojo/blob/23b5bba3724cdf24be89e2780d8bd0f6e38b10e4/src/lib/email/lifecycle.ts#L85) | Unresolved argument of resend#Resend |
@@ -154,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BallLightningAB/shipping-api-dojo.git

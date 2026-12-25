@@ -6,8 +6,8 @@ The scan reported no problems. 58 of the 3,217 checks stayed open.
 |---|---|
 | Project | [chriscasper/startica](https://github.com/chriscasper/startica), "Startica monorepo — get your business organized and online" |
 | Commit | [`8c59ede`](https://github.com/chriscasper/startica/tree/8c59ede021da6ae2f8b52323eea54fda159874d4) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 495 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,11 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 16 | Another function builds it. |
 | The call cannot be followed | 16 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A configuration value cannot be read | 3 | For example, a function builds the configuration. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
+| A configuration value cannot be read | 4 | For example, a function builds the configuration. |
 | **Total** | **58** | |
 
 <details>
@@ -44,8 +44,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `ANTHROPIC-001` | [packages/core/src/ai/anthropic.ts:15](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/anthropic.ts#L15) | Cannot verify @anthropic-ai/sdk#default apiKey, authToken, credentials, config, profile |
-| 2 | `ANTHROPIC-002` | [packages/core/src/ai/anthropic.ts:15](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/anthropic.ts#L15) | Cannot verify @anthropic-ai/sdk#default maxRetries |
+| 1 | `ANTHROPIC-001` | [packages/core/src/ai/anthropic.ts:15](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/anthropic.ts#L15) | A condition decides whether @anthropic-ai/sdk#default runs |
+| 2 | `ANTHROPIC-002` | [packages/core/src/ai/anthropic.ts:15](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/anthropic.ts#L15) | A condition decides whether @anthropic-ai/sdk#default runs |
 | 3 | `NEXT-CONFIG-002` | [apps/desktop-web/next.config.ts:39](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/next.config.ts#L39) | Unresolved configuration field distDir |
 | 4 | `NEXT-EXPORT-001` | [apps/desktop-web/next.config.ts:1](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/next.config.ts#L1) | Unresolved configuration combination |
 | 5 | `NEXT-HANDLER-001` | [apps/desktop-web/src/app/(app)/accessibility/export/route.ts:6](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/%28app%29/accessibility/export/route.ts#L6) | Unresolved result flow for GET |
@@ -64,7 +64,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 18 | `NEXT-HANDLER-001` | [apps/desktop-web/src/app/api/activity/route.ts:13](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/api/activity/route.ts#L13) | Unresolved result flow for GET |
 | 19 | `NEXT-HANDLER-001` | [apps/desktop-web/src/app/api/chat/route.ts:14](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/api/chat/route.ts#L14) | Unresolved result flow for GET |
 | 20 | `NEXT-HANDLER-001` | [apps/desktop-web/src/app/api/events/route.ts:5](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/api/events/route.ts#L5) | Unresolved result flow for GET |
-| 21 | `NEXT-INSTRUMENT-001` | [apps/desktop-web/src/instrumentation.ts:2](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/instrumentation.ts#L2) | Unresolved optional hook register |
+| 21 | `NEXT-INSTRUMENT-001` | [apps/desktop-web/src/instrumentation.ts:2](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/instrumentation.ts#L2) | Unresolved configuration field output |
 | 22 | `NEXT-ISR-001` | [apps/desktop-web/src/app/(app)/accessibility/export/route.ts:6](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/%28app%29/accessibility/export/route.ts#L6) | Unsupported invocation expression |
 | 23 | `NEXT-ISR-001` | [apps/desktop-web/src/app/(app)/accessibility/pages/\[id\]/screenshot/route.ts:7](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/%28app%29/accessibility/pages/%5Bid%5D/screenshot/route.ts#L7) | Unresolved invocation target |
 | 24 | `NEXT-ISR-001` | [apps/desktop-web/src/app/(app)/accessibility/report/acr/print/route.ts:6](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/%28app%29/accessibility/report/acr/print/route.ts#L6) | Unsupported invocation expression |
@@ -95,12 +95,12 @@ The following table groups the open checks by the reason that Code Assist record
 | 49 | `NEXT-LINK-001` | [apps/desktop-web/src/components/app/app-sidebar.tsx:35](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/components/app/app-sidebar.tsx#L35) | Cannot verify next/link#default href, as |
 | 50 | `NEXT-LINK-001` | [apps/desktop-web/src/components/app/background-activity.tsx:43](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/components/app/background-activity.tsx#L43) | Cannot verify next/link#default href, as |
 | 51 | `NEXT-LOCALE-001` | [apps/desktop-web/next.config.ts:1](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/next.config.ts#L1) | Unresolved configuration combination |
-| 52 | `OPENAI-002` | [packages/core/src/ai/openai.ts:17](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/openai.ts#L17) | Unresolved argument of openai#default |
-| 53 | `OPENAI-003` | [packages/core/src/ai/openai.ts:17](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/openai.ts#L17) | Cannot verify openai#default httpAgent |
+| 52 | `OPENAI-002` | [packages/core/src/ai/openai.ts:17](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/openai.ts#L17) | A condition decides whether openai#default runs |
+| 53 | `OPENAI-003` | [packages/core/src/ai/openai.ts:17](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ai/openai.ts#L17) | A condition decides whether openai#default runs |
 | 54 | `REACT-013` | [apps/desktop-web/src/components/app/scan-activity.tsx:82](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/components/app/scan-activity.tsx#L82) | Unresolved argument of react#useSyncExternalStore |
 | 55 | `REACT-013` | [apps/desktop-web/src/components/app/scan-activity.tsx:100](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/components/app/scan-activity.tsx#L100) | Unresolved argument of react#useSyncExternalStore |
 | 56 | `STRIPE-002` | [packages/core/src/metrics/stripe.ts:94](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/metrics/stripe.ts#L94) | Unresolved argument of stripe#default |
-| 57 | `ZOD-027` | [packages/core/src/ads/prompts.ts:61](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ads/prompts.ts#L61) | Unresolved argument of zod#z.object |
+| 57 | `ZOD-027` | [packages/core/src/ads/prompts.ts:61](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/packages/core/src/ads/prompts.ts#L61) | A condition decides whether zod#z.object runs |
 | 58 | `ZOD-029` | [apps/desktop-web/src/app/(app)/content/calendar/actions.ts:15](https://github.com/chriscasper/startica/blob/8c59ede021da6ae2f8b52323eea54fda159874d4/apps/desktop-web/src/app/%28app%29/content/calendar/actions.ts#L15) | Unresolved argument of zod#z.enum |
 
 </details>
@@ -210,7 +210,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/chriscasper/startica.git

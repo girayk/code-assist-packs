@@ -1,13 +1,13 @@
 # immich-app/immich
 
-The scan reported 11 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review gave each of them a verdict: 2 right, 2 unclear.
 
 | | |
 |---|---|
 | Project | [immich-app/immich](https://github.com/immich-app/immich), "Monorepo for Immich" |
 | Commit | [`a88c60d`](https://github.com/immich-app/immich/tree/a88c60d46e8140536407656fd89468d0e66c9266) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,300 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 5,696 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 11 | Code Assist found that the code breaks the rule |
+| Failed | 4 | Code Assist found that the code breaks the rule |
 | Passed | 4,122 | The code follows the rule |
-| Open | 922 | The source does not show enough to decide, so nothing is reported |
+| Open | 929 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 641 | The rule does not concern this place or the installed version |
 | **Total** | **5,696** | |
 
@@ -28,14 +28,14 @@ Every check is listed in [immich-app__immich.csv.gz](immich-app__immich.csv.gz).
 
 ## Findings
 
-### 1. Warning: `KYSELY-003`, 11 places
+### 1. Warning: `KYSELY-003`, 4 places
 
 | | |
 |---|---|
 | Rule | `KYSELY-003` ([source](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441)) |
 | Severity | Warning |
 | Library | `kysely` 0.29.10 |
-| Review | Not reviewed |
+| Review | Unclear: 2, Confirmed by reading the code: 2 |
 
 **Problem.** sql.raw() inserts its text as is, and sql.lit() writes the value into the SQL text as a literal, so interpolated runtime values are not bound as parameters.
 
@@ -49,14 +49,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 760 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 98 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 738 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 127 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 61 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | The rendered output cannot be read | 1 | It comes from other components or from a condition. |
-| **Total** | **922** | |
+| **Total** | **929** | |
 
-To see all 922 open checks, filter [immich-app__immich.csv.gz](immich-app__immich.csv.gz) by the outcome `Open`.
+To see all 929 open checks, filter [immich-app__immich.csv.gz](immich-app__immich.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -66,7 +66,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `supertest` | 7.3.2 | 0 | 2,789 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 792 | 455 | 0 |
-| `kysely` | 0.29.10 | 11 | 29 | 112 | 630 |
+| `kysely` | 0.29.10 | 4 | 29 | 119 | 630 |
 | `@nestjs/core` | 12.7.3 | 0 | 297 | 278 | 4 |
 | `vitest` | 5.1.2 | 0 | 127 | 0 | 0 |
 | `@sveltejs/kit` | 3.5.3 | 0 | 24 | 8 | 0 |
@@ -94,7 +94,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `svelte` | 5.61.1 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 3.4.19, 4.3.5 | 0 | 0 | 0 | 0 |
-| **Total** | | **11** | **4,122** | **922** | **641** |
+| **Total** | | **4** | **4,122** | **929** | **641** |
 
 <details>
 <summary>Results by rule (122 rules)</summary>
@@ -148,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`JWT-016`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L144-L146) | 0 | 1 | 0 | 0 |
 | [`JWT-017`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189) | 0 | 1 | 0 | 0 |
 | [`KYSELY-002`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L123-L127) | 0 | 2 | 2 | 0 |
-| [`KYSELY-003`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441) | 11 | 27 | 102 | 0 |
+| [`KYSELY-003`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441) | 4 | 27 | 109 | 0 |
 | [`KYSELY-004`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/site/docs/execution.mdx#L39-L42) | 0 | 0 | 0 | 630 |
 | [`KYSELY-006`](https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L1056-L1081) | 0 | 0 | 8 | 0 |
 | [`MULTER-002`](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L236-L246) | 0 | 2 | 0 | 0 |
@@ -241,7 +241,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/immich-app/immich.git

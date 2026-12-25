@@ -1,59 +1,30 @@
 # CandeeGenerations/central-flock
 
-The scan reported 8 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 1,885 of the 6,375 checks stayed open.
 
 | | |
 |---|---|
 | Project | [CandeeGenerations/central-flock](https://github.com/CandeeGenerations/central-flock) |
 | Commit | [`a80a677`](https://github.com/CandeeGenerations/central-flock/tree/a80a6777a86a6d22f93cb093ea0802041d7c7302) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 920 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 6,618 checks. A check is one rule applied to one place in the code.
+Code Assist made 6,375 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 8 | Code Assist found that the code breaks the rule |
-| Passed | 4,706 | The code follows the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
+| Passed | 4,470 | The code follows the rule |
 | Open | 1,885 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 19 | The rule does not concern this place or the installed version |
-| **Total** | **6,618** | |
+| Not applicable | 20 | The rule does not concern this place or the installed version |
+| **Total** | **6,375** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [CandeeGenerations__central-flock.csv.gz](CandeeGenerations__central-flock.csv.gz). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `DRIZZLE-019`, 8 places
-
-| | |
-|---|---|
-| Rule | `DRIZZLE-019` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149)) |
-| Severity | Warning |
-| Library | `drizzle-orm` 0.45.3 |
-| Review | Not reviewed |
-
-**Problem.** update() and delete() without a .where() clause mutate every row in the table.
-
-**Fix.** Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id)).
-
-<details>
-<summary>All 8 places</summary>
-
-- [server/services/calendar-print-history.ts:68](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/calendar-print-history.ts#L68)
-- [server/services/calendar-print-history.ts:69](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/calendar-print-history.ts#L69)
-- [server/services/calendar-print-history.ts:70](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/calendar-print-history.ts#L70)
-- [server/services/calendar-print-history.ts:71](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/calendar-print-history.ts#L71)
-- [server/services/calendar-sync.ts:37](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/calendar-sync.ts#L37)
-- [server/services/calendar-sync.ts:59](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/calendar-sync.ts#L59)
-- [server/services/prayer-sheet.ts:446](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/prayer-sheet.ts#L446)
-- [server/services/sign-in.ts:382](https://github.com/CandeeGenerations/central-flock/blob/a80a6777a86a6d22f93cb093ea0802041d7c7302/server/services/sign-in.ts#L382)
-
-</details>
 
 ## Open checks
 
@@ -61,7 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 1,885 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 1,803 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 81 | It is added in a way that the source does not show completely. |
+| An export or result cannot be read | 1 | Another function builds it. |
 | **Total** | **1,885** | |
 
 To see all 1,885 open checks, filter [CandeeGenerations__central-flock.csv.gz](CandeeGenerations__central-flock.csv.gz) by the outcome `Open`.
@@ -72,8 +45,8 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.104.0 | 0 | 1,251 | 1,756 | 0 |
-| `drizzle-orm` | 0.45.3 | 8 | 2,368 | 96 | 0 |
+| `@tanstack/react-query` | 5.104.0 | 0 | 1,246 | 1,756 | 0 |
+| `drizzle-orm` | 0.45.3 | 0 | 2,138 | 96 | 0 |
 | `react` | 19.3.0 | 0 | 456 | 5 | 0 |
 | `zod` | 4.6.7 | 0 | 267 | 0 | 0 |
 | `vitest` | 5.0.3 | 0 | 179 | 0 | 0 |
@@ -82,17 +55,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `date-fns` | 4.4.0 | 0 | 2 | 15 | 0 |
 | `@anthropic-ai/sdk` | 0.131.0 | 0 | 0 | 0 | 8 |
 | `@tanstack/react-table` | 9.3.1 | 0 | 4 | 2 | 0 |
-| `@vitejs/plugin-react` | 6.1.1 | 0 | 5 | 0 | 1 |
+| `@vitejs/plugin-react` | 6.1.1 | 0 | 4 | 0 | 2 |
 | `@tanstack/react-form` | 1.33.6 | 0 | 2 | 1 | 0 |
 | `@sentry/node` | 11.2.0 | 0 | 0 | 1 | 0 |
 | `resend` | 6.43.0 | 0 | 0 | 1 | 0 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **8** | **4,706** | **1,885** | **19** |
+| **Total** | | **0** | **4,470** | **1,885** | **20** |
 
 <details>
-<summary>Results by rule (96 rules)</summary>
+<summary>Results by rule (95 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -110,7 +83,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 1,815 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 105 | 43 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 8 | 230 | 0 | 0 |
 | [`DRIZZLE-022`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366) | 0 | 9 | 0 | 0 |
 | [`JWT-001`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141) | 0 | 3 | 0 | 0 |
 | [`JWT-002`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112) | 0 | 1 | 2 | 0 |
@@ -149,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 133 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 9 | 336 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 1 | 7 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 5 | 4 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 4 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 8 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 0 | 212 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 2 | 0 | 0 |
@@ -176,7 +148,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 1 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 1 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 1 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 1 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 1 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 8 | 0 | 0 |
@@ -210,7 +182,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CandeeGenerations/central-flock.git

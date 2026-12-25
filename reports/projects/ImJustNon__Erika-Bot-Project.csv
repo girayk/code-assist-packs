@@ -9,9 +9,9 @@ axios,AXIOS-012,Not applicable,app/routes/apis/discord_auth.js,39,
 axios,AXIOS-013,Not applicable,app/routes/apis/discord_auth.js,30,
 cors,CORS-001,Passed,app/public/libs/socket.io/package.json,1,
 cors,CORS-002,Not applicable,app/app.js,49,
-cors,CORS-002,Open,app/public/libs/socket.io/lib/index.ts,278,Cannot verify cors#default origin
+cors,CORS-002,Open,app/public/libs/socket.io/lib/index.ts,278,A condition decides whether cors#default runs
 cors,CORS-003,Not applicable,app/app.js,49,
-cors,CORS-003,Open,app/public/libs/socket.io/lib/index.ts,278,"Cannot verify cors#default origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus, headers"
+cors,CORS-003,Open,app/public/libs/socket.io/lib/index.ts,278,A condition decides whether cors#default runs
 express,EXPRESS-001,Not applicable,app/app.js,45,
 express,EXPRESS-001,Not applicable,app/app.js,46,
 express,EXPRESS-005,Not applicable,app/app.js,49,
@@ -52,7 +52,7 @@ multer,MULTER-008,Not applicable,app/public/libs/axios/test/unit/adapters/http.j
 multer,MULTER-009,Not applicable,app/public/libs/axios/test/unit/adapters/http.js,1682,
 mysql2,MYSQL2-002,Open,database/mysql_connection.js,4,Cannot verify mysql2/promise#default.createPool ssl
 mysql2,MYSQL2-003,Open,database/mysql_connection.js,4,Cannot verify mysql2/promise#default.createPool maxPreparedStatements
-mysql2,MYSQL2-007,Failed,database/mysql_connection.js,7,
+mysql2,MYSQL2-007,Passed,database/mysql_connection.js,7,
 mysql2,MYSQL2-007,Open,database/mysql_connection.js,20,Unresolved chain completion for mysql2/promise#default.createPool.getConnection
 react,REACT-001,Not applicable,app/public/libs/swiper/playground/react/main.js,9,
 react,REACT-002,Not applicable,app/public/libs/swiper/src/react/swiper.mjs,190,

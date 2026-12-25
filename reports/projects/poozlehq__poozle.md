@@ -6,8 +6,8 @@ The scan reported no problems. 39 of the 1,676 checks stayed open.
 |---|---|
 | Project | [poozlehq/poozle](https://github.com/poozlehq/poozle) |
 | Commit | [`d288b14`](https://github.com/poozlehq/poozle/tree/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 509 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **39** | |
 
 <details>
@@ -50,9 +51,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 8 | `AXIOS-005` | [integrations/payments/stripe/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/payments/stripe/src/proxy.ts#L23) | Cannot verify axios#default baseUrl, withXsrfToken |
 | 9 | `AXIOS-005` | [integrations/ticketing/github/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/ticketing/github/src/proxy.ts#L23) | Cannot verify axios#default baseUrl, withXsrfToken |
 | 10 | `AXIOS-005` | [integrations/ticketing/jira/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/ticketing/jira/src/proxy.ts#L23) | Cannot verify axios#default baseUrl, withXsrfToken |
-| 11 | `AXIOS-006` | [integrations/mail/gmail/src/models/message/messages.path.ts:74](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/mail/gmail/src/models/message/messages.path.ts#L74) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 12 | `AXIOS-007` | [engine-server/prisma/seeds/user.ts:59](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L59) | Cannot verify axios#default.post baseUrl, withXsrfToken |
-| 13 | `AXIOS-007` | [engine-server/prisma/seeds/user.ts:82](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L82) | Cannot verify axios#default.post baseUrl, withXsrfToken |
+| 11 | `AXIOS-006` | [integrations/mail/gmail/src/models/message/messages.path.ts:74](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/mail/gmail/src/models/message/messages.path.ts#L74) | A condition decides whether axios#default.get runs |
+| 12 | `AXIOS-007` | [engine-server/prisma/seeds/user.ts:59](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L59) | A condition decides whether axios#default.post runs |
+| 13 | `AXIOS-007` | [engine-server/prisma/seeds/user.ts:82](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L82) | A condition decides whether axios#default.post runs |
 | 14 | `AXIOS-008` | [engine-idk/src/utils/proxy\_path.ts:25](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-idk/src/utils/proxy_path.ts#L25) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
 | 15 | `AXIOS-008` | [integrations/calendar/google\_calendar/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/calendar/google_calendar/src/proxy.ts#L23) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
 | 16 | `AXIOS-008` | [integrations/documentation/confluence/src/proxy.ts:24](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/documentation/confluence/src/proxy.ts#L24) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
@@ -63,9 +64,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 21 | `AXIOS-008` | [integrations/payments/stripe/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/payments/stripe/src/proxy.ts#L23) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
 | 22 | `AXIOS-008` | [integrations/ticketing/github/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/ticketing/github/src/proxy.ts#L23) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
 | 23 | `AXIOS-008` | [integrations/ticketing/jira/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/ticketing/jira/src/proxy.ts#L23) | Cannot verify axios#default transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqR |
-| 24 | `AXIOS-009` | [integrations/mail/gmail/src/models/message/messages.path.ts:74](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/mail/gmail/src/models/message/messages.path.ts#L74) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 25 | `AXIOS-010` | [engine-server/prisma/seeds/user.ts:59](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L59) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
-| 26 | `AXIOS-010` | [engine-server/prisma/seeds/user.ts:82](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L82) | Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyIntercepto |
+| 24 | `AXIOS-009` | [integrations/mail/gmail/src/models/message/messages.path.ts:74](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/mail/gmail/src/models/message/messages.path.ts#L74) | A condition decides whether axios#default.get runs |
+| 25 | `AXIOS-010` | [engine-server/prisma/seeds/user.ts:59](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L59) | A condition decides whether axios#default.post runs |
+| 26 | `AXIOS-010` | [engine-server/prisma/seeds/user.ts:82](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L82) | A condition decides whether axios#default.post runs |
 | 27 | `AXIOS-011` | [engine-idk/src/utils/proxy\_path.ts:25](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-idk/src/utils/proxy_path.ts#L25) | Cannot verify axios#default validateStatus |
 | 28 | `AXIOS-011` | [integrations/calendar/google\_calendar/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/calendar/google_calendar/src/proxy.ts#L23) | Cannot verify axios#default validateStatus |
 | 29 | `AXIOS-011` | [integrations/documentation/confluence/src/proxy.ts:24](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/documentation/confluence/src/proxy.ts#L24) | Cannot verify axios#default validateStatus |
@@ -76,9 +77,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 34 | `AXIOS-011` | [integrations/payments/stripe/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/payments/stripe/src/proxy.ts#L23) | Cannot verify axios#default validateStatus |
 | 35 | `AXIOS-011` | [integrations/ticketing/github/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/ticketing/github/src/proxy.ts#L23) | Cannot verify axios#default validateStatus |
 | 36 | `AXIOS-011` | [integrations/ticketing/jira/src/proxy.ts:23](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/ticketing/jira/src/proxy.ts#L23) | Cannot verify axios#default validateStatus |
-| 37 | `AXIOS-012` | [integrations/mail/gmail/src/models/message/messages.path.ts:74](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/mail/gmail/src/models/message/messages.path.ts#L74) | Cannot verify axios#default.get validateStatus |
-| 38 | `AXIOS-013` | [engine-server/prisma/seeds/user.ts:59](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L59) | Cannot verify axios#default.post validateStatus |
-| 39 | `AXIOS-013` | [engine-server/prisma/seeds/user.ts:82](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L82) | Cannot verify axios#default.post validateStatus |
+| 37 | `AXIOS-012` | [integrations/mail/gmail/src/models/message/messages.path.ts:74](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/integrations/mail/gmail/src/models/message/messages.path.ts#L74) | A condition decides whether axios#default.get runs |
+| 38 | `AXIOS-013` | [engine-server/prisma/seeds/user.ts:59](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L59) | A condition decides whether axios#default.post runs |
+| 39 | `AXIOS-013` | [engine-server/prisma/seeds/user.ts:82](https://github.com/poozlehq/poozle/blob/d288b14c5cfd2a626a6aa981771dcc9895a5dbe8/engine-server/prisma/seeds/user.ts#L82) | A condition decides whether axios#default.post runs |
 
 </details>
 
@@ -203,7 +204,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/poozlehq/poozle.git

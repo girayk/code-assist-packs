@@ -6,8 +6,8 @@ The scan reported no problems. 31 of the 10,602 checks stayed open.
 |---|---|
 | Project | [Augani/openreel-video](https://github.com/Augani/openreel-video), "Professional video, audio, and photo editing in your browser" |
 | Commit | [`a245e66`](https://github.com/Augani/openreel-video/tree/a245e661f4a674e490667861df5f06419abb5d37) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4,031 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 31 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 26 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 5 | It is added in a way that the source does not show completely. |
 | **Total** | **31** | |
 
 <details>
@@ -40,14 +41,14 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx:22](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx#L22) | Unresolved argument of react#default.createElement |
-| 2 | `REACT-001` | [apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx:24](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx#L24) | Unresolved argument of react#default.createElement |
+| 1 | `REACT-001` | [apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx:22](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx#L22) | A condition decides whether react#default.createElement runs |
+| 2 | `REACT-001` | [apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx:24](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/inspector/lazy-inspector-panels.tsx#L24) | A condition decides whether react#default.createElement runs |
 | 3 | `REACT-001` | [apps/web/src/components/editor/inspector/lazy-retry.tsx:104](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/inspector/lazy-retry.tsx#L104) | Unresolved argument of react#default.createElement |
 | 4 | `REACT-007` | [apps/web/src/components/onboarding/shell/OnboardingHost.tsx:20](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/onboarding/shell/OnboardingHost.tsx#L20) | Unresolved argument of react#lazy |
 | 5 | `REACT-007` | [apps/web/src/components/onboarding/shell/OnboardingHost.tsx:21](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/onboarding/shell/OnboardingHost.tsx#L21) | Unresolved argument of react#lazy |
 | 6 | `REACT-007` | [apps/web/src/components/onboarding/shell/OnboardingHost.tsx:22](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/onboarding/shell/OnboardingHost.tsx#L22) | Unresolved argument of react#lazy |
 | 7 | `REACT-007` | [apps/web/src/components/onboarding/shell/OnboardingHost.tsx:23](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/onboarding/shell/OnboardingHost.tsx#L23) | Unresolved argument of react#lazy |
-| 8 | `REACT-007` | [apps/web/src/main.tsx:130](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/main.tsx#L130) | Unresolved argument of react#default.lazy |
+| 8 | `REACT-007` | [apps/web/src/main.tsx:130](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/main.tsx#L130) | A condition decides whether react#default.lazy runs |
 | 9 | `REACT-013` | [apps/web/src/components/editor/BackgroundTasksList.tsx:26](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/BackgroundTasksList.tsx#L26) | Unresolved argument of react#useSyncExternalStore |
 | 10 | `REACT-013` | [apps/web/src/components/editor/BackgroundTasksPanel.tsx:11](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/BackgroundTasksPanel.tsx#L11) | Unresolved argument of react#useSyncExternalStore |
 | 11 | `REACT-013` | [apps/web/src/components/editor/chat/useAIUndoAvailability.ts:25](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/chat/useAIUndoAvailability.ts#L25) | Unresolved argument of react#useSyncExternalStore |
@@ -68,8 +69,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 26 | `REACT-016` | [apps/web/src/components/editor/KeyframeEditorPanel.tsx:324](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/KeyframeEditorPanel.tsx#L324) | Unresolved argument of react#useEffect |
 | 27 | `REACT-016` | [apps/web/src/components/editor/MulticamMonitor.tsx:102](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/MulticamMonitor.tsx#L102) | Unresolved argument of react#useEffect |
 | 28 | `REACT-016` | [apps/web/src/components/editor/project-panel/MediaGridView.tsx:101](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/project-panel/MediaGridView.tsx#L101) | Unresolved argument of react#useLayoutEffect |
-| 29 | `REACT-DOM-001` | [apps/web/src/main.tsx:93](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/main.tsx#L93) | Unresolved argument of react-dom/client#default.createRoot |
-| 30 | `REACT-DOM-003` | [apps/web/src/components/editor/ProjectSwitcher.tsx:356](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/ProjectSwitcher.tsx#L356) | Unresolved argument of react-dom#createPortal |
+| 29 | `REACT-DOM-001` | [apps/web/src/main.tsx:93](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/main.tsx#L93) | A condition decides whether react-dom/client#default.createRoot runs |
+| 30 | `REACT-DOM-003` | [apps/web/src/components/editor/ProjectSwitcher.tsx:356](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/ProjectSwitcher.tsx#L356) | A condition decides whether react-dom#createPortal runs |
 | 31 | `REACT-DOM-003` | [apps/web/src/components/editor/ProjectSwitcher.tsx:364](https://github.com/Augani/openreel-video/blob/a245e661f4a674e490667861df5f06419abb5d37/apps/web/src/components/editor/ProjectSwitcher.tsx#L364) | Unresolved argument of react-dom#createPortal |
 
 </details>
@@ -167,7 +168,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Augani/openreel-video.git

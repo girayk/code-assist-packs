@@ -1,26 +1,26 @@
 # Pidzzzz/vigil
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [Pidzzzz/vigil](https://github.com/Pidzzzz/vigil) |
 | Commit | [`de055ca`](https://github.com/Pidzzzz/vigil/tree/de055ca8733a3f78989445f9b77349a54c39e981) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 65 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,273 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,265 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 1 | Code Assist found that the code breaks the rule |
-| Passed | 941 | The code follows the rule |
+| Passed | 933 | The code follows the rule |
 | Open | 19 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 312 | The rule does not concern this place or the installed version |
-| **Total** | **1,273** | |
+| **Total** | **1,265** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [Pidzzzz__vigil.csv](Pidzzzz__vigil.csv). Some rows loo
 | Rule | `PG-012` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28)) |
 | Severity | Warning |
 | Library | `pg` 8.23.1 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** A client acquired with await pool.connect() must be released with client.release(); a leaked handle exhausts the pool and a second release throws.
 
@@ -44,7 +44,7 @@ Every check is listed in [Pidzzzz__vigil.csv](Pidzzzz__vigil.csv). Some rows loo
 <details>
 <summary>The place</summary>
 
-- [src/worker/index.ts:59](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/worker/index.ts#L59)
+- [src/worker/index.ts:59](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/worker/index.ts#L59). The client is kept for the whole life of the process on purpose.
 
 </details>
 
@@ -55,8 +55,9 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | The rendered output cannot be read | 10 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 4 | Another function builds it. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **19** | |
 
 <details>
@@ -64,9 +65,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-018` | [src/app/(app)/actions.ts:57](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/app/%28app%29/actions.ts#L57) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 2 | `DRIZZLE-018` | [src/app/(app)/actions.ts:67](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/app/%28app%29/actions.ts#L67) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 3 | `DRIZZLE-018` | [src/db/seed.ts:26](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/db/seed.ts#L26) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 1 | `DRIZZLE-018` | [src/app/(app)/actions.ts:57](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/app/%28app%29/actions.ts#L57) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 2 | `DRIZZLE-018` | [src/app/(app)/actions.ts:67](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/app/%28app%29/actions.ts#L67) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 3 | `DRIZZLE-018` | [src/db/seed.ts:26](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/db/seed.ts#L26) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 4 | `DRIZZLE-018` | [src/worker/heartbeat.ts:111](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/worker/heartbeat.ts#L111) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
 | 5 | `NEXT-FETCH-001` | [src/app/(app)/layout.tsx:1](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/app/%28app%29/layout.tsx#L1) | Unresolved nested view calls |
 | 6 | `NEXT-FETCH-001` | [src/app/(app)/monitors/\[id\]/page.tsx:1](https://github.com/Pidzzzz/vigil/blob/de055ca8733a3f78989445f9b77349a54c39e981/src/app/%28app%29/monitors/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
@@ -94,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `pg` | 8.23.1 | 1 | 689 | 0 | 95 |
 | `next` | 15.5.29 | 0 | 61 | 14 | 216 |
-| `drizzle-orm` | 0.45.4 | 0 | 135 | 4 | 0 |
+| `drizzle-orm` | 0.45.4 | 0 | 127 | 4 | 0 |
 | `vitest` | 5.1.2 | 0 | 29 | 0 | 0 |
 | `pg-boss` | 12.40.0 | 0 | 12 | 1 | 0 |
 | `zod` | 4.6.7 | 0 | 7 | 0 | 0 |
@@ -102,10 +103,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `better-auth` | 1.7.29 | 0 | 2 | 0 | 1 |
 | `react-dom` | 19.3.1 | 0 | 0 | 0 | 0 |
 | `resend` | 6.41.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **941** | **19** | **312** |
+| **Total** | | **1** | **933** | **19** | **312** |
 
 <details>
-<summary>Results by rule (59 rules)</summary>
+<summary>Results by rule (58 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -118,7 +119,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 12 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 90 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 5 | 4 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 8 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 7 | 0 | 81 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 8 | 0 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -185,7 +185,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Pidzzzz/vigil.git

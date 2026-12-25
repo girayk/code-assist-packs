@@ -4,9 +4,9 @@ drizzle-orm,DRIZZLE-013,Passed,src/server/db/schema.ts,10,
 drizzle-orm,DRIZZLE-013,Passed,src/server/db/schema.ts,12,
 drizzle-orm,DRIZZLE-013,Passed,src/server/db/schema.ts,31,
 drizzle-orm,DRIZZLE-013,Passed,src/server/db/schema.ts,52,
-mysql2,MYSQL2-002,Open,src/server/db/index.ts,20,Cannot verify mysql2/promise#createPool ssl
+mysql2,MYSQL2-002,Open,src/server/db/index.ts,20,A condition decides whether mysql2/promise#createPool runs
 mysql2,MYSQL2-002,Passed,src/server/restore/database.ts,24,
-mysql2,MYSQL2-003,Open,src/server/db/index.ts,20,Cannot verify mysql2/promise#createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,src/server/db/index.ts,20,A condition decides whether mysql2/promise#createPool runs
 mysql2,MYSQL2-003,Open,src/server/restore/database.ts,24,Cannot verify mysql2/promise#createConnection maxPreparedStatements
 mysql2,MYSQL2-006,Passed,src/server/restore/cli.ts,53,
 mysql2,MYSQL2-006,Passed,src/server/restore/cli.ts,56,
@@ -1167,50 +1167,50 @@ react,REACT-022,Passed,src/components/dashboard/billing-statements/UpdateBilling
 @trpc/server,TRPC-005,Passed,src/server/api/trpc.ts,42,
 @trpc/server,TRPC-007,Passed,src/server/api/trpc.ts,42,
 @trpc/server,TRPC-009,Open,src/server/api/trpc.ts,42,Cannot verify @trpc/server#initTRPC.context transformer
-@trpc/server,TRPC-010,Open,src/server/api/routers/actor.ts,168,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,33,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,42,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,45,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,48,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,53,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,62,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,63,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,310,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,328,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,384,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,440,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,483,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,488,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,src/server/api/routers/actor.ts,168,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,33,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,42,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,45,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,48,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,53,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,62,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement-item.ts,63,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,310,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,328,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,384,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,440,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,483,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,src/server/api/routers/billing-statement.ts,488,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,src/server/api/trpc.ts,79,
-@trpc/server,TRPC-011,Open,src/server/api/routers/actor.ts,168,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,33,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,42,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,45,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,48,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,53,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,62,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,63,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,310,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,328,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,384,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,440,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,483,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,488,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,src/server/api/routers/actor.ts,168,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,33,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,42,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,45,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,48,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,53,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,62,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement-item.ts,63,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,310,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,328,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,384,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,440,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,483,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,src/server/api/routers/billing-statement.ts,488,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,src/server/api/trpc.ts,79,
-@trpc/server,TRPC-012,Open,src/server/api/routers/actor.ts,168,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,33,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,42,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,45,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,48,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,53,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,62,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,63,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,310,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,328,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,384,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,440,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,483,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,488,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,src/server/api/routers/actor.ts,168,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,33,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,42,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,45,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,48,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,53,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,62,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement-item.ts,63,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,310,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,328,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,384,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,440,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,483,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,src/server/api/routers/billing-statement.ts,488,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,src/server/api/trpc.ts,79,
 vitest,VITEST-001,Not applicable,src/app/tests/components/actor-list.test.tsx,46,
 vitest,VITEST-001,Not applicable,src/app/tests/components/actor-list.test.tsx,68,

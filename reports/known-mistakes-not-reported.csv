@@ -1,0 +1,1563 @@
+library,rule,repository,commit,version,kind,code_or_case,result,class,reason
+@nestjs/axios,NEST-AXIOS-003,CatsMiaow/nestjs-project-structure,1a75480c6ffd0dbe9ba0562ed9f2367070125c24,12.0.1,program,"import { HttpService as Subject } from ""@nestjs/axios"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.get(null);
+  
+}
+",stayed open,missed,
+@nestjs/core,NEST-DI-002,chaynHQ/bloom-backend,40c29e20d5eeae34154876e8c8cb5263a97071a3,12.7.4,test case,context,stayed open,missed,
+@nestjs/core,NEST-DI-002,dev-enoch/relay,fd9a942a35804e7612a9ffa5b20a7889d8b91f94,12.1.2,test case,context,stayed open,missed,
+@nestjs/core,NEST-DI-002,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,test case,context,stayed open,missed,
+@nestjs/core,NEST-DI-003,chaynHQ/bloom-backend,40c29e20d5eeae34154876e8c8cb5263a97071a3,12.7.4,test case,context,stayed open,missed,
+@nestjs/core,NEST-DI-003,dev-enoch/relay,fd9a942a35804e7612a9ffa5b20a7889d8b91f94,12.1.2,test case,context,stayed open,missed,
+@nestjs/core,NEST-DI-003,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,test case,context,stayed open,missed,
+@nestjs/terminus,NEST-HEALTH-002,CatsMiaow/nestjs-project-structure,1a75480c6ffd0dbe9ba0562ed9f2367070125c24,12.1.0,test case,"injected, inside health.check([...])",stayed open,missed,
+@nestjs/terminus,NEST-HEALTH-002,dev-enoch/relay,fd9a942a35804e7612a9ffa5b20a7889d8b91f94,12.1.0,test case,"injected, inside health.check([...])",stayed open,missed,
+@nestjs/terminus,NEST-HEALTH-006,CatsMiaow/nestjs-project-structure,1a75480c6ffd0dbe9ba0562ed9f2367070125c24,12.1.0,test case,"injected service, common form",stayed open,missed,
+@nestjs/terminus,NEST-HEALTH-006,dev-enoch/relay,fd9a942a35804e7612a9ffa5b20a7889d8b91f94,12.1.0,test case,"injected service, common form",stayed open,missed,
+@mikro-orm/nestjs,NEST-MIKRO-002,rubiin/ultimate-nest,f6298c98cadfe31b602d8a8f580f768a3c2530e3,7.1.0,test case,no-forfeature,stayed open,missed,
+@mikro-orm/nestjs,NEST-MIKRO-002,rubiin/ultimate-nest,f6298c98cadfe31b602d8a8f580f768a3c2530e3,7.1.0,test case,registered-elsewhere-not-exported,stayed open,missed,
+@nestjs/core,NEST-REFLECTOR-001,chaynHQ/bloom-backend,40c29e20d5eeae34154876e8c8cb5263a97071a3,12.7.4,test case,case 28,stayed open,missed,
+@nestjs/core,NEST-REFLECTOR-001,dev-enoch/relay,fd9a942a35804e7612a9ffa5b20a7889d8b91f94,12.1.2,test case,case 28,stayed open,missed,
+@nestjs/core,NEST-REFLECTOR-001,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,test case,case 28,stayed open,missed,
+@nestjs/typeorm,NEST-TYPEORM-003,CatsMiaow/nestjs-project-structure,1a75480c6ffd0dbe9ba0562ed9f2367070125c24,12.0.2,test case,registered in another module that does not export it,stayed open,missed,
+next,NEXT-GROUP-001,joecohens/epoch,9a3516fbb01752b02f6d947125fc341d726b2d1d,16.3.4,test case,catch-all pages with two parameter names,no result,missed,
+next,NEXT-GROUP-001,joecohens/epoch,9a3516fbb01752b02f6d947125fc341d726b2d1d,16.3.4,test case,optional catch-all below a page of another group,passed,missed,
+next,NEXT-GROUP-001,NextJSTemplates/play-nextjs,8347336127f3c903cf380bd98f3e08415251d38a,16.5.3,test case,catch-all pages with two parameter names,no result,missed,
+next,NEXT-GROUP-001,NextJSTemplates/play-nextjs,8347336127f3c903cf380bd98f3e08415251d38a,16.5.3,test case,optional catch-all below a page of another group,passed,missed,
+next,NEXT-GROUP-001,Sarthak816/NextFlow,1434b1f52c05b2793fcb3cc1a90feea5efec5342,16.2.2,test case,catch-all pages with two parameter names,no result,missed,
+next,NEXT-GROUP-001,Sarthak816/NextFlow,1434b1f52c05b2793fcb3cc1a90feea5efec5342,16.2.2,test case,optional catch-all below a page of another group,passed,missed,
+typeorm,TYPEORM-009,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,test case,delete with an empty list,stayed open,missed,
+typeorm,TYPEORM-009,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { DataSource as Subject } from ""typeorm"";
+const subject = Subject.getRepository();
+export async function run(input) {
+  
+  subject.delete(true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-009,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { DataSource as Subject } from ""typeorm"";
+const subject = Subject.getRepository();
+export async function run(input) {
+  
+  subject.update(true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-009,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { Repository as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.delete(true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-009,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { Repository as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.update(true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-009,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,test case,update with {},stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,test case,delete with {},stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { DataSource as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.delete(""a"", true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { DataSource as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.manager.delete(""a"", true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { DataSource as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.manager.update(""a"", true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { DataSource as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.update(""a"", true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { EntityManager as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.delete(""a"", true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { EntityManager as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.manager.delete(""a"", true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { EntityManager as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.manager.update(""a"", true);
+  
+}
+",stayed open,missed,
+typeorm,TYPEORM-010,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,1.1.4,program,"import { EntityManager as Subject } from ""typeorm"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.update(""a"", true);
+  
+}
+",stayed open,missed,
+better-auth,BETTER-AUTH-001,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.2.7,program,"import { oidcProvider as Subject } from ""better-auth/plugins"";
+
+export async function run(input) {
+  
+  Subject();
+  
+}
+",not applicable,release too old,the rule starts with release 1.7.0
+better-auth,BETTER-AUTH-001,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.2.7,test case,removed oidcProvider plugin,not applicable,release too old,the rule starts with release 1.7.0
+better-auth,BETTER-AUTH-002,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.2.7,program,"import { mcp as Subject } from ""better-auth/plugins"";
+
+export async function run(input) {
+  
+  Subject();
+  
+}
+",not applicable,release too old,the rule starts with release 1.7.0
+better-auth,BETTER-AUTH-002,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.2.7,test case,removed mcp plugin,not applicable,release too old,the rule starts with release 1.7.0
+better-auth,BETTER-AUTH-006,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.2.7,program,"import { genericOAuthClient as Subject } from ""better-auth/client/plugins"";
+
+export async function run(input) {
+  
+  Subject();
+  
+}
+",not applicable,release too old,the rule starts with release 1.7.0
+better-auth,BETTER-AUTH-006,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.2.7,test case,removed generic OAuth client plugin,not applicable,release too old,the rule starts with release 1.7.0
+@clerk/nextjs,CLERK-NEXT-005,khilesh321/toolix-ai,8b0e388f5ae3c90595f0bca0f25c35fae19b26ac,7.0.5,program,"import { createRouteMatcher as Subject } from ""@clerk/nextjs/server"";
+
+export async function run(input) {
+  
+  Subject();
+  
+}
+",not applicable,release too old,the rule starts with release 7.5.14
+@clerk/nextjs,CLERK-NEXT-005,Sarthak816/NextFlow,1434b1f52c05b2793fcb3cc1a90feea5efec5342,7.0.8,program,"import { createRouteMatcher as Subject } from ""@clerk/nextjs/server"";
+
+export async function run(input) {
+  
+  Subject();
+  
+}
+",not applicable,release too old,the rule starts with release 7.5.14
+date-fns,DATEFNS-015,howion/anatolia-19th,8e148643f4b9bab6e7d9706fe197b71c89859b72,4.4.0,program,"import { formatDistanceToNow as Subject } from ""date-fns"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,formatDistanceToNow() accepts a number as a date
+date-fns,DATEFNS-015,joecohens/epoch,9a3516fbb01752b02f6d947125fc341d726b2d1d,4.4.0,program,"import { formatDistanceToNow as Subject } from ""date-fns"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,formatDistanceToNow() accepts a number as a date
+date-fns,DATEFNS-015,Sarthak816/NextFlow,1434b1f52c05b2793fcb3cc1a90feea5efec5342,4.1.0,program,"import { formatDistanceToNow as Subject } from ""date-fns"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,formatDistanceToNow() accepts a number as a date
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/aws-data-api/pg"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/better-sqlite3"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/bun-sql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/bun-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/d1"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/durable-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/expo-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/gel"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/libsql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/mysql-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/mysql2"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/neon-http"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/neon-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/netlify-db"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/node-postgres"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/op-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/pg-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/pglite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/planetscale-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/postgres-js"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/mysql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/pg"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/singlestore"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/singlestore-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/sql-js"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/sqlite-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/tidb-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/vercel-postgres"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/xata-http"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/aws-data-api/pg"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/better-sqlite3"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/bun-sql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/bun-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/d1"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/durable-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/expo-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/gel"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/libsql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/mysql-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/mysql2"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/neon-http"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/neon-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/netlify-db"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/node-postgres"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/op-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/pg-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/pglite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/planetscale-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/postgres-js"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/mysql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/pg"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/singlestore"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/singlestore-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/sql-js"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/sqlite-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/tidb-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/vercel-postgres"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,yang991178/fluent-reader,5912070309759eff37204a5046caba3c780fa4c0,0.45.2,program,"import { drizzle as Subject } from ""drizzle-orm/xata-http"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/aws-data-api/pg"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/better-sqlite3"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/bun-sql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/bun-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/d1"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/durable-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/expo-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/gel"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/libsql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/mysql-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/mysql2"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/neon-http"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/neon-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/netlify-db"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/node-postgres"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/op-sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/pg-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/pglite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/planetscale-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/postgres-js"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/mysql"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/pg"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/prisma/sqlite"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/singlestore"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/singlestore-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/sql-js"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/sqlite-proxy"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/tidb-serverless"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/vercel-postgres"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+drizzle-orm,DRIZZLE-018,Yeasifjanimishad/Elite-Mess-Management,a40de7c363dee5fca41ea7c2e832c846996bdce6,0.45.4,program,"import { drizzle as Subject } from ""drizzle-orm/xata-http"";
+const subject = Subject();
+export async function run(input) {
+  
+  subject.values(true);
+  
+}
+",passed,no mistake,values() turns a number or a boolean into a row of defaults and does not throw
+express,EXPRESS-013,miroslavpejic85/mirotalkc2c,b20b46e090b352a14bdc56b225d54ed1c88ff4d0,5.3.0,program,"import Subject from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,miroslavpejic85/mirotalkc2c,b20b46e090b352a14bdc56b225d54ed1c88ff4d0,5.3.0,program,"import Subject from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,miroslavpejic85/mirotalkc2c,b20b46e090b352a14bdc56b225d54ed1c88ff4d0,5.3.0,program,"import Subject from ""express"";
+const subject = Subject.Router();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,miroslavpejic85/mirotalkc2c,b20b46e090b352a14bdc56b225d54ed1c88ff4d0,5.3.0,program,"import Subject from ""express"";
+const subject = Subject.Router();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,miroslavpejic85/mirotalkc2c,b20b46e090b352a14bdc56b225d54ed1c88ff4d0,5.3.0,program,"import { Router as Subject } from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,miroslavpejic85/mirotalkc2c,b20b46e090b352a14bdc56b225d54ed1c88ff4d0,5.3.0,program,"import { Router as Subject } from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,Rukshan2000/passkey-kit,7bb6615cacdc377c3c2a2ec7b59e711abe5e14ab,5.3.0,program,"import Subject from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,Rukshan2000/passkey-kit,7bb6615cacdc377c3c2a2ec7b59e711abe5e14ab,5.3.0,program,"import Subject from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,Rukshan2000/passkey-kit,7bb6615cacdc377c3c2a2ec7b59e711abe5e14ab,5.3.0,program,"import Subject from ""express"";
+const subject = Subject.Router();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,Rukshan2000/passkey-kit,7bb6615cacdc377c3c2a2ec7b59e711abe5e14ab,5.3.0,program,"import Subject from ""express"";
+const subject = Subject.Router();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,Rukshan2000/passkey-kit,7bb6615cacdc377c3c2a2ec7b59e711abe5e14ab,5.3.0,program,"import { Router as Subject } from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,Rukshan2000/passkey-kit,7bb6615cacdc377c3c2a2ec7b59e711abe5e14ab,5.3.0,program,"import { Router as Subject } from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,ujwalp198/Enterprise-AI-Knowledge-Assistant-,eb5e255366e396bff72bf6f499e1e63c72a8fad4,5.2.1,program,"import Subject from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,ujwalp198/Enterprise-AI-Knowledge-Assistant-,eb5e255366e396bff72bf6f499e1e63c72a8fad4,5.2.1,program,"import Subject from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,ujwalp198/Enterprise-AI-Knowledge-Assistant-,eb5e255366e396bff72bf6f499e1e63c72a8fad4,5.2.1,program,"import Subject from ""express"";
+const subject = Subject.Router();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,ujwalp198/Enterprise-AI-Knowledge-Assistant-,eb5e255366e396bff72bf6f499e1e63c72a8fad4,5.2.1,program,"import Subject from ""express"";
+const subject = Subject.Router();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,ujwalp198/Enterprise-AI-Knowledge-Assistant-,eb5e255366e396bff72bf6f499e1e63c72a8fad4,5.2.1,program,"import { Router as Subject } from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.header(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+express,EXPRESS-013,ujwalp198/Enterprise-AI-Knowledge-Assistant-,eb5e255366e396bff72bf6f499e1e63c72a8fad4,5.2.1,program,"import { Router as Subject } from ""express"";
+const subject = Subject();
+export async function run(input) {
+  subject.get(""/a"", async (p0, p1) => {
+  p1.set(""Content-Type"", true);
+  });
+}
+",passed,no mistake,"res.set() accepts true as a content type and does not throw, only a list throws"
+graphql,GRAPHQL-016,graphql/graphql-http,efbb3c51ef99a1b01fe43e4d0aecfb978971d625,17.0.2,program,"import { parse as Subject } from ""graphql"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""maxTokens"": ""a"" });
+  
+}
+",not applicable,release too old,the rule starts with release 17.1.0
+graphql,GRAPHQL-016,graphql/graphql-http,efbb3c51ef99a1b01fe43e4d0aecfb978971d625,17.0.2,program,"import { parse as Subject } from ""graphql/language"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""maxTokens"": ""a"" });
+  
+}
+",not applicable,release too old,the rule starts with release 17.1.0
+graphql,GRAPHQL-016,Papooch/nestjs-cls,b1680be34d4fd5941d50f0f9bb3f215a4f2229f6,17.0.2,program,"import { parse as Subject } from ""graphql"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""maxTokens"": ""a"" });
+  
+}
+",not applicable,release too old,the rule starts with release 17.1.0
+graphql,GRAPHQL-016,Papooch/nestjs-cls,b1680be34d4fd5941d50f0f9bb3f215a4f2229f6,17.0.2,program,"import { parse as Subject } from ""graphql/language"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""maxTokens"": ""a"" });
+  
+}
+",not applicable,release too old,the rule starts with release 17.1.0
+jose,JOSE-007,fredrikburmester/streamystats,cf8dd6c757ff12c210916781a43d0624fcf99ea8,6.2.18,program,"import Subject from ""jose"";
+
+export async function run(input) {
+  
+  Subject.createRemoteJWKSet(""a"", { ""timeoutDuration"": [""a""] });
+  
+}
+",passed,no mistake,createRemoteJWKSet() ignores a timeoutDuration that is not a number
+jose,JOSE-007,fredrikburmester/streamystats,cf8dd6c757ff12c210916781a43d0624fcf99ea8,6.2.18,program,"import { createRemoteJWKSet as Subject } from ""jose"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""timeoutDuration"": [""a""] });
+  
+}
+",passed,no mistake,createRemoteJWKSet() ignores a timeoutDuration that is not a number
+jose,JOSE-007,netlify/examples,bb3220a24ee79f8adb70b1c01fdffc90b38c6246,6.2.14,program,"import Subject from ""jose"";
+
+export async function run(input) {
+  
+  Subject.createRemoteJWKSet(""a"", { ""timeoutDuration"": [""a""] });
+  
+}
+",passed,no mistake,createRemoteJWKSet() ignores a timeoutDuration that is not a number
+jose,JOSE-007,netlify/examples,bb3220a24ee79f8adb70b1c01fdffc90b38c6246,6.2.14,program,"import { createRemoteJWKSet as Subject } from ""jose"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""timeoutDuration"": [""a""] });
+  
+}
+",passed,no mistake,createRemoteJWKSet() ignores a timeoutDuration that is not a number
+jose,JOSE-007,Twisuki/resumic,d62ef2e9e405eee681d12cd1efe276912d737288,6.2.12,program,"import Subject from ""jose"";
+
+export async function run(input) {
+  
+  Subject.createRemoteJWKSet(""a"", { ""timeoutDuration"": [""a""] });
+  
+}
+",passed,no mistake,createRemoteJWKSet() ignores a timeoutDuration that is not a number
+jose,JOSE-007,Twisuki/resumic,d62ef2e9e405eee681d12cd1efe276912d737288,6.2.12,program,"import { createRemoteJWKSet as Subject } from ""jose"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""timeoutDuration"": [""a""] });
+  
+}
+",passed,no mistake,createRemoteJWKSet() ignores a timeoutDuration that is not a number
+@nestjs/config,NEST-CONFIG-005,dev-enoch/relay,fd9a942a35804e7612a9ffa5b20a7889d8b91f94,12.0.1,program,"import { ConfigModule as Subject } from ""@nestjs/config"";
+
+export async function run(input) {
+  
+  Subject.forRoot({  });
+  
+}
+",passed,no mistake,forRoot({}) without a validationSchema starts
+@nestjs/config,NEST-CONFIG-005,nestjs/example-ecommerce-backend,bbcce72d905843861c2215bb804324a10a376519,12.1.1,program,"import { ConfigModule as Subject } from ""@nestjs/config"";
+
+export async function run(input) {
+  
+  Subject.forRoot({  });
+  
+}
+",passed,no mistake,forRoot({}) without a validationSchema starts
+@nestjs/config,NEST-CONFIG-005,squareboat/nestjs-boilerplate,be1feb121dbe1ba638ef5be09ed8ea580798a726,12.0.1,program,"import { ConfigModule as Subject } from ""@nestjs/config"";
+
+export async function run(input) {
+  
+  Subject.forRoot({  });
+  
+}
+",passed,no mistake,forRoot({}) without a validationSchema starts
+@nestjs/core,NEST-CONTEXT-001,chaynHQ/bloom-backend,40c29e20d5eeae34154876e8c8cb5263a97071a3,12.7.4,program,"import { ExecutionContextHost as Subject } from ""@nestjs/core/internal"";
+
+export async function run(input) {
+  
+  new Subject(null);
+  
+}
+",not applicable,no mistake,"creating the host with null works, only a later switchToHttp().getRequest() throws"
+@nestjs/core,NEST-CONTEXT-001,dev-enoch/relay,fd9a942a35804e7612a9ffa5b20a7889d8b91f94,12.1.2,program,"import { ExecutionContextHost as Subject } from ""@nestjs/core/internal"";
+
+export async function run(input) {
+  
+  new Subject(null);
+  
+}
+",not applicable,no mistake,"creating the host with null works, only a later switchToHttp().getRequest() throws"
+@nestjs/core,NEST-CONTEXT-001,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,program,"import { ExecutionContextHost as Subject } from ""@nestjs/core/internal"";
+
+export async function run(input) {
+  
+  new Subject(null);
+  
+}
+",not applicable,no mistake,"creating the host with null works, only a later switchToHttp().getRequest() throws"
+@nestjs/core,NEST-CTRL-003,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,test case,basic,not applicable,release too old,release 12.6.3 still accepts this code: https://github.com/nestjs/nest/blob/v12.6.3/packages/core/router/router-explorer.ts#L368-L383
+@nestjs/core,NEST-CTRL-003,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,test case,basic,not applicable,release too old,release 12.6.3 still accepts this code: https://github.com/nestjs/nest/blob/v12.6.3/packages/core/router/router-explorer.ts#L368-L383
+@nestjs/core,NEST-MW-001,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,test case,basic,not applicable,release too old,release 12.6.3 still accepts this code: https://github.com/nestjs/nest/blob/v12.6.3/packages/core/middleware/utils.ts#L230-L233
+@nestjs/core,NEST-MW-001,miZyind/nestjs-demo,4672c9b80bcd830d3c222015123ef7af3a385fa9,12.6.3,test case,basic,not applicable,release too old,release 12.6.3 still accepts this code: https://github.com/nestjs/nest/blob/v12.6.3/packages/core/middleware/utils.ts#L230-L233
+@testing-library/react,TLR-007,niyati34/college-meme-page,e34ff12008e4fc6a2ad90bcfb7b4b7a641f9b7b7,16.3.0,program,"import { render as Subject } from ""@testing-library/react"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""legacyRoot"": ""a"" });
+  
+}
+",no result,no mistake,"the project uses React 18, where legacyRoot still works"
+@testing-library/react,TLR-007,niyati34/college-meme-page,e34ff12008e4fc6a2ad90bcfb7b4b7a641f9b7b7,16.3.0,test case,legacyRoot,no result,no mistake,"the project uses React 18, where legacyRoot still works"
+@testing-library/react,TLR-008,niyati34/college-meme-page,e34ff12008e4fc6a2ad90bcfb7b4b7a641f9b7b7,16.3.0,test case,case 5,no result,no mistake,"the project uses React 18, where legacyRoot still works"
+@testing-library/react,TLR-008,niyati34/college-meme-page,e34ff12008e4fc6a2ad90bcfb7b4b7a641f9b7b7,16.3.0,program,"import { renderHook as Subject } from ""@testing-library/react"";
+
+export async function run(input) {
+  
+  Subject(""a"", { ""legacyRoot"": ""a"" });
+  
+}
+",no result,no mistake,"the project uses React 18, where legacyRoot still works"
+@tanstack/react-form,TQ-FORM-014,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.9.0,program,"import { useStore as Subject } from ""@tanstack/react-form"";
+
+export async function run(input) {
+  
+  Subject();
+  
+}
+",not applicable,release too old,the rule starts with release 1.33.0
+@tanstack/react-router,TQ-ROUTER-001,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,1.171.0,program,"import { createRoute as Subject } from ""@tanstack/react-router"";
+
+export async function run(input) {
+  
+  Subject({ ""getParentRoute"": 7 });
+  
+}
+",passed,outside the rule,"outside the rule: it only covers routes with a path. createRoute() itself works, but adding this route to a router throws, and no rule reports that"
+@tanstack/react-router,TQ-ROUTER-001,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,1.171.0,program,"import { createRoute as Subject } from ""@tanstack/react-router"";
+
+export async function run(input) {
+  
+  Subject({ ""getParentRoute"": 7 });
+  
+}
+",passed,outside the rule,"outside the rule: it only covers routes with a path. createRoute() itself works, but adding this route to a router throws, and no rule reports that"
+@tanstack/react-router,TQ-ROUTER-001,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.97.21,program,"import { createRoute as Subject } from ""@tanstack/react-router"";
+
+export async function run(input) {
+  
+  Subject({ ""getParentRoute"": 7 });
+  
+}
+",passed,outside the rule,"outside the rule: it only covers routes with a path. createRoute() itself works, but adding this route to a router throws, and no rule reports that"
+@tanstack/react-router,TQ-ROUTER-002,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,1.171.0,program,"import { createRoute as Subject } from ""@tanstack/react-router"";
+
+export async function run(input) {
+  
+  Subject({ ""getParentRoute"": 7 });
+  
+}
+",passed,outside the rule,"outside the rule: it only covers routes with an id. createRoute() itself works, but adding this route to a router throws, and no rule reports that"
+@tanstack/react-router,TQ-ROUTER-002,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,1.171.0,program,"import { createRoute as Subject } from ""@tanstack/react-router"";
+
+export async function run(input) {
+  
+  Subject({ ""getParentRoute"": 7 });
+  
+}
+",passed,outside the rule,"outside the rule: it only covers routes with an id. createRoute() itself works, but adding this route to a router throws, and no rule reports that"
+@tanstack/react-router,TQ-ROUTER-002,niraj-khatiwada/ultimate-nestjs-client,938273d0e48d48030c934679a52b3d1ffebfb80d,1.97.21,program,"import { createRoute as Subject } from ""@tanstack/react-router"";
+
+export async function run(input) {
+  
+  Subject({ ""getParentRoute"": 7 });
+  
+}
+",passed,outside the rule,"outside the rule: it only covers routes with an id. createRoute() itself works, but adding this route to a router throws, and no rule reports that"
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.context.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.create();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.meta.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.context.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.create();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.meta.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.context.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.create();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.meta.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.context.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.create();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.meta.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.context.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.create();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server"";
+const subject = Subject.meta.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.context.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.create();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.meta();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-003,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { initTRPC as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+const subject = Subject.meta.context();
+export async function run(input) {
+  
+  subject.router(7);
+  
+}
+",passed,no mistake,router() accepts a number and does not throw
+@trpc/server,TRPC-016,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { tracked as Subject } from ""@trpc/server"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,tracked() accepts a number as id and does not throw
+@trpc/server,TRPC-016,icflorescu/trpc-sveltekit,420fc6dbcfda3d8b99111ed7a8e30bc056f0b62c,11.25.2,program,"import { tracked as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,tracked() accepts a number as id and does not throw
+@trpc/server,TRPC-016,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { tracked as Subject } from ""@trpc/server"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,tracked() accepts a number as id and does not throw
+@trpc/server,TRPC-016,kriasoft/react-starter-kit,6993bca04a6f8a89e86f7d4f7384a99c42e745f9,11.37.2,program,"import { tracked as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,tracked() accepts a number as id and does not throw
+@trpc/server,TRPC-016,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { tracked as Subject } from ""@trpc/server"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,tracked() accepts a number as id and does not throw
+@trpc/server,TRPC-016,letstri/permix,966c360e172920a923a9c89d5801683ed99c9e0e,11.36.7,program,"import { tracked as Subject } from ""@trpc/server/unstable-core-do-not-import"";
+
+export async function run(input) {
+  
+  Subject(7);
+  
+}
+",passed,no mistake,tracked() accepts a number as id and does not throw
+@vitejs/plugin-react,VITE-REACT-005,ujwalp198/Enterprise-AI-Knowledge-Assistant-,eb5e255366e396bff72bf6f499e1e63c72a8fad4,6.0.5,program,"import Subject from ""@vitejs/plugin-react"";
+
+export async function run(input) {
+  
+  Subject({ ""compiler"": { ""logDiagnostics"": ""a"" } });
+  
+}
+",not applicable,release too old,the rule starts with release 6.1.2

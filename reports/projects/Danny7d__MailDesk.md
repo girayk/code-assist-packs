@@ -6,8 +6,8 @@ The scan reported no problems. 50 of the 454 checks stayed open.
 |---|---|
 | Project | [Danny7d/MailDesk](https://github.com/Danny7d/MailDesk) |
 | Commit | [`f6f8c2d`](https://github.com/Danny7d/MailDesk/tree/f6f8c2d3564b78319361b593d224ff367193d6ec) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 84 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 12 | It comes from other components or from a condition. |
 | An export or result cannot be read | 12 | Another function builds it. |
 | The call cannot be followed | 8 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **50** | |
 
 <details>
@@ -43,10 +44,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `FASTIFY-013` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | Cannot verify fastify#default handlerTimeout |
-| 2 | `FASTIFY-014` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | Cannot verify fastify#default handlerTimeout |
-| 3 | `FASTIFY-015` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | Cannot verify fastify#default bodyLimit |
-| 4 | `FASTIFY-016` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | Cannot verify fastify#default bodyLimit |
+| 1 | `FASTIFY-013` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | A condition decides whether fastify#default runs |
+| 2 | `FASTIFY-014` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | A condition decides whether fastify#default runs |
+| 3 | `FASTIFY-015` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | A condition decides whether fastify#default runs |
+| 4 | `FASTIFY-016` | [apps/api/src/server.ts:52](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/apps/api/src/server.ts#L52) | A condition decides whether fastify#default runs |
 | 5 | `NEXT-FETCH-001` | [src/app/dashboard/inbox/\[id\]/page.tsx:1](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/src/app/dashboard/inbox/%5Bid%5D/page.tsx#L1) | Unresolved nested view calls |
 | 6 | `NEXT-FETCH-001` | [src/app/dashboard/inbox/page.tsx:1](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/src/app/dashboard/inbox/page.tsx#L1) | Unresolved nested view calls |
 | 7 | `NEXT-FETCH-001` | [src/app/dashboard/page.tsx:1](https://github.com/Danny7d/MailDesk/blob/f6f8c2d3564b78319361b593d224ff367193d6ec/src/app/dashboard/page.tsx#L1) | Unresolved nested view calls |
@@ -221,7 +222,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Danny7d/MailDesk.git

@@ -1,13 +1,13 @@
 # khangpt2k6/-CaresLink
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 272 of the 2,381 checks stayed open.
 
 | | |
 |---|---|
 | Project | [khangpt2k6/-CaresLink](https://github.com/khangpt2k6/-CaresLink) |
 | Commit | [`8a64b4e`](https://github.com/khangpt2k6/-CaresLink/tree/8a64b4efe8a8599bed0d24b55e011140fbcc7927) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 231 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 2,381 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 814 | The code follows the rule |
 | Open | 272 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,294 | The rule does not concern this place or the installed version |
+| Not applicable | 1,295 | The rule does not concern this place or the installed version |
 | **Total** | **2,381** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [khangpt2k6__-CaresLink.csv](khangpt2k6__-CaresLink.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
-
-## Findings
-
-### 1. Warning: `CLERK-NEXT-005`, 1 place
-
-| | |
-|---|---|
-| Rule | `CLERK-NEXT-005` ([source](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42)) |
-| Severity | Warning |
-| Library | `@clerk/nextjs` 7.0.4 |
-| Review | Not reviewed |
-
-**Problem.** createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.
-
-**Fix.** Move the auth check into each page, layout, Route Handler or Server Action that accesses protected data.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -51,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 106 | Another function builds it. |
 | The call cannot be followed | 106 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 60 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 30 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **272** | |
 
 <details>
@@ -59,34 +43,34 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [src/app/(dashboard)/availability/page.tsx:783](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/availability/page.tsx#L783) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [src/app/(dashboard)/availability/page.tsx:960](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/availability/page.tsx#L960) | Unresolved argument of date-fns#format |
+| 1 | `DATEFNS-008` | [src/app/(dashboard)/availability/page.tsx:783](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/availability/page.tsx#L783) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [src/app/(dashboard)/availability/page.tsx:960](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/availability/page.tsx#L960) | A condition decides whether date-fns#format runs |
 | 3 | `DATEFNS-008` | [src/app/(dashboard)/availability/page.tsx:1018](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/availability/page.tsx#L1018) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1433](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1433) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1433](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1433) | A condition decides whether date-fns#format runs |
 | 5 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1472](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1472) | Unresolved argument of date-fns#format |
-| 6 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1492](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1492) | Unresolved argument of date-fns#format |
+| 6 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1492](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1492) | A condition decides whether date-fns#format runs |
 | 7 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1622](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1622) | Unresolved argument of date-fns#format |
-| 8 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1663](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1663) | Unresolved argument of date-fns#format |
-| 9 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1854](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1854) | Unresolved argument of date-fns#format |
-| 10 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1888](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1888) | Unresolved argument of date-fns#format |
+| 8 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1663](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1663) | A condition decides whether date-fns#format runs |
+| 9 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1854](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1854) | A condition decides whether date-fns#format runs |
+| 10 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1888](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1888) | A condition decides whether date-fns#format runs |
 | 11 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1931](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1931) | Unresolved argument of date-fns#format |
-| 12 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1951](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1951) | Unresolved argument of date-fns#format |
+| 12 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:1951](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L1951) | A condition decides whether date-fns#format runs |
 | 13 | `DATEFNS-008` | [src/app/(dashboard)/calendar/page.tsx:2163](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L2163) | Unresolved argument of date-fns#format |
 | 14 | `DATEFNS-008` | [src/app/(dashboard)/interviews/page.tsx:267](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/interviews/page.tsx#L267) | Unresolved argument of date-fns#format |
 | 15 | `DATEFNS-008` | [src/app/(dashboard)/interviews/page.tsx:268](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/interviews/page.tsx#L268) | Unresolved argument of date-fns#format |
-| 16 | `DATEFNS-008` | [src/app/(public)/book/cancel/page.tsx:131](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/cancel/page.tsx#L131) | Unresolved argument of date-fns#format |
-| 17 | `DATEFNS-008` | [src/app/(public)/book/cancel/page.tsx:135](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/cancel/page.tsx#L135) | Unresolved argument of date-fns#format |
-| 18 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:105](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L105) | Unresolved argument of date-fns#format |
-| 19 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:109](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L109) | Unresolved argument of date-fns#format |
-| 20 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:143](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L143) | Unresolved argument of date-fns#format |
-| 21 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:147](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L147) | Unresolved argument of date-fns#format |
-| 22 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:145](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L145) | Unresolved argument of date-fns#format |
-| 23 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:257](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L257) | Unresolved argument of date-fns#format |
-| 24 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:257](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L257) | Unresolved argument of date-fns#format |
-| 25 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:259](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L259) | Unresolved argument of date-fns#format |
-| 26 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:380](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L380) | Unresolved argument of date-fns#format |
-| 27 | `DATEFNS-008` | [src/components/booking/booking-form.tsx:106](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/booking-form.tsx#L106) | Unresolved argument of date-fns#format |
-| 28 | `DATEFNS-008` | [src/components/booking/booking-form.tsx:110](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/booking-form.tsx#L110) | Unresolved argument of date-fns#format |
+| 16 | `DATEFNS-008` | [src/app/(public)/book/cancel/page.tsx:131](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/cancel/page.tsx#L131) | A condition decides whether date-fns#format runs |
+| 17 | `DATEFNS-008` | [src/app/(public)/book/cancel/page.tsx:135](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/cancel/page.tsx#L135) | A condition decides whether date-fns#format runs |
+| 18 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:105](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L105) | A condition decides whether date-fns#format runs |
+| 19 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:109](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L109) | A condition decides whether date-fns#format runs |
+| 20 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:143](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L143) | A condition decides whether date-fns#format runs |
+| 21 | `DATEFNS-008` | [src/app/(public)/book/confirm/page.tsx:147](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/confirm/page.tsx#L147) | A condition decides whether date-fns#format runs |
+| 22 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:145](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L145) | A condition decides whether date-fns#format runs |
+| 23 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:257](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L257) | A condition decides whether date-fns#format runs |
+| 24 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:257](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L257) | A condition decides whether date-fns#format runs |
+| 25 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:259](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L259) | A condition decides whether date-fns#format runs |
+| 26 | `DATEFNS-008` | [src/app/(public)/book/page.tsx:380](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28public%29/book/page.tsx#L380) | A condition decides whether date-fns#format runs |
+| 27 | `DATEFNS-008` | [src/components/booking/booking-form.tsx:106](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/booking-form.tsx#L106) | A condition decides whether date-fns#format runs |
+| 28 | `DATEFNS-008` | [src/components/booking/booking-form.tsx:110](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/booking-form.tsx#L110) | A condition decides whether date-fns#format runs |
 | 29 | `DATEFNS-008` | [src/components/booking/confirmation.tsx:97](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/confirmation.tsx#L97) | Unresolved argument of date-fns#format |
 | 30 | `DATEFNS-008` | [src/components/booking/confirmation.tsx:101](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/confirmation.tsx#L101) | Unresolved argument of date-fns#format |
 | 31 | `DATEFNS-008` | [src/components/booking/confirmation.tsx:101](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/confirmation.tsx#L101) | Unresolved argument of date-fns#format |
@@ -96,15 +80,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 35 | `DATEFNS-008` | [src/components/interview-card.tsx:105](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/interview-card.tsx#L105) | Unresolved argument of date-fns#format |
 | 36 | `DATEFNS-010` | [src/app/(dashboard)/availability/page.tsx:236](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/availability/page.tsx#L236) | Unresolved argument of date-fns#addDays |
 | 37 | `DATEFNS-010` | [src/app/(dashboard)/calendar/page.tsx:227](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L227) | Unresolved argument of date-fns#addDays |
-| 38 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:52](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L52) | Unresolved argument of date-fns#addDays |
-| 39 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:53](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L53) | Unresolved argument of date-fns#addDays |
-| 40 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:61](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L61) | Unresolved argument of date-fns#addDays |
-| 41 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:62](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L62) | Unresolved argument of date-fns#addDays |
+| 38 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:52](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L52) | A condition decides whether date-fns#addDays runs |
+| 39 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:53](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L53) | A condition decides whether date-fns#addDays runs |
+| 40 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:61](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L61) | A condition decides whether date-fns#addDays runs |
+| 41 | `DATEFNS-010` | [src/components/booking/date-picker.tsx:62](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L62) | A condition decides whether date-fns#addDays runs |
 | 42 | `DATEFNS-012` | [src/app/(dashboard)/availability/page.tsx:470](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/availability/page.tsx#L470) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 43 | `DATEFNS-012` | [src/app/(dashboard)/calendar/page.tsx:876](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/calendar/page.tsx#L876) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 44 | `DATEFNS-012` | [src/components/booking/date-picker.tsx:47](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L47) | Cannot verify date-fns#eachDayOfInterval start, end |
-| 45 | `DATEFNS-012` | [src/components/booking/date-picker.tsx:51](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L51) | Cannot verify date-fns#eachDayOfInterval start, end |
-| 46 | `DATEFNS-012` | [src/components/booking/date-picker.tsx:60](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L60) | Cannot verify date-fns#eachDayOfInterval start, end |
+| 45 | `DATEFNS-012` | [src/components/booking/date-picker.tsx:51](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L51) | A condition decides whether date-fns#eachDayOfInterval runs |
+| 46 | `DATEFNS-012` | [src/components/booking/date-picker.tsx:60](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/booking/date-picker.tsx#L60) | A condition decides whether date-fns#eachDayOfInterval runs |
 | 47 | `NEXT-HANDLER-001` | [src/app/api/agent/cron/route.ts:6](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/api/agent/cron/route.ts#L6) | Unresolved result flow for POST |
 | 48 | `NEXT-HANDLER-001` | [src/app/api/agent/cron/route.ts:54](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/api/agent/cron/route.ts#L54) | Unresolved result for GET |
 | 49 | `NEXT-HANDLER-001` | [src/app/api/agent/route.ts:11](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/api/agent/route.ts#L11) | Unresolved result flow for POST |
@@ -328,9 +312,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 267 | `NEXT-LINK-001` | [src/app/(dashboard)/page.tsx:490](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/app/%28dashboard%29/page.tsx#L490) | Cannot verify next/link#default href, as |
 | 268 | `NEXT-LINK-001` | [src/components/candidate-dashboard.tsx:362](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/candidate-dashboard.tsx#L362) | Cannot verify next/link#default href, as |
 | 269 | `NEXT-LINK-001` | [src/components/sidebar.tsx:168](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/components/sidebar.tsx#L168) | Cannot verify next/link#default href, as |
-| 270 | `RESEND-004` | [mcps/resend-email/src/index.ts:33](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/mcps/resend-email/src/index.ts#L33) | Unresolved argument of resend#Resend |
-| 271 | `RESEND-004` | [mcps/resend-email/src/transports/http.ts:81](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/mcps/resend-email/src/transports/http.ts#L81) | Unresolved argument of resend#Resend |
-| 272 | `RESEND-004` | [src/lib/sendgrid.ts:6](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/lib/sendgrid.ts#L6) | Unresolved argument of resend#Resend |
+| 270 | `RESEND-004` | [mcps/resend-email/src/index.ts:33](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/mcps/resend-email/src/index.ts#L33) | A condition decides whether resend#Resend runs |
+| 271 | `RESEND-004` | [mcps/resend-email/src/transports/http.ts:81](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/mcps/resend-email/src/transports/http.ts#L81) | A condition decides whether resend#Resend runs |
+| 272 | `RESEND-004` | [src/lib/sendgrid.ts:6](https://github.com/khangpt2k6/-CaresLink/blob/8a64b4efe8a8599bed0d24b55e011140fbcc7927/src/lib/sendgrid.ts#L6) | A condition decides whether resend#Resend runs |
 
 </details>
 
@@ -349,7 +333,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `bullmq` | 5.71.0 | 0 | 0 | 0 | 32 |
 | `vitest` | 3.2.4, 4.1.0 | 0 | 0 | 0 | 30 |
 | `playwright` | 1.59.1 | 0 | 25 | 0 | 0 |
-| `@clerk/nextjs` | 7.0.4 | 1 | 8 | 0 | 0 |
+| `@clerk/nextjs` | 7.0.4 | 0 | 8 | 0 | 1 |
 | `ioredis` | 5.10.1 | 0 | 0 | 0 | 6 |
 | `stripe` | 22.0.1 | 0 | 0 | 0 | 5 |
 | `resend` | 6.9.3 | 0 | 1 | 3 | 0 |
@@ -357,7 +341,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@vitejs/plugin-react` | 6.0.1 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.2.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **814** | **272** | **1,294** |
+| **Total** | | **0** | **814** | **272** | **1,295** |
 
 <details>
 <summary>Results by rule (89 rules)</summary>
@@ -378,7 +362,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`BULLMQ-008`](https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/docs/gitbook/changelog.md#L438-L438) | 0 | 0 | 0 | 4 |
 | [`BULLMQ-016`](https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1334-L1360) | 0 | 0 | 0 | 4 |
 | [`BULLMQ-017`](https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1334-L1360) | 0 | 0 | 0 | 4 |
-| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 1 | 0 | 0 | 0 |
+| [`CLERK-NEXT-005`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42) | 0 | 0 | 0 | 1 |
 | [`CLERK-NEXT-006`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L74-L81) | 0 | 6 | 0 | 0 |
 | [`CLERK-NEXT-008`](https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/clerkClient.ts#L13-L36) | 0 | 2 | 0 | 0 |
 | [`DATEFNS-008`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376) | 0 | 8 | 35 | 0 |
@@ -471,7 +455,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/khangpt2k6/-CaresLink.git

@@ -138,7 +138,7 @@ ioredis,IOREDIS-019,Open,apps/core-api/test/bullmq-recurring-job.e2e.test.ts,43,
 ioredis,IOREDIS-019,Open,apps/core-api/test/email-verification.e2e.test.ts,75,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,apps/core-api/test/maintenance-sweep.e2e.test.ts,106,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,apps/core-api/test/tenant-export.e2e.test.ts,75,Cannot verify ioredis#Redis himportFieldsets
-jose,JOSE-011,Open,apps/core-api/test/auth-oidc.e2e.test.ts,193,Unresolved argument of jose#SignJWT
+jose,JOSE-011,Open,apps/core-api/test/auth-oidc.e2e.test.ts,193,A condition decides whether jose#SignJWT runs
 jose,JOSE-012,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,104,
 jose,JOSE-012,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,108,
 jose,JOSE-013,Passed,apps/core-api/test/auth-oidc.e2e.test.ts,193,
@@ -1299,25 +1299,25 @@ nodemailer,NODEMAILER-007,Passed,apps/core-api/src/modules/email/email.service.t
 nodemailer,NODEMAILER-008,Not applicable,apps/core-api/src/modules/email/email.service.ts,64,
 nodemailer,NODEMAILER-009,Open,apps/core-api/src/modules/email/email.service.ts,64,Cannot verify nodemailer#createTransport secure
 nodemailer,NODEMAILER-010,Passed,apps/core-api/src/modules/email/email.service.ts,64,
-pino,PINO-001,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default prettyPrint
+pino,PINO-001,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,A condition decides whether pino#default runs
 pino,PINO-001,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default prettyPrint
 pino,PINO-001,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
 pino,PINO-001,Passed,packages/migrator/src/commands/inventory.ts,32,
 pino,PINO-001,Passed,packages/migrator/src/commands/migrate.ts,46,
 pino,PINO-001,Passed,packages/migrator/src/snipeit-client.ts,60,
-pino,PINO-002,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default customLevels
+pino,PINO-002,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,A condition decides whether pino#default runs
 pino,PINO-002,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default customLevels
 pino,PINO-002,Not applicable,apps/core-api/test/pino-logger.service.test.ts,26,
 pino,PINO-002,Not applicable,packages/migrator/src/commands/inventory.ts,32,
 pino,PINO-002,Not applicable,packages/migrator/src/commands/migrate.ts,46,
 pino,PINO-002,Not applicable,packages/migrator/src/snipeit-client.ts,60,
-pino,PINO-003,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default transport
+pino,PINO-003,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,A condition decides whether pino#default runs
 pino,PINO-003,Not applicable,apps/core-api/src/shared/observability/pino-logger.service.ts,113,
 pino,PINO-003,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
 pino,PINO-003,Not applicable,packages/migrator/src/commands/inventory.ts,32,
 pino,PINO-003,Not applicable,packages/migrator/src/commands/migrate.ts,46,
 pino,PINO-003,Not applicable,packages/migrator/src/snipeit-client.ts,60,
-pino,PINO-007,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default transport.targets
+pino,PINO-007,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,A condition decides whether pino#default runs
 pino,PINO-007,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default transport.targets
 pino,PINO-007,Not applicable,apps/core-api/test/pino-logger.service.test.ts,26,
 pino,PINO-007,Not applicable,packages/migrator/src/commands/inventory.ts,32,
@@ -1325,27 +1325,27 @@ pino,PINO-007,Not applicable,packages/migrator/src/commands/migrate.ts,46,
 pino,PINO-007,Not applicable,packages/migrator/src/snipeit-client.ts,60,
 pino,PINO-008,Passed,packages/migrator/src/commands/inventory.ts,37,
 pino,PINO-008,Passed,packages/migrator/src/commands/migrate.ts,51,
-pino,PINO-009,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default mixin
+pino,PINO-009,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,A condition decides whether pino#default runs
 pino,PINO-009,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default mixin
 pino,PINO-009,Not applicable,apps/core-api/test/pino-logger.service.test.ts,26,
 pino,PINO-009,Not applicable,packages/migrator/src/commands/inventory.ts,32,
 pino,PINO-009,Not applicable,packages/migrator/src/commands/migrate.ts,46,
 pino,PINO-009,Not applicable,packages/migrator/src/snipeit-client.ts,60,
-pino,PINO-010,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default levelComparison
+pino,PINO-010,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,A condition decides whether pino#default runs
 pino,PINO-010,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default levelComparison
 pino,PINO-010,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
 pino,PINO-010,Passed,packages/migrator/src/commands/inventory.ts,32,
 pino,PINO-010,Passed,packages/migrator/src/commands/migrate.ts,46,
 pino,PINO-010,Passed,packages/migrator/src/snipeit-client.ts,60,
-pino,PINO-011,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,Cannot verify pino#default redact.paths
+pino,PINO-011,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,100,A condition decides whether pino#default runs
 pino,PINO-011,Open,apps/core-api/src/shared/observability/pino-logger.service.ts,113,Cannot verify pino#default redact.paths
 pino,PINO-011,Passed,apps/core-api/test/pino-logger.service.test.ts,26,
 pino,PINO-011,Passed,packages/migrator/src/commands/inventory.ts,32,
 pino,PINO-011,Passed,packages/migrator/src/commands/migrate.ts,46,
 pino,PINO-011,Passed,packages/migrator/src/snipeit-client.ts,60,
 @prisma/client,PRISMA-001,Passed,apps/core-api/prisma/seed.ts,76,
-@prisma/client,PRISMA-001,Open,apps/core-api/scripts/smoke-staging-seed.ts,74,Unresolved argument of @prisma/client#PrismaClient
-@prisma/client,PRISMA-001,Open,apps/core-api/scripts/smoke-staging-seed.ts,117,Unresolved argument of @prisma/client#PrismaClient
+@prisma/client,PRISMA-001,Open,apps/core-api/scripts/smoke-staging-seed.ts,74,A condition decides whether @prisma/client#PrismaClient runs
+@prisma/client,PRISMA-001,Open,apps/core-api/scripts/smoke-staging-seed.ts,117,A condition decides whether @prisma/client#PrismaClient runs
 @prisma/client,PRISMA-001,Open,apps/core-api/src/modules/prisma/prisma.service.ts,354,Unresolved argument of @prisma/client#PrismaClient
 @prisma/client,PRISMA-001,Passed,apps/core-api/src/scripts/verify-audit-chain.ts,118,
 @prisma/client,PRISMA-001,Open,apps/core-api/test/inspection-integration.e2e.test.ts,232,Unresolved argument of @prisma/client#PrismaClient

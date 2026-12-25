@@ -37,9 +37,9 @@ pg,PG-010,Passed,packages/state-atlas/lib/hammer.ts,219,
 pg,PG-010,Passed,packages/state-atlas/lib/hammer.ts,226,
 pg,PG-010,Passed,packages/state-atlas/lib/hammer.ts,242,
 pg,PG-011,Open,packages/state-atlas/lib/hammer.ts,111,Cannot verify pg#default.Client sslnegotiation
-pg,PG-011,Open,packages/state-atlas/lib/hammer.ts,252,Cannot verify pg#default.Client sslnegotiation
+pg,PG-011,Open,packages/state-atlas/lib/hammer.ts,252,A condition decides whether pg#default.Client runs
 pg,PG-014,Open,packages/state-atlas/lib/hammer.ts,111,Cannot verify pg#default.Client ssl
-pg,PG-014,Open,packages/state-atlas/lib/hammer.ts,252,Cannot verify pg#default.Client ssl
+pg,PG-014,Open,packages/state-atlas/lib/hammer.ts,252,A condition decides whether pg#default.Client runs
 pg,PG-015,Passed,packages/state-atlas/lib/hammer.ts,112,
 pg,PG-015,Passed,packages/state-atlas/lib/hammer.ts,253,
 pg,PG-016,Passed,packages/state-atlas/lib/hammer.ts,261,
@@ -50,7 +50,7 @@ pg,PG-020,Passed,packages/state-atlas/lib/hammer.ts,219,
 pg,PG-020,Passed,packages/state-atlas/lib/hammer.ts,226,
 pg,PG-020,Passed,packages/state-atlas/lib/hammer.ts,242,
 playwright,PLAYWRIGHT-001,Passed,package.json,1,
-react,REACT-002,Open,src/lib/slot.tsx,18,Unresolved argument of react#cloneElement
+react,REACT-002,Open,src/lib/slot.tsx,18,A condition decides whether react#cloneElement runs
 react,REACT-003,Passed,src/components/errors.tsx,41,
 react,REACT-003,Passed,src/components/errors.tsx,60,
 react,REACT-005,Passed,src/components/theme-provider.tsx,76,
@@ -61,7 +61,7 @@ react,REACT-005,Passed,src/features/review/store.ts,103,
 react,REACT-005,Passed,src/lib/use-auth.ts,55,
 react,REACT-007,Passed,src/components/coach-socket.tsx,14,
 react,REACT-007,Passed,src/components/guest-signup/lazy-guest-signup-form.tsx,3,
-react,REACT-007,Open,src/routes/__root.tsx,26,Unresolved argument of react#lazy
+react,REACT-007,Open,src/routes/__root.tsx,26,A condition decides whether react#lazy runs
 react,REACT-007,Passed,src/routes/_user.tsx,19,
 react,REACT-007,Passed,src/routes/_user.tsx,24,
 react,REACT-008,Passed,src/components/ui/chart.tsx,35,
@@ -538,9 +538,9 @@ react-dom,REACT-DOM-003,Open,src/features/coach/components/deck-stack.tsx,219,Un
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/_user/learn/$lang.requests.index.tsx,8,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/index.tsx,28,
 @tanstack/react-router,TQ-ROUTER-008,Passed,src/routes/index.tsx,35,
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/_user/browse.$lang.tsx,76,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/_user/learn/$lang.tsx,60,Unresolved argument of @tanstack/react-router#notFound
-@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/coach.$lang.tsx,7,Unresolved argument of @tanstack/react-router#notFound
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/_user/browse.$lang.tsx,76,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/_user/learn/$lang.tsx,60,A condition decides whether @tanstack/react-router#notFound runs
+@tanstack/react-router,TQ-ROUTER-009,Open,src/routes/coach.$lang.tsx,7,A condition decides whether @tanstack/react-router#notFound runs
 @tanstack/react-router,TQ-ROUTER-010,Passed,src/main.tsx,26,
 @tanstack/react-router,TQ-ROUTER-016,Passed,src/main.tsx,26,
 @tanstack/react-router,TQ-ROUTER-017,Passed,src/components/browse-search-overlay.tsx,277,
@@ -855,7 +855,7 @@ vite,VITE-007,Open,vite.config.ts,92,Unresolved argument of vite#loadEnv
 @vitejs/plugin-react,VITE-REACT-002,Passed,vite.config.ts,104,
 @vitejs/plugin-react,VITE-REACT-003,Passed,vite.config.ts,104,
 @vitejs/plugin-react,VITE-REACT-004,Passed,vite.config.ts,104,
-@vitejs/plugin-react,VITE-REACT-005,Passed,vite.config.ts,104,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,vite.config.ts,104,
 @vitejs/plugin-react,VITE-REACT-006,Passed,vite.config.ts,104,
 @vitejs/plugin-react,VITE-REACT-007,Not applicable,vite.config.ts,104,
 vitest,VITEST-001,Not applicable,src/lib/collections/synced-row.test.ts,105,
@@ -1237,7 +1237,7 @@ zod,ZOD-056,Passed,src/routes/_user/learn/$lang.phrases.new.tsx,77,
 zod,ZOD-056,Passed,src/routes/_user/learn/$lang.phrases.new.tsx,78,
 zod,ZOD-056,Passed,src/routes/_user/learn/$lang.requests.$id.tsx,47,
 zod,ZOD-056,Passed,src/routes/_user/learn/$lang.requests.$id.tsx,49,
-zod,ZOD-056,Open,src/routes/_user/learn/$lang.requests.$id.tsx,67,"Cannot verify zod#string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/routes/_user/learn/$lang.requests.$id.tsx,67,A condition decides whether zod#string runs
 zod,ZOD-056,Passed,src/routes/_user/learn/add-deck.tsx,15,
 zod,ZOD-056,Passed,src/routes/_user/profile/-update-profile-form.tsx,14,
 zod,ZOD-056,Passed,src/routes/_user/profile/-update-profile-form.tsx,18,

@@ -2,29 +2,29 @@ library,rule,outcome,file,line,reason
 ai,AI-SDK-006,Not applicable,server/aiServer/aiModelFactory.ts,73,
 ai,AI-SDK-006,Not applicable,server/aiServer/index.ts,105,
 ai,AI-SDK-006,Not applicable,server/aiServer/index.ts,164,
-@aws-sdk/client-s3,AWS-S3-004,Open,server/jobs/dbjob.ts,162,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,223,Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,266,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,299,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,527,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,533,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,574,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,584,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,590,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,server/jobs/dbjob.ts,162,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,223,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,266,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,299,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,527,A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,533,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,574,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,584,A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-004,Open,server/lib/files.ts,590,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,server/routerExpress/file/s3file.ts,24,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-004,Open,server/routerExpress/file/s3file.ts,184,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
+@aws-sdk/client-s3,AWS-S3-004,Open,server/routerExpress/file/s3file.ts,184,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-004,Open,server/routerExpress/file/s3file.ts,200,Cannot verify @aws-sdk/client-s3#GetObjectCommand Bucket
-@aws-sdk/client-s3,AWS-S3-005,Open,server/jobs/dbjob.ts,162,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,223,Cannot verify @aws-sdk/client-s3#PutObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,266,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,299,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,527,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,533,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,574,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,584,Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,590,Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,server/jobs/dbjob.ts,162,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,223,A condition decides whether @aws-sdk/client-s3#PutObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,266,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,299,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,527,A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,533,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,574,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,584,A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs
+@aws-sdk/client-s3,AWS-S3-005,Open,server/lib/files.ts,590,A condition decides whether @aws-sdk/client-s3#DeleteObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,server/routerExpress/file/s3file.ts,24,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
-@aws-sdk/client-s3,AWS-S3-005,Open,server/routerExpress/file/s3file.ts,184,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
+@aws-sdk/client-s3,AWS-S3-005,Open,server/routerExpress/file/s3file.ts,184,A condition decides whether @aws-sdk/client-s3#GetObjectCommand runs
 @aws-sdk/client-s3,AWS-S3-005,Open,server/routerExpress/file/s3file.ts,200,Cannot verify @aws-sdk/client-s3#GetObjectCommand Key
 @aws-sdk/client-s3,AWS-S3-007,Passed,server/lib/files.ts,136,
 @aws-sdk/client-s3,AWS-S3-008,Not applicable,server/lib/files.ts,136,
@@ -50,12 +50,12 @@ axios,AXIOS-005,Open,server/lib/proxy.ts,63,"Cannot verify axios#default.create 
 axios,AXIOS-006,Passed,server/routerTrpc/follows.ts,63,
 axios,AXIOS-006,Passed,server/routerTrpc/follows.ts,206,
 axios,AXIOS-006,Passed,server/routerTrpc/plugin.ts,73,
-axios,AXIOS-007,Open,app/src/components/BlinkoCard/commentButton.tsx,170,"Cannot verify axios#default.post baseUrl, withXsrfToken"
-axios,AXIOS-007,Open,app/src/components/BlinkoCard/commentButton.tsx,206,"Cannot verify axios#default.post baseUrl, withXsrfToken"
-axios,AXIOS-007,Open,app/src/components/BlinkoCard/commentButton.tsx,222,"Cannot verify axios#default.post baseUrl, withXsrfToken"
-axios,AXIOS-007,Open,app/src/store/hubStore.tsx,29,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,app/src/components/BlinkoCard/commentButton.tsx,170,A condition decides whether axios#default.post runs
+axios,AXIOS-007,Open,app/src/components/BlinkoCard/commentButton.tsx,206,A condition decides whether axios#default.post runs
+axios,AXIOS-007,Open,app/src/components/BlinkoCard/commentButton.tsx,222,A condition decides whether axios#default.post runs
+axios,AXIOS-007,Open,app/src/store/hubStore.tsx,29,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,server/jobs/recommandJob.ts,120,
-axios,AXIOS-007,Open,server/lib/helper.ts,38,"Cannot verify axios#default.post baseUrl, withXsrfToken"
+axios,AXIOS-007,Open,server/lib/helper.ts,38,A condition decides whether axios#default.post runs
 axios,AXIOS-007,Passed,server/routerTrpc/follows.ts,97,
 axios,AXIOS-007,Passed,server/routerTrpc/follows.ts,210,
 axios,AXIOS-008,Passed,app/src/lib/axios.ts,8,
@@ -63,12 +63,12 @@ axios,AXIOS-008,Open,server/lib/proxy.ts,63,"Cannot verify axios#default.create 
 axios,AXIOS-009,Passed,server/routerTrpc/follows.ts,63,
 axios,AXIOS-009,Passed,server/routerTrpc/follows.ts,206,
 axios,AXIOS-009,Passed,server/routerTrpc/plugin.ts,73,
-axios,AXIOS-010,Open,app/src/components/BlinkoCard/commentButton.tsx,170,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
-axios,AXIOS-010,Open,app/src/components/BlinkoCard/commentButton.tsx,206,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
-axios,AXIOS-010,Open,app/src/components/BlinkoCard/commentButton.tsx,222,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
-axios,AXIOS-010,Open,app/src/store/hubStore.tsx,29,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,app/src/components/BlinkoCard/commentButton.tsx,170,A condition decides whether axios#default.post runs
+axios,AXIOS-010,Open,app/src/components/BlinkoCard/commentButton.tsx,206,A condition decides whether axios#default.post runs
+axios,AXIOS-010,Open,app/src/components/BlinkoCard/commentButton.tsx,222,A condition decides whether axios#default.post runs
+axios,AXIOS-010,Open,app/src/store/hubStore.tsx,29,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Passed,server/jobs/recommandJob.ts,120,
-axios,AXIOS-010,Open,server/lib/helper.ts,38,"Cannot verify axios#default.post transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
+axios,AXIOS-010,Open,server/lib/helper.ts,38,A condition decides whether axios#default.post runs
 axios,AXIOS-010,Not applicable,server/routerTrpc/follows.ts,97,
 axios,AXIOS-010,Not applicable,server/routerTrpc/follows.ts,210,
 axios,AXIOS-011,Not applicable,app/src/lib/axios.ts,8,
@@ -76,12 +76,12 @@ axios,AXIOS-011,Passed,server/lib/proxy.ts,63,
 axios,AXIOS-012,Not applicable,server/routerTrpc/follows.ts,63,
 axios,AXIOS-012,Not applicable,server/routerTrpc/follows.ts,206,
 axios,AXIOS-012,Not applicable,server/routerTrpc/plugin.ts,73,
-axios,AXIOS-013,Open,app/src/components/BlinkoCard/commentButton.tsx,170,Cannot verify axios#default.post validateStatus
-axios,AXIOS-013,Open,app/src/components/BlinkoCard/commentButton.tsx,206,Cannot verify axios#default.post validateStatus
-axios,AXIOS-013,Open,app/src/components/BlinkoCard/commentButton.tsx,222,Cannot verify axios#default.post validateStatus
-axios,AXIOS-013,Open,app/src/store/hubStore.tsx,29,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,app/src/components/BlinkoCard/commentButton.tsx,170,A condition decides whether axios#default.post runs
+axios,AXIOS-013,Open,app/src/components/BlinkoCard/commentButton.tsx,206,A condition decides whether axios#default.post runs
+axios,AXIOS-013,Open,app/src/components/BlinkoCard/commentButton.tsx,222,A condition decides whether axios#default.post runs
+axios,AXIOS-013,Open,app/src/store/hubStore.tsx,29,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,server/jobs/recommandJob.ts,120,
-axios,AXIOS-013,Open,server/lib/helper.ts,38,Cannot verify axios#default.post validateStatus
+axios,AXIOS-013,Open,server/lib/helper.ts,38,A condition decides whether axios#default.post runs
 axios,AXIOS-013,Not applicable,server/routerTrpc/follows.ts,97,
 axios,AXIOS-013,Not applicable,server/routerTrpc/follows.ts,210,
 cors,CORS-002,Passed,server/index.ts,274,
@@ -108,58 +108,58 @@ express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,99,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,119,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,127,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,132,
-express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,136,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,143,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,158,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,167,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,171,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,136,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,143,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,158,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,167,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,171,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,196,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,204,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,211,
-express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,219,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/auth/index.ts,219,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,237,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,266,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,273,
 express,EXPRESS-007,Passed,server/routerExpress/auth/index.ts,279,
 express,EXPRESS-007,Passed,server/routerExpress/file/delete.ts,47,
 express,EXPRESS-007,Passed,server/routerExpress/file/delete.ts,53,
-express,EXPRESS-007,Open,server/routerExpress/file/delete.ts,69,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/delete.ts,78,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/delete.ts,69,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/delete.ts,78,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/delete.ts,82,
 express,EXPRESS-007,Passed,server/routerExpress/file/delete.ts,85,
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,108,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,108,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,113,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,116,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,119,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,122,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,125,
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,148,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,150,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,153,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,158,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,148,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,150,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,153,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,158,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,170,
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,175,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,203,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,175,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,203,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,210,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,217,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,256,
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,276,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/file.ts,308,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,276,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/file.ts,308,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,327,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,333,
 express,EXPRESS-007,Passed,server/routerExpress/file/file.ts,336,
 express,EXPRESS-007,Passed,server/routerExpress/file/plugin.ts,61,
 express,EXPRESS-007,Passed,server/routerExpress/file/plugin.ts,66,
-express,EXPRESS-007,Open,server/routerExpress/file/plugin.ts,75,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/plugin.ts,83,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/plugin.ts,75,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/plugin.ts,83,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/plugin.ts,89,
-express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,150,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,154,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,157,Unresolved argument of express#default.Router
-express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,162,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,150,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,154,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,157,A condition decides whether express#default.Router runs
+express,EXPRESS-007,Open,server/routerExpress/file/s3file.ts,162,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/s3file.ts,219,
 express,EXPRESS-007,Passed,server/routerExpress/file/upload-by-url.ts,91,
-express,EXPRESS-007,Open,server/routerExpress/file/upload-by-url.ts,95,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/file/upload-by-url.ts,95,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/file/upload-by-url.ts,101,
 express,EXPRESS-007,Passed,server/routerExpress/file/upload-by-url.ts,106,
 express,EXPRESS-007,Passed,server/routerExpress/file/upload-by-url.ts,127,
@@ -171,26 +171,26 @@ express,EXPRESS-007,Passed,server/routerExpress/file/upload.ts,182,
 express,EXPRESS-007,Passed,server/routerExpress/file/upload.ts,191,
 express,EXPRESS-007,Passed,server/routerExpress/file/upload.ts,198,
 express,EXPRESS-007,Passed,server/routerExpress/mcp.ts,292,
-express,EXPRESS-007,Open,server/routerExpress/mcp.ts,334,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/mcp.ts,334,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/openai.ts,31,
 express,EXPRESS-007,Passed,server/routerExpress/openai.ts,38,
 express,EXPRESS-007,Passed,server/routerExpress/openai.ts,50,
-express,EXPRESS-007,Open,server/routerExpress/openai.ts,58,Unresolved argument of express#default.Router
+express,EXPRESS-007,Open,server/routerExpress/openai.ts,58,A condition decides whether express#default.Router runs
 express,EXPRESS-007,Passed,server/routerExpress/openai.ts,170,
 express,EXPRESS-007,Passed,server/routerExpress/rss.ts,22,
 express,EXPRESS-007,Passed,server/routerExpress/rss.ts,42,
-express,EXPRESS-010,Open,server/index.ts,280,Unresolved argument of express#default
-express,EXPRESS-011,Open,server/index.ts,280,Unresolved argument of express#default
+express,EXPRESS-010,Open,server/index.ts,280,A condition decides whether express#default runs
+express,EXPRESS-011,Open,server/index.ts,280,A condition decides whether express#default runs
 express,EXPRESS-013,Open,server/routerExpress/file/file.ts,161,Unresolved condition argument of express#default.Router
-express,EXPRESS-013,Open,server/routerExpress/file/file.ts,194,Unresolved argument of express#default.Router
+express,EXPRESS-013,Open,server/routerExpress/file/file.ts,194,A condition decides whether express#default.Router runs
 express,EXPRESS-013,Not applicable,server/routerExpress/file/file.ts,224,
-express,EXPRESS-013,Open,server/routerExpress/file/file.ts,231,Unresolved argument of express#default.Router
-express,EXPRESS-013,Open,server/routerExpress/file/file.ts,251,Unresolved argument of express#default.Router
-express,EXPRESS-013,Open,server/routerExpress/file/file.ts,285,Unresolved argument of express#default.Router
-express,EXPRESS-013,Open,server/routerExpress/file/file.ts,320,Unresolved argument of express#default.Router
+express,EXPRESS-013,Open,server/routerExpress/file/file.ts,231,A condition decides whether express#default.Router runs
+express,EXPRESS-013,Open,server/routerExpress/file/file.ts,251,A condition decides whether express#default.Router runs
+express,EXPRESS-013,Open,server/routerExpress/file/file.ts,285,A condition decides whether express#default.Router runs
+express,EXPRESS-013,Open,server/routerExpress/file/file.ts,320,A condition decides whether express#default.Router runs
 express,EXPRESS-013,Passed,server/routerExpress/file/plugin.ts,79,
 express,EXPRESS-013,Open,server/routerExpress/file/s3file.ts,167,Unresolved condition argument of express#default.Router
-express,EXPRESS-013,Open,server/routerExpress/file/s3file.ts,174,Unresolved argument of express#default.Router
+express,EXPRESS-013,Open,server/routerExpress/file/s3file.ts,174,A condition decides whether express#default.Router runs
 express,EXPRESS-013,Not applicable,server/routerExpress/file/s3file.ts,212,
 express,EXPRESS-013,Not applicable,server/routerExpress/file/upload-by-url.ts,120,
 express,EXPRESS-013,Not applicable,server/routerExpress/file/upload.ts,175,
@@ -957,24 +957,24 @@ react-i18next,REACT-I18NEXT-007,Not applicable,app/src/store/user.ts,394,
 @trpc/server,TRPC-007,Passed,server/middleware/index.ts,16,
 @trpc/server,TRPC-009,Open,server/middleware/index.ts,16,Cannot verify @trpc/server#initTRPC.context.meta transformer
 @trpc/server,TRPC-010,Passed,server/lib/attachmentBinding.ts,11,
-@trpc/server,TRPC-010,Open,server/lib/conversationAccess.ts,10,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/lib/conversationAccess.ts,22,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/lib/conversationAccess.ts,10,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/lib/conversationAccess.ts,22,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/middleware/index.ts,28,
-@trpc/server,TRPC-010,Open,server/middleware/index.ts,36,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/middleware/index.ts,52,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/middleware/index.ts,36,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/middleware/index.ts,52,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/middleware/index.ts,64,
-@trpc/server,TRPC-010,Open,server/routerTrpc/ai.ts,28,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/ai.ts,28,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/ai.ts,92,
 @trpc/server,TRPC-010,Passed,server/routerTrpc/ai.ts,125,
-@trpc/server,TRPC-010,Open,server/routerTrpc/ai.ts,601,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/ai.ts,601,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/ai.ts,739,
 @trpc/server,TRPC-010,Passed,server/routerTrpc/comment.ts,162,
-@trpc/server,TRPC-010,Open,server/routerTrpc/comment.ts,178,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/comment.ts,178,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/comment.ts,258,
-@trpc/server,TRPC-010,Open,server/routerTrpc/follows.ts,75,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/follows.ts,75,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/mcpServers.ts,79,
-@trpc/server,TRPC-010,Open,server/routerTrpc/mcpServers.ts,85,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/mcpServers.ts,138,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/mcpServers.ts,85,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/mcpServers.ts,138,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/plugin.ts,180,
 @trpc/server,TRPC-010,Passed,server/routerTrpc/plugin.ts,187,
 @trpc/server,TRPC-010,Passed,server/routerTrpc/plugin.ts,204,
@@ -984,48 +984,48 @@ react-i18next,REACT-I18NEXT-007,Not applicable,app/src/store/user.ts,394,
 @trpc/server,TRPC-010,Passed,server/routerTrpc/plugin.ts,270,
 @trpc/server,TRPC-010,Passed,server/routerTrpc/plugin.ts,281,
 @trpc/server,TRPC-010,Passed,server/routerTrpc/public.ts,250,
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,102,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,105,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,121,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,157,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,166,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,179,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,268,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,275,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,311,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,418,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,430,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,442,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,102,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,105,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,121,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,157,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,166,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,179,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,268,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,275,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,311,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,418,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,430,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,442,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/user.ts,451,
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,459,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,459,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/user.ts,478,
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,510,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,510,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routerTrpc/user.ts,528,
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,581,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,588,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,595,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,665,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,673,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,681,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,581,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,588,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,595,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,665,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,673,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routerTrpc/user.ts,681,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/lib/attachmentBinding.ts,11,
-@trpc/server,TRPC-011,Open,server/lib/conversationAccess.ts,10,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/lib/conversationAccess.ts,22,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/lib/conversationAccess.ts,10,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/lib/conversationAccess.ts,22,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/middleware/index.ts,28,
-@trpc/server,TRPC-011,Open,server/middleware/index.ts,36,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/middleware/index.ts,52,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/middleware/index.ts,36,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/middleware/index.ts,52,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/middleware/index.ts,64,
-@trpc/server,TRPC-011,Open,server/routerTrpc/ai.ts,28,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/ai.ts,28,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/ai.ts,92,
 @trpc/server,TRPC-011,Passed,server/routerTrpc/ai.ts,125,
-@trpc/server,TRPC-011,Open,server/routerTrpc/ai.ts,601,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/ai.ts,601,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/ai.ts,739,
 @trpc/server,TRPC-011,Passed,server/routerTrpc/comment.ts,162,
-@trpc/server,TRPC-011,Open,server/routerTrpc/comment.ts,178,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/comment.ts,178,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/comment.ts,258,
-@trpc/server,TRPC-011,Open,server/routerTrpc/follows.ts,75,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/follows.ts,75,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/mcpServers.ts,79,
-@trpc/server,TRPC-011,Open,server/routerTrpc/mcpServers.ts,85,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/mcpServers.ts,138,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/mcpServers.ts,85,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/mcpServers.ts,138,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/plugin.ts,180,
 @trpc/server,TRPC-011,Passed,server/routerTrpc/plugin.ts,187,
 @trpc/server,TRPC-011,Passed,server/routerTrpc/plugin.ts,204,
@@ -1035,48 +1035,48 @@ react-i18next,REACT-I18NEXT-007,Not applicable,app/src/store/user.ts,394,
 @trpc/server,TRPC-011,Passed,server/routerTrpc/plugin.ts,270,
 @trpc/server,TRPC-011,Passed,server/routerTrpc/plugin.ts,281,
 @trpc/server,TRPC-011,Passed,server/routerTrpc/public.ts,250,
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,102,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,105,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,121,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,157,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,166,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,179,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,268,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,275,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,311,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,418,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,430,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,442,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,102,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,105,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,121,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,157,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,166,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,179,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,268,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,275,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,311,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,418,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,430,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,442,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/user.ts,451,
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,459,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,459,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/user.ts,478,
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,510,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,510,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routerTrpc/user.ts,528,
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,581,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,588,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,595,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,665,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,673,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,681,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,581,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,588,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,595,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,665,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,673,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routerTrpc/user.ts,681,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/lib/attachmentBinding.ts,11,
-@trpc/server,TRPC-012,Open,server/lib/conversationAccess.ts,10,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/lib/conversationAccess.ts,22,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/lib/conversationAccess.ts,10,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/lib/conversationAccess.ts,22,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/middleware/index.ts,28,
-@trpc/server,TRPC-012,Open,server/middleware/index.ts,36,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/middleware/index.ts,52,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/middleware/index.ts,36,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/middleware/index.ts,52,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/middleware/index.ts,64,
-@trpc/server,TRPC-012,Open,server/routerTrpc/ai.ts,28,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/ai.ts,28,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/ai.ts,92,
 @trpc/server,TRPC-012,Passed,server/routerTrpc/ai.ts,125,
-@trpc/server,TRPC-012,Open,server/routerTrpc/ai.ts,601,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/ai.ts,601,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/ai.ts,739,
 @trpc/server,TRPC-012,Passed,server/routerTrpc/comment.ts,162,
-@trpc/server,TRPC-012,Open,server/routerTrpc/comment.ts,178,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/comment.ts,178,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/comment.ts,258,
-@trpc/server,TRPC-012,Open,server/routerTrpc/follows.ts,75,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/follows.ts,75,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/mcpServers.ts,79,
-@trpc/server,TRPC-012,Open,server/routerTrpc/mcpServers.ts,85,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/mcpServers.ts,138,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/mcpServers.ts,85,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/mcpServers.ts,138,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/plugin.ts,180,
 @trpc/server,TRPC-012,Passed,server/routerTrpc/plugin.ts,187,
 @trpc/server,TRPC-012,Passed,server/routerTrpc/plugin.ts,204,
@@ -1086,29 +1086,29 @@ react-i18next,REACT-I18NEXT-007,Not applicable,app/src/store/user.ts,394,
 @trpc/server,TRPC-012,Passed,server/routerTrpc/plugin.ts,270,
 @trpc/server,TRPC-012,Passed,server/routerTrpc/plugin.ts,281,
 @trpc/server,TRPC-012,Passed,server/routerTrpc/public.ts,250,
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,102,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,105,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,121,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,157,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,166,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,179,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,268,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,275,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,311,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,418,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,430,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,442,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,102,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,105,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,121,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,157,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,166,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,179,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,268,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,275,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,311,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,418,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,430,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,442,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/user.ts,451,
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,459,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,459,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/user.ts,478,
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,510,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,510,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routerTrpc/user.ts,528,
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,581,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,588,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,595,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,665,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,673,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,681,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,581,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,588,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,595,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,665,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,673,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routerTrpc/user.ts,681,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-013,Passed,server/routerTrpc/_app.ts,47,
 @vitejs/plugin-react,VITE-REACT-002,Not applicable,app/vite.config.ts,14,
 @vitejs/plugin-react,VITE-REACT-003,Not applicable,app/vite.config.ts,14,

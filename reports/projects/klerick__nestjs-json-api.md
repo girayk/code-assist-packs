@@ -1,13 +1,13 @@
 # klerick/nestjs-json-api
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported 4 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [klerick/nestjs-json-api](https://github.com/klerick/nestjs-json-api) |
 | Commit | [`e4de417`](https://github.com/klerick/nestjs-json-api/tree/e4de41736a5a177afcffd7307b81208b01bb7a5b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 704 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [klerick__nestjs-json-api.csv](klerick__nestjs-json-api
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -57,8 +57,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 2 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **3** | |
 
 <details>
@@ -67,8 +66,8 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `NEST-MIKRO-002` | [apps/json-api-server/src/app/json-api/micro-orm/acl/rules-loader.service.ts:16](https://github.com/klerick/nestjs-json-api/blob/e4de41736a5a177afcffd7307b81208b01bb7a5b/apps/json-api-server/src/app/json-api/micro-orm/acl/rules-loader.service.ts#L16) | Unproven registration of ContextTestAcl in RulesLoaderService |
-| 2 | `RXJS-007` | [apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts:133](https://github.com/klerick/nestjs-json-api/blob/e4de41736a5a177afcffd7307b81208b01bb7a5b/apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts#L133) | Unresolved argument of rxjs#lastValueFrom |
-| 3 | `RXJS-007` | [apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts:139](https://github.com/klerick/nestjs-json-api/blob/e4de41736a5a177afcffd7307b81208b01bb7a5b/apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts#L139) | Unresolved argument of rxjs#lastValueFrom |
+| 2 | `RXJS-007` | [apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts:133](https://github.com/klerick/nestjs-json-api/blob/e4de41736a5a177afcffd7307b81208b01bb7a5b/apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts#L133) | A condition decides whether rxjs#lastValueFrom runs |
+| 3 | `RXJS-007` | [apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts:139](https://github.com/klerick/nestjs-json-api/blob/e4de41736a5a177afcffd7307b81208b01bb7a5b/apps/json-api-server-e2e/src/json-api/json-api-sdk/check-othe-call.spec.ts#L139) | A condition decides whether rxjs#lastValueFrom runs |
 
 </details>
 
@@ -150,7 +149,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/klerick/nestjs-json-api.git

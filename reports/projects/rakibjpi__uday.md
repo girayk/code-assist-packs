@@ -1,13 +1,13 @@
 # rakibjpi/uday
 
-The scan reported 6 warnings. Nobody has reviewed the warnings yet.
+The scan reported 6 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [rakibjpi/uday](https://github.com/rakibjpi/uday) |
 | Commit | [`b851801`](https://github.com/rakibjpi/uday/tree/b851801e4e84ce4dc011043594e2805b9b3c34ba) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 860 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 2,907 checks. A check is one rule applied to one place in the c
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 6 | Code Assist found that the code breaks the rule |
-| Passed | 2,323 | The code follows the rule |
+| Passed | 2,298 | The code follows the rule |
 | Open | 77 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 501 | The rule does not concern this place or the installed version |
+| Not applicable | 526 | The rule does not concern this place or the installed version |
 | **Total** | **2,907** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -35,7 +35,7 @@ Every check is listed in [rakibjpi__uday.csv.gz](rakibjpi__uday.csv.gz). Some ro
 | Rule | `TLUE-008` ([source](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L98)) |
 | Severity | Warning |
 | Library | `@testing-library/user-event` 14.6.1 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Direct user-event APIs return a Promise, so an unawaited statement drops the interaction result and any rejection.
 
@@ -59,7 +59,7 @@ Every check is listed in [rakibjpi__uday.csv.gz](rakibjpi__uday.csv.gz). Some ro
 | Rule | `REACT-DOM-004` ([source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315)) |
 | Severity | Warning, because this version of the library was not reviewed for the rule |
 | Library | `react-dom` 19.2.7 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** React 19 removed render from react-dom.
 
@@ -78,7 +78,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 77 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 43 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **77** | |
 
 <details>
@@ -86,57 +87,57 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `PRISMA-011` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | Unresolved argument of @prisma/client#PrismaClient |
-| 2 | `PRISMA-012` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 3 | `PRISMA-015` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 4 | `PRISMA-016` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | Cannot verify @prisma/client#PrismaClient comments |
-| 5 | `PRISMA-017` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 6 | `PRISMA-018` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 7 | `PRISMA-019` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | Cannot verify @prisma/client#PrismaClient omit |
-| 8 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/router/utils.ts:926](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/router/utils.ts#L926) | Unresolved argument of react#createElement |
-| 9 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/router/utils.ts:942](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/router/utils.ts#L942) | Unresolved argument of react#createElement |
-| 10 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/router/utils.ts:958](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/router/utils.ts#L958) | Unresolved argument of react#createElement |
-| 11 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:157](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L157) | Unresolved argument of react#createElement |
-| 12 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:158](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L158) | Unresolved argument of react#createElement |
-| 13 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1245](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1245) | Unresolved argument of react#createElement |
-| 14 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1249](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1249) | Unresolved argument of react#createElement |
-| 15 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1250](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1250) | Unresolved argument of react#createElement |
-| 16 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1252](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1252) | Unresolved argument of react#createElement |
-| 17 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1269](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1269) | Unresolved argument of react#createElement |
-| 18 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1273](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1273) | Unresolved argument of react#createElement |
-| 19 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1274](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1274) | Unresolved argument of react#createElement |
-| 20 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1276](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1276) | Unresolved argument of react#createElement |
-| 21 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1285](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1285) | Unresolved argument of react#createElement |
-| 22 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1289](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1289) | Unresolved argument of react#createElement |
-| 23 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1290](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1290) | Unresolved argument of react#createElement |
-| 24 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1292](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1292) | Unresolved argument of react#createElement |
-| 25 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1344](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1344) | Unresolved argument of react#createElement |
-| 26 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1347](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1347) | Unresolved argument of react#createElement |
+| 1 | `PRISMA-011` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 2 | `PRISMA-012` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 3 | `PRISMA-015` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 4 | `PRISMA-016` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 5 | `PRISMA-017` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 6 | `PRISMA-018` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 7 | `PRISMA-019` | [app/utils/db.server.ts:10](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/app/utils/db.server.ts#L10) | A condition decides whether @prisma/client#PrismaClient runs |
+| 8 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/router/utils.ts:926](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/router/utils.ts#L926) | A condition decides whether react#createElement runs |
+| 9 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/router/utils.ts:942](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/router/utils.ts#L942) | A condition decides whether react#createElement runs |
+| 10 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/router/utils.ts:958](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/router/utils.ts#L958) | A condition decides whether react#createElement runs |
+| 11 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:157](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L157) | A condition decides whether react#createElement runs |
+| 12 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:158](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L158) | A condition decides whether react#createElement runs |
+| 13 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1245](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1245) | A condition decides whether react#createElement runs |
+| 14 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1249](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1249) | A condition decides whether react#createElement runs |
+| 15 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1250](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1250) | A condition decides whether react#createElement runs |
+| 16 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1252](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1252) | A condition decides whether react#createElement runs |
+| 17 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1269](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1269) | A condition decides whether react#createElement runs |
+| 18 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1273](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1273) | A condition decides whether react#createElement runs |
+| 19 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1274](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1274) | A condition decides whether react#createElement runs |
+| 20 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1276](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1276) | A condition decides whether react#createElement runs |
+| 21 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1285](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1285) | A condition decides whether react#createElement runs |
+| 22 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1289](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1289) | A condition decides whether react#createElement runs |
+| 23 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1290](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1290) | A condition decides whether react#createElement runs |
+| 24 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1292](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1292) | A condition decides whether react#createElement runs |
+| 25 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1344](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1344) | A condition decides whether react#createElement runs |
+| 26 | `REACT-001` | [.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts:1347](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/server.rsc.ts#L1347) | A condition decides whether react#createElement runs |
 | 27 | `REACT-005` | [.agents/react-router-main/packages/react-router/lib/hooks.tsx:126](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/hooks.tsx#L126) | Unresolved argument of react#useContext |
-| 28 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/components.tsx:461](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/components.tsx#L461) | Unresolved argument of react#startTransition |
-| 29 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/components.tsx:566](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/components.tsx#L566) | Unresolved argument of react#startTransition |
-| 30 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:1031](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L1031) | Unresolved argument of react#startTransition |
-| 31 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:1982](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L1982) | Unresolved argument of react#startTransition |
-| 32 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:158](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L158) | Unresolved argument of react#startTransition |
-| 33 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:185](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L185) | Unresolved argument of react#startTransition |
-| 34 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:193](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L193) | Unresolved argument of react#startTransition |
-| 35 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:315](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L315) | Unresolved argument of react#startTransition |
-| 36 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:720](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L720) | Unresolved argument of react#startTransition |
+| 28 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/components.tsx:461](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/components.tsx#L461) | A condition decides whether react#startTransition runs |
+| 29 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/components.tsx:566](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/components.tsx#L566) | A condition decides whether react#startTransition runs |
+| 30 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:1031](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L1031) | A condition decides whether react#startTransition runs |
+| 31 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:1982](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L1982) | A condition decides whether react#startTransition runs |
+| 32 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:158](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L158) | A condition decides whether react#startTransition runs |
+| 33 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:185](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L185) | A condition decides whether react#startTransition runs |
+| 34 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:193](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L193) | A condition decides whether react#startTransition runs |
+| 35 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:315](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L315) | A condition decides whether react#startTransition runs |
+| 36 | `REACT-009` | [.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx:720](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/rsc/browser.tsx#L720) | A condition decides whether react#startTransition runs |
 | 37 | `REACT-012` | [.agents/react-router-main/playground/rsc-vite/src/routes/home/home.client.tsx:34](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/playground/rsc-vite/src/routes/home/home.client.tsx#L34) | Unresolved argument of react#useActionState |
 | 38 | `REACT-012` | [.agents/react-router-main/playground/rsc-vite/src/routes/home/home.client.tsx:47](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/playground/rsc-vite/src/routes/home/home.client.tsx#L47) | Unresolved argument of react#useActionState |
-| 39 | `REACT-016` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3137](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3137) | Unresolved argument of react#useLayoutEffect |
-| 40 | `REACT-016` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3155](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3155) | Unresolved argument of react#useLayoutEffect |
-| 41 | `REACT-016` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3169](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3169) | Unresolved argument of react#useLayoutEffect |
-| 42 | `REACT-018` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3137](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3137) | Unresolved argument of react#useLayoutEffect |
-| 43 | `REACT-018` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3155](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3155) | Unresolved argument of react#useLayoutEffect |
-| 44 | `REACT-018` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3169](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3169) | Unresolved argument of react#useLayoutEffect |
+| 39 | `REACT-016` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3137](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3137) | A condition decides whether react#useLayoutEffect runs |
+| 40 | `REACT-016` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3155](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3155) | A condition decides whether react#useLayoutEffect runs |
+| 41 | `REACT-016` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3169](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3169) | A condition decides whether react#useLayoutEffect runs |
+| 42 | `REACT-018` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3137](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3137) | A condition decides whether react#useLayoutEffect runs |
+| 43 | `REACT-018` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3155](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3155) | A condition decides whether react#useLayoutEffect runs |
+| 44 | `REACT-018` | [.agents/react-router-main/packages/react-router/lib/dom/lib.tsx:3169](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/packages/react-router/lib/dom/lib.tsx#L3169) | A condition decides whether react#useLayoutEffect runs |
 | 45 | `REACT-ROUTER-005` | [.agents/react-router-main/examples/react-router-examples/navigation-blocking/src/app.tsx:17](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/navigation-blocking/src/app.tsx#L17) | Unresolved argument of react-router#createBrowserRouter |
 | 46 | `REACT-ROUTER-005` | [.agents/react-router-main/examples/react-router-examples/ssr-data-router/src/entry.client.tsx:27](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/ssr-data-router/src/entry.client.tsx#L27) | Unresolved argument of react-router#createBrowserRouter |
 | 47 | `REACT-ROUTER-006` | [.agents/react-router-main/examples/react-router-examples/ssr-data-router/src/entry.server.tsx:15](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/ssr-data-router/src/entry.server.tsx#L15) | Unresolved argument of react-router#createStaticHandler |
 | 48 | `REACT-ROUTER-007` | [.agents/react-router-main/examples/react-router-examples/ssr-data-router/src/entry.server.tsx:23](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/ssr-data-router/src/entry.server.tsx#L23) | Unresolved argument of react-router#createStaticRouter |
 | 49 | `REACT-ROUTER-008` | [.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx:145](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx#L145) | Unresolved argument of react-router#redirect |
-| 50 | `REACT-ROUTER-008` | [.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx:150](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx#L150) | Unresolved argument of react-router#redirect |
-| 51 | `REACT-ROUTER-008` | [.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx:196](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx#L196) | Unresolved argument of react-router#redirect |
+| 50 | `REACT-ROUTER-008` | [.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx:150](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx#L150) | A condition decides whether react-router#redirect runs |
+| 51 | `REACT-ROUTER-008` | [.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx:196](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx#L196) | A condition decides whether react-router#redirect runs |
 | 52 | `REACT-ROUTER-008` | [.agents/react-router-main/examples/react-router-examples/notes/src/routes/new.jsx:33](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/notes/src/routes/new.jsx#L33) | Unresolved argument of react-router#redirect |
 | 53 | `REACT-ROUTER-010` | [.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx:55](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/auth-router-provider/src/App.tsx#L55) | Cannot verify react-router#RouterProvider router |
 | 54 | `REACT-ROUTER-010` | [.agents/react-router-main/examples/react-router-examples/basic-data-router/src/app.tsx:21](https://github.com/rakibjpi/uday/blob/b851801e4e84ce4dc011043594e2805b9b3c34ba/.agents/react-router-main/examples/react-router-examples/basic-data-router/src/app.tsx#L21) | Cannot verify react-router#RouterProvider router |
@@ -174,7 +175,7 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `@testing-library/react` | 16.3.2 | 0 | 1,565 | 0 | 369 |
 | `react` | 19.2.7 | 0 | 477 | 37 | 0 |
-| `@vitejs/plugin-react` | 4.5.2, 6.0.1, 6.0.2 | 0 | 125 | 0 | 43 |
+| `@vitejs/plugin-react` | 4.5.2, 6.0.1, 6.0.2 | 0 | 100 | 0 | 68 |
 | `express` | 4.18.2, 4.22.2, 5.2.1 | 0 | 6 | 0 | 82 |
 | `react-dom` | 19.2.7 | 1 | 87 | 0 | 0 |
 | `react-router` | 8.0.0, 8.1.0 | 0 | 40 | 21 | 0 |
@@ -186,7 +187,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.7 | 0 | 0 | 0 | 1 |
 | `tailwindcss` | 4.3.2 | 0 | 0 | 0 | 0 |
 | `zod` | 4.4.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **6** | **2,323** | **77** | **501** |
+| **Total** | | **6** | **2,298** | **77** | **526** |
 
 <details>
 <summary>Results by rule (65 rules)</summary>
@@ -254,7 +255,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 25 | 0 | 3 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 25 | 0 | 3 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 25 | 0 | 3 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 25 | 0 | 3 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 28 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 25 | 0 | 3 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 28 |
 | [`VITEST-007`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116) | 0 | 0 | 0 | 1 |
@@ -277,7 +278,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/rakibjpi/uday.git

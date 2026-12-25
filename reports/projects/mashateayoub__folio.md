@@ -1,26 +1,26 @@
 # mashateayoub/folio
 
-The scan reported no problems. 118 of the 1,198 checks stayed open.
+The scan reported no problems. 118 of the 1,196 checks stayed open.
 
 | | |
 |---|---|
 | Project | [mashateayoub/folio](https://github.com/mashateayoub/folio) |
 | Commit | [`20851a0`](https://github.com/mashateayoub/folio/tree/20851a01e2b17b643810ea6ec2505855eb7318bf) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 138 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,198 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,196 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 460 | The code follows the rule |
+| Passed | 458 | The code follows the rule |
 | Open | 118 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 620 | The rule does not concern this place or the installed version |
-| **Total** | **1,198** | |
+| **Total** | **1,196** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,9 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 50 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 27 | Another function builds it. |
 | The call cannot be followed | 27 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 26 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 24 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 10 | It comes from other components or from a condition. |
 | The code may not run | 4 | It depends on a condition that the source does not settle. |
 | **Total** | **118** | |
@@ -119,49 +120,49 @@ The following table groups the open checks by the reason that Code Assist record
 | 73 | `NODEMAILER-009` | [src/server/mail.ts:7](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/server/mail.ts#L7) | Cannot verify nodemailer#default.createTransport secure |
 | 74 | `PG-002` | [tests/billing.stripe.ts:128](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L128) | Unresolved argument of pg#Pool |
 | 75 | `PG-002` | [tests/billing.stripe.ts:250](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L250) | Unresolved argument of pg#Pool |
-| 76 | `PG-002` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | Unresolved argument of pg#Pool |
-| 77 | `PG-002` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | Unresolved argument of pg#Pool |
-| 78 | `PG-002` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | Unresolved argument of pg#Pool |
-| 79 | `PG-002` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | Unresolved argument of pg#Pool |
+| 76 | `PG-002` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | A condition decides whether pg#Pool runs |
+| 77 | `PG-002` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | A condition decides whether pg#Pool runs |
+| 78 | `PG-002` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | A condition decides whether pg#Pool runs |
+| 79 | `PG-002` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | A condition decides whether pg#Pool runs |
 | 80 | `PG-005` | [tests/billing.stripe.ts:128](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L128) | Unresolved argument of pg#Pool |
 | 81 | `PG-005` | [tests/billing.stripe.ts:250](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L250) | Unresolved argument of pg#Pool |
-| 82 | `PG-005` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | Unresolved argument of pg#Pool |
-| 83 | `PG-005` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | Unresolved argument of pg#Pool |
-| 84 | `PG-005` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | Unresolved argument of pg#Pool |
-| 85 | `PG-005` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | Unresolved argument of pg#Pool |
+| 82 | `PG-005` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | A condition decides whether pg#Pool runs |
+| 83 | `PG-005` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | A condition decides whether pg#Pool runs |
+| 84 | `PG-005` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | A condition decides whether pg#Pool runs |
+| 85 | `PG-005` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | A condition decides whether pg#Pool runs |
 | 86 | `PG-006` | [tests/billing.stripe.ts:128](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L128) | Unresolved argument of pg#Pool |
 | 87 | `PG-006` | [tests/billing.stripe.ts:250](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L250) | Unresolved argument of pg#Pool |
-| 88 | `PG-006` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | Unresolved argument of pg#Pool |
-| 89 | `PG-006` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | Unresolved argument of pg#Pool |
-| 90 | `PG-006` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | Unresolved argument of pg#Pool |
-| 91 | `PG-006` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | Unresolved argument of pg#Pool |
+| 88 | `PG-006` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | A condition decides whether pg#Pool runs |
+| 89 | `PG-006` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | A condition decides whether pg#Pool runs |
+| 90 | `PG-006` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | A condition decides whether pg#Pool runs |
+| 91 | `PG-006` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | A condition decides whether pg#Pool runs |
 | 92 | `PG-008` | [tests/billing.stripe.ts:128](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L128) | Cannot verify pg#Pool text |
 | 93 | `PG-008` | [tests/billing.stripe.ts:250](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L250) | Cannot verify pg#Pool text |
-| 94 | `PG-008` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | Cannot verify pg#Pool text |
-| 95 | `PG-008` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | Cannot verify pg#Pool text |
-| 96 | `PG-008` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | Cannot verify pg#Pool text |
-| 97 | `PG-008` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | Cannot verify pg#Pool text |
+| 94 | `PG-008` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | A condition decides whether pg#Pool runs |
+| 95 | `PG-008` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | A condition decides whether pg#Pool runs |
+| 96 | `PG-008` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | A condition decides whether pg#Pool runs |
+| 97 | `PG-008` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | A condition decides whether pg#Pool runs |
 | 98 | `PG-010` | [tests/billing.stripe.ts:128](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L128) | Unresolved argument of pg#Pool |
 | 99 | `PG-010` | [tests/billing.stripe.ts:250](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L250) | Unresolved argument of pg#Pool |
-| 100 | `PG-010` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | Unresolved argument of pg#Pool |
-| 101 | `PG-010` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | Unresolved argument of pg#Pool |
-| 102 | `PG-010` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | Unresolved argument of pg#Pool |
-| 103 | `PG-010` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | Unresolved argument of pg#Pool |
+| 100 | `PG-010` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | A condition decides whether pg#Pool runs |
+| 101 | `PG-010` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | A condition decides whether pg#Pool runs |
+| 102 | `PG-010` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | A condition decides whether pg#Pool runs |
+| 103 | `PG-010` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | A condition decides whether pg#Pool runs |
 | 104 | `PG-019` | [tests/billing.stripe.ts:128](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L128) | Unresolved argument of pg#Pool |
 | 105 | `PG-019` | [tests/billing.stripe.ts:250](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L250) | Unresolved argument of pg#Pool |
-| 106 | `PG-019` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | Unresolved argument of pg#Pool |
-| 107 | `PG-019` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | Unresolved argument of pg#Pool |
-| 108 | `PG-019` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | Unresolved argument of pg#Pool |
-| 109 | `PG-019` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | Unresolved argument of pg#Pool |
+| 106 | `PG-019` | [tests/billing.stripe.ts:362](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L362) | A condition decides whether pg#Pool runs |
+| 107 | `PG-019` | [tests/billing.stripe.ts:364](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L364) | A condition decides whether pg#Pool runs |
+| 108 | `PG-019` | [tests/browser/workspace.spec.ts:57](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L57) | A condition decides whether pg#Pool runs |
+| 109 | `PG-019` | [tests/browser/workspace.spec.ts:58](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/browser/workspace.spec.ts#L58) | A condition decides whether pg#Pool runs |
 | 110 | `STRIPE-002` | [src/server/billing/service.ts:43](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/server/billing/service.ts#L43) | Unresolved argument of stripe#default |
 | 111 | `STRIPE-002` | [tests/billing-clock.stripe.ts:33](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing-clock.stripe.ts#L33) | Unresolved argument of stripe#default |
 | 112 | `STRIPE-002` | [tests/billing.stripe.ts:60](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/tests/billing.stripe.ts#L60) | Unresolved argument of stripe#default |
 | 113 | `STRIPE-011` | [src/server/billing/service.ts:394](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/server/billing/service.ts#L394) | Unresolved argument of stripe#default |
 | 114 | `STRIPE-012` | [src/server/billing/service.ts:394](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/server/billing/service.ts#L394) | Unresolved argument of stripe#default |
 | 115 | `STRIPE-013` | [src/server/billing/service.ts:394](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/server/billing/service.ts#L394) | Unresolved argument of stripe#default |
-| 116 | `ZOD-027` | [src/shared/http/cloud-client.ts:26](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/shared/http/cloud-client.ts#L26) | Unresolved argument of zod#z.object |
+| 116 | `ZOD-027` | [src/shared/http/cloud-client.ts:26](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/shared/http/cloud-client.ts#L26) | A condition decides whether zod#z.object runs |
 | 117 | `ZOD-056` | [src/server/validation.ts:6](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/server/validation.ts#L6) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 118 | `ZOD-056` | [src/shared/http/cloud-client.ts:26](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/shared/http/cloud-client.ts#L26) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 118 | `ZOD-056` | [src/shared/http/cloud-client.ts:26](https://github.com/mashateayoub/folio/blob/20851a01e2b17b643810ea6ec2505855eb7318bf/src/shared/http/cloud-client.ts#L26) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -174,17 +175,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `next` | 16.3.7 | 0 | 122 | 68 | 596 |
 | `pg` | 8.23.1 | 0 | 102 | 36 | 12 |
 | `zod` | 4.6.5 | 0 | 132 | 3 | 0 |
-| `drizzle-orm` | 0.45.3 | 0 | 52 | 3 | 0 |
+| `drizzle-orm` | 0.45.3 | 0 | 50 | 3 | 0 |
 | `react` | 19.3.0 | 0 | 35 | 0 | 0 |
 | `stripe` | 23.0.0 | 0 | 12 | 6 | 7 |
 | `nodemailer` | 10.0.13 | 0 | 4 | 1 | 4 |
 | `better-auth` | 1.7.6 | 0 | 1 | 1 | 1 |
 | `react-dom` | 19.3.0 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **460** | **118** | **620** |
+| **Total** | | **0** | **458** | **118** | **620** |
 
 <details>
-<summary>Results by rule (70 rules)</summary>
+<summary>Results by rule (69 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -197,7 +198,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 1 | 0 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 31 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 1 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 2 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 2 | 249 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 30 | 0 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -275,7 +275,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mashateayoub/folio.git

@@ -6,8 +6,8 @@ The scan reported no problems. 104 of the 657 checks stayed open.
 |---|---|
 | Project | [labcabrera/rmu-api-media](https://github.com/labcabrera/rmu-api-media), "Media API for RMU" |
 | Commit | [`85c7a55`](https://github.com/labcabrera/rmu-api-media/tree/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 127 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 44 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 36 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 46 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 34 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 22 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **104** | |
@@ -44,12 +44,12 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `AWS-S3-004` | [scripts/move-uploads.mjs:79](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L79) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
-| 2 | `AWS-S3-004` | [scripts/move-uploads.mjs:120](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L120) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Bucket |
+| 2 | `AWS-S3-004` | [scripts/move-uploads.mjs:120](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L120) | A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs |
 | 3 | `AWS-S3-004` | [scripts/move-uploads.mjs:158](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L158) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts:53](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts#L53) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts:81](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts#L81) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 6 | `AWS-S3-005` | [scripts/move-uploads.mjs:79](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L79) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
-| 7 | `AWS-S3-005` | [scripts/move-uploads.mjs:120](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L120) | Cannot verify @aws-sdk/client-s3#CopyObjectCommand Key |
+| 7 | `AWS-S3-005` | [scripts/move-uploads.mjs:120](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L120) | A condition decides whether @aws-sdk/client-s3#CopyObjectCommand runs |
 | 8 | `AWS-S3-005` | [scripts/move-uploads.mjs:158](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/scripts/move-uploads.mjs#L158) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
 | 9 | `AWS-S3-005` | [src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts:53](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts#L53) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 10 | `AWS-S3-005` | [src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts:81](https://github.com/labcabrera/rmu-api-media/blob/85c7a55c991e3e8efd9b07a03d4c6e12afe3f3bb/src/modules/images/infrastructure/storage/s3-image-storage.adapter.ts#L81) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Key |
@@ -274,7 +274,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/labcabrera/rmu-api-media.git

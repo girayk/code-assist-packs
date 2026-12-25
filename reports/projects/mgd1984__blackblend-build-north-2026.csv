@@ -9,7 +9,7 @@ drizzle-orm,DRIZZLE-003,Passed,apps/studio/db/schema.ts,111,
 drizzle-orm,DRIZZLE-003,Passed,apps/studio/db/schema.ts,130,
 drizzle-orm,DRIZZLE-003,Passed,apps/studio/db/schema.ts,147,
 drizzle-orm,DRIZZLE-003,Passed,apps/studio/db/schema.ts,153,
-drizzle-orm,DRIZZLE-006,Open,apps/studio/lib/scene-store.ts,61,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,apps/studio/lib/scene-store.ts,61,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,apps/studio/lib/workflow-store.ts,45,
 drizzle-orm,DRIZZLE-012,Passed,apps/studio/lib/brief-store.ts,19,
 drizzle-orm,DRIZZLE-012,Passed,apps/studio/lib/brief-store.ts,19,
@@ -49,12 +49,10 @@ drizzle-orm,DRIZZLE-012,Passed,apps/studio/lib/workflow-store.ts,45,
 drizzle-orm,DRIZZLE-012,Passed,apps/studio/lib/workflow-store.ts,68,
 drizzle-orm,DRIZZLE-012,Passed,apps/studio/lib/workflow-store.ts,68,
 drizzle-orm,DRIZZLE-018,Passed,apps/studio/lib/brief-store.ts,43,
-drizzle-orm,DRIZZLE-018,Open,apps/studio/lib/scene-store.ts,54,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-018,Open,apps/studio/lib/workflow-store.ts,68,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-019,Passed,apps/studio/lib/scene-store.ts,61,
-drizzle-orm,DRIZZLE-019,Passed,apps/studio/lib/workflow-store.ts,45,
-jose,JOSE-007,Open,apps/studio/lib/clerk-session.ts,8,Cannot verify jose#createRemoteJWKSet timeoutDuration
-jose,JOSE-009,Open,apps/studio/lib/clerk-session.ts,8,Unresolved argument of jose#createRemoteJWKSet
+drizzle-orm,DRIZZLE-018,Open,apps/studio/lib/scene-store.ts,54,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,apps/studio/lib/workflow-store.ts,68,A condition decides whether drizzle-orm/d1#drizzle runs
+jose,JOSE-007,Open,apps/studio/lib/clerk-session.ts,8,A condition decides whether jose#createRemoteJWKSet runs
+jose,JOSE-009,Open,apps/studio/lib/clerk-session.ts,8,A condition decides whether jose#createRemoteJWKSet runs
 jose,JOSE-011,Passed,apps/studio/tests/clerk-session.test.mjs,17,
 jose,JOSE-012,Passed,apps/studio/lib/clerk-session.ts,11,
 jose,JOSE-012,Passed,apps/studio/tests/clerk-session.test.mjs,8,
@@ -725,7 +723,7 @@ openai,OPENAI-002,Passed,apps/studio/lib/scene-agent-runner.ts,73,
 openai,OPENAI-003,Passed,apps/studio/lib/openai-blender.ts,55,
 openai,OPENAI-003,Passed,apps/studio/lib/openai-blender.ts,174,
 openai,OPENAI-003,Passed,apps/studio/lib/scene-agent-runner.ts,73,
-openai,OPENAI-006,Open,apps/studio/lib/openai-blender.ts,92,Cannot verify openai#default timeout
+openai,OPENAI-006,Open,apps/studio/lib/openai-blender.ts,92,A condition decides whether openai#default runs
 openai,OPENAI-011,Passed,apps/studio/lib/openai-blender.ts,113,
 openai,OPENAI-011,Passed,apps/studio/lib/openai-blender.ts,120,
 openai,OPENAI-011,Not applicable,apps/studio/lib/openai-blender.ts,136,
@@ -804,7 +802,7 @@ react,REACT-018,Passed,apps/studio/app/studio/source-player.tsx,20,
 react,REACT-018,Passed,apps/studio/app/studio/studio.tsx,51,
 react,REACT-018,Passed,apps/studio/lib/webmcp.ts,24,
 react,REACT-018,Passed,apps/studio/lib/webmcp.ts,28,
-react-dom,REACT-DOM-003,Open,apps/studio/app/studio/comparison.tsx,445,Unresolved argument of react-dom#createPortal
+react-dom,REACT-DOM-003,Open,apps/studio/app/studio/comparison.tsx,445,A condition decides whether react-dom#createPortal runs
 stripe,STRIPE-001,Not applicable,apps/studio/package.json,1,
 stripe,STRIPE-002,Not applicable,apps/studio/lib/billing-webhooks.ts,43,
 stripe,STRIPE-003,Not applicable,apps/studio/lib/billing-webhooks.ts,43,

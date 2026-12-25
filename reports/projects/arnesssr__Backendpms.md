@@ -1,13 +1,13 @@
 # arnesssr/Backendpms
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported no problems. 40 of the 496 checks stayed open.
 
 | | |
 |---|---|
 | Project | [arnesssr/Backendpms](https://github.com/arnesssr/Backendpms), "Backend PMS: Complete Product Management System with Real-time Features" |
 | Commit | [`74d36ea`](https://github.com/arnesssr/Backendpms/tree/74d36ea63da2ef1961d3c4a11a5a336592f7e80a) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 194 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 496 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 1 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 111 | The code follows the rule |
-| Open | 39 | The source does not show enough to decide, so nothing is reported |
+| Open | 40 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 345 | The rule does not concern this place or the installed version |
 | **Total** | **496** | |
 
@@ -26,35 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [arnesssr__Backendpms.csv](arnesssr__Backendpms.csv).
 
-## Findings
-
-### 1. Warning: `PG-006`, 1 place
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.16.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 38 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
-| **Total** | **39** | |
+| **Total** | **40** | |
 
 <details>
-<summary>All 39 open checks</summary>
+<summary>All 40 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -65,38 +48,39 @@ The following table groups the open checks by the reason that Code Assist record
 | 5 | `JWT-002` | [src/utils/auth.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/utils/auth.ts#L11) | Unresolved argument of jsonwebtoken#sign |
 | 6 | `JWT-003` | [src/utils/auth.ts:7](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/utils/auth.ts#L7) | Unresolved argument of jsonwebtoken#verify |
 | 7 | `JWT-004` | [src/utils/auth.ts:7](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/utils/auth.ts#L7) | Unresolved argument of jsonwebtoken#verify |
-| 8 | `PG-006` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Unresolved argument of pg#Pool |
-| 9 | `PG-008` | [src/config/database.ts:205](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L205) | Cannot verify pg#Pool text |
-| 10 | `PG-008` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Cannot verify pg#Pool text |
-| 11 | `PG-010` | [src/config/database.ts:205](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L205) | Unresolved condition argument of pg#Pool |
-| 12 | `PG-010` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Unresolved condition argument of pg#Pool |
-| 13 | `PG-012` | [src/db/client.ts:12](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L12) | Unresolved chain completion for pg#Pool.connect |
-| 14 | `PG-019` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Unresolved argument of pg#Pool |
-| 15 | `SOCKETIO-001` | [src/routes/pms/products.ts:76](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/routes/pms/products.ts#L76) | Unresolved argument of socket.io#Server |
-| 16 | `SOCKETIO-001` | [src/routes/pms/products.ts:85](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/routes/pms/products.ts#L85) | Unresolved argument of socket.io#Server |
-| 17 | `SOCKETIO-001` | [src/services/healthcheckService.ts:27](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/healthcheckService.ts#L27) | Unresolved argument of socket.io#Server |
-| 18 | `SOCKETIO-001` | [src/services/inventoryReservationService.ts:70](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/inventoryReservationService.ts#L70) | Unresolved argument of socket.io#Server |
-| 19 | `SOCKETIO-001` | [src/services/inventoryReservationService.ts:121](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/inventoryReservationService.ts#L121) | Unresolved argument of socket.io#Server |
-| 20 | `SOCKETIO-001` | [src/services/monitoringService.ts:76](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/monitoringService.ts#L76) | Unresolved argument of socket.io#Server |
-| 21 | `SOCKETIO-001` | [src/services/notificationService.ts:63](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/notificationService.ts#L63) | Unresolved argument of socket.io#Server |
-| 22 | `SOCKETIO-001` | [src/services/orderProcessingService.ts:57](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/orderProcessingService.ts#L57) | Unresolved argument of socket.io#Server |
-| 23 | `SOCKETIO-001` | [src/services/orderProcessingService.ts:120](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/orderProcessingService.ts#L120) | Unresolved argument of socket.io#Server |
-| 24 | `SOCKETIO-001` | [src/services/productPublishService.ts:51](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/productPublishService.ts#L51) | Unresolved argument of socket.io#Server |
-| 25 | `SOCKETIO-001` | [src/services/realtimeService.ts:68](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/realtimeService.ts#L68) | Unresolved argument of socket.io#Server |
-| 26 | `SOCKETIO-002` | [src/app.ts:49](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/app.ts#L49) | Unresolved argument of socket.io#Server |
-| 27 | `SOCKETIO-002` | [src/app.ts:57](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/app.ts#L57) | Unresolved argument of socket.io#Server |
-| 28 | `SOCKETIO-004` | [src/app.ts:34](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/app.ts#L34) | Unresolved argument of socket.io#Server |
-| 29 | `SOCKETIO-005` | [src/server.ts:99](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/server.ts#L99) | Unresolved argument of socket.io#Server |
-| 30 | `SUPABASE-002` | [src/config/database.ts:75](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L75) | Unresolved argument of @supabase/supabase-js#createClient |
-| 31 | `SUPABASE-002` | [src/config/storage.ts:3](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/storage.ts#L3) | Unresolved argument of @supabase/supabase-js#createClient |
-| 32 | `SUPABASE-002` | [src/config/supabaseClient.ts:6](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/supabaseClient.ts#L6) | Unresolved argument of @supabase/supabase-js#createClient |
-| 33 | `SUPABASE-002` | [src/services/supabaseService.ts:10](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/supabaseService.ts#L10) | Unresolved argument of @supabase/supabase-js#createClient |
-| 34 | `SUPABASE-002` | [tests/production/pms/products.test.ts:9](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/tests/production/pms/products.test.ts#L9) | Unresolved argument of @supabase/supabase-js#createClient |
-| 35 | `SUPABASE-003` | [src/config/database.ts:75](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L75) | Unresolved argument of @supabase/supabase-js#createClient |
-| 36 | `SUPABASE-003` | [src/config/storage.ts:3](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/storage.ts#L3) | Unresolved argument of @supabase/supabase-js#createClient |
-| 37 | `SUPABASE-003` | [src/config/supabaseClient.ts:6](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/supabaseClient.ts#L6) | Unresolved argument of @supabase/supabase-js#createClient |
-| 38 | `SUPABASE-003` | [src/services/supabaseService.ts:10](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/supabaseService.ts#L10) | Unresolved argument of @supabase/supabase-js#createClient |
-| 39 | `SUPABASE-003` | [tests/production/pms/products.test.ts:9](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/tests/production/pms/products.test.ts#L9) | Unresolved argument of @supabase/supabase-js#createClient |
+| 8 | `PG-006` | [src/config/database.ts:205](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L205) | Unresolved argument of pg#Pool |
+| 9 | `PG-006` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Unresolved argument of pg#Pool |
+| 10 | `PG-008` | [src/config/database.ts:205](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L205) | Cannot verify pg#Pool text |
+| 11 | `PG-008` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Cannot verify pg#Pool text |
+| 12 | `PG-010` | [src/config/database.ts:205](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L205) | Unresolved condition argument of pg#Pool |
+| 13 | `PG-010` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Unresolved condition argument of pg#Pool |
+| 14 | `PG-012` | [src/db/client.ts:12](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L12) | Unresolved chain completion for pg#Pool.connect |
+| 15 | `PG-019` | [src/db/client.ts:11](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/db/client.ts#L11) | Unresolved argument of pg#Pool |
+| 16 | `SOCKETIO-001` | [src/routes/pms/products.ts:76](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/routes/pms/products.ts#L76) | Unresolved argument of socket.io#Server |
+| 17 | `SOCKETIO-001` | [src/routes/pms/products.ts:85](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/routes/pms/products.ts#L85) | Unresolved argument of socket.io#Server |
+| 18 | `SOCKETIO-001` | [src/services/healthcheckService.ts:27](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/healthcheckService.ts#L27) | Unresolved argument of socket.io#Server |
+| 19 | `SOCKETIO-001` | [src/services/inventoryReservationService.ts:70](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/inventoryReservationService.ts#L70) | Unresolved argument of socket.io#Server |
+| 20 | `SOCKETIO-001` | [src/services/inventoryReservationService.ts:121](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/inventoryReservationService.ts#L121) | Unresolved argument of socket.io#Server |
+| 21 | `SOCKETIO-001` | [src/services/monitoringService.ts:76](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/monitoringService.ts#L76) | Unresolved argument of socket.io#Server |
+| 22 | `SOCKETIO-001` | [src/services/notificationService.ts:63](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/notificationService.ts#L63) | Unresolved argument of socket.io#Server |
+| 23 | `SOCKETIO-001` | [src/services/orderProcessingService.ts:57](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/orderProcessingService.ts#L57) | Unresolved argument of socket.io#Server |
+| 24 | `SOCKETIO-001` | [src/services/orderProcessingService.ts:120](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/orderProcessingService.ts#L120) | Unresolved argument of socket.io#Server |
+| 25 | `SOCKETIO-001` | [src/services/productPublishService.ts:51](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/productPublishService.ts#L51) | Unresolved argument of socket.io#Server |
+| 26 | `SOCKETIO-001` | [src/services/realtimeService.ts:68](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/realtimeService.ts#L68) | Unresolved argument of socket.io#Server |
+| 27 | `SOCKETIO-002` | [src/app.ts:49](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/app.ts#L49) | Unresolved argument of socket.io#Server |
+| 28 | `SOCKETIO-002` | [src/app.ts:57](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/app.ts#L57) | Unresolved argument of socket.io#Server |
+| 29 | `SOCKETIO-004` | [src/app.ts:34](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/app.ts#L34) | Unresolved argument of socket.io#Server |
+| 30 | `SOCKETIO-005` | [src/server.ts:99](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/server.ts#L99) | Unresolved argument of socket.io#Server |
+| 31 | `SUPABASE-002` | [src/config/database.ts:75](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L75) | Unresolved argument of @supabase/supabase-js#createClient |
+| 32 | `SUPABASE-002` | [src/config/storage.ts:3](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/storage.ts#L3) | Unresolved argument of @supabase/supabase-js#createClient |
+| 33 | `SUPABASE-002` | [src/config/supabaseClient.ts:6](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/supabaseClient.ts#L6) | Unresolved argument of @supabase/supabase-js#createClient |
+| 34 | `SUPABASE-002` | [src/services/supabaseService.ts:10](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/supabaseService.ts#L10) | Unresolved argument of @supabase/supabase-js#createClient |
+| 35 | `SUPABASE-002` | [tests/production/pms/products.test.ts:9](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/tests/production/pms/products.test.ts#L9) | Unresolved argument of @supabase/supabase-js#createClient |
+| 36 | `SUPABASE-003` | [src/config/database.ts:75](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/database.ts#L75) | Unresolved argument of @supabase/supabase-js#createClient |
+| 37 | `SUPABASE-003` | [src/config/storage.ts:3](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/storage.ts#L3) | Unresolved argument of @supabase/supabase-js#createClient |
+| 38 | `SUPABASE-003` | [src/config/supabaseClient.ts:6](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/config/supabaseClient.ts#L6) | Unresolved argument of @supabase/supabase-js#createClient |
+| 39 | `SUPABASE-003` | [src/services/supabaseService.ts:10](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/src/services/supabaseService.ts#L10) | Unresolved argument of @supabase/supabase-js#createClient |
+| 40 | `SUPABASE-003` | [tests/production/pms/products.test.ts:9](https://github.com/arnesssr/Backendpms/blob/74d36ea63da2ef1961d3c4a11a5a336592f7e80a/tests/production/pms/products.test.ts#L9) | Unresolved argument of @supabase/supabase-js#createClient |
 
 </details>
 
@@ -110,7 +94,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 3.25.67 | 0 | 0 | 0 | 126 |
 | `axios` | 1.10.0 | 0 | 82 | 0 | 18 |
 | `redis` | 5.5.6 | 0 | 0 | 0 | 33 |
-| `pg` | 8.16.0 | 1 | 15 | 7 | 0 |
+| `pg` | 8.16.0 | 0 | 15 | 8 | 0 |
 | `jsonwebtoken` | 9.0.2 | 0 | 8 | 3 | 5 |
 | `multer` | 1.4.5-lts.2 | 0 | 0 | 0 | 16 |
 | `socket.io` | 4.8.1 | 0 | 1 | 15 | 0 |
@@ -120,7 +104,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 5.6.1 | 0 | 0 | 0 | 0 |
 | `supertest` | 6.3.4 | 0 | 0 | 0 | 0 |
 | `vitest` | 1.6.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **1** | **111** | **39** | **345** |
+| **Total** | | **0** | **111** | **40** | **345** |
 
 <details>
 <summary>Results by rule (80 rules)</summary>
@@ -171,7 +155,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`MULTER-009`](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L99-L99) | 0 | 0 | 0 | 2 |
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 2 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 2 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 0 | 1 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 0 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 0 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 2 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 0 | 2 | 0 |
@@ -224,7 +208,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/arnesssr/Backendpms.git

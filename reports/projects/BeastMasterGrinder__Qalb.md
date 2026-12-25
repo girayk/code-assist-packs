@@ -6,8 +6,8 @@ The scan reported no problems. 29 of the 204 checks stayed open.
 |---|---|
 | Project | [BeastMasterGrinder/Qalb](https://github.com/BeastMasterGrinder/Qalb) |
 | Commit | [`ba51b32`](https://github.com/BeastMasterGrinder/Qalb/tree/ba51b320ef161b94c9fdc495a7107964fc8df09b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 160 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | A configuration value cannot be read | 14 | For example, a function builds the configuration. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **29** | |
 
 <details>
@@ -44,8 +45,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `DATEFNS-008` | [components/blog/AnimateBlogCard.tsx:26](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/blog/AnimateBlogCard.tsx#L26) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [components/blog/slug/AnimateBlogContent.tsx:48](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/blog/slug/AnimateBlogContent.tsx#L48) | Unresolved argument of date-fns#format |
 | 3 | `DATEFNS-008` | [components/blog/slug/BlogContent.tsx:41](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/blog/slug/BlogContent.tsx#L41) | Unresolved argument of date-fns#format |
-| 4 | `DATEFNS-008` | [components/chat/custom-textarea.tsx:162](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/chat/custom-textarea.tsx#L162) | Unresolved argument of date-fns#format |
-| 5 | `DATEFNS-008` | [components/chat/custom-textarea.tsx:164](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/chat/custom-textarea.tsx#L164) | Unresolved argument of date-fns#format |
+| 4 | `DATEFNS-008` | [components/chat/custom-textarea.tsx:162](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/chat/custom-textarea.tsx#L162) | A condition decides whether date-fns#format runs |
+| 5 | `DATEFNS-008` | [components/chat/custom-textarea.tsx:164](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/chat/custom-textarea.tsx#L164) | A condition decides whether date-fns#format runs |
 | 6 | `DATEFNS-009` | [lib/utils.ts:80](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/lib/utils.ts#L80) | Unresolved argument of date-fns#parseISO |
 | 7 | `DATEFNS-015` | [components/journal/journal-card.tsx:42](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/components/journal/journal-card.tsx#L42) | Unresolved argument of date-fns#formatDistanceToNow |
 | 8 | `NEXT-CONFIG-001` | [next.config.js:1](https://github.com/BeastMasterGrinder/Qalb/blob/ba51b320ef161b94c9fdc495a7107964fc8df09b/next.config.js#L1) | Unresolved configuration field pageExtensions |
@@ -146,7 +147,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/BeastMasterGrinder/Qalb.git

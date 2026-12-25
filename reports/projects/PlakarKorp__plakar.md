@@ -1,26 +1,26 @@
 # PlakarKorp/plakar
 
-The scan reported no problems. 439 of the 1,271 checks stayed open.
+The scan reported no problems. 439 of the 1,268 checks stayed open.
 
 | | |
 |---|---|
 | Project | [PlakarKorp/plakar](https://github.com/PlakarKorp/plakar) |
 | Commit | [`aed5302`](https://github.com/PlakarKorp/plakar/tree/aed53020dc81c9579e80963cbfbf6e7972c88b48) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 577 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,271 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,268 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 830 | The code follows the rule |
+| Passed | 827 | The code follows the rule |
 | Open | 439 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 2 | The rule does not concern this place or the installed version |
-| **Total** | **1,271** | |
+| **Total** | **1,268** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 439 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 427 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
 | **Total** | **439** | |
 
 To see all 439 open checks, filter [PlakarKorp__plakar.csv](PlakarKorp__plakar.csv) by the outcome `Open`.
@@ -43,7 +44,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.108.1 | 0 | 225 | 409 | 0 |
+| `@tanstack/react-query` | 5.108.1 | 0 | 222 | 409 | 0 |
 | `zod` | 4.6.7 | 0 | 394 | 0 | 0 |
 | `react` | 19.3.1 | 0 | 160 | 4 | 0 |
 | `@tanstack/react-table` | 9.3.1 | 0 | 25 | 6 | 0 |
@@ -55,7 +56,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.3.8 | 0 | 0 | 0 | 0 |
 | `vitest` | 5.0.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **830** | **439** | **2** |
+| **Total** | | **0** | **827** | **439** | **2** |
 
 <details>
 <summary>Results by rule (61 rules)</summary>
@@ -84,7 +85,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 29 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 15 | 68 | 0 |
 | [`TQ-QUERY-007`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 0 | 1 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 3 | 7 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 7 | 0 |
 | [`TQ-QUERY-011`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 2 | 48 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 2 | 0 | 0 |
@@ -140,7 +141,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/PlakarKorp/plakar.git

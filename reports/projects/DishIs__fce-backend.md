@@ -6,8 +6,8 @@ The scan reported no problems. 40 of the 446 checks stayed open.
 |---|---|
 | Project | [DishIs/fce-backend](https://github.com/DishIs/fce-backend) |
 | Commit | [`05e3fda`](https://github.com/DishIs/fce-backend/tree/05e3fda394aa99c47b455af782fe69f0e9ef3fb2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 72 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 33 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **40** | |
 
 <details>
@@ -41,44 +42,44 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-005` | [api-gateway/index.js:271](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L271) | Unresolved condition argument of express#default |
-| 2 | `EXPRESS-007` | [api-gateway/index.js:250](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L250) | Unresolved argument of express#default |
-| 3 | `EXPRESS-007` | [mcp-server/src/index.ts:491](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L491) | Unresolved argument of express#default |
-| 4 | `EXPRESS-007` | [mcp-server/src/index.ts:494](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L494) | Unresolved argument of express#default |
-| 5 | `EXPRESS-007` | [mcp-server/src/index.ts:517](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L517) | Unresolved argument of express#default |
-| 6 | `EXPRESS-007` | [mcp-server/src/index.ts:568](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L568) | Unresolved argument of express#default |
-| 7 | `EXPRESS-007` | [mcp-server/src/index.ts:583](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L583) | Unresolved argument of express#default |
-| 8 | `EXPRESS-007` | [mcp-server/src/index.ts:596](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L596) | Unresolved argument of express#default |
-| 9 | `EXPRESS-007` | [mcp-server/src/index.ts:629](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L629) | Unresolved argument of express#default |
-| 10 | `EXPRESS-013` | [api-gateway/index.js:219](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L219) | Unresolved argument of express#default |
+| 2 | `EXPRESS-007` | [api-gateway/index.js:250](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L250) | A condition decides whether express#default runs |
+| 3 | `EXPRESS-007` | [mcp-server/src/index.ts:491](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L491) | A condition decides whether express#default runs |
+| 4 | `EXPRESS-007` | [mcp-server/src/index.ts:494](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L494) | A condition decides whether express#default runs |
+| 5 | `EXPRESS-007` | [mcp-server/src/index.ts:517](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L517) | A condition decides whether express#default runs |
+| 6 | `EXPRESS-007` | [mcp-server/src/index.ts:568](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L568) | A condition decides whether express#default runs |
+| 7 | `EXPRESS-007` | [mcp-server/src/index.ts:583](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L583) | A condition decides whether express#default runs |
+| 8 | `EXPRESS-007` | [mcp-server/src/index.ts:596](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L596) | A condition decides whether express#default runs |
+| 9 | `EXPRESS-007` | [mcp-server/src/index.ts:629](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/mcp-server/src/index.ts#L629) | A condition decides whether express#default runs |
+| 10 | `EXPRESS-013` | [api-gateway/index.js:219](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L219) | A condition decides whether express#default runs |
 | 11 | `JWT-002` | [api/src/v1/routes/ext.ts:46](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/routes/ext.ts#L46) | Unresolved argument of jsonwebtoken#default.sign |
-| 12 | `JWT-003` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Unresolved argument of jsonwebtoken#default.verify |
+| 12 | `JWT-003` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
 | 13 | `JWT-003` | [api/src/server.ts:331](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/server.ts#L331) | Unresolved argument of jsonwebtoken#default.verify |
 | 14 | `JWT-003` | [api/src/services/domains.ts:42](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/domains.ts#L42) | Unresolved argument of jsonwebtoken#default.verify |
-| 15 | `JWT-003` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Unresolved argument of jsonwebtoken#verify |
-| 16 | `JWT-003` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Unresolved argument of jsonwebtoken#default.verify |
-| 17 | `JWT-004` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Unresolved argument of jsonwebtoken#default.verify |
+| 15 | `JWT-003` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 16 | `JWT-003` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
+| 17 | `JWT-004` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
 | 18 | `JWT-004` | [api/src/server.ts:331](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/server.ts#L331) | Unresolved argument of jsonwebtoken#default.verify |
 | 19 | `JWT-004` | [api/src/services/domains.ts:42](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/domains.ts#L42) | Unresolved argument of jsonwebtoken#default.verify |
-| 20 | `JWT-004` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Unresolved argument of jsonwebtoken#verify |
-| 21 | `JWT-004` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Unresolved argument of jsonwebtoken#default.verify |
-| 22 | `JWT-009` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 23 | `JWT-009` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Cannot verify jsonwebtoken#verify algorithms |
-| 24 | `JWT-009` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 25 | `JWT-010` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Cannot verify jsonwebtoken#default.verify nonce |
-| 26 | `JWT-010` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Cannot verify jsonwebtoken#verify nonce |
-| 27 | `JWT-010` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Cannot verify jsonwebtoken#default.verify nonce |
-| 28 | `JWT-013` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 29 | `JWT-013` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Cannot verify jsonwebtoken#verify clockTimestamp |
-| 30 | `JWT-013` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 31 | `JWT-014` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 32 | `JWT-014` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Cannot verify jsonwebtoken#verify allowInvalidAsymmetricKeyTypes |
-| 33 | `JWT-014` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 34 | `JWT-016` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 35 | `JWT-016` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Cannot verify jsonwebtoken#verify algorithms |
-| 36 | `JWT-016` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 37 | `JWT-017` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 38 | `JWT-017` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | Cannot verify jsonwebtoken#verify ignoreExpiration, ignoreNotBefore |
-| 39 | `JWT-017` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 20 | `JWT-004` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 21 | `JWT-004` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
+| 22 | `JWT-009` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
+| 23 | `JWT-009` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 24 | `JWT-009` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
+| 25 | `JWT-010` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
+| 26 | `JWT-010` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 27 | `JWT-010` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
+| 28 | `JWT-013` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
+| 29 | `JWT-013` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 30 | `JWT-013` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
+| 31 | `JWT-014` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
+| 32 | `JWT-014` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 33 | `JWT-014` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
+| 34 | `JWT-016` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
+| 35 | `JWT-016` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 36 | `JWT-016` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
+| 37 | `JWT-017` | [api-gateway/index.js:83](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api-gateway/index.js#L83) | A condition decides whether jsonwebtoken#default.verify runs |
+| 38 | `JWT-017` | [api/src/services/mailbox.ts:28](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/services/mailbox.ts#L28) | A condition decides whether jsonwebtoken#verify runs |
+| 39 | `JWT-017` | [api/src/v1/api-auth.ts:75](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/v1/api-auth.ts#L75) | A condition decides whether jsonwebtoken#default.verify runs |
 | 40 | `RESEND-004` | [api/src/email/resend.ts:18](https://github.com/DishIs/fce-backend/blob/05e3fda394aa99c47b455af782fe69f0e9ef3fb2/api/src/email/resend.ts#L18) | Unresolved argument of resend#Resend |
 
 </details>
@@ -167,7 +168,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/DishIs/fce-backend.git

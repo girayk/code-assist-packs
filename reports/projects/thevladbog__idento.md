@@ -1,26 +1,26 @@
 # thevladbog/idento
 
-The scan reported no problems. 136 of the 11,304 checks stayed open.
+The scan reported no problems. 136 of the 11,282 checks stayed open.
 
 | | |
 |---|---|
 | Project | [thevladbog/idento](https://github.com/thevladbog/idento) |
 | Commit | [`59e2dd1`](https://github.com/thevladbog/idento/tree/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 591 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 11,304 checks. A check is one rule applied to one place in the code.
+Code Assist made 11,282 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 10,265 | The code follows the rule |
+| Passed | 10,258 | The code follows the rule |
 | Open | 136 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 903 | The rule does not concern this place or the installed version |
-| **Total** | **11,304** | |
+| Not applicable | 888 | The rule does not concern this place or the installed version |
+| **Total** | **11,282** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -32,10 +32,10 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 106 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 102 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | No separate reason recorded | 17 | Usually a project-wide gap, listed below, keeps these checks open. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
-| An export or result cannot be read | 4 | Another function builds it. |
+| A configuration value cannot be read | 11 | For example, a function builds the configuration. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 2 | It comes from other components or from a condition. |
 | **Total** | **136** | |
 
@@ -48,9 +48,9 @@ The scan also recorded these project-wide gaps:
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DATEFNS-008` | [packages/ui/src/components/date-picker.tsx:91](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/packages/ui/src/components/date-picker.tsx#L91) | Unresolved argument of date-fns#format |
-| 2 | `DATEFNS-008` | [packages/ui/src/components/date-picker.tsx:118](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/packages/ui/src/components/date-picker.tsx#L118) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-011` | [packages/ui/src/components/date-picker.tsx:64](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/packages/ui/src/components/date-picker.tsx#L64) | Unresolved argument of date-fns#parse |
+| 1 | `DATEFNS-008` | [packages/ui/src/components/date-picker.tsx:91](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/packages/ui/src/components/date-picker.tsx#L91) | A condition decides whether date-fns#format runs |
+| 2 | `DATEFNS-008` | [packages/ui/src/components/date-picker.tsx:118](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/packages/ui/src/components/date-picker.tsx#L118) | A condition decides whether date-fns#format runs |
+| 3 | `DATEFNS-011` | [packages/ui/src/components/date-picker.tsx:64](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/packages/ui/src/components/date-picker.tsx#L64) | A condition decides whether date-fns#parse runs |
 | 4 | `NEXT-APP-001` | [landing/src/app/\[locale\]/download/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/download/page.tsx#L1) | - |
 | 5 | `NEXT-APP-001` | [landing/src/app/\[locale\]/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/page.tsx#L1) | - |
 | 6 | `NEXT-APP-001` | [landing/src/app/\[locale\]/pricing/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/pricing/page.tsx#L1) | - |
@@ -75,10 +75,10 @@ The scan also recorded these project-wide gaps:
 | 25 | `NEXT-RSC-001` | [landing/src/app/\[locale\]/pricing/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/pricing/page.tsx#L1) | - |
 | 26 | `NEXT-RSC-001` | [landing/src/app/not-found.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/not-found.tsx#L1) | - |
 | 27 | `NEXT-RSC-001` | [landing/src/i18n/routing.ts:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/i18n/routing.ts#L1) | - |
-| 28 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/download/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/download/page.tsx#L1) | Unresolved file contract |
-| 29 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/layout.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/layout.tsx#L1) | Unresolved file contract |
-| 30 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/page.tsx#L1) | Unresolved file contract |
-| 31 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/pricing/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/pricing/page.tsx#L1) | Unresolved file contract |
+| 28 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/download/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/download/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 29 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/layout.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 30 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 31 | `NEXT-RUNTIME-002` | [landing/src/app/\[locale\]/pricing/page.tsx:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/src/app/%5Blocale%5D/pricing/page.tsx#L1) | Unresolved configuration field cacheComponents |
 | 32 | `NEXT-TARGET-001` | [landing/next.config.mjs:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/next.config.mjs#L1) | Unresolved configuration field target |
 | 33 | `NEXT-WORKSPACE-001` | [landing/next.config.mjs:1](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/landing/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
 | 34 | `REACT-013` | [panel/src/shared/tenant-status/useTenantSuspended.ts:5](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/shared/tenant-status/useTenantSuspended.ts#L5) | Unresolved argument of react#useSyncExternalStore |
@@ -181,7 +181,7 @@ The scan also recorded these project-wide gaps:
 | 131 | `TQ-ROUTER-005` | [panel/src/features/workspace/settings/EventSettingsPage.test.tsx:59](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/features/workspace/settings/EventSettingsPage.test.tsx#L59) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 132 | `TQ-ROUTER-005` | [panel/src/features/zones/ZonesPage.test.tsx:53](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/features/zones/ZonesPage.test.tsx#L53) | Cannot verify @tanstack/react-router#RouterProvider router |
 | 133 | `TQ-ROUTER-005` | [panel/src/shared/ui/DesktopOnly.test.tsx:55](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/shared/ui/DesktopOnly.test.tsx#L55) | Cannot verify @tanstack/react-router#RouterProvider router |
-| 134 | `TQ-ROUTER-008` | [panel/src/features/checkin/searchParams.ts:63](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/features/checkin/searchParams.ts#L63) | Unresolved argument of @tanstack/react-router#redirect |
+| 134 | `TQ-ROUTER-008` | [panel/src/features/checkin/searchParams.ts:63](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/features/checkin/searchParams.ts#L63) | A condition decides whether @tanstack/react-router#redirect runs |
 | 135 | `ZOD-056` | [panel/src/features/organization/OrganizationPage.tsx:26](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/features/organization/OrganizationPage.tsx#L26) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 | 136 | `ZOD-056` | [panel/src/features/organization/OrganizationPage.tsx:29](https://github.com/thevladbog/idento/blob/59e2dd1e564df9161a32c1de3a1d3080bbe7f9e1/panel/src/features/organization/OrganizationPage.tsx#L29) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 
@@ -203,19 +203,19 @@ The following table lists the libraries in this project that have a rule pack.
 | `openapi-react-query` | 0.5.4 | 0 | 148 | 0 | 0 |
 | `react-i18next` | 17.0.12 | 0 | 0 | 0 | 141 |
 | `zod` | 4.4.3 | 0 | 43 | 2 | 0 |
-| `@vitejs/plugin-react` | 6.1.0 | 0 | 37 | 0 | 7 |
-| `i18next` | 26.4.0 | 0 | 0 | 0 | 28 |
+| `@vitejs/plugin-react` | 6.1.0 | 0 | 30 | 0 | 14 |
 | `axios` | 1.19.0 | 0 | 18 | 0 | 3 |
 | `openapi-fetch` | 0.17.0 | 0 | 17 | 0 | 2 |
+| `i18next` | 26.4.0 | 0 | 0 | 0 | 6 |
 | `react-hook-form` | 7.86.0 | 0 | 6 | 0 | 0 |
 | `react-dom` | 18.3.1, 19.2.8 | 0 | 3 | 0 | 1 |
 | `date-fns` | 4.4.0 | 0 | 0 | 3 | 0 |
 | `vite` | 8.2.2 | 0 | 2 | 0 | 0 |
 | `tailwindcss` | 4.3.3 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **10,265** | **136** | **903** |
+| **Total** | | **0** | **10,258** | **136** | **888** |
 
 <details>
-<summary>Results by rule (136 rules)</summary>
+<summary>Results by rule (135 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -231,7 +231,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DATEFNS-011`](https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L361-L389) | 0 | 0 | 1 | 0 |
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 0 | 0 | 3 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 0 | 0 | 2 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 0 | 0 | 22 |
 | [`I18NEXT-016`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/EventEmitter.js#L17-L24) | 0 | 0 | 0 | 1 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 81 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 0 | 3 | 0 |
@@ -344,7 +343,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 7 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 7 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 7 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 7 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 7 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 7 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 7 |
 | [`VITEST-001`](https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394) | 0 | 0 | 0 | 77 |
@@ -373,7 +372,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/thevladbog/idento.git

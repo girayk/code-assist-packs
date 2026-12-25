@@ -41,10 +41,10 @@ library,rule,outcome,file,line,reason
 @clerk/nextjs,CLERK-NEXT-007,Passed,src/app/dashboard/users/page.tsx,18,
 @clerk/nextjs,CLERK-NEXT-007,Passed,src/app/dashboard/workspaces/page.tsx,5,
 @clerk/nextjs,CLERK-NEXT-007,Passed,src/app/dashboard/workspaces/team/[[...rest]]/page.tsx,5,
-date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,51,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,106,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,106,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,109,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,51,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,106,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,106,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,src/components/forms/fields/date-picker-field.tsx,109,A condition decides whether date-fns#format runs
 next,NEXT-ACTION-001,Not applicable,next.config.ts,69,
 next,NEXT-ACTION-001,Not applicable,scripts/cleanup-templates/clerk/src/app/dashboard/page.tsx,3,
 next,NEXT-ACTION-001,Not applicable,scripts/cleanup-templates/clerk/src/app/page.tsx,3,
@@ -1890,7 +1890,7 @@ next,NEXT-IMAGE-001,Open,src/components/org-switcher.tsx,145,"Cannot verify next
 next,NEXT-IMAGE-001,Open,src/components/org-switcher.tsx,197,"Cannot verify next/image#default width, height"
 next,NEXT-IMAGE-001,Open,src/components/ui/file-preview.tsx,158,"Cannot verify next/image#default width, height"
 next,NEXT-IMAGE-001,Not applicable,src/features/products/components/product-tables/columns.tsx,19,
-next,NEXT-INSTRUMENT-001,Open,src/instrumentation.ts,17,Unresolved optional hook register
+next,NEXT-INSTRUMENT-001,Open,src/instrumentation.ts,17,Unresolved configuration field output
 next,NEXT-ISR-001,Open,src/app/api/products/[id]/route.ts,13,Unresolved invocation target
 next,NEXT-ISR-001,Open,src/app/api/products/[id]/route.ts,27,Unresolved invocation target
 next,NEXT-ISR-001,Open,src/app/api/products/[id]/route.ts,42,Unresolved invocation target
@@ -2077,51 +2077,51 @@ next,NEXT-RUNTIME-001,Not applicable,src/app/api/users/[id]/route.ts,13,
 next,NEXT-RUNTIME-001,Not applicable,src/app/api/users/[id]/route.ts,28,
 next,NEXT-RUNTIME-001,Not applicable,src/app/api/users/route.ts,14,
 next,NEXT-RUNTIME-001,Not applicable,src/app/api/users/route.ts,37,
-next,NEXT-RUNTIME-002,Open,src/app/api/products/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/api/products/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/api/users/[id]/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/api/users/route.ts,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/auth/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/auth/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/auth/sign-in/[[...sign-in]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/auth/sign-up/[[...sign-up]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/[...rest]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/ai-chat/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/billing/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/chat/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/elements/icons/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/elements/states/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/exclusive/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/advanced/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/basic/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/multi-step/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/sheet-form/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/kanban/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/notifications/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@area_stats/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@bar_stats/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@pie_stats/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@sales/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/product/[productId]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/product/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/profile/[[...profile]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/react-query/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/account/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/appearance/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/notifications/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/profile/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/users/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/workspaces/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/dashboard/workspaces/team/[[...rest]]/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/layout.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/maintenance/page.tsx,1,Unresolved file contract
-next,NEXT-RUNTIME-002,Open,src/app/page.tsx,1,Unresolved file contract
+next,NEXT-RUNTIME-002,Open,src/app/api/products/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/api/products/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/api/users/[id]/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/api/users/route.ts,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/auth/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/auth/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/auth/sign-in/[[...sign-in]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/auth/sign-up/[[...sign-up]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/[...rest]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/ai-chat/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/billing/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/chat/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/elements/icons/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/elements/states/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/exclusive/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/advanced/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/basic/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/multi-step/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/forms/sheet-form/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/kanban/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/notifications/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@area_stats/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@bar_stats/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@pie_stats/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/@sales/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/overview/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/product/[productId]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/product/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/profile/[[...profile]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/react-query/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/account/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/appearance/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/notifications/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/settings/profile/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/users/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/workspaces/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/dashboard/workspaces/team/[[...rest]]/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/layout.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/maintenance/page.tsx,1,Unresolved configuration field cacheComponents
+next,NEXT-RUNTIME-002,Open,src/app/page.tsx,1,Unresolved configuration field cacheComponents
 next,NEXT-SCRIPT-001,Not applicable,src/app/auth/layout.tsx,1,
 next,NEXT-SCRIPT-001,Open,src/app/auth/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,src/app/auth/sign-in/[[...sign-in]]/page.tsx,1,

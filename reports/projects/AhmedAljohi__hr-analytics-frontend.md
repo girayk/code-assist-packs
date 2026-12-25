@@ -1,26 +1,26 @@
 # AhmedAljohi/hr-analytics-frontend
 
-The scan reported no problems. 7 of the 217 checks stayed open.
+The scan reported no problems. 7 of the 216 checks stayed open.
 
 | | |
 |---|---|
 | Project | [AhmedAljohi/hr-analytics-frontend](https://github.com/AhmedAljohi/hr-analytics-frontend) |
 | Commit | [`489f49b`](https://github.com/AhmedAljohi/hr-analytics-frontend/tree/489f49b8b19b960835555ab8036c552f4c250643) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 98 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 217 checks. A check is one rule applied to one place in the code.
+Code Assist made 216 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 204 | The code follows the rule |
+| Passed | 203 | The code follows the rule |
 | Open | 7 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6 | The rule does not concern this place or the installed version |
-| **Total** | **217** | |
+| **Total** | **216** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -62,20 +62,19 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/react` | 16.3.3 | 0 | 26 | 0 | 4 |
 | `@vitejs/plugin-react` | 6.3.1 | 0 | 10 | 0 | 2 |
 | `vitest` | 5.1.2 | 0 | 6 | 0 | 0 |
-| `i18next` | 27.2.15 | 0 | 2 | 0 | 0 |
 | `react-i18next` | 18.0.3 | 0 | 2 | 0 | 0 |
+| `i18next` | 27.2.15 | 0 | 1 | 0 | 0 |
 | `react-dom` | 19.3.1 | 0 | 1 | 0 | 0 |
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.4 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **204** | **7** | **6** |
+| **Total** | | **0** | **203** | **7** | **6** |
 
 <details>
-<summary>Results by rule (41 rules)</summary>
+<summary>Results by rule (40 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
 | [`I18NEXT-001`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-008`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) | 0 | 1 | 0 | 0 |
 | [`REACT-005`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41) | 0 | 2 | 0 | 0 |
 | [`REACT-007`](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39) | 0 | 8 | 0 | 0 |
 | [`REACT-016`](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176) | 0 | 4 | 0 | 0 |
@@ -132,7 +131,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AhmedAljohi/hr-analytics-frontend.git

@@ -6,8 +6,8 @@ The scan reported no problems. 59 of the 1,125 checks stayed open.
 |---|---|
 | Project | [Santyxd353/SI2_Examen1](https://github.com/Santyxd353/SI2_Examen1) |
 | Commit | [`9bac167`](https://github.com/Santyxd353/SI2_Examen1/tree/9bac1671c4dde630a5696fcf0f75c2e7788e96f1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 57 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 59 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 41 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **59** | |
 
 <details>
@@ -44,49 +45,49 @@ The following table groups the open checks by the reason that Code Assist record
 | 2 | `JWT-002` | [apps/api/src/auth.ts:114](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/auth.ts#L114) | Unresolved argument of jsonwebtoken#default.sign |
 | 3 | `JWT-003` | [apps/api/src/auth.ts:96](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/auth.ts#L96) | Unresolved argument of jsonwebtoken#default.verify |
 | 4 | `JWT-003` | [apps/api/src/auth.ts:283](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/auth.ts#L283) | Unresolved argument of jsonwebtoken#default.verify |
-| 5 | `PG-001` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | Unresolved argument of pg#Client |
-| 6 | `PG-001` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | Unresolved argument of pg#Client |
-| 7 | `PG-001` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | Unresolved argument of pg#Client |
-| 8 | `PG-001` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | Unresolved argument of pg#Client |
-| 9 | `PG-001` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | Unresolved argument of pg#Client |
-| 10 | `PG-001` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | Unresolved argument of pg#Client |
-| 11 | `PG-001` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | Unresolved argument of pg#Client |
-| 12 | `PG-001` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | Unresolved argument of pg#Client |
-| 13 | `PG-004` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | Unresolved argument of pg#Client |
-| 14 | `PG-004` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | Unresolved argument of pg#Client |
-| 15 | `PG-004` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | Unresolved argument of pg#Client |
-| 16 | `PG-004` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | Unresolved argument of pg#Client |
-| 17 | `PG-004` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | Unresolved argument of pg#Client |
-| 18 | `PG-004` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | Unresolved argument of pg#Client |
-| 19 | `PG-004` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | Unresolved argument of pg#Client |
-| 20 | `PG-004` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | Unresolved argument of pg#Client |
+| 5 | `PG-001` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | A condition decides whether pg#Client runs |
+| 6 | `PG-001` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | A condition decides whether pg#Client runs |
+| 7 | `PG-001` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | A condition decides whether pg#Client runs |
+| 8 | `PG-001` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | A condition decides whether pg#Client runs |
+| 9 | `PG-001` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | A condition decides whether pg#Client runs |
+| 10 | `PG-001` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | A condition decides whether pg#Client runs |
+| 11 | `PG-001` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | A condition decides whether pg#Client runs |
+| 12 | `PG-001` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | A condition decides whether pg#Client runs |
+| 13 | `PG-004` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | A condition decides whether pg#Client runs |
+| 14 | `PG-004` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | A condition decides whether pg#Client runs |
+| 15 | `PG-004` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | A condition decides whether pg#Client runs |
+| 16 | `PG-004` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | A condition decides whether pg#Client runs |
+| 17 | `PG-004` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | A condition decides whether pg#Client runs |
+| 18 | `PG-004` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | A condition decides whether pg#Client runs |
+| 19 | `PG-004` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | A condition decides whether pg#Client runs |
+| 20 | `PG-004` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | A condition decides whether pg#Client runs |
 | 21 | `PG-004` | [scripts/prepare-test.ts:43](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L43) | Unresolved condition argument of pg#Client |
-| 22 | `PG-006` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | Unresolved argument of pg#Client |
-| 23 | `PG-006` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | Unresolved argument of pg#Client |
-| 24 | `PG-006` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | Unresolved argument of pg#Client |
-| 25 | `PG-006` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | Unresolved argument of pg#Client |
-| 26 | `PG-006` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | Unresolved argument of pg#Client |
-| 27 | `PG-006` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | Unresolved argument of pg#Client |
-| 28 | `PG-006` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | Unresolved argument of pg#Client |
-| 29 | `PG-006` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | Unresolved argument of pg#Client |
+| 22 | `PG-006` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | A condition decides whether pg#Client runs |
+| 23 | `PG-006` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | A condition decides whether pg#Client runs |
+| 24 | `PG-006` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | A condition decides whether pg#Client runs |
+| 25 | `PG-006` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | A condition decides whether pg#Client runs |
+| 26 | `PG-006` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | A condition decides whether pg#Client runs |
+| 27 | `PG-006` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | A condition decides whether pg#Client runs |
+| 28 | `PG-006` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | A condition decides whether pg#Client runs |
+| 29 | `PG-006` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | A condition decides whether pg#Client runs |
 | 30 | `PG-006` | [scripts/prepare-test.ts:43](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L43) | Unresolved argument of pg#Client |
-| 31 | `PG-008` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | Cannot verify pg#Client text |
-| 32 | `PG-008` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | Cannot verify pg#Client text |
-| 33 | `PG-008` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | Cannot verify pg#Client text |
-| 34 | `PG-008` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | Cannot verify pg#Client text |
-| 35 | `PG-008` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | Cannot verify pg#Client text |
-| 36 | `PG-008` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | Cannot verify pg#Client text |
-| 37 | `PG-008` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | Cannot verify pg#Client text |
-| 38 | `PG-008` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | Cannot verify pg#Client text |
+| 31 | `PG-008` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | A condition decides whether pg#Client runs |
+| 32 | `PG-008` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | A condition decides whether pg#Client runs |
+| 33 | `PG-008` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | A condition decides whether pg#Client runs |
+| 34 | `PG-008` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | A condition decides whether pg#Client runs |
+| 35 | `PG-008` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | A condition decides whether pg#Client runs |
+| 36 | `PG-008` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | A condition decides whether pg#Client runs |
+| 37 | `PG-008` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | A condition decides whether pg#Client runs |
+| 38 | `PG-008` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | A condition decides whether pg#Client runs |
 | 39 | `PG-008` | [scripts/prepare-test.ts:43](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L43) | Cannot verify pg#Client text |
-| 40 | `PG-010` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | Unresolved argument of pg#Client |
-| 41 | `PG-010` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | Unresolved argument of pg#Client |
-| 42 | `PG-010` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | Unresolved argument of pg#Client |
-| 43 | `PG-010` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | Unresolved argument of pg#Client |
-| 44 | `PG-010` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | Unresolved argument of pg#Client |
-| 45 | `PG-010` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | Unresolved argument of pg#Client |
-| 46 | `PG-010` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | Unresolved argument of pg#Client |
-| 47 | `PG-010` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | Unresolved argument of pg#Client |
+| 40 | `PG-010` | [scripts/ensure-databases.cjs:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L13) | A condition decides whether pg#Client runs |
+| 41 | `PG-010` | [scripts/prepare-test.ts:13](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L13) | A condition decides whether pg#Client runs |
+| 42 | `PG-010` | [scripts/prepare-test.ts:15](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L15) | A condition decides whether pg#Client runs |
+| 43 | `PG-010` | [scripts/prepare-test.ts:19](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L19) | A condition decides whether pg#Client runs |
+| 44 | `PG-010` | [scripts/prepare-test.ts:22](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L22) | A condition decides whether pg#Client runs |
+| 45 | `PG-010` | [scripts/prepare-test.ts:26](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L26) | A condition decides whether pg#Client runs |
+| 46 | `PG-010` | [scripts/prepare-test.ts:29](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L29) | A condition decides whether pg#Client runs |
+| 47 | `PG-010` | [scripts/prepare-test.ts:33](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L33) | A condition decides whether pg#Client runs |
 | 48 | `PG-010` | [scripts/prepare-test.ts:43](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L43) | Unresolved condition argument of pg#Client |
 | 49 | `PG-011` | [scripts/ensure-databases.cjs:8](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/ensure-databases.cjs#L8) | Cannot verify pg#Client sslnegotiation |
 | 50 | `PG-011` | [scripts/prepare-test.ts:9](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/scripts/prepare-test.ts#L9) | Cannot verify pg#Client sslnegotiation |
@@ -96,7 +97,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 54 | `SUPERTEST-007` | [apps/api/test/catalog-garments.test.ts:175](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/test/catalog-garments.test.ts#L175) | Unresolved argument of supertest#default |
 | 55 | `SUPERTEST-007` | [apps/api/test/catalog-garments.test.ts:179](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/test/catalog-garments.test.ts#L179) | Unresolved argument of supertest#default |
 | 56 | `ZOD-056` | [apps/api/src/auth.ts:102](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/auth.ts#L102) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 57 | `ZOD-056` | [apps/api/src/auth.ts:103](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/auth.ts#L103) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 57 | `ZOD-056` | [apps/api/src/auth.ts:103](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/auth.ts#L103) | A condition decides whether zod#z.string runs |
 | 58 | `ZOD-056` | [apps/api/src/catalog.ts:91](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/catalog.ts#L91) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 | 59 | `ZOD-056` | [apps/api/src/catalog.ts:130](https://github.com/Santyxd353/SI2_Examen1/blob/9bac1671c4dde630a5696fcf0f75c2e7788e96f1/apps/api/src/catalog.ts#L130) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 
@@ -231,7 +232,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Santyxd353/SI2_Examen1.git

@@ -6,8 +6,8 @@ The scan reported no problems. 8 of the 275 checks stayed open.
 |---|---|
 | Project | [VictorMinemu/mailmcp](https://github.com/VictorMinemu/mailmcp), "Self-hosted MCP mail server with encrypted accounts and a token-authenticated web client" |
 | Commit | [`68c5c48`](https://github.com/VictorMinemu/mailmcp/tree/68c5c48e41c69897a5bc55eacc9f7e9361335b84) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 53 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 8 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
 | **Total** | **8** | |
 
 <details>
@@ -45,9 +46,9 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `NODEMAILER-011` | [tests/outgoing-attachments.test.ts:130](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/tests/outgoing-attachments.test.ts#L130) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
 | 4 | `NODEMAILER-011` | [tests/reply.test.ts:85](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/tests/reply.test.ts#L85) | Cannot verify nodemailer#default.createTransport otp.code, otp.origin |
 | 5 | `ZOD-027` | [src/outputs.ts:13](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/src/outputs.ts#L13) | Unresolved argument of zod#z.object |
-| 6 | `ZOD-027` | [src/web.ts:196](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/src/web.ts#L196) | Unresolved argument of zod#z.object |
-| 7 | `ZOD-027` | [src/web.ts:224](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/src/web.ts#L224) | Unresolved argument of zod#z.object |
-| 8 | `ZOD-056` | [src/web.ts:197](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/src/web.ts#L197) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 6 | `ZOD-027` | [src/web.ts:196](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/src/web.ts#L196) | A condition decides whether zod#z.object runs |
+| 7 | `ZOD-027` | [src/web.ts:224](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/src/web.ts#L224) | A condition decides whether zod#z.object runs |
+| 8 | `ZOD-056` | [src/web.ts:197](https://github.com/VictorMinemu/mailmcp/blob/68c5c48e41c69897a5bc55eacc9f7e9361335b84/src/web.ts#L197) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -105,7 +106,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/VictorMinemu/mailmcp.git

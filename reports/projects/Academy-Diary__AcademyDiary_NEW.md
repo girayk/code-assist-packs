@@ -1,26 +1,26 @@
 # Academy-Diary/AcademyDiary_NEW
 
-The scan reported no problems. 65 of the 1,692 checks stayed open.
+The scan reported no problems. 65 of the 1,691 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Academy-Diary/AcademyDiary_NEW](https://github.com/Academy-Diary/AcademyDiary_NEW) |
 | Commit | [`bac964b`](https://github.com/Academy-Diary/AcademyDiary_NEW/tree/bac964b33061a2646199bd5781c07aa23a405616) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 369 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 1,692 checks. A check is one rule applied to one place in the code.
+Code Assist made 1,691 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 1,461 | The code follows the rule |
+| Passed | 1,460 | The code follows the rule |
 | Open | 65 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 166 | The rule does not concern this place or the installed version |
-| **Total** | **1,692** | |
+| **Total** | **1,691** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -122,8 +122,8 @@ The following table lists the libraries in this project that have a rule pack.
 | `vitest` | 4.1.12 | 0 | 0 | 0 | 72 |
 | `react` | 19.3.0 | 0 | 46 | 0 | 0 |
 | `drizzle-orm` | 0.45.4 | 0 | 24 | 9 | 4 |
-| `@tanstack/react-query` | 5.108.4 | 0 | 16 | 15 | 0 |
 | `@tanstack/react-router` | 1.170.46 | 0 | 25 | 6 | 0 |
+| `@tanstack/react-query` | 5.108.4 | 0 | 15 | 15 | 0 |
 | `@vitejs/plugin-react` | 6.3.0 | 0 | 25 | 0 | 5 |
 | `@nestjs/core` | 12.6.3 | 0 | 4 | 13 | 0 |
 | `@nestjs/throttler` | 6.8.0 | 0 | 3 | 7 | 0 |
@@ -135,10 +135,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `@nestjs/cli` | 12.0.15 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **1,461** | **65** | **166** |
+| **Total** | | **0** | **1,460** | **65** | **166** |
 
 <details>
-<summary>Results by rule (102 rules)</summary>
+<summary>Results by rule (101 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -202,7 +202,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-003`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/useSuspenseQuery.ts#L73-L95) | 0 | 0 | 2 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 1 | 3 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 2 | 0 | 0 |
 | [`TQ-QUERY-014`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 2 | 2 | 0 |
 | [`TQ-QUERY-015`](https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5) | 0 | 0 | 2 | 0 |
@@ -262,7 +261,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Academy-Diary/AcademyDiary_NEW.git

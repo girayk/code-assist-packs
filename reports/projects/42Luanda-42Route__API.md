@@ -1,13 +1,13 @@
 # 42Luanda-42Route/API
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review could not say for certain whether it is right.
 
 | | |
 |---|---|
 | Project | [42Luanda-42Route/API](https://github.com/42Luanda-42Route/API) |
 | Commit | [`39bf10e`](https://github.com/42Luanda-42Route/API/tree/39bf10eb9ed697ae92a5e8114476b9d8be01985c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 130 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [42Luanda-42Route__API.csv](42Luanda-42Route__API.csv).
 | Rule | `JWT-017` ([source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189)) |
 | Severity | Warning |
 | Library | `jsonwebtoken` 9.0.2 |
-| Review | Not reviewed |
+| Review | Unclear |
 
 **Problem.** jsonwebtoken#default.verify requires ignoreExpiration and ignoreNotBefore.
 
@@ -49,7 +49,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 16 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | **Total** | **16** | |
 
 <details>
@@ -65,13 +66,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 6 | `JWT-004` | [src/utils/jwt.ts:77](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/utils/jwt.ts#L77) | Unresolved argument of jsonwebtoken#default.verify |
 | 7 | `JWT-004` | [src/utils/jwt.ts:81](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/utils/jwt.ts#L81) | Unresolved argument of jsonwebtoken#default.verify |
 | 8 | `JWT-004` | [src/utils/jwt.ts:85](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/utils/jwt.ts#L85) | Unresolved argument of jsonwebtoken#default.verify |
-| 9 | `SOCKETIO-002` | [src/WebSockets/socket.ts:283](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L283) | Unresolved argument of socket.io#Server |
-| 10 | `SOCKETIO-002` | [src/WebSockets/socket.ts:294](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L294) | Unresolved argument of socket.io#Server |
-| 11 | `SOCKETIO-002` | [src/WebSockets/socket.ts:335](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L335) | Unresolved argument of socket.io#Server |
-| 12 | `SOCKETIO-002` | [src/WebSockets/socket.ts:343](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L343) | Unresolved argument of socket.io#Server |
-| 13 | `SOCKETIO-002` | [src/WebSockets/socket.ts:422](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L422) | Unresolved argument of socket.io#Server |
-| 14 | `SOCKETIO-002` | [src/WebSockets/socket.ts:431](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L431) | Unresolved argument of socket.io#Server |
-| 15 | `SOCKETIO-002` | [src/WebSockets/socket.ts:439](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L439) | Unresolved argument of socket.io#Server |
+| 9 | `SOCKETIO-002` | [src/WebSockets/socket.ts:283](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L283) | A condition decides whether socket.io#Server runs |
+| 10 | `SOCKETIO-002` | [src/WebSockets/socket.ts:294](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L294) | A condition decides whether socket.io#Server runs |
+| 11 | `SOCKETIO-002` | [src/WebSockets/socket.ts:335](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L335) | A condition decides whether socket.io#Server runs |
+| 12 | `SOCKETIO-002` | [src/WebSockets/socket.ts:343](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L343) | A condition decides whether socket.io#Server runs |
+| 13 | `SOCKETIO-002` | [src/WebSockets/socket.ts:422](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L422) | A condition decides whether socket.io#Server runs |
+| 14 | `SOCKETIO-002` | [src/WebSockets/socket.ts:431](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L431) | A condition decides whether socket.io#Server runs |
+| 15 | `SOCKETIO-002` | [src/WebSockets/socket.ts:439](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L439) | A condition decides whether socket.io#Server runs |
 | 16 | `SOCKETIO-004` | [src/WebSockets/socket.ts:85](https://github.com/42Luanda-42Route/API/blob/39bf10eb9ed697ae92a5e8114476b9d8be01985c/src/WebSockets/socket.ts#L85) | Unresolved argument of socket.io#Server |
 
 </details>
@@ -143,7 +144,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/42Luanda-42Route/API.git

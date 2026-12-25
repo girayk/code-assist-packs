@@ -14,7 +14,7 @@ drizzle-orm,DRIZZLE-001,Passed,docs/snippets/src/db/schema.ts,18,
 drizzle-orm,DRIZZLE-010,Open,docs/snippets/src/db/db.module.ts,11,Unresolved argument of drizzle-orm/node-postgres#drizzle
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,packages/nestjs-endpoints/src/endpoint-router.spec.ts,165,
 @nestjs/core,NEST-ASYNC-CONTEXT-001,Passed,packages/nestjs-endpoints/src/router-loading.ts,203,
-@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/test/test-app-express/src/ledger/router.ts,85,Unresolved argument of node:async_hooks#AsyncLocalStorage
+@nestjs/core,NEST-ASYNC-CONTEXT-001,Open,packages/test/test-app-express/src/ledger/router.ts,85,A condition decides whether node:async_hooks#AsyncLocalStorage runs
 @nestjs/cli,NEST-CLI-001,Passed,packages/test/test-journey/assets/project/apps/api/nest-cli.json,1,
 @nestjs/core,NEST-CTRL-002,Passed,benchmarks/nestjs-app/src/app.controller.ts,28,
 @nestjs/core,NEST-CTRL-002,Passed,benchmarks/nestjs-app/src/app.controller.ts,28,
@@ -164,11 +164,11 @@ react,REACT-018,Passed,packages/test/test-react-query-client/test/operation-tree
 react,REACT-018,Passed,packages/test/test-react-query-client/test/retry.spec.tsx,31,
 react,REACT-018,Passed,packages/test/test-react-query-client/test/use-api-client.spec.tsx,13,
 react-dom,REACT-DOM-001,Passed,examples/file-based-routing/packages/client/src/main.tsx,5,
-react-dom,REACT-DOM-001,Open,packages/test/test-journey/assets/project/apps/web/src/main.tsx,10,Unresolved argument of react-dom/client#default.createRoot
+react-dom,REACT-DOM-001,Open,packages/test/test-journey/assets/project/apps/web/src/main.tsx,10,A condition decides whether react-dom/client#default.createRoot runs
 rxjs,RXJS-005,Passed,packages/test/test-app-express/src/endpoints/recipes/recipes.interceptor.ts,10,
 rxjs,RXJS-006,Passed,packages/test/test-app-express/src/endpoints/recipes/recipes.interceptor.ts,13,
 rxjs,RXJS-007,Passed,packages/nestjs-endpoints/src/async-interceptor.ts,246,
-rxjs,RXJS-008,Open,packages/test/test-app-express/src/app.module.ts,21,Unresolved argument of rxjs#throwError
+rxjs,RXJS-008,Open,packages/test/test-app-express/src/app.module.ts,21,A condition decides whether rxjs#throwError runs
 rxjs,RXJS-008,Passed,packages/test/test-app-express/src/app.module.ts,23,
 supertest,SUPERTEST-001,Passed,packages/test/test-app-express/test/app.e2e-spec.ts,68,
 supertest,SUPERTEST-001,Passed,packages/test/test-app-express/test/app.e2e-spec.ts,223,
@@ -765,7 +765,7 @@ supertest,SUPERTEST-009,Passed,packages/test/test-app-express/test/zod-openapi.e
 @vitejs/plugin-react,VITE-REACT-003,Passed,packages/test/test-journey/assets/project/apps/web/vite.config.ts,10,
 @vitejs/plugin-react,VITE-REACT-004,Passed,examples/file-based-routing/packages/client/vite.config.ts,5,
 @vitejs/plugin-react,VITE-REACT-004,Passed,packages/test/test-journey/assets/project/apps/web/vite.config.ts,10,
-@vitejs/plugin-react,VITE-REACT-005,Passed,examples/file-based-routing/packages/client/vite.config.ts,5,
+@vitejs/plugin-react,VITE-REACT-005,Not applicable,examples/file-based-routing/packages/client/vite.config.ts,5,
 @vitejs/plugin-react,VITE-REACT-005,Passed,packages/test/test-journey/assets/project/apps/web/vite.config.ts,10,
 @vitejs/plugin-react,VITE-REACT-006,Passed,examples/file-based-routing/packages/client/vite.config.ts,5,
 @vitejs/plugin-react,VITE-REACT-006,Passed,packages/test/test-journey/assets/project/apps/web/vite.config.ts,10,

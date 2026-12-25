@@ -1,13 +1,13 @@
 # d3xeldev/SkyShare-API
 
-The scan reported 13 warnings. Nobody has reviewed the warnings yet.
+The scan reported 10 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [d3xeldev/SkyShare-API](https://github.com/d3xeldev/SkyShare-API), "The API that serves SkyShare" |
 | Commit | [`976485a`](https://github.com/d3xeldev/SkyShare-API/tree/976485a40684f749a647ffb24a8dc06db3ad4ded) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 10 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 149 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 13 | Code Assist found that the code breaks the rule |
+| Failed | 10 | Code Assist found that the code breaks the rule |
 | Passed | 96 | The code follows the rule |
-| Open | 18 | The source does not show enough to decide, so nothing is reported |
+| Open | 21 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 22 | The rule does not concern this place or the installed version |
 | **Total** | **149** | |
 
@@ -35,7 +35,7 @@ Every check is listed in [d3xeldev__SkyShare-API.csv](d3xeldev__SkyShare-API.csv
 | Rule | `PG-009` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
 | Severity | Warning |
 | Library | `pg` 8.16.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** query() returns a promise when no callback is passed; a bare statement leaves rejections unhandled.
 
@@ -56,14 +56,14 @@ Every check is listed in [d3xeldev__SkyShare-API.csv](d3xeldev__SkyShare-API.csv
 
 </details>
 
-### 2. Warning: `PG-006`, 4 places
+### 2. Warning: `PG-006`, 1 place
 
 | | |
 |---|---|
 | Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
 | Severity | Warning |
 | Library | `pg` 8.16.0 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
 
@@ -77,11 +77,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 18 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **18** | |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **21** | |
 
 <details>
-<summary>All 18 open checks</summary>
+<summary>All 21 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -94,15 +94,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 7 | `PG-004` | [src/data.ts:73](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L73) | Unresolved condition argument of pg#Client |
 | 8 | `PG-004` | [src/data.ts:80](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L80) | Unresolved condition argument of pg#Client |
 | 9 | `PG-004` | [src/data.ts:109](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L109) | Unresolved condition argument of pg#Client |
-| 10 | `PG-008` | [src/data.ts:68](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L68) | Cannot verify pg#Client text |
-| 11 | `PG-008` | [src/data.ts:73](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L73) | Cannot verify pg#Client text |
-| 12 | `PG-008` | [src/data.ts:80](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L80) | Cannot verify pg#Client text |
-| 13 | `PG-008` | [src/data.ts:109](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L109) | Cannot verify pg#Client text |
-| 14 | `PG-010` | [src/data.ts:68](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L68) | Unresolved condition argument of pg#Client |
-| 15 | `PG-010` | [src/data.ts:73](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L73) | Unresolved condition argument of pg#Client |
-| 16 | `PG-010` | [src/data.ts:80](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L80) | Unresolved condition argument of pg#Client |
-| 17 | `PG-010` | [src/data.ts:109](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L109) | Unresolved condition argument of pg#Client |
-| 18 | `PG-011` | [src/data.ts:6](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L6) | Cannot verify pg#Client sslnegotiation |
+| 10 | `PG-006` | [src/data.ts:68](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L68) | Unresolved argument of pg#Client |
+| 11 | `PG-006` | [src/data.ts:73](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L73) | Unresolved argument of pg#Client |
+| 12 | `PG-006` | [src/data.ts:109](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L109) | Unresolved argument of pg#Client |
+| 13 | `PG-008` | [src/data.ts:68](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L68) | Cannot verify pg#Client text |
+| 14 | `PG-008` | [src/data.ts:73](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L73) | Cannot verify pg#Client text |
+| 15 | `PG-008` | [src/data.ts:80](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L80) | Cannot verify pg#Client text |
+| 16 | `PG-008` | [src/data.ts:109](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L109) | Cannot verify pg#Client text |
+| 17 | `PG-010` | [src/data.ts:68](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L68) | Unresolved condition argument of pg#Client |
+| 18 | `PG-010` | [src/data.ts:73](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L73) | Unresolved condition argument of pg#Client |
+| 19 | `PG-010` | [src/data.ts:80](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L80) | Unresolved condition argument of pg#Client |
+| 20 | `PG-010` | [src/data.ts:109](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L109) | Unresolved condition argument of pg#Client |
+| 21 | `PG-011` | [src/data.ts:6](https://github.com/d3xeldev/SkyShare-API/blob/976485a40684f749a647ffb24a8dc06db3ad4ded/src/data.ts#L6) | Cannot verify pg#Client sslnegotiation |
 
 </details>
 
@@ -112,10 +115,10 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.16.0 | 13 | 70 | 13 | 12 |
+| `pg` | 8.16.0 | 10 | 70 | 16 | 12 |
 | `jsonwebtoken` | 9.0.2 | 0 | 25 | 5 | 10 |
 | `fastify` | 5.3.3 | 0 | 1 | 0 | 0 |
-| **Total** | | **13** | **96** | **18** | **22** |
+| **Total** | | **10** | **96** | **21** | **22** |
 
 <details>
 <summary>Results by rule (19 rules)</summary>
@@ -133,7 +136,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`JWT-017`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189) | 0 | 5 | 0 | 0 |
 | [`PG-001`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675) | 0 | 15 | 0 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 11 | 4 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 4 | 11 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 1 | 11 | 3 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 4 | 11 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 9 | 6 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 11 | 4 | 0 |
@@ -157,7 +160,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/d3xeldev/SkyShare-API.git

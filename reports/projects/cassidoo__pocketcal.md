@@ -6,8 +6,8 @@ The scan reported no problems. 25 of the 64 checks stayed open.
 |---|---|
 | Project | [cassidoo/pocketcal](https://github.com/cassidoo/pocketcal) |
 | Commit | [`7f49b50`](https://github.com/cassidoo/pocketcal/tree/7f49b50e102d559691277e8317847102e8f53ac8) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 23 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 25 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 11 | It is added in a way that the source does not show completely. |
 | **Total** | **25** | |
 
 <details>
@@ -42,27 +43,27 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `DATEFNS-008` | [src/components/Calendar.tsx:436](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L436) | Unresolved argument of date-fns#format |
 | 2 | `DATEFNS-008` | [src/components/Calendar.tsx:492](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L492) | Unresolved argument of date-fns#format |
-| 3 | `DATEFNS-008` | [src/components/Sidebar.tsx:369](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Sidebar.tsx#L369) | Unresolved argument of date-fns#format |
+| 3 | `DATEFNS-008` | [src/components/Sidebar.tsx:369](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Sidebar.tsx#L369) | A condition decides whether date-fns#format runs |
 | 4 | `DATEFNS-009` | [src/components/Calendar.tsx:54](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L54) | Unresolved argument of date-fns#parseISO |
 | 5 | `DATEFNS-009` | [src/components/Calendar.tsx:55](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L55) | Unresolved argument of date-fns#parseISO |
-| 6 | `DATEFNS-009` | [src/components/Calendar.tsx:210](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L210) | Unresolved argument of date-fns#parseISO |
-| 7 | `DATEFNS-009` | [src/components/Calendar.tsx:211](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L211) | Unresolved argument of date-fns#parseISO |
-| 8 | `DATEFNS-009` | [src/components/Calendar.tsx:254](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L254) | Unresolved argument of date-fns#parseISO |
-| 9 | `DATEFNS-009` | [src/components/Calendar.tsx:255](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L255) | Unresolved argument of date-fns#parseISO |
+| 6 | `DATEFNS-009` | [src/components/Calendar.tsx:210](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L210) | A condition decides whether date-fns#parseISO runs |
+| 7 | `DATEFNS-009` | [src/components/Calendar.tsx:211](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L211) | A condition decides whether date-fns#parseISO runs |
+| 8 | `DATEFNS-009` | [src/components/Calendar.tsx:254](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L254) | A condition decides whether date-fns#parseISO runs |
+| 9 | `DATEFNS-009` | [src/components/Calendar.tsx:255](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L255) | A condition decides whether date-fns#parseISO runs |
 | 10 | `DATEFNS-009` | [src/ics.ts:29](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/ics.ts#L29) | Unresolved argument of date-fns#parseISO |
 | 11 | `DATEFNS-009` | [src/ics.ts:31](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/ics.ts#L31) | Unresolved argument of date-fns#parseISO |
-| 12 | `DATEFNS-009` | [src/store.ts:255](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L255) | Unresolved argument of date-fns#parseISO |
-| 13 | `DATEFNS-009` | [src/store.ts:321](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L321) | Unresolved argument of date-fns#parseISO |
+| 12 | `DATEFNS-009` | [src/store.ts:255](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L255) | A condition decides whether date-fns#parseISO runs |
+| 13 | `DATEFNS-009` | [src/store.ts:321](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L321) | A condition decides whether date-fns#parseISO runs |
 | 14 | `DATEFNS-009` | [src/store.ts:356](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L356) | Unresolved argument of date-fns#parseISO |
 | 15 | `DATEFNS-009` | [src/store.ts:357](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L357) | Unresolved argument of date-fns#parseISO |
 | 16 | `DATEFNS-009` | [src/store.ts:385](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L385) | Unresolved argument of date-fns#parseISO |
 | 17 | `DATEFNS-009` | [src/store.ts:386](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L386) | Unresolved argument of date-fns#parseISO |
 | 18 | `DATEFNS-009` | [src/store.ts:398](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L398) | Unresolved argument of date-fns#parseISO |
 | 19 | `DATEFNS-009` | [src/store.ts:399](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L399) | Unresolved argument of date-fns#parseISO |
-| 20 | `DATEFNS-010` | [src/components/Calendar.tsx:224](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L224) | Unresolved argument of date-fns#addDays |
-| 21 | `DATEFNS-010` | [src/components/Calendar.tsx:268](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L268) | Unresolved argument of date-fns#addDays |
-| 22 | `DATEFNS-010` | [src/store.ts:294](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L294) | Unresolved argument of date-fns#addDays |
-| 23 | `DATEFNS-010` | [src/store.ts:297](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L297) | Unresolved argument of date-fns#addDays |
+| 20 | `DATEFNS-010` | [src/components/Calendar.tsx:224](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L224) | A condition decides whether date-fns#addDays runs |
+| 21 | `DATEFNS-010` | [src/components/Calendar.tsx:268](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L268) | A condition decides whether date-fns#addDays runs |
+| 22 | `DATEFNS-010` | [src/store.ts:294](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L294) | A condition decides whether date-fns#addDays runs |
+| 23 | `DATEFNS-010` | [src/store.ts:297](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L297) | A condition decides whether date-fns#addDays runs |
 | 24 | `DATEFNS-012` | [src/components/Calendar.tsx:57](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/components/Calendar.tsx#L57) | Cannot verify date-fns#eachDayOfInterval start, end |
 | 25 | `DATEFNS-012` | [src/store.ts:412](https://github.com/cassidoo/pocketcal/blob/7f49b50e102d559691277e8317847102e8f53ac8/src/store.ts#L412) | Cannot verify date-fns#eachDayOfInterval start, end |
 
@@ -120,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cassidoo/pocketcal.git

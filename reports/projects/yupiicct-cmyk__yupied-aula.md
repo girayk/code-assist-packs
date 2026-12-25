@@ -6,8 +6,8 @@ The scan reported no problems. 48 of the 333 checks stayed open.
 |---|---|
 | Project | [yupiicct-cmyk/yupied-aula](https://github.com/yupiicct-cmyk/yupied-aula) |
 | Commit | [`8de32c9`](https://github.com/yupiicct-cmyk/yupied-aula/tree/8de32c9d15e414ab49b7a16abedfcc5df4697912) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 115 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 48 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 27 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **48** | |
 
 <details>
@@ -41,43 +42,43 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `REACT-I18NEXT-001` | [app/root.tsx:48](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/root.tsx#L48) | Cannot verify react-i18next#I18nextProvider i18n |
-| 2 | `REACT-ROUTER-008` | [app/routes/api/preferences.ts:36](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L36) | Unresolved argument of react-router#redirect |
-| 3 | `REACT-ROUTER-008` | [app/routes/app/activities/edit.tsx:69](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/activities/edit.tsx#L69) | Unresolved argument of react-router#redirect |
+| 2 | `REACT-ROUTER-008` | [app/routes/api/preferences.ts:36](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L36) | A condition decides whether react-router#redirect runs |
+| 3 | `REACT-ROUTER-008` | [app/routes/app/activities/edit.tsx:69](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/activities/edit.tsx#L69) | A condition decides whether react-router#redirect runs |
 | 4 | `REACT-ROUTER-008` | [app/routes/app/activities/list.tsx:47](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/activities/list.tsx#L47) | Unresolved argument of react-router#redirect |
 | 5 | `REACT-ROUTER-008` | [app/routes/app/admin/index.tsx:75](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/admin/index.tsx#L75) | Unresolved argument of react-router#redirect |
-| 6 | `REACT-ROUTER-008` | [app/routes/app/assessments/edit.tsx:54](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/assessments/edit.tsx#L54) | Unresolved argument of react-router#redirect |
+| 6 | `REACT-ROUTER-008` | [app/routes/app/assessments/edit.tsx:54](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/assessments/edit.tsx#L54) | A condition decides whether react-router#redirect runs |
 | 7 | `REACT-ROUTER-008` | [app/routes/app/assessments/list.tsx:50](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/assessments/list.tsx#L50) | Unresolved argument of react-router#redirect |
-| 8 | `REACT-ROUTER-008` | [app/routes/app/assessments/view.tsx:20](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/assessments/view.tsx#L20) | Unresolved argument of react-router#redirect |
+| 8 | `REACT-ROUTER-008` | [app/routes/app/assessments/view.tsx:20](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/assessments/view.tsx#L20) | A condition decides whether react-router#redirect runs |
 | 9 | `REACT-ROUTER-008` | [app/routes/app/courses/list.tsx:59](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/courses/list.tsx#L59) | Unresolved argument of react-router#redirect |
-| 10 | `REACT-ROUTER-008` | [app/routes/app/dashboard.tsx:25](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/dashboard.tsx#L25) | Unresolved argument of react-router#redirect |
-| 11 | `REACT-ROUTER-008` | [app/routes/app/lessons/edit.tsx:69](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/lessons/edit.tsx#L69) | Unresolved argument of react-router#redirect |
+| 10 | `REACT-ROUTER-008` | [app/routes/app/dashboard.tsx:25](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/dashboard.tsx#L25) | A condition decides whether react-router#redirect runs |
+| 11 | `REACT-ROUTER-008` | [app/routes/app/lessons/edit.tsx:69](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/lessons/edit.tsx#L69) | A condition decides whether react-router#redirect runs |
 | 12 | `REACT-ROUTER-008` | [app/routes/app/lessons/list.tsx:44](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/lessons/list.tsx#L44) | Unresolved argument of react-router#redirect |
 | 13 | `REACT-ROUTER-008` | [app/routes/app/messages/list.tsx:48](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/messages/list.tsx#L48) | Unresolved argument of react-router#redirect |
-| 14 | `REACT-ROUTER-008` | [app/routes/app/modules.tsx:69](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/modules.tsx#L69) | Unresolved argument of react-router#redirect |
-| 15 | `REACT-ROUTER-008` | [app/routes/auth/callback.tsx:11](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/callback.tsx#L11) | Unresolved argument of react-router#redirect |
-| 16 | `REACT-ROUTER-008` | [app/routes/auth/callback.tsx:14](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/callback.tsx#L14) | Unresolved argument of react-router#redirect |
+| 14 | `REACT-ROUTER-008` | [app/routes/app/modules.tsx:69](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/modules.tsx#L69) | A condition decides whether react-router#redirect runs |
+| 15 | `REACT-ROUTER-008` | [app/routes/auth/callback.tsx:11](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/callback.tsx#L11) | A condition decides whether react-router#redirect runs |
+| 16 | `REACT-ROUTER-008` | [app/routes/auth/callback.tsx:14](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/callback.tsx#L14) | A condition decides whether react-router#redirect runs |
 | 17 | `REACT-ROUTER-008` | [app/routes/auth/callback.tsx:15](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/callback.tsx#L15) | Unresolved argument of react-router#redirect |
-| 18 | `REACT-ROUTER-008` | [app/routes/auth/confirm.tsx:18](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/confirm.tsx#L18) | Unresolved argument of react-router#redirect |
-| 19 | `REACT-ROUTER-008` | [app/routes/auth/confirm.tsx:23](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/confirm.tsx#L23) | Unresolved argument of react-router#redirect |
-| 20 | `REACT-ROUTER-008` | [app/routes/auth/login.tsx:63](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L63) | Unresolved argument of react-router#redirect |
+| 18 | `REACT-ROUTER-008` | [app/routes/auth/confirm.tsx:18](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/confirm.tsx#L18) | A condition decides whether react-router#redirect runs |
+| 19 | `REACT-ROUTER-008` | [app/routes/auth/confirm.tsx:23](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/confirm.tsx#L23) | A condition decides whether react-router#redirect runs |
+| 20 | `REACT-ROUTER-008` | [app/routes/auth/login.tsx:63](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L63) | A condition decides whether react-router#redirect runs |
 | 21 | `REACT-ROUTER-008` | [app/routes/auth/login.tsx:74](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L74) | Unresolved argument of react-router#redirect |
 | 22 | `REACT-ROUTER-008` | [app/routes/country/change.tsx:13](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/country/change.tsx#L13) | Unresolved argument of react-router#redirect |
 | 23 | `REACT-ROUTER-008` | [app/routes/country/entry.tsx:18](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/country/entry.tsx#L18) | Unresolved argument of react-router#redirect |
 | 24 | `REACT-ROUTER-008` | [app/routes/index.tsx:7](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/index.tsx#L7) | Unresolved argument of react-router#redirect |
-| 25 | `REACT-ROUTER-008` | [app/services/auth.server.ts:94](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/auth.server.ts#L94) | Unresolved argument of react-router#redirect |
-| 26 | `REACT-ROUTER-008` | [app/services/auth.server.ts:98](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/auth.server.ts#L98) | Unresolved argument of react-router#redirect |
-| 27 | `REACT-ROUTER-008` | [app/services/auth.server.ts:101](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/auth.server.ts#L101) | Unresolved argument of react-router#redirect |
-| 28 | `REACT-ROUTER-009` | [app/routes/api/preferences.ts:28](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L28) | Unresolved argument of react-router#data |
-| 29 | `REACT-ROUTER-009` | [app/routes/api/preferences.ts:33](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L33) | Unresolved argument of react-router#data |
-| 30 | `REACT-ROUTER-009` | [app/routes/api/preferences.ts:42](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L42) | Unresolved argument of react-router#data |
-| 31 | `REACT-ROUTER-009` | [app/routes/auth/forgot-password.tsx:22](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/forgot-password.tsx#L22) | Unresolved argument of react-router#data |
+| 25 | `REACT-ROUTER-008` | [app/services/auth.server.ts:94](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/auth.server.ts#L94) | A condition decides whether react-router#redirect runs |
+| 26 | `REACT-ROUTER-008` | [app/services/auth.server.ts:98](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/auth.server.ts#L98) | A condition decides whether react-router#redirect runs |
+| 27 | `REACT-ROUTER-008` | [app/services/auth.server.ts:101](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/auth.server.ts#L101) | A condition decides whether react-router#redirect runs |
+| 28 | `REACT-ROUTER-009` | [app/routes/api/preferences.ts:28](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L28) | A condition decides whether react-router#data runs |
+| 29 | `REACT-ROUTER-009` | [app/routes/api/preferences.ts:33](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L33) | A condition decides whether react-router#data runs |
+| 30 | `REACT-ROUTER-009` | [app/routes/api/preferences.ts:42](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/api/preferences.ts#L42) | A condition decides whether react-router#data runs |
+| 31 | `REACT-ROUTER-009` | [app/routes/auth/forgot-password.tsx:22](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/forgot-password.tsx#L22) | A condition decides whether react-router#data runs |
 | 32 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:29](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L29) | Unresolved argument of react-router#data |
-| 33 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:52](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L52) | Unresolved argument of react-router#data |
-| 34 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:62](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L62) | Unresolved argument of react-router#data |
-| 35 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:67](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L67) | Unresolved argument of react-router#data |
-| 36 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:72](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L72) | Unresolved argument of react-router#data |
-| 37 | `REACT-ROUTER-009` | [app/routes/auth/reset-password.tsx:27](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/reset-password.tsx#L27) | Unresolved argument of react-router#data |
-| 38 | `REACT-ROUTER-009` | [app/routes/auth/reset-password.tsx:30](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/reset-password.tsx#L30) | Unresolved argument of react-router#data |
+| 33 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:52](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L52) | A condition decides whether react-router#data runs |
+| 34 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:62](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L62) | A condition decides whether react-router#data runs |
+| 35 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:67](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L67) | A condition decides whether react-router#data runs |
+| 36 | `REACT-ROUTER-009` | [app/routes/auth/login.tsx:72](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/login.tsx#L72) | A condition decides whether react-router#data runs |
+| 37 | `REACT-ROUTER-009` | [app/routes/auth/reset-password.tsx:27](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/reset-password.tsx#L27) | A condition decides whether react-router#data runs |
+| 38 | `REACT-ROUTER-009` | [app/routes/auth/reset-password.tsx:30](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/auth/reset-password.tsx#L30) | A condition decides whether react-router#data runs |
 | 39 | `SUPABASE-002` | [app/services/students.server.ts:25](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/students.server.ts#L25) | Unresolved argument of @supabase/supabase-js#createClient |
 | 40 | `SUPABASE-002` | [app/services/supabase/admin.server.ts:13](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/services/supabase/admin.server.ts#L13) | Unresolved argument of @supabase/supabase-js#createClient |
 | 41 | `SUPABASE-002` | [scripts/create-admin.mjs:18](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/scripts/create-admin.mjs#L18) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -86,8 +87,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 44 | `SUPABASE-003` | [scripts/create-admin.mjs:18](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/scripts/create-admin.mjs#L18) | Unresolved argument of @supabase/supabase-js#createClient |
 | 45 | `ZOD-056` | [app/routes/app/assessments/list.tsx:48](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/assessments/list.tsx#L48) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
 | 46 | `ZOD-056` | [app/routes/app/attendance.tsx:65](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/attendance.tsx#L65) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 47 | `ZOD-056` | [app/routes/app/library.tsx:73](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/library.tsx#L73) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
-| 48 | `ZOD-056` | [app/routes/app/library.tsx:76](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/library.tsx#L76) | Cannot verify zod#z.string errorMap, invalid_type_error, required_error |
+| 47 | `ZOD-056` | [app/routes/app/library.tsx:73](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/library.tsx#L73) | A condition decides whether zod#z.string runs |
+| 48 | `ZOD-056` | [app/routes/app/library.tsx:76](https://github.com/yupiicct-cmyk/yupied-aula/blob/8de32c9d15e414ab49b7a16abedfcc5df4697912/app/routes/app/library.tsx#L76) | A condition decides whether zod#z.string runs |
 
 </details>
 
@@ -161,7 +162,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/yupiicct-cmyk/yupied-aula.git

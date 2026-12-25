@@ -1,13 +1,13 @@
 # sejator/wabot-api
 
-The scan reported 1 warning. Nobody has reviewed the warning yet.
+The scan reported 1 warning. The review confirmed it.
 
 | | |
 |---|---|
 | Project | [sejator/wabot-api](https://github.com/sejator/wabot-api) |
 | Commit | [`9687563`](https://github.com/sejator/wabot-api/tree/9687563c2a0aa29b119c4e2fe9ba679c594d281f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 107 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -35,7 +35,7 @@ Every check is listed in [sejator__wabot-api.csv](sejator__wabot-api.csv). Some 
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -54,8 +54,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A module or registration cannot be read | 61 | It is added in a way that the source does not show completely. |
-| A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 67 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 11 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 9 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **89** | |
@@ -65,17 +65,17 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `IOREDIS-009` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | Cannot verify ioredis#default protocol |
+| 1 | `IOREDIS-009` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | A condition decides whether ioredis#default runs |
 | 2 | `IOREDIS-009` | [src/modules/redis/redis.module.ts:45](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L45) | Cannot verify ioredis#default protocol |
-| 3 | `IOREDIS-010` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | Cannot verify ioredis#default sentinels |
+| 3 | `IOREDIS-010` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | A condition decides whether ioredis#default runs |
 | 4 | `IOREDIS-010` | [src/modules/redis/redis.module.ts:45](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L45) | Cannot verify ioredis#default sentinels |
-| 5 | `IOREDIS-011` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | Cannot verify ioredis#default name |
+| 5 | `IOREDIS-011` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | A condition decides whether ioredis#default runs |
 | 6 | `IOREDIS-011` | [src/modules/redis/redis.module.ts:45](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L45) | Cannot verify ioredis#default name |
-| 7 | `IOREDIS-016` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | Cannot verify ioredis#default retryStrategy |
+| 7 | `IOREDIS-016` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | A condition decides whether ioredis#default runs |
 | 8 | `IOREDIS-016` | [src/modules/redis/redis.module.ts:45](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L45) | Cannot verify ioredis#default retryStrategy |
-| 9 | `IOREDIS-017` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | Cannot verify ioredis#default maxRetriesPerRequest |
+| 9 | `IOREDIS-017` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | A condition decides whether ioredis#default runs |
 | 10 | `IOREDIS-017` | [src/modules/redis/redis.module.ts:45](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L45) | Cannot verify ioredis#default maxRetriesPerRequest |
-| 11 | `IOREDIS-019` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | Cannot verify ioredis#default himportFieldsets |
+| 11 | `IOREDIS-019` | [src/modules/redis/redis.module.ts:41](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L41) | A condition decides whether ioredis#default runs |
 | 12 | `IOREDIS-019` | [src/modules/redis/redis.module.ts:45](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/modules/redis/redis.module.ts#L45) | Cannot verify ioredis#default himportFieldsets |
 | 13 | `NEST-DI-002` | [src/main.ts:17](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/main.ts#L17) | Unresolved lookup lifetime |
 | 14 | `NEST-DI-002` | [src/main.ts:31](https://github.com/sejator/wabot-api/blob/9687563c2a0aa29b119c4e2fe9ba679c594d281f/src/main.ts#L31) | Unresolved lookup lifetime |
@@ -253,7 +253,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/sejator/wabot-api.git

@@ -1,26 +1,26 @@
 # vanhung504/engage.shouldit.com
 
-The scan reported no problems. 78 of the 790 checks stayed open.
+The scan reported no problems. 78 of the 774 checks stayed open.
 
 | | |
 |---|---|
 | Project | [vanhung504/engage.shouldit.com](https://github.com/vanhung504/engage.shouldit.com) |
 | Commit | [`b5af67b`](https://github.com/vanhung504/engage.shouldit.com/tree/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 74 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 790 checks. A check is one rule applied to one place in the code.
+Code Assist made 774 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 337 | The code follows the rule |
+| Passed | 321 | The code follows the rule |
 | Open | 78 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 375 | The rule does not concern this place or the installed version |
-| **Total** | **790** | |
+| **Total** | **774** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -34,8 +34,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 33 | Another function builds it. |
 | The call cannot be followed | 33 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| A value cannot be read with certainty | 6 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
+| A module or registration cannot be read | 3 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 3 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **78** | |
 
 <details>
@@ -43,9 +44,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-014` | [src/app/api/admin/opt-in-configs/\[placementId\]/route.ts:41](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/app/api/admin/opt-in-configs/%5BplacementId%5D/route.ts#L41) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 2 | `DRIZZLE-014` | [src/app/api/subscribe/route.ts:84](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/app/api/subscribe/route.ts#L84) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
-| 3 | `DRIZZLE-014` | [src/lib/graduation.ts:24](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/lib/graduation.ts#L24) | Unresolved argument of drizzle-orm/postgres-js#drizzle |
+| 1 | `DRIZZLE-014` | [src/app/api/admin/opt-in-configs/\[placementId\]/route.ts:41](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/app/api/admin/opt-in-configs/%5BplacementId%5D/route.ts#L41) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 2 | `DRIZZLE-014` | [src/app/api/subscribe/route.ts:84](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/app/api/subscribe/route.ts#L84) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
+| 3 | `DRIZZLE-014` | [src/lib/graduation.ts:24](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/lib/graduation.ts#L24) | A condition decides whether drizzle-orm/postgres-js#drizzle runs |
 | 4 | `NEXT-FETCH-001` | [src/app/admin/layout.tsx:1](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/app/admin/layout.tsx#L1) | Unresolved nested view calls |
 | 5 | `NEXT-FETCH-001` | [src/app/admin/page.tsx:1](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/app/admin/page.tsx#L1) | Unresolved nested view calls |
 | 6 | `NEXT-FETCH-001` | [src/app/admin/products/page.tsx:1](https://github.com/vanhung504/engage.shouldit.com/blob/b5af67b0f8efcb3311f3cb0d75009c81ea7d564f/src/app/admin/products/page.tsx#L1) | Unresolved nested view calls |
@@ -131,16 +132,16 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `next` | 16.2.6 | 0 | 89 | 72 | 375 |
-| `drizzle-orm` | 0.45.2 | 0 | 216 | 3 | 0 |
+| `drizzle-orm` | 0.45.2 | 0 | 200 | 3 | 0 |
 | `react` | 19.2.4 | 0 | 28 | 0 | 0 |
 | `resend` | 6.12.3 | 0 | 4 | 3 | 0 |
 | `react-dom` | 19.2.4 | 0 | 0 | 0 | 0 |
 | `tailwindcss` | 4.3.0 | 0 | 0 | 0 | 0 |
 | `vitest` | 4.1.6 | 0 | 0 | 0 | 0 |
-| **Total** | | **0** | **337** | **78** | **375** |
+| **Total** | | **0** | **321** | **78** | **375** |
 
 <details>
-<summary>Results by rule (39 rules)</summary>
+<summary>Results by rule (38 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -149,7 +150,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-014`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132) | 0 | 10 | 3 | 0 |
 | [`DRIZZLE-015`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641) | 0 | 3 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 23 | 0 | 0 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 16 | 0 | 0 |
 | [`NEXT-ACTION-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48) | 0 | 0 | 0 | 143 |
 | [`NEXT-APP-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171) | 0 | 26 | 0 | 0 |
 | [`NEXT-BUILD-001`](https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140) | 0 | 0 | 0 | 1 |
@@ -201,7 +201,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vanhung504/engage.shouldit.com.git

@@ -6,8 +6,8 @@ The scan reported no problems. 165 of the 3,123 checks stayed open.
 |---|---|
 | Project | [WORD-MATE/wordmate-backend](https://github.com/WORD-MATE/wordmate-backend) |
 | Commit | [`8eca142`](https://github.com/WORD-MATE/wordmate-backend/tree/8eca14213560e7954f45985a3ec8375793311b49) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 454 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 86 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 55 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 80 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 61 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 24 | Another function builds it. |
 | **Total** | **165** | |
 
@@ -43,21 +43,21 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `IOREDIS-009` | [src/infra/valkey/valkey.module.ts:19](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/valkey/valkey.module.ts#L19) | Cannot verify ioredis#Redis protocol |
-| 2 | `IOREDIS-009` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | Cannot verify ioredis#Redis protocol |
+| 2 | `IOREDIS-009` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | A condition decides whether ioredis#Redis runs |
 | 3 | `IOREDIS-009` | [src/ranking-rebuild.ts:15](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/ranking-rebuild.ts#L15) | Cannot verify ioredis#Redis protocol |
 | 4 | `IOREDIS-010` | [src/infra/valkey/valkey.module.ts:19](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/valkey/valkey.module.ts#L19) | Cannot verify ioredis#Redis sentinels |
-| 5 | `IOREDIS-010` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | Cannot verify ioredis#Redis sentinels |
+| 5 | `IOREDIS-010` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | A condition decides whether ioredis#Redis runs |
 | 6 | `IOREDIS-010` | [src/ranking-rebuild.ts:15](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/ranking-rebuild.ts#L15) | Cannot verify ioredis#Redis sentinels |
 | 7 | `IOREDIS-011` | [src/infra/valkey/valkey.module.ts:19](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/valkey/valkey.module.ts#L19) | Cannot verify ioredis#Redis name |
-| 8 | `IOREDIS-011` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | Cannot verify ioredis#Redis name |
+| 8 | `IOREDIS-011` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | A condition decides whether ioredis#Redis runs |
 | 9 | `IOREDIS-016` | [src/infra/valkey/valkey.module.ts:19](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/valkey/valkey.module.ts#L19) | Cannot verify ioredis#Redis retryStrategy |
-| 10 | `IOREDIS-016` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | Cannot verify ioredis#Redis retryStrategy |
+| 10 | `IOREDIS-016` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | A condition decides whether ioredis#Redis runs |
 | 11 | `IOREDIS-016` | [src/ranking-rebuild.ts:15](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/ranking-rebuild.ts#L15) | Cannot verify ioredis#Redis retryStrategy |
 | 12 | `IOREDIS-017` | [src/infra/valkey/valkey.module.ts:19](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/valkey/valkey.module.ts#L19) | Cannot verify ioredis#Redis maxRetriesPerRequest |
-| 13 | `IOREDIS-017` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | Cannot verify ioredis#Redis maxRetriesPerRequest |
+| 13 | `IOREDIS-017` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | A condition decides whether ioredis#Redis runs |
 | 14 | `IOREDIS-017` | [src/ranking-rebuild.ts:15](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/ranking-rebuild.ts#L15) | Cannot verify ioredis#Redis maxRetriesPerRequest |
 | 15 | `IOREDIS-019` | [src/infra/valkey/valkey.module.ts:19](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/valkey/valkey.module.ts#L19) | Cannot verify ioredis#Redis himportFieldsets |
-| 16 | `IOREDIS-019` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | Cannot verify ioredis#Redis himportFieldsets |
+| 16 | `IOREDIS-019` | [src/load-users.ts:80](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/load-users.ts#L80) | A condition decides whether ioredis#Redis runs |
 | 17 | `IOREDIS-019` | [src/ranking-rebuild.ts:15](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/ranking-rebuild.ts#L15) | Cannot verify ioredis#Redis himportFieldsets |
 | 18 | `MYSQL2-002` | [src/infra/db/db.module.ts:20](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/db/db.module.ts#L20) | Cannot verify mysql2/promise#createPool ssl |
 | 19 | `MYSQL2-003` | [src/infra/db/db.module.ts:20](https://github.com/WORD-MATE/wordmate-backend/blob/8eca14213560e7954f45985a3ec8375793311b49/src/infra/db/db.module.ts#L20) | Cannot verify mysql2/promise#createPool maxPreparedStatements |
@@ -332,7 +332,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/WORD-MATE/wordmate-backend.git

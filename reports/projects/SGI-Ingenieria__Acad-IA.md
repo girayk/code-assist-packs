@@ -1,26 +1,26 @@
 # SGI-Ingenieria/Acad-IA
 
-The scan reported 72 warnings. Nobody has reviewed the warnings yet.
+The scan reported 72 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [SGI-Ingenieria/Acad-IA](https://github.com/SGI-Ingenieria/Acad-IA) |
 | Commit | [`bbf96ac`](https://github.com/SGI-Ingenieria/Acad-IA/tree/bbf96ac79c01e6e1d6787318cfe929ea9c159e44) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 681 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 2,634 checks. A check is one rule applied to one place in the code.
+Code Assist made 2,632 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 72 | Code Assist found that the code breaks the rule |
-| Passed | 2,178 | The code follows the rule |
+| Passed | 2,176 | The code follows the rule |
 | Open | 378 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 6 | The rule does not concern this place or the installed version |
-| **Total** | **2,634** | |
+| **Total** | **2,632** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [SGI-Ingenieria__Acad-IA.csv](SGI-Ingenieria__Acad-IA.c
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 68, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -106,7 +106,7 @@ The list of checks contains all of them.
 | Rule | `ZOD-001` ([source](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988)) |
 | Severity | Warning |
 | Library | `zod` 4.4.3 |
-| Review | Not reviewed |
+| Review | Confirmed by reading the code |
 
 **Problem.** The typed record factory takes a key schema and a value schema.
 
@@ -127,7 +127,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 378 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 347 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 31 | It is added in a way that the source does not show completely. |
 | **Total** | **378** | |
 
 To see all 378 open checks, filter [SGI-Ingenieria__Acad-IA.csv](SGI-Ingenieria__Acad-IA.csv) by the outcome `Open`.
@@ -138,7 +139,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `@tanstack/react-query` | 5.101.1 | 0 | 801 | 315 | 0 |
+| `@tanstack/react-query` | 5.101.1 | 0 | 799 | 315 | 0 |
 | `react` | 19.2.7 | 0 | 813 | 5 | 0 |
 | `zod` | 4.4.3 | 3 | 436 | 6 | 0 |
 | `@tanstack/react-router` | 1.170.16 | 0 | 103 | 15 | 0 |
@@ -151,7 +152,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.1 | 0 | 0 | 0 | 0 |
 | `vite` | 7.3.5 | 0 | 0 | 0 | 0 |
 | `vitest` | 3.2.6 | 0 | 0 | 0 | 0 |
-| **Total** | | **72** | **2,178** | **378** | **6** |
+| **Total** | | **72** | **2,176** | **378** | **6** |
 
 <details>
 <summary>Results by rule (69 rules)</summary>
@@ -191,7 +192,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`TQ-QUERY-002`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36) | 0 | 1 | 1 | 0 |
 | [`TQ-QUERY-005`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252) | 0 | 28 | 0 | 0 |
 | [`TQ-QUERY-006`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13) | 0 | 5 | 104 | 0 |
-| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 2 | 2 | 0 |
+| [`TQ-QUERY-008`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377) | 0 | 0 | 2 | 0 |
 | [`TQ-QUERY-010`](https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L23-L26) | 0 | 1 | 0 | 0 |
 | [`TQ-QUERY-012`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213) | 0 | 24 | 57 | 0 |
 | [`TQ-QUERY-013`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98) | 0 | 3 | 0 | 0 |
@@ -246,7 +247,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/SGI-Ingenieria/Acad-IA.git

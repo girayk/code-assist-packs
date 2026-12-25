@@ -2,8 +2,8 @@ library,rule,outcome,file,line,reason
 date-fns,DATEFNS-008,Open,src/components/PublishDate/PublishDate.tsx,20,Unresolved argument of date-fns#format
 date-fns,DATEFNS-008,Passed,src/components/UnifiedContentFeed/UnifiedContentFeed.tsx,26,
 date-fns,DATEFNS-008,Open,src/utils/format-date.ts,16,Unresolved argument of date-fns#format
-date-fns,DATEFNS-009,Open,scripts/sync-newsletter-to-resend.ts,69,Unresolved argument of date-fns#parseISO
-date-fns,DATEFNS-009,Open,scripts/sync-newsletter-to-resend.ts,75,Unresolved argument of date-fns#parseISO
+date-fns,DATEFNS-009,Open,scripts/sync-newsletter-to-resend.ts,69,A condition decides whether date-fns#parseISO runs
+date-fns,DATEFNS-009,Open,scripts/sync-newsletter-to-resend.ts,75,A condition decides whether date-fns#parseISO runs
 next,NEXT-BUILD-001,Not applicable,package.json,1,
 next,NEXT-CONFIG-001,Open,next.config.mjs,1,Unresolved configuration field pageExtensions
 next,NEXT-CONFIG-002,Open,next.config.mjs,1,Unresolved configuration field distDir
@@ -115,7 +115,7 @@ resend,RESEND-005,Passed,src/utils/email/sendWelcomeEmail.tsx,20,
 resend,RESEND-007,Open,src/utils/resend.ts,251,"Cannot verify resend#Resend id, email"
 resend,RESEND-007,Open,src/utils/resend.ts,364,"Cannot verify resend#Resend id, email"
 resend,RESEND-010,Open,src/utils/resend.ts,382,"Cannot verify resend#Resend segments, topics"
-resend,RESEND-010,Open,src/utils/resend.ts,402,"Cannot verify resend#Resend segments, topics"
+resend,RESEND-010,Open,src/utils/resend.ts,402,A condition decides whether resend#Resend runs
 react-hook-form,RHF-004,Passed,package.json,1,
 react-hook-form,RHF-005,Passed,src/app/subscribe/page.tsx,35,
 react-hook-form,RHF-006,Passed,src/app/subscribe/page.tsx,35,
@@ -918,21 +918,21 @@ react-hook-form,RHF-009,Passed,src/app/subscribe/page.tsx,35,
 @trpc/server,TRPC-009,Open,src/server/trpc.ts,10,Cannot verify @trpc/server#initTRPC.context transformer
 @trpc/server,TRPC-010,Passed,src/server/routers/mailingList.ts,130,
 @trpc/server,TRPC-010,Passed,src/server/routers/mailingList.ts,163,
-@trpc/server,TRPC-010,Open,src/server/routers/mailingList.ts,199,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,src/server/routers/mailingList.ts,199,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,src/server/routers/mailingList.ts,212,
 @trpc/server,TRPC-010,Passed,src/server/routers/mailingList.ts,246,
 @trpc/server,TRPC-010,Passed,src/server/routers/webMentions.ts,16,
 @trpc/server,TRPC-010,Passed,src/server/routers/webMentions.ts,25,
 @trpc/server,TRPC-011,Passed,src/server/routers/mailingList.ts,130,
 @trpc/server,TRPC-011,Passed,src/server/routers/mailingList.ts,163,
-@trpc/server,TRPC-011,Open,src/server/routers/mailingList.ts,199,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,src/server/routers/mailingList.ts,199,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,src/server/routers/mailingList.ts,212,
 @trpc/server,TRPC-011,Passed,src/server/routers/mailingList.ts,246,
 @trpc/server,TRPC-011,Passed,src/server/routers/webMentions.ts,16,
 @trpc/server,TRPC-011,Passed,src/server/routers/webMentions.ts,25,
 @trpc/server,TRPC-012,Passed,src/server/routers/mailingList.ts,130,
 @trpc/server,TRPC-012,Passed,src/server/routers/mailingList.ts,163,
-@trpc/server,TRPC-012,Open,src/server/routers/mailingList.ts,199,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,src/server/routers/mailingList.ts,199,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,src/server/routers/mailingList.ts,212,
 @trpc/server,TRPC-012,Passed,src/server/routers/mailingList.ts,246,
 @trpc/server,TRPC-012,Passed,src/server/routers/webMentions.ts,16,
@@ -1097,16 +1097,16 @@ zod,ZOD-056,Passed,src/utils/env.ts,24,
 zod,ZOD-056,Passed,src/utils/env.ts,26,
 zod,ZOD-056,Passed,src/utils/env.ts,28,
 zod,ZOD-056,Passed,src/utils/env.ts,29,
-zod,ZOD-056,Open,src/utils/env.ts,33,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/utils/env.ts,34,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/utils/env.ts,37,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/utils/env.ts,38,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/utils/env.ts,33,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/utils/env.ts,34,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/utils/env.ts,37,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/utils/env.ts,38,A condition decides whether zod#z.string runs
 zod,ZOD-056,Passed,src/utils/env.ts,45,
 zod,ZOD-056,Passed,src/utils/env.ts,46,
 zod,ZOD-056,Passed,src/utils/env.ts,47,
 zod,ZOD-056,Passed,src/utils/env.ts,49,
-zod,ZOD-056,Open,src/utils/env.ts,53,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
-zod,ZOD-056,Open,src/utils/env.ts,54,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/utils/env.ts,53,A condition decides whether zod#z.string runs
+zod,ZOD-056,Open,src/utils/env.ts,54,A condition decides whether zod#z.string runs
 zod,ZOD-056,Passed,src/utils/resend.ts,146,
 zod,ZOD-056,Passed,src/utils/resend.ts,147,
 zod,ZOD-056,Passed,src/utils/resend.ts,148,

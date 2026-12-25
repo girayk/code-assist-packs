@@ -6,8 +6,8 @@ The scan reported no problems. 15 of the 32 checks stayed open.
 |---|---|
 | Project | [CorySanin/seance](https://github.com/CorySanin/seance) |
 | Commit | [`9f29793`](https://github.com/CorySanin/seance/tree/9f29793d23cb5f4fbef9eb22bfb64668206f3924) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 4 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **15** | |
 
 <details>
@@ -41,20 +42,20 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `EXPRESS-005` | [src/web.ts:344](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L344) | Unresolved condition argument of express#default |
-| 2 | `EXPRESS-007` | [src/web.ts:214](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L214) | Unresolved argument of express#default.Router |
-| 3 | `EXPRESS-007` | [src/web.ts:219](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L219) | Unresolved argument of express#default.Router |
+| 2 | `EXPRESS-007` | [src/web.ts:214](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L214) | A condition decides whether express#default.Router runs |
+| 3 | `EXPRESS-007` | [src/web.ts:219](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L219) | A condition decides whether express#default.Router runs |
 | 4 | `EXPRESS-022` | [src/web.ts:166](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L166) | Unresolved argument of express#default.Router |
 | 5 | `EXPRESS-022` | [src/web.ts:306](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L306) | Unresolved argument of express#default.Router |
-| 6 | `EXPRESS-022` | [src/web.ts:308](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L308) | Unresolved argument of express#default.Router |
-| 7 | `EXPRESS-022` | [src/web.ts:318](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L318) | Unresolved argument of express#default.Router |
-| 8 | `EXPRESS-022` | [src/web.ts:329](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L329) | Unresolved argument of express#default.Router |
+| 6 | `EXPRESS-022` | [src/web.ts:308](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L308) | A condition decides whether express#default.Router runs |
+| 7 | `EXPRESS-022` | [src/web.ts:318](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L318) | A condition decides whether express#default.Router runs |
+| 8 | `EXPRESS-022` | [src/web.ts:329](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L329) | A condition decides whether express#default.Router runs |
 | 9 | `NODEMAILER-003` | [src/web.ts:115](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L115) | Cannot verify nodemailer#createTransport SES.ses |
 | 10 | `NODEMAILER-004` | [src/web.ts:115](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L115) | Cannot verify nodemailer#createTransport SES.sesClient |
 | 11 | `NODEMAILER-007` | [src/web.ts:115](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L115) | Cannot verify nodemailer#createTransport pool |
 | 12 | `NODEMAILER-008` | [src/web.ts:115](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L115) | Cannot verify nodemailer#createTransport sendmail, streamTransport, jsonTransport, SES |
 | 13 | `NODEMAILER-009` | [src/web.ts:115](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L115) | Cannot verify nodemailer#createTransport secure |
 | 14 | `NODEMAILER-010` | [src/web.ts:115](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L115) | Cannot verify nodemailer#createTransport tls |
-| 15 | `NODEMAILER-011` | [src/web.ts:271](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L271) | Cannot verify nodemailer#createTransport otp.code, otp.origin |
+| 15 | `NODEMAILER-011` | [src/web.ts:271](https://github.com/CorySanin/seance/blob/9f29793d23cb5f4fbef9eb22bfb64668206f3924/src/web.ts#L271) | A condition decides whether nodemailer#createTransport runs |
 
 </details>
 
@@ -112,7 +113,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CorySanin/seance.git

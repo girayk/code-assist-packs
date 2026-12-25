@@ -6,8 +6,8 @@ The scan reported no problems. 20 of the 1,292 checks stayed open.
 |---|---|
 | Project | [MuhammadZaeem500/pulmo-ai](https://github.com/MuhammadZaeem500/pulmo-ai) |
 | Commit | [`c3da3d1`](https://github.com/MuhammadZaeem500/pulmo-ai/tree/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 175 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 7 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 7 | It is added in a way that the source does not show completely. |
 | The rendered output cannot be read | 6 | It comes from other components or from a condition. |
 | **Total** | **20** | |
 
@@ -54,13 +55,13 @@ The following table groups the open checks by the reason that Code Assist record
 | 11 | `NEXT-RSC-001` | [src/app/layout.tsx:1](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/app/layout.tsx#L1) | Unresolved nested view calls |
 | 12 | `NEXT-SCRIPT-001` | [src/app/auth/verify/page.tsx:1](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/app/auth/verify/page.tsx#L1) | Unsupported view flow |
 | 13 | `NEXT-SCRIPT-001` | [src/app/patient/chatbot/page.tsx:1](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/app/patient/chatbot/page.tsx#L1) | Unsupported view flow |
-| 14 | `REACT-001` | [src/components/common/DashboardCard.tsx:29](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/DashboardCard.tsx#L29) | Unresolved argument of react#default.createElement |
-| 15 | `REACT-001` | [src/components/common/DashboardCard.tsx:42](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/DashboardCard.tsx#L42) | Unresolved argument of react#default.createElement |
-| 16 | `REACT-001` | [src/components/common/DoctorClinicCard.tsx:22](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/DoctorClinicCard.tsx#L22) | Unresolved argument of react#default.createElement |
-| 17 | `REACT-001` | [src/components/common/FeatureCard.tsx:39](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/FeatureCard.tsx#L39) | Unresolved argument of react#createElement |
-| 18 | `REACT-001` | [src/components/common/MetricCard.tsx:27](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/MetricCard.tsx#L27) | Unresolved argument of react#default.createElement |
-| 19 | `REACT-001` | [src/lib/markdown.ts:157](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/lib/markdown.ts#L157) | Unresolved argument of react#default.createElement |
-| 20 | `REACT-001` | [src/lib/markdown.ts:160](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/lib/markdown.ts#L160) | Unresolved argument of react#default.createElement |
+| 14 | `REACT-001` | [src/components/common/DashboardCard.tsx:29](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/DashboardCard.tsx#L29) | A condition decides whether react#default.createElement runs |
+| 15 | `REACT-001` | [src/components/common/DashboardCard.tsx:42](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/DashboardCard.tsx#L42) | A condition decides whether react#default.createElement runs |
+| 16 | `REACT-001` | [src/components/common/DoctorClinicCard.tsx:22](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/DoctorClinicCard.tsx#L22) | A condition decides whether react#default.createElement runs |
+| 17 | `REACT-001` | [src/components/common/FeatureCard.tsx:39](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/FeatureCard.tsx#L39) | A condition decides whether react#createElement runs |
+| 18 | `REACT-001` | [src/components/common/MetricCard.tsx:27](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/components/common/MetricCard.tsx#L27) | A condition decides whether react#default.createElement runs |
+| 19 | `REACT-001` | [src/lib/markdown.ts:157](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/lib/markdown.ts#L157) | A condition decides whether react#default.createElement runs |
+| 20 | `REACT-001` | [src/lib/markdown.ts:160](https://github.com/MuhammadZaeem500/pulmo-ai/blob/c3da3d16fb81b63c8c2ad2d76e0b42257ccdc091/src/lib/markdown.ts#L160) | A condition decides whether react#default.createElement runs |
 
 </details>
 
@@ -135,7 +136,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MuhammadZaeem500/pulmo-ai.git

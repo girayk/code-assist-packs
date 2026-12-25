@@ -1,13 +1,13 @@
 # apelogic-ai/mcp-gw
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 23 of the 248 checks stayed open.
 
 | | |
 |---|---|
 | Project | [apelogic-ai/mcp-gw](https://github.com/apelogic-ai/mcp-gw), "Agent-agnostic remote MCP gateway with pluggable provider adapters." |
 | Commit | [`2bee94c`](https://github.com/apelogic-ai/mcp-gw/tree/2bee94cb09714f9779dc9cac1e96c49b8c289ee3) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 210 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,32 +16,15 @@ Code Assist made 248 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 211 | The code follows the rule |
-| Open | 21 | The source does not show enough to decide, so nothing is reported |
+| Open | 23 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 14 | The rule does not concern this place or the installed version |
 | **Total** | **248** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [apelogic-ai__mcp-gw.csv](apelogic-ai__mcp-gw.csv).
-
-## Findings
-
-### 1. Warning: `PG-006`, 2 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.22.0 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
 
 ## Open checks
 
@@ -50,11 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | A value cannot be read with certainty | 17 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
-| **Total** | **21** | |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
+| **Total** | **23** | |
 
 <details>
-<summary>All 21 open checks</summary>
+<summary>All 23 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -64,21 +47,23 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `JOSE-005` | [test/direct-client-oauth-journey.test.ts:379](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/test/direct-client-oauth-journey.test.ts#L379) | Unresolved argument of jose#decodeJwt |
 | 5 | `JOSE-006` | [shared/identity/hop1.ts:130](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/identity/hop1.ts#L130) | Cannot verify jose#createLocalJWKSet keys |
 | 6 | `JOSE-006` | [shared/oauth/authorization-broker.test.ts:889](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/authorization-broker.test.ts#L889) | Cannot verify jose#createLocalJWKSet keys |
-| 7 | `JOSE-006` | [shared/oauth/authorization-broker.ts:766](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/authorization-broker.ts#L766) | Cannot verify jose#createLocalJWKSet keys |
-| 8 | `JOSE-011` | [scripts/fixtures/google-oidc-fixture.ts:72](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/google-oidc-fixture.ts#L72) | Unresolved argument of jose#SignJWT |
+| 7 | `JOSE-006` | [shared/oauth/authorization-broker.ts:766](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/authorization-broker.ts#L766) | A condition decides whether jose#createLocalJWKSet runs |
+| 8 | `JOSE-011` | [scripts/fixtures/google-oidc-fixture.ts:72](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/google-oidc-fixture.ts#L72) | A condition decides whether jose#SignJWT runs |
 | 9 | `JOSE-011` | [scripts/fixtures/hop1-fixture.ts:137](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/hop1-fixture.ts#L137) | Unresolved argument of jose#SignJWT |
 | 10 | `JOSE-011` | [servers/remote-shell/src/http.test.ts:291](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/servers/remote-shell/src/http.test.ts#L291) | Unresolved argument of jose#SignJWT |
 | 11 | `JOSE-011` | [shared/identity/hop1.test.ts:55](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/identity/hop1.test.ts#L55) | Unresolved argument of jose#SignJWT |
-| 12 | `PG-008` | [scripts/fixtures/generic-oauth-rotation-postgres.ts:171](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/generic-oauth-rotation-postgres.ts#L171) | Cannot verify pg#Pool text |
-| 13 | `PG-008` | [scripts/fixtures/oauth-scope-recovery-postgres.ts:145](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-scope-recovery-postgres.ts#L145) | Cannot verify pg#Pool text |
-| 14 | `PG-010` | [scripts/fixtures/generic-oauth-rotation-postgres.ts:171](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/generic-oauth-rotation-postgres.ts#L171) | Unresolved condition argument of pg#Pool |
-| 15 | `PG-010` | [scripts/fixtures/oauth-scope-recovery-postgres.ts:145](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-scope-recovery-postgres.ts#L145) | Unresolved condition argument of pg#Pool |
-| 16 | `PG-011` | [shared/oauth/postgres-client.test.ts:130](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/postgres-client.test.ts#L130) | Cannot verify pg#Client sslnegotiation |
-| 17 | `PG-012` | [scripts/fixtures/generic-oauth-rotation-postgres.ts:94](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/generic-oauth-rotation-postgres.ts#L94) | Unresolved chain completion for pg#Pool.connect |
-| 18 | `PG-012` | [scripts/fixtures/oauth-custody-postgres.ts:68](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-custody-postgres.ts#L68) | Unresolved chain completion for pg#Pool.connect |
-| 19 | `PG-012` | [scripts/fixtures/oauth-scope-recovery-postgres.ts:50](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-scope-recovery-postgres.ts#L50) | Unresolved chain completion for pg#Pool.connect |
-| 20 | `PG-012` | [shared/oauth/migrate.ts:101](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/migrate.ts#L101) | Unresolved chain completion for pg#Pool.connect |
-| 21 | `PG-014` | [shared/oauth/postgres-client.test.ts:130](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/postgres-client.test.ts#L130) | Cannot verify pg#Client ssl |
+| 12 | `PG-006` | [scripts/fixtures/generic-oauth-rotation-postgres.ts:171](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/generic-oauth-rotation-postgres.ts#L171) | Unresolved argument of pg#Pool |
+| 13 | `PG-006` | [scripts/fixtures/oauth-scope-recovery-postgres.ts:145](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-scope-recovery-postgres.ts#L145) | Unresolved argument of pg#Pool |
+| 14 | `PG-008` | [scripts/fixtures/generic-oauth-rotation-postgres.ts:171](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/generic-oauth-rotation-postgres.ts#L171) | Cannot verify pg#Pool text |
+| 15 | `PG-008` | [scripts/fixtures/oauth-scope-recovery-postgres.ts:145](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-scope-recovery-postgres.ts#L145) | Cannot verify pg#Pool text |
+| 16 | `PG-010` | [scripts/fixtures/generic-oauth-rotation-postgres.ts:171](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/generic-oauth-rotation-postgres.ts#L171) | Unresolved condition argument of pg#Pool |
+| 17 | `PG-010` | [scripts/fixtures/oauth-scope-recovery-postgres.ts:145](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-scope-recovery-postgres.ts#L145) | Unresolved condition argument of pg#Pool |
+| 18 | `PG-011` | [shared/oauth/postgres-client.test.ts:130](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/postgres-client.test.ts#L130) | Cannot verify pg#Client sslnegotiation |
+| 19 | `PG-012` | [scripts/fixtures/generic-oauth-rotation-postgres.ts:94](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/generic-oauth-rotation-postgres.ts#L94) | Unresolved chain completion for pg#Pool.connect |
+| 20 | `PG-012` | [scripts/fixtures/oauth-custody-postgres.ts:68](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-custody-postgres.ts#L68) | Unresolved chain completion for pg#Pool.connect |
+| 21 | `PG-012` | [scripts/fixtures/oauth-scope-recovery-postgres.ts:50](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/scripts/fixtures/oauth-scope-recovery-postgres.ts#L50) | Unresolved chain completion for pg#Pool.connect |
+| 22 | `PG-012` | [shared/oauth/migrate.ts:101](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/migrate.ts#L101) | Unresolved chain completion for pg#Pool.connect |
+| 23 | `PG-014` | [shared/oauth/postgres-client.test.ts:130](https://github.com/apelogic-ai/mcp-gw/blob/2bee94cb09714f9779dc9cac1e96c49b8c289ee3/shared/oauth/postgres-client.test.ts#L130) | Cannot verify pg#Client ssl |
 
 </details>
 
@@ -88,9 +73,9 @@ The following table lists the libraries in this project that have a rule pack.
 
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
-| `pg` | 8.22.0 | 2 | 114 | 10 | 12 |
+| `pg` | 8.22.0 | 0 | 114 | 12 | 12 |
 | `jose` | 6.2.3 | 0 | 97 | 11 | 2 |
-| **Total** | | **2** | **211** | **21** | **14** |
+| **Total** | | **0** | **211** | **23** | **14** |
 
 <details>
 <summary>Results by rule (23 rules)</summary>
@@ -108,7 +93,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`JOSE-013`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwt/sign.ts#L106-L117) | 0 | 24 | 0 | 0 |
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 14 | 0 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 14 | 0 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 2 | 12 | 0 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 12 | 2 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 2 | 12 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 14 | 0 | 0 |
 | [`PG-010`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162) | 0 | 12 | 2 | 0 |
@@ -136,7 +121,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/apelogic-ai/mcp-gw.git

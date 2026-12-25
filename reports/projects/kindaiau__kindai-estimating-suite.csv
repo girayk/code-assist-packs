@@ -2,9 +2,9 @@ library,rule,outcome,file,line,reason
 axios,AXIOS-005,Passed,server/_core/sdk.ts,81,
 axios,AXIOS-008,Passed,server/_core/sdk.ts,81,
 axios,AXIOS-011,Not applicable,server/_core/sdk.ts,81,
-date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,485,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,508,Unresolved argument of date-fns#format
-date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,530,Unresolved argument of date-fns#format
+date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,485,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,508,A condition decides whether date-fns#format runs
+date-fns,DATEFNS-008,Open,client/src/pages/ComponentShowcase.tsx,530,A condition decides whether date-fns#format runs
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,17,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,49,
 drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,72,
@@ -56,7 +56,7 @@ drizzle-orm,DRIZZLE-002,Passed,drizzle/schema.ts,1093,
 drizzle-orm,DRIZZLE-008,Passed,server/unifiedKindai.test.ts,117,
 drizzle-orm,DRIZZLE-008,Passed,server/unifiedKindai.test.ts,122,
 drizzle-orm,DRIZZLE-011,Not applicable,scripts/migrate-hubspot-cols.mjs,8,
-drizzle-orm,DRIZZLE-011,Open,server/db.ts,16,Cannot verify drizzle-orm/mysql2#drizzle mode
+drizzle-orm,DRIZZLE-011,Open,server/db.ts,16,A condition decides whether drizzle-orm/mysql2#drizzle runs
 drizzle-orm,DRIZZLE-011,Not applicable,server/unifiedKindai.test.ts,84,
 drizzle-orm,DRIZZLE-023,Passed,drizzle/schema.ts,23,
 drizzle-orm,DRIZZLE-023,Passed,drizzle/schema.ts,29,
@@ -173,23 +173,23 @@ express,EXPRESS-005,Open,server/_core/index.ts,121,Unresolved condition argument
 express,EXPRESS-005,Open,server/_core/index.ts,124,Unresolved condition argument of express#default
 express,EXPRESS-005,Passed,server/fbLeadWebhook.test.ts,37,
 express,EXPRESS-005,Open,server/fbLeadWebhook.test.ts,38,Unresolved condition argument of express#default
-express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,102,Unresolved argument of express#Router
-express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,108,Unresolved argument of express#Router
+express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,102,A condition decides whether express#Router runs
+express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,108,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,server/routes/fbLeadWebhook.ts,125,
 express,EXPRESS-007,Passed,server/routes/fbLeadWebhook.ts,144,
 express,EXPRESS-007,Passed,server/routes/fbLeadWebhook.ts,157,
 express,EXPRESS-007,Passed,server/routes/fbLeadWebhook.ts,273,
 express,EXPRESS-007,Passed,server/routes/fbLeadWebhook.ts,284,
-express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,302,Unresolved argument of express#Router
-express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,306,Unresolved argument of express#Router
-express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,312,Unresolved argument of express#Router
+express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,302,A condition decides whether express#Router runs
+express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,306,A condition decides whether express#Router runs
+express,EXPRESS-007,Open,server/routes/fbLeadWebhook.ts,312,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,server/routes/fbLeadWebhook.ts,316,
 express,EXPRESS-007,Passed,server/routes/leadCapture.ts,185,
 express,EXPRESS-007,Passed,server/routes/xeroCallback.ts,18,
 express,EXPRESS-007,Passed,server/routes/xeroCallback.ts,21,
 express,EXPRESS-007,Passed,server/routes/xeroCallback.ts,23,
 express,EXPRESS-007,Passed,server/routes/xeroCallback.ts,28,
-express,EXPRESS-007,Open,server/routes/xeroCallback.ts,35,Unresolved argument of express#Router
+express,EXPRESS-007,Open,server/routes/xeroCallback.ts,35,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,server/routes/xeroCallback.ts,115,
 express,EXPRESS-010,Not applicable,server/_core/index.ts,69,
 express,EXPRESS-011,Not applicable,server/_core/index.ts,69,
@@ -234,19 +234,19 @@ mysql2,MYSQL2-002,Open,scripts/apply-nurture-migration.mjs,14,Cannot verify mysq
 mysql2,MYSQL2-002,Open,scripts/migrate-hubspot-cols.mjs,7,Cannot verify mysql2/promise#createConnection ssl
 mysql2,MYSQL2-002,Open,scripts/requeue-nurture.mjs,8,Cannot verify mysql2/promise#default.createConnection ssl
 mysql2,MYSQL2-002,Open,scripts/send-apology-emails.mjs,34,Cannot verify mysql2/promise#default.createConnection ssl
-mysql2,MYSQL2-002,Open,server/db.ts,15,Cannot verify mysql2#default.createPool ssl
+mysql2,MYSQL2-002,Open,server/db.ts,15,A condition decides whether mysql2#default.createPool runs
 mysql2,MYSQL2-002,Passed,server/unifiedKindai.test.ts,83,
 mysql2,MYSQL2-003,Open,scripts/apply-nurture-migration.mjs,14,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,scripts/migrate-hubspot-cols.mjs,7,Cannot verify mysql2/promise#createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,scripts/requeue-nurture.mjs,8,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
 mysql2,MYSQL2-003,Open,scripts/send-apology-emails.mjs,34,Cannot verify mysql2/promise#default.createConnection maxPreparedStatements
-mysql2,MYSQL2-003,Open,server/db.ts,15,Cannot verify mysql2#default.createPool maxPreparedStatements
+mysql2,MYSQL2-003,Open,server/db.ts,15,A condition decides whether mysql2#default.createPool runs
 mysql2,MYSQL2-003,Passed,server/unifiedKindai.test.ts,83,
 mysql2,MYSQL2-004,Passed,scripts/apply-nurture-migration.mjs,18,
-mysql2,MYSQL2-004,Open,scripts/apply-nurture-migration.mjs,26,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,scripts/apply-nurture-migration.mjs,26,A condition decides whether mysql2/promise#default.createConnection runs
 mysql2,MYSQL2-004,Passed,scripts/apply-nurture-migration.mjs,48,
-mysql2,MYSQL2-004,Open,scripts/apply-nurture-migration.mjs,54,Unresolved argument of mysql2/promise#default.createConnection
-mysql2,MYSQL2-004,Open,scripts/apply-nurture-migration.mjs,61,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,scripts/apply-nurture-migration.mjs,54,A condition decides whether mysql2/promise#default.createConnection runs
+mysql2,MYSQL2-004,Open,scripts/apply-nurture-migration.mjs,61,A condition decides whether mysql2/promise#default.createConnection runs
 mysql2,MYSQL2-004,Passed,scripts/migrate-hubspot-cols.mjs,11,
 mysql2,MYSQL2-004,Passed,scripts/migrate-hubspot-cols.mjs,24,
 mysql2,MYSQL2-004,Passed,scripts/requeue-nurture.mjs,21,
@@ -255,7 +255,7 @@ mysql2,MYSQL2-004,Passed,scripts/requeue-nurture.mjs,41,
 mysql2,MYSQL2-004,Passed,scripts/requeue-nurture.mjs,52,
 mysql2,MYSQL2-004,Passed,scripts/requeue-nurture.mjs,60,
 mysql2,MYSQL2-004,Passed,scripts/send-apology-emails.mjs,37,
-mysql2,MYSQL2-004,Open,scripts/send-apology-emails.mjs,49,Unresolved argument of mysql2/promise#default.createConnection
+mysql2,MYSQL2-004,Open,scripts/send-apology-emails.mjs,49,A condition decides whether mysql2/promise#default.createConnection runs
 mysql2,MYSQL2-006,Passed,scripts/apply-nurture-migration.mjs,18,
 mysql2,MYSQL2-006,Passed,scripts/apply-nurture-migration.mjs,26,
 mysql2,MYSQL2-006,Passed,scripts/apply-nurture-migration.mjs,48,
@@ -472,12 +472,12 @@ stripe,STRIPE-003,Not applicable,server/stripe/stripe.ts,10,
 stripe,STRIPE-008,Not applicable,server/stripe/stripe.ts,10,
 stripe,STRIPE-009,Not applicable,server/stripe/stripe.ts,10,
 stripe,STRIPE-010,Not applicable,server/stripe/stripe.ts,10,
-@supabase/supabase-js,SUPABASE-002,Open,client/src/lib/supabase.ts,9,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-002,Open,server/_core/sdk.ts,96,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-003,Open,client/src/lib/supabase.ts,9,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-003,Open,server/_core/sdk.ts,96,Unresolved argument of @supabase/supabase-js#createClient
-@supabase/supabase-js,SUPABASE-006,Open,client/src/lib/supabase.ts,9,Cannot verify @supabase/supabase-js#createClient schema
-@supabase/supabase-js,SUPABASE-006,Open,server/_core/sdk.ts,96,Cannot verify @supabase/supabase-js#createClient schema
+@supabase/supabase-js,SUPABASE-002,Open,client/src/lib/supabase.ts,9,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-002,Open,server/_core/sdk.ts,96,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-003,Open,client/src/lib/supabase.ts,9,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-003,Open,server/_core/sdk.ts,96,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-006,Open,client/src/lib/supabase.ts,9,A condition decides whether @supabase/supabase-js#createClient runs
+@supabase/supabase-js,SUPABASE-006,Open,server/_core/sdk.ts,96,A condition decides whether @supabase/supabase-js#createClient runs
 supertest,SUPERTEST-001,Passed,server/fbLeadWebhook.test.ts,98,
 supertest,SUPERTEST-001,Passed,server/fbLeadWebhook.test.ts,106,
 supertest,SUPERTEST-001,Passed,server/fbLeadWebhook.test.ts,120,
@@ -557,10 +557,10 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-010,Passed,server/_core/errors.ts,8,
 @trpc/server,TRPC-010,Passed,server/_core/notification.ts,28,
 @trpc/server,TRPC-010,Passed,server/_core/notification.ts,34,
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,44,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,51,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,72,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/_core/notification.ts,79,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,44,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,51,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/_core/notification.ts,79,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-010,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-010,Passed,server/entitlements.ts,8,
@@ -568,15 +568,15 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-010,Passed,server/estimateEdits.ts,12,
 @trpc/server,TRPC-010,Passed,server/estimateEdits.ts,13,
 @trpc/server,TRPC-010,Passed,server/estimateEdits.ts,34,
-@trpc/server,TRPC-010,Open,server/estimateEdits.ts,41,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/estimateEdits.ts,41,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/ai.ts,1294,
-@trpc/server,TRPC-010,Open,server/routers/ai.ts,1363,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routers/ai.ts,1399,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routers/ai.ts,1433,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routers/ai.ts,1459,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/ai.ts,1363,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routers/ai.ts,1399,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routers/ai.ts,1433,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routers/ai.ts,1459,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/billing.ts,45,
 @trpc/server,TRPC-010,Passed,server/routers/billing.ts,63,
-@trpc/server,TRPC-010,Open,server/routers/billing.ts,115,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/billing.ts,115,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/billing.ts,130,
 @trpc/server,TRPC-010,Passed,server/routers/billing.ts,132,
 @trpc/server,TRPC-010,Passed,server/routers/billing.ts,153,
@@ -588,22 +588,22 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-010,Passed,server/routers/ebook.ts,139,
 @trpc/server,TRPC-010,Passed,server/routers/ebook.ts,158,
 @trpc/server,TRPC-010,Passed,server/routers/emailVerification.ts,16,
-@trpc/server,TRPC-010,Open,server/routers/emailVerification.ts,20,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routers/emailVerification.ts,24,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routers/emailVerification.ts,40,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/emailVerification.ts,20,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routers/emailVerification.ts,24,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routers/emailVerification.ts,40,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/estimates.ts,103,
-@trpc/server,TRPC-010,Open,server/routers/estimates.ts,403,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/estimates.ts,403,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/getgasSeed.ts,154,
-@trpc/server,TRPC-010,Open,server/routers/getgasSeed.ts,160,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/getgasSeed.ts,160,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,29,
-@trpc/server,TRPC-010,Open,server/routers/quoteTokens.ts,45,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/quoteTokens.ts,45,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,132,
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,140,
-@trpc/server,TRPC-010,Open,server/routers/quoteTokens.ts,144,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/quoteTokens.ts,144,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,155,
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,169,
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,178,
-@trpc/server,TRPC-010,Open,server/routers/quoteTokens.ts,182,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/quoteTokens.ts,182,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,185,
 @trpc/server,TRPC-010,Passed,server/routers/quoteTokens.ts,188,
 @trpc/server,TRPC-010,Passed,server/routers/swms.ts,350,
@@ -634,29 +634,29 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-010,Passed,server/routers/variations.ts,87,
 @trpc/server,TRPC-010,Passed,server/routers/variations.ts,113,
 @trpc/server,TRPC-010,Passed,server/routers/variations.ts,120,
-@trpc/server,TRPC-010,Open,server/routers/voice.ts,34,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/routers/voice.ts,81,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/routers/voice.ts,34,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/routers/voice.ts,81,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/routers/waitlist.ts,162,
 @trpc/server,TRPC-010,Passed,server/routers/waitlist.ts,181,
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,15,
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,20,
-@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,23,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,25,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,23,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,25,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,26,
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,33,
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,35,
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,36,
-@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,39,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,39,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,40,
 @trpc/server,TRPC-010,Passed,server/takeoffJobs.ts,44,
-@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,58,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-010,Open,server/takeoffJobs.ts,58,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/_core/errors.ts,8,
 @trpc/server,TRPC-011,Passed,server/_core/notification.ts,28,
 @trpc/server,TRPC-011,Passed,server/_core/notification.ts,34,
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,44,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,51,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,72,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/_core/notification.ts,79,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,44,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,51,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/_core/notification.ts,79,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-011,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-011,Passed,server/entitlements.ts,8,
@@ -664,15 +664,15 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-011,Passed,server/estimateEdits.ts,12,
 @trpc/server,TRPC-011,Passed,server/estimateEdits.ts,13,
 @trpc/server,TRPC-011,Passed,server/estimateEdits.ts,34,
-@trpc/server,TRPC-011,Open,server/estimateEdits.ts,41,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/estimateEdits.ts,41,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/ai.ts,1294,
-@trpc/server,TRPC-011,Open,server/routers/ai.ts,1363,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routers/ai.ts,1399,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routers/ai.ts,1433,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routers/ai.ts,1459,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/ai.ts,1363,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routers/ai.ts,1399,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routers/ai.ts,1433,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routers/ai.ts,1459,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/billing.ts,45,
 @trpc/server,TRPC-011,Passed,server/routers/billing.ts,63,
-@trpc/server,TRPC-011,Open,server/routers/billing.ts,115,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/billing.ts,115,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/billing.ts,130,
 @trpc/server,TRPC-011,Passed,server/routers/billing.ts,132,
 @trpc/server,TRPC-011,Passed,server/routers/billing.ts,153,
@@ -684,22 +684,22 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-011,Passed,server/routers/ebook.ts,139,
 @trpc/server,TRPC-011,Passed,server/routers/ebook.ts,158,
 @trpc/server,TRPC-011,Passed,server/routers/emailVerification.ts,16,
-@trpc/server,TRPC-011,Open,server/routers/emailVerification.ts,20,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routers/emailVerification.ts,24,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routers/emailVerification.ts,40,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/emailVerification.ts,20,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routers/emailVerification.ts,24,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routers/emailVerification.ts,40,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/estimates.ts,103,
-@trpc/server,TRPC-011,Open,server/routers/estimates.ts,403,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/estimates.ts,403,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/getgasSeed.ts,154,
-@trpc/server,TRPC-011,Open,server/routers/getgasSeed.ts,160,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/getgasSeed.ts,160,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,29,
-@trpc/server,TRPC-011,Open,server/routers/quoteTokens.ts,45,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/quoteTokens.ts,45,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,132,
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,140,
-@trpc/server,TRPC-011,Open,server/routers/quoteTokens.ts,144,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/quoteTokens.ts,144,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,155,
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,169,
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,178,
-@trpc/server,TRPC-011,Open,server/routers/quoteTokens.ts,182,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/quoteTokens.ts,182,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,185,
 @trpc/server,TRPC-011,Passed,server/routers/quoteTokens.ts,188,
 @trpc/server,TRPC-011,Passed,server/routers/swms.ts,350,
@@ -730,29 +730,29 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-011,Passed,server/routers/variations.ts,87,
 @trpc/server,TRPC-011,Passed,server/routers/variations.ts,113,
 @trpc/server,TRPC-011,Passed,server/routers/variations.ts,120,
-@trpc/server,TRPC-011,Open,server/routers/voice.ts,34,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/routers/voice.ts,81,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/routers/voice.ts,34,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/routers/voice.ts,81,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/routers/waitlist.ts,162,
 @trpc/server,TRPC-011,Passed,server/routers/waitlist.ts,181,
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,15,
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,20,
-@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,23,Cannot verify @trpc/server#TRPCError code
-@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,25,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,23,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,25,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,26,
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,33,
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,35,
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,36,
-@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,39,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,39,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,40,
 @trpc/server,TRPC-011,Passed,server/takeoffJobs.ts,44,
-@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,58,Cannot verify @trpc/server#TRPCError code
+@trpc/server,TRPC-011,Open,server/takeoffJobs.ts,58,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/_core/errors.ts,8,
 @trpc/server,TRPC-012,Passed,server/_core/notification.ts,28,
 @trpc/server,TRPC-012,Passed,server/_core/notification.ts,34,
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,44,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,51,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,72,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/_core/notification.ts,79,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,44,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,51,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,72,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/_core/notification.ts,79,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/_core/trpc.ts,17,
 @trpc/server,TRPC-012,Passed,server/_core/trpc.ts,35,
 @trpc/server,TRPC-012,Passed,server/entitlements.ts,8,
@@ -760,15 +760,15 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-012,Passed,server/estimateEdits.ts,12,
 @trpc/server,TRPC-012,Passed,server/estimateEdits.ts,13,
 @trpc/server,TRPC-012,Passed,server/estimateEdits.ts,34,
-@trpc/server,TRPC-012,Open,server/estimateEdits.ts,41,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/estimateEdits.ts,41,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/ai.ts,1294,
-@trpc/server,TRPC-012,Open,server/routers/ai.ts,1363,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routers/ai.ts,1399,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routers/ai.ts,1433,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routers/ai.ts,1459,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/ai.ts,1363,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routers/ai.ts,1399,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routers/ai.ts,1433,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routers/ai.ts,1459,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/billing.ts,45,
 @trpc/server,TRPC-012,Passed,server/routers/billing.ts,63,
-@trpc/server,TRPC-012,Open,server/routers/billing.ts,115,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/billing.ts,115,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/billing.ts,130,
 @trpc/server,TRPC-012,Passed,server/routers/billing.ts,132,
 @trpc/server,TRPC-012,Passed,server/routers/billing.ts,153,
@@ -780,22 +780,22 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-012,Passed,server/routers/ebook.ts,139,
 @trpc/server,TRPC-012,Passed,server/routers/ebook.ts,158,
 @trpc/server,TRPC-012,Passed,server/routers/emailVerification.ts,16,
-@trpc/server,TRPC-012,Open,server/routers/emailVerification.ts,20,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routers/emailVerification.ts,24,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routers/emailVerification.ts,40,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/emailVerification.ts,20,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routers/emailVerification.ts,24,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routers/emailVerification.ts,40,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/estimates.ts,103,
-@trpc/server,TRPC-012,Open,server/routers/estimates.ts,403,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/estimates.ts,403,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/getgasSeed.ts,154,
-@trpc/server,TRPC-012,Open,server/routers/getgasSeed.ts,160,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/getgasSeed.ts,160,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,29,
-@trpc/server,TRPC-012,Open,server/routers/quoteTokens.ts,45,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/quoteTokens.ts,45,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,132,
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,140,
-@trpc/server,TRPC-012,Open,server/routers/quoteTokens.ts,144,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/quoteTokens.ts,144,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,155,
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,169,
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,178,
-@trpc/server,TRPC-012,Open,server/routers/quoteTokens.ts,182,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/quoteTokens.ts,182,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,185,
 @trpc/server,TRPC-012,Passed,server/routers/quoteTokens.ts,188,
 @trpc/server,TRPC-012,Passed,server/routers/swms.ts,350,
@@ -826,22 +826,22 @@ supertest,SUPERTEST-007,Passed,server/fbLeadWebhook.test.ts,378,
 @trpc/server,TRPC-012,Passed,server/routers/variations.ts,87,
 @trpc/server,TRPC-012,Passed,server/routers/variations.ts,113,
 @trpc/server,TRPC-012,Passed,server/routers/variations.ts,120,
-@trpc/server,TRPC-012,Open,server/routers/voice.ts,34,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/routers/voice.ts,81,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/routers/voice.ts,34,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/routers/voice.ts,81,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/routers/waitlist.ts,162,
 @trpc/server,TRPC-012,Passed,server/routers/waitlist.ts,181,
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,15,
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,20,
-@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,23,Unresolved argument of @trpc/server#TRPCError
-@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,25,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,23,A condition decides whether @trpc/server#TRPCError runs
+@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,25,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,26,
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,33,
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,35,
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,36,
-@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,39,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,39,A condition decides whether @trpc/server#TRPCError runs
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,40,
 @trpc/server,TRPC-012,Passed,server/takeoffJobs.ts,44,
-@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,58,Unresolved argument of @trpc/server#TRPCError
+@trpc/server,TRPC-012,Open,server/takeoffJobs.ts,58,A condition decides whether @trpc/server#TRPCError runs
 @vitejs/plugin-react,VITE-REACT-002,Not applicable,vite.config.ts,153,
 @vitejs/plugin-react,VITE-REACT-003,Not applicable,vite.config.ts,153,
 @vitejs/plugin-react,VITE-REACT-004,Not applicable,vite.config.ts,153,

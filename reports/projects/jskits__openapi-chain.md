@@ -6,8 +6,8 @@ The scan reported no problems. 89 of the 265 checks stayed open.
 |---|---|
 | Project | [jskits/openapi-chain](https://github.com/jskits/openapi-chain) |
 | Commit | [`4212636`](https://github.com/jskits/openapi-chain/tree/42126365d104cab8156e827a8bd9fb0a1ba10d26) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 188 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,9 +34,9 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | No separate reason recorded | 31 | Usually a project-wide gap, listed below, keeps these checks open. |
 | A value cannot be read with certainty | 21 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| An export or result cannot be read | 17 | Another function builds it. |
+| A configuration value cannot be read | 18 | For example, a function builds the configuration. |
 | The rendered output cannot be read | 8 | It comes from other components or from a condition. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 6 | Another function builds it. |
 | The call cannot be followed | 5 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **89** | |
 
@@ -106,17 +106,17 @@ The scan also recorded these project-wide gaps:
 | 55 | `NEXT-RSC-001` | [website/lib/llms.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/lib/llms.ts#L1) | - |
 | 56 | `NEXT-RSC-001` | [website/lib/shared.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/lib/shared.ts#L1) | - |
 | 57 | `NEXT-RSC-001` | [website/lib/source.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/lib/source.ts#L1) | - |
-| 58 | `NEXT-RUNTIME-002` | [website/app/(home)/layout.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/%28home%29/layout.tsx#L1) | Unresolved file contract |
-| 59 | `NEXT-RUNTIME-002` | [website/app/(home)/page.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/%28home%29/page.tsx#L1) | Unresolved file contract |
-| 60 | `NEXT-RUNTIME-002` | [website/app/api/search/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/api/search/route.ts#L1) | Unresolved file contract |
-| 61 | `NEXT-RUNTIME-002` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved file contract |
-| 62 | `NEXT-RUNTIME-002` | [website/app/docs/layout.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/docs/layout.tsx#L1) | Unresolved file contract |
-| 63 | `NEXT-RUNTIME-002` | [website/app/layout.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/layout.tsx#L1) | Unresolved file contract |
-| 64 | `NEXT-RUNTIME-002` | [website/app/llms-full.txt/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/llms-full.txt/route.ts#L1) | Unresolved file contract |
-| 65 | `NEXT-RUNTIME-002` | [website/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved file contract |
-| 66 | `NEXT-RUNTIME-002` | [website/app/llms.txt/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/llms.txt/route.ts#L1) | Unresolved file contract |
-| 67 | `NEXT-RUNTIME-002` | [website/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved file contract |
-| 68 | `NEXT-RUNTIME-002` | [website/app/opengraph-image.png/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/opengraph-image.png/route.ts#L1) | Unresolved file contract |
+| 58 | `NEXT-RUNTIME-002` | [website/app/(home)/layout.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/%28home%29/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 59 | `NEXT-RUNTIME-002` | [website/app/(home)/page.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/%28home%29/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 60 | `NEXT-RUNTIME-002` | [website/app/api/search/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/api/search/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 61 | `NEXT-RUNTIME-002` | [website/app/docs/\[\[...slug\]\]/page.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/docs/%5B%5B...slug%5D%5D/page.tsx#L1) | Unresolved configuration field cacheComponents |
+| 62 | `NEXT-RUNTIME-002` | [website/app/docs/layout.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/docs/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 63 | `NEXT-RUNTIME-002` | [website/app/layout.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/layout.tsx#L1) | Unresolved configuration field cacheComponents |
+| 64 | `NEXT-RUNTIME-002` | [website/app/llms-full.txt/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/llms-full.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 65 | `NEXT-RUNTIME-002` | [website/app/llms.mdx/docs/\[\[...slug\]\]/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/llms.mdx/docs/%5B%5B...slug%5D%5D/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 66 | `NEXT-RUNTIME-002` | [website/app/llms.txt/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/llms.txt/route.ts#L1) | Unresolved configuration field cacheComponents |
+| 67 | `NEXT-RUNTIME-002` | [website/app/og/docs/\[...slug\]/route.tsx:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/og/docs/%5B...slug%5D/route.tsx#L1) | Unresolved configuration field cacheComponents |
+| 68 | `NEXT-RUNTIME-002` | [website/app/opengraph-image.png/route.ts:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/app/opengraph-image.png/route.ts#L1) | Unresolved configuration field cacheComponents |
 | 69 | `NEXT-TARGET-001` | [website/next.config.mjs:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/next.config.mjs#L1) | Unresolved configuration field target |
 | 70 | `NEXT-WORKSPACE-001` | [website/next.config.mjs:1](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/website/next.config.mjs#L1) | Unresolved configuration field transpilePackages |
 | 71 | `OPENAPI-FETCH-005` | [scripts/benchmark-runtime.mjs:22](https://github.com/jskits/openapi-chain/blob/42126365d104cab8156e827a8bd9fb0a1ba10d26/scripts/benchmark-runtime.mjs#L22) | Cannot verify openapi-fetch#default fetch |
@@ -227,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/jskits/openapi-chain.git

@@ -6,8 +6,8 @@ The scan reported no problems. 15 of the 273 checks stayed open.
 |---|---|
 | Project | [CCCjson/email-relay](https://github.com/CCCjson/email-relay) |
 | Commit | [`fbe75ad`](https://github.com/CCCjson/email-relay/tree/fbe75adff24f0e2396d59294a5f0d15f688f2a0f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 47 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 15 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 14 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **15** | |
 
 <details>
@@ -40,21 +41,21 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `PG-001` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | Unresolved argument of pg#Client |
-| 2 | `PG-004` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | Unresolved argument of pg#Client |
-| 3 | `PG-006` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | Unresolved argument of pg#Client |
-| 4 | `PG-008` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | Cannot verify pg#Client text |
-| 5 | `PG-010` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | Unresolved argument of pg#Client |
+| 1 | `PG-001` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | A condition decides whether pg#Client runs |
+| 2 | `PG-004` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | A condition decides whether pg#Client runs |
+| 3 | `PG-006` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | A condition decides whether pg#Client runs |
+| 4 | `PG-008` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | A condition decides whether pg#Client runs |
+| 5 | `PG-010` | [scripts/purge-threads.mjs:30](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L30) | A condition decides whether pg#Client runs |
 | 6 | `PG-011` | [scripts/purge-threads.mjs:28](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/scripts/purge-threads.mjs#L28) | Cannot verify pg#Client sslnegotiation |
-| 7 | `PRISMA-011` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | Unresolved argument of @prisma/client#PrismaClient |
-| 8 | `PRISMA-012` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | Cannot verify @prisma/client#PrismaClient datasourceUrl, datasources |
-| 9 | `PRISMA-015` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | Cannot verify @prisma/client#PrismaClient errorFormat, adapter, accelerateUrl, log, transactionOptions, omit, comments, queryPlanCacheMaxSize, __internal |
-| 10 | `PRISMA-016` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | Cannot verify @prisma/client#PrismaClient comments |
-| 11 | `PRISMA-017` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | Cannot verify @prisma/client#PrismaClient queryPlanCacheMaxSize |
-| 12 | `PRISMA-018` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | Cannot verify @prisma/client#PrismaClient accelerateUrl |
-| 13 | `PRISMA-019` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | Cannot verify @prisma/client#PrismaClient omit |
-| 14 | `RESEND-004` | [lib/mail/resend.ts:21](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/mail/resend.ts#L21) | Unresolved argument of resend#Resend |
-| 15 | `RESEND-004` | [lib/mail/resend.ts:22](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/mail/resend.ts#L22) | Unresolved argument of resend#Resend |
+| 7 | `PRISMA-011` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | A condition decides whether @prisma/client#PrismaClient runs |
+| 8 | `PRISMA-012` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | A condition decides whether @prisma/client#PrismaClient runs |
+| 9 | `PRISMA-015` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | A condition decides whether @prisma/client#PrismaClient runs |
+| 10 | `PRISMA-016` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | A condition decides whether @prisma/client#PrismaClient runs |
+| 11 | `PRISMA-017` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | A condition decides whether @prisma/client#PrismaClient runs |
+| 12 | `PRISMA-018` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | A condition decides whether @prisma/client#PrismaClient runs |
+| 13 | `PRISMA-019` | [lib/db.ts:49](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/db.ts#L49) | A condition decides whether @prisma/client#PrismaClient runs |
+| 14 | `RESEND-004` | [lib/mail/resend.ts:21](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/mail/resend.ts#L21) | A condition decides whether resend#Resend runs |
+| 15 | `RESEND-004` | [lib/mail/resend.ts:22](https://github.com/CCCjson/email-relay/blob/fbe75adff24f0e2396d59294a5f0d15f688f2a0f/lib/mail/resend.ts#L22) | A condition decides whether resend#Resend runs |
 
 </details>
 
@@ -150,7 +151,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CCCjson/email-relay.git

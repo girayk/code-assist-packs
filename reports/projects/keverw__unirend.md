@@ -6,8 +6,8 @@ The scan reported no problems. 121 of the 373 checks stayed open.
 |---|---|
 | Project | [keverw/unirend](https://github.com/keverw/unirend), "A lightweight toolkit for working with both SSG (Static Site Generation) and SSR (Server-Side Rendering) in your Vite + React projects." |
 | Commit | [`0f63538`](https://github.com/keverw/unirend/tree/0f635384ef05e62266d9586097279e22ec97b3fd) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 422 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -17,9 +17,9 @@ Code Assist made 373 checks. A check is one rule applied to one place in the cod
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 0 | Code Assist found that the code breaks the rule |
-| Passed | 179 | The code follows the rule |
+| Passed | 172 | The code follows the rule |
 | Open | 121 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 73 | The rule does not concern this place or the installed version |
+| Not applicable | 80 | The rule does not concern this place or the installed version |
 | **Total** | **373** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 121 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 112 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **121** | |
 
 <details>
@@ -40,7 +41,7 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `FASTIFY-003` | [src/lib/built-in-plugins/security-headers.test.ts:3285](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/built-in-plugins/security-headers.test.ts#L3285) | Unresolved argument of fastify#default |
+| 1 | `FASTIFY-003` | [src/lib/built-in-plugins/security-headers.test.ts:3285](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/built-in-plugins/security-headers.test.ts#L3285) | A condition decides whether fastify#default runs |
 | 2 | `FASTIFY-011` | [src/lib/built-in-plugins/domain-validation.test.ts:1903](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/built-in-plugins/domain-validation.test.ts#L1903) | Unresolved argument of fastify#default |
 | 3 | `FASTIFY-011` | [src/lib/internal/api-server.ts:291](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/api-server.ts#L291) | Unresolved argument of fastify#default |
 | 4 | `FASTIFY-014` | [src/lib/built-in-plugins/domain-validation.test.ts:1915](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/built-in-plugins/domain-validation.test.ts#L1915) | Cannot verify fastify#default handlerTimeout |
@@ -145,18 +146,18 @@ The following table groups the open checks by the reason that Code Assist record
 | 103 | `REACT-001` | [src/lib/internal/UnirendHead/UnirendHeadDuplicateWarning.test.tsx:382](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/UnirendHeadDuplicateWarning.test.tsx#L382) | Unresolved argument of react#default.createElement |
 | 104 | `REACT-001` | [src/lib/internal/UnirendHead/UnirendHeadEnvelope.test.tsx:238](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/UnirendHeadEnvelope.test.tsx#L238) | Unresolved argument of react#default.createElement |
 | 105 | `REACT-001` | [src/lib/internal/UnirendHead/UnirendHeadEnvelope.test.tsx:242](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/UnirendHeadEnvelope.test.tsx#L242) | Unresolved argument of react#default.createElement |
-| 106 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:358](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L358) | Unresolved argument of react#default.createElement |
-| 107 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:393](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L393) | Unresolved argument of react#default.createElement |
-| 108 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:932](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L932) | Unresolved argument of react#default.createElement |
-| 109 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:952](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L952) | Unresolved argument of react#default.createElement |
-| 110 | `REACT-002` | [src/lib/internal/UnirendHead/head-children.ts:85](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/head-children.ts#L85) | Unresolved argument of react#default.cloneElement |
-| 111 | `REACT-DOM-001` | [src/lib/mount-app.ts:163](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/mount-app.ts#L163) | Unresolved argument of react-dom/client#createRoot |
-| 112 | `REACT-DOM-002` | [src/lib/mount-app.ts:157](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/mount-app.ts#L157) | Unresolved argument of react-dom/client#hydrateRoot |
+| 106 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:358](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L358) | A condition decides whether react#default.createElement runs |
+| 107 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:393](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L393) | A condition decides whether react#default.createElement runs |
+| 108 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:932](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L932) | A condition decides whether react#default.createElement runs |
+| 109 | `REACT-001` | [src/lib/internal/UnirendHead/page-metadata-tags.ts:952](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/page-metadata-tags.ts#L952) | A condition decides whether react#default.createElement runs |
+| 110 | `REACT-002` | [src/lib/internal/UnirendHead/head-children.ts:85](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/UnirendHead/head-children.ts#L85) | A condition decides whether react#default.cloneElement runs |
+| 111 | `REACT-DOM-001` | [src/lib/mount-app.ts:163](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/mount-app.ts#L163) | A condition decides whether react-dom/client#createRoot runs |
+| 112 | `REACT-DOM-002` | [src/lib/mount-app.ts:157](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/mount-app.ts#L157) | A condition decides whether react-dom/client#hydrateRoot runs |
 | 113 | `REACT-ROUTER-005` | [src/lib/mount-app.ts:94](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/mount-app.ts#L94) | Unresolved argument of react-router#createBrowserRouter |
 | 114 | `REACT-ROUTER-006` | [src/lib/base-render.ts:78](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/base-render.ts#L78) | Unresolved argument of react-router#createStaticHandler |
 | 115 | `REACT-ROUTER-007` | [src/lib/base-render.ts:136](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/base-render.ts#L136) | Unresolved argument of react-router#createStaticRouter |
 | 116 | `REACT-ROUTER-008` | [src/lib/router-utils/page-data-loader-helpers.ts:90](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/router-utils/page-data-loader-helpers.ts#L90) | Unresolved argument of react-router#redirect |
-| 117 | `REACT-ROUTER-008` | [src/lib/router-utils/page-data-loader-helpers.ts:292](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/router-utils/page-data-loader-helpers.ts#L292) | Unresolved argument of react-router#redirect |
+| 117 | `REACT-ROUTER-008` | [src/lib/router-utils/page-data-loader-helpers.ts:292](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/router-utils/page-data-loader-helpers.ts#L292) | A condition decides whether react-router#redirect runs |
 | 118 | `REACT-ROUTER-008` | [src/lib/router-utils/page-data-loader-helpers.ts:297](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/router-utils/page-data-loader-helpers.ts#L297) | Unresolved argument of react-router#redirect |
 | 119 | `REACT-ROUTER-010` | [src/lib/internal/WrapAppElement/WrapRouter.tsx:20](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/WrapAppElement/WrapRouter.tsx#L20) | Cannot verify react-router#RouterProvider router |
 | 120 | `REACT-ROUTER-010` | [src/lib/internal/WrapAppElement/WrapStaticRouter.tsx:26](https://github.com/keverw/unirend/blob/0f635384ef05e62266d9586097279e22ec97b3fd/src/lib/internal/WrapAppElement/WrapStaticRouter.tsx#L26) | Cannot verify react-router#StaticRouterProvider router |
@@ -172,11 +173,11 @@ The following table lists the libraries in this project that have a rule pack.
 |---|---|---:|---:|---:|---:|
 | `fastify` | 5.12.1 | 0 | 62 | 101 | 66 |
 | `react` | 19.2.8 | 0 | 76 | 9 | 0 |
-| `@vitejs/plugin-react` | 6.1.0 | 0 | 36 | 0 | 7 |
+| `@vitejs/plugin-react` | 6.1.0 | 0 | 29 | 0 | 14 |
 | `react-router` | 8.3.0 | 0 | 3 | 8 | 0 |
 | `vite` | 8.2.2 | 0 | 2 | 1 | 0 |
 | `react-dom` | 19.2.8 | 0 | 0 | 2 | 0 |
-| **Total** | | **0** | **179** | **121** | **73** |
+| **Total** | | **0** | **172** | **121** | **80** |
 
 <details>
 <summary>Results by rule (40 rules)</summary>
@@ -220,7 +221,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`VITE-REACT-002`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119) | 0 | 7 | 0 | 0 |
 | [`VITE-REACT-003`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | 0 | 7 | 0 | 0 |
 | [`VITE-REACT-004`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | 0 | 7 | 0 | 0 |
-| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 7 | 0 | 0 |
+| [`VITE-REACT-005`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45) | 0 | 0 | 0 | 7 |
 | [`VITE-REACT-006`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | 0 | 7 | 0 | 0 |
 | [`VITE-REACT-007`](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | 0 | 0 | 0 | 7 |
 
@@ -239,7 +240,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/keverw/unirend.git

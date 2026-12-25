@@ -1,26 +1,26 @@
 # ever-co/demand
 
-The scan reported 259 warnings. Nobody has reviewed the warnings yet.
+The scan reported 259 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [ever-co/demand](https://github.com/ever-co/demand), "Ever Demand - Open-Source Commerce Platform for On-Demand Economy and Digital Marketplaces" |
 | Commit | [`4aa4fd1`](https://github.com/ever-co/demand/tree/4aa4fd1c00665567773df160c6aa679ceab726f0) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,756 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 927 checks. A check is one rule applied to one place in the code.
+Code Assist made 926 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 259 | Code Assist found that the code breaks the rule |
-| Passed | 524 | The code follows the rule |
+| Passed | 523 | The code follows the rule |
 | Open | 65 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 79 | The rule does not concern this place or the installed version |
-| **Total** | **927** | |
+| **Total** | **926** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [ever-co__demand.csv](ever-co__demand.csv). Some rows l
 | Rule | `RXJS-011` ([source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)) |
 | Severity | Warning |
 | Library | `rxjs` 7.8.2 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 251, Confirmed by reading the code: 8 |
 
 **Problem.** Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.
 
@@ -105,7 +105,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 62 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 47 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 3 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **65** | |
 
@@ -114,9 +115,9 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `AXIOS-006` | [packages/core/src/services/geo-locations/GeoLocationsService.ts:97](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/geo-locations/GeoLocationsService.ts#L97) | Cannot verify axios#default.get baseUrl, withXsrfToken |
-| 2 | `AXIOS-009` | [packages/core/src/services/geo-locations/GeoLocationsService.ts:97](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/geo-locations/GeoLocationsService.ts#L97) | Cannot verify axios#default.get transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptor |
-| 3 | `AXIOS-012` | [packages/core/src/services/geo-locations/GeoLocationsService.ts:97](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/geo-locations/GeoLocationsService.ts#L97) | Cannot verify axios#default.get validateStatus |
+| 1 | `AXIOS-006` | [packages/core/src/services/geo-locations/GeoLocationsService.ts:97](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/geo-locations/GeoLocationsService.ts#L97) | A condition decides whether axios#default.get runs |
+| 2 | `AXIOS-009` | [packages/core/src/services/geo-locations/GeoLocationsService.ts:97](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/geo-locations/GeoLocationsService.ts#L97) | A condition decides whether axios#default.get runs |
+| 3 | `AXIOS-012` | [packages/core/src/services/geo-locations/GeoLocationsService.ts:97](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/geo-locations/GeoLocationsService.ts#L97) | A condition decides whether axios#default.get runs |
 | 4 | `JWT-001` | [packages/core/src/tenant/tenant-resolver.spec.ts:35](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/tenant/tenant-resolver.spec.ts#L35) | Unresolved argument of jsonwebtoken#default.sign |
 | 5 | `JWT-001` | [packages/core/src/tenant/tenant-resolver.spec.ts:83](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/tenant/tenant-resolver.spec.ts#L83) | Unresolved argument of jsonwebtoken#default.sign |
 | 6 | `JWT-002` | [packages/core/src/services/auth/AuthService.ts:256](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/auth/AuthService.ts#L256) | Unresolved argument of jsonwebtoken#default.sign |
@@ -145,7 +146,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 29 | `NEST-ASYNC-CONTEXT-001` | [packages/core/src/tenant/tenant-context.ts:62](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/tenant/tenant-context.ts#L62) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
 | 30 | `NEST-ASYNC-CONTEXT-001` | [packages/core/src/tenant/tenant-context.ts:67](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/tenant/tenant-context.ts#L67) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
 | 31 | `NEST-ASYNC-CONTEXT-001` | [packages/core/src/tenant/tenant-context.ts:78](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/tenant/tenant-context.ts#L78) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
-| 32 | `NEST-ASYNC-CONTEXT-001` | [packages/core/src/tenant/tenant-context.ts:133](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/tenant/tenant-context.ts#L133) | Unresolved argument of node:async_hooks#AsyncLocalStorage |
+| 32 | `NEST-ASYNC-CONTEXT-001` | [packages/core/src/tenant/tenant-context.ts:133](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/tenant/tenant-context.ts#L133) | A condition decides whether node:async_hooks#AsyncLocalStorage runs |
 | 33 | `NEST-CQRS-004` | [packages/core/src/services/users/UserCommandService.ts:51](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/users/UserCommandService.ts#L51) | Unresolved argument of @nestjs/cqrs#CommandBus |
 | 34 | `NEST-GQL-005` | [packages/core/src/app.module.ts:84](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/app.module.ts#L84) | Unresolved condition argument of @nestjs/graphql#GraphQLModule.forRoot |
 | 35 | `NEST-GUARD-001` | [packages/core/src/controllers/product/product.controller.ts:26](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/controllers/product/product.controller.ts#L26) | Unresolved callable member canActivate |
@@ -153,24 +154,24 @@ The following table groups the open checks by the reason that Code Assist record
 | 37 | `NEST-GUARD-001` | [packages/core/src/test/unit/session-middleware.spec.ts:55](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/test/unit/session-middleware.spec.ts#L55) | Unresolved callable member canActivate |
 | 38 | `NEST-PASSPORT-001` | [packages/core/src/auth/jwt.strategy.ts:11](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/auth/jwt.strategy.ts#L11) | Unresolved argument of @nestjs/passport#PassportStrategy |
 | 39 | `NEST-PASSPORT-001` | [packages/core/src/test/unit/session-middleware.spec.ts:28](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/test/unit/session-middleware.spec.ts#L28) | Unresolved argument of @nestjs/passport#PassportStrategy |
-| 40 | `PASSPORT-003` | [packages/core/src/services/services.app.ts:318](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/services.app.ts#L318) | Unresolved argument of passport#default.use |
-| 41 | `PASSPORT-003` | [packages/core/src/services/services.app.ts:324](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/services.app.ts#L324) | Unresolved argument of passport#default.use |
+| 40 | `PASSPORT-003` | [packages/core/src/services/services.app.ts:318](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/services.app.ts#L318) | A condition decides whether passport#default.use runs |
+| 41 | `PASSPORT-003` | [packages/core/src/services/services.app.ts:324](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/services.app.ts#L324) | A condition decides whether passport#default.use runs |
 | 42 | `REACT-001` | [packages/shop-mobile-expo/src/components/HtmlView.web.tsx:11](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/components/HtmlView.web.tsx#L11) | Unresolved argument of react#default.createElement |
-| 43 | `REACT-001` | [packages/shop-mobile-expo/src/test/drawerMock.tsx:40](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/test/drawerMock.tsx#L40) | Unresolved argument of react#createElement |
+| 43 | `REACT-001` | [packages/shop-mobile-expo/src/test/drawerMock.tsx:40](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/test/drawerMock.tsx#L40) | A condition decides whether react#createElement runs |
 | 44 | `REACT-018` | [packages/shop-mobile-expo/src/hooks/useObservable.ts:17](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/hooks/useObservable.ts#L17) | Unresolved argument of react#useEffect |
 | 45 | `REACT-I18NEXT-001` | [packages/shop-mobile-expo/src/App.tsx:97](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/App.tsx#L97) | Cannot verify react-i18next#I18nextProvider i18n |
 | 46 | `RTK-001` | [packages/shop-mobile-expo/src/store/index.ts:14](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/store/index.ts#L14) | Cannot verify @reduxjs/toolkit#configureStore reducer |
 | 47 | `RTK-009` | [packages/shop-mobile-expo/src/store/session.ts:58](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/store/session.ts#L58) | Cannot verify @reduxjs/toolkit#createSlice initialState |
 | 48 | `RTK-009` | [packages/shop-mobile-expo/src/store/ui.ts:33](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/store/ui.ts#L33) | Cannot verify @reduxjs/toolkit#createSlice initialState |
-| 49 | `RXJS-006` | [packages/admin-web-angular/src/app/pages/+setup/+merchants/components/products/products.component.ts:130](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/admin-web-angular/src/app/pages/%2Bsetup/%2Bmerchants/components/products/products.component.ts#L130) | Unresolved argument of rxjs#firstValueFrom |
-| 50 | `RXJS-006` | [packages/admin-web-angular/src/app/pages/+warehouses/+warehouse/products-table/products-table.component.ts:109](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/admin-web-angular/src/app/pages/%2Bwarehouses/%2Bwarehouse/products-table/products-table.component.ts#L109) | Unresolved argument of rxjs#firstValueFrom |
-| 51 | `RXJS-006` | [packages/shop-mobile-expo/src/screens/MerchantsScreen.tsx:39](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/screens/MerchantsScreen.tsx#L39) | Unresolved argument of rxjs#firstValueFrom |
-| 52 | `RXJS-006` | [packages/shop-mobile-expo/src/screens/ProductsScreen.tsx:112](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/screens/ProductsScreen.tsx#L112) | Unresolved argument of rxjs#firstValueFrom |
-| 53 | `RXJS-006` | [packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts:349](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-ionic/src/app/pages/%2Bproducts/products.page.ts#L349) | Unresolved argument of rxjs#firstValueFrom |
-| 54 | `RXJS-006` | [packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts:502](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-ionic/src/app/pages/%2Bproducts/products.page.ts#L502) | Unresolved argument of rxjs#firstValueFrom |
+| 49 | `RXJS-006` | [packages/admin-web-angular/src/app/pages/+setup/+merchants/components/products/products.component.ts:130](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/admin-web-angular/src/app/pages/%2Bsetup/%2Bmerchants/components/products/products.component.ts#L130) | A condition decides whether rxjs#firstValueFrom runs |
+| 50 | `RXJS-006` | [packages/admin-web-angular/src/app/pages/+warehouses/+warehouse/products-table/products-table.component.ts:109](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/admin-web-angular/src/app/pages/%2Bwarehouses/%2Bwarehouse/products-table/products-table.component.ts#L109) | A condition decides whether rxjs#firstValueFrom runs |
+| 51 | `RXJS-006` | [packages/shop-mobile-expo/src/screens/MerchantsScreen.tsx:39](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/screens/MerchantsScreen.tsx#L39) | A condition decides whether rxjs#firstValueFrom runs |
+| 52 | `RXJS-006` | [packages/shop-mobile-expo/src/screens/ProductsScreen.tsx:112](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-expo/src/screens/ProductsScreen.tsx#L112) | A condition decides whether rxjs#firstValueFrom runs |
+| 53 | `RXJS-006` | [packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts:349](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-ionic/src/app/pages/%2Bproducts/products.page.ts#L349) | A condition decides whether rxjs#firstValueFrom runs |
+| 54 | `RXJS-006` | [packages/shop-mobile-ionic/src/app/pages/+products/products.page.ts:502](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/shop-mobile-ionic/src/app/pages/%2Bproducts/products.page.ts#L502) | A condition decides whether rxjs#firstValueFrom runs |
 | 55 | `RXJS-008` | [packages/common-angular/src/lib/router/ObservableResponseSubscriber.ts:44](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/common-angular/src/lib/router/ObservableResponseSubscriber.ts#L44) | Unresolved argument of rxjs#throwError |
-| 56 | `RXJS-008` | [packages/core/src/@pyro/io/listener/handler/observable.ts:55](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/%40pyro/io/listener/handler/observable.ts#L55) | Unresolved argument of rxjs#throwError |
-| 57 | `SOCKETIO-004` | [packages/core/src/services/services.app.ts:619](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/services.app.ts#L619) | Unresolved argument of socket.io#Server |
+| 56 | `RXJS-008` | [packages/core/src/@pyro/io/listener/handler/observable.ts:55](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/%40pyro/io/listener/handler/observable.ts#L55) | A condition decides whether rxjs#throwError runs |
+| 57 | `SOCKETIO-004` | [packages/core/src/services/services.app.ts:619](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/services.app.ts#L619) | A condition decides whether socket.io#Server runs |
 | 58 | `SOCKETIO-004` | [packages/core/src/services/services.app.ts:623](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/services/services.app.ts#L623) | Unresolved argument of socket.io#Server |
 | 59 | `SOCKETIO-009` | [packages/core/src/@pyro/io/router/handler.ts:53](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/%40pyro/io/router/handler.ts#L53) | Unresolved argument of socket.io#Server |
 | 60 | `STRIPE-002` | [packages/core/src/helpers/stripe.ts:15](https://github.com/ever-co/demand/blob/4aa4fd1c00665567773df160c6aa679ceab726f0/packages/core/src/helpers/stripe.ts#L15) | Unresolved argument of stripe#default |
@@ -207,17 +208,17 @@ The following table lists the libraries in this project that have a rule pack.
 | `mongoose` | 9.13.1 | 0 | 4 | 3 | 0 |
 | `socket.io` | 4.8.4 | 0 | 1 | 3 | 0 |
 | `cors` | 2.8.6 | 0 | 3 | 0 | 0 |
-| `i18next` | 27.2.9 | 0 | 3 | 0 | 0 |
 | `typeorm` | 1.1.3 | 0 | 3 | 0 | 0 |
 | `@nestjs/cqrs` | 12.1.3 | 0 | 1 | 1 | 0 |
 | `@nestjs/passport` | 12.0.2 | 0 | 0 | 2 | 0 |
 | `@nestjs/swagger` | 12.1.2 | 0 | 1 | 0 | 1 |
 | `@nestjs/testing` | 12.6.2 | 0 | 2 | 0 | 0 |
+| `i18next` | 27.2.9 | 0 | 2 | 0 | 0 |
 | `@apollo/server` | 5.5.2 | 0 | 0 | 0 | 1 |
 | `@nestjs/typeorm` | 12.0.3 | 0 | 1 | 0 | 0 |
 | `date-fns` | 4.4.0 | 0 | 0 | 0 | 0 |
 | `react-dom` | 19.3.0, 19.3.1 | 0 | 0 | 0 | 0 |
-| **Total** | | **259** | **524** | **65** | **79** |
+| **Total** | | **259** | **523** | **65** | **79** |
 
 <details>
 <summary>Results by rule (132 rules)</summary>
@@ -265,7 +266,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`HELMET-016`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L210-L225) | 0 | 0 | 0 | 2 |
 | [`HELMET-017`](https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347) | 0 | 0 | 0 | 2 |
 | [`I18NEXT-006`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | 0 | 1 | 0 | 0 |
-| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 2 | 0 | 0 |
+| [`I18NEXT-015`](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L810-L814) | 0 | 1 | 0 | 0 |
 | [`JWT-001`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141) | 0 | 5 | 2 | 0 |
 | [`JWT-002`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112) | 0 | 2 | 5 | 0 |
 | [`JWT-003`](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65) | 0 | 0 | 3 | 0 |
@@ -374,7 +375,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ever-co/demand.git

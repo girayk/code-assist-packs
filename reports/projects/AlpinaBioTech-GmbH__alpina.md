@@ -6,8 +6,8 @@ The scan reported no problems. 120 of the 1,769 checks stayed open.
 |---|---|
 | Project | [AlpinaBioTech-GmbH/alpina](https://github.com/AlpinaBioTech-GmbH/alpina) |
 | Commit | [`073a82a`](https://github.com/AlpinaBioTech-GmbH/alpina/tree/073a82aca21d2db9ac4fbd7b15d7068edcad0058) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 242 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,10 +32,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 46 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 40 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | The rendered output cannot be read | 34 | It comes from other components or from a condition. |
 | An export or result cannot be read | 20 | Another function builds it. |
 | The call cannot be followed | 20 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **120** | |
 
 <details>
@@ -149,14 +150,14 @@ The following table groups the open checks by the reason that Code Assist record
 | 104 | `PG-010` | [scripts/migrate.ts:94](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/migrate.ts#L94) | Unresolved condition argument of pg#Client |
 | 105 | `PG-011` | [scripts/migrate.ts:85](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/migrate.ts#L85) | Cannot verify pg#Client sslnegotiation |
 | 106 | `PG-014` | [scripts/migrate.ts:85](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/migrate.ts#L85) | Cannot verify pg#Client ssl |
-| 107 | `REACT-DOM-003` | [src/components/site/DomainsMenu.tsx:79](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/components/site/DomainsMenu.tsx#L79) | Unresolved argument of react-dom#createPortal |
+| 107 | `REACT-DOM-003` | [src/components/site/DomainsMenu.tsx:79](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/components/site/DomainsMenu.tsx#L79) | A condition decides whether react-dom#createPortal runs |
 | 108 | `RESEND-004` | [scripts/setup-newsletter.ts:20](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/setup-newsletter.ts#L20) | Unresolved argument of resend#Resend |
-| 109 | `RESEND-004` | [src/app/actions/contact.ts:82](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/app/actions/contact.ts#L82) | Unresolved argument of resend#Resend |
+| 109 | `RESEND-004` | [src/app/actions/contact.ts:82](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/app/actions/contact.ts#L82) | A condition decides whether resend#Resend runs |
 | 110 | `RESEND-004` | [src/lib/newsletter/resend.ts:12](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/lib/newsletter/resend.ts#L12) | Unresolved argument of resend#Resend |
-| 111 | `RESEND-005` | [src/app/actions/contact.ts:88](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/app/actions/contact.ts#L88) | Cannot verify resend#Resend idempotencyKey |
-| 112 | `RESEND-005` | [src/app/actions/contact.ts:89](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/app/actions/contact.ts#L89) | Cannot verify resend#Resend idempotencyKey |
-| 113 | `RESEND-007` | [scripts/setup-newsletter.ts:87](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/setup-newsletter.ts#L87) | Cannot verify resend#Resend id, email |
-| 114 | `RESEND-010` | [scripts/setup-newsletter.ts:80](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/setup-newsletter.ts#L80) | Cannot verify resend#Resend segments, topics |
+| 111 | `RESEND-005` | [src/app/actions/contact.ts:88](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/app/actions/contact.ts#L88) | A condition decides whether resend#Resend runs |
+| 112 | `RESEND-005` | [src/app/actions/contact.ts:89](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/app/actions/contact.ts#L89) | A condition decides whether resend#Resend runs |
+| 113 | `RESEND-007` | [scripts/setup-newsletter.ts:87](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/setup-newsletter.ts#L87) | A condition decides whether resend#Resend runs |
+| 114 | `RESEND-010` | [scripts/setup-newsletter.ts:80](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/setup-newsletter.ts#L80) | A condition decides whether resend#Resend runs |
 | 115 | `SUPABASE-002` | [scripts/backfill-newsletter-contacts.ts:19](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/backfill-newsletter-contacts.ts#L19) | Unresolved argument of @supabase/supabase-js#createClient |
 | 116 | `SUPABASE-002` | [scripts/sync-kb.ts:95](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/scripts/sync-kb.ts#L95) | Unresolved argument of @supabase/supabase-js#createClient |
 | 117 | `SUPABASE-002` | [src/lib/supabase/service.ts:19](https://github.com/AlpinaBioTech-GmbH/alpina/blob/073a82aca21d2db9ac4fbd7b15d7068edcad0058/src/lib/supabase/service.ts#L19) | Unresolved argument of @supabase/supabase-js#createClient |
@@ -277,7 +278,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/AlpinaBioTech-GmbH/alpina.git

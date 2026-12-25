@@ -1343,19 +1343,19 @@ next,NEXT-SCRIPT-001,Not applicable,app/signup/page.tsx,1,
 next,NEXT-SCRIPT-001,Not applicable,app/workspaces/page.tsx,1,
 next,NEXT-TARGET-001,Not applicable,next.config.ts,1,
 next,NEXT-WORKSPACE-001,Not applicable,next.config.ts,1,
-nodemailer,NODEMAILER-002,Open,backend/src/mailer/mail.service.ts,39,Unresolved argument of nodemailer#default.createTransport
+nodemailer,NODEMAILER-002,Open,backend/src/mailer/mail.service.ts,39,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-002,Passed,backend/src/mailer/mail.service.ts,48,
-nodemailer,NODEMAILER-003,Open,backend/src/mailer/mail.service.ts,39,Cannot verify nodemailer#default.createTransport SES.ses
+nodemailer,NODEMAILER-003,Open,backend/src/mailer/mail.service.ts,39,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-003,Not applicable,backend/src/mailer/mail.service.ts,48,
-nodemailer,NODEMAILER-004,Open,backend/src/mailer/mail.service.ts,39,Cannot verify nodemailer#default.createTransport SES.sesClient
+nodemailer,NODEMAILER-004,Open,backend/src/mailer/mail.service.ts,39,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-004,Not applicable,backend/src/mailer/mail.service.ts,48,
-nodemailer,NODEMAILER-007,Open,backend/src/mailer/mail.service.ts,39,Cannot verify nodemailer#default.createTransport pool
+nodemailer,NODEMAILER-007,Open,backend/src/mailer/mail.service.ts,39,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-007,Passed,backend/src/mailer/mail.service.ts,48,
-nodemailer,NODEMAILER-008,Open,backend/src/mailer/mail.service.ts,39,"Cannot verify nodemailer#default.createTransport sendmail, streamTransport, jsonTransport, SES"
+nodemailer,NODEMAILER-008,Open,backend/src/mailer/mail.service.ts,39,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-008,Not applicable,backend/src/mailer/mail.service.ts,48,
-nodemailer,NODEMAILER-009,Open,backend/src/mailer/mail.service.ts,39,Cannot verify nodemailer#default.createTransport secure
+nodemailer,NODEMAILER-009,Open,backend/src/mailer/mail.service.ts,39,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-009,Passed,backend/src/mailer/mail.service.ts,48,
-nodemailer,NODEMAILER-010,Open,backend/src/mailer/mail.service.ts,39,Cannot verify nodemailer#default.createTransport tls
+nodemailer,NODEMAILER-010,Open,backend/src/mailer/mail.service.ts,39,A condition decides whether nodemailer#default.createTransport runs
 nodemailer,NODEMAILER-010,Passed,backend/src/mailer/mail.service.ts,48,
 openapi-fetch,OPENAPI-FETCH-004,Passed,app/accept-invite/accept-invite-form.tsx,38,
 openapi-fetch,OPENAPI-FETCH-004,Passed,app/accept-invite/accept-invite-form.tsx,88,
@@ -1428,9 +1428,33 @@ pg,PG-004,Open,backend/test/excel.e2e-spec.ts,53,Unresolved condition argument o
 pg,PG-005,Open,backend/src/excel-sources/excel-table-store.ts,328,Unresolved argument of pg#Pool
 pg,PG-005,Open,backend/src/excel-sources/excel-table-store.ts,347,Unresolved argument of pg#Pool
 pg,PG-006,Open,backend/src/connections/testing/postgres-connection-tester.ts,32,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/advanced-filters.integration.spec.ts,77,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/advanced-filters.integration.spec.ts,81,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/advanced-filters.integration.spec.ts,98,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/advanced-filters.integration.spec.ts,115,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,32,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,33,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,36,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,37,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,40,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,45,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,100,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/pagination/pagination.integration.spec.ts,144,Unresolved argument of pg#Client
 pg,PG-006,Passed,backend/src/data-engine/pool/data-source-pool.integration.spec.ts,24,
+pg,PG-006,Open,backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts,31,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts,34,Unresolved argument of pg#Client
+pg,PG-006,Open,backend/src/data-engine/postgres-mongodb-cross-join.integration.spec.ts,53,Unresolved argument of pg#Client
 pg,PG-006,Open,backend/src/excel-sources/excel-table-store.ts,328,Unresolved argument of pg#Pool
 pg,PG-006,Open,backend/src/excel-sources/excel-table-store.ts,347,Unresolved argument of pg#Pool
+pg,PG-006,Open,backend/test/data-flows.e2e-spec.ts,35,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/data-flows.e2e-spec.ts,36,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/data-flows.e2e-spec.ts,37,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/data-flows.e2e-spec.ts,40,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/data-flows.e2e-spec.ts,49,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/e2e/setup.ts,54,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/excel.e2e-spec.ts,46,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/excel.e2e-spec.ts,47,Unresolved argument of pg#default.Client
+pg,PG-006,Open,backend/test/excel.e2e-spec.ts,53,Unresolved argument of pg#default.Client
 pg,PG-008,Open,backend/src/connections/testing/postgres-connection-tester.ts,32,Cannot verify pg#Client text
 pg,PG-008,Open,backend/src/data-engine/advanced-filters.integration.spec.ts,77,Cannot verify pg#Client text
 pg,PG-008,Open,backend/src/data-engine/advanced-filters.integration.spec.ts,81,Cannot verify pg#Client text
@@ -1872,27 +1896,3 @@ vitest,VITEST-004,Not applicable,backend/src/data-engine/mysql-firestore-cross-j
 vitest,VITEST-004,Not applicable,backend/src/data-engine/mysql-firestore-cross-join.spec.ts,49,
 vitest,VITEST-008,Not applicable,backend/src/connections/connection-test.service.spec.ts,126,
 vitest,VITEST-008,Not applicable,backend/src/data-engine/data-engine.service.spec.ts,195,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

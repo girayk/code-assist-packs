@@ -6,8 +6,8 @@ The scan reported no problems. 13 of the 110 checks stayed open.
 |---|---|
 | Project | [Alvira-Parveen/Portfolio_1](https://github.com/Alvira-Parveen/Portfolio_1) |
 | Commit | [`135cf36`](https://github.com/Alvira-Parveen/Portfolio_1/tree/135cf361b540cbc98233678ef1b28346b18d8d0c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 51 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 12 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 1 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **13** | |
 
 <details>
@@ -41,18 +42,18 @@ The following table groups the open checks by the reason that Code Assist record
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
 | 1 | `TRPC-009` | [server/\_core/trpc.ts:6](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/trpc.ts#L6) | Cannot verify @trpc/server#initTRPC.context transformer |
-| 2 | `TRPC-010` | [server/\_core/notification.ts:44](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 3 | `TRPC-010` | [server/\_core/notification.ts:51](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L51) | Cannot verify @trpc/server#TRPCError code |
-| 4 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 5 | `TRPC-010` | [server/\_core/notification.ts:79](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 6 | `TRPC-011` | [server/\_core/notification.ts:44](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L44) | Cannot verify @trpc/server#TRPCError code |
-| 7 | `TRPC-011` | [server/\_core/notification.ts:51](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L51) | Cannot verify @trpc/server#TRPCError code |
-| 8 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L72) | Cannot verify @trpc/server#TRPCError code |
-| 9 | `TRPC-011` | [server/\_core/notification.ts:79](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L79) | Cannot verify @trpc/server#TRPCError code |
-| 10 | `TRPC-012` | [server/\_core/notification.ts:44](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L44) | Unresolved argument of @trpc/server#TRPCError |
-| 11 | `TRPC-012` | [server/\_core/notification.ts:51](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L51) | Unresolved argument of @trpc/server#TRPCError |
-| 12 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L72) | Unresolved argument of @trpc/server#TRPCError |
-| 13 | `TRPC-012` | [server/\_core/notification.ts:79](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L79) | Unresolved argument of @trpc/server#TRPCError |
+| 2 | `TRPC-010` | [server/\_core/notification.ts:44](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 3 | `TRPC-010` | [server/\_core/notification.ts:51](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 4 | `TRPC-010` | [server/\_core/notification.ts:72](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 5 | `TRPC-010` | [server/\_core/notification.ts:79](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 6 | `TRPC-011` | [server/\_core/notification.ts:44](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 7 | `TRPC-011` | [server/\_core/notification.ts:51](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 8 | `TRPC-011` | [server/\_core/notification.ts:72](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 9 | `TRPC-011` | [server/\_core/notification.ts:79](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
+| 10 | `TRPC-012` | [server/\_core/notification.ts:44](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L44) | A condition decides whether @trpc/server#TRPCError runs |
+| 11 | `TRPC-012` | [server/\_core/notification.ts:51](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L51) | A condition decides whether @trpc/server#TRPCError runs |
+| 12 | `TRPC-012` | [server/\_core/notification.ts:72](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L72) | A condition decides whether @trpc/server#TRPCError runs |
+| 13 | `TRPC-012` | [server/\_core/notification.ts:79](https://github.com/Alvira-Parveen/Portfolio_1/blob/135cf361b540cbc98233678ef1b28346b18d8d0c/server/_core/notification.ts#L79) | A condition decides whether @trpc/server#TRPCError runs |
 
 </details>
 
@@ -148,7 +149,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Alvira-Parveen/Portfolio_1.git

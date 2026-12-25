@@ -1,6 +1,6 @@
 library,rule,outcome,file,line,reason
 bullmq,BULLMQ-001,Passed,package.json,1,
-bullmq,BULLMQ-002,Open,src/server/bullmq-event-broker.ts,90,Unresolved argument of bullmq#Queue
+bullmq,BULLMQ-002,Open,src/server/bullmq-event-broker.ts,90,A condition decides whether bullmq#Queue runs
 bullmq,BULLMQ-002,Open,src/server/bullmq-job-bus.ts,67,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-002,Open,src/server/bullmq-job-bus.ts,68,Unresolved argument of bullmq#Queue
 bullmq,BULLMQ-003,Open,src/server/bullmq-event-broker.ts,112,Unresolved argument of bullmq#Worker
@@ -54,29 +54,29 @@ drizzle-orm,DRIZZLE-003,Passed,renal-swarm-intelligence/db/schema.ts,513,
 drizzle-orm,DRIZZLE-003,Passed,renal-swarm-intelligence/db/schema.ts,532,
 drizzle-orm,DRIZZLE-003,Passed,renal-swarm-intelligence/db/schema.ts,546,
 drizzle-orm,DRIZZLE-003,Passed,renal-swarm-intelligence/examples/d1/db/schema.ts,4,
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/app/api/configuration/route.ts,60,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/app/api/configuration/route.ts,68,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/app/api/configuration/route.ts,60,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/app/api/configuration/route.ts,68,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/app/api/runtime/outbox/route.ts,29,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/app/api/runtime/outbox/route.ts,57,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,139,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,227,
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/runtime/engine.ts,240,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/runtime/engine.ts,240,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,266,
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/runtime/engine.ts,270,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/runtime/engine.ts,270,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,282,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,283,
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/runtime/engine.ts,285,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/runtime/engine.ts,285,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/runtime/knowledge.ts,47,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,441,
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/server/onboarding.ts,531,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/server/onboarding.ts,531,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,534,
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/server/onboarding.ts,571,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/server/onboarding.ts,571,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,574,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,649,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,674,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,676,
 drizzle-orm,DRIZZLE-006,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,681,
-drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/server/onboarding.ts,682,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-006,Open,renal-swarm-intelligence/lib/server/onboarding.ts,682,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-012,Passed,renal-swarm-intelligence/app/api/configuration/route.ts,28,
 drizzle-orm,DRIZZLE-012,Passed,renal-swarm-intelligence/app/api/configuration/route.ts,28,
 drizzle-orm,DRIZZLE-012,Passed,renal-swarm-intelligence/app/api/configuration/route.ts,28,
@@ -436,13 +436,13 @@ drizzle-orm,DRIZZLE-012,Passed,renal-swarm-intelligence/lib/server/onboarding.ts
 drizzle-orm,DRIZZLE-012,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,681,
 drizzle-orm,DRIZZLE-012,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,682,
 drizzle-orm,DRIZZLE-012,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,682,
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/configuration/route.ts,47,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/configuration/route.ts,61,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/harness/route.ts,58,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/harness/route.ts,78,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/harness/route.ts,95,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/configuration/route.ts,47,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/configuration/route.ts,61,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/harness/route.ts,58,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/harness/route.ts,78,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/harness/route.ts,95,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/app/api/runtime/outbox/route.ts,59,
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/runtime/outbox/route.ts,60,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/app/api/runtime/outbox/route.ts,60,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/examples/d1/app/api/notes/route.ts,50,
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,101,
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,122,
@@ -478,36 +478,10 @@ drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/lib/server/onboarding.ts
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,332,
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,384,
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,483,
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/lib/server/onboarding.ts,487,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/lib/server/onboarding.ts,532,Unresolved argument of drizzle-orm/d1#drizzle
-drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/lib/server/onboarding.ts,572,Unresolved argument of drizzle-orm/d1#drizzle
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/lib/server/onboarding.ts,487,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/lib/server/onboarding.ts,532,A condition decides whether drizzle-orm/d1#drizzle runs
+drizzle-orm,DRIZZLE-018,Open,renal-swarm-intelligence/lib/server/onboarding.ts,572,A condition decides whether drizzle-orm/d1#drizzle runs
 drizzle-orm,DRIZZLE-018,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,634,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/app/api/configuration/route.ts,60,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/app/api/configuration/route.ts,68,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/app/api/runtime/outbox/route.ts,29,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/app/api/runtime/outbox/route.ts,57,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,57,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,139,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,226,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,227,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,228,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,240,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,266,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,270,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,282,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,283,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/engine.ts,285,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/runtime/knowledge.ts,47,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,441,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,531,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,534,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,571,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,574,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,649,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,674,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,676,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,681,
-drizzle-orm,DRIZZLE-019,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,682,
 drizzle-orm,DRIZZLE-022,Open,renal-swarm-intelligence/lib/runtime/engine.ts,236,Cannot verify drizzle-orm/d1#drizzle set
 drizzle-orm,DRIZZLE-022,Open,renal-swarm-intelligence/lib/server/onboarding.ts,304,Cannot verify drizzle-orm/d1#drizzle set
 drizzle-orm,DRIZZLE-022,Passed,renal-swarm-intelligence/lib/server/onboarding.ts,332,
@@ -524,13 +498,13 @@ fastify,FASTIFY-013,Not applicable,src/server/app.ts,232,
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,242,
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,245,
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,256,
-fastify,FASTIFY-013,Open,src/server/app.ts,273,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-013,Open,src/server/app.ts,273,A condition decides whether fastify#default runs
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,280,
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,290,
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,305,
-fastify,FASTIFY-013,Open,src/server/app.ts,613,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-013,Open,src/server/app.ts,614,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-013,Open,src/server/app.ts,627,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-013,Open,src/server/app.ts,613,A condition decides whether fastify#default runs
+fastify,FASTIFY-013,Open,src/server/app.ts,614,A condition decides whether fastify#default runs
+fastify,FASTIFY-013,Open,src/server/app.ts,627,A condition decides whether fastify#default runs
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,660,
 fastify,FASTIFY-013,Not applicable,src/server/app.ts,666,
 fastify,FASTIFY-014,Open,src/server/app.ts,218,Cannot verify fastify#default handlerTimeout
@@ -538,13 +512,13 @@ fastify,FASTIFY-014,Open,src/server/app.ts,232,Cannot verify fastify#default han
 fastify,FASTIFY-014,Open,src/server/app.ts,242,Cannot verify fastify#default handlerTimeout
 fastify,FASTIFY-014,Open,src/server/app.ts,245,Cannot verify fastify#default handlerTimeout
 fastify,FASTIFY-014,Open,src/server/app.ts,256,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-014,Open,src/server/app.ts,273,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/server/app.ts,273,A condition decides whether fastify#default runs
 fastify,FASTIFY-014,Open,src/server/app.ts,280,Cannot verify fastify#default handlerTimeout
 fastify,FASTIFY-014,Open,src/server/app.ts,290,Cannot verify fastify#default handlerTimeout
 fastify,FASTIFY-014,Open,src/server/app.ts,305,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-014,Open,src/server/app.ts,613,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-014,Open,src/server/app.ts,614,Cannot verify fastify#default handlerTimeout
-fastify,FASTIFY-014,Open,src/server/app.ts,627,Cannot verify fastify#default handlerTimeout
+fastify,FASTIFY-014,Open,src/server/app.ts,613,A condition decides whether fastify#default runs
+fastify,FASTIFY-014,Open,src/server/app.ts,614,A condition decides whether fastify#default runs
+fastify,FASTIFY-014,Open,src/server/app.ts,627,A condition decides whether fastify#default runs
 fastify,FASTIFY-014,Passed,src/server/app.ts,660,
 fastify,FASTIFY-014,Passed,src/server/app.ts,666,
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,218,
@@ -552,13 +526,13 @@ fastify,FASTIFY-015,Not applicable,src/server/app.ts,232,
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,242,
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,245,
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,256,
-fastify,FASTIFY-015,Open,src/server/app.ts,273,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-015,Open,src/server/app.ts,273,A condition decides whether fastify#default runs
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,280,
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,290,
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,305,
-fastify,FASTIFY-015,Open,src/server/app.ts,613,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-015,Open,src/server/app.ts,614,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-015,Open,src/server/app.ts,627,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-015,Open,src/server/app.ts,613,A condition decides whether fastify#default runs
+fastify,FASTIFY-015,Open,src/server/app.ts,614,A condition decides whether fastify#default runs
+fastify,FASTIFY-015,Open,src/server/app.ts,627,A condition decides whether fastify#default runs
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,660,
 fastify,FASTIFY-015,Not applicable,src/server/app.ts,666,
 fastify,FASTIFY-016,Open,src/server/app.ts,218,Cannot verify fastify#default bodyLimit
@@ -566,13 +540,13 @@ fastify,FASTIFY-016,Open,src/server/app.ts,232,Cannot verify fastify#default bod
 fastify,FASTIFY-016,Open,src/server/app.ts,242,Cannot verify fastify#default bodyLimit
 fastify,FASTIFY-016,Open,src/server/app.ts,245,Cannot verify fastify#default bodyLimit
 fastify,FASTIFY-016,Open,src/server/app.ts,256,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-016,Open,src/server/app.ts,273,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/server/app.ts,273,A condition decides whether fastify#default runs
 fastify,FASTIFY-016,Open,src/server/app.ts,280,Cannot verify fastify#default bodyLimit
 fastify,FASTIFY-016,Open,src/server/app.ts,290,Cannot verify fastify#default bodyLimit
 fastify,FASTIFY-016,Open,src/server/app.ts,305,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-016,Open,src/server/app.ts,613,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-016,Open,src/server/app.ts,614,Cannot verify fastify#default bodyLimit
-fastify,FASTIFY-016,Open,src/server/app.ts,627,Cannot verify fastify#default bodyLimit
+fastify,FASTIFY-016,Open,src/server/app.ts,613,A condition decides whether fastify#default runs
+fastify,FASTIFY-016,Open,src/server/app.ts,614,A condition decides whether fastify#default runs
+fastify,FASTIFY-016,Open,src/server/app.ts,627,A condition decides whether fastify#default runs
 fastify,FASTIFY-016,Passed,src/server/app.ts,660,
 fastify,FASTIFY-016,Passed,src/server/app.ts,666,
 fastify,FASTIFY-017,Passed,src/server/app.ts,170,
@@ -582,36 +556,36 @@ fastify,FASTIFY-021,Open,src/server/app.ts,218,Cannot verify fastify#default sch
 fastify,FASTIFY-021,Open,src/server/app.ts,232,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Open,src/server/app.ts,242,Cannot verify fastify#default schema.body
 fastify,FASTIFY-021,Open,src/server/app.ts,256,Cannot verify fastify#default schema.body
-fastify,FASTIFY-021,Open,src/server/app.ts,273,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/server/app.ts,273,A condition decides whether fastify#default runs
 fastify,FASTIFY-021,Open,src/server/app.ts,290,Cannot verify fastify#default schema.body
-fastify,FASTIFY-021,Open,src/server/app.ts,613,Cannot verify fastify#default schema.body
-fastify,FASTIFY-021,Open,src/server/app.ts,614,Cannot verify fastify#default schema.body
-fastify,FASTIFY-021,Open,src/server/app.ts,627,Cannot verify fastify#default schema.body
+fastify,FASTIFY-021,Open,src/server/app.ts,613,A condition decides whether fastify#default runs
+fastify,FASTIFY-021,Open,src/server/app.ts,614,A condition decides whether fastify#default runs
+fastify,FASTIFY-021,Open,src/server/app.ts,627,A condition decides whether fastify#default runs
 fastify,FASTIFY-021,Passed,src/server/app.ts,660,
 fastify,FASTIFY-021,Passed,src/server/app.ts,666,
 ioredis,IOREDIS-004,Passed,package.json,1,
 ioredis,IOREDIS-009,Open,src/server/bootstrap.ts,93,Cannot verify ioredis#Redis protocol
-ioredis,IOREDIS-009,Open,src/server/bullmq-event-broker.ts,83,Cannot verify ioredis#Redis protocol
+ioredis,IOREDIS-009,Open,src/server/bullmq-event-broker.ts,83,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-009,Open,src/server/dev.ts,153,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-009,Open,src/server/redis-streams-event-broker.ts,76,Cannot verify ioredis#Redis protocol
 ioredis,IOREDIS-010,Open,src/server/bootstrap.ts,93,Cannot verify ioredis#Redis sentinels
-ioredis,IOREDIS-010,Open,src/server/bullmq-event-broker.ts,83,Cannot verify ioredis#Redis sentinels
+ioredis,IOREDIS-010,Open,src/server/bullmq-event-broker.ts,83,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-010,Open,src/server/dev.ts,153,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-010,Open,src/server/redis-streams-event-broker.ts,76,Cannot verify ioredis#Redis sentinels
 ioredis,IOREDIS-011,Not applicable,src/server/bootstrap.ts,93,
-ioredis,IOREDIS-011,Open,src/server/bullmq-event-broker.ts,83,Cannot verify ioredis#Redis name
+ioredis,IOREDIS-011,Open,src/server/bullmq-event-broker.ts,83,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-011,Not applicable,src/server/dev.ts,153,
 ioredis,IOREDIS-011,Open,src/server/redis-streams-event-broker.ts,76,Cannot verify ioredis#Redis name
 ioredis,IOREDIS-016,Open,src/server/bootstrap.ts,93,Cannot verify ioredis#Redis retryStrategy
-ioredis,IOREDIS-016,Open,src/server/bullmq-event-broker.ts,83,Cannot verify ioredis#Redis retryStrategy
+ioredis,IOREDIS-016,Open,src/server/bullmq-event-broker.ts,83,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-016,Open,src/server/dev.ts,153,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-016,Open,src/server/redis-streams-event-broker.ts,76,Cannot verify ioredis#Redis retryStrategy
 ioredis,IOREDIS-017,Open,src/server/bootstrap.ts,93,Cannot verify ioredis#Redis maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,src/server/bullmq-event-broker.ts,83,Cannot verify ioredis#Redis maxRetriesPerRequest
+ioredis,IOREDIS-017,Open,src/server/bullmq-event-broker.ts,83,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-017,Open,src/server/dev.ts,153,Cannot verify ioredis#Redis maxRetriesPerRequest
 ioredis,IOREDIS-017,Open,src/server/redis-streams-event-broker.ts,76,Cannot verify ioredis#Redis maxRetriesPerRequest
 ioredis,IOREDIS-019,Open,src/server/bootstrap.ts,93,Cannot verify ioredis#Redis himportFieldsets
-ioredis,IOREDIS-019,Open,src/server/bullmq-event-broker.ts,83,Cannot verify ioredis#Redis himportFieldsets
+ioredis,IOREDIS-019,Open,src/server/bullmq-event-broker.ts,83,A condition decides whether ioredis#Redis runs
 ioredis,IOREDIS-019,Open,src/server/dev.ts,153,Cannot verify ioredis#Redis himportFieldsets
 ioredis,IOREDIS-019,Open,src/server/redis-streams-event-broker.ts,76,Cannot verify ioredis#Redis himportFieldsets
 next,NEXT-ACTION-001,Not applicable,renal-swarm-intelligence/app/api/configuration/route.ts,24,
@@ -1227,8 +1201,10 @@ pg,PG-005,Open,src/server/sql/sql-db.ts,182,Unresolved argument of pg#Pool
 pg,PG-006,Passed,scripts/compare-sqlite-postgres.mjs,18,
 pg,PG-006,Open,scripts/compare-sqlite-postgres.mjs,21,Unresolved argument of pg#default.Pool
 pg,PG-006,Passed,scripts/migrate-sqlite-to-postgres.mjs,59,
+pg,PG-006,Open,scripts/migrate-sqlite-to-postgres.mjs,105,Unresolved argument of pg#default.Pool
 pg,PG-006,Passed,src/server/bootstrap.ts,223,
 pg,PG-006,Passed,src/server/postgres-bootstrap.ts,94,
+pg,PG-006,Open,src/server/postgres-bootstrap.ts,98,Unresolved argument of pg#Pool
 pg,PG-006,Open,src/server/postgres-bootstrap.ts,122,Unresolved argument of pg#Pool
 pg,PG-006,Open,src/server/postgres-bootstrap.ts,137,Unresolved argument of pg#Pool
 pg,PG-006,Open,src/server/postgres-event-store.ts,248,Unresolved argument of pg#Pool
@@ -1823,5 +1799,3 @@ zod,ZOD-056,Passed,src/agents/spec.ts,134,
 zod,ZOD-056,Passed,src/agents/spec.ts,135,
 zod,ZOD-056,Passed,src/agents/spec.ts,137,
 zod,ZOD-056,Passed,src/agents/spec.ts,137,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

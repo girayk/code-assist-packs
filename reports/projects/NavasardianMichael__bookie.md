@@ -6,8 +6,8 @@ The scan reported no problems. 599 of the 3,910 checks stayed open.
 |---|---|
 | Project | [NavasardianMichael/bookie](https://github.com/NavasardianMichael/bookie) |
 | Commit | [`dd59209`](https://github.com/NavasardianMichael/bookie/tree/dd59209740452a62c4448ead8156c3a61fec4566) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 804 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -33,11 +33,11 @@ The following table groups the open checks by the reason that Code Assist record
 | Cause | Checks | Explanation |
 |---|---:|---|
 | No separate reason recorded | 376 | Usually a project-wide gap, listed below, keeps these checks open. |
-| An export or result cannot be read | 67 | Another function builds it. |
+| A configuration value cannot be read | 65 | For example, a function builds the configuration. |
 | The code may not run | 60 | It depends on a condition that the source does not settle. |
 | The rendered output cannot be read | 43 | It comes from other components or from a condition. |
 | A value cannot be read with certainty | 39 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A configuration value cannot be read | 7 | For example, a function builds the configuration. |
+| An export or result cannot be read | 9 | Another function builds it. |
 | The call cannot be followed | 7 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **599** | |
 
@@ -188,7 +188,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/NavasardianMichael/bookie.git

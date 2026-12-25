@@ -6,8 +6,8 @@ The scan reported no problems. 174 of the 1,515 checks stayed open.
 |---|---|
 | Project | [ahpxex/open-dashboard](https://github.com/ahpxex/open-dashboard) |
 | Commit | [`aa9815f`](https://github.com/ahpxex/open-dashboard/tree/aa9815f426e9520841c4aa15a341bfd9f866091f) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 545 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 174 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 172 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **174** | |
 
 <details>
@@ -46,8 +47,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 4 | `BETTER-AUTH-004` | [backends/hono-drizzle-betterauth/src/auth.ts:13](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/backends/hono-drizzle-betterauth/src/auth.ts#L13) | Cannot verify better-auth#betterAuth secret |
 | 5 | `BETTER-AUTH-004` | [backends/hono-prisma-betterauth/src/auth.ts:13](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/backends/hono-prisma-betterauth/src/auth.ts#L13) | Cannot verify better-auth#betterAuth secret |
 | 6 | `BETTER-AUTH-004` | [src/lib/auth.ts:48](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/src/lib/auth.ts#L48) | Cannot verify better-auth#betterAuth secret |
-| 7 | `DRIZZLE-010` | [.claude/skills/scaffold-dashboard/base/src/db/index.ts:18](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/.claude/skills/scaffold-dashboard/base/src/db/index.ts#L18) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
-| 8 | `DRIZZLE-010` | [src/db/index.ts:18](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/src/db/index.ts#L18) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 7 | `DRIZZLE-010` | [.claude/skills/scaffold-dashboard/base/src/db/index.ts:18](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/.claude/skills/scaffold-dashboard/base/src/db/index.ts#L18) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
+| 8 | `DRIZZLE-010` | [src/db/index.ts:18](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/src/db/index.ts#L18) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 9 | `TQ-QUERY-001` | [.claude/skills/add-component/templates/index.tsx:91](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/.claude/skills/add-component/templates/index.tsx#L91) | Unresolved argument of @tanstack/react-query#useQuery |
 | 10 | `TQ-QUERY-001` | [.claude/skills/add-component/templates/index.tsx:92](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/.claude/skills/add-component/templates/index.tsx#L92) | Unresolved argument of @tanstack/react-query#useQuery |
 | 11 | `TQ-QUERY-001` | [.claude/skills/add-component/templates/orders.$id.tsx:72](https://github.com/ahpxex/open-dashboard/blob/aa9815f426e9520841c4aa15a341bfd9f866091f/.claude/skills/add-component/templates/orders.%24id.tsx#L72) | Unresolved argument of @tanstack/react-query#useQuery |
@@ -346,7 +347,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/ahpxex/open-dashboard.git

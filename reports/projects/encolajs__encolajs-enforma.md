@@ -6,8 +6,8 @@ The scan reported no problems. 68 of the 319 checks stayed open.
 |---|---|
 | Project | [encolajs/encolajs-enforma](https://github.com/encolajs/encolajs-enforma), "Form Kit library for VueJS 3. Render forms with ease using: headless components, fields and schema. Presets for PrimeVue, Vuetify, Quasar, Reka UI and Nuxt UI" |
 | Commit | [`26acadc`](https://github.com/encolajs/encolajs-enforma/tree/26acadc6f51527cd8edf6bc16f5343a316b47eb5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 138 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 68 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 66 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
 | **Total** | **68** | |
 
 <details>
@@ -101,8 +102,8 @@ The following table groups the open checks by the reason that Code Assist record
 | 59 | `VUE-007` | [tests/validators/backward-compat.test.ts:153](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/tests/validators/backward-compat.test.ts#L153) | Unresolved argument of vue#createApp |
 | 60 | `VUE-007` | [tests/validators/backward-compat.test.ts:204](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/tests/validators/backward-compat.test.ts#L204) | Unresolved argument of vue#createApp |
 | 61 | `VUE-007` | [tests/validators/backward-compat.test.ts:234](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/tests/validators/backward-compat.test.ts#L234) | Unresolved argument of vue#createApp |
-| 62 | `VUE-009` | [src/headless/useForm.ts:1092](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/src/headless/useForm.ts#L1092) | Unresolved argument of vue#computed |
-| 63 | `VUE-009` | [src/headless/useForm.ts:1097](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/src/headless/useForm.ts#L1097) | Unresolved argument of vue#computed |
+| 62 | `VUE-009` | [src/headless/useForm.ts:1092](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/src/headless/useForm.ts#L1092) | A condition decides whether vue#computed runs |
+| 63 | `VUE-009` | [src/headless/useForm.ts:1097](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/src/headless/useForm.ts#L1097) | A condition decides whether vue#computed runs |
 | 64 | `VUE-010` | [src/core/useEnformaPanel.ts:58](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/src/core/useEnformaPanel.ts#L58) | Unresolved argument of vue#shallowReactive |
 | 65 | `VUE-010` | [tests/core/FocusFirstError.test.ts:67](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/tests/core/FocusFirstError.test.ts#L67) | Unresolved argument of vue#reactive |
 | 66 | `VUE-010` | [tests/core/FocusFirstError.test.ts:89](https://github.com/encolajs/encolajs-enforma/blob/26acadc6f51527cd8edf6bc16f5343a316b47eb5/tests/core/FocusFirstError.test.ts#L89) | Unresolved argument of vue#reactive |
@@ -172,7 +173,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/encolajs/encolajs-enforma.git

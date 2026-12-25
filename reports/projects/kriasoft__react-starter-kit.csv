@@ -23,6 +23,7 @@ drizzle-orm,DRIZZLE-010,Passed,apps/api/lib/db.ts,26,
 drizzle-orm,DRIZZLE-010,Passed,packages/db/scripts/seed.ts,18,
 pg,PG-001,Passed,packages/db/scripts/ensure-database.ts,35,
 pg,PG-004,Open,packages/db/scripts/ensure-database.ts,35,Unresolved condition argument of pg#Client
+pg,PG-006,Open,packages/db/scripts/ensure-database.ts,35,Unresolved argument of pg#Client
 pg,PG-007,Open,packages/db/scripts/ensure-database.ts,35,Unresolved argument of pg#escapeIdentifier
 pg,PG-008,Open,packages/db/scripts/ensure-database.ts,35,Cannot verify pg#Client text
 pg,PG-009,Passed,packages/db/scripts/ensure-database.ts,35,
@@ -135,9 +136,9 @@ stripe,STRIPE-010,Passed,apps/api/lib/auth.ts,128,
 @tanstack/react-query,TQ-QUERY-019,Open,apps/app/lib/queries/session.ts,50,Cannot verify @tanstack/react-query#useQuery isDataEqual
 @tanstack/react-router,TQ-ROUTER-004,Open,apps/app/index.tsx,14,Cannot verify @tanstack/react-router#createRouter routeTree
 @tanstack/react-router,TQ-ROUTER-005,Open,apps/app/index.tsx,30,Cannot verify @tanstack/react-router#RouterProvider router
-@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(app)/route.tsx,32,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(auth)/login.tsx,46,Unresolved argument of @tanstack/react-router#redirect
-@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(auth)/signup.tsx,46,Unresolved argument of @tanstack/react-router#redirect
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(app)/route.tsx,32,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(auth)/login.tsx,46,A condition decides whether @tanstack/react-router#redirect runs
+@tanstack/react-router,TQ-ROUTER-008,Open,apps/app/routes/(auth)/signup.tsx,46,A condition decides whether @tanstack/react-router#redirect runs
 @tanstack/react-router,TQ-ROUTER-010,Passed,apps/app/index.tsx,14,
 @tanstack/react-router,TQ-ROUTER-016,Passed,apps/app/index.tsx,14,
 @tanstack/react-router,TQ-ROUTER-017,Passed,apps/app/components/auth/auth-form.tsx,192,
@@ -228,4 +229,3 @@ zod,ZOD-056,Passed,apps/api/lib/trpc.test.ts,20,
 zod,ZOD-056,Passed,apps/api/lib/trpc.test.ts,24,
 zod,ZOD-056,Passed,apps/app/routes/(auth)/login.tsx,21,
 zod,ZOD-056,Passed,apps/app/routes/(auth)/signup.tsx,21,
-pg,PG-006,Failed,,,location withheld

@@ -1,13 +1,13 @@
 # batihandev/payment-pipeline-demo
 
-The scan reported 2 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 158 of the 641 checks stayed open.
 
 | | |
 |---|---|
 | Project | [batihandev/payment-pipeline-demo](https://github.com/batihandev/payment-pipeline-demo) |
 | Commit | [`8ec7fc0`](https://github.com/batihandev/payment-pipeline-demo/tree/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 271 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 641 checks. A check is one rule applied to one place in the cod
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 2 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 455 | The code follows the rule |
-| Open | 156 | The source does not show enough to decide, so nothing is reported |
+| Open | 158 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 28 | The rule does not concern this place or the installed version |
 | **Total** | **641** | |
 
@@ -26,35 +26,18 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [batihandev__payment-pipeline-demo.csv](batihandev__payment-pipeline-demo.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PRISMA-010`, 2 places
-
-| | |
-|---|---|
-| Rule | `PRISMA-010` ([source](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658)) |
-| Severity | Warning |
-| Library | `@prisma/client` 7.10.1 |
-| Review | Not reviewed |
-
-**Problem.** $executeRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.
-
-**Fix.** Keep the SQL static and pass values as parameters: prisma.$executeRawUnsafe('UPDATE t SET a = $1 WHERE id = $2', a, id).
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 152 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
-| **Total** | **156** | |
+| A value cannot be read with certainty | 148 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
+| **Total** | **158** | |
 
 <details>
-<summary>All 156 open checks</summary>
+<summary>All 158 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
@@ -202,18 +185,20 @@ The following table groups the open checks by the reason that Code Assist record
 | 142 | `NEST-QUEUE-004` | [libs/orders/src/order-queue.service.ts:11](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/orders/src/order-queue.service.ts#L11) | Unresolved token in InjectQueue |
 | 143 | `NEST-QUEUE-005` | [apps/api/src/health/health.module.ts:23](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/apps/api/src/health/health.module.ts#L23) | Unresolved argument of @nestjs/bullmq#BullModule.registerQueue |
 | 144 | `NEST-VALIDATE-002` | [apps/api/src/common/validation.ts:35](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/apps/api/src/common/validation.ts#L35) | Unresolved argument of @nestjs/common#ValidationPipe |
-| 145 | `REACT-013` | [web/src/payments/use-payments.ts:16](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/web/src/payments/use-payments.ts#L16) | Unresolved argument of react#useSyncExternalStore |
-| 146 | `REACT-014` | [web/src/payments/use-payments.ts:16](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/web/src/payments/use-payments.ts#L16) | Unresolved argument of react#useSyncExternalStore |
-| 147 | `REACT-DOM-001` | [web/src/main.tsx:9](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/web/src/main.tsx#L9) | Unresolved argument of react-dom/client#createRoot |
-| 148 | `STRIPE-002` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | Unresolved argument of stripe#default |
-| 149 | `STRIPE-002` | [scripts/stripe-setup.ts:24](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/scripts/stripe-setup.ts#L24) | Unresolved argument of stripe#default |
-| 150 | `STRIPE-003` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | Unresolved argument of stripe#default |
-| 151 | `STRIPE-005` | [libs/stripe/src/stripe-event-verifier.ts:13](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe-event-verifier.ts#L13) | Unresolved argument of stripe#default.webhooks.constructEvent |
-| 152 | `STRIPE-006` | [libs/stripe/src/stripe-event-verifier.ts:13](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe-event-verifier.ts#L13) | Unresolved argument of stripe#default.webhooks.constructEvent |
-| 153 | `STRIPE-007` | [libs/stripe/src/stripe-event-verifier.ts:13](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe-event-verifier.ts#L13) | Unresolved argument of stripe#default.webhooks.constructEvent |
-| 154 | `STRIPE-008` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | Unresolved argument of stripe#default |
-| 155 | `STRIPE-009` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | Cannot verify stripe#default authenticator, apiVersion, typescript, maxNetworkRetries, httpAgent, httpClient, timeout, host, port, protocol, telemetry, emitEven |
-| 156 | `STRIPE-010` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | Cannot verify stripe#default appInfo |
+| 145 | `PRISMA-010` | [libs/db/testing/database.ts:25](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/db/testing/database.ts#L25) | Unresolved argument of @prisma/client#PrismaClient |
+| 146 | `PRISMA-010` | [libs/db/testing/database.ts:53](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/db/testing/database.ts#L53) | Unresolved argument of @prisma/client#PrismaClient |
+| 147 | `REACT-013` | [web/src/payments/use-payments.ts:16](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/web/src/payments/use-payments.ts#L16) | Unresolved argument of react#useSyncExternalStore |
+| 148 | `REACT-014` | [web/src/payments/use-payments.ts:16](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/web/src/payments/use-payments.ts#L16) | Unresolved argument of react#useSyncExternalStore |
+| 149 | `REACT-DOM-001` | [web/src/main.tsx:9](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/web/src/main.tsx#L9) | A condition decides whether react-dom/client#createRoot runs |
+| 150 | `STRIPE-002` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | A condition decides whether stripe#default runs |
+| 151 | `STRIPE-002` | [scripts/stripe-setup.ts:24](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/scripts/stripe-setup.ts#L24) | Unresolved argument of stripe#default |
+| 152 | `STRIPE-003` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | A condition decides whether stripe#default runs |
+| 153 | `STRIPE-005` | [libs/stripe/src/stripe-event-verifier.ts:13](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe-event-verifier.ts#L13) | Unresolved argument of stripe#default.webhooks.constructEvent |
+| 154 | `STRIPE-006` | [libs/stripe/src/stripe-event-verifier.ts:13](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe-event-verifier.ts#L13) | Unresolved argument of stripe#default.webhooks.constructEvent |
+| 155 | `STRIPE-007` | [libs/stripe/src/stripe-event-verifier.ts:13](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe-event-verifier.ts#L13) | Unresolved argument of stripe#default.webhooks.constructEvent |
+| 156 | `STRIPE-008` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | A condition decides whether stripe#default runs |
+| 157 | `STRIPE-009` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | A condition decides whether stripe#default runs |
+| 158 | `STRIPE-010` | [libs/stripe/src/stripe.module.ts:28](https://github.com/batihandev/payment-pipeline-demo/blob/8ec7fc07a94f7f35f1a21ba8162fffc2efc9ce6b/libs/stripe/src/stripe.module.ts#L28) | A condition decides whether stripe#default runs |
 
 </details>
 
@@ -228,7 +213,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `ioredis` | 6.0.0 | 0 | 1 | 97 | 11 |
 | `bullmq` | 6.4.0 | 0 | 12 | 41 | 9 |
 | `zod` | 4.6.7 | 0 | 61 | 0 | 0 |
-| `@prisma/client` | 7.10.1 | 2 | 33 | 0 | 0 |
+| `@prisma/client` | 7.10.1 | 0 | 33 | 2 | 0 |
 | `@testing-library/react` | 16.3.3 | 0 | 12 | 0 | 4 |
 | `react` | 19.3.1 | 0 | 14 | 2 | 0 |
 | `@nestjs/config` | 12.0.1 | 0 | 15 | 0 | 0 |
@@ -242,7 +227,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `react-dom` | 19.3.1 | 0 | 0 | 1 | 0 |
 | `vite` | 8.3.4 | 0 | 1 | 0 | 0 |
 | `rxjs` | 7.8.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **2** | **455** | **156** | **28** |
+| **Total** | | **0** | **455** | **158** | **28** |
 
 <details>
 <summary>Results by rule (82 rules)</summary>
@@ -280,7 +265,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`NEST-VALIDATE-002`](https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/validation.pipe.ts) | 0 | 1 | 1 | 0 |
 | [`PRISMA-005`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 2 | 0 | 0 |
 | [`PRISMA-006`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120) | 0 | 1 | 0 | 0 |
-| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 2 | 0 | 0 | 0 |
+| [`PRISMA-010`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658) | 0 | 0 | 2 | 0 |
 | [`PRISMA-011`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266) | 0 | 4 | 0 | 0 |
 | [`PRISMA-012`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280) | 0 | 4 | 0 | 0 |
 | [`PRISMA-014`](https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74) | 0 | 2 | 0 | 0 |
@@ -348,7 +333,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/batihandev/payment-pipeline-demo.git

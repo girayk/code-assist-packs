@@ -1,26 +1,26 @@
 # tedix-hq/tedix
 
-The scan reported 27 warnings. Nobody has reviewed the warnings yet.
+The scan reported 27 warnings. The review confirmed all of them.
 
 | | |
 |---|---|
 | Project | [tedix-hq/tedix](https://github.com/tedix-hq/tedix) |
 | Commit | [`bd0d512`](https://github.com/tedix-hq/tedix/tree/bd0d512f25e474574cdf9bd6a9541832ec0c82b9) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 14,464 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
 
-Code Assist made 43,687 checks. A check is one rule applied to one place in the code.
+Code Assist made 43,686 checks. A check is one rule applied to one place in the code.
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
 | Failed | 27 | Code Assist found that the code breaks the rule |
 | Passed | 34,860 | The code follows the rule |
 | Open | 7,532 | The source does not show enough to decide, so nothing is reported |
-| Not applicable | 1,268 | The rule does not concern this place or the installed version |
-| **Total** | **43,687** | |
+| Not applicable | 1,267 | The rule does not concern this place or the installed version |
+| **Total** | **43,686** | |
 
 An open check is not a pass. There may or may not be a problem at that place.
 
@@ -35,7 +35,7 @@ Every check is listed in [tedix-hq__tedix.csv.gz](tedix-hq__tedix.csv.gz). Some 
 | Rule | `TQ-FORM-014` ([source](https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31)) |
 | Severity | Warning |
 | Library | `@tanstack/react-form` 1.33.6 |
-| Review | Not reviewed |
+| Review | Confirmed by a script: 26, Confirmed by reading the code: 1 |
 
 **Problem.** useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.
 
@@ -80,7 +80,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 7,532 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 7,468 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 64 | It is added in a way that the source does not show completely. |
 | **Total** | **7,532** | |
 
 To see all 7,532 open checks, filter [tedix-hq__tedix.csv.gz](tedix-hq__tedix.csv.gz) by the outcome `Open`.
@@ -94,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `zod` | 4.6.7 | 0 | 29,762 | 29 | 0 |
 | `@tanstack/react-query` | 5.108.7 | 0 | 2,314 | 7,394 | 0 |
 | `react` | 19.3.1 | 0 | 1,974 | 45 | 0 |
-| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 1,262 |
+| `drizzle-orm` | 1.0.0-rc.6 | 0 | 0 | 0 | 1,261 |
 | `react-dom` | 19.3.1 | 0 | 314 | 9 | 0 |
 | `ai` | 7.1.4 | 0 | 181 | 6 | 0 |
 | `@tanstack/react-router` | 1.171.0 | 0 | 109 | 16 | 0 |
@@ -109,10 +110,10 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.2 | 0 | 0 | 0 | 0 |
 | `vitest` | 5.1.2 | 0 | 0 | 0 | 0 |
-| **Total** | | **27** | **34,860** | **7,532** | **1,268** |
+| **Total** | | **27** | **34,860** | **7,532** | **1,267** |
 
 <details>
-<summary>Results by rule (106 rules)</summary>
+<summary>Results by rule (105 rules)</summary>
 
 | Rule | Failed | Passed | Open | Not applicable |
 |---|---:|---:|---:|---:|
@@ -129,7 +130,6 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-010`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140) | 0 | 0 | 0 | 2 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 0 | 0 | 45 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 0 | 0 | 30 |
-| [`DRIZZLE-019`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149) | 0 | 0 | 0 | 1 |
 | [`JOSE-002`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/key/import.ts#L309-L311) | 0 | 0 | 2 | 0 |
 | [`JOSE-005`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/util/decode_jwt.ts#L50-L58) | 0 | 0 | 5 | 0 |
 | [`JOSE-006`](https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/local.ts#L165-L176) | 0 | 0 | 3 | 0 |
@@ -241,7 +241,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/tedix-hq/tedix.git

@@ -6,8 +6,8 @@ The scan reported no problems. 19 of the 80 checks stayed open.
 |---|---|
 | Project | [CryptoSodi/whatsapp-otp-api](https://github.com/CryptoSodi/whatsapp-otp-api), "Self-hosted WhatsApp delivery API for caller-supplied OTPs and custom text" |
 | Commit | [`cef2dd8`](https://github.com/CryptoSodi/whatsapp-otp-api/tree/cef2dd800d631e66ff6da3e1aa0507591efa3dff) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 18 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 19 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 10 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 9 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **19** | |
 
 <details>
@@ -40,25 +41,25 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `FASTIFY-013` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | Cannot verify fastify#default handlerTimeout |
-| 2 | `FASTIFY-013` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | Cannot verify fastify#default handlerTimeout |
+| 1 | `FASTIFY-013` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | A condition decides whether fastify#default runs |
+| 2 | `FASTIFY-013` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | A condition decides whether fastify#default runs |
 | 3 | `FASTIFY-014` | [src/app.ts:146](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L146) | Cannot verify fastify#default handlerTimeout |
 | 4 | `FASTIFY-014` | [src/app.ts:147](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L147) | Cannot verify fastify#default handlerTimeout |
 | 5 | `FASTIFY-014` | [src/app.ts:158](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L158) | Cannot verify fastify#default handlerTimeout |
-| 6 | `FASTIFY-014` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | Cannot verify fastify#default handlerTimeout |
-| 7 | `FASTIFY-014` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | Cannot verify fastify#default handlerTimeout |
-| 8 | `FASTIFY-015` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | Cannot verify fastify#default bodyLimit |
-| 9 | `FASTIFY-015` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | Cannot verify fastify#default bodyLimit |
+| 6 | `FASTIFY-014` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | A condition decides whether fastify#default runs |
+| 7 | `FASTIFY-014` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | A condition decides whether fastify#default runs |
+| 8 | `FASTIFY-015` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | A condition decides whether fastify#default runs |
+| 9 | `FASTIFY-015` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | A condition decides whether fastify#default runs |
 | 10 | `FASTIFY-016` | [src/app.ts:146](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L146) | Cannot verify fastify#default bodyLimit |
 | 11 | `FASTIFY-016` | [src/app.ts:147](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L147) | Cannot verify fastify#default bodyLimit |
 | 12 | `FASTIFY-016` | [src/app.ts:158](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L158) | Cannot verify fastify#default bodyLimit |
-| 13 | `FASTIFY-016` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | Cannot verify fastify#default bodyLimit |
-| 14 | `FASTIFY-016` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | Cannot verify fastify#default bodyLimit |
+| 13 | `FASTIFY-016` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | A condition decides whether fastify#default runs |
+| 14 | `FASTIFY-016` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | A condition decides whether fastify#default runs |
 | 15 | `FASTIFY-021` | [src/app.ts:146](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L146) | Cannot verify fastify#default schema.body |
 | 16 | `FASTIFY-021` | [src/app.ts:147](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L147) | Cannot verify fastify#default schema.body |
 | 17 | `FASTIFY-021` | [src/app.ts:158](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L158) | Cannot verify fastify#default schema.body |
-| 18 | `FASTIFY-021` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | Cannot verify fastify#default schema.body |
-| 19 | `FASTIFY-021` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | Cannot verify fastify#default schema.body |
+| 18 | `FASTIFY-021` | [src/app.ts:189](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L189) | A condition decides whether fastify#default runs |
+| 19 | `FASTIFY-021` | [src/app.ts:211](https://github.com/CryptoSodi/whatsapp-otp-api/blob/cef2dd800d631e66ff6da3e1aa0507591efa3dff/src/app.ts#L211) | A condition decides whether fastify#default runs |
 
 </details>
 
@@ -110,7 +111,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/CryptoSodi/whatsapp-otp-api.git

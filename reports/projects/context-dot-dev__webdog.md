@@ -6,8 +6,8 @@ The scan reported no problems. 64 of the 1,153 checks stayed open.
 |---|---|
 | Project | [context-dot-dev/webdog](https://github.com/context-dot-dev/webdog), "Open-source website change monitoring — scrape, diff, notify." |
 | Commit | [`4fd062d`](https://github.com/context-dot-dev/webdog/tree/4fd062dd3eb5fed38e6aa65ae495fec59dbcf0b2) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 133 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -34,7 +34,8 @@ The following table groups the open checks by the reason that Code Assist record
 |---|---:|---|
 | An export or result cannot be read | 35 | Another function builds it. |
 | The rendered output cannot be read | 24 | It comes from other components or from a condition. |
-| A value cannot be read with certainty | 5 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 4 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 1 | It is added in a way that the source does not show completely. |
 | **Total** | **64** | |
 
 <details>
@@ -105,7 +106,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 61 | `NEXT-RSC-001` | [src/app/sign-up/page.tsx:1](https://github.com/context-dot-dev/webdog/blob/4fd062dd3eb5fed38e6aa65ae495fec59dbcf0b2/src/app/sign-up/page.tsx#L1) | Unresolved nested view calls |
 | 62 | `NEXT-SCRIPT-001` | [src/app/dashboard/websites/\[id\]/page.tsx:1](https://github.com/context-dot-dev/webdog/blob/4fd062dd3eb5fed38e6aa65ae495fec59dbcf0b2/src/app/dashboard/websites/%5Bid%5D/page.tsx#L1) | Unsupported view flow |
 | 63 | `NEXT-SCRIPT-001` | [src/app/share/\[token\]/page.tsx:1](https://github.com/context-dot-dev/webdog/blob/4fd062dd3eb5fed38e6aa65ae495fec59dbcf0b2/src/app/share/%5Btoken%5D/page.tsx#L1) | Unsupported view flow |
-| 64 | `REACT-DOM-003` | [src/components/ai-model-search-select.tsx:240](https://github.com/context-dot-dev/webdog/blob/4fd062dd3eb5fed38e6aa65ae495fec59dbcf0b2/src/components/ai-model-search-select.tsx#L240) | Unresolved argument of react-dom#createPortal |
+| 64 | `REACT-DOM-003` | [src/components/ai-model-search-select.tsx:240](https://github.com/context-dot-dev/webdog/blob/4fd062dd3eb5fed38e6aa65ae495fec59dbcf0b2/src/components/ai-model-search-select.tsx#L240) | A condition decides whether react-dom#createPortal runs |
 
 </details>
 
@@ -203,7 +204,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/context-dot-dev/webdog.git

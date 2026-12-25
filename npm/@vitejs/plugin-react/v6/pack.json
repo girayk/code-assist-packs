@@ -101,7 +101,8 @@
             "advisory": true,
             "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45",
             "requirement": "`compiler.logDiagnostics` is deprecated since 6.1.2: the plugin strips the key and maps it onto oxc-transform-react's `reportDiagnostics`, so the option only exists for backwards compatibility.",
-            "fix": "Replace `react({ compiler: { logDiagnostics: true } })` with `react({ compiler: { reportDiagnostics: true } })`. Recoverable diagnostics stay off by default; fatal diagnostics always fail the transform."
+            "fix": "Replace `react({ compiler: { logDiagnostics: true } })` with `react({ compiler: { reportDiagnostics: true } })`. Recoverable diagnostics stay off by default; fatal diagnostics always fail the transform.",
+            "since": "6.1.2"
           }
         }
       ]

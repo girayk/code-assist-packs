@@ -5,11 +5,11 @@ jose,JOSE-005,Open,test/direct-client-oauth-journey.test.ts,250,Unresolved argum
 jose,JOSE-005,Open,test/direct-client-oauth-journey.test.ts,379,Unresolved argument of jose#decodeJwt
 jose,JOSE-006,Open,shared/identity/hop1.ts,130,Cannot verify jose#createLocalJWKSet keys
 jose,JOSE-006,Open,shared/oauth/authorization-broker.test.ts,889,Cannot verify jose#createLocalJWKSet keys
-jose,JOSE-006,Open,shared/oauth/authorization-broker.ts,766,Cannot verify jose#createLocalJWKSet keys
+jose,JOSE-006,Open,shared/oauth/authorization-broker.ts,766,A condition decides whether jose#createLocalJWKSet runs
 jose,JOSE-007,Not applicable,servers/google-workspace/wrapper/src/broker-runtime.ts,122,
 jose,JOSE-009,Passed,servers/google-workspace/wrapper/src/broker-runtime.ts,122,
 jose,JOSE-010,Not applicable,servers/google-workspace/wrapper/src/broker-runtime.ts,246,
-jose,JOSE-011,Open,scripts/fixtures/google-oidc-fixture.ts,72,Unresolved argument of jose#SignJWT
+jose,JOSE-011,Open,scripts/fixtures/google-oidc-fixture.ts,72,A condition decides whether jose#SignJWT runs
 jose,JOSE-011,Open,scripts/fixtures/hop1-fixture.ts,137,Unresolved argument of jose#SignJWT
 jose,JOSE-011,Passed,servers/github-mcp/wrapper/src/proxy.test.ts,578,
 jose,JOSE-011,Passed,servers/google-workspace/wrapper/src/broker-runtime.test.ts,81,
@@ -140,6 +140,7 @@ pg,PG-005,Passed,scripts/fixtures/refresh-token-race.ts,87,
 pg,PG-006,Passed,scripts/fixtures/generic-oauth-rotation-postgres.ts,120,
 pg,PG-006,Passed,scripts/fixtures/generic-oauth-rotation-postgres.ts,138,
 pg,PG-006,Passed,scripts/fixtures/generic-oauth-rotation-postgres.ts,152,
+pg,PG-006,Open,scripts/fixtures/generic-oauth-rotation-postgres.ts,171,Unresolved argument of pg#Pool
 pg,PG-006,Passed,scripts/fixtures/oauth-custody-postgres.ts,96,
 pg,PG-006,Passed,scripts/fixtures/oauth-custody-postgres.ts,158,
 pg,PG-006,Passed,scripts/fixtures/oauth-custody-postgres.ts,204,
@@ -147,6 +148,7 @@ pg,PG-006,Passed,scripts/fixtures/oauth-custody-postgres.ts,218,
 pg,PG-006,Passed,scripts/fixtures/oauth-custody-postgres.ts,222,
 pg,PG-006,Passed,scripts/fixtures/oauth-custody-postgres.ts,226,
 pg,PG-006,Passed,scripts/fixtures/oauth-scope-recovery-postgres.ts,87,
+pg,PG-006,Open,scripts/fixtures/oauth-scope-recovery-postgres.ts,145,Unresolved argument of pg#Pool
 pg,PG-006,Passed,scripts/fixtures/refresh-token-race.ts,68,
 pg,PG-006,Passed,scripts/fixtures/refresh-token-race.ts,87,
 pg,PG-008,Not applicable,scripts/fixtures/generic-oauth-rotation-postgres.ts,120,
@@ -245,5 +247,3 @@ pg,PG-022,Passed,scripts/fixtures/oauth-custody-postgres.ts,231,
 pg,PG-022,Passed,scripts/fixtures/oauth-scope-recovery-postgres.ts,151,
 pg,PG-022,Passed,scripts/fixtures/refresh-token-race.ts,93,
 pg,PG-022,Passed,shared/oauth/migrate.ts,106,
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

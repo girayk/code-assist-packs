@@ -6,8 +6,8 @@ The scan reported no problems. 75 of the 173 checks stayed open.
 |---|---|
 | Project | [marklai1998/graphql-guard](https://github.com/marklai1998/graphql-guard), "GraphQL Server permissions as another layer of abstraction!" |
 | Commit | [`0e8652e`](https://github.com/marklai1998/graphql-guard/tree/0e8652e5600b9a3c48dbc247252259d60b2c4871) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 72 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 75 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 69 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 6 | It is added in a way that the source does not show completely. |
 | **Total** | **75** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `GRAPHQL-014` | [src/constructors.ts:90](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/constructors.ts#L90) | Unresolved argument of graphql#GraphQLError |
-| 2 | `GRAPHQL-014` | [src/guard.ts:22](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/guard.ts#L22) | Unresolved argument of graphql#GraphQLError |
-| 3 | `GRAPHQL-014` | [src/rules.ts:68](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/rules.ts#L68) | Unresolved argument of graphql#GraphQLError |
-| 4 | `GRAPHQL-015` | [src/constructors.ts:90](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/constructors.ts#L90) | Cannot verify graphql#GraphQLError originalError |
-| 5 | `GRAPHQL-015` | [src/guard.ts:22](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/guard.ts#L22) | Cannot verify graphql#GraphQLError originalError |
-| 6 | `GRAPHQL-015` | [src/rules.ts:68](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/rules.ts#L68) | Cannot verify graphql#GraphQLError originalError |
+| 1 | `GRAPHQL-014` | [src/constructors.ts:90](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/constructors.ts#L90) | A condition decides whether graphql#GraphQLError runs |
+| 2 | `GRAPHQL-014` | [src/guard.ts:22](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/guard.ts#L22) | A condition decides whether graphql#GraphQLError runs |
+| 3 | `GRAPHQL-014` | [src/rules.ts:68](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/rules.ts#L68) | A condition decides whether graphql#GraphQLError runs |
+| 4 | `GRAPHQL-015` | [src/constructors.ts:90](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/constructors.ts#L90) | A condition decides whether graphql#GraphQLError runs |
+| 5 | `GRAPHQL-015` | [src/guard.ts:22](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/guard.ts#L22) | A condition decides whether graphql#GraphQLError runs |
+| 6 | `GRAPHQL-015` | [src/rules.ts:68](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/src/rules.ts#L68) | A condition decides whether graphql#GraphQLError runs |
 | 7 | `GRAPHQL-021` | [performance/fixtures.ts:266](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/performance/fixtures.ts#L266) | Cannot verify graphql#execute schema, document |
 | 8 | `GRAPHQL-021` | [tests/subscription.test.ts:47](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/tests/subscription.test.ts#L47) | Cannot verify graphql#subscribe schema, document |
 | 9 | `GRAPHQL-021` | [tests/subscription.test.ts:115](https://github.com/marklai1998/graphql-guard/blob/0e8652e5600b9a3c48dbc247252259d60b2c4871/tests/subscription.test.ts#L115) | Cannot verify graphql#subscribe schema, document |
@@ -164,7 +165,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/marklai1998/graphql-guard.git

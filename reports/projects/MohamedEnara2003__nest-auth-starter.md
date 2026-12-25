@@ -6,8 +6,8 @@ The scan reported no problems. 247 of the 3,205 checks stayed open.
 |---|---|
 | Project | [MohamedEnara2003/nest-auth-starter](https://github.com/MohamedEnara2003/nest-auth-starter), "NestJS Identity & Access Starter Kit" |
 | Commit | [`82a4946`](https://github.com/MohamedEnara2003/nest-auth-starter/tree/82a494691e123d82a85c2d0b74c90d008130aa5c) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 392 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 142 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 65 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 137 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 70 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 40 | Another function builds it. |
 | **Total** | **247** | |
 
@@ -246,11 +246,11 @@ The following table groups the open checks by the reason that Code Assist record
 | 202 | `NEST-REFLECTOR-002` | [src/modules/iam/auth-audit/auth-audit.controller.spec.ts:41](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/src/modules/iam/auth-audit/auth-audit.controller.spec.ts#L41) | Unresolved argument of @nestjs/core#Reflector |
 | 203 | `NEST-REFLECTOR-002` | [src/modules/iam/users/controllers/admin-users.controller.spec.ts:29](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/src/modules/iam/users/controllers/admin-users.controller.spec.ts#L29) | Unresolved argument of @nestjs/core#Reflector |
 | 204 | `NODEMAILER-009` | [src/infrastructure/mail/providers/smtp-mail.provider.ts:19](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/src/infrastructure/mail/providers/smtp-mail.provider.ts#L19) | Cannot verify nodemailer#default.createTransport secure |
-| 205 | `PG-001` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | Unresolved argument of pg#Client |
-| 206 | `PG-004` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | Unresolved argument of pg#Client |
-| 207 | `PG-006` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | Unresolved argument of pg#Client |
-| 208 | `PG-008` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | Cannot verify pg#Client text |
-| 209 | `PG-010` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | Unresolved argument of pg#Client |
+| 205 | `PG-001` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | A condition decides whether pg#Client runs |
+| 206 | `PG-004` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | A condition decides whether pg#Client runs |
+| 207 | `PG-006` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | A condition decides whether pg#Client runs |
+| 208 | `PG-008` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | A condition decides whether pg#Client runs |
+| 209 | `PG-010` | [test/integration/setup.ts:59](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L59) | A condition decides whether pg#Client runs |
 | 210 | `PG-011` | [test/integration/setup.ts:51](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/integration/setup.ts#L51) | Cannot verify pg#Client sslnegotiation |
 | 211 | `TYPEORM-007` | [src/modules/iam/auth-audit/repositories/auth-audit-log.repository.ts:133](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/src/modules/iam/auth-audit/repositories/auth-audit-log.repository.ts#L133) | Cannot verify typeorm#Repository where |
 | 212 | `TYPEORM-009` | [test/admin-auth-audit.int-spec.ts:137](https://github.com/MohamedEnara2003/nest-auth-starter/blob/82a494691e123d82a85c2d0b74c90d008130aa5c/test/admin-auth-audit.int-spec.ts#L137) | Unresolved argument of typeorm#DataSource.getRepository |
@@ -436,7 +436,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/MohamedEnara2003/nest-auth-starter.git

@@ -1,8 +1,8 @@
 library,rule,outcome,file,line,reason
 axios,AXIOS-004,Passed,src/controllers/guruControllers.ts,38,
-axios,AXIOS-005,Open,src/controllers/guruControllers.ts,30,"Cannot verify axios#default.create baseUrl, withXsrfToken"
-axios,AXIOS-008,Open,src/controllers/guruControllers.ts,30,"Cannot verify axios#default.create transitional.silentJSONParsing, transitional.forcedJSONParsing, transitional.clarifyTimeoutError, transitional.legacyInterceptorReqResOrdering, transitional.advertiseZstdAcceptEncoding, transitional.validateStatusUndefinedResolves, transitional.encodeBasicAuthUsername"
-axios,AXIOS-011,Open,src/controllers/guruControllers.ts,30,Cannot verify axios#default.create validateStatus
+axios,AXIOS-005,Open,src/controllers/guruControllers.ts,30,A condition decides whether axios#default.create runs
+axios,AXIOS-008,Open,src/controllers/guruControllers.ts,30,A condition decides whether axios#default.create runs
+axios,AXIOS-011,Open,src/controllers/guruControllers.ts,30,A condition decides whether axios#default.create runs
 bullmq,BULLMQ-002,Passed,src/queues/tapInQueue.ts,5,
 bullmq,BULLMQ-002,Passed,src/queues/tapOutQueue.ts,4,
 bullmq,BULLMQ-003,Passed,src/workers/tapInWorker.ts,12,

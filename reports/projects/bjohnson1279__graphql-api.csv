@@ -90,7 +90,7 @@ express,EXPRESS-005,Open,tests/safetyChecklists.test.ts,36,Unresolved condition 
 express,EXPRESS-005,Passed,tests/visitCalendar.test.ts,36,
 express,EXPRESS-005,Open,tests/visitCalendar.test.ts,37,Unresolved condition argument of express#default
 express,EXPRESS-007,Open,src/domains/analytics/analyticsRoutes.ts,10,Unresolved argument of express#Router
-express,EXPRESS-007,Open,src/domains/analytics/analyticsRoutes.ts,83,Unresolved argument of express#Router
+express,EXPRESS-007,Open,src/domains/analytics/analyticsRoutes.ts,83,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,src/domains/analytics/analyticsRoutes.ts,113,
 express,EXPRESS-007,Passed,src/domains/analytics/analyticsRoutes.ts,117,
 express,EXPRESS-007,Passed,src/domains/billing/webhookRoutes.ts,10,
@@ -100,12 +100,12 @@ express,EXPRESS-007,Passed,src/domains/dispatch/propertyRoutes.ts,28,
 express,EXPRESS-007,Passed,src/domains/dispatch/propertyRoutes.ts,41,
 express,EXPRESS-007,Passed,src/domains/dispatch/propertyRoutes.ts,44,
 express,EXPRESS-007,Passed,src/domains/dispatch/propertyRoutes.ts,58,
-express,EXPRESS-007,Open,src/domains/dispatch/routingRoutes.ts,11,Unresolved argument of express#Router
+express,EXPRESS-007,Open,src/domains/dispatch/routingRoutes.ts,11,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,src/domains/dispatch/routingRoutes.ts,17,
 express,EXPRESS-007,Passed,src/index.ts,110,
 express,EXPRESS-007,Open,src/index.ts,112,Unresolved argument of express#default
 express,EXPRESS-007,Passed,src/index.ts,169,
-express,EXPRESS-007,Open,src/shared/auth/authRoutes.ts,12,Unresolved argument of express#Router
+express,EXPRESS-007,Open,src/shared/auth/authRoutes.ts,12,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,src/shared/auth/authRoutes.ts,14,
 express,EXPRESS-007,Passed,src/shared/auth/authRoutes.ts,18,
 express,EXPRESS-007,Passed,src/shared/auth/authRoutes.ts,26,
@@ -129,7 +129,7 @@ express,EXPRESS-007,Passed,src/shared/restParityRoutes.ts,134,
 express,EXPRESS-007,Passed,src/shared/restParityRoutes.ts,136,
 express,EXPRESS-007,Passed,src/shared/restParityRoutes.ts,149,
 express,EXPRESS-007,Passed,src/shared/restParityRoutes.ts,158,
-express,EXPRESS-007,Open,src/shared/restParityRoutes.ts,164,Unresolved argument of express#Router
+express,EXPRESS-007,Open,src/shared/restParityRoutes.ts,164,A condition decides whether express#Router runs
 express,EXPRESS-007,Passed,src/shared/restParityRoutes.ts,167,
 express,EXPRESS-007,Passed,src/shared/restParityRoutes.ts,172,
 express,EXPRESS-007,Passed,src/shared/restParityRoutes.ts,174,
@@ -257,7 +257,7 @@ graphql,GRAPHQL-014,Passed,src/domains/dispatch/jobResolvers.ts,9,
 graphql,GRAPHQL-014,Passed,src/domains/dispatch/resolvers.ts,5,
 graphql,GRAPHQL-014,Passed,src/domains/dispatch/technicianResolvers.ts,7,
 graphql,GRAPHQL-014,Passed,src/resolvers/index.ts,117,
-graphql,GRAPHQL-014,Open,src/resolvers/index.ts,119,Unresolved argument of graphql#GraphQLError
+graphql,GRAPHQL-014,Open,src/resolvers/index.ts,119,A condition decides whether graphql#GraphQLError runs
 graphql,GRAPHQL-015,Passed,src/domains/crm/callbackResolvers.ts,8,
 graphql,GRAPHQL-015,Passed,src/domains/crm/callbackResolvers.ts,24,
 graphql,GRAPHQL-015,Passed,src/domains/crm/catalogResolvers.ts,5,
@@ -289,21 +289,21 @@ graphql,GRAPHQL-015,Passed,src/domains/dispatch/jobResolvers.ts,9,
 graphql,GRAPHQL-015,Passed,src/domains/dispatch/resolvers.ts,5,
 graphql,GRAPHQL-015,Passed,src/domains/dispatch/technicianResolvers.ts,7,
 graphql,GRAPHQL-015,Passed,src/resolvers/index.ts,117,
-graphql,GRAPHQL-015,Open,src/resolvers/index.ts,119,Cannot verify graphql#GraphQLError originalError
+graphql,GRAPHQL-015,Open,src/resolvers/index.ts,119,A condition decides whether graphql#GraphQLError runs
 graphql,GRAPHQL-023,Open,tests/jobPagination.test.ts,35,"Cannot verify graphql#graphql schema, source"
 graphql,GRAPHQL-028,Passed,tests/jobPagination.test.ts,35,
-ioredis,IOREDIS-009,Open,src/shared/middleware/rateLimiter.ts,11,Cannot verify ioredis#default protocol
-ioredis,IOREDIS-009,Open,src/shared/middleware/rateLimiter.ts,12,Cannot verify ioredis#default protocol
-ioredis,IOREDIS-010,Open,src/shared/middleware/rateLimiter.ts,11,Cannot verify ioredis#default sentinels
-ioredis,IOREDIS-010,Open,src/shared/middleware/rateLimiter.ts,12,Cannot verify ioredis#default sentinels
-ioredis,IOREDIS-011,Open,src/shared/middleware/rateLimiter.ts,11,Cannot verify ioredis#default name
-ioredis,IOREDIS-011,Open,src/shared/middleware/rateLimiter.ts,12,Cannot verify ioredis#default name
-ioredis,IOREDIS-016,Open,src/shared/middleware/rateLimiter.ts,11,Cannot verify ioredis#default retryStrategy
-ioredis,IOREDIS-016,Open,src/shared/middleware/rateLimiter.ts,12,Cannot verify ioredis#default retryStrategy
-ioredis,IOREDIS-017,Open,src/shared/middleware/rateLimiter.ts,11,Cannot verify ioredis#default maxRetriesPerRequest
-ioredis,IOREDIS-017,Open,src/shared/middleware/rateLimiter.ts,12,Cannot verify ioredis#default maxRetriesPerRequest
-ioredis,IOREDIS-019,Open,src/shared/middleware/rateLimiter.ts,11,Cannot verify ioredis#default himportFieldsets
-ioredis,IOREDIS-019,Open,src/shared/middleware/rateLimiter.ts,12,Cannot verify ioredis#default himportFieldsets
+ioredis,IOREDIS-009,Open,src/shared/middleware/rateLimiter.ts,11,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-009,Open,src/shared/middleware/rateLimiter.ts,12,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-010,Open,src/shared/middleware/rateLimiter.ts,11,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-010,Open,src/shared/middleware/rateLimiter.ts,12,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-011,Open,src/shared/middleware/rateLimiter.ts,11,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-011,Open,src/shared/middleware/rateLimiter.ts,12,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-016,Open,src/shared/middleware/rateLimiter.ts,11,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-016,Open,src/shared/middleware/rateLimiter.ts,12,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-017,Open,src/shared/middleware/rateLimiter.ts,11,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-017,Open,src/shared/middleware/rateLimiter.ts,12,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-019,Open,src/shared/middleware/rateLimiter.ts,11,A condition decides whether ioredis#default runs
+ioredis,IOREDIS-019,Open,src/shared/middleware/rateLimiter.ts,12,A condition decides whether ioredis#default runs
 multer,MULTER-002,Passed,src/domains/dispatch/propertyRoutes.ts,20,
 multer,MULTER-002,Passed,src/domains/hr/OnboardingController.ts,24,
 multer,MULTER-003,Passed,src/domains/dispatch/propertyRoutes.ts,20,

@@ -6,8 +6,8 @@ The scan reported no problems. 51 of the 145 checks stayed open.
 |---|---|
 | Project | [mikro-orm/nestjs-realworld-example-app](https://github.com/mikro-orm/nestjs-realworld-example-app), "NestJS + MikroORM realworld API example (MySQL)" |
 | Commit | [`7a35be8`](https://github.com/mikro-orm/nestjs-realworld-example-app/tree/7a35be881af7ad755ce317cd34e205328ebe1bcb) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 44 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 22 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
+| A module or registration cannot be read | 25 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 14 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | An export or result cannot be read | 10 | Another function builds it. |
 | The call cannot be followed | 2 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
 | **Total** | **51** | |
@@ -45,15 +45,15 @@ The following table groups the open checks by the reason that Code Assist record
 |---:|---|---|---|
 | 1 | `JWT-002` | [src/user/user.service.ts:109](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.service.ts#L109) | Unresolved argument of jsonwebtoken#default.sign |
 | 2 | `JWT-003` | [src/user/auth.middleware.ts:21](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/auth.middleware.ts#L21) | Unresolved argument of jsonwebtoken#default.verify |
-| 3 | `JWT-003` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Unresolved argument of jsonwebtoken#default.verify |
+| 3 | `JWT-003` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
 | 4 | `JWT-004` | [src/user/auth.middleware.ts:21](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/auth.middleware.ts#L21) | Unresolved argument of jsonwebtoken#default.verify |
-| 5 | `JWT-004` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Unresolved argument of jsonwebtoken#default.verify |
-| 6 | `JWT-009` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 7 | `JWT-010` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Cannot verify jsonwebtoken#default.verify nonce |
-| 8 | `JWT-013` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 9 | `JWT-014` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 10 | `JWT-016` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 11 | `JWT-017` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 5 | `JWT-004` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
+| 6 | `JWT-009` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
+| 7 | `JWT-010` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
+| 8 | `JWT-013` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
+| 9 | `JWT-014` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
+| 10 | `JWT-016` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
+| 11 | `JWT-017` | [src/user/user.decorator.ts:17](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/user.decorator.ts#L17) | A condition decides whether jsonwebtoken#default.verify runs |
 | 12 | `MIKRO-012` | [src/user/auth.middleware.ts:22](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/user/auth.middleware.ts#L22) | Cannot verify @mikro-orm/mysql#EntityManager fields, exclude |
 | 13 | `NEST-DI-006` | [src/app.module.ts:18](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/app.module.ts#L18) | Unsupported or implicit key |
 | 14 | `NEST-DI-006` | [src/article/article.service.ts:16](https://github.com/mikro-orm/nestjs-realworld-example-app/blob/7a35be881af7ad755ce317cd34e205328ebe1bcb/src/article/article.service.ts#L16) | Unsupported or implicit key |
@@ -175,7 +175,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/mikro-orm/nestjs-realworld-example-app.git

@@ -6,8 +6,8 @@ The scan reported no problems. 180 of the 531 checks stayed open.
 |---|---|
 | Project | [Anpes99/Reddit-Clone-Backend](https://github.com/Anpes99/Reddit-Clone-Backend) |
 | Commit | [`f8801e6`](https://github.com/Anpes99/Reddit-Clone-Backend/tree/f8801e6ea580ce41b96b60091467dbc0858f9064) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 108 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 180 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 158 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 22 | It is added in a way that the source does not show completely. |
 | **Total** | **180** | |
 
 <details>
@@ -40,12 +41,12 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `BULLMQ-005` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | Cannot verify bullmq#Queue debounce |
-| 2 | `BULLMQ-006` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | Cannot verify bullmq#Queue failParentOnFailure, continueParentOnFailure, ignoreDependencyOnFailure |
-| 3 | `BULLMQ-007` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | Cannot verify bullmq#Queue priority |
-| 4 | `BULLMQ-008` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | Cannot verify bullmq#Queue repeat |
-| 5 | `BULLMQ-016` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | Cannot verify bullmq#Queue continueParentOnFailure, ignoreDependencyOnFailure |
-| 6 | `BULLMQ-017` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | Cannot verify bullmq#Queue ignoreDependencyOnFailure |
+| 1 | `BULLMQ-005` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | A condition decides whether bullmq#Queue runs |
+| 2 | `BULLMQ-006` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | A condition decides whether bullmq#Queue runs |
+| 3 | `BULLMQ-007` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | A condition decides whether bullmq#Queue runs |
+| 4 | `BULLMQ-008` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | A condition decides whether bullmq#Queue runs |
+| 5 | `BULLMQ-016` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | A condition decides whether bullmq#Queue runs |
+| 6 | `BULLMQ-017` | [controllers/posts.ts:96](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/posts.ts#L96) | A condition decides whether bullmq#Queue runs |
 | 7 | `CORS-002` | [app.ts:63](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/app.ts#L63) | Cannot verify cors#default origin |
 | 8 | `IOREDIS-009` | [utils/bullmq.ts:3](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/bullmq.ts#L3) | Cannot verify ioredis#Redis protocol |
 | 9 | `IOREDIS-009` | [utils/socketRedisAdapter.ts:6](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/socketRedisAdapter.ts#L6) | Cannot verify ioredis#Redis protocol |
@@ -66,32 +67,32 @@ The following table groups the open checks by the reason that Code Assist record
 | 24 | `JWT-002` | [tests/auth.test.ts:131](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/auth.test.ts#L131) | Unresolved argument of jsonwebtoken#default.sign |
 | 25 | `JWT-002` | [tests/logged-in-user.test.ts:90](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/logged-in-user.test.ts#L90) | Unresolved argument of jsonwebtoken#default.sign |
 | 26 | `JWT-003` | [controllers/auth.ts:183](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L183) | Unresolved argument of jsonwebtoken#default.verify |
-| 27 | `JWT-003` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Unresolved argument of jsonwebtoken#default.verify |
+| 27 | `JWT-003` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
 | 28 | `JWT-003` | [index.ts:27](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/index.ts#L27) | Unresolved argument of jsonwebtoken#default.verify |
 | 29 | `JWT-003` | [tests/auth.test.ts:303](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/auth.test.ts#L303) | Unresolved argument of jsonwebtoken#default.verify |
-| 30 | `JWT-003` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Unresolved argument of jsonwebtoken#default.verify |
-| 31 | `JWT-004` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Unresolved argument of jsonwebtoken#default.verify |
+| 30 | `JWT-003` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
+| 31 | `JWT-004` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
 | 32 | `JWT-004` | [index.ts:27](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/index.ts#L27) | Unresolved argument of jsonwebtoken#default.verify |
 | 33 | `JWT-004` | [tests/auth.test.ts:303](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/auth.test.ts#L303) | Unresolved argument of jsonwebtoken#default.verify |
-| 34 | `JWT-004` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Unresolved argument of jsonwebtoken#default.verify |
+| 34 | `JWT-004` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
 | 35 | `JWT-006` | [tests/logged-in-user.test.ts:90](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/logged-in-user.test.ts#L90) | Cannot verify jsonwebtoken#default.sign expiresInSeconds |
 | 36 | `JWT-007` | [tests/logged-in-user.test.ts:90](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/logged-in-user.test.ts#L90) | Cannot verify jsonwebtoken#default.sign expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds, headers |
 | 37 | `JWT-008` | [tests/logged-in-user.test.ts:90](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/logged-in-user.test.ts#L90) | Cannot verify jsonwebtoken#default.sign algorithm |
-| 38 | `JWT-009` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 39 | `JWT-009` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 40 | `JWT-010` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Cannot verify jsonwebtoken#default.verify nonce |
-| 41 | `JWT-010` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Cannot verify jsonwebtoken#default.verify nonce |
+| 38 | `JWT-009` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
+| 39 | `JWT-009` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
+| 40 | `JWT-010` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
+| 41 | `JWT-010` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
 | 42 | `JWT-011` | [tests/logged-in-user.test.ts:90](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/logged-in-user.test.ts#L90) | Cannot verify jsonwebtoken#default.sign noTimestamp |
 | 43 | `JWT-012` | [tests/logged-in-user.test.ts:90](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/logged-in-user.test.ts#L90) | Cannot verify jsonwebtoken#default.sign mutatePayload, allowInsecureKeySizes, allowInvalidAsymmetricKeyTypes |
-| 44 | `JWT-013` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 45 | `JWT-013` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 46 | `JWT-014` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 47 | `JWT-014` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
+| 44 | `JWT-013` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
+| 45 | `JWT-013` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
+| 46 | `JWT-014` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
+| 47 | `JWT-014` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
 | 48 | `JWT-015` | [tests/logged-in-user.test.ts:90](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/tests/logged-in-user.test.ts#L90) | Cannot verify jsonwebtoken#default.sign header |
-| 49 | `JWT-016` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 50 | `JWT-016` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 51 | `JWT-017` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 52 | `JWT-017` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
+| 49 | `JWT-016` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
+| 50 | `JWT-016` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
+| 51 | `JWT-017` | [controllers/auth.ts:297](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/auth.ts#L297) | A condition decides whether jsonwebtoken#default.verify runs |
+| 52 | `JWT-017` | [utils/middleware/middleware.ts:39](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/middleware/middleware.ts#L39) | A condition decides whether jsonwebtoken#default.verify runs |
 | 53 | `PINO-007` | [utils/logger.ts:3](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/utils/logger.ts#L3) | Cannot verify pino#default transport.targets |
 | 54 | `SEQUELIZE-002` | [controllers/search.ts:64](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/search.ts#L64) | Unresolved argument of sequelize#Sequelize |
 | 55 | `SEQUELIZE-002` | [controllers/search.ts:67](https://github.com/Anpes99/Reddit-Clone-Backend/blob/f8801e6ea580ce41b96b60091467dbc0858f9064/controllers/search.ts#L67) | Unresolved argument of sequelize#Sequelize |
@@ -369,7 +370,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Anpes99/Reddit-Clone-Backend.git

@@ -6,8 +6,8 @@ The scan reported no problems. 32 of the 750 checks stayed open.
 |---|---|
 | Project | [vasilistotskas/grooveshop-media-stream](https://github.com/vasilistotskas/grooveshop-media-stream), "Grooveshop Media Stream" |
 | Commit | [`50cf9c2`](https://github.com/vasilistotskas/grooveshop-media-stream/tree/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 236 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 2 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 28 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 4 | It is added in a way that the source does not show completely. |
 | **Total** | **32** | |
 
 <details>
@@ -46,7 +46,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `AWS-S3-004` | [src/MediaStream/Cache/services/rendition-store.service.ts:144](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L144) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Bucket |
 | 4 | `AWS-S3-004` | [src/MediaStream/Cache/services/rendition-store.service.ts:161](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L161) | Cannot verify @aws-sdk/client-s3#DeleteObjectCommand Bucket |
 | 5 | `AWS-S3-004` | [src/MediaStream/Cache/services/rendition-store.service.ts:181](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L181) | Cannot verify @aws-sdk/client-s3#ListObjectsV2Command Bucket |
-| 6 | `AWS-S3-004` | [src/MediaStream/Cache/services/rendition-store.service.ts:193](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L193) | Cannot verify @aws-sdk/client-s3#DeleteObjectsCommand Bucket |
+| 6 | `AWS-S3-004` | [src/MediaStream/Cache/services/rendition-store.service.ts:193](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L193) | A condition decides whether @aws-sdk/client-s3#DeleteObjectsCommand runs |
 | 7 | `AWS-S3-005` | [src/MediaStream/Cache/services/rendition-store.service.ts:104](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L104) | Cannot verify @aws-sdk/client-s3#GetObjectCommand Key |
 | 8 | `AWS-S3-005` | [src/MediaStream/Cache/services/rendition-store.service.ts:133](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L133) | Cannot verify @aws-sdk/client-s3#PutObjectCommand Key |
 | 9 | `AWS-S3-005` | [src/MediaStream/Cache/services/rendition-store.service.ts:144](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/Cache/services/rendition-store.service.ts#L144) | Cannot verify @aws-sdk/client-s3#HeadObjectCommand Key |
@@ -69,7 +69,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 26 | `NEST-AXIOS-003` | [src/MediaStream/HTTP/services/http-client.service.ts:109](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/HTTP/services/http-client.service.ts#L109) | Unresolved argument of @nestjs/axios#HttpService |
 | 27 | `NEST-TEST-001` | [src/test/Health/indicators/memory-health.indicator.spec.ts:16](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/test/Health/indicators/memory-health.indicator.spec.ts#L16) | Unresolved lookup lifetime |
 | 28 | `NEST-TEST-001` | [src/test/Health/indicators/memory-health.indicator.spec.ts:16](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/test/Health/indicators/memory-health.indicator.spec.ts#L16) | Unresolved lookup lifetime |
-| 29 | `RXJS-008` | [src/MediaStream/HTTP/services/http-client.service.ts:186](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/HTTP/services/http-client.service.ts#L186) | Unresolved argument of rxjs#throwError |
+| 29 | `RXJS-008` | [src/MediaStream/HTTP/services/http-client.service.ts:186](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/MediaStream/HTTP/services/http-client.service.ts#L186) | A condition decides whether rxjs#throwError runs |
 | 30 | `SUPERTEST-007` | [src/test/Module/integration/middleware-configuration.spec.ts:205](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/test/Module/integration/middleware-configuration.spec.ts#L205) | Unresolved argument of supertest#default |
 | 31 | `SUPERTEST-007` | [src/test/e2e/profile-photos.e2e-spec.ts:194](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/test/e2e/profile-photos.e2e-spec.ts#L194) | Unresolved argument of supertest#default |
 | 32 | `SUPERTEST-007` | [src/test/e2e/profile-photos.e2e-spec.ts:234](https://github.com/vasilistotskas/grooveshop-media-stream/blob/50cf9c2edb4e271b3d59b936477ccbfe5ce345c7/src/test/e2e/profile-photos.e2e-spec.ts#L234) | Unresolved argument of supertest#default |
@@ -177,7 +177,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/vasilistotskas/grooveshop-media-stream.git

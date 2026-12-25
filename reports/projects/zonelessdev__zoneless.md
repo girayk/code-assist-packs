@@ -6,8 +6,8 @@ The scan reported no problems. 243 of the 592 checks stayed open.
 |---|---|
 | Project | [zonelessdev/zoneless](https://github.com/zonelessdev/zoneless), "Your own open-source payments platform. Accept payments, manage subscriptions, and pay sellers globally in USDC from infrastructure you control." |
 | Commit | [`567c87d`](https://github.com/zonelessdev/zoneless/tree/567c87d73cd513cdf1eaca0138fb9f402a16c47d) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 946 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 243 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 234 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 9 | It is added in a way that the source does not show completely. |
 | **Total** | **243** | |
 
 <details>
@@ -43,15 +44,15 @@ The following table groups the open checks by the reason that Code Assist record
 | 1 | `JWT-002` | [apps/api/src/utils/Token.ts:8](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/utils/Token.ts#L8) | Unresolved argument of jsonwebtoken#sign |
 | 2 | `JWT-003` | [apps/api/src/utils/Token.ts:15](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/utils/Token.ts#L15) | Unresolved argument of jsonwebtoken#verify |
 | 3 | `JWT-004` | [apps/api/src/utils/Token.ts:15](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/utils/Token.ts#L15) | Unresolved argument of jsonwebtoken#verify |
-| 4 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:527](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L527) | Cannot verify mongoose#default.Schema background |
-| 5 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:537](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L537) | Cannot verify mongoose#default.Schema background |
-| 6 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:538](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L538) | Cannot verify mongoose#default.Schema background |
-| 7 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:542](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L542) | Cannot verify mongoose#default.Schema background |
-| 8 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:543](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L543) | Cannot verify mongoose#default.Schema background |
-| 9 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:547](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L547) | Cannot verify mongoose#default.Schema background |
-| 10 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:557](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L557) | Cannot verify mongoose#default.Schema background |
-| 11 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:562](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L562) | Cannot verify mongoose#default.Schema background |
-| 12 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:567](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L567) | Cannot verify mongoose#default.Schema background |
+| 4 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:527](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L527) | A condition decides whether mongoose#default.Schema runs |
+| 5 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:537](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L537) | A condition decides whether mongoose#default.Schema runs |
+| 6 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:538](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L538) | A condition decides whether mongoose#default.Schema runs |
+| 7 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:542](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L542) | A condition decides whether mongoose#default.Schema runs |
+| 8 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:543](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L543) | A condition decides whether mongoose#default.Schema runs |
+| 9 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:547](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L547) | A condition decides whether mongoose#default.Schema runs |
+| 10 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:557](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L557) | A condition decides whether mongoose#default.Schema runs |
+| 11 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:562](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L562) | A condition decides whether mongoose#default.Schema runs |
+| 12 | `MONGOOSE-010` | [apps/api/src/modules/Database.ts:567](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api/src/modules/Database.ts#L567) | A condition decides whether mongoose#default.Schema runs |
 | 13 | `STRIPE-002` | [apps/api-e2e/src/support/Conformance.ts:36](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api-e2e/src/support/Conformance.ts#L36) | Unresolved argument of stripe#default |
 | 14 | `STRIPE-002` | [apps/api-e2e/src/support/StripeClient.ts:7](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api-e2e/src/support/StripeClient.ts#L7) | Unresolved argument of stripe#default |
 | 15 | `STRIPE-015` | [apps/api-e2e/src/api/connected-account-header.spec.ts:93](https://github.com/zonelessdev/zoneless/blob/567c87d73cd513cdf1eaca0138fb9f402a16c47d/apps/api-e2e/src/api/connected-account-header.spec.ts#L93) | Unresolved argument of stripe#default |
@@ -377,7 +378,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/zonelessdev/zoneless.git

@@ -1,12 +1,12 @@
 # Cadenway/cadenway-service-kit
 
-The scan reported 4 warnings. Nobody has reviewed the warnings yet.
+The scan reported no problems. 131 of the 1,201 checks stayed open.
 
 | | |
 |---|---|
 | Project | [Cadenway/cadenway-service-kit](https://github.com/Cadenway/cadenway-service-kit), "Shared runtime packages for Cadenway NestJS services and gateways." |
 | Commit | [`d70bafa`](https://github.com/Cadenway/cadenway-service-kit/tree/d70bafa3387555666dec26be77dbac3c09e632a5) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
 | Test date | 2026-12-24 |
 | Source files | 310 JavaScript and TypeScript files, not counting type declarations |
 
@@ -16,9 +16,9 @@ Code Assist made 1,201 checks. A check is one rule applied to one place in the c
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 4 | Code Assist found that the code breaks the rule |
+| Failed | 0 | Code Assist found that the code breaks the rule |
 | Passed | 1,020 | The code follows the rule |
-| Open | 127 | The source does not show enough to decide, so nothing is reported |
+| Open | 131 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 50 | The rule does not concern this place or the installed version |
 | **Total** | **1,201** | |
 
@@ -26,39 +26,23 @@ An open check is not a pass. There may or may not be a problem at that place.
 
 Every check is listed in [Cadenway__cadenway-service-kit.csv](Cadenway__cadenway-service-kit.csv). Some rows look the same, because a rule can make several checks on one line, for example one per argument.
 
-## Findings
-
-### 1. Warning: `PG-006`, 4 places
-
-| | |
-|---|---|
-| Rule | `PG-006` ([source](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698)) |
-| Severity | Warning |
-| Library | `pg` 8.23.1 |
-| Review | Not reviewed |
-
-**Problem.** Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.
-
-**Fix.** Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object.
-
-**Locations.** Withheld, because this kind of warning can point to a security weakness. It does not prove one.
-
 ## Open checks
 
 The following table groups the open checks by the reason that Code Assist recorded. We did not test these reasons by hand.
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 126 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 115 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 15 | It is added in a way that the source does not show completely. |
 | The call cannot be followed | 1 | It is passed around, chosen at run time or written in a form that Code Assist does not follow. |
-| **Total** | **127** | |
+| **Total** | **131** | |
 
 <details>
-<summary>All 127 open checks</summary>
+<summary>All 131 open checks</summary>
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `DRIZZLE-010` | [packages/nest-common/src/database/transactions/transaction-database.ts:43](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/database/transactions/transaction-database.ts#L43) | Unresolved argument of drizzle-orm/node-postgres#drizzle |
+| 1 | `DRIZZLE-010` | [packages/nest-common/src/database/transactions/transaction-database.ts:43](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/database/transactions/transaction-database.ts#L43) | A condition decides whether drizzle-orm/node-postgres#drizzle runs |
 | 2 | `IOREDIS-009` | [packages/nest-common/src/health/checks/health-indicators.int-spec.ts:74](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/health/checks/health-indicators.int-spec.ts#L74) | Cannot verify ioredis#Redis protocol |
 | 3 | `IOREDIS-010` | [packages/nest-common/src/health/checks/health-indicators.int-spec.ts:74](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/health/checks/health-indicators.int-spec.ts#L74) | Cannot verify ioredis#Redis sentinels |
 | 4 | `IOREDIS-016` | [packages/nest-common/src/health/checks/health-indicators.int-spec.ts:74](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/health/checks/health-indicators.int-spec.ts#L74) | Cannot verify ioredis#Redis retryStrategy |
@@ -107,84 +91,88 @@ The following table groups the open checks by the reason that Code Assist record
 | 47 | `PG-006` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:284](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L284) | Unresolved argument of pg#Client |
 | 48 | `PG-006` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:659](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L659) | Unresolved argument of pg#Client |
 | 49 | `PG-006` | [packages/nest-jobs/src/testing/jobs-database.ts:151](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L151) | Unresolved argument of pg#Client |
-| 50 | `PG-006` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
-| 51 | `PG-007` | [packages/nest-jobs/src/provisioning/schema/runtime-grants.ts:42](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/provisioning/schema/runtime-grants.ts#L42) | Unresolved argument of pg#escapeIdentifier |
-| 52 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L115) | Cannot verify pg#default.Pool text |
-| 53 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L135) | Cannot verify pg#default.Pool text |
-| 54 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L138) | Cannot verify pg#default.Pool text |
-| 55 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:140](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L140) | Cannot verify pg#default.Pool text |
-| 56 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:252](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L252) | Cannot verify pg#Client text |
-| 57 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:254](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L254) | Cannot verify pg#Client text |
-| 58 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:284](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L284) | Cannot verify pg#Client text |
-| 59 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:659](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L659) | Cannot verify pg#Client text |
-| 60 | `PG-008` | [packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts:286](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts#L286) | Cannot verify pg#Client text |
-| 61 | `PG-008` | [packages/nest-jobs/src/testing/jobs-database.ts:151](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L151) | Cannot verify pg#Client text |
-| 62 | `PG-008` | [packages/nest-jobs/src/testing/jobs-database.ts:243](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L243) | Cannot verify pg#Client text |
-| 63 | `PG-008` | [packages/nest-jobs/src/testing/jobs-database.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L247) | Cannot verify pg#Client text |
-| 64 | `PG-008` | [packages/nest-messaging/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L115) | Cannot verify pg#default.Pool text |
-| 65 | `PG-008` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Cannot verify pg#default.Pool text |
-| 66 | `PG-008` | [packages/nest-messaging/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L138) | Cannot verify pg#default.Pool text |
-| 67 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L115) | Unresolved argument of pg#default.Pool |
-| 68 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
-| 69 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L138) | Unresolved argument of pg#default.Pool |
-| 70 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:140](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L140) | Unresolved argument of pg#default.Pool |
-| 71 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:252](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L252) | Unresolved argument of pg#Client |
-| 72 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:254](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L254) | Unresolved argument of pg#Client |
-| 73 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:284](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L284) | Unresolved condition argument of pg#Client |
-| 74 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:659](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L659) | Unresolved condition argument of pg#Client |
-| 75 | `PG-010` | [packages/nest-jobs/src/testing/jobs-database.ts:151](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L151) | Unresolved condition argument of pg#Client |
-| 76 | `PG-010` | [packages/nest-jobs/src/testing/jobs-database.ts:243](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L243) | Unresolved condition argument of pg#Client |
-| 77 | `PG-010` | [packages/nest-jobs/src/testing/jobs-database.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L247) | Unresolved condition argument of pg#Client |
-| 78 | `PG-010` | [packages/nest-messaging/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L115) | Unresolved condition argument of pg#default.Pool |
-| 79 | `PG-010` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Unresolved condition argument of pg#default.Pool |
-| 80 | `PG-010` | [packages/nest-messaging/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L138) | Unresolved condition argument of pg#default.Pool |
-| 81 | `PG-011` | [packages/nest-jobs/src/provisioning/provision-jobs.ts:171](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/provisioning/provision-jobs.ts#L171) | Cannot verify pg#Client sslnegotiation |
-| 82 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:104](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L104) | Cannot verify pg#Client sslnegotiation |
-| 83 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:177](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L177) | Cannot verify pg#Client sslnegotiation |
-| 84 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L247) | Cannot verify pg#Client sslnegotiation |
-| 85 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:248](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L248) | Cannot verify pg#Client sslnegotiation |
-| 86 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:67](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L67) | Cannot verify pg#Client sslnegotiation |
-| 87 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:204](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L204) | Cannot verify pg#Client sslnegotiation |
-| 88 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:386](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L386) | Cannot verify pg#Client sslnegotiation |
-| 89 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:455](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L455) | Cannot verify pg#Client sslnegotiation |
-| 90 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:550](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L550) | Cannot verify pg#Client sslnegotiation |
-| 91 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:640](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L640) | Cannot verify pg#Client sslnegotiation |
-| 92 | `PG-011` | [packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts:268](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts#L268) | Cannot verify pg#Client sslnegotiation |
-| 93 | `PG-011` | [packages/nest-jobs/src/testing/jobs-database.ts:148](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L148) | Cannot verify pg#Client sslnegotiation |
-| 94 | `PG-011` | [packages/nest-jobs/src/testing/jobs-database.ts:241](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L241) | Cannot verify pg#Client sslnegotiation |
-| 95 | `PG-014` | [packages/nest-jobs/src/provisioning/provision-jobs.ts:171](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/provisioning/provision-jobs.ts#L171) | Cannot verify pg#Client ssl |
-| 96 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:104](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L104) | Cannot verify pg#Client ssl |
-| 97 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:177](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L177) | Cannot verify pg#Client ssl |
-| 98 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L247) | Cannot verify pg#Client ssl |
-| 99 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:248](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L248) | Cannot verify pg#Client ssl |
-| 100 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:67](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L67) | Cannot verify pg#Client ssl |
-| 101 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:204](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L204) | Cannot verify pg#Client ssl |
-| 102 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:386](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L386) | Cannot verify pg#Client ssl |
-| 103 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:455](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L455) | Cannot verify pg#Client ssl |
-| 104 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:550](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L550) | Cannot verify pg#Client ssl |
-| 105 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:640](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L640) | Cannot verify pg#Client ssl |
-| 106 | `PG-014` | [packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts:268](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts#L268) | Cannot verify pg#Client ssl |
-| 107 | `PG-014` | [packages/nest-jobs/src/testing/jobs-database.ts:148](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L148) | Cannot verify pg#Client ssl |
-| 108 | `PG-014` | [packages/nest-jobs/src/testing/jobs-database.ts:241](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L241) | Cannot verify pg#Client ssl |
-| 109 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L115) | Unresolved argument of pg#default.Pool |
-| 110 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
-| 111 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L138) | Unresolved argument of pg#default.Pool |
-| 112 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:140](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L140) | Unresolved argument of pg#default.Pool |
-| 113 | `PG-019` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
-| 114 | `PINO-001` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | Cannot verify pino#default prettyPrint |
-| 115 | `PINO-001` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | Cannot verify pino#default prettyPrint |
-| 116 | `PINO-002` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | Cannot verify pino#default customLevels |
-| 117 | `PINO-002` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | Cannot verify pino#default customLevels |
-| 118 | `PINO-003` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | Cannot verify pino#default transport |
-| 119 | `PINO-003` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | Cannot verify pino#default transport |
-| 120 | `PINO-007` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | Cannot verify pino#default transport.targets |
-| 121 | `PINO-007` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | Cannot verify pino#default transport.targets |
-| 122 | `PINO-009` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | Cannot verify pino#default mixin |
-| 123 | `PINO-009` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | Cannot verify pino#default mixin |
-| 124 | `PINO-010` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | Cannot verify pino#default levelComparison |
-| 125 | `PINO-010` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | Cannot verify pino#default levelComparison |
-| 126 | `PINO-011` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | Cannot verify pino#default redact.paths |
-| 127 | `PINO-011` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | Cannot verify pino#default redact.paths |
+| 50 | `PG-006` | [packages/nest-jobs/src/testing/jobs-database.ts:243](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L243) | Unresolved argument of pg#Client |
+| 51 | `PG-006` | [packages/nest-jobs/src/testing/jobs-database.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L247) | Unresolved argument of pg#Client |
+| 52 | `PG-006` | [packages/nest-messaging/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L115) | Unresolved argument of pg#default.Pool |
+| 53 | `PG-006` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
+| 54 | `PG-006` | [packages/nest-messaging/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L138) | Unresolved argument of pg#default.Pool |
+| 55 | `PG-007` | [packages/nest-jobs/src/provisioning/schema/runtime-grants.ts:42](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/provisioning/schema/runtime-grants.ts#L42) | Unresolved argument of pg#escapeIdentifier |
+| 56 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L115) | Cannot verify pg#default.Pool text |
+| 57 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L135) | Cannot verify pg#default.Pool text |
+| 58 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L138) | Cannot verify pg#default.Pool text |
+| 59 | `PG-008` | [packages/nest-common/src/testing/postgres.ts:140](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L140) | Cannot verify pg#default.Pool text |
+| 60 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:252](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L252) | Cannot verify pg#Client text |
+| 61 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:254](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L254) | Cannot verify pg#Client text |
+| 62 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:284](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L284) | Cannot verify pg#Client text |
+| 63 | `PG-008` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:659](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L659) | Cannot verify pg#Client text |
+| 64 | `PG-008` | [packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts:286](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts#L286) | Cannot verify pg#Client text |
+| 65 | `PG-008` | [packages/nest-jobs/src/testing/jobs-database.ts:151](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L151) | Cannot verify pg#Client text |
+| 66 | `PG-008` | [packages/nest-jobs/src/testing/jobs-database.ts:243](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L243) | Cannot verify pg#Client text |
+| 67 | `PG-008` | [packages/nest-jobs/src/testing/jobs-database.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L247) | Cannot verify pg#Client text |
+| 68 | `PG-008` | [packages/nest-messaging/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L115) | Cannot verify pg#default.Pool text |
+| 69 | `PG-008` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Cannot verify pg#default.Pool text |
+| 70 | `PG-008` | [packages/nest-messaging/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L138) | Cannot verify pg#default.Pool text |
+| 71 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L115) | Unresolved argument of pg#default.Pool |
+| 72 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
+| 73 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L138) | Unresolved argument of pg#default.Pool |
+| 74 | `PG-010` | [packages/nest-common/src/testing/postgres.ts:140](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L140) | Unresolved argument of pg#default.Pool |
+| 75 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:252](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L252) | Unresolved argument of pg#Client |
+| 76 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:254](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L254) | Unresolved argument of pg#Client |
+| 77 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:284](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L284) | Unresolved condition argument of pg#Client |
+| 78 | `PG-010` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:659](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L659) | Unresolved condition argument of pg#Client |
+| 79 | `PG-010` | [packages/nest-jobs/src/testing/jobs-database.ts:151](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L151) | Unresolved condition argument of pg#Client |
+| 80 | `PG-010` | [packages/nest-jobs/src/testing/jobs-database.ts:243](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L243) | Unresolved condition argument of pg#Client |
+| 81 | `PG-010` | [packages/nest-jobs/src/testing/jobs-database.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L247) | Unresolved condition argument of pg#Client |
+| 82 | `PG-010` | [packages/nest-messaging/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L115) | Unresolved condition argument of pg#default.Pool |
+| 83 | `PG-010` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Unresolved condition argument of pg#default.Pool |
+| 84 | `PG-010` | [packages/nest-messaging/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L138) | Unresolved condition argument of pg#default.Pool |
+| 85 | `PG-011` | [packages/nest-jobs/src/provisioning/provision-jobs.ts:171](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/provisioning/provision-jobs.ts#L171) | Cannot verify pg#Client sslnegotiation |
+| 86 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:104](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L104) | Cannot verify pg#Client sslnegotiation |
+| 87 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:177](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L177) | Cannot verify pg#Client sslnegotiation |
+| 88 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L247) | Cannot verify pg#Client sslnegotiation |
+| 89 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:248](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L248) | Cannot verify pg#Client sslnegotiation |
+| 90 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:67](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L67) | Cannot verify pg#Client sslnegotiation |
+| 91 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:204](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L204) | Cannot verify pg#Client sslnegotiation |
+| 92 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:386](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L386) | Cannot verify pg#Client sslnegotiation |
+| 93 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:455](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L455) | Cannot verify pg#Client sslnegotiation |
+| 94 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:550](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L550) | Cannot verify pg#Client sslnegotiation |
+| 95 | `PG-011` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:640](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L640) | Cannot verify pg#Client sslnegotiation |
+| 96 | `PG-011` | [packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts:268](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts#L268) | Cannot verify pg#Client sslnegotiation |
+| 97 | `PG-011` | [packages/nest-jobs/src/testing/jobs-database.ts:148](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L148) | Cannot verify pg#Client sslnegotiation |
+| 98 | `PG-011` | [packages/nest-jobs/src/testing/jobs-database.ts:241](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L241) | Cannot verify pg#Client sslnegotiation |
+| 99 | `PG-014` | [packages/nest-jobs/src/provisioning/provision-jobs.ts:171](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/provisioning/provision-jobs.ts#L171) | Cannot verify pg#Client ssl |
+| 100 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:104](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L104) | Cannot verify pg#Client ssl |
+| 101 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:177](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L177) | Cannot verify pg#Client ssl |
+| 102 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:247](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L247) | Cannot verify pg#Client ssl |
+| 103 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts:248](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs-runtime.module.int-spec.ts#L248) | Cannot verify pg#Client ssl |
+| 104 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:67](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L67) | Cannot verify pg#Client ssl |
+| 105 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:204](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L204) | Cannot verify pg#Client ssl |
+| 106 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:386](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L386) | Cannot verify pg#Client ssl |
+| 107 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:455](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L455) | Cannot verify pg#Client ssl |
+| 108 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:550](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L550) | Cannot verify pg#Client ssl |
+| 109 | `PG-014` | [packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts:640](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/nest/jobs.module.int-spec.ts#L640) | Cannot verify pg#Client ssl |
+| 110 | `PG-014` | [packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts:268](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/runtime/postgres/jobs-startup-checks.ts#L268) | Cannot verify pg#Client ssl |
+| 111 | `PG-014` | [packages/nest-jobs/src/testing/jobs-database.ts:148](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L148) | Cannot verify pg#Client ssl |
+| 112 | `PG-014` | [packages/nest-jobs/src/testing/jobs-database.ts:241](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-jobs/src/testing/jobs-database.ts#L241) | Cannot verify pg#Client ssl |
+| 113 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:115](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L115) | Unresolved argument of pg#default.Pool |
+| 114 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
+| 115 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:138](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L138) | Unresolved argument of pg#default.Pool |
+| 116 | `PG-019` | [packages/nest-common/src/testing/postgres.ts:140](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/testing/postgres.ts#L140) | Unresolved argument of pg#default.Pool |
+| 117 | `PG-019` | [packages/nest-messaging/src/testing/postgres.ts:135](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-messaging/src/testing/postgres.ts#L135) | Unresolved argument of pg#default.Pool |
+| 118 | `PINO-001` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | A condition decides whether pino#default runs |
+| 119 | `PINO-001` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | A condition decides whether pino#default runs |
+| 120 | `PINO-002` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | A condition decides whether pino#default runs |
+| 121 | `PINO-002` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | A condition decides whether pino#default runs |
+| 122 | `PINO-003` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | A condition decides whether pino#default runs |
+| 123 | `PINO-003` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | A condition decides whether pino#default runs |
+| 124 | `PINO-007` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | A condition decides whether pino#default runs |
+| 125 | `PINO-007` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | A condition decides whether pino#default runs |
+| 126 | `PINO-009` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | A condition decides whether pino#default runs |
+| 127 | `PINO-009` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | A condition decides whether pino#default runs |
+| 128 | `PINO-010` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | A condition decides whether pino#default runs |
+| 129 | `PINO-010` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | A condition decides whether pino#default runs |
+| 130 | `PINO-011` | [packages/nest-common/src/logging/logging.module.ts:372](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L372) | A condition decides whether pino#default runs |
+| 131 | `PINO-011` | [packages/nest-common/src/logging/logging.module.ts:373](https://github.com/Cadenway/cadenway-service-kit/blob/d70bafa3387555666dec26be77dbac3c09e632a5/packages/nest-common/src/logging/logging.module.ts#L373) | A condition decides whether pino#default runs |
 
 </details>
 
@@ -195,7 +183,7 @@ The following table lists the libraries in this project that have a rule pack.
 | Library | Installed | Failed | Passed | Open | Not applicable |
 |---|---|---:|---:|---:|---:|
 | `supertest` | 7.3.2 | 0 | 562 | 0 | 0 |
-| `pg` | 8.23.1 | 4 | 287 | 90 | 45 |
+| `pg` | 8.23.1 | 0 | 287 | 94 | 45 |
 | `zod` | 4.6.7 | 0 | 98 | 0 | 0 |
 | `jose` | 6.2.17 | 0 | 17 | 3 | 4 |
 | `@nestjs/core` | 12.4.2 | 0 | 4 | 14 | 0 |
@@ -208,7 +196,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `vite` | 8.3.7 | 0 | 1 | 0 | 0 |
 | `vitest` | 5.1.0 | 0 | 1 | 0 | 0 |
 | `@nestjs/terminus` | 12.1.0 | 0 | 0 | 0 | 0 |
-| **Total** | | **4** | **1,020** | **127** | **50** |
+| **Total** | | **0** | **1,020** | **131** | **50** |
 
 <details>
 <summary>Results by rule (70 rules)</summary>
@@ -241,7 +229,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`PG-002`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483) | 0 | 5 | 4 | 0 |
 | [`PG-004`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 32 | 7 | 0 |
 | [`PG-005`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446) | 0 | 5 | 4 | 0 |
-| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 4 | 34 | 10 | 0 |
+| [`PG-006`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 34 | 14 | 0 |
 | [`PG-007`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181) | 0 | 0 | 1 | 0 |
 | [`PG-008`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155) | 0 | 0 | 15 | 33 |
 | [`PG-009`](https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698) | 0 | 48 | 0 | 0 |
@@ -302,7 +290,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Cadenway/cadenway-service-kit.git

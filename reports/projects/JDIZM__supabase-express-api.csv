@@ -27,6 +27,8 @@ drizzle-orm,DRIZZLE-007,Passed,src/handlers/workspaces/workspaces.handlers.ts,35
 drizzle-orm,DRIZZLE-007,Passed,src/handlers/workspaces/workspaces.handlers.ts,219,
 drizzle-orm,DRIZZLE-007,Passed,src/handlers/workspaces/workspaces.handlers.ts,263,
 drizzle-orm,DRIZZLE-007,Passed,src/services/db/seeds/accounts.ts,251,
+drizzle-orm,DRIZZLE-008,Passed,src/app.test.ts,29,
+drizzle-orm,DRIZZLE-008,Passed,src/app.test.ts,33,
 drizzle-orm,DRIZZLE-010,Passed,src/schema.migration-0008.test.ts,52,
 drizzle-orm,DRIZZLE-010,Passed,src/schema.migration-0008.test.ts,59,
 drizzle-orm,DRIZZLE-010,Passed,src/services/db/drizzle.ts,36,
@@ -76,7 +78,6 @@ drizzle-orm,DRIZZLE-012,Passed,src/middleware/checkAccountStatus.ts,18,
 drizzle-orm,DRIZZLE-012,Passed,src/middleware/isAuthorized.ts,118,
 drizzle-orm,DRIZZLE-012,Passed,src/middleware/isAuthorized.ts,118,
 drizzle-orm,DRIZZLE-012,Passed,src/middleware/isAuthorized.ts,118,
-drizzle-orm,DRIZZLE-019,Passed,src/handlers/workspaces/workspaces.handlers.ts,187,
 drizzle-orm,DRIZZLE-025,Passed,src/handlers/workspaces/workspaces.handlers.ts,77,
 express,EXPRESS-002,Passed,package.json,1,
 express,EXPRESS-005,Passed,src/app.ts,26,
@@ -132,6 +133,8 @@ pg,PG-004,Open,src/test-support/real-app.ts,156,Unresolved condition argument of
 pg,PG-004,Open,src/test-support/real-app.ts,162,Unresolved condition argument of pg#default.Client
 pg,PG-005,Passed,src/services/db/drizzle.ts,26,
 pg,PG-006,Passed,src/services/db/drizzle.ts,26,
+pg,PG-006,Open,src/test-support/real-app.ts,156,Unresolved argument of pg#default.Client
+pg,PG-006,Open,src/test-support/real-app.ts,162,Unresolved argument of pg#default.Client
 pg,PG-008,Not applicable,src/services/db/drizzle.ts,26,
 pg,PG-008,Open,src/test-support/real-app.ts,156,Cannot verify pg#default.Client text
 pg,PG-008,Open,src/test-support/real-app.ts,162,Cannot verify pg#default.Client text
@@ -165,7 +168,7 @@ pino,PINO-009,Not applicable,src/helpers/logger.ts,3,
 pino,PINO-010,Passed,src/helpers/logger.ts,3,
 pino,PINO-011,Passed,src/helpers/logger.ts,3,
 @sentry/node,SENTRY-NODE-001,Passed,package.json,1,
-@sentry/node,SENTRY-NODE-007,Open,src/services/sentry.ts,9,"Cannot verify @sentry/node#init sendDefaultPii, skipOpenTelemetrySetup, enableLogs, enableMetrics"
+@sentry/node,SENTRY-NODE-007,Open,src/services/sentry.ts,9,A condition decides whether @sentry/node#init runs
 @supabase/supabase-js,SUPABASE-001,Passed,package.json,1,
 @supabase/supabase-js,SUPABASE-002,Open,scripts/token-test.ts,38,Unresolved argument of @supabase/supabase-js#createClient
 @supabase/supabase-js,SUPABASE-002,Open,src/services/supabase.ts,10,Unresolved argument of @supabase/supabase-js#createClient
@@ -1276,12 +1279,12 @@ zod,ZOD-031,Passed,src/docs/openapi-schemas.ts,296,
 zod,ZOD-031,Passed,src/docs/openapi.ts,190,
 zod,ZOD-031,Passed,src/docs/openapi.ts,363,
 zod,ZOD-056,Passed,src/config.ts,36,
-zod,ZOD-056,Open,src/config.ts,41,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/config.ts,41,A condition decides whether zod#z.string runs
 zod,ZOD-056,Passed,src/config.ts,61,
 zod,ZOD-056,Passed,src/config.ts,64,
 zod,ZOD-056,Passed,src/config.ts,71,
 zod,ZOD-056,Passed,src/config.ts,73,
-zod,ZOD-056,Open,src/config.ts,76,"Cannot verify zod#z.string errorMap, invalid_type_error, required_error"
+zod,ZOD-056,Open,src/config.ts,76,A condition decides whether zod#z.string runs
 zod,ZOD-056,Passed,src/config.ts,78,
 zod,ZOD-056,Passed,src/config.ts,81,
 zod,ZOD-056,Passed,src/config.ts,121,
@@ -1340,7 +1343,3 @@ zod,ZOD-056,Passed,src/request-schemas.ts,96,
 zod,ZOD-056,Passed,src/request-schemas.ts,102,
 zod,ZOD-056,Passed,src/request-schemas.ts,153,
 zod,ZOD-056,Passed,src/request-schemas.ts,154,
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-drizzle-orm,DRIZZLE-008,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld
-pg,PG-006,Failed,,,location withheld

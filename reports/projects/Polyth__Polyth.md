@@ -6,8 +6,8 @@ The scan reported no problems. 146 of the 3,669 checks stayed open.
 |---|---|
 | Project | [Polyth/Polyth](https://github.com/Polyth/Polyth) |
 | Commit | [`4f36f03`](https://github.com/Polyth/Polyth/tree/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 6,557 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 146 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A value cannot be read with certainty | 94 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 52 | It is added in a way that the source does not show completely. |
 | **Total** | **146** | |
 
 <details>
@@ -40,60 +41,60 @@ The following table groups the open checks by the reason that Code Assist record
 
 | # | Rule | Location | Recorded reason |
 |---:|---|---|---|
-| 1 | `REACT-001` | [packages/agents/widgets/index.tsx:26](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L26) | Unresolved argument of react#createElement |
-| 2 | `REACT-001` | [packages/agents/widgets/index.tsx:76](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L76) | Unresolved argument of react#createElement |
-| 3 | `REACT-001` | [packages/agents/widgets/index.tsx:92](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L92) | Unresolved argument of react#createElement |
-| 4 | `REACT-001` | [packages/agents/widgets/index.tsx:106](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L106) | Unresolved argument of react#createElement |
-| 5 | `REACT-001` | [packages/custom-action/widgets/ChatTarget.tsx:44](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-action/widgets/ChatTarget.tsx#L44) | Unresolved argument of react#createElement |
-| 6 | `REACT-001` | [packages/custom-action/widgets/railLaunchers.tsx:55](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-action/widgets/railLaunchers.tsx#L55) | Unresolved argument of react#createElement |
-| 7 | `REACT-001` | [packages/custom-action/widgets/railLaunchers.tsx:118](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-action/widgets/railLaunchers.tsx#L118) | Unresolved argument of react#createElement |
-| 8 | `REACT-001` | [packages/custom-titles/widgets/index.tsx:67](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-titles/widgets/index.tsx#L67) | Unresolved argument of react#createElement |
-| 9 | `REACT-001` | [packages/custom-titles/widgets/index.tsx:80](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-titles/widgets/index.tsx#L80) | Unresolved argument of react#createElement |
-| 10 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:49](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L49) | Unresolved argument of react#createElement |
-| 11 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:50](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L50) | Unresolved argument of react#createElement |
-| 12 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:51](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L51) | Unresolved argument of react#createElement |
-| 13 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:52](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L52) | Unresolved argument of react#createElement |
-| 14 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:53](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L53) | Unresolved argument of react#createElement |
-| 15 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:57](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L57) | Unresolved argument of react#createElement |
-| 16 | `REACT-001` | [packages/git/widgets/index.tsx:124](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L124) | Unresolved argument of react#createElement |
-| 17 | `REACT-001` | [packages/git/widgets/index.tsx:132](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L132) | Unresolved argument of react#createElement |
-| 18 | `REACT-001` | [packages/git/widgets/index.tsx:145](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L145) | Unresolved argument of react#createElement |
-| 19 | `REACT-001` | [packages/git/widgets/index.tsx:158](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L158) | Unresolved argument of react#createElement |
-| 20 | `REACT-001` | [packages/git/widgets/index.tsx:173](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L173) | Unresolved argument of react#createElement |
-| 21 | `REACT-001` | [packages/git/widgets/index.tsx:182](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L182) | Unresolved argument of react#createElement |
-| 22 | `REACT-001` | [packages/github/widgets/index.tsx:109](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/github/widgets/index.tsx#L109) | Unresolved argument of react#createElement |
-| 23 | `REACT-001` | [packages/goals/widgets/index.tsx:89](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/goals/widgets/index.tsx#L89) | Unresolved argument of react#createElement |
-| 24 | `REACT-001` | [packages/monitoring/test/view.test.ts:79](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/monitoring/test/view.test.ts#L79) | Unresolved argument of react#createElement |
-| 25 | `REACT-001` | [packages/permissions/widgets/index.tsx:169](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L169) | Unresolved argument of react#createElement |
-| 26 | `REACT-001` | [packages/permissions/widgets/index.tsx:180](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L180) | Unresolved argument of react#createElement |
-| 27 | `REACT-001` | [packages/permissions/widgets/index.tsx:201](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L201) | Unresolved argument of react#createElement |
-| 28 | `REACT-001` | [packages/permissions/widgets/index.tsx:203](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L203) | Unresolved argument of react#createElement |
-| 29 | `REACT-001` | [packages/permissions/widgets/index.tsx:210](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L210) | Unresolved argument of react#createElement |
-| 30 | `REACT-001` | [packages/permissions/widgets/index.tsx:267](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L267) | Unresolved argument of react#createElement |
-| 31 | `REACT-001` | [packages/personal-coach/test/coachPageKit.ts:39](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/personal-coach/test/coachPageKit.ts#L39) | Unresolved argument of react#createElement |
-| 32 | `REACT-001` | [packages/personal-coach/widgets/main.tsx:287](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/personal-coach/widgets/main.tsx#L287) | Unresolved argument of react#createElement |
-| 33 | `REACT-001` | [packages/predictive-input/widgets/index.tsx:9](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/predictive-input/widgets/index.tsx#L9) | Unresolved argument of react#createElement |
-| 34 | `REACT-001` | [packages/recap/widgets/index.tsx:28](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L28) | Unresolved argument of react#createElement |
-| 35 | `REACT-001` | [packages/recap/widgets/index.tsx:38](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L38) | Unresolved argument of react#createElement |
-| 36 | `REACT-001` | [packages/recap/widgets/index.tsx:49](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L49) | Unresolved argument of react#createElement |
-| 37 | `REACT-001` | [packages/recap/widgets/index.tsx:57](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L57) | Unresolved argument of react#createElement |
-| 38 | `REACT-001` | [packages/recap/widgets/index.tsx:79](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L79) | Unresolved argument of react#createElement |
-| 39 | `REACT-001` | [packages/session-folders/widgets/index.tsx:36](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L36) | Unresolved argument of react#createElement |
-| 40 | `REACT-001` | [packages/session-folders/widgets/index.tsx:45](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L45) | Unresolved argument of react#createElement |
-| 41 | `REACT-001` | [packages/session-folders/widgets/index.tsx:60](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L60) | Unresolved argument of react#createElement |
-| 42 | `REACT-001` | [packages/session-folders/widgets/index.tsx:73](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L73) | Unresolved argument of react#createElement |
-| 43 | `REACT-001` | [packages/session-markers/widgets/index.tsx:24](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L24) | Unresolved argument of react#createElement |
-| 44 | `REACT-001` | [packages/session-markers/widgets/index.tsx:32](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L32) | Unresolved argument of react#createElement |
-| 45 | `REACT-001` | [packages/session-markers/widgets/index.tsx:41](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L41) | Unresolved argument of react#createElement |
-| 46 | `REACT-001` | [packages/session-markers/widgets/index.tsx:49](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L49) | Unresolved argument of react#createElement |
+| 1 | `REACT-001` | [packages/agents/widgets/index.tsx:26](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L26) | A condition decides whether react#createElement runs |
+| 2 | `REACT-001` | [packages/agents/widgets/index.tsx:76](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L76) | A condition decides whether react#createElement runs |
+| 3 | `REACT-001` | [packages/agents/widgets/index.tsx:92](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L92) | A condition decides whether react#createElement runs |
+| 4 | `REACT-001` | [packages/agents/widgets/index.tsx:106](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/index.tsx#L106) | A condition decides whether react#createElement runs |
+| 5 | `REACT-001` | [packages/custom-action/widgets/ChatTarget.tsx:44](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-action/widgets/ChatTarget.tsx#L44) | A condition decides whether react#createElement runs |
+| 6 | `REACT-001` | [packages/custom-action/widgets/railLaunchers.tsx:55](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-action/widgets/railLaunchers.tsx#L55) | A condition decides whether react#createElement runs |
+| 7 | `REACT-001` | [packages/custom-action/widgets/railLaunchers.tsx:118](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-action/widgets/railLaunchers.tsx#L118) | A condition decides whether react#createElement runs |
+| 8 | `REACT-001` | [packages/custom-titles/widgets/index.tsx:67](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-titles/widgets/index.tsx#L67) | A condition decides whether react#createElement runs |
+| 9 | `REACT-001` | [packages/custom-titles/widgets/index.tsx:80](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/custom-titles/widgets/index.tsx#L80) | A condition decides whether react#createElement runs |
+| 10 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:49](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L49) | A condition decides whether react#createElement runs |
+| 11 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:50](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L50) | A condition decides whether react#createElement runs |
+| 12 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:51](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L51) | A condition decides whether react#createElement runs |
+| 13 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:52](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L52) | A condition decides whether react#createElement runs |
+| 14 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:53](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L53) | A condition decides whether react#createElement runs |
+| 15 | `REACT-001` | [packages/device-debug/widgets/DeviceDiagnosticsPage.ts:57](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/device-debug/widgets/DeviceDiagnosticsPage.ts#L57) | A condition decides whether react#createElement runs |
+| 16 | `REACT-001` | [packages/git/widgets/index.tsx:124](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L124) | A condition decides whether react#createElement runs |
+| 17 | `REACT-001` | [packages/git/widgets/index.tsx:132](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L132) | A condition decides whether react#createElement runs |
+| 18 | `REACT-001` | [packages/git/widgets/index.tsx:145](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L145) | A condition decides whether react#createElement runs |
+| 19 | `REACT-001` | [packages/git/widgets/index.tsx:158](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L158) | A condition decides whether react#createElement runs |
+| 20 | `REACT-001` | [packages/git/widgets/index.tsx:173](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L173) | A condition decides whether react#createElement runs |
+| 21 | `REACT-001` | [packages/git/widgets/index.tsx:182](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/index.tsx#L182) | A condition decides whether react#createElement runs |
+| 22 | `REACT-001` | [packages/github/widgets/index.tsx:109](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/github/widgets/index.tsx#L109) | A condition decides whether react#createElement runs |
+| 23 | `REACT-001` | [packages/goals/widgets/index.tsx:89](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/goals/widgets/index.tsx#L89) | A condition decides whether react#createElement runs |
+| 24 | `REACT-001` | [packages/monitoring/test/view.test.ts:79](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/monitoring/test/view.test.ts#L79) | A condition decides whether react#createElement runs |
+| 25 | `REACT-001` | [packages/permissions/widgets/index.tsx:169](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L169) | A condition decides whether react#createElement runs |
+| 26 | `REACT-001` | [packages/permissions/widgets/index.tsx:180](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L180) | A condition decides whether react#createElement runs |
+| 27 | `REACT-001` | [packages/permissions/widgets/index.tsx:201](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L201) | A condition decides whether react#createElement runs |
+| 28 | `REACT-001` | [packages/permissions/widgets/index.tsx:203](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L203) | A condition decides whether react#createElement runs |
+| 29 | `REACT-001` | [packages/permissions/widgets/index.tsx:210](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L210) | A condition decides whether react#createElement runs |
+| 30 | `REACT-001` | [packages/permissions/widgets/index.tsx:267](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/permissions/widgets/index.tsx#L267) | A condition decides whether react#createElement runs |
+| 31 | `REACT-001` | [packages/personal-coach/test/coachPageKit.ts:39](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/personal-coach/test/coachPageKit.ts#L39) | A condition decides whether react#createElement runs |
+| 32 | `REACT-001` | [packages/personal-coach/widgets/main.tsx:287](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/personal-coach/widgets/main.tsx#L287) | A condition decides whether react#createElement runs |
+| 33 | `REACT-001` | [packages/predictive-input/widgets/index.tsx:9](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/predictive-input/widgets/index.tsx#L9) | A condition decides whether react#createElement runs |
+| 34 | `REACT-001` | [packages/recap/widgets/index.tsx:28](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L28) | A condition decides whether react#createElement runs |
+| 35 | `REACT-001` | [packages/recap/widgets/index.tsx:38](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L38) | A condition decides whether react#createElement runs |
+| 36 | `REACT-001` | [packages/recap/widgets/index.tsx:49](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L49) | A condition decides whether react#createElement runs |
+| 37 | `REACT-001` | [packages/recap/widgets/index.tsx:57](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L57) | A condition decides whether react#createElement runs |
+| 38 | `REACT-001` | [packages/recap/widgets/index.tsx:79](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/recap/widgets/index.tsx#L79) | A condition decides whether react#createElement runs |
+| 39 | `REACT-001` | [packages/session-folders/widgets/index.tsx:36](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L36) | A condition decides whether react#createElement runs |
+| 40 | `REACT-001` | [packages/session-folders/widgets/index.tsx:45](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L45) | A condition decides whether react#createElement runs |
+| 41 | `REACT-001` | [packages/session-folders/widgets/index.tsx:60](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L60) | A condition decides whether react#createElement runs |
+| 42 | `REACT-001` | [packages/session-folders/widgets/index.tsx:73](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-folders/widgets/index.tsx#L73) | A condition decides whether react#createElement runs |
+| 43 | `REACT-001` | [packages/session-markers/widgets/index.tsx:24](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L24) | A condition decides whether react#createElement runs |
+| 44 | `REACT-001` | [packages/session-markers/widgets/index.tsx:32](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L32) | A condition decides whether react#createElement runs |
+| 45 | `REACT-001` | [packages/session-markers/widgets/index.tsx:41](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L41) | A condition decides whether react#createElement runs |
+| 46 | `REACT-001` | [packages/session-markers/widgets/index.tsx:49](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/session-markers/widgets/index.tsx#L49) | A condition decides whether react#createElement runs |
 | 47 | `REACT-001` | [packages/standing-chat/widgets/Standing.tsx:526](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/standing-chat/widgets/Standing.tsx#L526) | Unresolved argument of react#createElement |
 | 48 | `REACT-001` | [packages/standing-chat/widgets/Stream.tsx:63](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/standing-chat/widgets/Stream.tsx#L63) | Unresolved argument of react#createElement |
-| 49 | `REACT-001` | [packages/team-tasks/widgets/index.tsx:39](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/team-tasks/widgets/index.tsx#L39) | Unresolved argument of react#createElement |
-| 50 | `REACT-001` | [packages/team-tasks/widgets/index.tsx:50](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/team-tasks/widgets/index.tsx#L50) | Unresolved argument of react#createElement |
-| 51 | `REACT-001` | [packages/team-tasks/widgets/index.tsx:58](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/team-tasks/widgets/index.tsx#L58) | Unresolved argument of react#createElement |
-| 52 | `REACT-001` | [packages/web-sdk/src/hostUi.ts:33](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/web-sdk/src/hostUi.ts#L33) | Unresolved argument of react#createElement |
-| 53 | `REACT-002` | [packages/git/widgets/IsolationCard.tsx:771](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/IsolationCard.tsx#L771) | Unresolved argument of react#cloneElement |
-| 54 | `REACT-002` | [packages/git/widgets/IsolationCard.tsx:849](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/IsolationCard.tsx#L849) | Unresolved argument of react#cloneElement |
+| 49 | `REACT-001` | [packages/team-tasks/widgets/index.tsx:39](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/team-tasks/widgets/index.tsx#L39) | A condition decides whether react#createElement runs |
+| 50 | `REACT-001` | [packages/team-tasks/widgets/index.tsx:50](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/team-tasks/widgets/index.tsx#L50) | A condition decides whether react#createElement runs |
+| 51 | `REACT-001` | [packages/team-tasks/widgets/index.tsx:58](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/team-tasks/widgets/index.tsx#L58) | A condition decides whether react#createElement runs |
+| 52 | `REACT-001` | [packages/web-sdk/src/hostUi.ts:33](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/web-sdk/src/hostUi.ts#L33) | A condition decides whether react#createElement runs |
+| 53 | `REACT-002` | [packages/git/widgets/IsolationCard.tsx:771](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/IsolationCard.tsx#L771) | A condition decides whether react#cloneElement runs |
+| 54 | `REACT-002` | [packages/git/widgets/IsolationCard.tsx:849](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/git/widgets/IsolationCard.tsx#L849) | A condition decides whether react#cloneElement runs |
 | 55 | `REACT-005` | [packages/dictation/widgets/voiceParts.tsx:42](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/dictation/widgets/voiceParts.tsx#L42) | Unresolved argument of react#useContext |
 | 56 | `REACT-005` | [packages/voice-mode/widgets/VoiceModeSettings.tsx:52](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/voice-mode/widgets/VoiceModeSettings.tsx#L52) | Unresolved argument of react#useContext |
 | 57 | `REACT-013` | [packages/agents/widgets/AgentFutureApproval.tsx:77](https://github.com/Polyth/Polyth/blob/4f36f03ac0707bb47015f2d7445dd7a5f02f6b66/packages/agents/widgets/AgentFutureApproval.tsx#L77) | Unresolved argument of react#useSyncExternalStore |
@@ -233,7 +234,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Polyth/Polyth.git

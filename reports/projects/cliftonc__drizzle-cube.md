@@ -1,13 +1,13 @@
 # cliftonc/drizzle-cube
 
-The scan reported 17 warnings. Nobody has reviewed the warnings yet.
+The scan reported 5 warnings. The review gave each of them a verdict: 2 right, 3 unclear.
 
 | | |
 |---|---|
 | Project | [cliftonc/drizzle-cube](https://github.com/cliftonc/drizzle-cube), "Drizzle ORM-first semantic layer with Cube.js compatibility. Type-safe analytics and dashboards with SQL injection protection." |
 | Commit | [`742a9b9`](https://github.com/cliftonc/drizzle-cube/tree/742a9b955911ecbbd8d944edb1e0e98b956476e1) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 1,268 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -16,9 +16,9 @@ Code Assist made 31,051 checks. A check is one rule applied to one place in the 
 
 | Outcome | Checks | Meaning |
 |---|---:|---|
-| Failed | 17 | Code Assist found that the code breaks the rule |
-| Passed | 21,087 | The code follows the rule |
-| Open | 325 | The source does not show enough to decide, so nothing is reported |
+| Failed | 5 | Code Assist found that the code breaks the rule |
+| Passed | 21,088 | The code follows the rule |
+| Open | 336 | The source does not show enough to decide, so nothing is reported |
 | Not applicable | 9,622 | The rule does not concern this place or the installed version |
 | **Total** | **31,051** | |
 
@@ -28,14 +28,14 @@ Every check is listed in [cliftonc__drizzle-cube.csv.gz](cliftonc__drizzle-cube.
 
 ## Findings
 
-### 1. Warning: `DRIZZLE-008`, 17 places
+### 1. Warning: `DRIZZLE-008`, 5 places
 
 | | |
 |---|---|
 | Rule | `DRIZZLE-008` ([source](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513)) |
 | Severity | Warning |
 | Library | `drizzle-orm` 0.45.4 |
-| Review | Not reviewed |
+| Review | Unclear: 3, Confirmed by reading the code: 2 |
 
 **Problem.** sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.
 
@@ -49,10 +49,11 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 325 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| **Total** | **325** | |
+| A module or registration cannot be read | 193 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 143 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| **Total** | **336** | |
 
-To see all 325 open checks, filter [cliftonc__drizzle-cube.csv.gz](cliftonc__drizzle-cube.csv.gz) by the outcome `Open`.
+To see all 336 open checks, filter [cliftonc__drizzle-cube.csv.gz](cliftonc__drizzle-cube.csv.gz) by the outcome `Open`.
 
 ## Results by library
 
@@ -65,7 +66,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `@testing-library/user-event` | 14.6.15 | 0 | 4,169 | 168 | 0 |
 | `react` | 19.3.1 | 0 | 1,462 | 18 | 0 |
 | `vitest` | 5.1.2 | 0 | 1,072 | 1 | 0 |
-| `drizzle-orm` | 0.45.4 | 17 | 219 | 86 | 0 |
+| `drizzle-orm` | 0.45.4 | 5 | 220 | 97 | 0 |
 | `supertest` | 7.3.2 | 0 | 262 | 1 | 0 |
 | `@tanstack/react-query` | 5.108.9 | 0 | 191 | 24 | 0 |
 | `@vitejs/plugin-react` | 6.4.0 | 0 | 30 | 0 | 6 |
@@ -82,7 +83,7 @@ The following table lists the libraries in this project that have a rule pack.
 | `tailwindcss` | 4.3.5 | 0 | 0 | 0 | 0 |
 | `vite` | 8.4.5 | 0 | 0 | 0 | 0 |
 | `zod` | 4.6.7 | 0 | 0 | 0 | 0 |
-| **Total** | | **17** | **21,087** | **325** | **9,622** |
+| **Total** | | **5** | **21,088** | **336** | **9,622** |
 
 <details>
 <summary>Results by rule (106 rules)</summary>
@@ -94,7 +95,7 @@ The following table lists the libraries in this project that have a rule pack.
 | [`DRIZZLE-003`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199) | 0 | 50 | 0 | 0 |
 | [`DRIZZLE-004`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518) | 0 | 48 | 0 | 0 |
 | [`DRIZZLE-005`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537) | 0 | 1 | 18 | 0 |
-| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 17 | 11 | 63 | 0 |
+| [`DRIZZLE-008`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513) | 5 | 12 | 74 | 0 |
 | [`DRIZZLE-011`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86) | 0 | 0 | 1 | 0 |
 | [`DRIZZLE-012`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34) | 0 | 15 | 0 | 0 |
 | [`DRIZZLE-018`](https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90) | 0 | 10 | 4 | 0 |
@@ -213,7 +214,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/cliftonc/drizzle-cube.git

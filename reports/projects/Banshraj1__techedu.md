@@ -6,8 +6,8 @@ The scan reported no problems. 30 of the 260 checks stayed open.
 |---|---|
 | Project | [Banshraj1/techedu](https://github.com/Banshraj1/techedu) |
 | Commit | [`ef25c9f`](https://github.com/Banshraj1/techedu/tree/ef25c9f45621ce88012fdf4399d392ec965ca545) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 38 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,7 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 30 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 17 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 13 | It is only known when the program runs, or the call sits behind a condition about the same value. |
 | **Total** | **30** | |
 
 <details>
@@ -45,30 +46,30 @@ The following table groups the open checks by the reason that Code Assist record
 | 3 | `JWT-002` | [src/model/admin.model.js:68](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/model/admin.model.js#L68) | Unresolved argument of jsonwebtoken#default.sign |
 | 4 | `JWT-002` | [src/model/user.model.js:80](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/model/user.model.js#L80) | Unresolved argument of jsonwebtoken#default.sign |
 | 5 | `JWT-003` | [src/controllers/admin.controller.js:127](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L127) | Unresolved argument of jsonwebtoken#default.verify |
-| 6 | `JWT-003` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Unresolved argument of jsonwebtoken#default.verify |
+| 6 | `JWT-003` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
 | 7 | `JWT-003` | [src/controllers/user.controller.js:230](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L230) | Unresolved argument of jsonwebtoken#default.verify |
-| 8 | `JWT-003` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Unresolved argument of jsonwebtoken#default.verify |
+| 8 | `JWT-003` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
 | 9 | `JWT-003` | [src/middleware/auth.middleware.js:25](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/middleware/auth.middleware.js#L25) | Unresolved argument of jsonwebtoken#default.verify |
 | 10 | `JWT-003` | [src/middleware/auth.middleware.js:58](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/middleware/auth.middleware.js#L58) | Unresolved argument of jsonwebtoken#default.verify |
 | 11 | `JWT-004` | [src/controllers/admin.controller.js:127](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L127) | Unresolved argument of jsonwebtoken#default.verify |
-| 12 | `JWT-004` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Unresolved argument of jsonwebtoken#default.verify |
+| 12 | `JWT-004` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
 | 13 | `JWT-004` | [src/controllers/user.controller.js:230](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L230) | Unresolved argument of jsonwebtoken#default.verify |
-| 14 | `JWT-004` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Unresolved argument of jsonwebtoken#default.verify |
+| 14 | `JWT-004` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
 | 15 | `JWT-004` | [src/middleware/auth.middleware.js:25](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/middleware/auth.middleware.js#L25) | Unresolved argument of jsonwebtoken#default.verify |
 | 16 | `JWT-004` | [src/middleware/auth.middleware.js:58](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/middleware/auth.middleware.js#L58) | Unresolved argument of jsonwebtoken#default.verify |
-| 17 | `JWT-009` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 18 | `JWT-009` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 19 | `JWT-010` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Cannot verify jsonwebtoken#default.verify nonce |
-| 20 | `JWT-010` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Cannot verify jsonwebtoken#default.verify nonce |
-| 21 | `JWT-013` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 22 | `JWT-013` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Cannot verify jsonwebtoken#default.verify clockTimestamp |
-| 23 | `JWT-014` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 24 | `JWT-014` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Cannot verify jsonwebtoken#default.verify allowInvalidAsymmetricKeyTypes |
-| 25 | `JWT-016` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 26 | `JWT-016` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Cannot verify jsonwebtoken#default.verify algorithms |
-| 27 | `JWT-017` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 28 | `JWT-017` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | Cannot verify jsonwebtoken#default.verify ignoreExpiration, ignoreNotBefore |
-| 29 | `MONGOOSE-007` | [src/controllers/playlist.controller.js:82](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/playlist.controller.js#L82) | Unresolved argument of mongoose#default.model |
+| 17 | `JWT-009` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
+| 18 | `JWT-009` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
+| 19 | `JWT-010` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
+| 20 | `JWT-010` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
+| 21 | `JWT-013` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
+| 22 | `JWT-013` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
+| 23 | `JWT-014` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
+| 24 | `JWT-014` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
+| 25 | `JWT-016` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
+| 26 | `JWT-016` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
+| 27 | `JWT-017` | [src/controllers/admin.controller.js:166](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/admin.controller.js#L166) | A condition decides whether jsonwebtoken#default.verify runs |
+| 28 | `JWT-017` | [src/controllers/user.controller.js:265](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/user.controller.js#L265) | A condition decides whether jsonwebtoken#default.verify runs |
+| 29 | `MONGOOSE-007` | [src/controllers/playlist.controller.js:82](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/controllers/playlist.controller.js#L82) | A condition decides whether mongoose#default.model runs |
 | 30 | `MONGOOSE-010` | [src/model/otp.model.js:18](https://github.com/Banshraj1/techedu/blob/ef25c9f45621ce88012fdf4399d392ec965ca545/src/model/otp.model.js#L18) | Cannot verify mongoose#default.Schema background |
 
 </details>
@@ -165,7 +166,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/Banshraj1/techedu.git

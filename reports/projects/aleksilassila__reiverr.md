@@ -6,8 +6,8 @@ The scan reported no problems. 242 of the 922 checks stayed open.
 |---|---|
 | Project | [aleksilassila/reiverr](https://github.com/aleksilassila/reiverr), "Reiverr - A media server application" |
 | Commit | [`5923207`](https://github.com/aleksilassila/reiverr/tree/5923207efa3a537f1c9b6eec6364ad884ce1d06e) |
-| Checked with | Code Assist 0.1.0-pre.20, rule packs [v2026.12.24](https://github.com/girayk/code-assist-packs/tree/v2026.12.24) |
-| Test date | 2026-12-24 |
+| Checked with | Code Assist, development version of 2026-12-24 (after 0.1.0-pre.20, not published), rule packs at commit [`d3f28d8`](https://github.com/girayk/code-assist-packs/tree/d3f28d8ebf8a7a75d64d3539623dc305db5f0b06) after v2026.12.24 |
+| Test date | 2026-12-25 |
 | Source files | 256 JavaScript and TypeScript files, not counting type declarations |
 
 ## Results
@@ -32,8 +32,8 @@ The following table groups the open checks by the reason that Code Assist record
 
 | Cause | Checks | Explanation |
 |---|---:|---|
-| A value cannot be read with certainty | 184 | It is only known when the program runs, or the call sits behind a condition about the same value. |
-| A module or registration cannot be read | 36 | It is added in a way that the source does not show completely. |
+| A value cannot be read with certainty | 183 | It is only known when the program runs, or the call sits behind a condition about the same value. |
+| A module or registration cannot be read | 37 | It is added in a way that the source does not show completely. |
 | An export or result cannot be read | 22 | Another function builds it. |
 | **Total** | **242** | |
 
@@ -263,7 +263,7 @@ The following table groups the open checks by the reason that Code Assist record
 | 219 | `NEST-MOD-005` | [backend/src/requests/requests.module.ts:16](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/requests/requests.module.ts#L16) | Unresolved collection entry |
 | 220 | `NEST-MOD-005` | [backend/src/user-data/user-data.module.ts:13](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/user-data/user-data.module.ts#L13) | Unresolved collection entry |
 | 221 | `NEST-MOD-005` | [backend/src/users/users.module.ts:14](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/users/users.module.ts#L14) | Unresolved collection entry |
-| 222 | `NEST-OAS-006` | [backend/src/main.ts:58](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/main.ts#L58) | Cannot verify @nestjs/swagger#SwaggerModule.setup patchDocumentOnRequest |
+| 222 | `NEST-OAS-006` | [backend/src/main.ts:58](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/main.ts#L58) | A condition decides whether @nestjs/swagger#SwaggerModule.setup runs |
 | 223 | `NEST-PIPE-003` | [backend/src/catalog/catalog.controller.ts:72](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/catalog/catalog.controller.ts#L72) | Unresolved argument of @nestjs/common#ParseEnumPipe |
 | 224 | `NEST-PIPE-003` | [backend/src/catalog/catalog.controller.ts:74](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/catalog/catalog.controller.ts#L74) | Unresolved argument of @nestjs/common#ParseEnumPipe |
 | 225 | `NEST-PIPE-003` | [backend/src/catalog/catalog.controller.ts:78](https://github.com/aleksilassila/reiverr/blob/5923207efa3a537f1c9b6eec6364ad884ce1d06e/backend/src/catalog/catalog.controller.ts#L78) | Unresolved argument of @nestjs/common#ParseEnumPipe |
@@ -387,7 +387,7 @@ The following table lists the libraries in this project that have a rule pack.
 
 ## Reproduce
 
-To repeat the scan, you need Code Assist 0.1.0-pre.20, whose repository is not public. `$CODE_ASSIST` is its plugin folder.
+To repeat the scan, you need the same development version of Code Assist, which is not public. `$CODE_ASSIST` is its plugin folder.
 
 ```bash
 git clone https://github.com/aleksilassila/reiverr.git
