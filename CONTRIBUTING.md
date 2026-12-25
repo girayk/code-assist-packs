@@ -31,7 +31,7 @@ node scripts/index.mjs --check
 
 This check covers the layout, not the full schema. The engine validates every key; see its [pack reference](https://github.com/girayk/code-assist/blob/main/docs/pack-reference.md).
 
-Do **not** commit generated `index.json` or `index.json.sig` files — GitHub Actions builds and signs the release index automatically when a `v*` tag is pushed.
+Do **not** commit generated `index.json` or `index.json.sig` files — GitHub Actions builds and signs the release index automatically when a new version section of `CHANGELOG.md` reaches `main`, or when a `v*` tag is pushed.
 
 ## Pull requests
 
